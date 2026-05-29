@@ -1,0 +1,42 @@
+slice_id: smicha86_u07_s109_seif_2
+generated_at: '2026-05-29T21:32:13+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_2/positive.xlog
+    purpose: "Source-matching cooked-without-sixty, pre-cooking sixty addition, Rema known-before-cooking, and loss-reliance cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_cooked_together_without_sixty cooked_dry_mixture_without_sixty_forbidden_even_separate_eating"
+      - "mechaber case_add_to_sixty_before_cooking may_add_to_sixty_and_cook"
+      - "mechaber case_add_to_sixty_before_cooking adding_to_sixty_not_mevatel_issur"
+      - "rema case_rema_known_before_cooking known_before_cooking_all_permitted"
+      - "rema case_loss_rely_on_lenient known_before_cooking_all_permitted"
+      - "rema case_loss_rely_on_lenient rely_on_lenient_permit_in_significant_loss"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_2/negative.xlog
+    purpose: "Cases without prior one-in-two nullification, without cooking, without reaching sixty, or without known-before-cooking status do not trigger YD 109:2 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_2/boundary.xlog
+    purpose: "Checks all-together eating after cooking without sixty and exact/more-than sixty addition boundaries."
+    expected_outputs:
+      - "mechaber case_all_together_eating_after_cooking_without_sixty cooked_dry_mixture_without_sixty_forbidden_even_separate_eating"
+      - "mechaber case_exact_sixty_addition may_add_to_sixty_and_cook"
+      - "mechaber case_exact_sixty_addition adding_to_sixty_not_mevatel_issur"
+      - "mechaber case_more_than_sixty_addition may_add_to_sixty_and_cook"
+      - "mechaber case_more_than_sixty_addition adding_to_sixty_not_mevatel_issur"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_2/conflict.xlog
+    purpose: "Records Rema's known-before-cooking and significant-loss leniencies as tensions against the cooked-without-sixty prohibition."
+    expected_outputs:
+      - "claim_yd_109_2_cooked_together_without_sixty_forbidden claim_yd_109_2_rema_known_before_cooking_all_permitted known_before_cooking_leniency_limits_reprohibition"
+      - "claim_yd_109_2_cooked_together_without_sixty_forbidden claim_yd_109_2_loss_rely_on_lenient_permit significant_loss_reliance_limits_reprohibition"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_2/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 109:2 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_109_2"
+      - "five source_claim/supports_claim facts"
+      - "three exception_to facts"
+      - "two conflict facts"
+      - "representative condition facts for cooking, sixty addition, mevatel-issur, known-before-cooking, and loss boundaries"

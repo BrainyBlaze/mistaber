@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+item(case_cooked_together_without_sixty).
+legal_category(case_cooked_together_without_sixty, dry_in_dry_mixture).
+legal_category(case_cooked_together_without_sixty, previously_nullified_one_in_two).
+legal_category(case_cooked_together_without_sixty, cooked_together).
+legal_category(case_cooked_together_without_sixty, no_sixty).
+legal_category(case_cooked_together_without_sixty, broth_taste_transfer).
+legal_category(case_cooked_together_without_sixty, absorbed_in_pieces).
+legal_category(case_cooked_together_without_sixty, separate_piece_eating).
+
+item(case_add_to_sixty_before_cooking).
+legal_category(case_add_to_sixty_before_cooking, dry_in_dry_mixture).
+legal_category(case_add_to_sixty_before_cooking, previously_nullified_one_in_two).
+legal_category(case_add_to_sixty_before_cooking, intends_to_cook_together).
+legal_category(case_add_to_sixty_before_cooking, no_sixty_initially).
+legal_category(case_add_to_sixty_before_cooking, added_to_sixty_before_cooking).
+
+item(case_rema_known_before_cooking).
+legal_category(case_rema_known_before_cooking, dry_in_dry_mixture).
+legal_category(case_rema_known_before_cooking, previously_nullified_one_in_two).
+legal_category(case_rema_known_before_cooking, mixture_known_before_cooking).
+legal_category(case_rema_known_before_cooking, cooked_together).
+legal_category(case_rema_known_before_cooking, no_sixty).
+
+item(case_loss_rely_on_lenient).
+legal_category(case_loss_rely_on_lenient, dry_in_dry_mixture).
+legal_category(case_loss_rely_on_lenient, previously_nullified_one_in_two).
+legal_category(case_loss_rely_on_lenient, mixture_known_before_cooking).
+legal_category(case_loss_rely_on_lenient, cooked_together).
+legal_category(case_loss_rely_on_lenient, no_sixty).
+legal_category(case_loss_rely_on_lenient, significant_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cooked_together_without_sixty, cooked_dry_mixture_without_sixty_forbidden_even_separate_eating, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+expected_normative(mechaber, case_add_to_sixty_before_cooking, may_add_to_sixty_and_cook, claim_yd_109_2_may_add_to_sixty_before_cooking).
+expected_normative(mechaber, case_add_to_sixty_before_cooking, adding_to_sixty_not_mevatel_issur, claim_yd_109_2_adding_to_sixty_not_mevatel_issur).
+expected_normative(rema, case_rema_known_before_cooking, known_before_cooking_all_permitted, claim_yd_109_2_rema_known_before_cooking_all_permitted).
+expected_normative(rema, case_loss_rely_on_lenient, known_before_cooking_all_permitted, claim_yd_109_2_rema_known_before_cooking_all_permitted).
+expected_normative(rema, case_loss_rely_on_lenient, rely_on_lenient_permit_in_significant_loss, claim_yd_109_2_loss_rely_on_lenient_permit).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,112 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_109_2, "Shulchan Arukh, Yoreh De'ah 109:2").
+
+source_claim(claim_yd_109_2_cooked_together_without_sixty_forbidden, ref_yd_109_2, "A dry-in-dry mixture already nullified one-in-two is forbidden after being cooked together without sixty, even for separate eating.").
+source_claim(claim_yd_109_2_may_add_to_sixty_before_cooking, ref_yd_109_2, "Before cooking, one may add enough permitted matter to reach sixty and then cook the dry mixture together.").
+source_claim(claim_yd_109_2_adding_to_sixty_not_mevatel_issur, ref_yd_109_2, "The permitted pre-cooking addition to sixty is not barred as mevatel issur.").
+source_claim(claim_yd_109_2_rema_known_before_cooking_all_permitted, ref_yd_109_2, "Rema records a lenient view permitting everything when the mixture was known before cooking.").
+source_claim(claim_yd_109_2_loss_rely_on_lenient_permit, ref_yd_109_2, "In significant loss, Rema allows relying on the lenient view.").
+
+supports_claim(rule_yd_109_2_cooked_together_without_sixty_forbidden, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+supports_claim(rule_yd_109_2_may_add_to_sixty_before_cooking, claim_yd_109_2_may_add_to_sixty_before_cooking).
+supports_claim(rule_yd_109_2_adding_to_sixty_not_mevatel_issur, claim_yd_109_2_adding_to_sixty_not_mevatel_issur).
+supports_claim(rule_yd_109_2_rema_known_before_cooking_all_permitted, claim_yd_109_2_rema_known_before_cooking_all_permitted).
+supports_claim(rule_yd_109_2_loss_rely_on_lenient_permit, claim_yd_109_2_loss_rely_on_lenient_permit).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+holds_in(mechaber, mechaber, claim_yd_109_2_may_add_to_sixty_before_cooking).
+holds_in(mechaber, mechaber, claim_yd_109_2_adding_to_sixty_not_mevatel_issur).
+holds_in(rema, rema, claim_yd_109_2_rema_known_before_cooking_all_permitted).
+holds_in(rema, rema, claim_yd_109_2_loss_rely_on_lenient_permit).
+
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, dry_in_dry_mixture).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, previously_nullified_one_in_two).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, cooked_together).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, no_sixty).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, broth_taste_transfer).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, absorbed_in_pieces).
+condition(claim_yd_109_2_cooked_together_without_sixty_forbidden, separate_piece_eating).
+condition(claim_yd_109_2_may_add_to_sixty_before_cooking, dry_in_dry_mixture).
+condition(claim_yd_109_2_may_add_to_sixty_before_cooking, previously_nullified_one_in_two).
+condition(claim_yd_109_2_may_add_to_sixty_before_cooking, intends_to_cook_together).
+condition(claim_yd_109_2_may_add_to_sixty_before_cooking, no_sixty_initially).
+condition(claim_yd_109_2_may_add_to_sixty_before_cooking, added_to_sixty_before_cooking).
+condition(claim_yd_109_2_adding_to_sixty_not_mevatel_issur, deliberate_addition_to_sixty_before_cooking).
+condition(claim_yd_109_2_adding_to_sixty_not_mevatel_issur, added_to_sixty_before_cooking).
+condition(claim_yd_109_2_rema_known_before_cooking_all_permitted, dry_in_dry_mixture).
+condition(claim_yd_109_2_rema_known_before_cooking_all_permitted, previously_nullified_one_in_two).
+condition(claim_yd_109_2_rema_known_before_cooking_all_permitted, mixture_known_before_cooking).
+condition(claim_yd_109_2_rema_known_before_cooking_all_permitted, cooked_together).
+condition(claim_yd_109_2_rema_known_before_cooking_all_permitted, no_sixty).
+condition(claim_yd_109_2_loss_rely_on_lenient_permit, significant_loss).
+condition(claim_yd_109_2_loss_rely_on_lenient_permit, mixture_known_before_cooking).
+
+exception_to(claim_yd_109_2_may_add_to_sixty_before_cooking, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+exception_to(claim_yd_109_2_rema_known_before_cooking_all_permitted, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+exception_to(claim_yd_109_2_loss_rely_on_lenient_permit, claim_yd_109_2_cooked_together_without_sixty_forbidden).
+
+conflict(claim_yd_109_2_cooked_together_without_sixty_forbidden, claim_yd_109_2_rema_known_before_cooking_all_permitted, known_before_cooking_leniency_limits_reprohibition).
+conflict(claim_yd_109_2_cooked_together_without_sixty_forbidden, claim_yd_109_2_loss_rely_on_lenient_permit, significant_loss_reliance_limits_reprohibition).
+
+normative_outcome(mechaber, Case, cooked_dry_mixture_without_sixty_forbidden_even_separate_eating, claim_yd_109_2_cooked_together_without_sixty_forbidden) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, previously_nullified_one_in_two),
+  legal_category(Case, cooked_together),
+  legal_category(Case, no_sixty),
+  legal_category(Case, broth_taste_transfer),
+  legal_category(Case, absorbed_in_pieces).
+
+normative_outcome(mechaber, Case, may_add_to_sixty_and_cook, claim_yd_109_2_may_add_to_sixty_before_cooking) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, previously_nullified_one_in_two),
+  legal_category(Case, intends_to_cook_together),
+  legal_category(Case, no_sixty_initially),
+  legal_category(Case, added_to_sixty_before_cooking).
+
+normative_outcome(mechaber, Case, adding_to_sixty_not_mevatel_issur, claim_yd_109_2_adding_to_sixty_not_mevatel_issur) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, previously_nullified_one_in_two),
+  legal_category(Case, intends_to_cook_together),
+  legal_category(Case, no_sixty_initially),
+  legal_category(Case, added_to_sixty_before_cooking).
+
+normative_outcome(rema, Case, known_before_cooking_all_permitted, claim_yd_109_2_rema_known_before_cooking_all_permitted) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, previously_nullified_one_in_two),
+  legal_category(Case, mixture_known_before_cooking),
+  legal_category(Case, cooked_together),
+  legal_category(Case, no_sixty).
+
+normative_outcome(rema, Case, rely_on_lenient_permit_in_significant_loss, claim_yd_109_2_loss_rely_on_lenient_permit) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, previously_nullified_one_in_two),
+  legal_category(Case, mixture_known_before_cooking),
+  legal_category(Case, cooked_together),
+  legal_category(Case, no_sixty),
+  legal_category(Case, significant_loss).

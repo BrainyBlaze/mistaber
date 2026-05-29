@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_109_2_cooked_together_without_sixty_forbidden, claim_yd_109_2_rema_known_before_cooking_all_permitted, known_before_cooking_leniency_limits_reprohibition).
+expected_conflict(claim_yd_109_2_cooked_together_without_sixty_forbidden, claim_yd_109_2_loss_rely_on_lenient_permit, significant_loss_reliance_limits_reprohibition).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

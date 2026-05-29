@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+item(case_not_previously_nullified).
+legal_category(case_not_previously_nullified, dry_in_dry_mixture).
+legal_category(case_not_previously_nullified, not_previously_nullified_one_in_two).
+legal_category(case_not_previously_nullified, cooked_together).
+legal_category(case_not_previously_nullified, no_sixty).
+legal_category(case_not_previously_nullified, broth_taste_transfer).
+legal_category(case_not_previously_nullified, absorbed_in_pieces).
+
+item(case_not_cooked_together).
+legal_category(case_not_cooked_together, dry_in_dry_mixture).
+legal_category(case_not_cooked_together, previously_nullified_one_in_two).
+legal_category(case_not_cooked_together, no_sixty).
+
+item(case_add_without_reaching_sixty).
+legal_category(case_add_without_reaching_sixty, dry_in_dry_mixture).
+legal_category(case_add_without_reaching_sixty, previously_nullified_one_in_two).
+legal_category(case_add_without_reaching_sixty, intends_to_cook_together).
+legal_category(case_add_without_reaching_sixty, no_sixty_initially).
+legal_category(case_add_without_reaching_sixty, added_but_still_less_than_sixty).
+
+item(case_significant_loss_without_known_before_cooking).
+legal_category(case_significant_loss_without_known_before_cooking, dry_in_dry_mixture).
+legal_category(case_significant_loss_without_known_before_cooking, previously_nullified_one_in_two).
+legal_category(case_significant_loss_without_known_before_cooking, mixture_not_known_before_cooking).
+legal_category(case_significant_loss_without_known_before_cooking, significant_loss).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
