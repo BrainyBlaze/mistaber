@@ -1,0 +1,81 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_103_7, "Shulchan Arukh, Yoreh De'ah 103:7").
+
+source_claim(claim_yd_103_7_water_before_night_extends_bat_yoma, ref_yd_103_7, "When water is heated before one night has passed in a pot that absorbed meat and milk, the pot is treated as bat yoma until twenty-four hours from the water heating.").
+source_claim(claim_yd_103_7_rema_after_night_permits, ref_yd_103_7, "Rema permits when a night has passed after the forbidden meat-and-milk cooking.").
+source_claim(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, ref_yd_103_7, "Rema permits when a night passed between meat and milk cookings, even if water was heated immediately afterwards.").
+source_claim(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, ref_yd_103_7, "Rema permits other forbidden absorptions in a place of loss when twenty-four hours have passed from the forbidden cooking.").
+
+supports_claim(rule_yd_103_7_water_before_night_extends_bat_yoma, claim_yd_103_7_water_before_night_extends_bat_yoma).
+supports_claim(rule_yd_103_7_rema_after_night_permits, claim_yd_103_7_rema_after_night_permits).
+supports_claim(rule_yd_103_7_rema_night_between_meat_milk_permits_after_water, claim_yd_103_7_rema_night_between_meat_milk_permits_after_water).
+supports_claim(rule_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_103_7_water_before_night_extends_bat_yoma).
+holds_in(rema, rema, claim_yd_103_7_rema_after_night_permits).
+holds_in(rema, rema, claim_yd_103_7_rema_night_between_meat_milk_permits_after_water).
+holds_in(rema, rema, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours).
+
+condition(claim_yd_103_7_water_before_night_extends_bat_yoma, pot_absorbed_meat_and_milk).
+condition(claim_yd_103_7_water_before_night_extends_bat_yoma, before_one_night_elapsed).
+condition(claim_yd_103_7_water_before_night_extends_bat_yoma, water_heated_in_pot).
+condition(claim_yd_103_7_rema_after_night_permits, pot_absorbed_meat_and_milk).
+condition(claim_yd_103_7_rema_after_night_permits, one_night_elapsed_after_forbidden_cooking).
+condition(claim_yd_103_7_rema_after_night_permits, permitted_food_cooked_in_pot).
+condition(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, pot_absorbed_meat_and_milk).
+condition(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, meat_and_milk_cooked_sequentially).
+condition(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, night_between_meat_and_milk_cookings_elapsed).
+condition(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, water_heated_immediately_afterwards).
+condition(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water, permitted_food_cooked_in_pot).
+condition(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, other_forbidden_absorption).
+condition(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, place_of_loss).
+condition(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, twenty_four_hours_from_forbidden_cooking_elapsed).
+condition(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, permitted_food_cooked_in_pot).
+
+normative_outcome(mechaber, Case, pot_status_bat_yoma_until_twenty_four_hours_from_water_heating, claim_yd_103_7_water_before_night_extends_bat_yoma) :-
+  legal_category(Case, pot_absorbed_meat_and_milk),
+  legal_category(Case, before_one_night_elapsed),
+  legal_category(Case, water_heated_in_pot).
+
+normative_outcome(rema, Case, food_permitted_after_night_elapsed, claim_yd_103_7_rema_after_night_permits) :-
+  legal_category(Case, pot_absorbed_meat_and_milk),
+  legal_category(Case, one_night_elapsed_after_forbidden_cooking),
+  legal_category(Case, permitted_food_cooked_in_pot).
+
+normative_outcome(rema, Case, food_permitted_when_night_between_meat_and_milk_even_after_water_heating, claim_yd_103_7_rema_night_between_meat_milk_permits_after_water) :-
+  legal_category(Case, pot_absorbed_meat_and_milk),
+  legal_category(Case, meat_and_milk_cooked_sequentially),
+  legal_category(Case, night_between_meat_and_milk_cookings_elapsed),
+  legal_category(Case, water_heated_immediately_afterwards),
+  legal_category(Case, permitted_food_cooked_in_pot).
+
+normative_outcome(rema, Case, food_permitted_for_other_issurim_in_loss_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours) :-
+  legal_category(Case, other_forbidden_absorption),
+  legal_category(Case, place_of_loss),
+  legal_category(Case, twenty_four_hours_from_forbidden_cooking_elapsed),
+  legal_category(Case, permitted_food_cooked_in_pot).

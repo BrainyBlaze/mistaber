@@ -1,0 +1,57 @@
+slice_id: smicha86_u06_s103_seif_7
+generated_at: '2026-05-29T17:15:07+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_7/positive.xlog
+    purpose: "The before-night water-heating extension and the three Rema permission boundaries fire for source-matching cases."
+    source_claims:
+      - claim_yd_103_7_water_before_night_extends_bat_yoma
+      - claim_yd_103_7_rema_after_night_permits
+      - claim_yd_103_7_rema_night_between_meat_milk_permits_after_water
+      - claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours
+    expected_outputs:
+      - "mechaber case_water_heated_before_night pot_status_bat_yoma_until_twenty_four_hours_from_water_heating"
+      - "rema case_after_night_elapsed food_permitted_after_night_elapsed"
+      - "rema case_night_between_meat_and_milk_with_water food_permitted_when_night_between_meat_and_milk_even_after_water_heating"
+      - "rema case_other_issur_loss_twenty_four food_permitted_for_other_issurim_in_loss_after_twenty_four_hours"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_7/negative.xlog
+    purpose: "No outcome fires when cases omit a required source condition such as water heating, night elapsed, or place of loss."
+    source_claims:
+      - claim_yd_103_7_water_before_night_extends_bat_yoma
+      - claim_yd_103_7_rema_after_night_permits
+      - claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_7/boundary.xlog
+    purpose: "Separates before-night water heating from after-night permission and separates great-loss other-issurim cases from ordinary-loss cases."
+    source_claims:
+      - claim_yd_103_7_water_before_night_extends_bat_yoma
+      - claim_yd_103_7_rema_after_night_permits
+      - claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours
+    expected_outputs:
+      - "mechaber case_water_heated_before_night pot_status_bat_yoma_until_twenty_four_hours_from_water_heating"
+      - "rema case_after_night_elapsed food_permitted_after_night_elapsed"
+      - "rema case_other_issur_loss_twenty_four food_permitted_for_other_issurim_in_loss_after_twenty_four_hours"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_7/conflict.xlog
+    purpose: "Records the Mechaber baseline and Rema boundary outcomes without introducing an internal conflict fact."
+    source_claims:
+      - claim_yd_103_7_water_before_night_extends_bat_yoma
+      - claim_yd_103_7_rema_after_night_permits
+    expected_outputs:
+      - "mechaber case_water_heated_before_night pot_status_bat_yoma_until_twenty_four_hours_from_water_heating"
+      - "rema case_after_night_elapsed food_permitted_after_night_elapsed"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_7/provenance.xlog
+    purpose: "Claims and support facts trace to the Sefaria-backed source reference, and no conflict fact is introduced."
+    source_claims:
+      - claim_yd_103_7_water_before_night_extends_bat_yoma
+      - claim_yd_103_7_rema_after_night_permits
+      - claim_yd_103_7_rema_night_between_meat_milk_permits_after_water
+      - claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours
+    expected_outputs:
+      - "source_ref ref_yd_103_7"
+      - "all source_claim/supports_claim facts"
+      - "no conflict facts"

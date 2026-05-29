@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_7.
+
+item(case_water_heated_before_night).
+legal_category(case_water_heated_before_night, pot_absorbed_meat_and_milk).
+legal_category(case_water_heated_before_night, meat_and_milk_cooked_together).
+legal_category(case_water_heated_before_night, before_one_night_elapsed).
+legal_category(case_water_heated_before_night, water_heated_in_pot).
+
+item(case_after_night_elapsed).
+legal_category(case_after_night_elapsed, pot_absorbed_meat_and_milk).
+legal_category(case_after_night_elapsed, one_night_elapsed_after_forbidden_cooking).
+legal_category(case_after_night_elapsed, permitted_food_cooked_in_pot).
+
+item(case_other_issur_loss_twenty_four).
+legal_category(case_other_issur_loss_twenty_four, other_forbidden_absorption).
+legal_category(case_other_issur_loss_twenty_four, place_of_loss).
+legal_category(case_other_issur_loss_twenty_four, twenty_four_hours_from_forbidden_cooking_elapsed).
+legal_category(case_other_issur_loss_twenty_four, permitted_food_cooked_in_pot).
+
+item(case_other_issur_loss_before_twenty_four).
+legal_category(case_other_issur_loss_before_twenty_four, other_forbidden_absorption).
+legal_category(case_other_issur_loss_before_twenty_four, place_of_loss).
+legal_category(case_other_issur_loss_before_twenty_four, before_twenty_four_hours_from_forbidden_cooking).
+legal_category(case_other_issur_loss_before_twenty_four, permitted_food_cooked_in_pot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_water_heated_before_night, pot_status_bat_yoma_until_twenty_four_hours_from_water_heating, claim_yd_103_7_water_before_night_extends_bat_yoma).
+expected_normative(rema, case_after_night_elapsed, food_permitted_after_night_elapsed, claim_yd_103_7_rema_after_night_permits).
+expected_normative(rema, case_other_issur_loss_twenty_four, food_permitted_for_other_issurim_in_loss_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
