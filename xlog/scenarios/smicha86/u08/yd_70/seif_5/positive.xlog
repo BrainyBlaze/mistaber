@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+item(case_after_twelve_hours_lchatchila).
+legal_category(case_after_twelve_hours_lchatchila, salted_meat).
+legal_category(case_after_twelve_hours_lchatchila, left_in_salt).
+legal_category(case_after_twelve_hours_lchatchila, twelve_hours_elapsed).
+legal_category(case_after_twelve_hours_lchatchila, after_tzir_release).
+legal_category(case_after_twelve_hours_lchatchila, blood_moisture_on_meat_and_salt).
+legal_category(case_after_twelve_hours_lchatchila, lchatchila).
+
+item(case_after_twelve_hours_bedieved).
+legal_category(case_after_twelve_hours_bedieved, salted_meat).
+legal_category(case_after_twelve_hours_bedieved, left_in_salt).
+legal_category(case_after_twelve_hours_bedieved, twelve_hours_elapsed).
+legal_category(case_after_twelve_hours_bedieved, after_tzir_release).
+legal_category(case_after_twelve_hours_bedieved, bedieved).
+
+item(case_several_days_lenient_view).
+legal_category(case_several_days_lenient_view, salted_meat).
+legal_category(case_several_days_lenient_view, left_in_salt).
+legal_category(case_several_days_lenient_view, several_days_elapsed).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(yesh_osrim, case_after_twelve_hours_lchatchila, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+expected_normative(yesh_osrim, case_after_twelve_hours_lchatchila, reabsorbs_blood_moisture_after_tzir_release, claim_yd_70_5_reabsorption_reason).
+expected_normative(rema, case_after_twelve_hours_lchatchila, should_follow_osrim_lchatchila, claim_yd_70_5_lchatchila_follow_osrim).
+expected_normative(yesh_osrim, case_after_twelve_hours_bedieved, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+expected_normative(rema, case_after_twelve_hours_bedieved, permitted_bedieved, claim_yd_70_5_bedieved_permitted).
+expected_normative(yesh_mekilin, case_several_days_lenient_view, permitted_to_leave_in_salt_even_several_days, claim_yd_70_5_matirim_even_several_days).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

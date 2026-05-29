@@ -1,0 +1,171 @@
+slice_id: smicha86_u08_s70_seif_5
+generated_at: '2026-05-29T00:42:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u08/yd_70/seif_4/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_2/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_12/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u08/yd_70/seif_4/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_2/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_12/explain/*.json
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized legal claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent forbidding, lenient, and practical Rema source voices."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Canonical authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Canonical reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Canonical authority-world claim acceptance predicate."
+    reused_atom_examples:
+      - atom: "authority(yesh_osrim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.xlog
+        score: 0.98
+        reason: "Existing forbidding-view authority shape."
+      - atom: "authority(yesh_mekilin)."
+        file: xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.xlog
+        score: 0.98
+        reason: "Existing lenient-view authority shape."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.99
+        reason: "Existing practical lchatchila/bedieved salting authority shape."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent salted meat, tzir-release/twelve-hour boundary, lchatchila, bedieved, and outcome conclusions."
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Canonical case item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Canonical category tagging predicate for cases and contexts."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Canonical claim-condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Canonical legal outcome predicate."
+    reused_atom_examples:
+      - atom: "legal_category(Case, lchatchila)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.97
+        reason: "Existing salting-related lchatchila condition."
+      - atom: "legal_category(Case, bedieved)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.97
+        reason: "Existing salting-related bedieved condition."
+      - atom: "normative_outcome(rema, Case, permitted_bedieved, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.98
+        reason: "Existing bedieved permission outcome shape."
+    rejected_aliases:
+      - alias: forbid_after_twelve_hours/2
+        reason: "Represent as normative_outcome(..., prohibited_after_tzir_release, ...) instead of a new public predicate."
+      - alias: bedieved_heter/2
+        reason: "Represent as normative_outcome(..., permitted_bedieved, ...) instead of a new public predicate."
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/boundary.xlog
+    review_required: false
+  - intent_id: dispute_boundary
+    intent: "Represent the source dispute and practical bedieved exception."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute/tension predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception/boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_5/provenance.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false
+

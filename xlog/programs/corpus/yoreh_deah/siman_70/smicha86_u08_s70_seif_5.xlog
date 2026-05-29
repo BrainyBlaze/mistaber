@@ -1,0 +1,128 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_70_5, "Shulchan Arukh, Yoreh De'ah 70:5").
+
+source_claim(claim_yd_70_5_osrim_after_tzir_release, ref_yd_70_5, "A forbidding view prohibits leaving salted meat in its salt after all its tzir has been released, namely twelve hours.").
+source_claim(claim_yd_70_5_reabsorption_reason, ref_yd_70_5, "The forbidding view is concerned that the meat reabsorbs blood-moisture from the meat surface and salt after tzir release.").
+source_claim(claim_yd_70_5_matirim_even_several_days, ref_yd_70_5, "A lenient view permits leaving salted meat in its salt even for several days.").
+source_claim(claim_yd_70_5_lchatchila_follow_osrim, ref_yd_70_5, "Initially one should be concerned for the forbidding view.").
+source_claim(claim_yd_70_5_bedieved_permitted, ref_yd_70_5, "Post facto, the salted meat is permitted.").
+
+supports_claim(rule_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+supports_claim(rule_yd_70_5_reabsorption_reason, claim_yd_70_5_reabsorption_reason).
+supports_claim(rule_yd_70_5_matirim_even_several_days, claim_yd_70_5_matirim_even_several_days).
+supports_claim(rule_yd_70_5_lchatchila_follow_osrim, claim_yd_70_5_lchatchila_follow_osrim).
+supports_claim(rule_yd_70_5_bedieved_permitted, claim_yd_70_5_bedieved_permitted).
+
+authority(yesh_osrim).
+authority(yesh_mekilin).
+authority(rema).
+world(yesh_osrim).
+world(yesh_mekilin).
+world(rema).
+
+holds_in(yesh_osrim, yesh_osrim, claim_yd_70_5_osrim_after_tzir_release).
+holds_in(yesh_osrim, yesh_osrim, claim_yd_70_5_reabsorption_reason).
+holds_in(yesh_mekilin, yesh_mekilin, claim_yd_70_5_matirim_even_several_days).
+holds_in(rema, rema, claim_yd_70_5_lchatchila_follow_osrim).
+holds_in(rema, rema, claim_yd_70_5_bedieved_permitted).
+
+condition(claim_yd_70_5_osrim_after_tzir_release, salted_meat).
+condition(claim_yd_70_5_osrim_after_tzir_release, left_in_salt).
+condition(claim_yd_70_5_osrim_after_tzir_release, after_tzir_release).
+condition(claim_yd_70_5_osrim_after_tzir_release, twelve_hours_elapsed).
+condition(claim_yd_70_5_reabsorption_reason, salted_meat).
+condition(claim_yd_70_5_reabsorption_reason, left_in_salt).
+condition(claim_yd_70_5_reabsorption_reason, after_tzir_release).
+condition(claim_yd_70_5_reabsorption_reason, blood_moisture_on_meat_and_salt).
+condition(claim_yd_70_5_matirim_even_several_days, salted_meat).
+condition(claim_yd_70_5_matirim_even_several_days, left_in_salt).
+condition(claim_yd_70_5_matirim_even_several_days, several_days_elapsed).
+condition(claim_yd_70_5_lchatchila_follow_osrim, salted_meat).
+condition(claim_yd_70_5_lchatchila_follow_osrim, left_in_salt).
+condition(claim_yd_70_5_lchatchila_follow_osrim, after_tzir_release).
+condition(claim_yd_70_5_lchatchila_follow_osrim, twelve_hours_elapsed).
+condition(claim_yd_70_5_lchatchila_follow_osrim, lchatchila).
+condition(claim_yd_70_5_bedieved_permitted, salted_meat).
+condition(claim_yd_70_5_bedieved_permitted, left_in_salt).
+condition(claim_yd_70_5_bedieved_permitted, after_tzir_release).
+condition(claim_yd_70_5_bedieved_permitted, twelve_hours_elapsed).
+condition(claim_yd_70_5_bedieved_permitted, bedieved).
+
+exception_to(claim_yd_70_5_matirim_even_several_days, claim_yd_70_5_osrim_after_tzir_release).
+exception_to(claim_yd_70_5_bedieved_permitted, claim_yd_70_5_osrim_after_tzir_release).
+
+conflict(claim_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_matirim_even_several_days, leaving_salted_meat_after_tzir_release_dispute).
+conflict(claim_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_bedieved_permitted, bedieved_limits_after_tzir_release_prohibition).
+
+normative_outcome(yesh_osrim, Case, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, twelve_hours_elapsed).
+
+normative_outcome(yesh_osrim, Case, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, after_tzir_release).
+
+normative_outcome(yesh_osrim, Case, reabsorbs_blood_moisture_after_tzir_release, claim_yd_70_5_reabsorption_reason) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, after_tzir_release),
+  legal_category(Case, blood_moisture_on_meat_and_salt).
+
+normative_outcome(yesh_mekilin, Case, permitted_to_leave_in_salt_even_several_days, claim_yd_70_5_matirim_even_several_days) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, several_days_elapsed).
+
+normative_outcome(rema, Case, should_follow_osrim_lchatchila, claim_yd_70_5_lchatchila_follow_osrim) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, twelve_hours_elapsed),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, should_follow_osrim_lchatchila, claim_yd_70_5_lchatchila_follow_osrim) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, after_tzir_release),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, permitted_bedieved, claim_yd_70_5_bedieved_permitted) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, twelve_hours_elapsed),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, permitted_bedieved, claim_yd_70_5_bedieved_permitted) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, left_in_salt),
+  legal_category(Case, after_tzir_release),
+  legal_category(Case, bedieved).
+

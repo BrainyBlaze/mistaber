@@ -1,0 +1,18 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+item(case_before_tzir_release).
+legal_category(case_before_tzir_release, salted_meat).
+legal_category(case_before_tzir_release, left_in_salt).
+legal_category(case_before_tzir_release, before_twelve_hours).
+legal_category(case_before_tzir_release, before_tzir_release).
+legal_category(case_before_tzir_release, lchatchila).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+

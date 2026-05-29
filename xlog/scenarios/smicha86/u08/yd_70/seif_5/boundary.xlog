@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+item(case_exact_twelve_hours_lchatchila).
+legal_category(case_exact_twelve_hours_lchatchila, salted_meat).
+legal_category(case_exact_twelve_hours_lchatchila, left_in_salt).
+legal_category(case_exact_twelve_hours_lchatchila, twelve_hours_elapsed).
+legal_category(case_exact_twelve_hours_lchatchila, lchatchila).
+
+item(case_exact_twelve_hours_bedieved).
+legal_category(case_exact_twelve_hours_bedieved, salted_meat).
+legal_category(case_exact_twelve_hours_bedieved, left_in_salt).
+legal_category(case_exact_twelve_hours_bedieved, twelve_hours_elapsed).
+legal_category(case_exact_twelve_hours_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(yesh_osrim, case_exact_twelve_hours_lchatchila, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+expected_normative(rema, case_exact_twelve_hours_lchatchila, should_follow_osrim_lchatchila, claim_yd_70_5_lchatchila_follow_osrim).
+expected_normative(yesh_osrim, case_exact_twelve_hours_bedieved, prohibited_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+expected_normative(rema, case_exact_twelve_hours_bedieved, permitted_bedieved, claim_yd_70_5_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+

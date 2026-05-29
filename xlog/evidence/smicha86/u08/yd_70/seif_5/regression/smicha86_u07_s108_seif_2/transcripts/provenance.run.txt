@@ -1,0 +1,50 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_108_2 | Shulchan Arukh, Yoreh De'ah 108:2 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                 | c1           | c2                                                                                                                                                                                                                |
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered | ref_yd_108_2 | The prior aroma restriction concerns roasting, but if permitted and forbidden foods are cooked in separate pots in one oven, the permitted food is allowed even in a small closed oven with uncovered pot mouths. |
+| claim_yd_108_2_rema_permission_requires_slightly_open_oven         | ref_yd_108_2 | Rema limits the separate-pot cooking permission to an oven that is slightly open.                                                                                                                                 |
+| claim_yd_108_2_sealed_oven_forbidden                               | ref_yd_108_2 | Rema forbids the separate-pot case when the oven is sealed on all sides like Shabbat hot-food insulation.                                                                                                         |
+| claim_yd_108_2_some_stringent_bedieved_uncovered_pots              | ref_yd_108_2 | Some authorities forbid even bedieved when the permitted and forbidden foods are cooked uncovered in separate vessels.                                                                                            |
+| claim_yd_108_2_great_loss_lenient                                  | ref_yd_108_2 | In a great-loss case, one may rely on the lenient view for the separate-pot sealed or uncovered-vessel stringency.                                                                                                |
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------+--------------------------------------------------------------------+
+| c0                                         | c1                                                                 |
++--------------------------------------------+--------------------------------------------------------------------+
+| rule_yd_108_2_separate_pots_permission     | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
+| rule_yd_108_2_slightly_open_permission     | claim_yd_108_2_rema_permission_requires_slightly_open_oven         |
+| rule_yd_108_2_sealed_oven_forbidden        | claim_yd_108_2_sealed_oven_forbidden                               |
+| rule_yd_108_2_stringent_bedieved_uncovered | claim_yd_108_2_some_stringent_bedieved_uncovered_pots              |
+| rule_yd_108_2_great_loss_leniency          | claim_yd_108_2_great_loss_lenient                                  |
++--------------------------------------------+--------------------------------------------------------------------+
+__xlog_query_3
++------------------------------------------------------------+--------------------------------------------------------------------+
+| c0                                                         | c1                                                                 |
++------------------------------------------------------------+--------------------------------------------------------------------+
+| claim_yd_108_2_rema_permission_requires_slightly_open_oven | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
+| claim_yd_108_2_sealed_oven_forbidden                       | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
+| claim_yd_108_2_great_loss_lenient                          | claim_yd_108_2_sealed_oven_forbidden                               |
+| claim_yd_108_2_great_loss_lenient                          | claim_yd_108_2_some_stringent_bedieved_uncovered_pots              |
++------------------------------------------------------------+--------------------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+| c0                                                                 | c1                                   | c2                                          |
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+| claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered | claim_yd_108_2_sealed_oven_forbidden | rema_sealed_oven_limits_mechaber_permission |
+| claim_yd_108_2_some_stringent_bedieved_uncovered_pots              | claim_yd_108_2_great_loss_lenient    | great_loss_relies_on_lenient_view           |
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+
+[stderr]
+{"total_ms":1617,"strata":[{"stratum":0,"rules":95,"recursive":false,"iterations":1,"duration_ms":1487,"ops":[{"op":"union","calls":95,"duration_ms":1474},{"op":"project","calls":7,"duration_ms":0},{"op":"filter","calls":34,"duration_ms":0},{"op":"scan","calls":123,"duration_ms":8},{"op":"join","calls":28,"duration_ms":0}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":129,"ops":[{"op":"join","calls":10,"duration_ms":0},{"op":"union","calls":20,"duration_ms":0},{"op":"diff","calls":10,"duration_ms":123},{"op":"scan","calls":40,"duration_ms":2},{"op":"project","calls":20,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":18}
+Symbols: 41 interned (2794 bytes)

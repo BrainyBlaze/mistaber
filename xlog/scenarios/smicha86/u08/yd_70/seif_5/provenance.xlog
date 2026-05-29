@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_claim(symbol).
+private pred actual_support(symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_70_5_osrim_after_tzir_release).
+expected_claim(claim_yd_70_5_reabsorption_reason).
+expected_claim(claim_yd_70_5_matirim_even_several_days).
+expected_claim(claim_yd_70_5_lchatchila_follow_osrim).
+expected_claim(claim_yd_70_5_bedieved_permitted).
+
+expected_support(rule_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_osrim_after_tzir_release).
+expected_support(rule_yd_70_5_reabsorption_reason, claim_yd_70_5_reabsorption_reason).
+expected_support(rule_yd_70_5_matirim_even_several_days, claim_yd_70_5_matirim_even_several_days).
+expected_support(rule_yd_70_5_lchatchila_follow_osrim, claim_yd_70_5_lchatchila_follow_osrim).
+expected_support(rule_yd_70_5_bedieved_permitted, claim_yd_70_5_bedieved_permitted).
+
+expected_holds(yesh_osrim, yesh_osrim, claim_yd_70_5_osrim_after_tzir_release).
+expected_holds(yesh_osrim, yesh_osrim, claim_yd_70_5_reabsorption_reason).
+expected_holds(yesh_mekilin, yesh_mekilin, claim_yd_70_5_matirim_even_several_days).
+expected_holds(rema, rema, claim_yd_70_5_lchatchila_follow_osrim).
+expected_holds(rema, rema, claim_yd_70_5_bedieved_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_70_5, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+

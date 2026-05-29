@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_matirim_even_several_days, leaving_salted_meat_after_tzir_release_dispute).
+expected_conflict(claim_yd_70_5_osrim_after_tzir_release, claim_yd_70_5_bedieved_permitted, bedieved_limits_after_tzir_release_prohibition).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
+
