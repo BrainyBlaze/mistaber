@@ -1,0 +1,248 @@
+slice_id: smicha86_u06_s101_seif_9
+generated_at: '2026-05-29T15:52:37Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_6.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_7.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.xlog
+    - xlog/scenarios/smicha86/u06/yd_101/seif_8/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u06/yd_101/seif_8/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u06/yd_101/seif_8/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference, normalized claims, and rule support for YD 101:9."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_9/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source-reference predicate in ontology catalog."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical claim predicate used by previous YD 101 slices."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim predicate used by previous YD 101 slices."
+    top_k_atoms:
+      - atom: "source_claim(claim_yd_101_8_matching_fats_permit_other_chickens, ref_yd_101_8, Text)"
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.xlog
+        score: 0.95
+        reason: "Immediately prior slice uses the same source-to-rule provenance shape."
+    top_k_subgraphs:
+      - root_predicate: source_claim
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_8/explain/provenance.json
+        score: 0.95
+        reason: "Provenance scenario validates source_ref, source_claim, and supports_claim together."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber's head-neck identification rule under authority/world context."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.17
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 0.94
+        reason: "Canonical authority declaration."
+      - name: world
+        arity: 1
+        score: 0.94
+        reason: "Canonical accepted-authority context."
+      - name: holds_in
+        arity: 3
+        score: 0.94
+        reason: "Canonical claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(mechaber, mechaber, claim_yd_101_8_matching_fats_permit_other_chickens)"
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.xlog
+        score: 0.92
+        reason: "Same no-Rema Mechaber-only authority shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_8/explain/provenance.json
+        score: 0.9
+        reason: "Prior slice links Mechaber claims to normative outcomes."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_case_classification
+    intent: "Classify an unknown treifah sheep head, fitting to a neck, similar pieces, good alignment, and mismatches."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: item, legal_category
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_9/*.xlog
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 0.95
+        reason: "Canonical entity declaration for scenario cases."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Canonical case/category predicate used for all existing YD 101 scenario conditions."
+      - name: contains
+        arity: 2
+        score: 0.54
+        reason: "Not selected; the source requires classification of a case, not containment modeling."
+    top_k_atoms:
+      - atom: "legal_category(case_perforated_gizzard_fats_match, fats_match_completely)"
+        file: xlog/scenarios/smicha86/u06/yd_101/seif_8/positive.xlog
+        score: 0.86
+        reason: "Similar evidence-match condition represented as a category symbol."
+    top_k_subgraphs:
+      - root_predicate: legal_category
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_8/explain/positive.json
+        score: 0.86
+        reason: "Prior comparison-based permission uses legal_category inputs feeding normative_outcome."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_conditions
+    intent: "Record the unknown-source, head-fitting, piece-similarity, and alignment conditions."
+    proposed_name: rule_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.92
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.xlog
+    top_k_predicates:
+      - name: condition
+        arity: 2
+        score: 0.92
+        reason: "Canonical source-claim condition predicate."
+      - name: legal_category
+        arity: 2
+        score: 0.74
+        reason: "Used for scenario facts, not claim metadata."
+    top_k_atoms:
+      - atom: "condition(claim_yd_101_8_matching_fats_permit_other_chickens, fats_match_completely)"
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.xlog
+        score: 0.88
+        reason: "Prior slice records comparison-match prerequisites as conditions."
+    top_k_subgraphs:
+      - root_predicate: condition
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_8/explain/positive.json
+        score: 0.84
+        reason: "Condition symbols mirror scenario legal_category inputs for derived outcomes."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_normative_outcome
+    intent: "Emit source-backed identification and permission outcomes for the head-neck fit test."
+    proposed_name: permitted
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_9/*.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Canonical source-backed legal conclusion predicate."
+      - name: permitted
+        arity: 4
+        score: 0.71
+        reason: "Alias recorded in aliases.yaml; not used directly in new XLOG."
+    top_k_atoms:
+      - atom: "normative_outcome(mechaber, Case, other_chickens_permitted_by_matching_gizzard_fat, claim_yd_101_8_matching_fats_permit_other_chickens)"
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.xlog
+        score: 0.91
+        reason: "Same comparison-based permission conclusion shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_8/explain/positive.json
+        score: 0.9
+        reason: "Prior slice routes condition categories through a source-backed permission outcome."
+    rejected_aliases:
+      - alias: permitted
+        canonical: normative_outcome
+        reason: "Alias use is forbidden in new XLOG; permission is encoded as an outcome symbol under normative_outcome/4."
+    review_required: false
+    review_note: ""
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: forbidden_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_ref
+    arity: 1
+    scope: scenario_local
+  - name: actual_ref
+    arity: 1
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+  - name: actual_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; head-neck fitting, similarity, alignment, and mismatch distinctions are legal_category symbols."
+  - "The seif has no Rema gloss; all normative outcomes are encoded in the Mechaber world."
+gate:
+  public_predicate_grounding_coverage: "12/12"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

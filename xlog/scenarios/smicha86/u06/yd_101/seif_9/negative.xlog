@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_9.
+
+item(case_known_source_head).
+legal_category(case_known_source_head, treifah_sheep_head_found).
+legal_category(case_known_source_head, known_source_sheep).
+legal_category(case_known_source_head, other_sheep_present).
+
+item(case_alignment_without_treifah_head).
+legal_category(case_alignment_without_treifah_head, other_sheep_present).
+legal_category(case_alignment_without_treifah_head, head_fitted_to_neck).
+legal_category(case_alignment_without_treifah_head, head_neck_pieces_similar).
+legal_category(case_alignment_without_treifah_head, head_neck_aligned_well).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- actual_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

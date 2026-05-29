@@ -1,0 +1,54 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_101_9, "Shulchan Arukh, Yoreh De'ah 101:9").
+
+source_claim(claim_yd_101_9_unknown_treifah_head_requires_fitting, ref_yd_101_9, "When a treifah sheep head is found and its source animal is unknown, Mechaber requires fitting the head to the neck of one sheep as the identifying test.").
+source_claim(claim_yd_101_9_matching_head_neck_permits_others, ref_yd_101_9, "When the fitted head and neck pieces are similar and align well, Mechaber permits relying on that proof to permit the other sheep.").
+
+supports_claim(rule_yd_101_9_fit_treifah_head_to_neck, claim_yd_101_9_unknown_treifah_head_requires_fitting).
+supports_claim(rule_yd_101_9_matching_head_neck_permits_others, claim_yd_101_9_matching_head_neck_permits_others).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_101_9_unknown_treifah_head_requires_fitting).
+holds_in(mechaber, mechaber, claim_yd_101_9_matching_head_neck_permits_others).
+
+condition(claim_yd_101_9_unknown_treifah_head_requires_fitting, treifah_sheep_head_found).
+condition(claim_yd_101_9_unknown_treifah_head_requires_fitting, unknown_source_sheep).
+condition(claim_yd_101_9_matching_head_neck_permits_others, treifah_sheep_head_found).
+condition(claim_yd_101_9_matching_head_neck_permits_others, unknown_source_sheep).
+condition(claim_yd_101_9_matching_head_neck_permits_others, other_sheep_present).
+condition(claim_yd_101_9_matching_head_neck_permits_others, head_fitted_to_neck).
+condition(claim_yd_101_9_matching_head_neck_permits_others, head_neck_pieces_similar).
+condition(claim_yd_101_9_matching_head_neck_permits_others, head_neck_aligned_well).
+
+normative_outcome(mechaber, Case, fit_treifah_head_to_neck, claim_yd_101_9_unknown_treifah_head_requires_fitting) :-
+  legal_category(Case, treifah_sheep_head_found),
+  legal_category(Case, unknown_source_sheep).
+
+normative_outcome(mechaber, Case, other_sheep_permitted_by_matching_head_neck, claim_yd_101_9_matching_head_neck_permits_others) :-
+  legal_category(Case, treifah_sheep_head_found),
+  legal_category(Case, unknown_source_sheep),
+  legal_category(Case, other_sheep_present),
+  legal_category(Case, head_fitted_to_neck),
+  legal_category(Case, head_neck_pieces_similar),
+  legal_category(Case, head_neck_aligned_well).
