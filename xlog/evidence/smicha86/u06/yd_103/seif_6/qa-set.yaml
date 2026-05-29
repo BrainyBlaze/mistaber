@@ -1,0 +1,41 @@
+slice_id: smicha86_u06_s103_seif_6
+generated_at: '2026-05-29T17:09:01+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_6/positive.xlog
+    purpose: "Pepper or sharp spiced food in a non-bat-yoma forbidden pot produces the source's forbidden outcome."
+    source_claims:
+      - claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids
+    expected_outputs:
+      - "yesh_mi_sheomer case_pepper_non_bat_yoma_issur_pot food_forbidden_due_sharpness_improves_absorbed_taste"
+      - "yesh_mi_sheomer case_sharp_spice_non_bat_yoma_issur_pot food_forbidden_due_sharpness_improves_absorbed_taste"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_6/negative.xlog
+    purpose: "No YD 103:6 outcome fires when the case lacks pot absorption, non-bat-yoma status, or sharpness-improves-taste rationale."
+    source_claims:
+      - claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_6/boundary.xlog
+    purpose: "Separates sharp food in a non-bat-yoma forbidden pot from ordinary food and from bat-yoma cases outside this seif's condition set."
+    source_claims:
+      - claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids
+    expected_outputs:
+      - "yesh_mi_sheomer case_pepper_non_bat_yoma_issur_pot food_forbidden_due_sharpness_improves_absorbed_taste"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_6/conflict.xlog
+    purpose: "Confirms the source's anonymous opinion outcome without adding an internal conflict fact."
+    source_claims:
+      - claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids
+    expected_outputs:
+      - "yesh_mi_sheomer case_pepper_non_bat_yoma_issur_pot food_forbidden_due_sharpness_improves_absorbed_taste"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_6/provenance.xlog
+    purpose: "Claim and support facts trace to the Sefaria-backed source reference, and no conflict fact is introduced."
+    source_claims:
+      - claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids
+    expected_outputs:
+      - "source_ref ref_yd_103_6"
+      - "source_claim/supports_claim fact"
+      - "no conflict facts"
