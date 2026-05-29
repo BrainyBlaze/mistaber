@@ -1,0 +1,56 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.
+
+item(case_fat_piece_hot_pot_sixty).
+legal_category(case_fat_piece_hot_pot_sixty, piece_with_forbidden_fat).
+legal_category(case_fat_piece_hot_pot_sixty, cooked_in_pot).
+legal_category(case_fat_piece_hot_pot_sixty, pot_has_sixty_against_forbidden_fat).
+legal_category(case_fat_piece_hot_pot_sixty, forbidden_piece_still_inside).
+legal_category(case_fat_piece_hot_pot_sixty, hot_pot).
+
+item(case_fat_piece_hot_no_sixty).
+legal_category(case_fat_piece_hot_no_sixty, piece_with_forbidden_fat).
+legal_category(case_fat_piece_hot_no_sixty, cooked_in_pot).
+legal_category(case_fat_piece_hot_no_sixty, forbidden_piece_still_inside).
+legal_category(case_fat_piece_hot_no_sixty, hot_pot).
+
+item(case_fat_piece_cooling_remedy).
+legal_category(case_fat_piece_cooling_remedy, piece_with_forbidden_fat).
+legal_category(case_fat_piece_cooling_remedy, cooked_in_pot).
+legal_category(case_fat_piece_cooling_remedy, pot_has_sixty_against_forbidden_fat).
+legal_category(case_fat_piece_cooling_remedy, forbidden_piece_still_inside).
+legal_category(case_fat_piece_cooling_remedy, left_in_place_until_cool).
+legal_category(case_fat_piece_cooling_remedy, not_touched_until_cool).
+
+item(case_rema_chann_remove_piece).
+legal_category(case_rema_chann_remove_piece, piece_with_forbidden_fat).
+legal_category(case_rema_chann_remove_piece, cooked_in_pot).
+legal_category(case_rema_chann_remove_piece, chaticha_naasis_neveila_custom).
+legal_category(case_rema_chann_remove_piece, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_chann_remove_piece, forbidden_piece_identified).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fat_piece_hot_pot_sixty, do_not_remove_pot_contents_while_forbidden_piece_inside, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+expected_normative(mechaber, case_fat_piece_hot_pot_sixty, do_not_remove_forbidden_piece_before_cooling, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+expected_normative(mechaber, case_fat_piece_cooling_remedy, leave_pot_until_cool_remedy, claim_yd_106_2_leave_pot_until_cool_remedy).
+expected_normative(rema, case_rema_chann_remove_piece, remove_forbidden_piece_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+expected_normative(rema, case_rema_chann_remove_piece, rest_permitted_after_forbidden_piece_removed_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,71 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_106_2).
+expected_claim(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+expected_claim(claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+expected_claim(claim_yd_106_2_leave_pot_until_cool_remedy).
+expected_claim(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+
+expected_support(rule_yd_106_2_no_remove_pot_contents_while_piece_inside, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+expected_support(rule_yd_106_2_no_remove_forbidden_piece_before_cooling, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+expected_support(rule_yd_106_2_leave_pot_until_cool_remedy, claim_yd_106_2_leave_pot_until_cool_remedy).
+expected_support(rule_yd_106_2_rema_remove_forbidden_piece, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+expected_support(rule_yd_106_2_rema_rest_permitted_after_piece_removed, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+expected_conflict(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, rema_chann_custom_limits_mechaber_no_first_removal).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

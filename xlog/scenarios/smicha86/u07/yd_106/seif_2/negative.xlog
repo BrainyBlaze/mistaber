@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.
+
+item(case_fat_piece_hot_no_sixty).
+legal_category(case_fat_piece_hot_no_sixty, piece_with_forbidden_fat).
+legal_category(case_fat_piece_hot_no_sixty, cooked_in_pot).
+legal_category(case_fat_piece_hot_no_sixty, forbidden_piece_still_inside).
+legal_category(case_fat_piece_hot_no_sixty, hot_pot).
+
+item(case_sixty_without_forbidden_fat_piece).
+legal_category(case_sixty_without_forbidden_fat_piece, cooked_in_pot).
+legal_category(case_sixty_without_forbidden_fat_piece, pot_has_sixty_against_forbidden_fat).
+legal_category(case_sixty_without_forbidden_fat_piece, forbidden_piece_still_inside).
+legal_category(case_sixty_without_forbidden_fat_piece, hot_pot).
+
+item(case_cooling_without_not_touched).
+legal_category(case_cooling_without_not_touched, piece_with_forbidden_fat).
+legal_category(case_cooling_without_not_touched, cooked_in_pot).
+legal_category(case_cooling_without_not_touched, pot_has_sixty_against_forbidden_fat).
+legal_category(case_cooling_without_not_touched, forbidden_piece_still_inside).
+legal_category(case_cooling_without_not_touched, left_in_place_until_cool).
+
+item(case_rema_without_chann).
+legal_category(case_rema_without_chann, piece_with_forbidden_fat).
+legal_category(case_rema_without_chann, cooked_in_pot).
+legal_category(case_rema_without_chann, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_without_chann, forbidden_piece_identified).
+
+item(case_rema_chann_without_sixty).
+legal_category(case_rema_chann_without_sixty, piece_with_forbidden_fat).
+legal_category(case_rema_chann_without_sixty, cooked_in_pot).
+legal_category(case_rema_chann_without_sixty, chaticha_naasis_neveila_custom).
+legal_category(case_rema_chann_without_sixty, forbidden_piece_identified).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
