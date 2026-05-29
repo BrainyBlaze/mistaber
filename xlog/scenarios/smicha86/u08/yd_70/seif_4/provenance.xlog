@@ -1,0 +1,81 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_claim(claim_yd_70_4_both_lean_klipah_limit).
+expected_claim(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_claim(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+expected_claim(claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+expected_claim(claim_yd_70_4_rema_refer_to_yd_105_practice).
+
+expected_support(rule_yd_70_4_both_lean_klipah_only, claim_yd_70_4_both_lean_klipah_limit).
+expected_support(rule_yd_70_4_one_fatty_lower_issur_spreads, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_support(rule_yd_70_4_one_fatty_lower_issur_prohibited_entirely, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_support(rule_yd_70_4_lean_issur_fatty_heter_spreads, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+expected_support(rule_yd_70_4_tataah_gavar_lower_dominates, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+expected_support(rule_yd_70_4_rema_yd105_practice_pointer, claim_yd_70_4_rema_refer_to_yd_105_practice).
+
+expected_holds(mechaber, mechaber, claim_yd_70_4_both_lean_klipah_limit).
+expected_holds(mechaber, mechaber, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_holds(mechaber, mechaber, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+expected_holds(mechaber, mechaber, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+expected_holds(rema, rema, claim_yd_70_4_rema_refer_to_yd_105_practice).
+
+expected_condition(claim_yd_70_4_both_lean_klipah_limit, both_pieces_lean).
+expected_condition(claim_yd_70_4_both_lean_klipah_limit, issur_salted).
+expected_condition(claim_yd_70_4_both_lean_klipah_limit, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, one_piece_fatty).
+expected_condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, issur_salted).
+expected_condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, issur_lower).
+expected_condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, lean_issur).
+expected_condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, fatty_heter).
+expected_condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, issur_lower).
+expected_condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, tataah_gavar).
+expected_condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, issur_lower).
+expected_condition(claim_yd_70_4_rema_refer_to_yd_105_practice, references_yd_105_custom_practice).
+
+expected_exception(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+expected_exception(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_70_4, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Claim, PriorClaim) :-
+  expected_exception(Claim, PriorClaim),
+  not exception_to(Claim, PriorClaim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Claim, PriorClaim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Claim, PriorClaim).

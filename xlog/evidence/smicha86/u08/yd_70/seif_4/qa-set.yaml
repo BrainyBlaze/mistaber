@@ -1,0 +1,27 @@
+slice_id: smicha86_u08_s70_seif_4
+validation_model: real_xlog_scenarios_only
+review_only: true
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_4/positive.xlog
+    expected_output_rows: 8
+    purpose: "Applies YD 70:4 lean-boundary, fatty lower-treifah spread, lean-treifah/fatty-kosher spread, and tataah-gavar outcomes to real salting-contact cases."
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_4/negative.xlog
+    expected_output_rows: 0
+    purpose: "Confirms fatty cases without lower salted treifah, missing contact, or missing salting facts do not trigger YD 70:4 outcomes."
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_4/boundary.xlog
+    expected_output_rows: 4
+    purpose: "Separates both-lean klipah-only cases from fatty lower-treifah whole-piece spread and from fatty upper-treifah non-trigger cases."
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_4/conflict.xlog
+    expected_output_rows: review_only
+    purpose: "Verifies the fatty lower-treifah spread rules are represented as boundaries on the both-lean klipah limit rather than as separate file or string checks."
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_4/provenance.xlog
+    expected_output_rows: review_only
+    purpose: "Shows source ref, claims, support links, authority worlds, conditions, exception boundaries, and YD 105 practice-pointer provenance."
+notes:
+  - "Expected answers are enforced by scenario-local XLOG constraints, not by transcript, filename, or string checks."
+  - "Output rows are recorded for human review and validator evidence only."

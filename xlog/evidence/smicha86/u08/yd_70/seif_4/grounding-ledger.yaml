@@ -1,0 +1,153 @@
+slice_id: smicha86_u08_s70_seif_4
+generated_at: '2026-05-28T23:35:06Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u08/yd_70/seif_3/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_5/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u08/yd_70/seif_3/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_5/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized legal claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical support-link predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber's rule and Rema's YD 105 practice pointer."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Canonical authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Canonical reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Canonical authority-world claim acceptance predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent lean/fatty salting contact, lower salted treifah, tataah gavar, and whole-piece prohibition outcomes."
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Canonical case item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Canonical category tagging predicate for cases and contexts."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Canonical claim-condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Canonical legal outcome predicate."
+    reused_atom_examples:
+      - atom: "legal_category(Case, fatty_issur)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.xlog
+        score: 0.99
+        reason: "YD 105:11 models fatty issur in a salting-transfer case."
+      - atom: "legal_category(Case, fatty_permitted_piece)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.xlog
+        score: 0.98
+        reason: "YD 105:5 models spread from lean issur into fatty heter."
+      - atom: "normative_outcome(mechaber, Case, lower_dominates, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.xlog
+        score: 0.99
+        reason: "YD 105:11 already uses lower_dominates for tataah-gavar salting position."
+      - atom: "normative_outcome(mechaber, Case, prohibited_entirely, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.xlog
+        score: 0.98
+        reason: "YD 105:5 uses prohibited_entirely for whole-piece spread."
+    rejected_aliases:
+      - alias: forbids_whole_piece/3
+        reason: "Represent as normative_outcome symbols instead of a new public predicate."
+      - alias: tataah_gavar/2
+        reason: "Represent as condition plus lower_dominates outcome instead of a new public predicate."
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/boundary.xlog
+    review_required: false
+  - intent_id: exception_boundary
+    intent: "Represent fatty lower-treifah spread as a boundary on the both-lean klipah limit."
+    selected_canonical:
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception/boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_4/provenance.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

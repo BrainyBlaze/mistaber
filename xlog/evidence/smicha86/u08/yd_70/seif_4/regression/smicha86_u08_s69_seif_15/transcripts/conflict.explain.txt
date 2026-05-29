@@ -1,0 +1,141 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_15/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 23,
+    "cache_hits": 0,
+    "cache_misses": 23
+  },
+  "ast": {
+    "rules": 8,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:d74746100ac83955",
+      "head": "expected_exception(claim_yd_69_15_rema_custom_forbids_even_roast, claim_yd_69_15_blood_stained_soaked_day_roast_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "d74746100ac83955",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:d97109a2ac98ddda",
+      "head": "expected_conflict(claim_yd_69_15_blood_stained_soaked_day_roast_only, claim_yd_69_15_rema_custom_forbids_even_roast, roasting_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "d97109a2ac98ddda",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:9c299c08c3085cb7",
+      "head": "actual_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "9c299c08c3085cb7",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:f7158856b6a7f175",
+      "head": "actual_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "f7158856b6a7f175",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:b058c170c54dfa66",
+      "head": "missing_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "b058c170c54dfa66",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:1aa1595902c739ae",
+      "head": "missing_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "1aa1595902c739ae",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:a3b353f7ebca0f0d",
+      "head": "unexpected_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "a3b353f7ebca0f0d",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:f20583ab290c694f",
+      "head": "unexpected_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "f20583ab290c694f",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

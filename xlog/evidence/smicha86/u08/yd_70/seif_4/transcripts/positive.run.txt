@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_4/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------------------+--------------------------------------+----------------------------------------------------------+
+| computed_0 | c0                                            | computed_2                           | computed_3                                               |
++------------+-----------------------------------------------+--------------------------------------+----------------------------------------------------------+
+| mechaber   | case_both_lean_lower_treifah_touching         | klipah_required_due_treifah_tzir     | claim_yd_70_4_both_lean_klipah_limit                     |
+| mechaber   | case_fatty_treifah_lower_touching             | issur_spreads_through_entire_piece   | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_fatty_treifah_lower_touching             | prohibited_entirely                  | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_fatty_treifah_lower_touching             | lower_dominates                      | claim_yd_70_4_lower_salted_treifah_tataah_gavar          |
+| mechaber   | case_lean_treifah_lower_fatty_kosher_touching | issur_spreads_through_entire_piece   | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_lean_treifah_lower_fatty_kosher_touching | prohibited_entirely                  | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_lean_treifah_lower_fatty_kosher_touching | lower_dominates                      | claim_yd_70_4_lower_salted_treifah_tataah_gavar          |
+| mechaber   | case_lean_treifah_lower_fatty_kosher_touching | issur_spreads_even_when_treifah_lean | claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      |
++------------+-----------------------------------------------+--------------------------------------+----------------------------------------------------------+
+
+[stderr]
+{"total_ms":1944,"strata":[{"stratum":0,"rules":74,"recursive":false,"iterations":1,"duration_ms":1876,"ops":[{"op":"project","calls":5,"duration_ms":1},{"op":"union","calls":74,"duration_ms":1852},{"op":"filter","calls":20,"duration_ms":6},{"op":"scan","calls":89,"duration_ms":9},{"op":"join","calls":15,"duration_ms":4}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":68,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":66},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 38 interned (2500 bytes)

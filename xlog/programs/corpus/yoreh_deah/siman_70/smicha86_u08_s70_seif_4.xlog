@@ -1,0 +1,105 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_70_4, "Shulchan Arukh, Yoreh De'ah 70:4").
+
+source_claim(claim_yd_70_4_both_lean_klipah_limit, ref_yd_70_4, "Mechaber limits the previous klipah-only salting-contact rule to cases where both pieces are lean.").
+source_claim(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, ref_yd_70_4, "Mechaber rules that a fatty-relevant contact case is prohibited throughout when the salted treifah is below.").
+source_claim(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, ref_yd_70_4, "Mechaber treats a lean forbidden piece with a fatty permitted piece as a whole-piece spread case when the salted treifah is below.").
+source_claim(claim_yd_70_4_lower_salted_treifah_tataah_gavar, ref_yd_70_4, "The lower salted treifah condition is grounded in tataah gavar.").
+source_claim(claim_yd_70_4_rema_refer_to_yd_105_practice, ref_yd_70_4, "Rema records Yoreh Deah 105 as the practice reference for this fatty salting case.").
+
+supports_claim(rule_yd_70_4_both_lean_klipah_only, claim_yd_70_4_both_lean_klipah_limit).
+supports_claim(rule_yd_70_4_one_fatty_lower_issur_spreads, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+supports_claim(rule_yd_70_4_one_fatty_lower_issur_prohibited_entirely, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+supports_claim(rule_yd_70_4_lean_issur_fatty_heter_spreads, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+supports_claim(rule_yd_70_4_tataah_gavar_lower_dominates, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+supports_claim(rule_yd_70_4_rema_yd105_practice_pointer, claim_yd_70_4_rema_refer_to_yd_105_practice).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_4_both_lean_klipah_limit).
+holds_in(mechaber, mechaber, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+holds_in(mechaber, mechaber, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+holds_in(mechaber, mechaber, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+holds_in(rema, rema, claim_yd_70_4_rema_refer_to_yd_105_practice).
+
+condition(claim_yd_70_4_both_lean_klipah_limit, both_pieces_lean).
+condition(claim_yd_70_4_both_lean_klipah_limit, issur_salted).
+condition(claim_yd_70_4_both_lean_klipah_limit, contact_between_issur_and_heter).
+condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, one_piece_fatty).
+condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, issur_salted).
+condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, issur_lower).
+condition(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, contact_between_issur_and_heter).
+condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, lean_issur).
+condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, fatty_heter).
+condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, issur_salted).
+condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, issur_lower).
+condition(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, contact_between_issur_and_heter).
+condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, tataah_gavar).
+condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, one_piece_fatty).
+condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, issur_salted).
+condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, issur_lower).
+condition(claim_yd_70_4_lower_salted_treifah_tataah_gavar, contact_between_issur_and_heter).
+condition(claim_yd_70_4_rema_refer_to_yd_105_practice, references_yd_105_custom_practice).
+
+exception_to(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+exception_to(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+
+normative_outcome(mechaber, Case, klipah_required_due_treifah_tzir, claim_yd_70_4_both_lean_klipah_limit) :-
+  legal_category(Case, both_pieces_lean),
+  legal_category(Case, issur_salted),
+  legal_category(Case, contact_between_issur_and_heter).
+
+normative_outcome(mechaber, Case, issur_spreads_through_entire_piece, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all) :-
+  legal_category(Case, one_piece_fatty),
+  legal_category(Case, issur_salted),
+  legal_category(Case, issur_lower),
+  legal_category(Case, contact_between_issur_and_heter).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all) :-
+  legal_category(Case, one_piece_fatty),
+  legal_category(Case, issur_salted),
+  legal_category(Case, issur_lower),
+  legal_category(Case, contact_between_issur_and_heter).
+
+normative_outcome(mechaber, Case, issur_spreads_even_when_treifah_lean, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all) :-
+  legal_category(Case, lean_issur),
+  legal_category(Case, fatty_heter),
+  legal_category(Case, issur_salted),
+  legal_category(Case, issur_lower),
+  legal_category(Case, contact_between_issur_and_heter).
+
+normative_outcome(mechaber, Case, lower_dominates, claim_yd_70_4_lower_salted_treifah_tataah_gavar) :-
+  legal_category(Case, one_piece_fatty),
+  legal_category(Case, issur_salted),
+  legal_category(Case, issur_lower),
+  legal_category(Case, contact_between_issur_and_heter).

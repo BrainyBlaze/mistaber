@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+expected_exception(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, claim_yd_70_4_both_lean_klipah_limit).
+
+actual_exception(Claim, PriorClaim) :-
+  exception_to(Claim, PriorClaim).
+
+missing_exception(Claim, PriorClaim) :-
+  expected_exception(Claim, PriorClaim),
+  not actual_exception(Claim, PriorClaim).
+
+unexpected_exception(Claim, PriorClaim) :-
+  actual_exception(Claim, PriorClaim),
+  not expected_exception(Claim, PriorClaim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+:- missing_exception(Claim, PriorClaim).
+:- unexpected_exception(Claim, PriorClaim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- exception_to(Claim, PriorClaim).
+?- conflict(ClaimA, ClaimB, Topic).

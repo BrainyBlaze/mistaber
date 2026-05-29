@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.
+
+item(case_both_lean_lower_treifah_touching).
+legal_category(case_both_lean_lower_treifah_touching, issur_salted).
+legal_category(case_both_lean_lower_treifah_touching, contact_between_issur_and_heter).
+legal_category(case_both_lean_lower_treifah_touching, both_pieces_lean).
+legal_category(case_both_lean_lower_treifah_touching, issur_lower).
+
+item(case_fatty_treifah_lower_touching).
+legal_category(case_fatty_treifah_lower_touching, issur_salted).
+legal_category(case_fatty_treifah_lower_touching, contact_between_issur_and_heter).
+legal_category(case_fatty_treifah_lower_touching, one_piece_fatty).
+legal_category(case_fatty_treifah_lower_touching, fatty_issur).
+legal_category(case_fatty_treifah_lower_touching, issur_lower).
+
+item(case_lean_treifah_lower_fatty_kosher_touching).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, issur_salted).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, contact_between_issur_and_heter).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, one_piece_fatty).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, lean_issur).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, fatty_heter).
+legal_category(case_lean_treifah_lower_fatty_kosher_touching, issur_lower).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_both_lean_lower_treifah_touching, klipah_required_due_treifah_tzir, claim_yd_70_4_both_lean_klipah_limit).
+expected_normative(mechaber, case_fatty_treifah_lower_touching, issur_spreads_through_entire_piece, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_normative(mechaber, case_fatty_treifah_lower_touching, prohibited_entirely, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_normative(mechaber, case_fatty_treifah_lower_touching, lower_dominates, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+expected_normative(mechaber, case_lean_treifah_lower_fatty_kosher_touching, issur_spreads_through_entire_piece, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_normative(mechaber, case_lean_treifah_lower_fatty_kosher_touching, prohibited_entirely, claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all).
+expected_normative(mechaber, case_lean_treifah_lower_fatty_kosher_touching, issur_spreads_even_when_treifah_lean, claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all).
+expected_normative(mechaber, case_lean_treifah_lower_fatty_kosher_touching, lower_dominates, claim_yd_70_4_lower_salted_treifah_tataah_gavar).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

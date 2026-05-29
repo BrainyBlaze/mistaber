@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_19/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+| computed_0   | c0                                       | computed_2                                                 | computed_3                                                      |
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+| mechaber     | case_salted_washed_meat_nonboiling_water | nonboiling_water_placement_permitted_after_salting_washing | claim_yd_69_19_nonboiling_water_permitted_after_salting_washing |
+| some_opinion | case_salted_washed_meat_nonboiling_water | boiling_water_required_for_post_salting_soak               | claim_yd_69_19_some_require_boiling_water                       |
+| rema         | case_salted_washed_meat_nonboiling_water | custom_follows_nonboiling_water_permission                 | claim_yd_69_19_rema_custom_first_opinion                        |
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1066,"strata":[{"stratum":0,"rules":42,"recursive":false,"iterations":1,"duration_ms":991,"ops":[{"op":"scan","calls":53,"duration_ms":6},{"op":"project","calls":3,"duration_ms":0},{"op":"union","calls":42,"duration_ms":975},{"op":"join","calls":11,"duration_ms":3},{"op":"filter","calls":14,"duration_ms":4}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":74,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":72}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 25 interned (1590 bytes)
