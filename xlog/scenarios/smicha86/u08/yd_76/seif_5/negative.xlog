@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+item(case_loaf_red_before_edible_roast).
+food(case_loaf_red_before_edible_roast).
+legal_category(case_loaf_red_before_edible_roast, loaf).
+legal_category(case_loaf_red_before_edible_roast, cut_under_unsalted_roast).
+legal_category(case_loaf_red_before_edible_roast, unsalted_meat).
+legal_category(case_loaf_red_before_edible_roast, roasted_by_fire).
+legal_category(case_loaf_red_before_edible_roast, under_roasted).
+legal_category(case_loaf_red_before_edible_roast, red_appearance).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

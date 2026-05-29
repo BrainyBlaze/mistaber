@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_support(rule_yd_76_5_loaf_permitted_when_edible, claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most).
+expected_support(rule_yd_76_5_red_appearance_not_forbid, claim_yd_76_5_red_appearance_does_not_forbid_loaf).
+expected_support(rule_yd_76_5_half_roasted_threshold, claim_yd_76_5_rema_half_roasted_counts_as_edible_to_most).
+expected_support(rule_yd_76_5_half_roasted_loaf_permitted, claim_yd_76_5_rema_half_roasted_counts_as_edible_to_most).
+expected_support(rule_yd_76_5_meat_juice_permitted, claim_yd_76_5_rema_meat_juice_without_loaf_permitted).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_support(Rule, Claim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

@@ -1,0 +1,18 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_5_red_appearance_does_not_forbid_loaf, claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most, red_appearance_overridden_by_edible_roast_threshold).
+
+actual_conflict(ClaimA, ClaimB, Kind) :-
+  conflict(ClaimA, ClaimB, Kind).
+
+missing_conflict(ClaimA, ClaimB, Kind) :-
+  expected_conflict(ClaimA, ClaimB, Kind),
+  not actual_conflict(ClaimA, ClaimB, Kind).
+
+:- missing_conflict(ClaimA, ClaimB, Kind).
+
+?- conflict(ClaimA, ClaimB, Kind).

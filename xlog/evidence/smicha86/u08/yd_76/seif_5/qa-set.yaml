@@ -1,0 +1,36 @@
+slice_id: smicha86_u08_s76_seif_5
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/positive.xlog
+    expected_output_rows: 3
+    expectations:
+      - "A loaf with red appearance from unsalted roast is permitted once the roast is edible to most people."
+      - "Red appearance does not itself forbid the loaf after the edible-to-most threshold."
+      - "Rema permits meat juice from the unsalted roast even without a loaf."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "A red loaf under an under-roasted unsalted roast does not trigger the seif 5 permission."
+      - "The edible-to-most or half-roasted threshold is required for the permission scenarios."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/boundary.xlog
+    expected_output_rows: 2
+    expectations:
+      - "Rema identifies half-roasted as the edible-to-most threshold."
+      - "A half-roasted unsalted roast over a red loaf is permitted according to that threshold."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/conflict.xlog
+    expected_output_rows: 2
+    expectations:
+      - "The red appearance boundary is recorded as a source tension resolved by the edible-roast threshold."
+      - "The displayed conflict row links the redness-boundary claim to the loaf-permission claim."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/provenance.xlog
+    expected_output_rows: 15
+    expectations:
+      - "One source ref is present under ref_yd_76_5."
+      - "Four source claims are present under the source ref."
+      - "Five supports_claim links connect encoded rules to source claims."
+      - "Four holds_in facts connect authority worlds to source claims."

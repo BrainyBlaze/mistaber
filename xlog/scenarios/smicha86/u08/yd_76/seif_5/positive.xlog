@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+item(case_loaf_red_after_edible_roast).
+food(case_loaf_red_after_edible_roast).
+legal_category(case_loaf_red_after_edible_roast, loaf).
+legal_category(case_loaf_red_after_edible_roast, cut_under_unsalted_roast).
+legal_category(case_loaf_red_after_edible_roast, unsalted_meat).
+legal_category(case_loaf_red_after_edible_roast, roasted_by_fire).
+legal_category(case_loaf_red_after_edible_roast, edible_to_most_people).
+legal_category(case_loaf_red_after_edible_roast, red_appearance).
+
+item(case_meat_juice_without_loaf).
+food(case_meat_juice_without_loaf).
+legal_category(case_meat_juice_without_loaf, meat_juice).
+legal_category(case_meat_juice_without_loaf, from_unsalted_roast).
+legal_category(case_meat_juice_without_loaf, no_loaf_present).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_loaf_red_after_edible_roast, loaf_permitted_despite_redness, claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most).
+expected_normative(mechaber, case_loaf_red_after_edible_roast, red_appearance_does_not_forbid_loaf, claim_yd_76_5_red_appearance_does_not_forbid_loaf).
+expected_normative(rema, case_meat_juice_without_loaf, meat_juice_permitted_without_loaf, claim_yd_76_5_rema_meat_juice_without_loaf_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

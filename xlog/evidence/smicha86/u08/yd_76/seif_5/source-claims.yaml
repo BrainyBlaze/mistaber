@@ -1,0 +1,38 @@
+slice_id: smicha86_u08_s76_seif_5
+generated_at: '2026-05-29T14:39:00Z'
+source_refs:
+  - ref_id: ref_yd_76_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 76:5"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_76/seif_5/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_76/seif_5/sources/seif-translations.json
+claims:
+  - id: claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most
+    source_ref: ref_yd_76_5
+    source_span: "Roasted meat that was not first salted, and was cut over a loaf of bread, does not cause the bread to become forbidden as long as the meat was roasted to the point of being edible to most people."
+    summary: "A loaf on which unsalted roasted meat was cut remains permitted when the roast has reached the edible-to-most-people threshold."
+    role: loaf_permission_after_unsalted_roast_reaches_edible_threshold
+    needs_domain_escalation: false
+  - id: claim_yd_76_5_red_appearance_does_not_forbid_loaf
+    source_ref: ref_yd_76_5
+    source_span: "Even if it appears red, the loaf is permissible if the meat is already fit for consumption according to most people."
+    summary: "Red appearance on the loaf does not itself forbid the loaf once the roast is edible to most people."
+    role: red_appearance_boundary_for_loaf_permission
+    needs_domain_escalation: false
+  - id: claim_yd_76_5_rema_half_roasted_counts_as_edible_to_most
+    source_ref: ref_yd_76_5
+    source_span: "Gloss: That is, if it is already half-cooked."
+    summary: "Rema explains the edible-to-most-people threshold as half-roasted."
+    role: rema_half_roasted_threshold_definition
+    needs_domain_escalation: false
+  - id: claim_yd_76_5_rema_meat_juice_without_loaf_permitted
+    source_ref: ref_yd_76_5
+    source_span: "Similarly, the mere juice of the meat is permissible."
+    summary: "Rema extends the permission to the meat juice itself even without a loaf."
+    role: rema_meat_juice_permission_boundary
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice reuses canonical source_ref, source_claim, supports_claim, authority, world, holds_in, legal_category, condition, exception_to, conflict, and normative_outcome predicates."
+  - "Roast status, salting status, loaf/bread status, redness, edible-to-most threshold, half-roasting, and meat juice are represented as legal_category atoms on scenario cases."
+  - "Permission is represented as normative_outcome outcome symbols, not as a new public permitted predicate."
+  - "No new public predicates are introduced."

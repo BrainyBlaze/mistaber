@@ -1,0 +1,232 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_76/seif_5/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 27,
+    "cache_hits": 0,
+    "cache_misses": 27
+  },
+  "ast": {
+    "rules": 19,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 11
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:0e8ea0e77f19719d",
+      "head": "item(case_loaf_red_after_edible_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "0e8ea0e77f19719d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:690ef7f2fa74040a",
+      "head": "food(case_loaf_red_after_edible_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "690ef7f2fa74040a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:118a51555f6b6c62",
+      "head": "legal_category(case_loaf_red_after_edible_roast, loaf)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "118a51555f6b6c62",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:c217af2559b8259a",
+      "head": "legal_category(case_loaf_red_after_edible_roast, cut_under_unsalted_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "c217af2559b8259a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:1c7a9c6cf6f4b39a",
+      "head": "legal_category(case_loaf_red_after_edible_roast, unsalted_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "1c7a9c6cf6f4b39a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:38b36119ec9a4191",
+      "head": "legal_category(case_loaf_red_after_edible_roast, roasted_by_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "38b36119ec9a4191",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:7bbb1e1b2a355683",
+      "head": "legal_category(case_loaf_red_after_edible_roast, edible_to_most_people)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "7bbb1e1b2a355683",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:2bb8603637f0fb62",
+      "head": "legal_category(case_loaf_red_after_edible_roast, red_appearance)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "2bb8603637f0fb62",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:b981551fd54bc472",
+      "head": "item(case_meat_juice_without_loaf)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "b981551fd54bc472",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:09401c3b208dea35",
+      "head": "food(case_meat_juice_without_loaf)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "09401c3b208dea35",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:be995924bb5a4663",
+      "head": "legal_category(case_meat_juice_without_loaf, meat_juice)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "be995924bb5a4663",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:d739ab7be53621f0",
+      "head": "legal_category(case_meat_juice_without_loaf, from_unsalted_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "d739ab7be53621f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:5fb3db22532b73a5",
+      "head": "legal_category(case_meat_juice_without_loaf, no_loaf_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "5fb3db22532b73a5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:d41975802e88f212",
+      "head": "expected_normative(mechaber, case_loaf_red_after_edible_roast, loaf_permitted_despite_redness, claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "d41975802e88f212",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a0746d8a13419a18",
+      "head": "expected_normative(mechaber, case_loaf_red_after_edible_roast, red_appearance_does_not_forbid_loaf, claim_yd_76_5_red_appearance_does_not_forbid_loaf)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a0746d8a13419a18",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:986368959400840f",
+      "head": "expected_normative(rema, case_meat_juice_without_loaf, meat_juice_permitted_without_loaf, claim_yd_76_5_rema_meat_juice_without_loaf_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "986368959400840f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

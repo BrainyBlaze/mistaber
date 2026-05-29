@@ -1,0 +1,82 @@
+{
+  "parse": {
+    "statements": 9,
+    "cache_hits": 0,
+    "cache_misses": 9
+  },
+  "ast": {
+    "rules": 3,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:d8e9b48b661142dd",
+      "head": "expected_conflict(claim_yd_76_5_red_appearance_does_not_forbid_loaf, claim_yd_76_5_unsalted_roast_loaf_permitted_when_edible_to_most, red_appearance_overridden_by_edible_roast_threshold)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "d8e9b48b661142dd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:045e32574e7b6773",
+      "head": "actual_conflict(ClaimA, ClaimB, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "045e32574e7b6773",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:efe7ea55f0fcb322",
+      "head": "missing_conflict(ClaimA, ClaimB, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "efe7ea55f0fcb322",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:conflict(ClaimA, ClaimB, Kind)",
+      "query": "conflict(ClaimA, ClaimB, Kind)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
