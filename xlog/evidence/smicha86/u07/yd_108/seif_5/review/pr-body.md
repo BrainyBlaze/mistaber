@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u07_s108_seif_5`
 - Branch: `encode/smicha86/u07/yd-108/seif-5-refresh`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `machine_validated`
+- Lifecycle state: `awaiting_human`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u07/yd_108/seif_5/evidence-manifest.yaml`
 
