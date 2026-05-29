@@ -1,0 +1,33 @@
+slice_id: smicha86_u08_s69_seif_5
+generated_at: '2026-05-29T22:40:02+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/positive.xlog
+    purpose: "A source-matching already-salted meat piece cut after salting produces the no-resalting outcome."
+    expected_outputs:
+      - "mechaber case_already_salted_piece_cut cut_after_salting_no_resalting_required"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/negative.xlog
+    purpose: "Cases lacking already-salted status, the post-salting cut, or the exposed cut place do not trigger the YD 69:5 outcome."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/boundary.xlog
+    purpose: "Distinguishes the post-salting cut no-resalting rule from the YD 69:1 cut-after-washing rewash rule."
+    expected_outputs:
+      - "mechaber case_cut_after_salting cut_after_salting_no_resalting_required"
+      - "mechaber case_cut_after_washing cut_after_washing_requires_rewashing"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/conflict.xlog
+    purpose: "Records that this Mechaber-only source slice creates no dispute or exception conflict rows while preserving the positive outcome."
+    expected_outputs:
+      - "mechaber case_already_salted_piece_cut cut_after_salting_no_resalting_required"
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/provenance.xlog
+    purpose: "The source reference, claim, support fact, and condition facts trace to the Sefaria-backed YD 69:5 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_5"
+      - "one source_claim fact"
+      - "one supports_claim fact"
+      - "representative condition facts for meat, salting context, already-salted status, cut-after-salting, and exposed cut place"

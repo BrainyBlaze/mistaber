@@ -1,0 +1,18 @@
+RED pilot for smicha86_u08_s69_seif_5
+generated_at: 2026-05-29T22:40:02+00:00
+
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_69/seif_5/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+Expected failure:
+The scenario imports corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5 before the slice module exists.
+
+Observed failure:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_69/seif_5/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.xlog
+  = help: check the module path spelling or add to --module-path")
+
+Result:
+RED verified. The failing scenario is wired to the missing slice module and is ready for the implementation step.

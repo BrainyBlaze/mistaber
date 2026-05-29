@@ -1,0 +1,149 @@
+slice_id: smicha86_u08_s69_seif_5
+generated_at: '2026-05-29T22:40:02+00:00'
+catalog_version: 1
+drift_policy_version: 1
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, the normalized source claim, and the rule-to-claim support edge."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source-claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule-support predicate."
+      - atom: "source_ref(ref_yd_69_4, \"Shulchan Arukh, Yoreh De'ah 69:4\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.xlog
+        score: 0.99
+        reason: "Adjacent siman source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_4/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood in the immediately preceding slice."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent the Mechaber ruling as an ordinary authority/world source claim."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+      - atom: "holds_in(mechaber, mechaber, claim_yd_69_4_salt_entire_surface)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.xlog
+        score: 0.95
+        reason: "Existing Mechaber source-voice shape in the same siman."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_4/explain/provenance.json
+        score: 0.94
+        reason: "Same authority-to-claim provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: post_salting_cut_conditions_and_outcome
+    intent: "Represent a meat case that was already salted and then cut, with the exposed cut place not requiring renewed salting."
+    proposed_name: "cut_after_salting_requires_no_resalting"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+      - conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_5/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal conclusions as outcome symbols."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: conflict
+        arity: 3
+        score: 0.90
+        reason: "Catalog predicate for explicit conflict records; reused here only to assert that this source has no conflict rows."
+      - atom: "legal_category(Case, already_salted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.xlog
+        score: 0.90
+        reason: "Adjacent salting-condition category shape."
+      - atom: "normative_outcome(World, Item, Outcome, Claim)."
+        file: xlog/scenarios/smicha86/u08/yd_69/seif_4/positive.xlog
+        score: 0.89
+        reason: "Adjacent scenario output and validation pattern."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_4/explain/positive.json
+        score: 0.93
+        reason: "Adjacent legal outcome rule shape over legal_category atoms."
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_1/explain/boundary.json
+        score: 0.91
+        reason: "Boundary comparison to YD 69:1 cut-after-washing rewash rule."
+    rejected_aliases:
+      - alias: resalting_not_required
+        reason: "No new public predicate is needed; the result is an outcome symbol under normative_outcome/4."
+      - alias: permitted
+        reason: "Alias policy routes permission/prohibition language through normative_outcome/4 for this slice."
+    review_required: false
+new_public_predicates: []
+review_required: false
+review_notes: []

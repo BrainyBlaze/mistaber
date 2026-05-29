@@ -1,0 +1,63 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_69_5_cut_after_salting_no_resalting).
+
+expected_support(rule_yd_69_5_cut_after_salting_no_resalting, claim_yd_69_5_cut_after_salting_no_resalting).
+
+expected_condition(claim_yd_69_5_cut_after_salting_no_resalting, meat).
+expected_condition(claim_yd_69_5_cut_after_salting_no_resalting, salting_meat).
+expected_condition(claim_yd_69_5_cut_after_salting_no_resalting, already_salted).
+expected_condition(claim_yd_69_5_cut_after_salting_no_resalting, cut_after_salting).
+expected_condition(claim_yd_69_5_cut_after_salting_no_resalting, cut_place_exposed).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_5, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- unexpected_exception(ClaimA, ClaimB).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(ref_yd_69_5, Display).
+?- source_claim(Claim, ref_yd_69_5, Text).
+?- supports_claim(Rule, Claim).
+?- condition(Claim, Condition).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
