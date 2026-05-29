@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_3.
+
+item(case_clean_peel_same_day).
+legal_category(case_clean_peel_same_day, oven_peel_or_pan).
+legal_category(case_clean_peel_same_day, permitted_food_use).
+legal_category(case_clean_peel_same_day, same_day_use).
+legal_category(case_clean_peel_same_day, ben_yomo).
+
+item(case_forbidden_fat_missing_permitted_food_use).
+legal_category(case_forbidden_fat_missing_permitted_food_use, oven_peel_or_pan).
+legal_category(case_forbidden_fat_missing_permitted_food_use, forbidden_fat_residue).
+legal_category(case_forbidden_fat_missing_permitted_food_use, same_day_use).
+legal_category(case_forbidden_fat_missing_permitted_food_use, ben_yomo).
+
+item(case_non_ben_yomo_missing_no_alternative).
+legal_category(case_non_ben_yomo_missing_no_alternative, oven_peel_or_pan).
+legal_category(case_non_ben_yomo_missing_no_alternative, forbidden_fat_residue).
+legal_category(case_non_ben_yomo_missing_no_alternative, permitted_food_use).
+legal_category(case_non_ben_yomo_missing_no_alternative, non_ben_yomo).
+
+item(case_hagalah_missing_ben_yomo).
+legal_category(case_hagalah_missing_ben_yomo, oven_peel_or_pan).
+legal_category(case_hagalah_missing_ben_yomo, forbidden_fat_residue).
+legal_category(case_hagalah_missing_ben_yomo, hagalah_attempted).
+
+item(case_scraping_missing_residue).
+legal_category(case_scraping_missing_residue, oven_peel_or_pan).
+legal_category(case_scraping_missing_residue, ben_yomo).
+legal_category(case_scraping_missing_residue, scraping_attempted).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

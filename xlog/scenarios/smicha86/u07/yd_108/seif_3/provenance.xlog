@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_3.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_source_claim(symbol, symbol, symbol).
+private pred expected_support(symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_source_claim(symbol, symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_source_ref(ref_yd_108_3, "Shulchan Arukh, Yoreh De'ah 108:3").
+
+expected_source_claim(claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use, ref_yd_108_3, "A ben-yomo oven peel or pan with forbidden fat residue may not be used that day for permitted food.").
+expected_source_claim(claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative, ref_yd_108_3, "A non-ben-yomo oven peel or pan with forbidden fat residue may be used where there is no practical alternative.").
+expected_source_claim(claim_yd_108_3_rema_ben_yomo_hagalah_not_effective, ref_yd_108_3, "Rema rules that hagalah does not permit using the affected peel or pan while it is ben-yomo.").
+expected_source_claim(claim_yd_108_3_rema_ben_yomo_scraping_not_effective, ref_yd_108_3, "Rema rules that scraping or kelipah does not permit using the affected peel or pan while it is ben-yomo.").
+
+expected_support(rule_yd_108_3_same_day_peel_use_prohibited, claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use).
+expected_support(rule_yd_108_3_non_ben_yomo_peel_use_permitted, claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative).
+expected_support(rule_yd_108_3_hagalah_not_effective_ben_yomo, claim_yd_108_3_rema_ben_yomo_hagalah_not_effective).
+expected_support(rule_yd_108_3_scraping_not_effective_ben_yomo, claim_yd_108_3_rema_ben_yomo_scraping_not_effective).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_source_claim(Claim, Ref, Text) :-
+  expected_source_claim(Claim, Ref, Text),
+  not source_claim(Claim, Ref, Text).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+:- missing_source_ref(Ref, Text).
+:- missing_source_claim(Claim, Ref, Text).
+:- missing_support(Rule, Claim).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

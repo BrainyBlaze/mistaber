@@ -1,0 +1,185 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u07/yd_108/seif_3/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 25,
+    "cache_hits": 0,
+    "cache_misses": 25
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 3,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 15
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:cc2c624945dbe4a2",
+      "head": "expected_source_ref(ref_yd_108_3, \"Shulchan Arukh, Yoreh De'ah 108:3\")",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "cc2c624945dbe4a2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:d3dad2ddcc992c30",
+      "head": "expected_source_claim(claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use, ref_yd_108_3, \"A ben-yomo oven peel or pan with forbidden fat residue may not be used that day for permitted food.\")",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "d3dad2ddcc992c30",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:dcf00a27a7c26d69",
+      "head": "expected_source_claim(claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative, ref_yd_108_3, \"A non-ben-yomo oven peel or pan with forbidden fat residue may be used where there is no practical alternative.\")",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "dcf00a27a7c26d69",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:4954e65b5f351c57",
+      "head": "expected_source_claim(claim_yd_108_3_rema_ben_yomo_hagalah_not_effective, ref_yd_108_3, \"Rema rules that hagalah does not permit using the affected peel or pan while it is ben-yomo.\")",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "4954e65b5f351c57",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4f7cae3f85ffa572",
+      "head": "expected_source_claim(claim_yd_108_3_rema_ben_yomo_scraping_not_effective, ref_yd_108_3, \"Rema rules that scraping or kelipah does not permit using the affected peel or pan while it is ben-yomo.\")",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4f7cae3f85ffa572",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:5a6d91733aba5b9e",
+      "head": "expected_support(rule_yd_108_3_same_day_peel_use_prohibited, claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "5a6d91733aba5b9e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:5c0289d6468c876b",
+      "head": "expected_support(rule_yd_108_3_non_ben_yomo_peel_use_permitted, claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "5c0289d6468c876b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:2a8b368f54242fb8",
+      "head": "expected_support(rule_yd_108_3_hagalah_not_effective_ben_yomo, claim_yd_108_3_rema_ben_yomo_hagalah_not_effective)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "2a8b368f54242fb8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:23c74ccbfaef4a66",
+      "head": "expected_support(rule_yd_108_3_scraping_not_effective_ben_yomo, claim_yd_108_3_rema_ben_yomo_scraping_not_effective)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "23c74ccbfaef4a66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:875dd2f5cff6ac95",
+      "head": "missing_source_ref(Ref, Text)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "875dd2f5cff6ac95",
+      "support_relation_ids": ["expected_source_ref", "source_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:e47f8db97c0d09be",
+      "head": "missing_source_claim(Claim, Ref, Text)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "e47f8db97c0d09be",
+      "support_relation_ids": ["expected_source_claim", "source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:2a190e015acfd361",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "2a190e015acfd361",
+      "support_relation_ids": ["expected_support", "supports_claim"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_ref(Ref, Text)",
+      "query": "source_ref(Ref, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
