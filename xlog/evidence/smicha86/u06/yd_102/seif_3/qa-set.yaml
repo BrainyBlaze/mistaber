@@ -1,0 +1,42 @@
+slice_id: smicha86_u06_s102_seif_3
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_3/positive.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_absorbed_utensil_mixture, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm]
+        - [mechaber, case_absorbed_utensil_mixture, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority]
+  - name: negative
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_3/negative.xlog
+    expected_outputs:
+      normative_outcome: []
+  - name: boundary
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_3/boundary.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_expense_without_majority, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_expense_without_majority, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority]
+        - [mechaber, case_majority_without_expense, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm]
+        - [mechaber, case_majority_without_expense, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority]
+  - name: conflict
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_3/conflict.xlog
+    expected_outputs:
+      exception_to:
+        - [claim_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_2_permit_in_hand_without_loss_counts]
+      normative_outcome:
+        - [mechaber, case_expense_classification_pressure, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm]
+        - [mechaber, case_expense_classification_pressure, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_expense_classification_pressure, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts]
+  - name: provenance
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_3/provenance.xlog
+    expected_outputs:
+      source_claim:
+        - claim_yd_102_3_utensil_mixture_nullified_majority
+        - claim_yd_102_3_hagalah_expense_excludes_dshylm
+notes:
+  - "Expected answers are review evidence; machine enforcement lives in the XLOG scenario constraints."

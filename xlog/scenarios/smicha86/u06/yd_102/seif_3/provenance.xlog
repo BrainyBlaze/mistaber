@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_3.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_ref(ref_yd_102_3).
+expected_claim(claim_yd_102_3_utensil_mixture_nullified_majority).
+expected_claim(claim_yd_102_3_hagalah_expense_excludes_dshylm).
+expected_support(rule_yd_102_3_utensil_mixture_nullified_majority, claim_yd_102_3_utensil_mixture_nullified_majority).
+expected_support(rule_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_3_hagalah_expense_excludes_dshylm).
+expected_exception(claim_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ExceptionClaim, LimitedClaim).

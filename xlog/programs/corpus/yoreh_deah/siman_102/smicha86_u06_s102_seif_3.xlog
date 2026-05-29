@@ -1,0 +1,57 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_102_3, "Shulchan Arukh, Yoreh De'ah 102:3").
+
+source_claim(claim_yd_102_3_utensil_mixture_nullified_majority, ref_yd_102_3, "Mechaber rules that an unrecognized forbidden absorbed-issur utensil mixed with other utensils is batel by majority.").
+source_claim(claim_yd_102_3_hagalah_expense_excludes_dshylm, ref_yd_102_3, "Mechaber rules that a forbidden absorbed-issur utensil is not treated as davar sheyesh lo matirin where making it permitted requires hagalah expense.").
+
+supports_claim(rule_yd_102_3_utensil_mixture_nullified_majority, claim_yd_102_3_utensil_mixture_nullified_majority).
+supports_claim(rule_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_3_hagalah_expense_excludes_dshylm).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_102_3_utensil_mixture_nullified_majority).
+holds_in(mechaber, mechaber, claim_yd_102_3_hagalah_expense_excludes_dshylm).
+
+condition(claim_yd_102_3_utensil_mixture_nullified_majority, forbidden_utensil_absorbed_issur).
+condition(claim_yd_102_3_utensil_mixture_nullified_majority, mixed_with_other_utensils).
+condition(claim_yd_102_3_utensil_mixture_nullified_majority, unrecognized_in_mixture).
+condition(claim_yd_102_3_utensil_mixture_nullified_majority, majority_permitted_utensils).
+condition(claim_yd_102_3_hagalah_expense_excludes_dshylm, forbidden_utensil_absorbed_issur).
+condition(claim_yd_102_3_hagalah_expense_excludes_dshylm, davar_sheyesh_lo_matirin_candidate).
+condition(claim_yd_102_3_hagalah_expense_excludes_dshylm, requires_hagalah_expense_to_permit).
+
+exception_to(claim_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+normative_outcome(mechaber, Case, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm) :-
+  legal_category(Case, forbidden_utensil_absorbed_issur),
+  legal_category(Case, davar_sheyesh_lo_matirin_candidate),
+  legal_category(Case, requires_hagalah_expense_to_permit).
+
+normative_outcome(mechaber, Case, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority) :-
+  legal_category(Case, forbidden_utensil_absorbed_issur),
+  legal_category(Case, davar_sheyesh_lo_matirin_candidate),
+  legal_category(Case, requires_hagalah_expense_to_permit),
+  legal_category(Case, mixed_with_other_utensils),
+  legal_category(Case, unrecognized_in_mixture),
+  legal_category(Case, majority_permitted_utensils).

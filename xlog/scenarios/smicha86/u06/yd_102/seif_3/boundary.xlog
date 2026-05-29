@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_3.
+
+item(case_expense_without_majority).
+legal_category(case_expense_without_majority, forbidden_utensil_absorbed_issur).
+legal_category(case_expense_without_majority, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_expense_without_majority, requires_hagalah_expense_to_permit).
+legal_category(case_expense_without_majority, mixed_with_other_utensils).
+legal_category(case_expense_without_majority, unrecognized_in_mixture).
+
+item(case_majority_without_expense).
+legal_category(case_majority_without_expense, forbidden_utensil_absorbed_issur).
+legal_category(case_majority_without_expense, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_majority_without_expense, mixed_with_other_utensils).
+legal_category(case_majority_without_expense, unrecognized_in_mixture).
+legal_category(case_majority_without_expense, majority_permitted_utensils).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_expense_without_majority, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

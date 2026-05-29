@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_3.
+
+item(case_unrelated_utensil_mixture).
+legal_category(case_unrelated_utensil_mixture, mixed_with_other_utensils).
+legal_category(case_unrelated_utensil_mixture, unrecognized_in_mixture).
+legal_category(case_unrelated_utensil_mixture, majority_permitted_utensils).
+
+item(case_recognized_absorbed_utensil_without_expense).
+legal_category(case_recognized_absorbed_utensil_without_expense, forbidden_utensil_absorbed_issur).
+legal_category(case_recognized_absorbed_utensil_without_expense, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_recognized_absorbed_utensil_without_expense, mixed_with_other_utensils).
+legal_category(case_recognized_absorbed_utensil_without_expense, majority_permitted_utensils).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
