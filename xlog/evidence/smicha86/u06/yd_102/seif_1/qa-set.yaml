@@ -1,0 +1,46 @@
+slice_id: smicha86_u06_s102_seif_1
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_1/positive.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_whole_egg_same_kind_thousand, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified]
+        - [mechaber, case_broken_egg_same_kind_thousand, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified]
+        - [mechaber, case_doubtful_egg_same_kind, doubtful_yom_tov_egg_mixture_forbidden, claim_yd_102_1_doubtful_yom_tov_egg_forbidden]
+        - [mechaber, case_unlike_kind_sixty, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+        - [mechaber, case_rema_whitening_food, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+        - [rema, case_rema_whitening_food, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified]
+        - [mechaber, case_rema_fixing_pot, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+        - [rema, case_rema_fixing_pot, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified]
+  - name: negative
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_1/negative.xlog
+    expected_outputs:
+      normative_outcome: []
+  - name: boundary
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_1/boundary.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_same_kind_even_thousand, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified]
+        - [mechaber, case_unlike_kind_exact_sixty, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_unlike_kind_less_than_sixty, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+  - name: conflict
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_1/conflict.xlog
+    expected_outputs:
+      exception_to:
+        - [claim_yd_102_1_rema_improvement_use_not_nullified, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+      normative_outcome:
+        - [mechaber, case_sixty_but_improves_food, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty]
+        - [rema, case_sixty_but_improves_food, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified]
+  - name: provenance
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_1/provenance.xlog
+    expected_outputs:
+      source_claim:
+        - claim_yd_102_1_same_kind_not_nullified
+        - claim_yd_102_1_doubtful_yom_tov_egg_forbidden
+        - claim_yd_102_1_unlike_kind_nullified_in_sixty
+        - claim_yd_102_1_rema_improvement_use_not_nullified
+notes:
+  - "Expected answers are review evidence; machine enforcement lives in the XLOG scenario constraints."

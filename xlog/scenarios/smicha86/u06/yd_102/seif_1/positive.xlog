@@ -1,0 +1,69 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.
+
+item(case_whole_egg_same_kind_thousand).
+legal_category(case_whole_egg_same_kind_thousand, davar_sheyesh_lo_matirin).
+legal_category(case_whole_egg_same_kind_thousand, egg_born_on_yom_tov).
+legal_category(case_whole_egg_same_kind_thousand, whole_item).
+legal_category(case_whole_egg_same_kind_thousand, same_kind_mixture).
+legal_category(case_whole_egg_same_kind_thousand, mixed_with_thousand_heter).
+
+item(case_broken_egg_same_kind_thousand).
+legal_category(case_broken_egg_same_kind_thousand, davar_sheyesh_lo_matirin).
+legal_category(case_broken_egg_same_kind_thousand, egg_born_on_yom_tov).
+legal_category(case_broken_egg_same_kind_thousand, broken_item).
+legal_category(case_broken_egg_same_kind_thousand, same_kind_mixture).
+legal_category(case_broken_egg_same_kind_thousand, mixed_with_thousand_heter).
+
+item(case_doubtful_egg_same_kind).
+legal_category(case_doubtful_egg_same_kind, doubtful_born_on_yom_tov).
+legal_category(case_doubtful_egg_same_kind, same_kind_mixture).
+
+item(case_unlike_kind_sixty).
+legal_category(case_unlike_kind_sixty, davar_sheyesh_lo_matirin).
+legal_category(case_unlike_kind_sixty, egg_born_on_yom_tov).
+legal_category(case_unlike_kind_sixty, unlike_kind_mixture).
+legal_category(case_unlike_kind_sixty, has_sixty_against_issur).
+
+item(case_rema_whitening_food).
+legal_category(case_rema_whitening_food, davar_sheyesh_lo_matirin).
+legal_category(case_rema_whitening_food, egg_born_on_yom_tov).
+legal_category(case_rema_whitening_food, unlike_kind_mixture).
+legal_category(case_rema_whitening_food, has_sixty_against_issur).
+legal_category(case_rema_whitening_food, used_to_whiten_food).
+
+item(case_rema_fixing_pot).
+legal_category(case_rema_fixing_pot, davar_sheyesh_lo_matirin).
+legal_category(case_rema_fixing_pot, egg_born_on_yom_tov).
+legal_category(case_rema_fixing_pot, unlike_kind_mixture).
+legal_category(case_rema_fixing_pot, has_sixty_against_issur).
+legal_category(case_rema_fixing_pot, used_to_fix_pot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_whole_egg_same_kind_thousand, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified).
+expected_normative(mechaber, case_broken_egg_same_kind_thousand, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified).
+expected_normative(mechaber, case_doubtful_egg_same_kind, doubtful_yom_tov_egg_mixture_forbidden, claim_yd_102_1_doubtful_yom_tov_egg_forbidden).
+expected_normative(mechaber, case_unlike_kind_sixty, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+expected_normative(mechaber, case_rema_whitening_food, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+expected_normative(rema, case_rema_whitening_food, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified).
+expected_normative(mechaber, case_rema_fixing_pot, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+expected_normative(rema, case_rema_fixing_pot, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

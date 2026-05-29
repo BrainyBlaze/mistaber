@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.
+
+item(case_sixty_but_improves_food).
+legal_category(case_sixty_but_improves_food, davar_sheyesh_lo_matirin).
+legal_category(case_sixty_but_improves_food, egg_born_on_yom_tov).
+legal_category(case_sixty_but_improves_food, unlike_kind_mixture).
+legal_category(case_sixty_but_improves_food, has_sixty_against_issur).
+legal_category(case_sixty_but_improves_food, used_to_whiten_food).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_normative(mechaber, case_sixty_but_improves_food, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+expected_normative(rema, case_sixty_but_improves_food, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified).
+
+expected_exception(claim_yd_102_1_rema_improvement_use_not_nullified, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_exception(Claim, BaseClaim) :-
+  exception_to(Claim, BaseClaim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_exception(Claim, BaseClaim) :-
+  expected_exception(Claim, BaseClaim),
+  not actual_exception(Claim, BaseClaim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(Claim, BaseClaim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(Claim, BaseClaim).

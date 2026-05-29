@@ -1,0 +1,156 @@
+slice_id: smicha86_u06_s102_seif_1
+generated_at: '2026-05-27T07:13:23Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_6.xlog
+    - xlog/scenarios/smicha86/u06/yd_101/seif_6/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u06/yd_101/seif_6/explain/*.json
+    - xlog/evidence/smicha86/u05/yd_100/seif_1/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u06/yd_101/seif_6/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference, normalized claims, and rule support for YD 102:1."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+      - xlog/scenarios/smicha86/u06/yd_102/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber's rules and Rema's gloss under ordinary authority/world context."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.17
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify davar sheyesh lo matirin cases by same-kind mixture, unlike-kind mixture, whole/broken form, sixty ratio, doubt, and improvement use."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: item, legal_category
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+      - xlog/scenarios/smicha86/u06/yd_102/seif_1/*.xlog
+    review_required: false
+  - intent_id: intent_conditions
+    intent: "Record whole/broken, same-kind, unlike-kind, sixty, doubtful, and improvement-use conditions."
+    proposed_name: rule_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.92
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+    review_required: false
+  - intent_id: intent_exception_scope
+    intent: "Represent unlike-kind sixty nullification as a limit on same-kind non-nullification, and Rema improvement-use non-nullification as a limit on unlike-kind sixty nullification."
+    proposed_name: rule_exception
+    proposed_arity: 2
+    selected_canonical: exception_to
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.11
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+      - xlog/scenarios/smicha86/u06/yd_102/seif_1/conflict.xlog
+      - xlog/scenarios/smicha86/u06/yd_102/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit source-backed non-nullification, forbidden, sixty-nullification, and Rema improvement-use outcomes."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+      - xlog/scenarios/smicha86/u06/yd_102/seif_1/*.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: forbidden_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_exception
+    arity: 2
+    scope: scenario_local
+  - name: actual_exception
+    arity: 2
+    scope: scenario_local
+  - name: missing_exception
+    arity: 2
+    scope: scenario_local
+  - name: expected_ref
+    arity: 1
+    scope: scenario_local
+  - name: actual_ref
+    arity: 1
+    scope: scenario_local
+  - name: missing_ref
+    arity: 1
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: missing_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+  - name: actual_support
+    arity: 2
+    scope: scenario_local
+  - name: missing_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; davar sheyesh lo matirin, same-kind, unlike-kind, sixty-ratio, and improvement-use distinctions are legal_category symbols."
+  - "The source contains a Rema gloss narrowing the unlike-kind sixty rule; conflict coverage uses exception_to and cross-authority pressure rather than conflict/3."
