@@ -1,0 +1,85 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_6.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_6_minimum_mil_duration).
+expected_claim(claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+expected_claim(claim_yd_69_6_rema_custom_one_hour_no_change).
+
+expected_support(rule_yd_69_6_minimum_mil_duration, claim_yd_69_6_minimum_mil_duration).
+expected_support(rule_yd_69_6_rema_bedieved_mil_reliance, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+expected_support(rule_yd_69_6_rema_guests_shabbat_mil_reliance, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+expected_support(rule_yd_69_6_rema_one_hour_custom, claim_yd_69_6_rema_custom_one_hour_no_change).
+
+expected_exception(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, claim_yd_69_6_rema_custom_one_hour_no_change).
+
+expected_conflict(claim_yd_69_6_rema_custom_one_hour_no_change, claim_yd_69_6_rema_mil_reliable_bedieved_or_need, mil_duration_exception_to_one_hour_custom_boundary).
+
+expected_condition(claim_yd_69_6_minimum_mil_duration, salting_duration_mil).
+expected_condition(claim_yd_69_6_minimum_mil_duration, about_third_hour).
+expected_condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, bedieved).
+expected_condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, guests_or_shabbat_need).
+expected_condition(claim_yd_69_6_rema_custom_one_hour_no_change, no_special_need).
+expected_condition(claim_yd_69_6_rema_custom_one_hour_no_change, one_hour_salting_custom).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_6, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_6, Display).
+?- source_claim(Claim, ref_yd_69_6, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

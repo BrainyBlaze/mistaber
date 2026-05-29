@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_6.
+
+item(case_bedieved_boundary).
+legal_category(case_bedieved_boundary, meat).
+legal_category(case_bedieved_boundary, salting_meat).
+legal_category(case_bedieved_boundary, salting_duration_mil).
+legal_category(case_bedieved_boundary, bedieved).
+
+item(case_guests_shabbat_boundary).
+legal_category(case_guests_shabbat_boundary, meat).
+legal_category(case_guests_shabbat_boundary, salting_meat).
+legal_category(case_guests_shabbat_boundary, salting_duration_mil).
+legal_category(case_guests_shabbat_boundary, guests_or_shabbat_need).
+
+item(case_custom_boundary).
+legal_category(case_custom_boundary, meat).
+legal_category(case_custom_boundary, salting_meat).
+legal_category(case_custom_boundary, no_special_need).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_bedieved_boundary, mil_salting_reliable_bedieved, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+expected_normative(mechaber, case_bedieved_boundary, salting_duration_not_less_than_mil_required, claim_yd_69_6_minimum_mil_duration).
+expected_normative(rema, case_guests_shabbat_boundary, mil_salting_reliable_for_guests_or_shabbat, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+expected_normative(mechaber, case_guests_shabbat_boundary, salting_duration_not_less_than_mil_required, claim_yd_69_6_minimum_mil_duration).
+expected_normative(rema, case_custom_boundary, one_hour_salting_custom_required, claim_yd_69_6_rema_custom_one_hour_no_change).
+expected_normative(mechaber, case_custom_boundary, salting_duration_not_less_than_mil_required, claim_yd_69_6_minimum_mil_duration).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

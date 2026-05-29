@@ -1,0 +1,45 @@
+slice_id: smicha86_u08_s69_seif_6
+generated_at: '2026-05-29T22:51:08+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_6/positive.xlog
+    purpose: "Source-matching Mechaber minimum-duration, Rema bedieved reliance, Rema guests/Shabbat reliance, and Rema one-hour custom cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_mechaber_salting salting_duration_not_less_than_mil_required"
+      - "mechaber case_rema_bedieved_mil salting_duration_not_less_than_mil_required"
+      - "rema case_rema_bedieved_mil mil_salting_reliable_bedieved"
+      - "mechaber case_rema_guests_shabbat_need salting_duration_not_less_than_mil_required"
+      - "rema case_rema_guests_shabbat_need mil_salting_reliable_for_guests_or_shabbat"
+      - "mechaber case_rema_no_special_need salting_duration_not_less_than_mil_required"
+      - "rema case_rema_no_special_need one_hour_salting_custom_required"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_6/negative.xlog
+    purpose: "Cases outside meat salting and no-special-need without salting context do not trigger outcomes; mil-duration without bedieved or need triggers only the Mechaber baseline, not Rema's exception."
+    expected_outputs:
+      - "mechaber case_mil_without_exception salting_duration_not_less_than_mil_required"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_6/boundary.xlog
+    purpose: "Distinguishes Rema's mil-duration reliance in bedieved or guests/Shabbat need from the ordinary no-special-need one-hour custom."
+    expected_outputs:
+      - "mechaber case_bedieved_boundary salting_duration_not_less_than_mil_required"
+      - "rema case_bedieved_boundary mil_salting_reliable_bedieved"
+      - "mechaber case_guests_shabbat_boundary salting_duration_not_less_than_mil_required"
+      - "rema case_guests_shabbat_boundary mil_salting_reliable_for_guests_or_shabbat"
+      - "mechaber case_custom_boundary salting_duration_not_less_than_mil_required"
+      - "rema case_custom_boundary one_hour_salting_custom_required"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_6/conflict.xlog
+    purpose: "Records the Rema mil-duration reliance exception boundary against the ordinary one-hour custom."
+    expected_outputs:
+      - "claim_yd_69_6_rema_custom_one_hour_no_change claim_yd_69_6_rema_mil_reliable_bedieved_or_need mil_duration_exception_to_one_hour_custom_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_6/provenance.xlog
+    purpose: "Claims, support facts, exception fact, conflict fact, and condition facts trace to the Sefaria-backed YD 69:6 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_6"
+      - "three source_claim facts"
+      - "four supports_claim facts"
+      - "one exception_to fact"
+      - "one conflict fact"
+      - "representative condition facts for mil duration, third-hour approximation, bedieved, guests/Shabbat need, no-special-need, and one-hour custom"

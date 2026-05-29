@@ -1,0 +1,31 @@
+slice_id: smicha86_u08_s69_seif_6
+generated_at: '2026-05-29T22:51:08+00:00'
+source_refs:
+  - ref_id: ref_yd_69_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:6"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_6/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_6/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_6_minimum_mil_duration
+    source_ref: ref_yd_69_6
+    source_span: "The required salting time is no less than the time it takes to walk a mil, which is about a third of an hour."
+    summary: "Mechaber requires salting time not to be less than the time to walk a mil, about one third of an hour."
+    role: salting_duration_minimum
+    needs_domain_escalation: false
+  - id: claim_yd_69_6_rema_mil_reliable_bedieved_or_need
+    source_ref: ref_yd_69_6
+    source_span: "Rema: This can be relied upon after the fact, or even initially for guests or Shabbat need."
+    summary: "Rema allows relying on a mil-duration salting time after the fact, or initially for guests or Shabbat."
+    role: mil_duration_exception
+    needs_domain_escalation: false
+  - id: claim_yd_69_6_rema_custom_one_hour_no_change
+    source_ref: ref_yd_69_6
+    source_span: "Without this, the custom is to leave meat in salt for one hour and not change."
+    summary: "Rema records the ordinary custom to salt for one hour, which should not be changed absent the exception conditions."
+    role: ordinary_one_hour_custom
+    needs_domain_escalation: false
+domain_notes:
+  - "The slice models duration boundaries as legal_category/2 condition symbols rather than arithmetic time comparison."
+  - "The Rema mil-duration reliance claim is represented as an exception_to/2 boundary against the ordinary one-hour custom claim."
+  - "No new public predicates are introduced; duration and need boundaries are represented through normative_outcome/4 outcome symbols."
