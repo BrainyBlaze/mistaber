@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_1.
+
+item(case_self_pagum_forbidden_food).
+legal_category(case_self_pagum_forbidden_food, forbidden_food).
+legal_category(case_self_pagum_forbidden_food, pagum_taste).
+
+item(case_self_enhancing_worsens_mixture).
+legal_category(case_self_enhancing_worsens_mixture, forbidden_food).
+legal_category(case_self_enhancing_worsens_mixture, self_enhancing_taste).
+legal_category(case_self_enhancing_worsens_mixture, worsens_this_mixture).
+
+item(case_important_beriah_worsens_mixture).
+legal_category(case_important_beriah_worsens_mixture, forbidden_food).
+legal_category(case_important_beriah_worsens_mixture, important_item).
+legal_category(case_important_beriah_worsens_mixture, beriah_candidate).
+legal_category(case_important_beriah_worsens_mixture, not_self_pagum).
+legal_category(case_important_beriah_worsens_mixture, worsens_this_mixture).
+legal_category(case_important_beriah_worsens_mixture, mixed_with_thousand_heter).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_self_pagum_forbidden_food, mixture_permitted_due_pagum_taste, claim_yd_103_1_pagum_taste_does_not_forbid).
+expected_normative(mechaber, case_self_enhancing_worsens_mixture, mixture_permitted_when_this_mixture_worsened, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+expected_normative(rema, case_important_beriah_worsens_mixture, important_item_not_nullified_even_thousand, claim_yd_103_1_rema_important_item_not_nullified).
+expected_normative(rema, case_important_beriah_worsens_mixture, mixture_prohibited_due_important_item_not_pagum_itself, claim_yd_103_1_rema_important_item_not_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

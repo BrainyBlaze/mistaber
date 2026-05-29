@@ -1,0 +1,76 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_103_1, "Shulchan Arukh, Yoreh De'ah 103:1").
+
+source_claim(claim_yd_103_1_pagum_taste_does_not_forbid, ref_yd_103_1, "Forbidden matter whose taste is spoiled does not prohibit the mixture.").
+source_claim(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, ref_yd_103_1, "A forbidden item that is not spoiled by itself still permits the mixture when its taste worsens the mixture.").
+source_claim(claim_yd_103_1_rema_important_item_not_nullified, ref_yd_103_1, "Rema rules that an important item, such as a beriah, is not nullified even in one thousand when it is not spoiled in itself, even if it worsens the cooked mixture.").
+
+supports_claim(rule_yd_103_1_pagum_taste_permits_mixture, claim_yd_103_1_pagum_taste_does_not_forbid).
+supports_claim(rule_yd_103_1_self_enhancing_but_mixture_worsened_permits, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+supports_claim(rule_yd_103_1_rema_important_item_not_nullified, claim_yd_103_1_rema_important_item_not_nullified).
+supports_claim(rule_yd_103_1_rema_important_item_forbids_mixture, claim_yd_103_1_rema_important_item_not_nullified).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_103_1_pagum_taste_does_not_forbid).
+holds_in(mechaber, mechaber, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+holds_in(rema, rema, claim_yd_103_1_rema_important_item_not_nullified).
+
+condition(claim_yd_103_1_pagum_taste_does_not_forbid, forbidden_food).
+condition(claim_yd_103_1_pagum_taste_does_not_forbid, pagum_taste).
+condition(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, forbidden_food).
+condition(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, self_enhancing_taste).
+condition(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, worsens_this_mixture).
+condition(claim_yd_103_1_rema_important_item_not_nullified, important_item).
+condition(claim_yd_103_1_rema_important_item_not_nullified, beriah_candidate).
+condition(claim_yd_103_1_rema_important_item_not_nullified, not_self_pagum).
+condition(claim_yd_103_1_rema_important_item_not_nullified, worsens_this_mixture).
+condition(claim_yd_103_1_rema_important_item_not_nullified, mixed_with_thousand_heter).
+
+exception_to(claim_yd_103_1_rema_important_item_not_nullified, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+conflict(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, claim_yd_103_1_rema_important_item_not_nullified, important_item_not_self_pagum_worsens_mixture).
+
+normative_outcome(mechaber, Case, mixture_permitted_due_pagum_taste, claim_yd_103_1_pagum_taste_does_not_forbid) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, pagum_taste).
+
+normative_outcome(mechaber, Case, mixture_permitted_when_this_mixture_worsened, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, self_enhancing_taste),
+  legal_category(Case, worsens_this_mixture).
+
+normative_outcome(rema, Case, important_item_not_nullified_even_thousand, claim_yd_103_1_rema_important_item_not_nullified) :-
+  legal_category(Case, important_item),
+  legal_category(Case, not_self_pagum),
+  legal_category(Case, worsens_this_mixture),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(rema, Case, mixture_prohibited_due_important_item_not_pagum_itself, claim_yd_103_1_rema_important_item_not_nullified) :-
+  legal_category(Case, important_item),
+  legal_category(Case, not_self_pagum),
+  legal_category(Case, worsens_this_mixture),
+  legal_category(Case, mixed_with_thousand_heter).
