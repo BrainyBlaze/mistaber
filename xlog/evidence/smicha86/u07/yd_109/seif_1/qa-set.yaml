@@ -1,0 +1,41 @@
+slice_id: smicha86_u07_s109_seif_1
+generated_at: '2026-05-29T21:21:39+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_1/positive.xlog
+    purpose: "Source-matching same-kind dry-in-dry, Rema lechatchila, extra-chumra, and unlike-kind dry cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_same_kind_one_in_two_separate same_kind_dry_mixture_each_piece_separately_permitted"
+      - "mechaber case_same_kind_all_three_together same_kind_dry_mixture_all_three_together_forbidden"
+      - "yesh_osrim case_rema_lechatchila_sequential same_kind_dry_mixture_one_person_sequential_forbidden"
+      - "rema case_rema_lechatchila_sequential same_kind_dry_mixture_one_person_sequential_forbidden_lechatchila"
+      - "rema case_extra_chumra optional_chumra_discard_or_give_one_piece"
+      - "rema case_unlike_kind_dry unlike_kind_dry_mixture_requires_sixty"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_1/negative.xlog
+    purpose: "Recognized pieces, presentable pieces, insufficient one-in-two ratio, and wet unlike-kind mixtures do not trigger YD 109:1 dry-mixture outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_1/boundary.xlog
+    purpose: "Confirms the unlike-kind dry-mixture sixty rule applies without distinguishing rabbinic from biblical prohibition."
+    expected_outputs:
+      - "rema case_unlike_kind_rabbinic unlike_kind_dry_mixture_requires_sixty"
+      - "rema case_unlike_kind_rabbinic unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction"
+      - "rema case_unlike_kind_biblical unlike_kind_dry_mixture_requires_sixty"
+      - "rema case_unlike_kind_biblical unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_1/conflict.xlog
+    purpose: "Records the one-person sequential eating dispute and Rema lechatchila limitation against the Mechaber separate-eating permission."
+    expected_outputs:
+      - "claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden one_person_sequential_eating_dispute"
+      - "claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted claim_yd_109_1_rema_lechatchila_sequential_stringency rema_lechatchila_limits_mechaber_separate_permission"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_109/seif_1/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 109:1 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_109_1"
+      - "seven source_claim/supports_claim facts"
+      - "four exception_to facts"
+      - "two conflict facts"
+      - "representative condition facts for same-kind, unlike-kind, sequential, lechatchila, and biblical/rabbinic boundaries"

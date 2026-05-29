@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.
+
+item(case_recognized_same_kind_piece).
+legal_category(case_recognized_same_kind_piece, dry_in_dry_mixture).
+legal_category(case_recognized_same_kind_piece, same_kind_mixture).
+legal_category(case_recognized_same_kind_piece, forbidden_piece_not_presentable).
+legal_category(case_recognized_same_kind_piece, forbidden_piece_recognized).
+legal_category(case_recognized_same_kind_piece, one_forbidden_among_two_permitted).
+legal_category(case_recognized_same_kind_piece, separate_piece_eating).
+
+item(case_presentable_piece_same_kind).
+legal_category(case_presentable_piece_same_kind, dry_in_dry_mixture).
+legal_category(case_presentable_piece_same_kind, same_kind_mixture).
+legal_category(case_presentable_piece_same_kind, forbidden_piece_presentable).
+legal_category(case_presentable_piece_same_kind, forbidden_piece_not_recognized).
+legal_category(case_presentable_piece_same_kind, one_forbidden_among_two_permitted).
+legal_category(case_presentable_piece_same_kind, separate_piece_eating).
+
+item(case_same_kind_one_in_one).
+legal_category(case_same_kind_one_in_one, dry_in_dry_mixture).
+legal_category(case_same_kind_one_in_one, same_kind_mixture).
+legal_category(case_same_kind_one_in_one, forbidden_piece_not_presentable).
+legal_category(case_same_kind_one_in_one, forbidden_piece_not_recognized).
+legal_category(case_same_kind_one_in_one, one_forbidden_among_one_permitted).
+legal_category(case_same_kind_one_in_one, separate_piece_eating).
+
+item(case_unlike_kind_wet_mixture).
+legal_category(case_unlike_kind_wet_mixture, wet_mixture).
+legal_category(case_unlike_kind_wet_mixture, unlike_kind_mixture).
+legal_category(case_unlike_kind_wet_mixture, forbidden_piece_not_presentable).
+legal_category(case_unlike_kind_wet_mixture, forbidden_piece_not_recognized).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

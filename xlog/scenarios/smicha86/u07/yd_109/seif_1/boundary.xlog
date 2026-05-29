@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.
+
+item(case_unlike_kind_rabbinic).
+legal_category(case_unlike_kind_rabbinic, dry_in_dry_mixture).
+legal_category(case_unlike_kind_rabbinic, unlike_kind_mixture).
+legal_category(case_unlike_kind_rabbinic, forbidden_piece_not_presentable).
+legal_category(case_unlike_kind_rabbinic, forbidden_piece_not_recognized).
+legal_category(case_unlike_kind_rabbinic, rabbinic_prohibition).
+
+item(case_unlike_kind_biblical).
+legal_category(case_unlike_kind_biblical, dry_in_dry_mixture).
+legal_category(case_unlike_kind_biblical, unlike_kind_mixture).
+legal_category(case_unlike_kind_biblical, forbidden_piece_not_presentable).
+legal_category(case_unlike_kind_biblical, forbidden_piece_not_recognized).
+legal_category(case_unlike_kind_biblical, biblical_prohibition).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_unlike_kind_rabbinic, unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty).
+expected_normative(rema, case_unlike_kind_rabbinic, unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind).
+expected_normative(rema, case_unlike_kind_biblical, unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty).
+expected_normative(rema, case_unlike_kind_biblical, unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

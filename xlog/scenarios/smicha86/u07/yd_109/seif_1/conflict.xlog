@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, one_person_sequential_eating_dispute).
+expected_conflict(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, claim_yd_109_1_rema_lechatchila_sequential_stringency, rema_lechatchila_limits_mechaber_separate_permission).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
