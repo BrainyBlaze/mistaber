@@ -1,0 +1,106 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_73_4, "Shulchan Arukh, Yoreh De'ah 73:4").
+
+source_claim(claim_yd_73_4_top_open_oven_liver_below, ref_yd_73_4, "When liver is roasted with meat in a top-open Talmudic oven, the liver should be below and not above the meat.").
+source_claim(claim_yd_73_4_top_open_oven_bedieved_permitted, ref_yd_73_4, "Post facto, the top-open oven roasting arrangement is permitted.").
+source_claim(claim_yd_73_4_spit_lchatchila_forbidden_even_below, ref_yd_73_4, "Initially, liver may not be roasted with meat on spits by the fire even when the liver is below.").
+source_claim(claim_yd_73_4_rema_salted_liver_permitted_even_above, ref_yd_73_4, "Rema permits already-salted liver to be roasted with meat even above the meat because its blood has been reduced.").
+
+supports_claim(rule_yd_73_4_top_open_oven_liver_below, claim_yd_73_4_top_open_oven_liver_below).
+supports_claim(rule_yd_73_4_top_open_oven_bedieved_permitted, claim_yd_73_4_top_open_oven_bedieved_permitted).
+supports_claim(rule_yd_73_4_spit_lchatchila_forbidden_even_below, claim_yd_73_4_spit_lchatchila_forbidden_even_below).
+supports_claim(rule_yd_73_4_rema_salted_liver_permitted_even_above, claim_yd_73_4_rema_salted_liver_permitted_even_above).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_73_4_top_open_oven_liver_below).
+holds_in(mechaber, mechaber, claim_yd_73_4_top_open_oven_bedieved_permitted).
+holds_in(mechaber, mechaber, claim_yd_73_4_spit_lchatchila_forbidden_even_below).
+holds_in(rema, rema, claim_yd_73_4_rema_salted_liver_permitted_even_above).
+
+condition(claim_yd_73_4_top_open_oven_liver_below, liver).
+condition(claim_yd_73_4_top_open_oven_liver_below, roasted_with_meat).
+condition(claim_yd_73_4_top_open_oven_liver_below, top_open_talmudic_oven).
+condition(claim_yd_73_4_top_open_oven_liver_below, liver_below_meat).
+condition(claim_yd_73_4_top_open_oven_liver_below, lchatchila).
+condition(claim_yd_73_4_top_open_oven_bedieved_permitted, liver).
+condition(claim_yd_73_4_top_open_oven_bedieved_permitted, roasted_with_meat).
+condition(claim_yd_73_4_top_open_oven_bedieved_permitted, top_open_talmudic_oven).
+condition(claim_yd_73_4_top_open_oven_bedieved_permitted, liver_above_meat).
+condition(claim_yd_73_4_top_open_oven_bedieved_permitted, bedieved).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, liver).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, unsalted_liver).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, roasted_with_meat).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, spit_near_fire).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, liver_below_meat).
+condition(claim_yd_73_4_spit_lchatchila_forbidden_even_below, lchatchila).
+condition(claim_yd_73_4_rema_salted_liver_permitted_even_above, liver).
+condition(claim_yd_73_4_rema_salted_liver_permitted_even_above, salted_liver).
+condition(claim_yd_73_4_rema_salted_liver_permitted_even_above, roasted_with_meat).
+condition(claim_yd_73_4_rema_salted_liver_permitted_even_above, liver_above_meat).
+condition(claim_yd_73_4_rema_salted_liver_permitted_even_above, blood_reduced_by_salting).
+
+exception_to(claim_yd_73_4_rema_salted_liver_permitted_even_above, claim_yd_73_4_top_open_oven_liver_below).
+exception_to(claim_yd_73_4_rema_salted_liver_permitted_even_above, claim_yd_73_4_spit_lchatchila_forbidden_even_below).
+
+conflict(claim_yd_73_4_top_open_oven_liver_below, claim_yd_73_4_rema_salted_liver_permitted_even_above, top_open_position_rule_vs_salted_liver_exception).
+conflict(claim_yd_73_4_spit_lchatchila_forbidden_even_below, claim_yd_73_4_rema_salted_liver_permitted_even_above, spit_restriction_vs_salted_liver_exception).
+
+normative_outcome(mechaber, Case, place_liver_below_in_top_open_oven_with_meat, claim_yd_73_4_top_open_oven_liver_below) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, top_open_talmudic_oven),
+  legal_category(Case, liver_below_meat),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, permitted_bedieved_after_top_open_oven_liver_above_meat, claim_yd_73_4_top_open_oven_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, top_open_talmudic_oven),
+  legal_category(Case, liver_above_meat),
+  legal_category(Case, bedieved).
+
+normative_outcome(mechaber, Case, forbidden_lchatchila_spit_roasting_liver_with_meat_even_below, claim_yd_73_4_spit_lchatchila_forbidden_even_below) :-
+  legal_category(Case, liver),
+  legal_category(Case, unsalted_liver),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, spit_near_fire),
+  legal_category(Case, liver_below_meat),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, permitted_to_roast_salted_liver_with_meat_even_above, claim_yd_73_4_rema_salted_liver_permitted_even_above) :-
+  legal_category(Case, liver),
+  legal_category(Case, salted_liver),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, liver_above_meat),
+  legal_category(Case, blood_reduced_by_salting).

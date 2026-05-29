@@ -1,0 +1,49 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------+
+| c1                                |
++-----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 108:4 |
++-----------------------------------+
+__xlog_query_1
++---------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+| c0                                                      | c2                                                                                                        |
++---------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+| claim_yd_108_4_hot_bread_open_wine_barrel_forbidden     | Hot bread opposite the open bung of an idolatrous-wine barrel is forbidden because it absorbs wine aroma. |
+| claim_yd_108_4_opening_alignment_condition              | The hot-bread/open-barrel prohibition applies when the bread is opposite the barrel opening.              |
+| claim_yd_108_4_cold_bread_open_barrel_permitted         | Cold bread over an open idolatrous-wine barrel is permitted.                                              |
+| claim_yd_108_4_hot_bread_sealed_barrel_permitted        | Hot ordinary bread over a sealed idolatrous-wine barrel is permitted.                                     |
+| claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden | Hot barley bread over an idolatrous-wine barrel is forbidden even when the barrel is sealed.              |
++---------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------+---------------------------------------------------------+
+| c0                                                     | c1                                                      |
++--------------------------------------------------------+---------------------------------------------------------+
+| rule_yd_108_4_hot_bread_open_barrel_forbidden          | claim_yd_108_4_hot_bread_open_wine_barrel_forbidden     |
+| rule_yd_108_4_opening_alignment_condition              | claim_yd_108_4_opening_alignment_condition              |
+| rule_yd_108_4_cold_bread_open_barrel_permitted         | claim_yd_108_4_cold_bread_open_barrel_permitted         |
+| rule_yd_108_4_hot_bread_sealed_barrel_permitted        | claim_yd_108_4_hot_bread_sealed_barrel_permitted        |
+| rule_yd_108_4_hot_barley_bread_sealed_barrel_forbidden | claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden |
++--------------------------------------------------------+---------------------------------------------------------+
+__xlog_query_3
++---------------------------------------------------------+-----------------------------------------------------+
+| c0                                                      | c1                                                  |
++---------------------------------------------------------+-----------------------------------------------------+
+| claim_yd_108_4_cold_bread_open_barrel_permitted         | claim_yd_108_4_hot_bread_open_wine_barrel_forbidden |
+| claim_yd_108_4_hot_bread_sealed_barrel_permitted        | claim_yd_108_4_hot_bread_open_wine_barrel_forbidden |
+| claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden | claim_yd_108_4_hot_bread_sealed_barrel_permitted    |
++---------------------------------------------------------+-----------------------------------------------------+
+__xlog_query_4
++-----------------------------------------------------+---------------------------------------------------------+----------------------------------------+
+| c0                                                  | c1                                                      | c2                                     |
++-----------------------------------------------------+---------------------------------------------------------+----------------------------------------+
+| claim_yd_108_4_hot_bread_open_wine_barrel_forbidden | claim_yd_108_4_cold_bread_open_barrel_permitted         | hot_vs_cold_bread_open_barrel_boundary |
+| claim_yd_108_4_hot_bread_sealed_barrel_permitted    | claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden | barley_bread_sealed_barrel_exception   |
++-----------------------------------------------------+---------------------------------------------------------+----------------------------------------+
+
+[stderr]
+{"total_ms":6505,"strata":[{"stratum":0,"rules":73,"recursive":false,"iterations":1,"duration_ms":6083,"ops":[{"op":"scan","calls":87,"duration_ms":48},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":14,"duration_ms":0},{"op":"union","calls":73,"duration_ms":6023},{"op":"filter","calls":22,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":422,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":419},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":17}
+Symbols: 34 interned (2303 bytes)

@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.
+
+item(case_top_open_oven_liver_above_lchatchila).
+legal_category(case_top_open_oven_liver_above_lchatchila, liver).
+legal_category(case_top_open_oven_liver_above_lchatchila, roasted_with_meat).
+legal_category(case_top_open_oven_liver_above_lchatchila, top_open_talmudic_oven).
+legal_category(case_top_open_oven_liver_above_lchatchila, liver_above_meat).
+legal_category(case_top_open_oven_liver_above_lchatchila, lchatchila).
+
+item(case_spit_meat_without_liver).
+legal_category(case_spit_meat_without_liver, meat).
+legal_category(case_spit_meat_without_liver, roasted_with_meat).
+legal_category(case_spit_meat_without_liver, spit_near_fire).
+legal_category(case_spit_meat_without_liver, liver_below_meat).
+legal_category(case_spit_meat_without_liver, lchatchila).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

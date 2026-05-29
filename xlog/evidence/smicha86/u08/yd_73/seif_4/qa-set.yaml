@@ -1,0 +1,52 @@
+slice_id: smicha86_u08_s73_seif_4
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_4/positive.xlog
+    source_claims:
+      - claim_yd_73_4_top_open_oven_liver_below
+      - claim_yd_73_4_top_open_oven_bedieved_permitted
+      - claim_yd_73_4_spit_lchatchila_forbidden_even_below
+      - claim_yd_73_4_rema_salted_liver_permitted_even_above
+    expected_outputs:
+      - "Mechaber top-open oven placement rule is produced for liver below meat"
+      - "Mechaber bedieved permission is produced for top-open oven liver above meat after the fact"
+      - "Mechaber spit lchatchila restriction is produced for unsalted liver below meat"
+      - "Rema salted-liver permission is produced even when the liver is above meat"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_4/negative.xlog
+    source_claims:
+      - claim_yd_73_4_top_open_oven_liver_below
+      - claim_yd_73_4_spit_lchatchila_forbidden_even_below
+    expected_outputs:
+      - "liver above meat in a top-open oven before the act does not trigger the below-placement or bedieved outcomes"
+      - "spit-roasting meat without liver does not trigger liver-specific outcomes"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_4/boundary.xlog
+    source_claims:
+      - claim_yd_73_4_spit_lchatchila_forbidden_even_below
+      - claim_yd_73_4_rema_salted_liver_permitted_even_above
+    expected_outputs:
+      - "salted liver on a spit above meat produces the Rema permission"
+      - "salted liver on a spit above meat does not produce the unsalted-liver spit restriction"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_4/conflict.xlog
+    source_claims:
+      - claim_yd_73_4_top_open_oven_liver_below
+      - claim_yd_73_4_spit_lchatchila_forbidden_even_below
+      - claim_yd_73_4_rema_salted_liver_permitted_even_above
+    expected_outputs:
+      - "conflict records top-open oven placement rule versus salted-liver exception"
+      - "conflict records spit lchatchila restriction versus salted-liver exception"
+      - "exception_to records the salted-liver permission as limiting both restrictions"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_4/provenance.xlog
+    source_claims:
+      - claim_yd_73_4_top_open_oven_liver_below
+      - claim_yd_73_4_top_open_oven_bedieved_permitted
+      - claim_yd_73_4_spit_lchatchila_forbidden_even_below
+      - claim_yd_73_4_rema_salted_liver_permitted_even_above
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_73_4, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "holds_in(<world>, <authority>, <claim>)"

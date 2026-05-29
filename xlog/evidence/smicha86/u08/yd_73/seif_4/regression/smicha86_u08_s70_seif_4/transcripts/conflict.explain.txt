@@ -1,0 +1,123 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_70/seif_4/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 17,
+    "cache_hits": 0,
+    "cache_misses": 17
+  },
+  "ast": {
+    "rules": 6,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:782f78405d2a4756",
+      "head": "expected_exception(claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all, claim_yd_70_4_both_lean_klipah_limit)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "782f78405d2a4756",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:75538377b71b8917",
+      "head": "expected_exception(claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all, claim_yd_70_4_both_lean_klipah_limit)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "75538377b71b8917",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:5304de345b2c1197",
+      "head": "actual_exception(Claim, PriorClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "5304de345b2c1197",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:de348bfe587f458e",
+      "head": "missing_exception(Claim, PriorClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "de348bfe587f458e",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:0999e1f27858394d",
+      "head": "unexpected_exception(Claim, PriorClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "0999e1f27858394d",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:689b9b663c8e3208",
+      "head": "unexpected_conflict(ClaimA, ClaimB, Topic)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "689b9b663c8e3208",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:exception_to(Claim, PriorClaim)",
+      "query": "exception_to(Claim, PriorClaim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(ClaimA, ClaimB, Topic)",
+      "query": "conflict(ClaimA, ClaimB, Topic)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

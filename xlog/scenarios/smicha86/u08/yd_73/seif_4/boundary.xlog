@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.
+
+item(case_salted_liver_spit_above_lchatchila).
+legal_category(case_salted_liver_spit_above_lchatchila, liver).
+legal_category(case_salted_liver_spit_above_lchatchila, salted_liver).
+legal_category(case_salted_liver_spit_above_lchatchila, roasted_with_meat).
+legal_category(case_salted_liver_spit_above_lchatchila, spit_near_fire).
+legal_category(case_salted_liver_spit_above_lchatchila, liver_above_meat).
+legal_category(case_salted_liver_spit_above_lchatchila, blood_reduced_by_salting).
+legal_category(case_salted_liver_spit_above_lchatchila, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_spit_forbiddance(symbol, symbol).
+
+expected_normative(rema, case_salted_liver_spit_above_lchatchila, permitted_to_roast_salted_liver_with_meat_even_above, claim_yd_73_4_rema_salted_liver_permitted_even_above).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_spit_forbiddance(Item, Claim) :-
+  actual_normative(mechaber, Item, forbidden_lchatchila_spit_roasting_liver_with_meat_even_below, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_spit_forbiddance(Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
