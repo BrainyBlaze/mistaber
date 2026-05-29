@@ -1,0 +1,67 @@
+slice_id: smicha86_u08_s69_seif_4
+generated_at: '2026-05-29T22:22:06+00:00'
+source_refs:
+  - ref_id: ref_yd_69_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:4"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_4/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_4/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_4_salt_entire_surface
+    source_ref: ref_yd_69_4
+    source_span: "Scatter salt so that no place remains without salt."
+    summary: "Mechaber requires salting the whole surface without an unsalted place."
+    role: salt_coverage_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_salt_until_inedible_no_extra
+    source_ref: ref_yd_69_4
+    source_span: "Salt until it would not be fit to eat with that salt, and no more salt than this is needed."
+    summary: "Mechaber requires enough salt to render the meat inedible at that salt level, but no excess beyond that."
+    role: salt_quantity_requirement_and_limit
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_two_sides_and_poultry_inside
+    source_ref: ref_yd_69_4
+    source_span: "Salt it on both sides, and poultry also requires salting inside."
+    summary: "Mechaber requires meat to be salted on both sides and poultry to be salted inside."
+    role: two_sides_and_poultry_inside_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_mechaber_one_side_permitted_bedieved
+    source_ref: ref_yd_69_4
+    source_span: "If it was salted only inside or outside, or a piece only on one side, it is permitted."
+    summary: "Mechaber permits inside-only, outside-only, or one-sided salting after the fact."
+    role: one_side_bedieved_permission
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_rema_one_side_forbidden_by_custom
+    source_ref: ref_yd_69_4
+    source_span: "Rema: Some forbid even after the fact, and this is the custom."
+    summary: "Rema records the custom to forbid one-sided or incomplete-side salting even after the fact."
+    role: rema_strict_custom
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_rema_need_permits_incomplete_salting
+    source_ref: ref_yd_69_4
+    source_span: "Rema: unless there is need."
+    summary: "Rema permits relying on incomplete-side salting where there is need."
+    role: need_exception
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_rema_uncooked_not_cooked_as_is
+    source_ref: ref_yd_69_4
+    source_span: "This is only if it was already cooked; if it was not cooked, do not cook it as is."
+    summary: "Rema limits the after-the-fact discussion to already-cooked meat and forbids cooking uncooked one-sided meat as is."
+    role: uncooked_as_is_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_rema_within_twelve_resalt_second_side
+    source_ref: ref_yd_69_4
+    source_span: "If it is within twelve hours from salting, salt the other unsalted side and then cook it."
+    summary: "Rema requires salting the unsalted side before cooking when still within twelve hours."
+    role: within_twelve_hour_repair
+    needs_domain_escalation: false
+  - id: claim_yd_69_4_rema_after_twelve_roast
+    source_ref: ref_yd_69_4
+    source_span: "If it is after twelve hours, roast it, because fire draws out the blood and the salted side does not absorb from the unsalted side."
+    summary: "Rema requires roasting after twelve hours and explains that fire draws out blood and prevents absorption by the salted side."
+    role: after_twelve_hour_roasting_repair
+    needs_domain_escalation: false
+domain_notes:
+  - "Surface coverage, salt quantity, two-sided salting, poultry inside salting, cooked status, need, twelve-hour timing, and roasting repair are represented as legal_category/2 atoms."
+  - "Mechaber and Rema positions are represented with authority/1, world/1, and holds_in/3 following adjacent YD 69 slices."
+  - "Rema's need exception and repair options are represented with exception_to/2 and conflict/3 review boundaries against the incomplete-side salting stringency."

@@ -1,0 +1,19 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_4/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------+---------------------------------------------------+-----------------------------------------------------+
+| computed_0 | c0                                 | computed_2                                        | computed_3                                          |
++------------+------------------------------------+---------------------------------------------------+-----------------------------------------------------+
+| mechaber   | case_poultry_inside_only_bedieved  | inside_or_outside_only_poultry_permitted_bedieved | claim_yd_69_4_mechaber_one_side_permitted_bedieved  |
+| mechaber   | case_poultry_outside_only_bedieved | inside_or_outside_only_poultry_permitted_bedieved | claim_yd_69_4_mechaber_one_side_permitted_bedieved  |
+| rema       | case_uncooked_cook_as_is           | uncooked_incomplete_side_may_not_be_cooked_as_is  | claim_yd_69_4_rema_uncooked_not_cooked_as_is        |
+| rema       | case_within_twelve                 | within_twelve_hours_resalt_second_side_then_cook  | claim_yd_69_4_rema_within_twelve_resalt_second_side |
+| rema       | case_after_twelve                  | after_twelve_hours_roast_required                 | claim_yd_69_4_rema_after_twelve_roast               |
+| rema       | case_after_twelve                  | fire_draws_blood_prevents_absorption              | claim_yd_69_4_rema_after_twelve_roast               |
++------------+------------------------------------+---------------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":2837,"strata":[{"stratum":0,"rules":140,"recursive":false,"iterations":1,"duration_ms":2761,"ops":[{"op":"scan","calls":185,"duration_ms":18},{"op":"union","calls":140,"duration_ms":2711},{"op":"join","calls":45,"duration_ms":7},{"op":"project","calls":14,"duration_ms":1},{"op":"filter","calls":59,"duration_ms":18}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":75,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":73},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 77 interned (4895 bytes)

@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.
+
+item(case_poultry_inside_only_bedieved).
+legal_category(case_poultry_inside_only_bedieved, poultry).
+legal_category(case_poultry_inside_only_bedieved, salting_meat).
+legal_category(case_poultry_inside_only_bedieved, bedieved).
+legal_category(case_poultry_inside_only_bedieved, salted_inside_only).
+
+item(case_poultry_outside_only_bedieved).
+legal_category(case_poultry_outside_only_bedieved, poultry).
+legal_category(case_poultry_outside_only_bedieved, salting_meat).
+legal_category(case_poultry_outside_only_bedieved, bedieved).
+legal_category(case_poultry_outside_only_bedieved, salted_outside_only).
+
+item(case_uncooked_cook_as_is).
+legal_category(case_uncooked_cook_as_is, meat).
+legal_category(case_uncooked_cook_as_is, salting_meat).
+legal_category(case_uncooked_cook_as_is, one_side_salted).
+legal_category(case_uncooked_cook_as_is, not_yet_cooked).
+legal_category(case_uncooked_cook_as_is, cook_as_is).
+
+item(case_within_twelve).
+legal_category(case_within_twelve, meat).
+legal_category(case_within_twelve, salting_meat).
+legal_category(case_within_twelve, one_side_salted).
+legal_category(case_within_twelve, not_yet_cooked).
+legal_category(case_within_twelve, within_twelve_hours_after_salting).
+
+item(case_after_twelve).
+legal_category(case_after_twelve, meat).
+legal_category(case_after_twelve, salting_meat).
+legal_category(case_after_twelve, one_side_salted).
+legal_category(case_after_twelve, not_yet_cooked).
+legal_category(case_after_twelve, after_twelve_hours_after_salting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_poultry_inside_only_bedieved, inside_or_outside_only_poultry_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_normative(mechaber, case_poultry_outside_only_bedieved, inside_or_outside_only_poultry_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_normative(rema, case_uncooked_cook_as_is, uncooked_incomplete_side_may_not_be_cooked_as_is, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+expected_normative(rema, case_within_twelve, within_twelve_hours_resalt_second_side_then_cook, claim_yd_69_4_rema_within_twelve_resalt_second_side).
+expected_normative(rema, case_after_twelve, after_twelve_hours_roast_required, claim_yd_69_4_rema_after_twelve_roast).
+expected_normative(rema, case_after_twelve, fire_draws_blood_prevents_absorption, claim_yd_69_4_rema_after_twelve_roast).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

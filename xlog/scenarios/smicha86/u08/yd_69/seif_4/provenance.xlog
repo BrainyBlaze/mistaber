@@ -1,0 +1,109 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_4_salt_entire_surface).
+expected_claim(claim_yd_69_4_salt_until_inedible_no_extra).
+expected_claim(claim_yd_69_4_two_sides_and_poultry_inside).
+expected_claim(claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_claim(claim_yd_69_4_rema_one_side_forbidden_by_custom).
+expected_claim(claim_yd_69_4_rema_need_permits_incomplete_salting).
+expected_claim(claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+expected_claim(claim_yd_69_4_rema_within_twelve_resalt_second_side).
+expected_claim(claim_yd_69_4_rema_after_twelve_roast).
+
+expected_support(rule_yd_69_4_salt_entire_surface, claim_yd_69_4_salt_entire_surface).
+expected_support(rule_yd_69_4_salt_until_inedible, claim_yd_69_4_salt_until_inedible_no_extra).
+expected_support(rule_yd_69_4_no_extra_salt_required, claim_yd_69_4_salt_until_inedible_no_extra).
+expected_support(rule_yd_69_4_two_sided_piece, claim_yd_69_4_two_sides_and_poultry_inside).
+expected_support(rule_yd_69_4_poultry_inside, claim_yd_69_4_two_sides_and_poultry_inside).
+expected_support(rule_yd_69_4_mechaber_one_side_permitted, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_support(rule_yd_69_4_rema_incomplete_side_forbidden, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+expected_support(rule_yd_69_4_rema_need_permits, claim_yd_69_4_rema_need_permits_incomplete_salting).
+expected_support(rule_yd_69_4_rema_uncooked_not_cooked_as_is, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+expected_support(rule_yd_69_4_rema_within_twelve_resalt, claim_yd_69_4_rema_within_twelve_resalt_second_side).
+expected_support(rule_yd_69_4_rema_after_twelve_roast, claim_yd_69_4_rema_after_twelve_roast).
+expected_support(rule_yd_69_4_rema_fire_draws_blood, claim_yd_69_4_rema_after_twelve_roast).
+
+expected_exception(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_exception(claim_yd_69_4_rema_need_permits_incomplete_salting, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+expected_exception(claim_yd_69_4_rema_within_twelve_resalt_second_side, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+expected_exception(claim_yd_69_4_rema_after_twelve_roast, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+
+expected_conflict(claim_yd_69_4_mechaber_one_side_permitted_bedieved, claim_yd_69_4_rema_one_side_forbidden_by_custom, one_side_salting_bedieved_authority_boundary).
+expected_conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_need_permits_incomplete_salting, need_exception_to_custom_boundary).
+expected_conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_within_twelve_resalt_second_side, within_twelve_repair_exception_boundary).
+expected_conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_after_twelve_roast, after_twelve_roasting_exception_boundary).
+
+expected_condition(claim_yd_69_4_salt_entire_surface, no_unsalted_place).
+expected_condition(claim_yd_69_4_salt_until_inedible_no_extra, salt_amount_inedible).
+expected_condition(claim_yd_69_4_two_sides_and_poultry_inside, piece_salted_both_sides).
+expected_condition(claim_yd_69_4_two_sides_and_poultry_inside, salted_inside).
+expected_condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, bedieved).
+expected_condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, already_cooked).
+expected_condition(claim_yd_69_4_rema_need_permits_incomplete_salting, great_need).
+expected_condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, cook_as_is).
+expected_condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, within_twelve_hours_after_salting).
+expected_condition(claim_yd_69_4_rema_after_twelve_roast, after_twelve_hours_after_salting).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_4, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_4, Display).
+?- source_claim(Claim, ref_yd_69_4, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

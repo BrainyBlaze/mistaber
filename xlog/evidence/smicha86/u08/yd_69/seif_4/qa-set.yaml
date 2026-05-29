@@ -1,0 +1,48 @@
+slice_id: smicha86_u08_s69_seif_4
+generated_at: '2026-05-29T22:28:08+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_4/positive.xlog
+    purpose: "Source-matching salt-coverage, salt-quantity, two-sided salting, poultry-inside salting, Mechaber bedieved, Rema custom, and need-exception cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_full_surface full_surface_salt_required"
+      - "mechaber case_salt_quantity salt_until_inedible_required"
+      - "mechaber case_salt_quantity no_extra_salt_required"
+      - "mechaber case_two_sided_piece two_sided_salting_required"
+      - "mechaber case_poultry_inside poultry_inside_salting_required"
+      - "mechaber case_one_side_bedieved one_side_salting_permitted_bedieved"
+      - "rema case_rema_already_cooked_no_need rema_incomplete_side_salting_forbidden_by_custom"
+      - "rema case_rema_need one_side_salting_permitted_for_need"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_4/negative.xlog
+    purpose: "Partial coverage, salt quantity without inedibility, one-sided salting without bedieved/custom context, and uncooked one-sided meat without repair mode do not trigger YD 69:4 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_4/boundary.xlog
+    purpose: "Covers poultry inside/outside-only bedieved, uncooked cook-as-is prohibition, within-twelve-hour re-salting repair, and after-twelve-hour roasting repair."
+    expected_outputs:
+      - "mechaber case_poultry_inside_only_bedieved inside_or_outside_only_poultry_permitted_bedieved"
+      - "mechaber case_poultry_outside_only_bedieved inside_or_outside_only_poultry_permitted_bedieved"
+      - "rema case_uncooked_cook_as_is uncooked_incomplete_side_may_not_be_cooked_as_is"
+      - "rema case_within_twelve within_twelve_hours_resalt_second_side_then_cook"
+      - "rema case_after_twelve after_twelve_hours_roast_required"
+      - "rema case_after_twelve fire_draws_blood_prevents_absorption"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_4/conflict.xlog
+    purpose: "Records authority and exception boundaries around one-sided/incomplete salting, need, and the two repair routes."
+    expected_outputs:
+      - "claim_yd_69_4_mechaber_one_side_permitted_bedieved claim_yd_69_4_rema_one_side_forbidden_by_custom one_side_salting_bedieved_authority_boundary"
+      - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_need_permits_incomplete_salting need_exception_to_custom_boundary"
+      - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_within_twelve_resalt_second_side within_twelve_repair_exception_boundary"
+      - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_after_twelve_roast after_twelve_roasting_exception_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_4/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 69:4 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_4"
+      - "nine source_claim facts"
+      - "twelve supports_claim facts"
+      - "four exception_to facts"
+      - "four conflict facts"
+      - "representative condition facts for salt coverage, salt amount, side coverage, poultry salting, cooked status, need, timing, and roasting repair"

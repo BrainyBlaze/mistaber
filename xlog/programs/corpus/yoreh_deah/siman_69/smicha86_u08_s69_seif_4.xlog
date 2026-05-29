@@ -1,0 +1,206 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_4, "Shulchan Arukh, Yoreh De'ah 69:4").
+
+source_claim(claim_yd_69_4_salt_entire_surface, ref_yd_69_4, "Salt must be scattered so that no place remains without salt.").
+source_claim(claim_yd_69_4_salt_until_inedible_no_extra, ref_yd_69_4, "Salt must be enough to make the meat inedible with that salt, but no extra salt is needed.").
+source_claim(claim_yd_69_4_two_sides_and_poultry_inside, ref_yd_69_4, "Meat is salted on both sides, and poultry is also salted inside.").
+source_claim(claim_yd_69_4_mechaber_one_side_permitted_bedieved, ref_yd_69_4, "If meat or poultry was salted only on one side, only inside, or only outside, it is permitted after the fact.").
+source_claim(claim_yd_69_4_rema_one_side_forbidden_by_custom, ref_yd_69_4, "Rema records the custom to forbid incomplete-side salting even after the fact.").
+source_claim(claim_yd_69_4_rema_need_permits_incomplete_salting, ref_yd_69_4, "Rema permits relying on incomplete-side salting where there is need.").
+source_claim(claim_yd_69_4_rema_uncooked_not_cooked_as_is, ref_yd_69_4, "If incomplete-side salted meat has not yet been cooked, it may not be cooked as is.").
+source_claim(claim_yd_69_4_rema_within_twelve_resalt_second_side, ref_yd_69_4, "Within twelve hours from salting, the unsalted side is salted and the meat is cooked afterward.").
+source_claim(claim_yd_69_4_rema_after_twelve_roast, ref_yd_69_4, "After twelve hours from salting, the meat is roasted; fire draws out the blood and prevents the salted side from absorbing from the unsalted side.").
+
+supports_claim(rule_yd_69_4_salt_entire_surface, claim_yd_69_4_salt_entire_surface).
+supports_claim(rule_yd_69_4_salt_until_inedible, claim_yd_69_4_salt_until_inedible_no_extra).
+supports_claim(rule_yd_69_4_no_extra_salt_required, claim_yd_69_4_salt_until_inedible_no_extra).
+supports_claim(rule_yd_69_4_two_sided_piece, claim_yd_69_4_two_sides_and_poultry_inside).
+supports_claim(rule_yd_69_4_poultry_inside, claim_yd_69_4_two_sides_and_poultry_inside).
+supports_claim(rule_yd_69_4_mechaber_one_side_permitted, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+supports_claim(rule_yd_69_4_rema_incomplete_side_forbidden, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+supports_claim(rule_yd_69_4_rema_need_permits, claim_yd_69_4_rema_need_permits_incomplete_salting).
+supports_claim(rule_yd_69_4_rema_uncooked_not_cooked_as_is, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+supports_claim(rule_yd_69_4_rema_within_twelve_resalt, claim_yd_69_4_rema_within_twelve_resalt_second_side).
+supports_claim(rule_yd_69_4_rema_after_twelve_roast, claim_yd_69_4_rema_after_twelve_roast).
+supports_claim(rule_yd_69_4_rema_fire_draws_blood, claim_yd_69_4_rema_after_twelve_roast).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_4_salt_entire_surface).
+holds_in(mechaber, mechaber, claim_yd_69_4_salt_until_inedible_no_extra).
+holds_in(mechaber, mechaber, claim_yd_69_4_two_sides_and_poultry_inside).
+holds_in(mechaber, mechaber, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+holds_in(rema, rema, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+holds_in(rema, rema, claim_yd_69_4_rema_need_permits_incomplete_salting).
+holds_in(rema, rema, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+holds_in(rema, rema, claim_yd_69_4_rema_within_twelve_resalt_second_side).
+holds_in(rema, rema, claim_yd_69_4_rema_after_twelve_roast).
+
+condition(claim_yd_69_4_salt_entire_surface, meat).
+condition(claim_yd_69_4_salt_entire_surface, salting_meat).
+condition(claim_yd_69_4_salt_entire_surface, full_surface_salted).
+condition(claim_yd_69_4_salt_entire_surface, no_unsalted_place).
+condition(claim_yd_69_4_salt_until_inedible_no_extra, meat).
+condition(claim_yd_69_4_salt_until_inedible_no_extra, salting_meat).
+condition(claim_yd_69_4_salt_until_inedible_no_extra, salt_amount_inedible).
+condition(claim_yd_69_4_salt_until_inedible_no_extra, no_extra_salt).
+condition(claim_yd_69_4_two_sides_and_poultry_inside, meat).
+condition(claim_yd_69_4_two_sides_and_poultry_inside, poultry).
+condition(claim_yd_69_4_two_sides_and_poultry_inside, salting_meat).
+condition(claim_yd_69_4_two_sides_and_poultry_inside, piece_salted_both_sides).
+condition(claim_yd_69_4_two_sides_and_poultry_inside, salted_inside).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, meat).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, poultry).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, salting_meat).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, one_side_salted).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, salted_inside_only).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, salted_outside_only).
+condition(claim_yd_69_4_mechaber_one_side_permitted_bedieved, bedieved).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, meat).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, poultry).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, salting_meat).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, one_side_salted).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, already_cooked).
+condition(claim_yd_69_4_rema_one_side_forbidden_by_custom, no_great_need).
+condition(claim_yd_69_4_rema_need_permits_incomplete_salting, meat).
+condition(claim_yd_69_4_rema_need_permits_incomplete_salting, salting_meat).
+condition(claim_yd_69_4_rema_need_permits_incomplete_salting, one_side_salted).
+condition(claim_yd_69_4_rema_need_permits_incomplete_salting, already_cooked).
+condition(claim_yd_69_4_rema_need_permits_incomplete_salting, great_need).
+condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, meat).
+condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, salting_meat).
+condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, one_side_salted).
+condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, not_yet_cooked).
+condition(claim_yd_69_4_rema_uncooked_not_cooked_as_is, cook_as_is).
+condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, meat).
+condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, salting_meat).
+condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, one_side_salted).
+condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, not_yet_cooked).
+condition(claim_yd_69_4_rema_within_twelve_resalt_second_side, within_twelve_hours_after_salting).
+condition(claim_yd_69_4_rema_after_twelve_roast, meat).
+condition(claim_yd_69_4_rema_after_twelve_roast, salting_meat).
+condition(claim_yd_69_4_rema_after_twelve_roast, one_side_salted).
+condition(claim_yd_69_4_rema_after_twelve_roast, not_yet_cooked).
+condition(claim_yd_69_4_rema_after_twelve_roast, after_twelve_hours_after_salting).
+condition(claim_yd_69_4_rema_after_twelve_roast, roasting_repair).
+
+exception_to(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+exception_to(claim_yd_69_4_rema_need_permits_incomplete_salting, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+exception_to(claim_yd_69_4_rema_within_twelve_resalt_second_side, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+exception_to(claim_yd_69_4_rema_after_twelve_roast, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+
+conflict(claim_yd_69_4_mechaber_one_side_permitted_bedieved, claim_yd_69_4_rema_one_side_forbidden_by_custom, one_side_salting_bedieved_authority_boundary).
+conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_need_permits_incomplete_salting, need_exception_to_custom_boundary).
+conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_within_twelve_resalt_second_side, within_twelve_repair_exception_boundary).
+conflict(claim_yd_69_4_rema_one_side_forbidden_by_custom, claim_yd_69_4_rema_after_twelve_roast, after_twelve_roasting_exception_boundary).
+
+normative_outcome(mechaber, Case, full_surface_salt_required, claim_yd_69_4_salt_entire_surface) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, full_surface_salted),
+  legal_category(Case, no_unsalted_place).
+
+normative_outcome(mechaber, Case, salt_until_inedible_required, claim_yd_69_4_salt_until_inedible_no_extra) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, salt_amount_inedible).
+
+normative_outcome(mechaber, Case, no_extra_salt_required, claim_yd_69_4_salt_until_inedible_no_extra) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, salt_amount_inedible),
+  legal_category(Case, no_extra_salt).
+
+normative_outcome(mechaber, Case, two_sided_salting_required, claim_yd_69_4_two_sides_and_poultry_inside) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, piece_salted_both_sides).
+
+normative_outcome(mechaber, Case, poultry_inside_salting_required, claim_yd_69_4_two_sides_and_poultry_inside) :-
+  legal_category(Case, poultry),
+  legal_category(Case, salting_meat),
+  legal_category(Case, salted_inside).
+
+normative_outcome(mechaber, Case, one_side_salting_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, bedieved).
+
+normative_outcome(mechaber, Case, inside_or_outside_only_poultry_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved) :-
+  legal_category(Case, poultry),
+  legal_category(Case, salting_meat),
+  legal_category(Case, bedieved),
+  legal_category(Case, salted_inside_only).
+
+normative_outcome(mechaber, Case, inside_or_outside_only_poultry_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved) :-
+  legal_category(Case, poultry),
+  legal_category(Case, salting_meat),
+  legal_category(Case, bedieved),
+  legal_category(Case, salted_outside_only).
+
+normative_outcome(rema, Case, rema_incomplete_side_salting_forbidden_by_custom, claim_yd_69_4_rema_one_side_forbidden_by_custom) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, already_cooked),
+  legal_category(Case, no_great_need).
+
+normative_outcome(rema, Case, one_side_salting_permitted_for_need, claim_yd_69_4_rema_need_permits_incomplete_salting) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, already_cooked),
+  legal_category(Case, great_need).
+
+normative_outcome(rema, Case, uncooked_incomplete_side_may_not_be_cooked_as_is, claim_yd_69_4_rema_uncooked_not_cooked_as_is) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, not_yet_cooked),
+  legal_category(Case, cook_as_is).
+
+normative_outcome(rema, Case, within_twelve_hours_resalt_second_side_then_cook, claim_yd_69_4_rema_within_twelve_resalt_second_side) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, not_yet_cooked),
+  legal_category(Case, within_twelve_hours_after_salting).
+
+normative_outcome(rema, Case, after_twelve_hours_roast_required, claim_yd_69_4_rema_after_twelve_roast) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, not_yet_cooked),
+  legal_category(Case, after_twelve_hours_after_salting).
+
+normative_outcome(rema, Case, fire_draws_blood_prevents_absorption, claim_yd_69_4_rema_after_twelve_roast) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, one_side_salted),
+  legal_category(Case, not_yet_cooked),
+  legal_category(Case, after_twelve_hours_after_salting).
