@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+private pred expected_source_claim(symbol, symbol).
+private pred actual_source_claim(symbol, symbol).
+private pred missing_source_claim(symbol, symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_source_claim(claim_yd_73_5_mechaber_salt_liver_below_not_above, ref_yd_73_5).
+expected_source_claim(claim_yd_73_5_rema_custom_not_salt_liver, ref_yd_73_5).
+expected_source_claim(claim_yd_73_5_rema_light_salt_for_roasting, ref_yd_73_5).
+expected_source_claim(claim_yd_73_5_rema_salted_liver_bedieved_permitted, ref_yd_73_5).
+expected_source_claim(claim_yd_73_5_rema_poultry_peel_stringency, ref_yd_73_5).
+expected_source_claim(claim_yd_73_5_rema_wash_after_roasting, ref_yd_73_5).
+
+expected_support(rule_yd_73_5_salt_liver_below_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+expected_support(rule_yd_73_5_forbidden_salt_liver_above_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+expected_support(rule_yd_73_5_custom_not_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver).
+expected_support(rule_yd_73_5_light_salt_liver_on_spit_or_fire, claim_yd_73_5_rema_light_salt_for_roasting).
+expected_support(rule_yd_73_5_permitted_salted_liver_with_meat_even_above, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+expected_support(rule_yd_73_5_permitted_salted_liver_alone, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+expected_support(rule_yd_73_5_peel_attached_liver_stringency, claim_yd_73_5_rema_poultry_peel_stringency).
+expected_support(rule_yd_73_5_wash_liver_after_roasting, claim_yd_73_5_rema_wash_after_roasting).
+expected_support(rule_yd_73_5_permitted_if_not_washed, claim_yd_73_5_rema_wash_after_roasting).
+
+expected_holds(mechaber, mechaber, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+expected_holds(rema, rema, claim_yd_73_5_rema_custom_not_salt_liver).
+expected_holds(rema, rema, claim_yd_73_5_rema_light_salt_for_roasting).
+expected_holds(rema, rema, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+expected_holds(rema, rema, claim_yd_73_5_rema_poultry_peel_stringency).
+expected_holds(rema, rema, claim_yd_73_5_rema_wash_after_roasting).
+
+actual_source_claim(Claim, Ref) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_source_claim(Claim, Ref) :-
+  expected_source_claim(Claim, Ref),
+  not actual_source_claim(Claim, Ref).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+:- missing_source_claim(Claim, Ref).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Text).

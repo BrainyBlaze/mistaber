@@ -1,0 +1,140 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_73_5, "Shulchan Arukh, Yoreh De'ah 73:5").
+
+source_claim(claim_yd_73_5_mechaber_salt_liver_below_not_above, ref_yd_73_5, "Initially liver should not be salted on top of meat, but below it.").
+source_claim(claim_yd_73_5_rema_custom_not_salt_liver, ref_yd_73_5, "Rema records the custom not to salt liver at all, even alone, and not to change the custom.").
+source_claim(claim_yd_73_5_rema_light_salt_for_roasting, ref_yd_73_5, "Rema allows only light salting when the liver is on a spit or on the fire for roasting.").
+source_claim(claim_yd_73_5_rema_salted_liver_bedieved_permitted, ref_yd_73_5, "If liver was salted, alone or with meat, even on top of meat, everything remains permitted.").
+source_claim(claim_yd_73_5_rema_poultry_peel_stringency, ref_yd_73_5, "Some say to peel or cut a little around liver attached to poultry, but this is only a stringency.").
+source_claim(claim_yd_73_5_rema_wash_after_roasting, ref_yd_73_5, "The custom is to wash liver after roasting because of adhered blood; if not washed, it is permitted.").
+
+supports_claim(rule_yd_73_5_salt_liver_below_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+supports_claim(rule_yd_73_5_forbidden_salt_liver_above_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+supports_claim(rule_yd_73_5_custom_not_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver).
+supports_claim(rule_yd_73_5_light_salt_liver_on_spit_or_fire, claim_yd_73_5_rema_light_salt_for_roasting).
+supports_claim(rule_yd_73_5_permitted_salted_liver_with_meat_even_above, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+supports_claim(rule_yd_73_5_permitted_salted_liver_alone, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+supports_claim(rule_yd_73_5_peel_attached_liver_stringency, claim_yd_73_5_rema_poultry_peel_stringency).
+supports_claim(rule_yd_73_5_wash_liver_after_roasting, claim_yd_73_5_rema_wash_after_roasting).
+supports_claim(rule_yd_73_5_permitted_if_not_washed, claim_yd_73_5_rema_wash_after_roasting).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+holds_in(rema, rema, claim_yd_73_5_rema_custom_not_salt_liver).
+holds_in(rema, rema, claim_yd_73_5_rema_light_salt_for_roasting).
+holds_in(rema, rema, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+holds_in(rema, rema, claim_yd_73_5_rema_poultry_peel_stringency).
+holds_in(rema, rema, claim_yd_73_5_rema_wash_after_roasting).
+
+condition(claim_yd_73_5_mechaber_salt_liver_below_not_above, liver).
+condition(claim_yd_73_5_mechaber_salt_liver_below_not_above, salting_with_meat).
+condition(claim_yd_73_5_mechaber_salt_liver_below_not_above, liver_below_meat).
+condition(claim_yd_73_5_mechaber_salt_liver_below_not_above, liver_above_meat).
+condition(claim_yd_73_5_mechaber_salt_liver_below_not_above, lchatchila).
+condition(claim_yd_73_5_rema_custom_not_salt_liver, liver).
+condition(claim_yd_73_5_rema_custom_not_salt_liver, salted_alone).
+condition(claim_yd_73_5_rema_custom_not_salt_liver, lchatchila).
+condition(claim_yd_73_5_rema_light_salt_for_roasting, liver).
+condition(claim_yd_73_5_rema_light_salt_for_roasting, roasting_preparation).
+condition(claim_yd_73_5_rema_light_salt_for_roasting, on_spit_or_fire).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, liver).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, salted_liver).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, salting_with_meat).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, salted_alone).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, liver_above_meat).
+condition(claim_yd_73_5_rema_salted_liver_bedieved_permitted, bedieved).
+condition(claim_yd_73_5_rema_poultry_peel_stringency, liver).
+condition(claim_yd_73_5_rema_poultry_peel_stringency, attached_to_poultry).
+condition(claim_yd_73_5_rema_poultry_peel_stringency, stringency).
+condition(claim_yd_73_5_rema_wash_after_roasting, liver).
+condition(claim_yd_73_5_rema_wash_after_roasting, roasted_liver).
+condition(claim_yd_73_5_rema_wash_after_roasting, after_roasting).
+condition(claim_yd_73_5_rema_wash_after_roasting, not_washed_after_roasting).
+condition(claim_yd_73_5_rema_wash_after_roasting, bedieved).
+
+exception_to(claim_yd_73_5_rema_light_salt_for_roasting, claim_yd_73_5_rema_custom_not_salt_liver).
+exception_to(claim_yd_73_5_rema_salted_liver_bedieved_permitted, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+exception_to(claim_yd_73_5_rema_salted_liver_bedieved_permitted, claim_yd_73_5_rema_custom_not_salt_liver).
+
+conflict(claim_yd_73_5_mechaber_salt_liver_below_not_above, claim_yd_73_5_rema_custom_not_salt_liver, mechaber_salting_position_vs_rema_no_salting_custom).
+conflict(claim_yd_73_5_rema_custom_not_salt_liver, claim_yd_73_5_rema_light_salt_for_roasting, no_salting_custom_vs_light_salting_roasting_boundary).
+
+normative_outcome(mechaber, Case, salt_liver_below_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above) :-
+  legal_category(Case, liver),
+  legal_category(Case, salting_with_meat),
+  legal_category(Case, liver_below_meat),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, forbidden_lchatchila_salt_liver_above_meat, claim_yd_73_5_mechaber_salt_liver_below_not_above) :-
+  legal_category(Case, liver),
+  legal_category(Case, salting_with_meat),
+  legal_category(Case, liver_above_meat),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, custom_not_to_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver) :-
+  legal_category(Case, liver),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, lightly_salt_liver_only_on_spit_or_fire, claim_yd_73_5_rema_light_salt_for_roasting) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasting_preparation),
+  legal_category(Case, on_spit_or_fire).
+
+normative_outcome(rema, Case, permitted_bedieved_salted_liver_with_meat_even_above, claim_yd_73_5_rema_salted_liver_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, salted_liver),
+  legal_category(Case, salting_with_meat),
+  legal_category(Case, liver_above_meat),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, permitted_bedieved_salted_liver_alone, claim_yd_73_5_rema_salted_liver_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, salted_liver),
+  legal_category(Case, salted_alone),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, peel_around_attached_liver_stringency, claim_yd_73_5_rema_poultry_peel_stringency) :-
+  legal_category(Case, liver),
+  legal_category(Case, attached_to_poultry).
+
+normative_outcome(rema, Case, wash_liver_after_roasting_custom, claim_yd_73_5_rema_wash_after_roasting) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted_liver),
+  legal_category(Case, after_roasting).
+
+normative_outcome(rema, Case, permitted_if_roasted_liver_not_washed, claim_yd_73_5_rema_wash_after_roasting) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted_liver),
+  legal_category(Case, not_washed_after_roasting),
+  legal_category(Case, bedieved).

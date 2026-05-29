@@ -1,0 +1,75 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_70_4 | Shulchan Arukh, Yoreh De'ah 70:4 |
++-------------+----------------------------------+
+__xlog_query_1
++----------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                       | c1          | c2                                                                                                                                 |
++----------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_70_4_both_lean_klipah_limit                     | ref_yd_70_4 | Mechaber limits the previous klipah-only salting-contact rule to cases where both pieces are lean.                                 |
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | ref_yd_70_4 | Mechaber rules that a fatty-relevant contact case is prohibited throughout when the salted treifah is below.                       |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | ref_yd_70_4 | Mechaber treats a lean forbidden piece with a fatty permitted piece as a whole-piece spread case when the salted treifah is below. |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | ref_yd_70_4 | The lower salted treifah condition is grounded in tataah gavar.                                                                    |
+| claim_yd_70_4_rema_refer_to_yd_105_practice              | ref_yd_70_4 | Rema records Yoreh Deah 105 as the practice reference for this fatty salting case.                                                 |
++----------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------+----------------------------------------------------------+
+| c0                                                     | c1                                                       |
++--------------------------------------------------------+----------------------------------------------------------+
+| rule_yd_70_4_both_lean_klipah_only                     | claim_yd_70_4_both_lean_klipah_limit                     |
+| rule_yd_70_4_one_fatty_lower_issur_spreads             | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| rule_yd_70_4_one_fatty_lower_issur_prohibited_entirely | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| rule_yd_70_4_lean_issur_fatty_heter_spreads            | claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      |
+| rule_yd_70_4_tataah_gavar_lower_dominates              | claim_yd_70_4_lower_salted_treifah_tataah_gavar          |
+| rule_yd_70_4_rema_yd105_practice_pointer               | claim_yd_70_4_rema_refer_to_yd_105_practice              |
++--------------------------------------------------------+----------------------------------------------------------+
+__xlog_query_3
++----------+----------+----------------------------------------------------------+
+| c0       | c1       | c2                                                       |
++----------+----------+----------------------------------------------------------+
+| mechaber | mechaber | claim_yd_70_4_both_lean_klipah_limit                     |
+| mechaber | mechaber | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber | mechaber | claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      |
+| mechaber | mechaber | claim_yd_70_4_lower_salted_treifah_tataah_gavar          |
+| rema     | rema     | claim_yd_70_4_rema_refer_to_yd_105_practice              |
++----------+----------+----------------------------------------------------------+
+__xlog_query_4
++----------------------------------------------------------+-----------------------------------+
+| c0                                                       | c1                                |
++----------------------------------------------------------+-----------------------------------+
+| claim_yd_70_4_both_lean_klipah_limit                     | both_pieces_lean                  |
+| claim_yd_70_4_both_lean_klipah_limit                     | issur_salted                      |
+| claim_yd_70_4_both_lean_klipah_limit                     | contact_between_issur_and_heter   |
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | issur_salted                      |
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | contact_between_issur_and_heter   |
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | one_piece_fatty                   |
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | issur_lower                       |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | issur_salted                      |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | contact_between_issur_and_heter   |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | issur_lower                       |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | lean_issur                        |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | fatty_heter                       |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | issur_salted                      |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | contact_between_issur_and_heter   |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | one_piece_fatty                   |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | issur_lower                       |
+| claim_yd_70_4_lower_salted_treifah_tataah_gavar          | tataah_gavar                      |
+| claim_yd_70_4_rema_refer_to_yd_105_practice              | references_yd_105_custom_practice |
++----------------------------------------------------------+-----------------------------------+
+__xlog_query_5
++----------------------------------------------------------+--------------------------------------+
+| c0                                                       | c1                                   |
++----------------------------------------------------------+--------------------------------------+
+| claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all | claim_yd_70_4_both_lean_klipah_limit |
+| claim_yd_70_4_lean_treifah_fatty_kosher_spreads_all      | claim_yd_70_4_both_lean_klipah_limit |
++----------------------------------------------------------+--------------------------------------+
+
+[stderr]
+{"total_ms":22614,"strata":[{"stratum":0,"rules":83,"recursive":false,"iterations":1,"duration_ms":22418,"ops":[{"op":"union","calls":83,"duration_ms":22304},{"op":"scan","calls":98,"duration_ms":108},{"op":"project","calls":5,"duration_ms":0},{"op":"join","calls":15,"duration_ms":0},{"op":"filter","calls":20,"duration_ms":1}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":196,"ops":[{"op":"scan","calls":20,"duration_ms":2},{"op":"filter","calls":1,"duration_ms":0},{"op":"diff","calls":5,"duration_ms":189},{"op":"union","calls":10,"duration_ms":0},{"op":"project","calls":11,"duration_ms":1},{"op":"join","calls":5,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":38}
+Symbols: 34 interned (2262 bytes)

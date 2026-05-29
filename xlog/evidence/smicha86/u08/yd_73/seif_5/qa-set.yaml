@@ -1,0 +1,62 @@
+slice_id: smicha86_u08_s73_seif_5
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_5/positive.xlog
+    source_claims:
+      - claim_yd_73_5_mechaber_salt_liver_below_not_above
+      - claim_yd_73_5_rema_custom_not_salt_liver
+      - claim_yd_73_5_rema_light_salt_for_roasting
+      - claim_yd_73_5_rema_salted_liver_bedieved_permitted
+      - claim_yd_73_5_rema_poultry_peel_stringency
+      - claim_yd_73_5_rema_wash_after_roasting
+    expected_outputs:
+      - "Mechaber below-meat salting placement is produced for liver salted with meat lchatchila."
+      - "Mechaber above-meat salting restriction is produced for liver above meat lchatchila."
+      - "Rema no-salting custom is produced for ordinary lchatchila liver salting, including salting with meat."
+      - "Rema light-salting boundary is produced for liver on a spit or fire for roasting."
+      - "Rema bedieved permission is produced for salted liver with meat even above meat."
+      - "Rema stringency is produced for liver attached to poultry."
+      - "Rema washing custom is produced after roasting."
+      - "Rema permission is produced when roasted liver was not washed."
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_5/negative.xlog
+    source_claims:
+      - claim_yd_73_5_mechaber_salt_liver_below_not_above
+      - claim_yd_73_5_rema_custom_not_salt_liver
+      - claim_yd_73_5_rema_wash_after_roasting
+    expected_outputs:
+      - "Meat salted without liver does not trigger liver salting outcomes."
+      - "Unroasted liver does not trigger the after-roasting washing custom."
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_5/boundary.xlog
+    source_claims:
+      - claim_yd_73_5_rema_salted_liver_bedieved_permitted
+      - claim_yd_73_5_rema_wash_after_roasting
+    expected_outputs:
+      - "Salted liver alone after the fact is permitted."
+      - "Roasted liver that was not washed is permitted but does not produce the washing custom outcome."
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_5/conflict.xlog
+    source_claims:
+      - claim_yd_73_5_mechaber_salt_liver_below_not_above
+      - claim_yd_73_5_rema_custom_not_salt_liver
+      - claim_yd_73_5_rema_light_salt_for_roasting
+      - claim_yd_73_5_rema_salted_liver_bedieved_permitted
+    expected_outputs:
+      - "conflict records Mechaber salting placement versus Rema no-salting custom."
+      - "conflict records Rema no-salting custom versus Rema light-salting roasting boundary."
+      - "exception_to records light-salting and bedieved permission boundaries."
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    source_claims:
+      - claim_yd_73_5_mechaber_salt_liver_below_not_above
+      - claim_yd_73_5_rema_custom_not_salt_liver
+      - claim_yd_73_5_rema_light_salt_for_roasting
+      - claim_yd_73_5_rema_salted_liver_bedieved_permitted
+      - claim_yd_73_5_rema_poultry_peel_stringency
+      - claim_yd_73_5_rema_wash_after_roasting
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_73_5, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "holds_in(<world>, <authority>, <claim>)"

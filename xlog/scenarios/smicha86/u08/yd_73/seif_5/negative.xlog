@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+item(case_meat_salted_without_liver).
+legal_category(case_meat_salted_without_liver, meat).
+legal_category(case_meat_salted_without_liver, salting_with_meat).
+legal_category(case_meat_salted_without_liver, liver_below_meat).
+legal_category(case_meat_salted_without_liver, lchatchila).
+
+item(case_unroasted_liver_not_washed).
+legal_category(case_unroasted_liver_not_washed, liver).
+legal_category(case_unroasted_liver_not_washed, not_washed_after_roasting).
+legal_category(case_unroasted_liver_not_washed, bedieved).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

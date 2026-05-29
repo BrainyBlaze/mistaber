@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_5/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------+--------------------------------------------+------------------------------------------------------+
+| c0                                                | c1                                         | c2                                                   |
++---------------------------------------------------+--------------------------------------------+------------------------------------------------------+
+| claim_yd_73_5_mechaber_salt_liver_below_not_above | claim_yd_73_5_rema_custom_not_salt_liver   | mechaber_salting_position_vs_rema_no_salting_custom  |
+| claim_yd_73_5_rema_custom_not_salt_liver          | claim_yd_73_5_rema_light_salt_for_roasting | no_salting_custom_vs_light_salting_roasting_boundary |
++---------------------------------------------------+--------------------------------------------+------------------------------------------------------+
+
+[stderr]
+{"total_ms":2528,"strata":[{"stratum":0,"rules":73,"recursive":false,"iterations":1,"duration_ms":2347,"ops":[{"op":"project","calls":9,"duration_ms":0},{"op":"union","calls":73,"duration_ms":2326},{"op":"filter","calls":31,"duration_ms":1},{"op":"join","calls":22,"duration_ms":2},{"op":"scan","calls":95,"duration_ms":14}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":181,"ops":[{"op":"diff","calls":3,"duration_ms":176},{"op":"scan","calls":12,"duration_ms":1},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":6,"duration_ms":1},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 51 interned (3316 bytes)

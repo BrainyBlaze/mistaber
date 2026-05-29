@@ -1,0 +1,120 @@
+slice_id: smicha86_u08_s73_seif_5
+generated_at: '2026-05-29T08:14:46Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized legal claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber's salting-position rule and Rema's customs, permissions, and stringencies."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(mechaber)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.99
+        reason: "Adjacent liver slice uses the same primary authority representation."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.99
+        reason: "Adjacent liver slice uses Rema as authority/world for gloss material."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent liver salting, roasting context, poultry attachment, washing status, and resulting halachic outcomes."
+    selected_canonical:
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, liver)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.99
+        reason: "Adjacent liver slice represents liver state through legal_category atoms."
+      - atom: "legal_category(Case, lchatchila)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.98
+        reason: "Adjacent slice uses lchatchila as a category condition."
+      - atom: "normative_outcome(rema, Case, permitted_to_roast_salted_liver_with_meat_even_above, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.96
+        reason: "Adjacent Rema salted-liver permission pattern with authority-scoped conclusion."
+      - alias: permitted/4
+        reason: "Represent permission as a normative_outcome outcome symbol."
+      - alias: prohibited/4
+        reason: "Represent restriction as a normative_outcome outcome symbol."
+      - alias: liver_salting_position/3
+        reason: "Represent position and status as legal_category atoms on the case."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/boundary.xlog
+    review_required: false
+  - intent_id: exception_boundaries
+    intent: "Represent Rema's light-salting and bedieved permissions as limiting the no-salting custom and above-meat salting restriction."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute or tension predicate used in prior XLOG slices."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception and boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/conflict.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

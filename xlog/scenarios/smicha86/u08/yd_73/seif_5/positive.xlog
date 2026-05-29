@@ -1,0 +1,77 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+item(case_liver_below_meat_salting_lchatchila).
+legal_category(case_liver_below_meat_salting_lchatchila, liver).
+legal_category(case_liver_below_meat_salting_lchatchila, salting_with_meat).
+legal_category(case_liver_below_meat_salting_lchatchila, liver_below_meat).
+legal_category(case_liver_below_meat_salting_lchatchila, lchatchila).
+
+item(case_liver_above_meat_salting_lchatchila).
+legal_category(case_liver_above_meat_salting_lchatchila, liver).
+legal_category(case_liver_above_meat_salting_lchatchila, salting_with_meat).
+legal_category(case_liver_above_meat_salting_lchatchila, liver_above_meat).
+legal_category(case_liver_above_meat_salting_lchatchila, lchatchila).
+
+item(case_liver_alone_salting_lchatchila).
+legal_category(case_liver_alone_salting_lchatchila, liver).
+legal_category(case_liver_alone_salting_lchatchila, salted_alone).
+legal_category(case_liver_alone_salting_lchatchila, lchatchila).
+
+item(case_liver_on_spit_for_roasting).
+legal_category(case_liver_on_spit_for_roasting, liver).
+legal_category(case_liver_on_spit_for_roasting, roasting_preparation).
+legal_category(case_liver_on_spit_for_roasting, on_spit_or_fire).
+
+item(case_salted_liver_with_meat_above_bedieved).
+legal_category(case_salted_liver_with_meat_above_bedieved, liver).
+legal_category(case_salted_liver_with_meat_above_bedieved, salted_liver).
+legal_category(case_salted_liver_with_meat_above_bedieved, salting_with_meat).
+legal_category(case_salted_liver_with_meat_above_bedieved, liver_above_meat).
+legal_category(case_salted_liver_with_meat_above_bedieved, bedieved).
+
+item(case_liver_attached_to_poultry).
+legal_category(case_liver_attached_to_poultry, liver).
+legal_category(case_liver_attached_to_poultry, attached_to_poultry).
+
+item(case_roasted_liver_after_roasting).
+legal_category(case_roasted_liver_after_roasting, liver).
+legal_category(case_roasted_liver_after_roasting, roasted_liver).
+legal_category(case_roasted_liver_after_roasting, after_roasting).
+
+item(case_roasted_liver_not_washed).
+legal_category(case_roasted_liver_not_washed, liver).
+legal_category(case_roasted_liver_not_washed, roasted_liver).
+legal_category(case_roasted_liver_not_washed, not_washed_after_roasting).
+legal_category(case_roasted_liver_not_washed, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_liver_below_meat_salting_lchatchila, salt_liver_below_meat_lchatchila, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+expected_normative(mechaber, case_liver_above_meat_salting_lchatchila, forbidden_lchatchila_salt_liver_above_meat, claim_yd_73_5_mechaber_salt_liver_below_not_above).
+expected_normative(rema, case_liver_below_meat_salting_lchatchila, custom_not_to_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver).
+expected_normative(rema, case_liver_above_meat_salting_lchatchila, custom_not_to_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver).
+expected_normative(rema, case_liver_alone_salting_lchatchila, custom_not_to_salt_liver, claim_yd_73_5_rema_custom_not_salt_liver).
+expected_normative(rema, case_liver_on_spit_for_roasting, lightly_salt_liver_only_on_spit_or_fire, claim_yd_73_5_rema_light_salt_for_roasting).
+expected_normative(rema, case_salted_liver_with_meat_above_bedieved, permitted_bedieved_salted_liver_with_meat_even_above, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+expected_normative(rema, case_liver_attached_to_poultry, peel_around_attached_liver_stringency, claim_yd_73_5_rema_poultry_peel_stringency).
+expected_normative(rema, case_roasted_liver_after_roasting, wash_liver_after_roasting_custom, claim_yd_73_5_rema_wash_after_roasting).
+expected_normative(rema, case_roasted_liver_not_washed, permitted_if_roasted_liver_not_washed, claim_yd_73_5_rema_wash_after_roasting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

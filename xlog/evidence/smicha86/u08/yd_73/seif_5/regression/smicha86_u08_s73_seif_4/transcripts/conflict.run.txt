@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------+------------------------------------------------------+--------------------------------------------------+
+| c0                                                 | c1                                                   | c2                                               |
++----------------------------------------------------+------------------------------------------------------+--------------------------------------------------+
+| claim_yd_73_4_top_open_oven_liver_below            | claim_yd_73_4_rema_salted_liver_permitted_even_above | top_open_position_rule_vs_salted_liver_exception |
+| claim_yd_73_4_spit_lchatchila_forbidden_even_below | claim_yd_73_4_rema_salted_liver_permitted_even_above | spit_restriction_vs_salted_liver_exception       |
++----------------------------------------------------+------------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":3544,"strata":[{"stratum":0,"rules":53,"recursive":false,"iterations":1,"duration_ms":3248,"ops":[{"op":"union","calls":53,"duration_ms":3226},{"op":"filter","calls":21,"duration_ms":1},{"op":"join","calls":17,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":70,"duration_ms":16}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":295,"ops":[{"op":"diff","calls":3,"duration_ms":288},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":3},{"op":"project","calls":6,"duration_ms":2},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 33 interned (2192 bytes)

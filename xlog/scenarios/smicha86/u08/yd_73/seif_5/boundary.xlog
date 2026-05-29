@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+item(case_salted_liver_alone_bedieved).
+legal_category(case_salted_liver_alone_bedieved, liver).
+legal_category(case_salted_liver_alone_bedieved, salted_liver).
+legal_category(case_salted_liver_alone_bedieved, salted_alone).
+legal_category(case_salted_liver_alone_bedieved, bedieved).
+
+item(case_roasted_liver_not_washed_only).
+legal_category(case_roasted_liver_not_washed_only, liver).
+legal_category(case_roasted_liver_not_washed_only, roasted_liver).
+legal_category(case_roasted_liver_not_washed_only, not_washed_after_roasting).
+legal_category(case_roasted_liver_not_washed_only, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_wash_custom(symbol, symbol).
+
+expected_normative(rema, case_salted_liver_alone_bedieved, permitted_bedieved_salted_liver_alone, claim_yd_73_5_rema_salted_liver_bedieved_permitted).
+expected_normative(rema, case_roasted_liver_not_washed_only, permitted_if_roasted_liver_not_washed, claim_yd_73_5_rema_wash_after_roasting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_wash_custom(Item, Claim) :-
+  actual_normative(rema, Item, wash_liver_after_roasting_custom, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_wash_custom(Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
