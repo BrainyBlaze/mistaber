@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+item(case_immediate_salted_roast).
+legal_category(case_immediate_salted_roast, meat).
+legal_category(case_immediate_salted_roast, roasted_by_fire).
+legal_category(case_immediate_salted_roast, salted_for_roasting).
+legal_category(case_immediate_salted_roast, roasted_immediately_before_salt_absorbs_blood).
+legal_category(case_immediate_salted_roast, eaten_without_post_washing).
+
+item(case_delayed_salted_roast_before_washing).
+legal_category(case_delayed_salted_roast_before_washing, meat).
+legal_category(case_delayed_salted_roast_before_washing, roasted_by_fire).
+legal_category(case_delayed_salted_roast_before_washing, salted_for_roasting).
+legal_category(case_delayed_salted_roast_before_washing, salting_duration_before_roast).
+legal_category(case_delayed_salted_roast_before_washing, no_washing_after_delayed_salting).
+
+item(case_unstuffed_poultry_boundary).
+legal_category(case_unstuffed_poultry_boundary, poultry).
+legal_category(case_unstuffed_poultry_boundary, hollow_poultry).
+legal_category(case_unstuffed_poultry_boundary, no_stuffing).
+legal_category(case_unstuffed_poultry_boundary, roasting_context).
+
+item(case_stuffed_poultry_boundary).
+legal_category(case_stuffed_poultry_boundary, poultry).
+legal_category(case_stuffed_poultry_boundary, hollow_poultry).
+legal_category(case_stuffed_poultry_boundary, stuffed_with_eggs_or_meat).
+legal_category(case_stuffed_poultry_boundary, roasting_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred forbidden_delayed_permit(symbol).
+private pred forbidden_unstuffed_cooked_status(symbol).
+
+expected_normative(mechaber, case_immediate_salted_roast, no_post_washing_required_for_roast_salt, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_normative(some_opinion, case_delayed_salted_roast_before_washing, washing_required_before_roasting_due_salt_absorbed_blood, claim_yd_76_2_delayed_salted_roast_requires_washing).
+expected_normative(rema, case_delayed_salted_roast_before_washing, forbidden_if_roasted_after_salting_duration_without_washing, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+expected_normative(rema, case_stuffed_poultry_boundary, stuffed_poultry_treated_as_cooked, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_normative(rema, case_stuffed_poultry_boundary, salting_required_before_cooked_like_roast, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+forbidden_delayed_permit(Item) :-
+  normative_outcome(_, Item, no_post_washing_required_for_roast_salt, _),
+  legal_category(Item, salting_duration_before_roast).
+
+forbidden_unstuffed_cooked_status(Item) :-
+  normative_outcome(_, Item, stuffed_poultry_treated_as_cooked, _),
+  legal_category(Item, no_stuffing).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- forbidden_delayed_permit(Item).
+:- forbidden_unstuffed_cooked_status(Item).
+
+?- normative_outcome(World, Item, Outcome, Claim).

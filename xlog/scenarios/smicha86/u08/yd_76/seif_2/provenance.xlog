@@ -1,0 +1,63 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_claim(claim_yd_76_2_delayed_salted_roast_requires_washing).
+expected_claim(claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast).
+expected_claim(claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+expected_claim(claim_yd_76_2_hollow_poultry_same_as_other_poultry).
+expected_claim(claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_claim(claim_yd_76_2_turn_spit_custom_no_bedieved_concern).
+expected_claim(claim_yd_76_2_roast_for_later_cooking_requires_half_roast).
+expected_claim(claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+
+expected_support(rule_yd_76_2_salted_roast_no_post_washing, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_support(rule_yd_76_2_salted_roast_no_blood_concern, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_support(rule_yd_76_2_delayed_salt_requires_washing, claim_yd_76_2_delayed_salted_roast_requires_washing).
+expected_support(rule_yd_76_2_rema_custom_spit_roast, claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast).
+expected_support(rule_yd_76_2_rema_bedieved_permits_without_wash_salt, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+expected_support(rule_yd_76_2_rema_salting_duration_forbids, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+expected_support(rule_yd_76_2_hollow_poultry_same, claim_yd_76_2_hollow_poultry_same_as_other_poultry).
+expected_support(rule_yd_76_2_stuffed_poultry_cooked_status, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_support(rule_yd_76_2_stuffed_poultry_salting_required, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_support(rule_yd_76_2_turn_spit_custom, claim_yd_76_2_turn_spit_custom_no_bedieved_concern).
+expected_support(rule_yd_76_2_turn_spit_bedieved, claim_yd_76_2_turn_spit_custom_no_bedieved_concern).
+expected_support(rule_yd_76_2_later_cooking_half_roast, claim_yd_76_2_roast_for_later_cooking_requires_half_roast).
+expected_support(rule_yd_76_2_post_roast_washing_custom, claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+expected_support(rule_yd_76_2_post_roast_washing_bedieved, claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+
+expected_holds(mechaber, mechaber, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_holds(some_opinion, some_opinion, claim_yd_76_2_delayed_salted_roast_requires_washing).
+expected_holds(rema, rema, claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast).
+expected_holds(rema, rema, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+expected_holds(rema, rema, claim_yd_76_2_hollow_poultry_same_as_other_poultry).
+expected_holds(rema, rema, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_holds(rema, rema, claim_yd_76_2_turn_spit_custom_no_bedieved_concern).
+expected_holds(rema, rema, claim_yd_76_2_roast_for_later_cooking_requires_half_roast).
+expected_holds(rema, rema, claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_76_2, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

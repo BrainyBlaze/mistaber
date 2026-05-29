@@ -1,0 +1,55 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                            | c1          | c2                                                                                                                                                                |
++-------------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_76_2_salted_roast_eaten_without_post_washing                         | ref_yd_76_2 | Mechaber permits salting roast meat and eating it without post-washing, with no concern for blood in the salt.                                                    |
+| claim_yd_76_2_delayed_salted_roast_requires_washing                           | ref_yd_76_2 | A recorded opinion limits the no-post-washing rule to immediate roasting; delayed salting makes the salt absorb blood and requires washing before roasting.       |
+| claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast                     | ref_yd_76_2 | Rema records the custom to wash, lightly salt on the spit, and roast immediately before the salt absorbs blood.                                                   |
+| claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration | ref_yd_76_2 | Rema permits after the fact when the custom wash/light salt was not done, unless the meat remained salted for the salting duration before roasting.               |
+| claim_yd_76_2_hollow_poultry_same_as_other_poultry                            | ref_yd_76_2 | Rema applies the same roasting rule to hollow poultry such as geese, so long as they are not stuffed.                                                             |
+| claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting              | ref_yd_76_2 | Stuffed poultry is treated as cooked and requires salting before this cooking-like roasting context.                                                              |
+| claim_yd_76_2_turn_spit_custom_no_bedieved_concern                            | ref_yd_76_2 | Rema records the custom not to turn the spit constantly so blood drains, while after the fact frequent turning does not invalidate.                               |
+| claim_yd_76_2_roast_for_later_cooking_requires_half_roast                     | ref_yd_76_2 | Rema permits later cooking after roasting only once the roast has reached fit-to-eat half-roasted status.                                                         |
+| claim_yd_76_2_post_roast_washing_custom_bedieved_permitted                    | ref_yd_76_2 | Rema records the custom to wash after roasting, but if this was not done the roast remains permitted even when cooked afterward because fire draws out the blood. |
++-------------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------+-------------------------------------------------------------------------------+
+| c0                                                   | c1                                                                            |
++------------------------------------------------------+-------------------------------------------------------------------------------+
+| rule_yd_76_2_salted_roast_no_post_washing            | claim_yd_76_2_salted_roast_eaten_without_post_washing                         |
+| rule_yd_76_2_salted_roast_no_blood_concern           | claim_yd_76_2_salted_roast_eaten_without_post_washing                         |
+| rule_yd_76_2_delayed_salt_requires_washing           | claim_yd_76_2_delayed_salted_roast_requires_washing                           |
+| rule_yd_76_2_rema_custom_spit_roast                  | claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast                     |
+| rule_yd_76_2_rema_bedieved_permits_without_wash_salt | claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration |
+| rule_yd_76_2_rema_salting_duration_forbids           | claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration |
+| rule_yd_76_2_hollow_poultry_same                     | claim_yd_76_2_hollow_poultry_same_as_other_poultry                            |
+| rule_yd_76_2_stuffed_poultry_cooked_status           | claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting              |
+| rule_yd_76_2_stuffed_poultry_salting_required        | claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting              |
+| rule_yd_76_2_turn_spit_custom                        | claim_yd_76_2_turn_spit_custom_no_bedieved_concern                            |
+| rule_yd_76_2_turn_spit_bedieved                      | claim_yd_76_2_turn_spit_custom_no_bedieved_concern                            |
+| rule_yd_76_2_later_cooking_half_roast                | claim_yd_76_2_roast_for_later_cooking_requires_half_roast                     |
+| rule_yd_76_2_post_roast_washing_custom               | claim_yd_76_2_post_roast_washing_custom_bedieved_permitted                    |
+| rule_yd_76_2_post_roast_washing_bedieved             | claim_yd_76_2_post_roast_washing_custom_bedieved_permitted                    |
++------------------------------------------------------+-------------------------------------------------------------------------------+
+__xlog_query_2
++--------------+--------------+-------------------------------------------------------------------------------+
+| c0           | c1           | c2                                                                            |
++--------------+--------------+-------------------------------------------------------------------------------+
+| mechaber     | mechaber     | claim_yd_76_2_salted_roast_eaten_without_post_washing                         |
+| some_opinion | some_opinion | claim_yd_76_2_delayed_salted_roast_requires_washing                           |
+| rema         | rema         | claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast                     |
+| rema         | rema         | claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration |
+| rema         | rema         | claim_yd_76_2_hollow_poultry_same_as_other_poultry                            |
+| rema         | rema         | claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting              |
+| rema         | rema         | claim_yd_76_2_turn_spit_custom_no_bedieved_concern                            |
+| rema         | rema         | claim_yd_76_2_roast_for_later_cooking_requires_half_roast                     |
+| rema         | rema         | claim_yd_76_2_post_roast_washing_custom_bedieved_permitted                    |
++--------------+--------------+-------------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":7347,"strata":[{"stratum":0,"rules":129,"recursive":false,"iterations":1,"duration_ms":7181,"ops":[{"op":"scan","calls":177,"duration_ms":41},{"op":"join","calls":48,"duration_ms":3},{"op":"union","calls":129,"duration_ms":7124},{"op":"project","calls":15,"duration_ms":1},{"op":"filter","calls":63,"duration_ms":5}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":165,"ops":[{"op":"filter","calls":1,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":7,"duration_ms":1},{"op":"scan","calls":12,"duration_ms":2},{"op":"diff","calls":3,"duration_ms":159},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":32}
+Symbols: 78 interned (5673 bytes)

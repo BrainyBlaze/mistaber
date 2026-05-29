@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_76_2_salted_roast_eaten_without_post_washing, claim_yd_76_2_delayed_salted_roast_requires_washing, immediate_roast_vs_delayed_salt_absorption_boundary).
+expected_conflict(claim_yd_76_2_hollow_poultry_same_as_other_poultry, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting, unstuffed_vs_stuffed_poultry_roasting_boundary).
+expected_conflict(claim_yd_76_2_post_roast_washing_custom_bedieved_permitted, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration, lchatchila_custom_vs_bedieved_permission_boundary).
+
+expected_exception(claim_yd_76_2_delayed_salted_roast_requires_washing, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_exception(claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting, claim_yd_76_2_hollow_poultry_same_as_other_poultry).
+expected_exception(claim_yd_76_2_post_roast_washing_custom_bedieved_permitted, claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration).
+
+missing_conflict(A, B, Kind) :-
+  expected_conflict(A, B, Kind),
+  not conflict(A, B, Kind).
+
+missing_exception(A, B) :-
+  expected_exception(A, B),
+  not exception_to(A, B).
+
+:- missing_conflict(A, B, Kind).
+:- missing_exception(A, B).
+
+?- conflict(A, B, Kind).
+?- exception_to(A, B).

@@ -1,0 +1,68 @@
+slice_id: smicha86_u08_s76_seif_2
+generated_at: '2026-05-29T12:56:19Z'
+source_refs:
+  - ref_id: ref_yd_76_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 76:2"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_76/seif_2/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_76/seif_2/sources/seif-translations.json
+claims:
+  - id: claim_yd_76_2_salted_roast_eaten_without_post_washing
+    source_ref: ref_yd_76_2
+    source_span: "Meat for grilling can be salted and eaten afterward without post-washing, without concern for the blood in the salt."
+    summary: "Mechaber permits salting roast meat and eating it without post-washing, with no concern for blood in the salt."
+    role: salted_roast_no_post_washing
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_delayed_salted_roast_requires_washing
+    source_ref: ref_yd_76_2
+    source_span: "Some opine that this is only if the meat is grilled immediately after salting. But if left in the salt for a long time, it must be thoroughly washed before grilling, as the salt absorbs the blood."
+    summary: "A recorded opinion limits the no-post-washing rule to immediate roasting; delayed salting makes the salt absorb blood and requires washing before roasting."
+    role: delayed_salting_absorption_boundary
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast
+    source_ref: ref_yd_76_2
+    source_span: "The custom is to wash and lightly salt it when putting it on the spit, and grill it immediately before the salt absorbs blood."
+    summary: "Rema records the custom to wash, lightly salt on the spit, and roast immediately before the salt absorbs blood."
+    role: rema_spit_roast_custom
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_rema_no_wash_or_salt_bedieved_permitted_unless_salting_duration
+    source_ref: ref_yd_76_2
+    source_span: "If not done this way, it is permissible, provided it has not remained in the salt for the prescribed duration; otherwise, it is forbidden."
+    summary: "Rema permits after the fact when the custom wash/light salt was not done, unless the meat remained salted for the salting duration before roasting."
+    role: rema_bedieved_boundary_salting_duration
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_hollow_poultry_same_as_other_poultry
+    source_ref: ref_yd_76_2
+    source_span: "There is no difference between geese and other poultry in this regard; provided the poultry is not stuffed with eggs or meat."
+    summary: "Rema applies the same roasting rule to hollow poultry such as geese, so long as they are not stuffed."
+    role: hollow_poultry_roasting_equivalence
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting
+    source_ref: ref_yd_76_2
+    source_span: "Provided the poultry is not stuffed with eggs or meat; as then it is considered cooked and needs salting."
+    summary: "Stuffed poultry is treated as cooked and requires salting before this cooking-like roasting context."
+    role: stuffed_poultry_cooked_status
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_turn_spit_custom_no_bedieved_concern
+    source_ref: ref_yd_76_2
+    source_span: "When grilling unsalted meat, it is customary not to turn the spit often to allow the blood to drain. If done otherwise, there is no harm."
+    summary: "Rema records the custom not to turn the spit constantly so blood drains, while after the fact frequent turning does not invalidate."
+    role: spit_turning_custom_bedieved
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_roast_for_later_cooking_requires_half_roast
+    source_ref: ref_yd_76_2
+    source_span: "There is no difference regarding whether it is meant to be eaten grilled or cooked afterward; provided it is grilled to the point, that is, half-cooked."
+    summary: "Rema permits later cooking after roasting only once the roast has reached fit-to-eat half-roasted status."
+    role: later_cooking_after_half_roast
+    needs_domain_escalation: false
+  - id: claim_yd_76_2_post_roast_washing_custom_bedieved_permitted
+    source_ref: ref_yd_76_2
+    source_span: "Some opine that the meat should be washed after grilling due to the blood that adheres to it. Deliberately, this is the custom; but if not done, even if cooked afterward, and even if salted before, it is permissible, as the fire expels the blood."
+    summary: "Rema records the custom to wash after roasting, but if this was not done the roast remains permitted even when cooked afterward because fire draws out the blood."
+    role: post_roast_washing_custom_bedieved
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice reuses canonical source_ref, source_claim, supports_claim, authority, world, holds_in, legal_category, condition, exception_to, conflict, and normative_outcome predicates."
+  - "Roasting, salting-duration, stuffing, poultry, spit-turning, later-cooking, and post-roast washing facts are represented as legal_category atoms on scenario cases."
+  - "Permissions, requirements, customs, and forbidden outcomes are represented as normative_outcome outcome symbols."
+  - "No new public predicates are introduced."

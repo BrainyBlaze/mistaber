@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s76_seif_2
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_2/positive.xlog
+    expected_output_rows: 8
+    expectations:
+      - "Salted roast eaten without post-washing receives the Mechaber no-post-washing and no-blood-in-salt outcomes."
+      - "Rema custom wash and light salt on the spit produces the custom spit-roast outcome."
+      - "Stuffed hollow poultry is treated as cooked and requires salting."
+      - "A roast intended for later cooking is permitted after half-roasting."
+      - "Failure to wash after roasting is bedieved permitted because fire draws out the blood."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_2/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Salted meat that is not roasted does not trigger the roast-salt outcomes."
+      - "Unstuffed hollow poultry without the no-stuffing marker does not trigger a watched outcome."
+      - "Later cooking without half-roasting does not trigger later-cooking permission."
+      - "A washed-after-roast case does not trigger the no-post-roast-washing bedieved outcome."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_2/boundary.xlog
+    expected_output_rows: 7
+    expectations:
+      - "Immediate salted roasting receives the Mechaber no-post-washing outcome."
+      - "Delayed salted roasting receives the recorded-opinion washing-required outcome."
+      - "Rema forbids roasting after salting duration without washing."
+      - "Unstuffed hollow poultry is kept distinct from stuffed-poultry cooked status."
+      - "Stuffed hollow poultry receives cooked-status and salting-required outcomes."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_2/conflict.xlog
+    expected_output_rows: 6
+    expectations:
+      - "Immediate roasting and delayed salt absorption are recorded as a conflict boundary."
+      - "Unstuffed and stuffed poultry are recorded as a conflict boundary."
+      - "Lchatchila post-roast washing custom and bedieved permission are recorded as a boundary."
+      - "The delayed-salt, stuffed-poultry, and post-roast-washing boundaries are recorded with exception_to facts."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_2/provenance.xlog
+    expected_output_rows: 32
+    expectations:
+      - "Nine source claims are present under ref_yd_76_2."
+      - "Fourteen supports_claim links connect encoded rules to source claims."
+      - "Nine holds_in facts connect Mechaber, some_opinion, and Rema worlds to source claims."

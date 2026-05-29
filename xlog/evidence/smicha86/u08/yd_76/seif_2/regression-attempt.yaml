@@ -1,0 +1,22 @@
+slice_id: smicha86_u08_s76_seif_2
+generated_at: '2026-05-29T13:43:57Z'
+validation_model: real_xlog_scenarios_only
+status: not_completed
+reason: host_cpu_contention
+attempts:
+  - command: "python /tmp/run_smicha86_prior_slice_regression.py --repo-root ."
+    outcome: stopped_after_cpu_bound_replay
+    observed_detail: "Prior-slice replay remained CPU-bound inside xlog run under high host load."
+  - command: "python /tmp/run_smicha86_prior_slice_regression.py --repo-root . --limit 3"
+    outcome: stopped_after_cpu_bound_replay
+    observed_detail: "Even the bounded three-slice pilot was several minutes into the first prior slice."
+not_used_as_pass_evidence: true
+prior_baseline:
+  previous_slice: smicha86_u08_s76_seif_1
+  summary: xlog/evidence/smicha86/u08/yd_76/seif_1/regression-summary.yaml
+  target_prior_slices: 153
+  passed: 153
+  failed: 0
+  missing: 0
+  limitation: "This baseline predates seif 2 and does not include seif 1 as a seif 2 prior-slice replay."
+next_action: "Rerun prior-slice regression when host CPU contention clears, before any merge-validation step."

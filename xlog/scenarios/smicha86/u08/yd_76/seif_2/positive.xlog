@@ -1,0 +1,64 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+item(case_salted_roast_without_post_washing).
+legal_category(case_salted_roast_without_post_washing, meat).
+legal_category(case_salted_roast_without_post_washing, roasted_by_fire).
+legal_category(case_salted_roast_without_post_washing, salted_for_roasting).
+legal_category(case_salted_roast_without_post_washing, roasted_immediately_before_salt_absorbs_blood).
+legal_category(case_salted_roast_without_post_washing, eaten_without_post_washing).
+
+item(case_custom_spit_roast_light_salt).
+legal_category(case_custom_spit_roast_light_salt, meat).
+legal_category(case_custom_spit_roast_light_salt, roasted_by_fire).
+legal_category(case_custom_spit_roast_light_salt, washed_before_roasting).
+legal_category(case_custom_spit_roast_light_salt, light_salted_on_spit).
+legal_category(case_custom_spit_roast_light_salt, roasted_immediately_before_salt_absorbs_blood).
+
+item(case_stuffed_poultry_for_roasting).
+legal_category(case_stuffed_poultry_for_roasting, poultry).
+legal_category(case_stuffed_poultry_for_roasting, hollow_poultry).
+legal_category(case_stuffed_poultry_for_roasting, stuffed_with_eggs_or_meat).
+legal_category(case_stuffed_poultry_for_roasting, roasting_context).
+
+item(case_roast_for_later_cooking).
+legal_category(case_roast_for_later_cooking, meat).
+legal_category(case_roast_for_later_cooking, roasted_by_fire).
+legal_category(case_roast_for_later_cooking, will_be_cooked_after_roasting).
+legal_category(case_roast_for_later_cooking, half_roasted_fit_to_eat).
+
+item(case_unwashed_after_roast_bedieved).
+legal_category(case_unwashed_after_roast_bedieved, meat).
+legal_category(case_unwashed_after_roast_bedieved, roasted_by_fire).
+legal_category(case_unwashed_after_roast_bedieved, no_post_roast_washing).
+legal_category(case_unwashed_after_roast_bedieved, cooked_after_roasting).
+legal_category(case_unwashed_after_roast_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salted_roast_without_post_washing, no_post_washing_required_for_roast_salt, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_normative(mechaber, case_salted_roast_without_post_washing, no_concern_for_blood_on_roast_salt, claim_yd_76_2_salted_roast_eaten_without_post_washing).
+expected_normative(rema, case_custom_spit_roast_light_salt, custom_wash_and_light_salt_before_spit_roast, claim_yd_76_2_rema_custom_wash_light_salt_immediate_roast).
+expected_normative(rema, case_stuffed_poultry_for_roasting, stuffed_poultry_treated_as_cooked, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_normative(rema, case_stuffed_poultry_for_roasting, salting_required_before_cooked_like_roast, claim_yd_76_2_stuffed_poultry_treated_as_cooked_requires_salting).
+expected_normative(rema, case_roast_for_later_cooking, later_cooking_permitted_after_half_roast, claim_yd_76_2_roast_for_later_cooking_requires_half_roast).
+expected_normative(rema, case_unwashed_after_roast_bedieved, bedieved_permitted_without_post_roast_washing, claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+expected_normative(rema, case_unwashed_after_roast_bedieved, fire_draws_blood_from_roast, claim_yd_76_2_post_roast_washing_custom_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

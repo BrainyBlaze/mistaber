@@ -1,0 +1,35 @@
+slice_id: smicha86_u08_s76_seif_2
+generated_at: '2026-05-29T13:43:57Z'
+validation_model: real_xlog_scenarios_only
+status: host_contention_limited
+xlog_binary:
+  path: /home/dev/.cargo/bin/xlog
+  version: xlog-cli 0.9.0-rc
+  sha256: 43cc071298c891c8e913b3046ce94cba549f13648a75c4c7b1f703ba5e00d8c8
+host_observation:
+  nproc: 16
+  load_average_observed: "22.25 23.68 19.26"
+  note: "Unrelated Python and Rust jobs were consuming CPU during fresh rerun attempts."
+completed_slice_validation:
+  qa_run: xlog/evidence/smicha86/u08/yd_76/seif_2/qa-run.yaml
+  generated_at: '2026-05-29T13:01:32+00:00'
+  machine_status: pass
+  output_rows:
+    positive: 8
+    negative: 0
+    boundary: 7
+    conflict: 6
+    provenance: 32
+fresh_rerun_attempts:
+  - command: "xlog run xlog/scenarios/smicha86/u08/yd_76/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json"
+    outcome: completed
+    transcript: xlog/evidence/smicha86/u08/yd_76/seif_2/transcripts/positive.run.txt
+    output_rows: 8
+    total_ms: 277945
+  - command: "python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u08_s76_seif_2 --repo-root . --evidence-dir xlog/evidence/smicha86/u08/yd_76/seif_2 --scenario-dir xlog/scenarios/smicha86/u08/yd_76/seif_2 --module-path xlog/programs --commit latest"
+    outcome: stopped_after_host_contention
+    note: "The full fresh rerun was stopped after the first scenario consumed more than six minutes under high host load. The earlier completed qa-run remains the machine-validation evidence for this PR."
+claims:
+  direct_http_used: false
+  manual_transcription_used: false
+  no_false_full_rerun_claim: true

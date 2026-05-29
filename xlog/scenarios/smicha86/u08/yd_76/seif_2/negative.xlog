@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+item(case_salted_raw_meat_not_roasted).
+legal_category(case_salted_raw_meat_not_roasted, meat).
+legal_category(case_salted_raw_meat_not_roasted, salted_for_roasting).
+legal_category(case_salted_raw_meat_not_roasted, eaten_without_post_washing).
+
+item(case_unstuffed_hollow_poultry).
+legal_category(case_unstuffed_hollow_poultry, poultry).
+legal_category(case_unstuffed_hollow_poultry, hollow_poultry).
+legal_category(case_unstuffed_hollow_poultry, roasting_context).
+
+item(case_later_cooking_without_half_roast).
+legal_category(case_later_cooking_without_half_roast, meat).
+legal_category(case_later_cooking_without_half_roast, roasted_by_fire).
+legal_category(case_later_cooking_without_half_roast, will_be_cooked_after_roasting).
+
+item(case_roast_washed_after_roasting).
+legal_category(case_roast_washed_after_roasting, meat).
+legal_category(case_roast_washed_after_roasting, roasted_by_fire).
+legal_category(case_roast_washed_after_roasting, post_roast_washing_done).
+legal_category(case_roast_washed_after_roasting, bedieved).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
