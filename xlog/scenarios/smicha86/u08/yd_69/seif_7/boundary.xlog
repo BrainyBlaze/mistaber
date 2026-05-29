@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_7.
+
+item(case_mechaber_two_rinse_boundary).
+legal_category(case_mechaber_two_rinse_boundary, meat).
+legal_category(case_mechaber_two_rinse_boundary, after_salting).
+legal_category(case_mechaber_two_rinse_boundary, final_rinsing_process).
+legal_category(case_mechaber_two_rinse_boundary, two_final_rinses).
+legal_category(case_mechaber_two_rinse_boundary, vessel_rinsed_between_rinses).
+
+item(case_preclean_equivalence_boundary).
+legal_category(case_preclean_equivalence_boundary, meat).
+legal_category(case_preclean_equivalence_boundary, after_salting).
+legal_category(case_preclean_equivalence_boundary, final_rinsing_process).
+legal_category(case_preclean_equivalence_boundary, salt_removed_before_vessel).
+legal_category(case_preclean_equivalence_boundary, two_final_rinses).
+
+item(case_water_first_boundary).
+legal_category(case_water_first_boundary, meat).
+legal_category(case_water_first_boundary, after_salting).
+legal_category(case_water_first_boundary, final_rinsing_process).
+legal_category(case_water_first_boundary, water_placed_before_meat).
+legal_category(case_water_first_boundary, three_final_rinses).
+
+item(case_fruit_juice_boundary).
+legal_category(case_fruit_juice_boundary, meat).
+legal_category(case_fruit_juice_boundary, after_salting).
+legal_category(case_fruit_juice_boundary, final_rinsing_process).
+legal_category(case_fruit_juice_boundary, fruit_juice_rinse_liquid).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_two_rinse_boundary, two_final_rinses_with_vessel_rinse_between_required, claim_yd_69_7_two_rinses_and_vessel_between).
+expected_normative(rema, case_preclean_equivalence_boundary, preclean_plus_two_rinses_counts_as_three_rinses, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+expected_normative(rema, case_water_first_boundary, water_first_three_rinses_custom_path, claim_yd_69_7_rema_water_first_three_rinses).
+expected_normative(rema, case_fruit_juice_boundary, fruit_juice_rinse_permitted, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+expected_normative(rema, case_fruit_juice_boundary, water_not_required_for_rinsing, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

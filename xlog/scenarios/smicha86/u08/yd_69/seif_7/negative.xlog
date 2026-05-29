@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_7.
+
+item(case_not_meat_after_salting).
+legal_category(case_not_meat_after_salting, after_salting).
+legal_category(case_not_meat_after_salting, final_rinsing_process).
+legal_category(case_not_meat_after_salting, salt_surface_pending).
+
+item(case_missing_after_salting).
+legal_category(case_missing_after_salting, meat).
+legal_category(case_missing_after_salting, final_rinsing_process).
+legal_category(case_missing_after_salting, two_final_rinses).
+legal_category(case_missing_after_salting, vessel_rinsed_between_rinses).
+
+item(case_missing_final_process).
+legal_category(case_missing_final_process, meat).
+legal_category(case_missing_final_process, after_salting).
+legal_category(case_missing_final_process, three_final_rinses).
+legal_category(case_missing_final_process, lechatchila).
+
+item(case_two_rinses_without_vessel_rinse).
+legal_category(case_two_rinses_without_vessel_rinse, meat).
+legal_category(case_two_rinses_without_vessel_rinse, after_salting).
+legal_category(case_two_rinses_without_vessel_rinse, final_rinsing_process).
+legal_category(case_two_rinses_without_vessel_rinse, two_final_rinses).
+
+item(case_no_fruit_juice_medium).
+legal_category(case_no_fruit_juice_medium, meat).
+legal_category(case_no_fruit_juice_medium, after_salting).
+legal_category(case_no_fruit_juice_medium, final_rinsing_process).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

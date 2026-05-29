@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s69_seif_7
+generated_at: '2026-05-29T23:11:09+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/positive.xlog
+    purpose: "Source-matching post-salting rinse cases produce Mechaber salt-removal and two-rinse outcomes plus Rema three-rinse, water-first, abundant-first-water, and fruit-juice outcomes."
+    expected_outputs:
+      - "mechaber case_surface_salt_pending remove_surface_salt_before_rinsing_vessel_required"
+      - "mechaber case_two_rinses two_final_rinses_with_vessel_rinse_between_required"
+      - "rema case_three_rinses three_rinse_custom_required_lechatchila"
+      - "rema case_preclean_two_rinses preclean_plus_two_rinses_counts_as_three_rinses"
+      - "rema case_water_first_three_rinses water_first_three_rinses_custom_path"
+      - "rema case_abundant_first_water abundant_first_water_recommended"
+      - "rema case_fruit_juice_rinse fruit_juice_rinse_permitted"
+      - "rema case_fruit_juice_rinse water_not_required_for_rinsing"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/negative.xlog
+    purpose: "Cases missing meat, post-salting, final-rinsing, vessel-between-rinses, or fruit-juice context do not trigger YD 69:7 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/boundary.xlog
+    purpose: "Distinguishes the Mechaber two-rinse path, Rema preclean-plus-two equivalence, Rema water-first three-rinse path, and fruit-juice permission."
+    expected_outputs:
+      - "mechaber case_mechaber_two_rinse_boundary two_final_rinses_with_vessel_rinse_between_required"
+      - "rema case_preclean_equivalence_boundary preclean_plus_two_rinses_counts_as_three_rinses"
+      - "rema case_water_first_boundary water_first_three_rinses_custom_path"
+      - "rema case_fruit_juice_boundary fruit_juice_rinse_permitted"
+      - "rema case_fruit_juice_boundary water_not_required_for_rinsing"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/conflict.xlog
+    purpose: "Records the Rema preclean-plus-two-rinses equivalence boundary against the ordinary three-rinse custom."
+    expected_outputs:
+      - "claim_yd_69_7_rema_three_rinse_custom claim_yd_69_7_rema_preclean_two_rinses_counts_three preclean_two_rinses_equivalent_to_three_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/provenance.xlog
+    purpose: "Claims, support facts, exception fact, conflict fact, and representative condition facts trace to the Sefaria-backed YD 69:7 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_7"
+      - "seven source_claim facts"
+      - "eight supports_claim facts"
+      - "one exception_to fact"
+      - "one conflict fact"
+      - "representative condition facts for salt removal, two rinses, vessel rinsing, three rinses, water-first path, abundant first water, and fruit-juice medium"

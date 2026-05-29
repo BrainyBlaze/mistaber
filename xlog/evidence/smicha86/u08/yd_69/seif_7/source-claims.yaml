@@ -1,0 +1,55 @@
+slice_id: smicha86_u08_s69_seif_7
+generated_at: '2026-05-29T23:11:09+00:00'
+source_refs:
+  - ref_id: ref_yd_69_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:7"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_7/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_7/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_7_remove_salt_before_rinsing_vessel
+    source_ref: ref_yd_69_7
+    source_span: "Before placing the meat in the rinsing vessel, the salt on it is shaken off or the meat is rinsed in water."
+    summary: "Mechaber requires removing the surface salt, by shaking it off or rinsing, before placing salted meat in the rinsing vessel."
+    role: post_salting_surface_salt_removal
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_two_rinses_and_vessel_between
+    source_ref: ref_yd_69_7
+    source_span: "Afterward the meat is placed in the rinsing vessel, rinsed twice, and the vessel is rinsed between rinses."
+    summary: "Mechaber requires two final rinses after salting, with the vessel rinsed between the two rinses."
+    role: post_salting_two_rinse_process
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_rema_three_rinse_custom
+    source_ref: ref_yd_69_7
+    source_span: "Rema: Some say meat must be rinsed three times, and this is the initial custom."
+    summary: "Rema records the initial custom to rinse salted meat three times."
+    role: three_rinse_custom
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_rema_preclean_two_rinses_counts_three
+    source_ref: ref_yd_69_7
+    source_span: "Rema: If the meat is rinsed or the salt shaken off and then rinsed twice, this is treated like three rinses."
+    summary: "Rema treats pre-rinsing or shaking off salt followed by two rinses as equivalent to three rinses."
+    role: three_rinse_equivalence
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_rema_water_first_three_rinses
+    source_ref: ref_yd_69_7
+    source_span: "Rema: Alternatively, water is placed in the vessel first, then the meat is placed in it and rinsed three times."
+    summary: "Rema records the custom path of placing water in the vessel before the meat and then rinsing three times."
+    role: water_first_three_rinse_path
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_rema_abundant_first_water
+    source_ref: ref_yd_69_7
+    source_span: "Rema: Initially, one should put much water in the first rinse to nullify the strength of the salt in the brine."
+    summary: "Rema says the first rinse should ideally use abundant water to weaken the salt potency in the brine."
+    role: abundant_first_rinse_water
+    needs_domain_escalation: false
+  - id: claim_yd_69_7_rema_fruit_juice_rinse_permitted
+    source_ref: ref_yd_69_7
+    source_span: "Rema: It is permitted to rinse the meat in fruit juice, and water is not required."
+    summary: "Rema permits rinsing salted meat in fruit juice; water is not specifically required."
+    role: fruit_juice_rinse_medium
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models rinse sequence and rinse medium as legal_category/2 condition symbols, not as numeric counters or fluid chemistry."
+  - "The preclean-plus-two-rinses rule is represented as an exception/equivalence boundary to the three-rinse custom claim."
+  - "No new public predicates are introduced; outcomes remain normative_outcome/4 outcome symbols."
