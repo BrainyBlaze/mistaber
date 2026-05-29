@@ -1,0 +1,82 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_claim(symbol).
+private pred actual_support(symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_73_1_liver_abundant_blood).
+expected_claim(claim_yd_73_1_no_lchatchila_cook_by_salting).
+expected_claim(claim_yd_73_1_cross_cut_down_roast_then_cook).
+expected_claim(claim_yd_73_1_rema_punctures_equivalent).
+expected_claim(claim_yd_73_1_rema_gall_removal_allows_flow).
+expected_claim(claim_yd_73_1_rema_remove_vessels_after_roast).
+expected_claim(claim_yd_73_1_rema_cut_liver_needs_no_extra_prep).
+expected_claim(claim_yd_73_1_rema_wash_after_roast_before_cook).
+expected_claim(claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved).
+expected_claim(claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted).
+expected_claim(claim_yd_73_1_unroasted_cooked_alone_pot_forbidden).
+expected_claim(claim_yd_73_1_yesh_mi_forbids_liver).
+expected_claim(claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+expected_support(rule_yd_73_1_liver_abundant_blood, claim_yd_73_1_liver_abundant_blood).
+expected_support(rule_yd_73_1_no_lchatchila_cook_by_salting, claim_yd_73_1_no_lchatchila_cook_by_salting).
+expected_support(rule_yd_73_1_cross_cut_down_roast_then_cook, claim_yd_73_1_cross_cut_down_roast_then_cook).
+expected_support(rule_yd_73_1_rema_punctures_equivalent, claim_yd_73_1_rema_punctures_equivalent).
+expected_support(rule_yd_73_1_rema_gall_removal_allows_flow, claim_yd_73_1_rema_gall_removal_allows_flow).
+expected_support(rule_yd_73_1_rema_remove_vessels_after_roast, claim_yd_73_1_rema_remove_vessels_after_roast).
+expected_support(rule_yd_73_1_rema_cut_liver_needs_no_extra_prep, claim_yd_73_1_rema_cut_liver_needs_no_extra_prep).
+expected_support(rule_yd_73_1_rema_wash_after_roast_before_cook, claim_yd_73_1_rema_wash_after_roast_before_cook).
+expected_support(rule_yd_73_1_rema_unwashed_post_roast_permitted_bedieved, claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved).
+expected_support(rule_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted, claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted).
+expected_support(rule_yd_73_1_unroasted_cooked_alone_pot_forbidden, claim_yd_73_1_unroasted_cooked_alone_pot_forbidden).
+expected_support(rule_yd_73_1_yesh_mi_forbids_liver, claim_yd_73_1_yesh_mi_forbids_liver).
+expected_support(rule_yd_73_1_rema_custom_forbids_all_even_salted, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+expected_holds(mechaber, mechaber, claim_yd_73_1_liver_abundant_blood).
+expected_holds(mechaber, mechaber, claim_yd_73_1_no_lchatchila_cook_by_salting).
+expected_holds(mechaber, mechaber, claim_yd_73_1_cross_cut_down_roast_then_cook).
+expected_holds(rema, rema, claim_yd_73_1_rema_punctures_equivalent).
+expected_holds(rema, rema, claim_yd_73_1_rema_gall_removal_allows_flow).
+expected_holds(rema, rema, claim_yd_73_1_rema_remove_vessels_after_roast).
+expected_holds(rema, rema, claim_yd_73_1_rema_cut_liver_needs_no_extra_prep).
+expected_holds(rema, rema, claim_yd_73_1_rema_wash_after_roast_before_cook).
+expected_holds(rema, rema, claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved).
+expected_holds(mechaber, mechaber, claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted).
+expected_holds(mechaber, mechaber, claim_yd_73_1_unroasted_cooked_alone_pot_forbidden).
+expected_holds(yesh_mi_sheoser, yesh_mi_sheoser, claim_yd_73_1_yesh_mi_forbids_liver).
+expected_holds(rema, rema, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_73_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

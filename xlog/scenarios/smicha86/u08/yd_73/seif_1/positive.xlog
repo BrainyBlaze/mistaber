@@ -1,0 +1,106 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+item(case_liver_blood_status).
+legal_category(case_liver_blood_status, liver).
+legal_category(case_liver_blood_status, abundant_blood_context).
+
+item(case_salted_liver_lchatchila_cooking).
+legal_category(case_salted_liver_lchatchila_cooking, liver).
+legal_category(case_salted_liver_lchatchila_cooking, salted).
+legal_category(case_salted_liver_lchatchila_cooking, cooking_in_pot).
+legal_category(case_salted_liver_lchatchila_cooking, lchatchila).
+
+item(case_cross_cut_down_roast_then_cook).
+legal_category(case_cross_cut_down_roast_then_cook, liver).
+legal_category(case_cross_cut_down_roast_then_cook, cross_cut_lengthwise_widthwise).
+legal_category(case_cross_cut_down_roast_then_cook, cut_side_down).
+legal_category(case_cross_cut_down_roast_then_cook, roasted_until_fit_to_eat).
+legal_category(case_cross_cut_down_roast_then_cook, cooking_after_roasting).
+
+item(case_many_punctures_whole_liver).
+legal_category(case_many_punctures_whole_liver, liver).
+legal_category(case_many_punctures_whole_liver, whole_liver).
+legal_category(case_many_punctures_whole_liver, many_knife_punctures).
+
+item(case_gall_removed_blood_flow).
+legal_category(case_gall_removed_blood_flow, liver).
+legal_category(case_gall_removed_blood_flow, gall_removed_with_liver_piece).
+legal_category(case_gall_removed_blood_flow, blood_can_flow).
+
+item(case_uncut_whole_liver_vessels_removed_after_roast).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, liver).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, whole_liver).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, not_cross_cut_before_roasting).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, roasted).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, vessels_removed_after_roasting).
+legal_category(case_uncut_whole_liver_vessels_removed_after_roast, cooking_after_roasting).
+
+item(case_already_cut_liver).
+legal_category(case_already_cut_liver, liver).
+legal_category(case_already_cut_liver, already_cut_liver).
+legal_category(case_already_cut_liver, roasting_preparation).
+
+item(case_wash_after_roast_before_cook).
+legal_category(case_wash_after_roast_before_cook, liver).
+legal_category(case_wash_after_roast_before_cook, roasted).
+legal_category(case_wash_after_roast_before_cook, cooking_after_roasting).
+legal_category(case_wash_after_roast_before_cook, pre_cooking).
+
+item(case_unwashed_post_roast_bedieved).
+legal_category(case_unwashed_post_roast_bedieved, liver).
+legal_category(case_unwashed_post_roast_bedieved, roasted).
+legal_category(case_unwashed_post_roast_bedieved, cooked_after_roasting).
+legal_category(case_unwashed_post_roast_bedieved, not_washed_after_roasting).
+legal_category(case_unwashed_post_roast_bedieved, bedieved).
+
+item(case_unroasted_liver_cooked_alone_bedieved).
+legal_category(case_unroasted_liver_cooked_alone_bedieved, liver).
+legal_category(case_unroasted_liver_cooked_alone_bedieved, cooked_alone_in_pot).
+legal_category(case_unroasted_liver_cooked_alone_bedieved, without_roasting).
+legal_category(case_unroasted_liver_cooked_alone_bedieved, bedieved).
+
+item(case_pot_after_unroasted_liver).
+legal_category(case_pot_after_unroasted_liver, pot).
+legal_category(case_pot_after_unroasted_liver, liver_cooked_alone_without_roasting).
+
+item(case_custom_forbids_salted_unroasted_liver).
+legal_category(case_custom_forbids_salted_unroasted_liver, liver).
+legal_category(case_custom_forbids_salted_unroasted_liver, salted_before_cooking).
+legal_category(case_custom_forbids_salted_unroasted_liver, cooked_in_pot).
+legal_category(case_custom_forbids_salted_unroasted_liver, without_roasting).
+legal_category(case_custom_forbids_salted_unroasted_liver, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_liver_blood_status, liver_has_abundant_blood, claim_yd_73_1_liver_abundant_blood).
+expected_normative(mechaber, case_salted_liver_lchatchila_cooking, no_lchatchila_cooking_liver_by_salting, claim_yd_73_1_no_lchatchila_cook_by_salting).
+expected_normative(mechaber, case_cross_cut_down_roast_then_cook, roast_then_cook_permitted_after_cross_cut_down, claim_yd_73_1_cross_cut_down_roast_then_cook).
+expected_normative(rema, case_many_punctures_whole_liver, many_knife_punctures_equivalent_to_cross_cut, claim_yd_73_1_rema_punctures_equivalent).
+expected_normative(rema, case_gall_removed_blood_flow, gall_removal_allows_blood_flow, claim_yd_73_1_rema_gall_removal_allows_flow).
+expected_normative(rema, case_uncut_whole_liver_vessels_removed_after_roast, remove_vessels_after_roasting_then_cook, claim_yd_73_1_rema_remove_vessels_after_roast).
+expected_normative(rema, case_already_cut_liver, cut_liver_needs_no_extra_preparation, claim_yd_73_1_rema_cut_liver_needs_no_extra_prep).
+expected_normative(rema, case_wash_after_roast_before_cook, wash_after_roasting_before_cooking, claim_yd_73_1_rema_wash_after_roast_before_cook).
+expected_normative(rema, case_unwashed_post_roast_bedieved, permitted_bedieved_without_post_roast_washing, claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved).
+expected_normative(mechaber, case_unroasted_liver_cooked_alone_bedieved, liver_permitted_bedieved_if_cooked_alone_without_roasting, claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted).
+expected_normative(yesh_mi_sheoser, case_unroasted_liver_cooked_alone_bedieved, liver_forbidden_when_cooked_without_roasting, claim_yd_73_1_yesh_mi_forbids_liver).
+expected_normative(mechaber, case_pot_after_unroasted_liver, pot_forbidden_after_unroasted_liver_cooked, claim_yd_73_1_unroasted_cooked_alone_pot_forbidden).
+expected_normative(rema, case_custom_forbids_salted_unroasted_liver, custom_forbids_everything_even_salted_before_cooking, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

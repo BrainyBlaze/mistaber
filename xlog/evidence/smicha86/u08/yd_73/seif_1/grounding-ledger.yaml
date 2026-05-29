@@ -1,0 +1,118 @@
+slice_id: smicha86_u08_s73_seif_1
+generated_at: '2026-05-29T02:30:42Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "source_ref(ref_yd_69_21, \"Shulchan Arukh, Yoreh De'ah 69:21\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.xlog
+        score: 0.99
+        reason: "Immediate unit-8 roasting slice uses the same source provenance shape."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber, Rema, and the dissenting yesh-mi-sheoser voice."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(mechaber)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.xlog
+        score: 0.99
+        reason: "Mechaber roasting-after-blood-removal slice."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+        score: 0.99
+        reason: "Rema lchatchila/bedieved blood and tzir boundary slice."
+      - atom: "authority(yesh_mi_sheoser)."
+        file: xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.xlog
+        score: 0.98
+        reason: "Existing singular dissenting forbidding authority."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent liver preparation states and resulting halachic outcomes."
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, roasted_until_blood_expelled)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.xlog
+        score: 0.97
+        reason: "Existing roasting-to-enable-cooking representation."
+      - atom: "legal_category(Case, bedieved)."
+        file: xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+        score: 0.97
+        reason: "Existing post-facto salting/blood boundary representation."
+      - atom: "normative_outcome(rema, Case, food_permitted_but_pot_forbidden, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+        score: 0.96
+        reason: "Existing food-versus-pot status distinction."
+    rejected_aliases:
+      - alias: liver_preparation/2
+        reason: "Represent preparation details as legal_category atoms on the scenario case."
+      - alias: pot_status/2
+        reason: "Represent the pot conclusion as a normative_outcome outcome symbol."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/boundary.xlog
+    review_required: false
+  - intent_id: dispute_and_exception_boundaries
+    intent: "Represent explicit disputes and practical exceptions in the seif."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "conflict(claim_yd_70_6_osrim_absorbing_piece_forbidden, claim_yd_70_6_later_salting_releases_absorbed_blood, later_salting_dispute_over_absorbed_blood)."
+        file: xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+        score: 0.98
+        reason: "Existing blood-related dispute boundary."
+      - atom: "exception_to(claim_yd_70_6_rema_salted_without_prior_washing_bedieved, claim_yd_70_6_rema_before_required_time_wash_resalt)."
+        file: xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+        score: 0.98
+        reason: "Existing bedieved exception to required washing/remediation."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_1/provenance.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

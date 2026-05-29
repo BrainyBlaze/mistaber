@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+item(case_whole_liver_needs_preparation).
+legal_category(case_whole_liver_needs_preparation, liver).
+legal_category(case_whole_liver_needs_preparation, whole_liver).
+legal_category(case_whole_liver_needs_preparation, many_knife_punctures).
+
+item(case_cut_liver_no_preparation).
+legal_category(case_cut_liver_no_preparation, liver).
+legal_category(case_cut_liver_no_preparation, already_cut_liver).
+legal_category(case_cut_liver_no_preparation, roasting_preparation).
+
+item(case_post_roast_wash_lchatchila).
+legal_category(case_post_roast_wash_lchatchila, liver).
+legal_category(case_post_roast_wash_lchatchila, roasted).
+legal_category(case_post_roast_wash_lchatchila, cooking_after_roasting).
+legal_category(case_post_roast_wash_lchatchila, pre_cooking).
+
+item(case_post_roast_no_wash_bedieved).
+legal_category(case_post_roast_no_wash_bedieved, liver).
+legal_category(case_post_roast_no_wash_bedieved, roasted).
+legal_category(case_post_roast_no_wash_bedieved, cooked_after_roasting).
+legal_category(case_post_roast_no_wash_bedieved, not_washed_after_roasting).
+legal_category(case_post_roast_no_wash_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_whole_liver_needs_preparation, many_knife_punctures_equivalent_to_cross_cut, claim_yd_73_1_rema_punctures_equivalent).
+expected_normative(rema, case_cut_liver_no_preparation, cut_liver_needs_no_extra_preparation, claim_yd_73_1_rema_cut_liver_needs_no_extra_prep).
+expected_normative(rema, case_post_roast_wash_lchatchila, wash_after_roasting_before_cooking, claim_yd_73_1_rema_wash_after_roast_before_cook).
+expected_normative(rema, case_post_roast_no_wash_bedieved, permitted_bedieved_without_post_roast_washing, claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

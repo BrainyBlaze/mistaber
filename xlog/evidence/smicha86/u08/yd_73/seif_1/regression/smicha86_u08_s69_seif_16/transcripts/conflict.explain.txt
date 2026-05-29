@@ -1,0 +1,123 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_16/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 6,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 13
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:1250d64148cd206e",
+      "head": "expected_exception(claim_yd_69_16_rema_planed_board_exception_and_precautions, claim_yd_69_16_salting_requires_drainage_surface)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "1250d64148cd206e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:9c299c08c3085cb7",
+      "head": "actual_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "9c299c08c3085cb7",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:f7158856b6a7f175",
+      "head": "actual_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "f7158856b6a7f175",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:b058c170c54dfa66",
+      "head": "missing_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "b058c170c54dfa66",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:a3b353f7ebca0f0d",
+      "head": "unexpected_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "a3b353f7ebca0f0d",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:7e84366a1a370a6f",
+      "head": "unexpected_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "7e84366a1a370a6f",
+      "support_relation_ids": ["actual_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,64 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_18/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_18 | Shulchan Arukh, Yoreh De'ah 69:18 |
++--------------+-----------------------------------+
+__xlog_query_1
++---------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                      | c1           | c2                                                                                                                                       |
++---------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_18_brined_part_forbidden_after_boiling_time | ref_yd_69_18 | Mechaber forbids the brine-submerged part of meat salted in a non-perforated vessel after the boiling-time threshold, even for roasting. |
+| claim_yd_69_18_outside_brine_requires_klipah            | ref_yd_69_18 | Mechaber limits the outside-brine part to a klipah removal requirement, even if fatty.                                                   |
+| claim_yd_69_18_rema_whole_piece_forbidden_custom        | ref_yd_69_18 | Rema records the custom to forbid the whole piece that touches the brine once brine is visible.                                          |
+| claim_yd_69_18_rema_upper_pieces_permitted              | ref_yd_69_18 | Rema permits other pieces salted above the brined piece because only the piece touching the brine is forbidden.                          |
++---------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------+---------------------------------------------------------+
+| c0                                                | c1                                                      |
++---------------------------------------------------+---------------------------------------------------------+
+| rule_yd_69_18_brined_part_forbidden               | claim_yd_69_18_brined_part_forbidden_after_boiling_time |
+| rule_yd_69_18_outside_brine_klipah                | claim_yd_69_18_outside_brine_requires_klipah            |
+| rule_yd_69_18_rema_whole_touching_piece_forbidden | claim_yd_69_18_rema_whole_piece_forbidden_custom        |
+| rule_yd_69_18_rema_upper_pieces_permitted         | claim_yd_69_18_rema_upper_pieces_permitted              |
++---------------------------------------------------+---------------------------------------------------------+
+__xlog_query_3
++----------+----------+---------------------------------------------------------+
+| c0       | c1       | c2                                                      |
++----------+----------+---------------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_18_brined_part_forbidden_after_boiling_time |
+| mechaber | mechaber | claim_yd_69_18_outside_brine_requires_klipah            |
+| rema     | rema     | claim_yd_69_18_rema_whole_piece_forbidden_custom        |
+| rema     | rema     | claim_yd_69_18_rema_upper_pieces_permitted              |
++----------+----------+---------------------------------------------------------+
+__xlog_query_4
++---------------------------------------------------------+---------------------------------------+
+| c0                                                      | c1                                    |
++---------------------------------------------------------+---------------------------------------+
+| claim_yd_69_18_brined_part_forbidden_after_boiling_time | salted_in_nonperforated_vessel        |
+| claim_yd_69_18_brined_part_forbidden_after_boiling_time | meat_piece_in_brine                   |
+| claim_yd_69_18_brined_part_forbidden_after_boiling_time | boiling_time_elapsed                  |
+| claim_yd_69_18_outside_brine_requires_klipah            | salted_in_nonperforated_vessel        |
+| claim_yd_69_18_outside_brine_requires_klipah            | boiling_time_elapsed                  |
+| claim_yd_69_18_outside_brine_requires_klipah            | same_piece_outside_brine              |
+| claim_yd_69_18_rema_whole_piece_forbidden_custom        | salted_in_nonperforated_vessel        |
+| claim_yd_69_18_rema_whole_piece_forbidden_custom        | same_piece_touches_brine              |
+| claim_yd_69_18_rema_whole_piece_forbidden_custom        | brine_visible                         |
+| claim_yd_69_18_rema_whole_piece_forbidden_custom        | light_roast_salting                   |
+| claim_yd_69_18_rema_upper_pieces_permitted              | salted_in_nonperforated_vessel        |
+| claim_yd_69_18_rema_upper_pieces_permitted              | upper_pieces_salted_with_brined_piece |
++---------------------------------------------------------+---------------------------------------+
+__xlog_query_5
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+| c0                                           | c1                                               | c2                                      |
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+| claim_yd_69_18_outside_brine_requires_klipah | claim_yd_69_18_rema_whole_piece_forbidden_custom | outside_brine_extent_authority_boundary |
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+
+[stderr]
+{"total_ms":1231,"strata":[{"stratum":0,"rules":60,"recursive":false,"iterations":1,"duration_ms":1126,"ops":[{"op":"project","calls":5,"duration_ms":0},{"op":"union","calls":60,"duration_ms":1116},{"op":"filter","calls":12,"duration_ms":0},{"op":"scan","calls":67,"duration_ms":7},{"op":"join","calls":7,"duration_ms":0}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":105,"ops":[{"op":"scan","calls":20,"duration_ms":2},{"op":"join","calls":5,"duration_ms":0},{"op":"union","calls":10,"duration_ms":0},{"op":"project","calls":10,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":100}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":28}
+Symbols: 29 interned (2011 bytes)

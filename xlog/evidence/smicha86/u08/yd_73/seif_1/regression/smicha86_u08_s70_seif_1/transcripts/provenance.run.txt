@@ -1,0 +1,112 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_70_1 | Shulchan Arukh, Yoreh De'ah 70:1 |
++-------------+----------------------------------+
+__xlog_query_1
++--------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------+
+| c0                                                     | c1          | c2                                                                                                       |
++--------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------+
+| claim_yd_70_1_stacked_meat_salting_permitted           | ref_yd_70_1 | Mechaber permits salting many meat pieces stacked together.                                              |
+| claim_yd_70_1_accumulated_brine_between_meat_permitted | ref_yd_70_1 | Mechaber permits stacked meat even when brine accumulates between pieces.                                |
+| claim_yd_70_1_species_scope_meat_with_meat             | ref_yd_70_1 | Mechaber applies the stacked-meat permission across meat species, including poultry with animal meat.    |
+| claim_yd_70_1_rema_concave_piece_invert_lechatchila    | ref_yd_70_1 | Rema records the lechatchila custom to invert a concave meat piece so blood drains.                      |
+| claim_yd_70_1_rema_concave_piece_bedieved_no_concern   | ref_yd_70_1 | Rema says bedieved there is no concern if a concave piece was not inverted.                              |
+| claim_yd_70_1_second_salting_permitted                 | ref_yd_70_1 | Rema permits meat salted twice and does not treat the second salting as reabsorbing first-salting blood. |
+| claim_yd_70_1_meat_with_fish_salting_forbidden         | ref_yd_70_1 | Mechaber forbids salting meat or poultry together with fish.                                             |
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah   | ref_yd_70_1 | Mechaber permits the poultry after fish-poultry salting but requires klipah from the fish.               |
+| claim_yd_70_1_fish_with_scales_permitted               | ref_yd_70_1 | Mechaber permits fish salted with poultry when the fish scales remained on.                              |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | ref_yd_70_1 | Rema custom forbids unscaled fish without sixty against the poultry, while scaled fish remain permitted. |
++--------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------------------+--------------------------------------------------------+
+| c0                                                    | c1                                                     |
++-------------------------------------------------------+--------------------------------------------------------+
+| rule_yd_70_1_stacked_meat_salting_permitted           | claim_yd_70_1_stacked_meat_salting_permitted           |
+| rule_yd_70_1_accumulated_brine_between_meat_permitted | claim_yd_70_1_accumulated_brine_between_meat_permitted |
+| rule_yd_70_1_species_scope_meat_with_meat             | claim_yd_70_1_species_scope_meat_with_meat             |
+| rule_yd_70_1_concave_piece_invert_lechatchila         | claim_yd_70_1_rema_concave_piece_invert_lechatchila    |
+| rule_yd_70_1_concave_piece_bedieved_no_concern        | claim_yd_70_1_rema_concave_piece_bedieved_no_concern   |
+| rule_yd_70_1_second_salting_permitted                 | claim_yd_70_1_second_salting_permitted                 |
+| rule_yd_70_1_meat_with_fish_salting_forbidden         | claim_yd_70_1_meat_with_fish_salting_forbidden         |
+| rule_yd_70_1_poultry_permitted_after_fish_salting     | claim_yd_70_1_poultry_permitted_fish_requires_klipah   |
+| rule_yd_70_1_fish_requires_klipah                     | claim_yd_70_1_poultry_permitted_fish_requires_klipah   |
+| rule_yd_70_1_fish_with_scales_permitted               | claim_yd_70_1_fish_with_scales_permitted               |
+| rule_yd_70_1_rema_fish_without_scales_sixty_custom    | claim_yd_70_1_rema_fish_without_scales_sixty_custom    |
+| rule_yd_70_1_rema_scaled_fish_permitted_custom        | claim_yd_70_1_rema_fish_without_scales_sixty_custom    |
++-------------------------------------------------------+--------------------------------------------------------+
+__xlog_query_3
++----------+----------+--------------------------------------------------------+
+| c0       | c1       | c2                                                     |
++----------+----------+--------------------------------------------------------+
+| mechaber | mechaber | claim_yd_70_1_stacked_meat_salting_permitted           |
+| mechaber | mechaber | claim_yd_70_1_accumulated_brine_between_meat_permitted |
+| mechaber | mechaber | claim_yd_70_1_species_scope_meat_with_meat             |
+| mechaber | mechaber | claim_yd_70_1_meat_with_fish_salting_forbidden         |
+| mechaber | mechaber | claim_yd_70_1_poultry_permitted_fish_requires_klipah   |
+| mechaber | mechaber | claim_yd_70_1_fish_with_scales_permitted               |
+| rema     | rema     | claim_yd_70_1_rema_concave_piece_invert_lechatchila    |
+| rema     | rema     | claim_yd_70_1_rema_concave_piece_bedieved_no_concern   |
+| rema     | rema     | claim_yd_70_1_second_salting_permitted                 |
+| rema     | rema     | claim_yd_70_1_rema_fish_without_scales_sixty_custom    |
++----------+----------+--------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------+-----------------------------------+
+| c0                                                     | c1                                |
++--------------------------------------------------------+-----------------------------------+
+| claim_yd_70_1_stacked_meat_salting_permitted           | meat                              |
+| claim_yd_70_1_stacked_meat_salting_permitted           | stacked_pieces                    |
+| claim_yd_70_1_stacked_meat_salting_permitted           | salting_context                   |
+| claim_yd_70_1_stacked_meat_salting_permitted           | meat_with_meat                    |
+| claim_yd_70_1_accumulated_brine_between_meat_permitted | meat                              |
+| claim_yd_70_1_accumulated_brine_between_meat_permitted | accumulated_brine_between_pieces  |
+| claim_yd_70_1_species_scope_meat_with_meat             | ox_meat                           |
+| claim_yd_70_1_species_scope_meat_with_meat             | fowl_meat                         |
+| claim_yd_70_1_species_scope_meat_with_meat             | meat_with_meat                    |
+| claim_yd_70_1_rema_concave_piece_invert_lechatchila    | meat                              |
+| claim_yd_70_1_rema_concave_piece_invert_lechatchila    | concave_piece                     |
+| claim_yd_70_1_rema_concave_piece_invert_lechatchila    | lechatchila_context               |
+| claim_yd_70_1_rema_concave_piece_bedieved_no_concern   | meat                              |
+| claim_yd_70_1_rema_concave_piece_bedieved_no_concern   | concave_piece                     |
+| claim_yd_70_1_rema_concave_piece_bedieved_no_concern   | bedieved_context                  |
+| claim_yd_70_1_second_salting_permitted                 | meat                              |
+| claim_yd_70_1_second_salting_permitted                 | salted_twice                      |
+| claim_yd_70_1_meat_with_fish_salting_forbidden         | fish_meat                         |
+| claim_yd_70_1_meat_with_fish_salting_forbidden         | salting_together_initial_decision |
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah   | fowl_meat                         |
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah   | fish_meat                         |
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah   | fish_without_scales               |
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah   | salted_together                   |
+| claim_yd_70_1_fish_with_scales_permitted               | fowl_meat                         |
+| claim_yd_70_1_fish_with_scales_permitted               | fish_meat                         |
+| claim_yd_70_1_fish_with_scales_permitted               | fish_with_scales                  |
+| claim_yd_70_1_fish_with_scales_permitted               | salted_together                   |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | fowl_meat                         |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | fish_meat                         |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | fish_without_scales               |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | fish_with_scales                  |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | lacks_sixty_against_poultry       |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | salted_together                   |
+| claim_yd_70_1_rema_fish_without_scales_sixty_custom    | has_sixty_against_poultry         |
++--------------------------------------------------------+-----------------------------------+
+__xlog_query_5
++------------------------------------------------------+-----------------------------------------------------+-------------------------------------------------+
+| c0                                                   | c1                                                  | c2                                              |
++------------------------------------------------------+-----------------------------------------------------+-------------------------------------------------+
+| claim_yd_70_1_poultry_permitted_fish_requires_klipah | claim_yd_70_1_rema_fish_without_scales_sixty_custom | rema_sixty_custom_limits_mechaber_klipah_remedy |
++------------------------------------------------------+-----------------------------------------------------+-------------------------------------------------+
+__xlog_query_6
++------------------------------------------+-----------------------------------------------------+
+| c0                                       | c1                                                  |
++------------------------------------------+-----------------------------------------------------+
+| claim_yd_70_1_fish_with_scales_permitted | claim_yd_70_1_rema_fish_without_scales_sixty_custom |
++------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":18787,"strata":[{"stratum":0,"rules":151,"recursive":false,"iterations":1,"duration_ms":18678,"ops":[{"op":"scan","calls":193,"duration_ms":131},{"op":"union","calls":151,"duration_ms":18512},{"op":"project","calls":15,"duration_ms":8},{"op":"filter","calls":57,"duration_ms":19},{"op":"join","calls":42,"duration_ms":1}]},{"stratum":1,"rules":14,"recursive":false,"iterations":1,"duration_ms":109,"ops":[{"op":"scan","calls":28,"duration_ms":2},{"op":"project","calls":14,"duration_ms":1},{"op":"union","calls":14,"duration_ms":0},{"op":"diff","calls":7,"duration_ms":103},{"op":"join","calls":7,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":72}
+Symbols: 68 interned (4639 bytes)

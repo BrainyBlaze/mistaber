@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_9/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------+------------+-----------------------------------------------+
+| computed_0 | c0                                   | computed_2 | computed_3                                    |
++------------+--------------------------------------+------------+-----------------------------------------------+
+| mechaber   | case_mechaber_stomach_milk_with_meat | permitted  | claim_yd_87_9_stomach_milk_not_milk_permitted |
+| mechaber   | case_stomach_milk_status             | not_milk   | claim_yd_87_9_stomach_milk_not_milk_permitted |
+| yesh_osrim | case_mechaber_stomach_milk_with_meat | prohibited | claim_yd_87_9_forbidding_view                 |
++------------+--------------------------------------+------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":2947,"strata":[{"stratum":0,"rules":50,"recursive":false,"iterations":1,"duration_ms":2782,"ops":[{"op":"filter","calls":22,"duration_ms":16},{"op":"union","calls":50,"duration_ms":2738},{"op":"scan","calls":65,"duration_ms":18},{"op":"join","calls":15,"duration_ms":4},{"op":"project","calls":7,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":164,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":159},{"op":"project","calls":4,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 29 interned (1651 bytes)

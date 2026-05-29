@@ -1,0 +1,75 @@
+slice_id: smicha86_u08_s73_seif_1
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_1/positive.xlog
+    source_claims:
+      - claim_yd_73_1_liver_abundant_blood
+      - claim_yd_73_1_no_lchatchila_cook_by_salting
+      - claim_yd_73_1_cross_cut_down_roast_then_cook
+      - claim_yd_73_1_rema_punctures_equivalent
+      - claim_yd_73_1_rema_gall_removal_allows_flow
+      - claim_yd_73_1_rema_remove_vessels_after_roast
+      - claim_yd_73_1_rema_cut_liver_needs_no_extra_prep
+      - claim_yd_73_1_rema_wash_after_roast_before_cook
+      - claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved
+      - claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted
+      - claim_yd_73_1_unroasted_cooked_alone_pot_forbidden
+      - claim_yd_73_1_yesh_mi_forbids_liver
+      - claim_yd_73_1_rema_custom_forbids_all_even_salted
+    expected_outputs:
+      - "liver blood abundance, salting-alone lchatchila limit, and roast-then-cook remedy are produced"
+      - "Rema preparation alternatives, post-roast washing, bedieved no-wash permission, and cut-liver boundary are produced"
+      - "unroasted cooked-alone liver/pot outcomes and dissent/custom outcomes are represented"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_1/negative.xlog
+    source_claims:
+      - claim_yd_73_1_no_lchatchila_cook_by_salting
+      - claim_yd_73_1_cross_cut_down_roast_then_cook
+      - claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved
+      - claim_yd_73_1_unroasted_cooked_alone_pot_forbidden
+    expected_outputs:
+      - "salting plus cooking without the lchatchila condition does not trigger the lchatchila prohibition outcome"
+      - "cross-cutting without cut-side-down does not trigger the roast-then-cook permission"
+      - "omitted post-roast washing without bedieved does not trigger the bedieved permission"
+      - "a pot case without unroasted liver cooked alone does not trigger the pot-forbidden outcome"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_1/boundary.xlog
+    source_claims:
+      - claim_yd_73_1_rema_punctures_equivalent
+      - claim_yd_73_1_rema_cut_liver_needs_no_extra_prep
+      - claim_yd_73_1_rema_wash_after_roast_before_cook
+      - claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved
+    expected_outputs:
+      - "whole-liver preparation and already-cut-liver boundary stay separate"
+      - "post-roast washing lchatchila and omitted washing bedieved stay separate"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_1/conflict.xlog
+    source_claims:
+      - claim_yd_73_1_no_lchatchila_cook_by_salting
+      - claim_yd_73_1_cross_cut_down_roast_then_cook
+      - claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted
+      - claim_yd_73_1_yesh_mi_forbids_liver
+      - claim_yd_73_1_rema_custom_forbids_all_even_salted
+    expected_outputs:
+      - "conflicts record salting-alone versus roast remedy, bedieved permission versus dissent, and Rema custom versus bedieved permission"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_1/provenance.xlog
+    source_claims:
+      - claim_yd_73_1_liver_abundant_blood
+      - claim_yd_73_1_no_lchatchila_cook_by_salting
+      - claim_yd_73_1_cross_cut_down_roast_then_cook
+      - claim_yd_73_1_rema_punctures_equivalent
+      - claim_yd_73_1_rema_gall_removal_allows_flow
+      - claim_yd_73_1_rema_remove_vessels_after_roast
+      - claim_yd_73_1_rema_cut_liver_needs_no_extra_prep
+      - claim_yd_73_1_rema_wash_after_roast_before_cook
+      - claim_yd_73_1_rema_unwashed_post_roast_permitted_bedieved
+      - claim_yd_73_1_bedieved_unroasted_cooked_alone_liver_permitted
+      - claim_yd_73_1_unroasted_cooked_alone_pot_forbidden
+      - claim_yd_73_1_yesh_mi_forbids_liver
+      - claim_yd_73_1_rema_custom_forbids_all_even_salted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_73_1, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "holds_in(<world>, <authority>, <claim>)"

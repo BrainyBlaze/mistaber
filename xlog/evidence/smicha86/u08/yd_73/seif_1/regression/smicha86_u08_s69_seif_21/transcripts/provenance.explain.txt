@@ -1,0 +1,325 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_21/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 54,
+    "cache_hits": 0,
+    "cache_misses": 54
+  },
+  "ast": {
+    "rules": 24,
+    "queries": 7,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 36
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:f859c548cd062ec1",
+      "head": "expected_claim(claim_yd_69_21_salt_unavailable_roast_to_expel_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "f859c548cd062ec1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:d1daefe689f32a7a",
+      "head": "expected_claim(claim_yd_69_21_cook_after_blood_expelled_by_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "d1daefe689f32a7a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:57c2bf4a79ad0c21",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "57c2bf4a79ad0c21",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:27243de8d66f848b",
+      "head": "expected_support(rule_yd_69_21_roast_until_blood_exits_when_salt_unavailable, claim_yd_69_21_salt_unavailable_roast_to_expel_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "27243de8d66f848b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:35562259011516f2",
+      "head": "expected_support(rule_yd_69_21_cook_after_blood_expelled_by_roasting, claim_yd_69_21_cook_after_blood_expelled_by_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "35562259011516f2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:3c37c263c9be462b",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_69_21_salt_unavailable_roast_to_expel_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "3c37c263c9be462b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:18b98ee5a2ca3904",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_69_21_cook_after_blood_expelled_by_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "18b98ee5a2ca3904",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:beb9f9801d9c692f",
+      "head": "actual_holds(World, Authority, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "beb9f9801d9c692f",
+      "support_relation_ids": ["holds_in"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:8c7ef5b991c8fe06",
+      "head": "missing_holds(World, Authority, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "8c7ef5b991c8fe06",
+      "support_relation_ids": ["actual_holds", "expected_holds"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:d89208ee86a8c02d",
+      "head": "expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "d89208ee86a8c02d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:0d1d19ef18b9ac9f",
+      "head": "expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, salt_unavailable_place)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "0d1d19ef18b9ac9f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:5aafcde95ce9f374",
+      "head": "expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, cooking_preparation)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "5aafcde95ce9f374",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:e6d8dd91ddbac86e",
+      "head": "expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "e6d8dd91ddbac86e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:185c5c2c8c23e88c",
+      "head": "expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, salt_unavailable_place)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "185c5c2c8c23e88c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:bd57bb58d47eda8d",
+      "head": "expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, roasted_until_blood_expelled)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "bd57bb58d47eda8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:1077e12a4c306033",
+      "head": "expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, cooking_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "1077e12a4c306033",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:8c0e036cba14cbb7",
+      "head": "actual_condition(Claim, Condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "8c0e036cba14cbb7",
+      "support_relation_ids": ["condition"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:47c6b1f1cea649bb",
+      "head": "missing_condition(Claim, Condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "47c6b1f1cea649bb",
+      "support_relation_ids": ["actual_condition", "expected_condition"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:3360c0409da0db08",
+      "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "3360c0409da0db08",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:cd198987f57909ea",
+      "head": "unexpected_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "cd198987f57909ea",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_ref(Ref, Text)",
+      "query": "source_ref(Ref, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:4:condition(Claim, Condition)",
+      "query": "condition(Claim, Condition)",
+      "answer_relation": "__xlog_query_4",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:5:conflict(ClaimA, ClaimB, Reason)",
+      "query": "conflict(ClaimA, ClaimB, Reason)",
+      "answer_relation": "__xlog_query_5",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:6:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_6",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+item(case_salted_liver_without_lchatchila).
+legal_category(case_salted_liver_without_lchatchila, liver).
+legal_category(case_salted_liver_without_lchatchila, salted).
+legal_category(case_salted_liver_without_lchatchila, cooking_in_pot).
+
+item(case_cross_cut_missing_cut_side_down).
+legal_category(case_cross_cut_missing_cut_side_down, liver).
+legal_category(case_cross_cut_missing_cut_side_down, cross_cut_lengthwise_widthwise).
+legal_category(case_cross_cut_missing_cut_side_down, roasted_until_fit_to_eat).
+legal_category(case_cross_cut_missing_cut_side_down, cooking_after_roasting).
+
+item(case_unwashed_post_roast_without_bedieved).
+legal_category(case_unwashed_post_roast_without_bedieved, liver).
+legal_category(case_unwashed_post_roast_without_bedieved, roasted).
+legal_category(case_unwashed_post_roast_without_bedieved, cooked_after_roasting).
+legal_category(case_unwashed_post_roast_without_bedieved, not_washed_after_roasting).
+
+item(case_pot_without_liver_cooked_alone).
+legal_category(case_pot_without_liver_cooked_alone, pot).
+
+private pred watched_outcome(symbol).
+private pred unexpected_watched(symbol, symbol, symbol, symbol).
+
+watched_outcome(no_lchatchila_cooking_liver_by_salting).
+watched_outcome(roast_then_cook_permitted_after_cross_cut_down).
+watched_outcome(permitted_bedieved_without_post_roast_washing).
+watched_outcome(pot_forbidden_after_unroasted_liver_cooked).
+
+unexpected_watched(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim),
+  watched_outcome(Outcome).
+
+:- unexpected_watched(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
