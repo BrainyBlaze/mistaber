@@ -1,0 +1,187 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_3/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:535cd7e5a973334c",
+      "head": "item(case_medium_salt)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "535cd7e5a973334c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:c37eb4b30f62a880",
+      "head": "legal_category(case_medium_salt, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "c37eb4b30f62a880",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:bd391e66044e206b",
+      "head": "legal_category(case_medium_salt, salting_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "bd391e66044e206b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:59b18301bd46ab55",
+      "head": "legal_category(case_medium_salt, salt_moderate_grain)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "59b18301bd46ab55",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:80bff0182c55b4c0",
+      "head": "item(case_fine_salt_no_salting_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "80bff0182c55b4c0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:cd47f41dc3342bba",
+      "head": "legal_category(case_fine_salt_no_salting_context, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "cd47f41dc3342bba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:64faa75c93ad07cc",
+      "head": "legal_category(case_fine_salt_no_salting_context, salt_fine_as_flour)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "64faa75c93ad07cc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:5ce7e3ec8da0b432",
+      "head": "legal_category(case_fine_salt_no_salting_context, other_salt_available)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "5ce7e3ec8da0b432",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:82d57a9176f58d3b",
+      "head": "item(case_coarse_salt_stays_on_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "82d57a9176f58d3b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:fa2edb2eec43a433",
+      "head": "legal_category(case_coarse_salt_stays_on_meat, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "fa2edb2eec43a433",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:8954fc3b2ebbf398",
+      "head": "legal_category(case_coarse_salt_stays_on_meat, salting_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "8954fc3b2ebbf398",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a2adddd067158bba",
+      "head": "legal_category(case_coarse_salt_stays_on_meat, salt_overly_coarse)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a2adddd067158bba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:756fdb6816f641d0",
+      "head": "legal_category(case_coarse_salt_stays_on_meat, stays_on_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "756fdb6816f641d0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:704dd3dfe62b6945",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "704dd3dfe62b6945",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3.
+
+item(case_fine_salt_other_available).
+legal_category(case_fine_salt_other_available, meat).
+legal_category(case_fine_salt_other_available, salting_meat).
+legal_category(case_fine_salt_other_available, salt_fine_as_flour).
+legal_category(case_fine_salt_other_available, other_salt_available).
+
+item(case_fine_salt_only_available).
+legal_category(case_fine_salt_only_available, meat).
+legal_category(case_fine_salt_only_available, salting_meat).
+legal_category(case_fine_salt_only_available, salt_fine_as_flour).
+legal_category(case_fine_salt_only_available, no_other_salt_available).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fine_salt_other_available, fine_flour_salt_not_used_for_salting, claim_yd_69_3_fine_flour_salt_not_used).
+expected_normative(rema, case_fine_salt_only_available, fine_flour_salt_permitted_when_no_other_salt, claim_yd_69_3_rema_fine_salt_permitted_when_no_other).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

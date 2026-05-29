@@ -1,0 +1,14 @@
+RED validation pilot for smicha86_u08_s69_seif_3
+Generated at: 2026-05-29T22:15:04+00:00
+
+Command:
+python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u08_s69_seif_3 --evidence-dir xlog/evidence/smicha86/u08/yd_69/seif_3 --scenario-dir xlog/scenarios/smicha86/u08/yd_69/seif_3 --module-path xlog/programs
+
+Expected RED reason:
+The scenarios import corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3 before the production module exists.
+
+Observed evidence:
+- machine_status: fail in xlog/evidence/smicha86/u08/yd_69/seif_3/qa-run.yaml
+- Runtime scenario gate: fail in xlog/evidence/smicha86/u08/yd_69/seif_3/validation-report.md
+- Positive scenario transcript error:
+  Module resolution failed: module not found: `corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3`

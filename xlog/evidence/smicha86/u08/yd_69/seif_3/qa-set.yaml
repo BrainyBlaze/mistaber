@@ -1,0 +1,36 @@
+slice_id: smicha86_u08_s69_seif_3
+generated_at: '2026-05-29T22:16:48+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_3/positive.xlog
+    purpose: "Source-matching flour-fine salt, overly coarse falling salt, and Rema no-other-salt cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_fine_salt_available_alternative fine_flour_salt_not_used_for_salting"
+      - "mechaber case_coarse_falling_salt coarse_falling_salt_not_used_for_salting"
+      - "rema case_fine_salt_no_other fine_flour_salt_permitted_when_no_other_salt"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_3/negative.xlog
+    purpose: "Moderate salt, flour-fine salt outside salting context, and coarse salt that stays on meat do not trigger YD 69:3 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_3/boundary.xlog
+    purpose: "Distinguishes flour-fine salt when another salt is available from flour-fine salt when no other salt is available."
+    expected_outputs:
+      - "mechaber case_fine_salt_other_available fine_flour_salt_not_used_for_salting"
+      - "rema case_fine_salt_only_available fine_flour_salt_permitted_when_no_other_salt"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_3/conflict.xlog
+    purpose: "Records the Rema no-other-salt exception boundary against the ordinary flour-fine salt prohibition."
+    expected_outputs:
+      - "claim_yd_69_3_fine_flour_salt_not_used claim_yd_69_3_rema_fine_salt_permitted_when_no_other fine_salt_no_other_exception_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_3/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 69:3 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_3"
+      - "three source_claim facts"
+      - "three supports_claim facts"
+      - "one exception_to fact"
+      - "one conflict fact"
+      - "representative condition facts for salt grain size, availability, salting context, and falling-off-meat boundary"

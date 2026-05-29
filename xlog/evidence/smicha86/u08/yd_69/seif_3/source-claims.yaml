@@ -1,0 +1,31 @@
+slice_id: smicha86_u08_s69_seif_3
+generated_at: '2026-05-29T22:13:10+00:00'
+source_refs:
+  - ref_id: ref_yd_69_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:3"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_3/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_3/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_3_fine_flour_salt_not_used
+    source_ref: ref_yd_69_3
+    source_span: "One should not salt with salt as fine as flour."
+    summary: "Mechaber rules not to use flour-fine salt for salting meat in the ordinary salting context."
+    role: fine_salt_salting_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_69_3_overly_coarse_falling_salt_not_used
+    source_ref: ref_yd_69_3
+    source_span: "One should not salt with salt that is too coarse because it falls off the meat."
+    summary: "Mechaber rules not to use overly coarse salt that does not remain on the meat."
+    role: coarse_falling_salt_salting_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_69_3_rema_fine_salt_permitted_when_no_other
+    source_ref: ref_yd_69_3
+    source_span: "Rema: If there is no other salt, only salt as fine as flour, it is permitted to salt with it."
+    summary: "Rema permits flour-fine salt when no other salt is available."
+    role: no_other_salt_exception
+    needs_domain_escalation: false
+domain_notes:
+  - "Salt grain size, salt availability, salting-meat context, and whether coarse salt stays on the meat are represented as legal_category/2 atoms."
+  - "The Rema no-other-salt case is represented as exception_to/2 and a conflict/3 review boundary against the ordinary flour-fine salt prohibition."
+  - "No new public predicates are introduced; the slice reuses the adjacent YD 69 source, authority, condition, exception, conflict, and normative_outcome pattern."

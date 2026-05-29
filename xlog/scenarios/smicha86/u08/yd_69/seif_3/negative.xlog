@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3.
+
+item(case_medium_salt).
+legal_category(case_medium_salt, meat).
+legal_category(case_medium_salt, salting_meat).
+legal_category(case_medium_salt, salt_moderate_grain).
+
+item(case_fine_salt_no_salting_context).
+legal_category(case_fine_salt_no_salting_context, meat).
+legal_category(case_fine_salt_no_salting_context, salt_fine_as_flour).
+legal_category(case_fine_salt_no_salting_context, other_salt_available).
+
+item(case_coarse_salt_stays_on_meat).
+legal_category(case_coarse_salt_stays_on_meat, meat).
+legal_category(case_coarse_salt_stays_on_meat, salting_meat).
+legal_category(case_coarse_salt_stays_on_meat, salt_overly_coarse).
+legal_category(case_coarse_salt_stays_on_meat, stays_on_meat).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
