@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_7.
+
+item(case_idolatry_aromatics_smell).
+legal_category(case_idolatry_aromatics_smell, aromatic_item).
+legal_category(case_idolatry_aromatics_smell, idolatry_aromatics).
+legal_category(case_idolatry_aromatics_smell, smelling_use).
+
+item(case_kilayim_hakerem_aromatics_smell).
+legal_category(case_kilayim_hakerem_aromatics_smell, aromatic_item).
+legal_category(case_kilayim_hakerem_aromatics_smell, kilayim_hakerem_aromatics).
+legal_category(case_kilayim_hakerem_aromatics_smell, smelling_use).
+
+item(case_orlah_aromatics_smell).
+legal_category(case_orlah_aromatics_smell, aromatic_item).
+legal_category(case_orlah_aromatics_smell, orlah_aromatics).
+legal_category(case_orlah_aromatics_smell, smelling_use).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_idolatry_aromatics_smell, idolatry_aromatics_smelling_forbidden, claim_yd_108_7_idolatry_aromatics_smell_forbidden).
+expected_normative(mechaber, case_kilayim_hakerem_aromatics_smell, kilayim_hakerem_aromatics_smelling_forbidden, claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden).
+expected_normative(mechaber, case_orlah_aromatics_smell, orlah_aromatics_smelling_forbidden, claim_yd_108_7_orlah_aromatics_smell_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

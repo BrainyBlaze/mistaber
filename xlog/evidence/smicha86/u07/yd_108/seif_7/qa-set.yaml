@@ -1,0 +1,33 @@
+slice_id: smicha86_u07_s108_seif_7
+generated_at: '2026-05-29T21:06:16+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_7/positive.xlog
+    purpose: "Source-matching idolatry, kilayim-hakerem, and orlah aromatic-smell cases produce encoded prohibitions."
+    expected_outputs:
+      - "mechaber case_idolatry_aromatics_smell idolatry_aromatics_smelling_forbidden"
+      - "mechaber case_kilayim_hakerem_aromatics_smell kilayim_hakerem_aromatics_smelling_forbidden"
+      - "mechaber case_orlah_aromatics_smell orlah_aromatics_smelling_forbidden"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_7/negative.xlog
+    purpose: "Ordinary aromatics and incomplete prohibited-source or smell-use conditions do not trigger YD 108:7 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_7/boundary.xlog
+    purpose: "Separates the three prohibited aromatic-source categories while requiring smelling use."
+    expected_outputs:
+      - "mechaber case_boundary_idolatry_aromatics idolatry_aromatics_smelling_forbidden"
+      - "mechaber case_boundary_kilayim_hakerem_aromatics kilayim_hakerem_aromatics_smelling_forbidden"
+      - "mechaber case_boundary_orlah_aromatics orlah_aromatics_smelling_forbidden"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_7/conflict.xlog
+    purpose: "Proves the slice introduces no dispute or tension facts because the source states a uniform prohibition."
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_7/provenance.xlog
+    purpose: "Claims, support facts, and condition facts trace to the Sefaria-backed YD 108:7 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_7"
+      - "three source_claim/supports_claim facts"
+      - "nine condition facts"
