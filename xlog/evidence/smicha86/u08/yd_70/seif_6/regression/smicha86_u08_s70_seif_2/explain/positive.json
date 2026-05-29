@@ -1,0 +1,532 @@
+{
+  "parse": {
+    "statements": 61,
+    "cache_hits": 0,
+    "cache_misses": 61
+  },
+  "ast": {
+    "rules": 53,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:5e1710a660b948aa",
+      "head": "item(case_both_salted_together)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "5e1710a660b948aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:9a5b0e07378e5eff",
+      "head": "legal_category(case_both_salted_together, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "9a5b0e07378e5eff",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:ee734d0811cb10dd",
+      "head": "legal_category(case_both_salted_together, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "ee734d0811cb10dd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:0d47b478daf1b301",
+      "head": "legal_category(case_both_salted_together, salted_together)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "0d47b478daf1b301",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:bf5dabc2f7a1b9d1",
+      "head": "item(case_poultry_salted_fish_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "bf5dabc2f7a1b9d1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:2e9c017e8f16d8fe",
+      "head": "legal_category(case_poultry_salted_fish_unsalted, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "2e9c017e8f16d8fe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:c0c4fff8c7961ec0",
+      "head": "legal_category(case_poultry_salted_fish_unsalted, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "c0c4fff8c7961ec0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:2d23d3bd1ef165e3",
+      "head": "legal_category(case_poultry_salted_fish_unsalted, poultry_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "2d23d3bd1ef165e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0dbe616eed670c63",
+      "head": "legal_category(case_poultry_salted_fish_unsalted, fish_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0dbe616eed670c63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:968b7180ef5b0a6a",
+      "head": "item(case_fish_salted_poultry_unsalted_adjacent)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "968b7180ef5b0a6a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:7ba3b0252946fad1",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_adjacent, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "7ba3b0252946fad1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:cb69a72386b3c3f3",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_adjacent, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "cb69a72386b3c3f3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:4f399909044c3d21",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_adjacent, fish_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "4f399909044c3d21",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:beed5092b01b401f",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_adjacent, poultry_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "beed5092b01b401f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:92300cd9954da653",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_adjacent, placed_adjacent)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "92300cd9954da653",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:58314723f8cb61bd",
+      "head": "item(case_fish_salted_poultry_unsalted_stacked)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "58314723f8cb61bd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:70c9644861c4dad6",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_stacked, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "70c9644861c4dad6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:b9c2011536ef7f38",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_stacked, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "b9c2011536ef7f38",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:64c617c93962f936",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_stacked, fish_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "64c617c93962f936",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:fb8a766e574ee7d2",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_stacked, poultry_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "fb8a766e574ee7d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:350a102186ed8539",
+      "head": "legal_category(case_fish_salted_poultry_unsalted_stacked, placed_on_top)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "350a102186ed8539",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:4257e2b73957b36a",
+      "head": "item(case_fish_above_poultry_both_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "4257e2b73957b36a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:0c4204c67f4f8ff7",
+      "head": "legal_category(case_fish_above_poultry_both_salted, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "0c4204c67f4f8ff7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:bc482dd6fb27d895",
+      "head": "legal_category(case_fish_above_poultry_both_salted, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "bc482dd6fb27d895",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:1902c48000fd8af9",
+      "head": "legal_category(case_fish_above_poultry_both_salted, salted_together)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "1902c48000fd8af9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:5672ab6c89b050ef",
+      "head": "legal_category(case_fish_above_poultry_both_salted, fish_above_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "5672ab6c89b050ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:03a04cf1d7baca49",
+      "head": "item(case_after_required_salting_time)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "03a04cf1d7baca49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:ed200c9bf95c10c0",
+      "head": "legal_category(case_after_required_salting_time, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "ed200c9bf95c10c0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:fb3fe2da6905ae8e",
+      "head": "legal_category(case_after_required_salting_time, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "fb3fe2da6905ae8e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:381906d99c7bcb45",
+      "head": "legal_category(case_after_required_salting_time, both_salty)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "381906d99c7bcb45",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:fd110bce069749c6",
+      "head": "legal_category(case_after_required_salting_time, placed_adjacent)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "fd110bce069749c6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:4c0162db6bb7da34",
+      "head": "legal_category(case_after_required_salting_time, poultry_completed_required_salting_time)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "4c0162db6bb7da34",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:34cf5cd52867f9a7",
+      "head": "item(case_fish_salted_in_meat_salted_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "34cf5cd52867f9a7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:b4601704639f03f0",
+      "head": "legal_category(case_fish_salted_in_meat_salted_vessel, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "b4601704639f03f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:5298fc733320418e",
+      "head": "legal_category(case_fish_salted_in_meat_salted_vessel, fish_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "5298fc733320418e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:053ad6e33d6e0f6d",
+      "head": "legal_category(case_fish_salted_in_meat_salted_vessel, vessel_used_for_salting_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "053ad6e33d6e0f6d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:c399ecd7510f1f10",
+      "head": "item(case_never_salted_fish_with_salted_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "c399ecd7510f1f10",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:f607f314b70056df",
+      "head": "legal_category(case_never_salted_fish_with_salted_poultry, fowl_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "f607f314b70056df",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:9f17dc97c5c2143d",
+      "head": "legal_category(case_never_salted_fish_with_salted_poultry, fish_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "9f17dc97c5c2143d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:e5d6c4336f1695d4",
+      "head": "legal_category(case_never_salted_fish_with_salted_poultry, poultry_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "e5d6c4336f1695d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:10f2b5cedade80ae",
+      "head": "legal_category(case_never_salted_fish_with_salted_poultry, fish_never_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "10f2b5cedade80ae",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:4d4792878b3fdd2a",
+      "head": "legal_category(case_never_salted_fish_with_salted_poultry, fish_not_yet_expelled_own_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "4d4792878b3fdd2a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:2bdac446dad5ed02",
+      "head": "expected_normative(mechaber, case_both_salted_together, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_both_salted)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "2bdac446dad5ed02",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:1acfe833f105eeb1",
+      "head": "expected_normative(mechaber, case_poultry_salted_fish_unsalted, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "1acfe833f105eeb1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:eab9dcf2042baf3c",
+      "head": "expected_normative(mechaber, case_fish_salted_poultry_unsalted_adjacent, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "eab9dcf2042baf3c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:327a2c3520fd3e29",
+      "head": "expected_normative(mechaber, case_fish_salted_poultry_unsalted_stacked, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "327a2c3520fd3e29",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:818dfc8bc0353c49",
+      "head": "expected_normative(rema, case_fish_above_poultry_both_salted, fish_permitted_when_above_poultry, claim_yd_70_2_rema_fish_above_poultry_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "818dfc8bc0353c49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:ebcdf31e9bce352c",
+      "head": "expected_normative(rema, case_after_required_salting_time, fish_permitted_after_poultry_completed_salting_time, claim_yd_70_2_rema_after_poultry_salting_time_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "ebcdf31e9bce352c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:885f6d794660af44",
+      "head": "expected_normative(rema, case_fish_salted_in_meat_salted_vessel, fish_permitted_from_meat_salted_vessel, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "885f6d794660af44",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:1be293aa8db2dbef",
+      "head": "expected_normative(rema, case_never_salted_fish_with_salted_poultry, never_salted_fish_permitted_with_salted_poultry, claim_yd_70_2_rema_never_salted_fish_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "1be293aa8db2dbef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:51:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:51",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:52:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:52",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

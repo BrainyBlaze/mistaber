@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+item(case_water_mixture_does_not_forbid_as_tzir).
+legal_category(case_water_mixture_does_not_forbid_as_tzir, completed_required_salting_time).
+legal_category(case_water_mixture_does_not_forbid_as_tzir, fell_into_tzir).
+legal_category(case_water_mixture_does_not_forbid_as_tzir, tzir_mixed_with_water).
+legal_category(case_water_mixture_does_not_forbid_as_tzir, small_water_mixture).
+
+item(case_safek_liquid_does_not_forbid_as_tzir).
+legal_category(case_safek_liquid_does_not_forbid_as_tzir, fell_into_tzir).
+legal_category(case_safek_liquid_does_not_forbid_as_tzir, doubt_tzir_or_water).
+legal_category(case_safek_liquid_does_not_forbid_as_tzir, tzir_rabbinic).
+
+item(case_actual_blood_without_salting_time).
+legal_category(case_actual_blood_without_salting_time, actual_blood).
+legal_category(case_actual_blood_without_salting_time, outside_salting_time).
+
+private pred forbidden_outcome(symbol).
+private pred unexpected_forbidden(symbol, symbol, symbol, symbol).
+
+forbidden_outcome(prohibited_due_to_absorbing_other_piece_release).
+forbidden_outcome(custom_forbids_bedieved).
+forbidden_outcome(prohibited_after_twelve_without_great_loss).
+forbidden_outcome(completed_required_salting_tzir_fall_forbidden_by_some).
+forbidden_outcome(actual_blood_on_salting_meat_forbidden).
+forbidden_outcome(only_submerged_part_forbidden).
+forbidden_outcome(submerged_part_forbidden_immediately).
+
+unexpected_forbidden(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim),
+  forbidden_outcome(Outcome).
+
+:- unexpected_forbidden(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

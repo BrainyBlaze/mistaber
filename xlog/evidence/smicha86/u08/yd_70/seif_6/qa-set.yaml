@@ -1,0 +1,89 @@
+slice_id: smicha86_u08_s70_seif_6
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_6/positive.xlog
+    source_claims:
+      - claim_yd_70_6_osrim_absorbing_piece_forbidden
+      - claim_yd_70_6_later_salting_releases_absorbed_blood
+      - claim_yd_70_6_all_case_leniency
+      - claim_yd_70_6_lchatchila_follow_osrim
+      - claim_yd_70_6_rema_custom_forbids_spent_with_not_done
+      - claim_yd_70_6_rema_tzir_twenty_four_hour_custom
+      - claim_yd_70_6_rema_no_great_loss_after_twelve
+      - claim_yd_70_6_rema_before_twelve_no_stringency
+      - claim_yd_70_6_rema_unsalted_tzir_permitted
+      - claim_yd_70_6_rema_not_done_tzir_not_full_day_permitted
+      - claim_yd_70_6_rema_done_tzir_some_forbid
+      - claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt
+      - claim_yd_70_6_rema_before_required_time_wash_resalt
+      - claim_yd_70_6_rema_salted_without_prior_washing_bedieved
+      - claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden
+      - claim_yd_70_6_rema_tzir_submerged_only_immediate
+      - claim_yd_70_6_rema_ground_and_nonperforated_like_tzir
+      - claim_yd_70_6_rema_safek_tzir_water_permitted
+      - claim_yd_70_6_rema_water_mixture_not_roseiach
+      - claim_yd_70_6_rema_kavush_yd105_pointer
+    expected_outputs:
+      - "absorbing-piece forbidding view covers unsalted and blood-spent contact with meat still expelling blood"
+      - "later salting and all-case leniencies are represented under yesh_mekilin"
+      - "Rema practical outcomes cover tzir timing, loss posture, wash/resalt remediation, actual blood, submerged-only boundaries, equivalence cases, safek, water mixture, and kavush cross-reference"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_6/negative.xlog
+    source_claims:
+      - claim_yd_70_6_rema_safek_tzir_water_permitted
+      - claim_yd_70_6_rema_water_mixture_not_roseiach
+      - claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden
+    expected_outputs:
+      - "no forbidden outcome is produced for a water-mixture tzir case"
+      - "no forbidden outcome is produced for a safek tzir-or-water case"
+      - "actual blood without the salting-time condition does not trigger the actual-blood prohibition"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_6/boundary.xlog
+    source_claims:
+      - claim_yd_70_6_rema_no_great_loss_after_twelve
+      - claim_yd_70_6_rema_before_twelve_no_stringency
+      - claim_yd_70_6_rema_tzir_submerged_only_immediate
+    expected_outputs:
+      - "after_twelve_hours with no_great_loss forbids"
+      - "before_twelve_hours produces no_stringency_before_twelve_hours"
+      - "submerged tzir part is forbidden immediately while protruding part is permitted"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_6/conflict.xlog
+    source_claims:
+      - claim_yd_70_6_osrim_absorbing_piece_forbidden
+      - claim_yd_70_6_later_salting_releases_absorbed_blood
+      - claim_yd_70_6_all_case_leniency
+      - claim_yd_70_6_rema_custom_forbids_spent_with_not_done
+      - claim_yd_70_6_rema_tzir_twenty_four_hour_custom
+      - claim_yd_70_6_rema_done_tzir_some_forbid
+      - claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt
+    expected_outputs:
+      - "conflicts record the base dispute, all-case dispute, twenty-four-hour custom boundary, and great-loss exception to done-tzir forbidding"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_6/provenance.xlog
+    source_claims:
+      - claim_yd_70_6_osrim_absorbing_piece_forbidden
+      - claim_yd_70_6_later_salting_releases_absorbed_blood
+      - claim_yd_70_6_all_case_leniency
+      - claim_yd_70_6_lchatchila_follow_osrim
+      - claim_yd_70_6_rema_custom_forbids_spent_with_not_done
+      - claim_yd_70_6_rema_tzir_twenty_four_hour_custom
+      - claim_yd_70_6_rema_no_great_loss_after_twelve
+      - claim_yd_70_6_rema_before_twelve_no_stringency
+      - claim_yd_70_6_rema_unsalted_tzir_permitted
+      - claim_yd_70_6_rema_not_done_tzir_not_full_day_permitted
+      - claim_yd_70_6_rema_done_tzir_some_forbid
+      - claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt
+      - claim_yd_70_6_rema_before_required_time_wash_resalt
+      - claim_yd_70_6_rema_salted_without_prior_washing_bedieved
+      - claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden
+      - claim_yd_70_6_rema_tzir_submerged_only_immediate
+      - claim_yd_70_6_rema_ground_and_nonperforated_like_tzir
+      - claim_yd_70_6_rema_safek_tzir_water_permitted
+      - claim_yd_70_6_rema_water_mixture_not_roseiach
+      - claim_yd_70_6_rema_kavush_yd105_pointer
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_70_6, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "holds_in(<world>, <authority>, <claim>)"

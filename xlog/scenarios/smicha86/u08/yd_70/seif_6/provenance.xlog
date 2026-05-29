@@ -1,0 +1,107 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_claim(symbol).
+private pred actual_support(symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_70_6_osrim_absorbing_piece_forbidden).
+expected_claim(claim_yd_70_6_later_salting_releases_absorbed_blood).
+expected_claim(claim_yd_70_6_all_case_leniency).
+expected_claim(claim_yd_70_6_lchatchila_follow_osrim).
+expected_claim(claim_yd_70_6_rema_custom_forbids_spent_with_not_done).
+expected_claim(claim_yd_70_6_rema_tzir_twenty_four_hour_custom).
+expected_claim(claim_yd_70_6_rema_no_great_loss_after_twelve).
+expected_claim(claim_yd_70_6_rema_before_twelve_no_stringency).
+expected_claim(claim_yd_70_6_rema_unsalted_tzir_permitted).
+expected_claim(claim_yd_70_6_rema_not_done_tzir_not_full_day_permitted).
+expected_claim(claim_yd_70_6_rema_done_tzir_some_forbid).
+expected_claim(claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt).
+expected_claim(claim_yd_70_6_rema_before_required_time_wash_resalt).
+expected_claim(claim_yd_70_6_rema_salted_without_prior_washing_bedieved).
+expected_claim(claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden).
+expected_claim(claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_claim(claim_yd_70_6_rema_ground_and_nonperforated_like_tzir).
+expected_claim(claim_yd_70_6_rema_safek_tzir_water_permitted).
+expected_claim(claim_yd_70_6_rema_water_mixture_not_roseiach).
+expected_claim(claim_yd_70_6_rema_kavush_yd105_pointer).
+
+expected_support(rule_yd_70_6_osrim_unsalted_absorbs, claim_yd_70_6_osrim_absorbing_piece_forbidden).
+expected_support(rule_yd_70_6_osrim_spent_absorbs, claim_yd_70_6_osrim_absorbing_piece_forbidden).
+expected_support(rule_yd_70_6_later_salting_releases_absorbed_blood, claim_yd_70_6_later_salting_releases_absorbed_blood).
+expected_support(rule_yd_70_6_all_case_leniency, claim_yd_70_6_all_case_leniency).
+expected_support(rule_yd_70_6_lchatchila_follow_osrim, claim_yd_70_6_lchatchila_follow_osrim).
+expected_support(rule_yd_70_6_rema_custom_forbids_spent_not_done, claim_yd_70_6_rema_custom_forbids_spent_with_not_done).
+expected_support(rule_yd_70_6_rema_tzir_twenty_four_hour_custom, claim_yd_70_6_rema_tzir_twenty_four_hour_custom).
+expected_support(rule_yd_70_6_rema_no_great_loss_after_twelve, claim_yd_70_6_rema_no_great_loss_after_twelve).
+expected_support(rule_yd_70_6_rema_before_twelve_no_stringency, claim_yd_70_6_rema_before_twelve_no_stringency).
+expected_support(rule_yd_70_6_rema_unsalted_tzir_permitted, claim_yd_70_6_rema_unsalted_tzir_permitted).
+expected_support(rule_yd_70_6_rema_not_done_tzir_not_full_day_permitted, claim_yd_70_6_rema_not_done_tzir_not_full_day_permitted).
+expected_support(rule_yd_70_6_rema_done_tzir_some_forbid, claim_yd_70_6_rema_done_tzir_some_forbid).
+expected_support(rule_yd_70_6_rema_great_loss_within_twelve_wash_resalt, claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt).
+expected_support(rule_yd_70_6_rema_before_required_time_wash_resalt, claim_yd_70_6_rema_before_required_time_wash_resalt).
+expected_support(rule_yd_70_6_rema_salted_without_prior_washing_bedieved, claim_yd_70_6_rema_salted_without_prior_washing_bedieved).
+expected_support(rule_yd_70_6_rema_actual_blood_forbidden, claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden).
+expected_support(rule_yd_70_6_rema_submerged_only_forbidden, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_support(rule_yd_70_6_rema_submerged_immediate, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_support(rule_yd_70_6_rema_above_tzir_permitted, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_support(rule_yd_70_6_rema_ground_tzir_like_vessel, claim_yd_70_6_rema_ground_and_nonperforated_like_tzir).
+expected_support(rule_yd_70_6_rema_nonperforated_forbidden_piece_like_tzir, claim_yd_70_6_rema_ground_and_nonperforated_like_tzir).
+expected_support(rule_yd_70_6_rema_safek_tzir_water_permitted, claim_yd_70_6_rema_safek_tzir_water_permitted).
+expected_support(rule_yd_70_6_rema_water_mixture_not_roseiach, claim_yd_70_6_rema_water_mixture_not_roseiach).
+expected_support(rule_yd_70_6_rema_kavush_yd105_pointer, claim_yd_70_6_rema_kavush_yd105_pointer).
+
+expected_holds(yesh_osrim, yesh_osrim, claim_yd_70_6_osrim_absorbing_piece_forbidden).
+expected_holds(yesh_mekilin, yesh_mekilin, claim_yd_70_6_later_salting_releases_absorbed_blood).
+expected_holds(yesh_mekilin, yesh_mekilin, claim_yd_70_6_all_case_leniency).
+expected_holds(rema, rema, claim_yd_70_6_lchatchila_follow_osrim).
+expected_holds(rema, rema, claim_yd_70_6_rema_custom_forbids_spent_with_not_done).
+expected_holds(rema, rema, claim_yd_70_6_rema_tzir_twenty_four_hour_custom).
+expected_holds(rema, rema, claim_yd_70_6_rema_no_great_loss_after_twelve).
+expected_holds(rema, rema, claim_yd_70_6_rema_before_twelve_no_stringency).
+expected_holds(rema, rema, claim_yd_70_6_rema_unsalted_tzir_permitted).
+expected_holds(rema, rema, claim_yd_70_6_rema_not_done_tzir_not_full_day_permitted).
+expected_holds(rema, rema, claim_yd_70_6_rema_done_tzir_some_forbid).
+expected_holds(rema, rema, claim_yd_70_6_rema_great_loss_within_twelve_wash_resalt).
+expected_holds(rema, rema, claim_yd_70_6_rema_before_required_time_wash_resalt).
+expected_holds(rema, rema, claim_yd_70_6_rema_salted_without_prior_washing_bedieved).
+expected_holds(rema, rema, claim_yd_70_6_rema_actual_blood_on_salting_meat_forbidden).
+expected_holds(rema, rema, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_holds(rema, rema, claim_yd_70_6_rema_ground_and_nonperforated_like_tzir).
+expected_holds(rema, rema, claim_yd_70_6_rema_safek_tzir_water_permitted).
+expected_holds(rema, rema, claim_yd_70_6_rema_water_mixture_not_roseiach).
+expected_holds(rema, rema, claim_yd_70_6_rema_kavush_yd105_pointer).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_70_6, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

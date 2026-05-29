@@ -1,0 +1,87 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_70_2 | Shulchan Arukh, Yoreh De'ah 70:2 |
++-------------+----------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+| c0                                                              | c1          | c2                                                                                                                 |
++-----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+| claim_yd_70_2_prior_scope_both_salted                           | ref_yd_70_2 | Mechaber limits the prior fish-poultry salting concern to a case where both fish and poultry were salted together. |
+| claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | ref_yd_70_2 | Mechaber includes salted poultry with unsalted fish in the prior fish-poultry salting concern.                     |
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted            | ref_yd_70_2 | Mechaber permits fish without klipah when the fish is salted and the poultry is unsalted.                          |
+| claim_yd_70_2_rema_fish_above_poultry_permitted                 | ref_yd_70_2 | Rema permits fish above poultry even when both were salted.                                                        |
+| claim_yd_70_2_rema_after_poultry_salting_time_permitted         | ref_yd_70_2 | Rema permits fish placed near poultry after the poultry completed the required salting time.                       |
+| claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted         | ref_yd_70_2 | Rema permits fish salted in a meat-salting vessel.                                                                 |
+| claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope | ref_yd_70_2 | Rema scopes the forbidden fish case to fish that already expelled blood and were washed.                           |
+| claim_yd_70_2_rema_never_salted_fish_permitted                  | ref_yd_70_2 | Rema permits never-salted fish that has not yet expelled its own blood when placed with salted poultry.            |
++-----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------------------+-----------------------------------------------------------------+
+| c0                                                             | c1                                                              |
++----------------------------------------------------------------+-----------------------------------------------------------------+
+| rule_yd_70_2_prior_scope_both_salted                           | claim_yd_70_2_prior_scope_both_salted                           |
+| rule_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          |
+| rule_yd_70_2_fish_salted_poultry_unsalted_permitted            | claim_yd_70_2_fish_salted_poultry_unsalted_permitted            |
+| rule_yd_70_2_rema_fish_above_poultry_permitted                 | claim_yd_70_2_rema_fish_above_poultry_permitted                 |
+| rule_yd_70_2_rema_after_poultry_salting_time_permitted         | claim_yd_70_2_rema_after_poultry_salting_time_permitted         |
+| rule_yd_70_2_rema_fish_in_meat_salted_vessel_permitted         | claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted         |
+| rule_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope | claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope |
+| rule_yd_70_2_rema_never_salted_fish_permitted                  | claim_yd_70_2_rema_never_salted_fish_permitted                  |
++----------------------------------------------------------------+-----------------------------------------------------------------+
+__xlog_query_3
++----------+----------+-----------------------------------------------------------------+
+| c0       | c1       | c2                                                              |
++----------+----------+-----------------------------------------------------------------+
+| mechaber | mechaber | claim_yd_70_2_prior_scope_both_salted                           |
+| mechaber | mechaber | claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          |
+| mechaber | mechaber | claim_yd_70_2_fish_salted_poultry_unsalted_permitted            |
+| rema     | rema     | claim_yd_70_2_rema_fish_above_poultry_permitted                 |
+| rema     | rema     | claim_yd_70_2_rema_after_poultry_salting_time_permitted         |
+| rema     | rema     | claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted         |
+| rema     | rema     | claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope |
+| rema     | rema     | claim_yd_70_2_rema_never_salted_fish_permitted                  |
++----------+----------+-----------------------------------------------------------------+
+__xlog_query_4
++-----------------------------------------------------------------+-----------------------------------------+
+| c0                                                              | c1                                      |
++-----------------------------------------------------------------+-----------------------------------------+
+| claim_yd_70_2_prior_scope_both_salted                           | salted_together                         |
+| claim_yd_70_2_prior_scope_both_salted                           | fowl_meat                               |
+| claim_yd_70_2_prior_scope_both_salted                           | fish_meat                               |
+| claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | poultry_salted                          |
+| claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | fish_unsalted                           |
+| claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | fowl_meat                               |
+| claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          | fish_meat                               |
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted            | fish_salted                             |
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted            | poultry_unsalted                        |
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted            | placed_adjacent                         |
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted            | placed_on_top                           |
+| claim_yd_70_2_rema_fish_above_poultry_permitted                 | salted_together                         |
+| claim_yd_70_2_rema_fish_above_poultry_permitted                 | fish_above_poultry                      |
+| claim_yd_70_2_rema_after_poultry_salting_time_permitted         | poultry_completed_required_salting_time |
+| claim_yd_70_2_rema_after_poultry_salting_time_permitted         | both_salty                              |
+| claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted         | vessel_used_for_salting_meat            |
+| claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope | fish_already_expelled_blood             |
+| claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope | fish_washed                             |
+| claim_yd_70_2_rema_never_salted_fish_permitted                  | poultry_salted                          |
+| claim_yd_70_2_rema_never_salted_fish_permitted                  | fish_never_salted                       |
+| claim_yd_70_2_rema_never_salted_fish_permitted                  | fish_not_yet_expelled_own_blood         |
++-----------------------------------------------------------------+-----------------------------------------+
+__xlog_query_5
++------------------------------------------------------+-----------------------------------------------------------------+
+| c0                                                   | c1                                                              |
++------------------------------------------------------+-----------------------------------------------------------------+
+| claim_yd_70_2_fish_salted_poultry_unsalted_permitted | claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted          |
+| claim_yd_70_2_rema_fish_above_poultry_permitted      | claim_yd_70_2_prior_scope_both_salted                           |
+| claim_yd_70_2_rema_never_salted_fish_permitted       | claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope |
++------------------------------------------------------+-----------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1826,"strata":[{"stratum":0,"rules":98,"recursive":false,"iterations":1,"duration_ms":1729,"ops":[{"op":"union","calls":98,"duration_ms":1717},{"op":"scan","calls":98,"duration_ms":10}]},{"stratum":1,"rules":19,"recursive":false,"iterations":1,"duration_ms":96,"ops":[{"op":"scan","calls":63,"duration_ms":2},{"op":"join","calls":38,"duration_ms":1},{"op":"filter","calls":44,"duration_ms":1},{"op":"project","calls":22,"duration_ms":1},{"op":"union","calls":19,"duration_ms":0},{"op":"diff","calls":6,"duration_ms":89}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":50}
+Symbols: 52 interned (3584 bytes)

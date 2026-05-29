@@ -1,0 +1,15 @@
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_70/seif_6/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+Expected red-stage result:
+The real XLOG scenario must fail before implementation because the seif 6 corpus module does not exist yet.
+
+Observed result:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_70/seif_6/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.xlog
+  = help: check the module path spelling or add to --module-path")
+
+Exit status:
+1

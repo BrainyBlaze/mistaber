@@ -1,0 +1,22 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_19/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+| computed_0   | c0                                       | computed_2                                                 | computed_3                                                      |
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+| mechaber     | case_nonboiling_water_authority_boundary | nonboiling_water_placement_permitted_after_salting_washing | claim_yd_69_19_nonboiling_water_permitted_after_salting_washing |
+| some_opinion | case_nonboiling_water_authority_boundary | boiling_water_required_for_post_salting_soak               | claim_yd_69_19_some_require_boiling_water                       |
+| rema         | case_nonboiling_water_authority_boundary | custom_follows_nonboiling_water_permission                 | claim_yd_69_19_rema_custom_first_opinion                        |
++--------------+------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+| c0                                                              | c1                                        | c2                                                |
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | claim_yd_69_19_some_require_boiling_water | post_salting_water_temperature_authority_boundary |
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":960,"strata":[{"stratum":0,"rules":45,"recursive":false,"iterations":1,"duration_ms":886,"ops":[{"op":"join","calls":11,"duration_ms":2},{"op":"filter","calls":14,"duration_ms":3},{"op":"project","calls":3,"duration_ms":0},{"op":"union","calls":45,"duration_ms":872},{"op":"scan","calls":56,"duration_ms":5}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":73,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":70},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 25 interned (1590 bytes)

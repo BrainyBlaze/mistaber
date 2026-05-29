@@ -1,0 +1,88 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_101/seif_5/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 7,
+    "cache_hits": 0,
+    "cache_misses": 7
+  },
+  "ast": {
+    "rules": 3,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:7e5a0a2ef77c1237",
+      "head": "item(case_generic_organ_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "7e5a0a2ef77c1237",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:81b92f9f291646f1",
+      "head": "legal_category(case_generic_organ_candidate, organ_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "81b92f9f291646f1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

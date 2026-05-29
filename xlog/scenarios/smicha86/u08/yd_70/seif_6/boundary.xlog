@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+item(case_exact_after_twelve_no_great_loss).
+legal_category(case_exact_after_twelve_no_great_loss, fully_expelled_blood).
+legal_category(case_exact_after_twelve_no_great_loss, contact_with_not_done_salted_meat).
+legal_category(case_exact_after_twelve_no_great_loss, after_twelve_hours).
+legal_category(case_exact_after_twelve_no_great_loss, no_great_loss).
+
+item(case_strictly_before_twelve_no_great_loss).
+legal_category(case_strictly_before_twelve_no_great_loss, contact_with_not_done_salted_meat).
+legal_category(case_strictly_before_twelve_no_great_loss, before_twelve_hours).
+legal_category(case_strictly_before_twelve_no_great_loss, no_great_loss).
+
+item(case_submerged_boundary).
+legal_category(case_submerged_boundary, fell_into_tzir).
+legal_category(case_submerged_boundary, tzir_roseiach).
+legal_category(case_submerged_boundary, submerged_in_tzir).
+
+item(case_above_boundary).
+legal_category(case_above_boundary, fell_into_tzir).
+legal_category(case_above_boundary, tzir_roseiach).
+legal_category(case_above_boundary, protrudes_above_tzir).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_exact_after_twelve_no_great_loss, prohibited_after_twelve_without_great_loss, claim_yd_70_6_rema_no_great_loss_after_twelve).
+expected_normative(rema, case_strictly_before_twelve_no_great_loss, no_stringency_before_twelve_hours, claim_yd_70_6_rema_before_twelve_no_stringency).
+expected_normative(rema, case_submerged_boundary, only_submerged_part_forbidden, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_normative(rema, case_submerged_boundary, submerged_part_forbidden_immediately, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+expected_normative(rema, case_above_boundary, protruding_part_permitted, claim_yd_70_6_rema_tzir_submerged_only_immediate).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
