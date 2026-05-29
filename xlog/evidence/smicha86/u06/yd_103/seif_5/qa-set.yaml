@@ -1,0 +1,62 @@
+slice_id: smicha86_u06_s103_seif_5
+generated_at: '2026-05-27T12:12:10Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_5/positive.xlog
+    purpose: "The clean non-bat-yoma permission, the after-twenty-four-hours status, and Rema's sixty-against-residue permission fire for source-matching cases."
+    source_claims:
+      - claim_yd_103_5_non_bat_yoma_rinsed_permits
+      - claim_yd_103_5_bat_yoma_time_boundary
+      - claim_yd_103_5_rema_sixty_against_residue_permits
+    expected_outputs:
+      - "mechaber case_clean_non_bat_yoma food_permitted_due_non_bat_yoma_pagum"
+      - "mechaber case_after_twenty_four_hours pot_status_not_bat_yoma_after_twenty_four_hours"
+      - "yesh_mi_sheomer case_rema_sixty_residue food_permitted_by_lenient_unrinsed_opinion"
+      - "rema case_rema_sixty_residue food_permitted_with_sixty_against_residue"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_5/negative.xlog
+    purpose: "No outcome fires when the cases omit a required source condition such as forbidden-pot absorption, actual cooking, or non-bat-yoma status."
+    source_claims:
+      - claim_yd_103_5_non_bat_yoma_rinsed_permits
+      - claim_yd_103_5_rema_sixty_against_residue_permits
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_5/boundary.xlog
+    purpose: "Separates the within-twenty-four-hours status from the after-twenty-four-hours status, and separates no-sixty residue from sixty-against-residue."
+    source_claims:
+      - claim_yd_103_5_bat_yoma_time_boundary
+      - claim_yd_103_5_unrinsed_residue_forbids
+      - claim_yd_103_5_lenient_unrinsed_opinion_permits
+      - claim_yd_103_5_rema_sixty_against_residue_permits
+    expected_outputs:
+      - "mechaber case_within_twenty_four_hours pot_status_bat_yoma_until_twenty_four_hours"
+      - "mechaber case_after_twenty_four_hours pot_status_not_bat_yoma_after_twenty_four_hours"
+      - "mechaber case_unrinsed_residue_no_sixty food_forbidden_due_unrinsed_residue"
+      - "yesh_mi_sheomer case_unrinsed_residue_no_sixty food_permitted_by_lenient_unrinsed_opinion"
+      - "yesh_mi_sheomer case_unrinsed_residue_with_sixty food_permitted_by_lenient_unrinsed_opinion"
+      - "rema case_unrinsed_residue_with_sixty food_permitted_with_sixty_against_residue"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_5/conflict.xlog
+    purpose: "Records the Mechaber unrinsed-residue prohibition alongside the lenient opinion that permits before rinsing."
+    source_claims:
+      - claim_yd_103_5_unrinsed_residue_forbids
+      - claim_yd_103_5_lenient_unrinsed_opinion_permits
+    expected_outputs:
+      - "mechaber case_unrinsed_residue_no_sixty food_forbidden_due_unrinsed_residue"
+      - "yesh_mi_sheomer case_unrinsed_residue_no_sixty food_permitted_by_lenient_unrinsed_opinion"
+      - "conflict unrinsed_residue_status"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_5/provenance.xlog
+    purpose: "Claims, supports, exceptions, and conflict facts trace to the Sefaria-backed source reference."
+    source_claims:
+      - claim_yd_103_5_non_bat_yoma_rinsed_permits
+      - claim_yd_103_5_bat_yoma_time_boundary
+      - claim_yd_103_5_unrinsed_residue_forbids
+      - claim_yd_103_5_lenient_unrinsed_opinion_permits
+      - claim_yd_103_5_rema_sixty_against_residue_permits
+    expected_outputs:
+      - "source_ref ref_yd_103_5"
+      - "all source_claim/supports_claim facts"
+      - "exception_to lenient and Rema residue permissions limit the unrinsed-residue prohibition"
+      - "conflict unrinsed_residue_status"

@@ -1,0 +1,57 @@
+slice_id: smicha86_u06_s103_seif_5
+generated_at: '2026-05-27T12:12:10Z'
+
+claims:
+  - id: claim_yd_103_5_non_bat_yoma_rinsed_permits
+    source_ref: ref_yd_103_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:5"
+    source_span: "A non-bat-yoma pot gives detrimental taste and permits food cooked in it when the pot is rinsed and has no residue."
+    normalized_claim: "Food cooked in a forbidden-food pot is permitted when the pot is not bat yoma, the taste is detrimental, and the pot is rinsed with no residue."
+    claim_role: rule
+    certainty: direct
+    notes: "The source explicitly conditions this permission on rinsing/no residue."
+    encoded_by:
+      - rule_yd_103_5_non_bat_yoma_rinsed_permits
+  - id: claim_yd_103_5_bat_yoma_time_boundary
+    source_ref: ref_yd_103_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:5"
+    source_span: "The pot is bat yoma until twenty-four hours have passed from the forbidden cooking; after that it is not bat yoma."
+    normalized_claim: "A pot remains bat yoma within twenty-four hours of forbidden cooking and becomes not bat yoma after twenty-four hours."
+    claim_role: definition
+    certainty: direct
+    notes: "Encoded as two boundary outcomes to make the time threshold explicit."
+    encoded_by:
+      - rule_yd_103_5_bat_yoma_until_twenty_four_hours
+      - rule_yd_103_5_not_bat_yoma_after_twenty_four_hours
+  - id: claim_yd_103_5_unrinsed_residue_forbids
+    source_ref: ref_yd_103_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:5"
+    source_span: "If the pot was not rinsed and residue remains, the cooked food is forbidden because the residue is not treated as detrimental taste."
+    normalized_claim: "Unrinsed residue in a non-bat-yoma pot forbids the food when there is no sixty-to-one neutralization against the residue."
+    claim_role: rule
+    certainty: direct
+    notes: "The source states the unrinsed residue case as a limitation on the non-bat-yoma permission."
+    encoded_by:
+      - rule_yd_103_5_unrinsed_residue_forbids
+  - id: claim_yd_103_5_lenient_unrinsed_opinion_permits
+    source_ref: ref_yd_103_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:5"
+    source_span: "Some permit even when cooking occurred before rinsing the pot."
+    normalized_claim: "A recorded lenient opinion permits food cooked in the non-bat-yoma pot even before rinsing."
+    claim_role: dissenting_opinion
+    certainty: direct
+    notes: "Encoded as an opinion-world exception to the unrinsed-residue stringency."
+    encoded_by:
+      - rule_yd_103_5_lenient_unrinsed_opinion_permits
+  - id: claim_yd_103_5_rema_sixty_against_residue_permits
+    source_ref: ref_yd_103_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:5"
+    source_span: "Rema: if there is sixty against what is stuck to the pot, everyone agrees it is permitted when the pot is not bat yoma; this is the practice."
+    normalized_claim: "Rema permits a non-bat-yoma pot with residue when there is sixty against the stuck residue, and records this as accepted practice."
+    claim_role: rema_rule
+    certainty: direct
+    notes: "This rule is an explicit measured-residue exception to the unrinsed-residue limitation."
+    encoded_by:
+      - rule_yd_103_5_rema_sixty_against_residue_permits
+
+open_questions: []
