@@ -1,0 +1,102 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_108_4, "Shulchan Arukh, Yoreh De'ah 108:4").
+
+source_claim(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, ref_yd_108_4, "Hot bread opposite the open bung of an idolatrous-wine barrel is forbidden because it absorbs wine aroma.").
+source_claim(claim_yd_108_4_opening_alignment_condition, ref_yd_108_4, "The hot-bread/open-barrel prohibition applies when the bread is opposite the barrel opening.").
+source_claim(claim_yd_108_4_cold_bread_open_barrel_permitted, ref_yd_108_4, "Cold bread over an open idolatrous-wine barrel is permitted.").
+source_claim(claim_yd_108_4_hot_bread_sealed_barrel_permitted, ref_yd_108_4, "Hot ordinary bread over a sealed idolatrous-wine barrel is permitted.").
+source_claim(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, ref_yd_108_4, "Hot barley bread over an idolatrous-wine barrel is forbidden even when the barrel is sealed.").
+
+supports_claim(rule_yd_108_4_hot_bread_open_barrel_forbidden, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden).
+supports_claim(rule_yd_108_4_opening_alignment_condition, claim_yd_108_4_opening_alignment_condition).
+supports_claim(rule_yd_108_4_cold_bread_open_barrel_permitted, claim_yd_108_4_cold_bread_open_barrel_permitted).
+supports_claim(rule_yd_108_4_hot_bread_sealed_barrel_permitted, claim_yd_108_4_hot_bread_sealed_barrel_permitted).
+supports_claim(rule_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden).
+holds_in(rema, rema, claim_yd_108_4_opening_alignment_condition).
+holds_in(mechaber, mechaber, claim_yd_108_4_cold_bread_open_barrel_permitted).
+holds_in(mechaber, mechaber, claim_yd_108_4_hot_bread_sealed_barrel_permitted).
+holds_in(mechaber, mechaber, claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden).
+
+condition(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, hot_bread).
+condition(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, idolatrous_wine_barrel).
+condition(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, wine_barrel_open).
+condition(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, opposite_barrel_opening).
+condition(claim_yd_108_4_opening_alignment_condition, hot_bread).
+condition(claim_yd_108_4_opening_alignment_condition, idolatrous_wine_barrel).
+condition(claim_yd_108_4_opening_alignment_condition, wine_barrel_open).
+condition(claim_yd_108_4_opening_alignment_condition, opposite_barrel_opening).
+condition(claim_yd_108_4_cold_bread_open_barrel_permitted, cold_bread).
+condition(claim_yd_108_4_cold_bread_open_barrel_permitted, idolatrous_wine_barrel).
+condition(claim_yd_108_4_cold_bread_open_barrel_permitted, wine_barrel_open).
+condition(claim_yd_108_4_hot_bread_sealed_barrel_permitted, hot_bread).
+condition(claim_yd_108_4_hot_bread_sealed_barrel_permitted, ordinary_bread).
+condition(claim_yd_108_4_hot_bread_sealed_barrel_permitted, idolatrous_wine_barrel).
+condition(claim_yd_108_4_hot_bread_sealed_barrel_permitted, wine_barrel_sealed).
+condition(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, hot_bread).
+condition(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, barley_bread).
+condition(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, idolatrous_wine_barrel).
+condition(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, wine_barrel_sealed).
+
+exception_to(claim_yd_108_4_cold_bread_open_barrel_permitted, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden).
+exception_to(claim_yd_108_4_hot_bread_sealed_barrel_permitted, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden).
+exception_to(claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, claim_yd_108_4_hot_bread_sealed_barrel_permitted).
+
+conflict(claim_yd_108_4_hot_bread_open_wine_barrel_forbidden, claim_yd_108_4_cold_bread_open_barrel_permitted, hot_vs_cold_bread_open_barrel_boundary).
+conflict(claim_yd_108_4_hot_bread_sealed_barrel_permitted, claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden, barley_bread_sealed_barrel_exception).
+
+normative_outcome(mechaber, Case, hot_bread_open_wine_barrel_forbidden, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden) :-
+  legal_category(Case, hot_bread),
+  legal_category(Case, idolatrous_wine_barrel),
+  legal_category(Case, wine_barrel_open),
+  legal_category(Case, opposite_barrel_opening).
+
+normative_outcome(rema, Case, opening_alignment_required_for_hot_open_barrel, claim_yd_108_4_opening_alignment_condition) :-
+  legal_category(Case, hot_bread),
+  legal_category(Case, idolatrous_wine_barrel),
+  legal_category(Case, wine_barrel_open),
+  legal_category(Case, opposite_barrel_opening).
+
+normative_outcome(mechaber, Case, cold_bread_open_wine_barrel_permitted, claim_yd_108_4_cold_bread_open_barrel_permitted) :-
+  legal_category(Case, cold_bread),
+  legal_category(Case, idolatrous_wine_barrel),
+  legal_category(Case, wine_barrel_open).
+
+normative_outcome(mechaber, Case, hot_bread_sealed_wine_barrel_permitted, claim_yd_108_4_hot_bread_sealed_barrel_permitted) :-
+  legal_category(Case, hot_bread),
+  legal_category(Case, ordinary_bread),
+  legal_category(Case, idolatrous_wine_barrel),
+  legal_category(Case, wine_barrel_sealed).
+
+normative_outcome(mechaber, Case, hot_barley_bread_sealed_wine_barrel_forbidden, claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden) :-
+  legal_category(Case, hot_bread),
+  legal_category(Case, barley_bread),
+  legal_category(Case, idolatrous_wine_barrel),
+  legal_category(Case, wine_barrel_sealed).

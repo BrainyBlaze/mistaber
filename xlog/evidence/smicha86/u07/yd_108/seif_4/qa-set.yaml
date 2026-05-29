@@ -1,0 +1,40 @@
+slice_id: smicha86_u07_s108_seif_4
+generated_at: '2026-05-29T20:13:44+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_4/positive.xlog
+    purpose: "Source-matching hot-open, cold-open, hot-sealed ordinary, and hot-sealed barley bread cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_hot_bread_open_barrel hot_bread_open_wine_barrel_forbidden"
+      - "rema case_hot_bread_open_barrel opening_alignment_required_for_hot_open_barrel"
+      - "mechaber case_cold_bread_open_barrel cold_bread_open_wine_barrel_permitted"
+      - "mechaber case_hot_bread_sealed_barrel hot_bread_sealed_wine_barrel_permitted"
+      - "mechaber case_hot_barley_bread_sealed_barrel hot_barley_bread_sealed_wine_barrel_forbidden"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_4/negative.xlog
+    purpose: "Incomplete bread, barrel, opening, and barley conditions do not trigger YD 108:4 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_4/boundary.xlog
+    purpose: "Separates hot versus cold bread, open versus sealed barrel, ordinary versus barley bread, and opening-alignment boundary."
+    expected_outputs:
+      - "mechaber case_boundary_hot_open_opposite hot_bread_open_wine_barrel_forbidden"
+      - "rema case_boundary_hot_open_opposite opening_alignment_required_for_hot_open_barrel"
+      - "mechaber case_boundary_cold_open cold_bread_open_wine_barrel_permitted"
+      - "mechaber case_boundary_hot_sealed_ordinary hot_bread_sealed_wine_barrel_permitted"
+      - "mechaber case_boundary_hot_sealed_barley hot_barley_bread_sealed_wine_barrel_forbidden"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_4/conflict.xlog
+    purpose: "Records source-level boundaries between hot and cold bread over open barrels, and barley-bread exception to sealed-barrel permission."
+    expected_outputs:
+      - "conflict claim_yd_108_4_hot_bread_open_wine_barrel_forbidden claim_yd_108_4_cold_bread_open_barrel_permitted hot_vs_cold_bread_open_barrel_boundary"
+      - "conflict claim_yd_108_4_hot_bread_sealed_barrel_permitted claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden barley_bread_sealed_barrel_exception"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_4/provenance.xlog
+    purpose: "Claims, support facts, exceptions, and conflict facts trace to the Sefaria-backed YD 108:4 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_4"
+      - "five source_claim/supports_claim facts"
+      - "three exception_to facts"
+      - "two conflict facts"

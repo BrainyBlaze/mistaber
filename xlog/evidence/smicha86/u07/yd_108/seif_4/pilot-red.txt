@@ -1,0 +1,15 @@
+Command:
+python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u07_s108_seif_4 --evidence-dir xlog/evidence/smicha86/u07/yd_108/seif_4 --scenario-dir xlog/scenarios/smicha86/u07/yd_108/seif_4 --module-path xlog/programs
+
+Observed RED failure:
+All five scenario classes failed because the production module was intentionally absent.
+
+Representative transcript:
+xlog/evidence/smicha86/u07/yd_108/seif_4/transcripts/positive.run.txt
+
+Error:
+Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_4`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u07/yd_108/seif_4/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_4.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_4.xlog
+  = help: check the module path spelling or add to --module-path")

@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_4.
+
+item(case_boundary_hot_open_opposite).
+legal_category(case_boundary_hot_open_opposite, hot_bread).
+legal_category(case_boundary_hot_open_opposite, idolatrous_wine_barrel).
+legal_category(case_boundary_hot_open_opposite, wine_barrel_open).
+legal_category(case_boundary_hot_open_opposite, opposite_barrel_opening).
+
+item(case_boundary_cold_open).
+legal_category(case_boundary_cold_open, cold_bread).
+legal_category(case_boundary_cold_open, idolatrous_wine_barrel).
+legal_category(case_boundary_cold_open, wine_barrel_open).
+
+item(case_boundary_hot_sealed_ordinary).
+legal_category(case_boundary_hot_sealed_ordinary, hot_bread).
+legal_category(case_boundary_hot_sealed_ordinary, ordinary_bread).
+legal_category(case_boundary_hot_sealed_ordinary, idolatrous_wine_barrel).
+legal_category(case_boundary_hot_sealed_ordinary, wine_barrel_sealed).
+
+item(case_boundary_hot_sealed_barley).
+legal_category(case_boundary_hot_sealed_barley, hot_bread).
+legal_category(case_boundary_hot_sealed_barley, barley_bread).
+legal_category(case_boundary_hot_sealed_barley, idolatrous_wine_barrel).
+legal_category(case_boundary_hot_sealed_barley, wine_barrel_sealed).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_boundary_hot_open_opposite, hot_bread_open_wine_barrel_forbidden, claim_yd_108_4_hot_bread_open_wine_barrel_forbidden).
+expected_normative(rema, case_boundary_hot_open_opposite, opening_alignment_required_for_hot_open_barrel, claim_yd_108_4_opening_alignment_condition).
+expected_normative(mechaber, case_boundary_cold_open, cold_bread_open_wine_barrel_permitted, claim_yd_108_4_cold_bread_open_barrel_permitted).
+expected_normative(mechaber, case_boundary_hot_sealed_ordinary, hot_bread_sealed_wine_barrel_permitted, claim_yd_108_4_hot_bread_sealed_barrel_permitted).
+expected_normative(mechaber, case_boundary_hot_sealed_barley, hot_barley_bread_sealed_wine_barrel_forbidden, claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
