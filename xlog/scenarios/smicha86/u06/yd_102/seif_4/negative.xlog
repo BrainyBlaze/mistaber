@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_4.
+
+item(case_spoilable_without_dshylm_candidate).
+legal_category(case_spoilable_without_dshylm_candidate, food_will_spoil).
+
+item(case_taste_only_without_dshylm_candidate).
+legal_category(case_taste_only_without_dshylm_candidate, issur_taste_only).
+
+item(case_vow_without_annulment).
+legal_category(case_vow_without_annulment, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_vow_without_annulment, vow_forbidden_item).
+legal_category(case_vow_without_annulment, mixed_after_vow).
+
+item(case_shabbat_cooked_permitted_to_others_only).
+legal_category(case_shabbat_cooked_permitted_to_others_only, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_shabbat_cooked_permitted_to_others_only, permitted_to_others_only).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

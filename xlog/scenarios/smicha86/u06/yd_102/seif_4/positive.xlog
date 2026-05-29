@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_4.
+
+item(case_spoilable_food).
+legal_category(case_spoilable_food, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_spoilable_food, food_will_spoil).
+
+item(case_taste_only_mixture).
+legal_category(case_taste_only_mixture, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_taste_only_mixture, issur_taste_only).
+
+item(case_vow_forbidden_mixture).
+legal_category(case_vow_forbidden_mixture, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_vow_forbidden_mixture, vow_forbidden_item).
+legal_category(case_vow_forbidden_mixture, mixed_after_vow).
+legal_category(case_vow_forbidden_mixture, vow_annulment_available_to_vower).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_spoilable_food, not_davar_sheyesh_lo_matirin_due_spoilage, claim_yd_102_4_spoilage_excludes_dshylm).
+expected_normative(rema, case_taste_only_mixture, taste_only_issur_nullified, claim_yd_102_4_rema_taste_only_nullified).
+expected_normative(rema, case_vow_forbidden_mixture, considered_davar_sheyesh_lo_matirin_for_vower, claim_yd_102_4_rema_vow_counts_for_vower).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_4.
+
+item(case_chametz_temporary_permit).
+legal_category(case_chametz_temporary_permit, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_chametz_temporary_permit, temporary_permit_then_returns_forbidden).
+legal_category(case_chametz_temporary_permit, chametz_on_pesach).
+
+item(case_shabbat_cooked_for_cook).
+legal_category(case_shabbat_cooked_for_cook, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_shabbat_cooked_for_cook, cooked_on_shabbat_by_forbidden_person).
+legal_category(case_shabbat_cooked_for_cook, remains_forbidden_to_original_person).
+legal_category(case_shabbat_cooked_for_cook, permitted_to_others_only).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_normative(rema, case_chametz_temporary_permit, not_davar_sheyesh_lo_matirin_due_temporary_permit_returns_forbidden, claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded).
+expected_normative(yesh_cholkim, case_chametz_temporary_permit, considered_davar_sheyesh_lo_matirin_by_temporary_permit_dissent, claim_yd_102_4_dissent_temporary_permit_counts).
+expected_normative(rema, case_shabbat_cooked_for_cook, not_davar_sheyesh_lo_matirin_due_no_same_person_permit, claim_yd_102_4_rema_same_person_permit_required).
+expected_normative(rema, case_shabbat_cooked_for_cook, shabbat_cooked_for_cook_not_davar_sheyesh_lo_matirin, claim_yd_102_4_rema_same_person_permit_required).
+
+forbidden_normative(rema, case_chametz_temporary_permit, considered_davar_sheyesh_lo_matirin_by_temporary_permit_dissent, claim_yd_102_4_dissent_temporary_permit_counts).
+forbidden_normative(rema, case_shabbat_cooked_for_cook, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_future_permit_certain_counts).
+
+expected_conflict(claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded, claim_yd_102_4_dissent_temporary_permit_counts, temporary_permit_returns_forbidden).
+expected_exception(claim_yd_102_4_rema_same_person_permit_required, claim_yd_102_2_future_permit_certain_counts).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim), actual_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
+?- exception_to(ExceptionClaim, LimitedClaim).

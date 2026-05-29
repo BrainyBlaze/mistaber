@@ -1,0 +1,52 @@
+slice_id: smicha86_u06_s102_seif_4
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_4/positive.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_spoilable_food, not_davar_sheyesh_lo_matirin_due_spoilage, claim_yd_102_4_spoilage_excludes_dshylm]
+        - [rema, case_taste_only_mixture, taste_only_issur_nullified, claim_yd_102_4_rema_taste_only_nullified]
+        - [rema, case_vow_forbidden_mixture, considered_davar_sheyesh_lo_matirin_for_vower, claim_yd_102_4_rema_vow_counts_for_vower]
+  - name: negative
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_4/negative.xlog
+    expected_outputs:
+      normative_outcome: []
+  - name: boundary
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_4/boundary.xlog
+    expected_outputs:
+      normative_outcome:
+        - [rema, case_remaining_substance, davar_sheyesh_lo_matirin_not_nullified_due_remaining_substance, claim_yd_102_4_rema_taste_only_nullified]
+        - [rema, case_unsalted_absorbed_blood_piece, not_davar_sheyesh_lo_matirin_due_non_intrinsic_prohibition, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified]
+        - [rema, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_as_absorbed_blood, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified]
+        - [rema, case_prior_unrecognized_issur, prior_unrecognized_issur_nullified, claim_yd_102_4_rema_prior_unrecognized_nullified]
+  - name: conflict
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_4/conflict.xlog
+    expected_outputs:
+      normative_outcome:
+        - [rema, case_chametz_temporary_permit, not_davar_sheyesh_lo_matirin_due_temporary_permit_returns_forbidden, claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded]
+        - [yesh_cholkim, case_chametz_temporary_permit, considered_davar_sheyesh_lo_matirin_by_temporary_permit_dissent, claim_yd_102_4_dissent_temporary_permit_counts]
+        - [rema, case_shabbat_cooked_for_cook, not_davar_sheyesh_lo_matirin_due_no_same_person_permit, claim_yd_102_4_rema_same_person_permit_required]
+        - [rema, case_shabbat_cooked_for_cook, shabbat_cooked_for_cook_not_davar_sheyesh_lo_matirin, claim_yd_102_4_rema_same_person_permit_required]
+      conflict:
+        - [claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded, claim_yd_102_4_dissent_temporary_permit_counts, temporary_permit_returns_forbidden]
+      exception_to:
+        - [claim_yd_102_4_rema_same_person_permit_required, claim_yd_102_2_future_permit_certain_counts]
+    forbidden_outputs:
+      normative_outcome:
+        - [rema, case_chametz_temporary_permit, considered_davar_sheyesh_lo_matirin_by_temporary_permit_dissent, claim_yd_102_4_dissent_temporary_permit_counts]
+        - [rema, case_shabbat_cooked_for_cook, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_future_permit_certain_counts]
+  - name: provenance
+    path: xlog/scenarios/smicha86/u06/yd_102/seif_4/provenance.xlog
+    expected_outputs:
+      source_claim:
+        - claim_yd_102_4_spoilage_excludes_dshylm
+        - claim_yd_102_4_rema_taste_only_nullified
+        - claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified
+        - claim_yd_102_4_rema_prior_unrecognized_nullified
+        - claim_yd_102_4_rema_vow_counts_for_vower
+        - claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded
+        - claim_yd_102_4_dissent_temporary_permit_counts
+        - claim_yd_102_4_rema_same_person_permit_required
+notes:
+  - "Expected answers are review evidence; machine enforcement lives in the XLOG scenario constraints."

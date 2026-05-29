@@ -1,0 +1,94 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_4.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_ref(ref_yd_102_4).
+expected_claim(claim_yd_102_4_spoilage_excludes_dshylm).
+expected_claim(claim_yd_102_4_rema_taste_only_nullified).
+expected_claim(claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified).
+expected_claim(claim_yd_102_4_rema_prior_unrecognized_nullified).
+expected_claim(claim_yd_102_4_rema_vow_counts_for_vower).
+expected_claim(claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded).
+expected_claim(claim_yd_102_4_dissent_temporary_permit_counts).
+expected_claim(claim_yd_102_4_rema_same_person_permit_required).
+
+expected_support(rule_yd_102_4_spoilage_excludes_dshylm, claim_yd_102_4_spoilage_excludes_dshylm).
+expected_support(rule_yd_102_4_rema_substance_blocks_nullification, claim_yd_102_4_rema_taste_only_nullified).
+expected_support(rule_yd_102_4_rema_taste_only_nullified, claim_yd_102_4_rema_taste_only_nullified).
+expected_support(rule_yd_102_4_rema_non_intrinsic_prohibition_nullified, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified).
+expected_support(rule_yd_102_4_rema_unsalted_absorbed_blood_nullified, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified).
+expected_support(rule_yd_102_4_rema_prior_unrecognized_nullified, claim_yd_102_4_rema_prior_unrecognized_nullified).
+expected_support(rule_yd_102_4_rema_vow_counts_for_vower, claim_yd_102_4_rema_vow_counts_for_vower).
+expected_support(rule_yd_102_4_rema_temporary_permit_excluded, claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded).
+expected_support(rule_yd_102_4_dissent_temporary_permit_counts, claim_yd_102_4_dissent_temporary_permit_counts).
+expected_support(rule_yd_102_4_rema_same_person_permit_required, claim_yd_102_4_rema_same_person_permit_required).
+expected_support(rule_yd_102_4_rema_shabbat_cooked_for_cook_excluded, claim_yd_102_4_rema_same_person_permit_required).
+
+expected_conflict(claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded, claim_yd_102_4_dissent_temporary_permit_counts, temporary_permit_returns_forbidden).
+expected_exception(claim_yd_102_4_spoilage_excludes_dshylm, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_4_rema_taste_only_nullified, claim_yd_102_1_same_kind_not_nullified).
+expected_exception(claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_4_rema_prior_unrecognized_nullified, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_4_rema_same_person_permit_required, claim_yd_102_2_future_permit_certain_counts).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
+?- exception_to(ExceptionClaim, LimitedClaim).
