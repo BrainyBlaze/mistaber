@@ -1,0 +1,43 @@
+slice_id: smicha86_u08_s69_seif_8
+generated_at: '2026-05-29T23:25:00+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_8/positive.xlog
+    purpose: "Source-matching cases produce Mechaber water-in-vessel leniency plus Rema small-water, empty-vessel, after-first-rinse, vessel-status, and dirty-vessel leniencies."
+    expected_outputs:
+      - "mechaber case_unprecleaned_with_water unprecleaned_meat_not_forbidden_when_vessel_water_nullifies_salt"
+      - "rema case_small_water_tzir small_water_nullifies_tzir_salt_potency"
+      - "rema case_empty_short_first_rinse empty_vessel_short_time_reliable_permissive_view"
+      - "rema case_after_first_rinse after_first_rinse_empty_vessel_no_concern"
+      - "rema case_treif_vessel no_difference_between_kosher_treif_or_dairy_rinsing_vessels"
+      - "rema case_dairy_vessel no_difference_between_kosher_treif_or_dairy_rinsing_vessels"
+      - "rema case_dirty_dairy_vessel dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat"
+      - "rema case_dirty_treif_vessel dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_8/negative.xlog
+    purpose: "Cases missing meat, after-salting context, final-rinsing context, water-nullification context, or short interval do not trigger YD 69:8 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_8/boundary.xlog
+    purpose: "Distinguishes water-in-vessel leniency, empty-vessel short-time leniency, after-first-rinse no-concern boundary, and dirty-vessel permission with water."
+    expected_outputs:
+      - "mechaber case_water_boundary unprecleaned_meat_not_forbidden_when_vessel_water_nullifies_salt"
+      - "rema case_empty_first_rinse_boundary empty_vessel_short_time_reliable_permissive_view"
+      - "rema case_after_first_boundary after_first_rinse_empty_vessel_no_concern"
+      - "rema case_dirty_treif_boundary dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_8/conflict.xlog
+    purpose: "Records the Rema empty-vessel short-time boundary against the Mechaber water-in-vessel safeguard."
+    expected_outputs:
+      - "claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water claim_yd_69_8_rema_empty_vessel_short_time_permitted water_present_safeguard_vs_empty_vessel_short_time_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_8/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict fact, and representative condition facts trace to the Sefaria-backed YD 69:8 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_8"
+      - "six source_claim facts"
+      - "six supports_claim facts"
+      - "two exception_to facts"
+      - "one conflict fact"
+      - "representative condition facts for water, small water, empty vessel, first rinse, vessel status, and dirty-vessel salt-heat boundary"

@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8.
+
+item(case_not_meat_water).
+legal_category(case_not_meat_water, after_salting).
+legal_category(case_not_meat_water, final_rinsing_process).
+legal_category(case_not_meat_water, water_in_vessel).
+legal_category(case_not_meat_water, vessel_water_nullifies_salt_potency).
+
+item(case_missing_after_salting).
+legal_category(case_missing_after_salting, meat).
+legal_category(case_missing_after_salting, final_rinsing_process).
+legal_category(case_missing_after_salting, small_water_in_vessel).
+legal_category(case_missing_after_salting, tzir_salt_potency).
+
+item(case_missing_final_process).
+legal_category(case_missing_final_process, meat).
+legal_category(case_missing_final_process, after_salting).
+legal_category(case_missing_final_process, empty_vessel_before_water).
+legal_category(case_missing_final_process, short_rinsing_interval).
+legal_category(case_missing_final_process, first_rinse).
+
+item(case_water_without_nullification).
+legal_category(case_water_without_nullification, meat).
+legal_category(case_water_without_nullification, after_salting).
+legal_category(case_water_without_nullification, final_rinsing_process).
+legal_category(case_water_without_nullification, salt_not_removed_before_vessel).
+legal_category(case_water_without_nullification, water_in_vessel).
+
+item(case_empty_without_short_interval).
+legal_category(case_empty_without_short_interval, meat).
+legal_category(case_empty_without_short_interval, after_salting).
+legal_category(case_empty_without_short_interval, final_rinsing_process).
+legal_category(case_empty_without_short_interval, salt_not_removed_before_vessel).
+legal_category(case_empty_without_short_interval, empty_vessel_before_water).
+legal_category(case_empty_without_short_interval, first_rinse).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,17 @@
+RED pilot for smicha86_u08_s69_seif_8.
+
+At this point the scenarios exist but the XLOG program module has not been
+created. The expected RED command is:
+
+  xlog run xlog/scenarios/smicha86/u08/yd_69/seif_8/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+Expected result: non-zero exit with a module-not-found error for
+corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8.
+
+Observed result on 2026-05-29T23:25:00+00:00:
+
+  exit_code: 1
+  error: Module resolution failed: module not found:
+    corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8
+
+This is the intended RED state before creating the slice program.
