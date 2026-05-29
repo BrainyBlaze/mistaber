@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.
+
+item(case_mixed_without_fat_match).
+legal_category(case_mixed_without_fat_match, perforated_gizzard_chicken_mixed).
+legal_category(case_mixed_without_fat_match, gizzard_attachment_fat_compared).
+legal_category(case_mixed_without_fat_match, fats_do_not_match).
+
+item(case_mixed_match_without_comparison).
+legal_category(case_mixed_match_without_comparison, perforated_gizzard_chicken_mixed).
+legal_category(case_mixed_match_without_comparison, fats_match_completely).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mixed_without_fat_match, compare_gizzard_attachment_fat, claim_yd_101_8_compare_gizzard_attachment_fat).
+expected_normative(mechaber, case_mixed_match_without_comparison, compare_gizzard_attachment_fat, claim_yd_101_8_compare_gizzard_attachment_fat).
+
+forbidden_normative(mechaber, case_mixed_without_fat_match, other_chickens_permitted_by_matching_gizzard_fat, claim_yd_101_8_matching_fats_permit_other_chickens).
+forbidden_normative(mechaber, case_mixed_match_without_comparison, other_chickens_permitted_by_matching_gizzard_fat, claim_yd_101_8_matching_fats_permit_other_chickens).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

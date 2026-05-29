@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_8.
+
+item(case_perforated_gizzard_not_mixed).
+legal_category(case_perforated_gizzard_not_mixed, perforated_gizzard).
+
+item(case_matching_fats_without_mixture).
+legal_category(case_matching_fats_without_mixture, gizzard_attachment_fat_compared).
+legal_category(case_matching_fats_without_mixture, fats_match_completely).
+
+item(case_analogous_without_matching_fats).
+legal_category(case_analogous_without_matching_fats, analogous_case).
+legal_category(case_analogous_without_matching_fats, gizzard_attachment_fat_compared).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- actual_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

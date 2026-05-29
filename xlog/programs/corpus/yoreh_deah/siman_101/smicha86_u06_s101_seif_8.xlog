@@ -1,0 +1,58 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_101_8, "Shulchan Arukh, Yoreh De'ah 101:8").
+
+source_claim(claim_yd_101_8_compare_gizzard_attachment_fat, ref_yd_101_8, "Mechaber requires comparing gizzard fat to chicken fat at the attachment point when a perforated-gizzard chicken is mixed with others.").
+source_claim(claim_yd_101_8_matching_fats_permit_other_chickens, ref_yd_101_8, "Mechaber permits the other chickens when the compared fats match completely.").
+source_claim(claim_yd_101_8_analogous_cases_follow_comparison, ref_yd_101_8, "Mechaber extends the same comparison-and-match method to analogous cases.").
+
+supports_claim(rule_yd_101_8_compare_gizzard_attachment_fat, claim_yd_101_8_compare_gizzard_attachment_fat).
+supports_claim(rule_yd_101_8_matching_fats_permit_other_chickens, claim_yd_101_8_matching_fats_permit_other_chickens).
+supports_claim(rule_yd_101_8_analogous_cases_follow_comparison, claim_yd_101_8_analogous_cases_follow_comparison).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_101_8_compare_gizzard_attachment_fat).
+holds_in(mechaber, mechaber, claim_yd_101_8_matching_fats_permit_other_chickens).
+holds_in(mechaber, mechaber, claim_yd_101_8_analogous_cases_follow_comparison).
+
+condition(claim_yd_101_8_compare_gizzard_attachment_fat, perforated_gizzard_chicken_mixed).
+condition(claim_yd_101_8_compare_gizzard_attachment_fat, gizzard_attachment_fat_compared).
+condition(claim_yd_101_8_matching_fats_permit_other_chickens, perforated_gizzard_chicken_mixed).
+condition(claim_yd_101_8_matching_fats_permit_other_chickens, gizzard_attachment_fat_compared).
+condition(claim_yd_101_8_matching_fats_permit_other_chickens, fats_match_completely).
+condition(claim_yd_101_8_analogous_cases_follow_comparison, analogous_case).
+condition(claim_yd_101_8_analogous_cases_follow_comparison, gizzard_attachment_fat_compared).
+condition(claim_yd_101_8_analogous_cases_follow_comparison, fats_match_completely).
+
+normative_outcome(mechaber, Case, compare_gizzard_attachment_fat, claim_yd_101_8_compare_gizzard_attachment_fat) :-
+  legal_category(Case, perforated_gizzard_chicken_mixed).
+
+normative_outcome(mechaber, Case, other_chickens_permitted_by_matching_gizzard_fat, claim_yd_101_8_matching_fats_permit_other_chickens) :-
+  legal_category(Case, perforated_gizzard_chicken_mixed),
+  legal_category(Case, gizzard_attachment_fat_compared),
+  legal_category(Case, fats_match_completely).
+
+normative_outcome(mechaber, Case, analogous_case_permitted_by_matching_fat, claim_yd_101_8_analogous_cases_follow_comparison) :-
+  legal_category(Case, analogous_case),
+  legal_category(Case, gizzard_attachment_fat_compared),
+  legal_category(Case, fats_match_completely).
