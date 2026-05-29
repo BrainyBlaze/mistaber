@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_4.
+
+item(case_non_jew_oil_improved_by_meat).
+legal_category(case_non_jew_oil_improved_by_meat, non_jew_oil).
+legal_category(case_non_jew_oil_improved_by_meat, cooked).
+legal_category(case_non_jew_oil_improved_by_meat, meat_taste_present).
+legal_category(case_non_jew_oil_improved_by_meat, meat_improves_oil).
+
+item(case_non_jew_honey_no_meat).
+legal_category(case_non_jew_honey_no_meat, non_jew_honey).
+legal_category(case_non_jew_honey_no_meat, cooked).
+
+item(case_wine_without_detriment).
+legal_category(case_wine_without_detriment, wine).
+legal_category(case_wine_without_detriment, meat_taste_present).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
