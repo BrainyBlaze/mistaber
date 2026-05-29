@@ -1,0 +1,33 @@
+slice_id: smicha86_u07_s108_seif_6
+generated_at: '2026-05-29T20:52:16+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_6/positive.xlog
+    purpose: "Source-matching ordinary-smell and havdalah-use spice-bag cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_spice_bag_from_idolatrous_wine_jar_smell idolatrous_wine_jar_spices_smell_permitted"
+      - "mechaber case_spice_bag_from_idolatrous_wine_jar_havdalah idolatrous_wine_jar_spices_havdalah_forbidden"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_6/negative.xlog
+    purpose: "Spice-bag cases missing idolatrous-wine jar placement do not trigger YD 108:6 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_6/boundary.xlog
+    purpose: "Separates the ordinary-smelling permission from the havdalah-spice-use prohibition."
+    expected_outputs:
+      - "mechaber case_boundary_ordinary_smell idolatrous_wine_jar_spices_smell_permitted"
+      - "mechaber case_boundary_havdalah_use idolatrous_wine_jar_spices_havdalah_forbidden"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_6/conflict.xlog
+    purpose: "Records the source-level ordinary-smell and havdalah-use boundary."
+    expected_outputs:
+      - "conflict claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden ordinary_smell_havdalah_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_6/provenance.xlog
+    purpose: "Claims, support facts, exception fact, and conflict fact trace to the Sefaria-backed YD 108:6 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_6"
+      - "two source_claim/supports_claim facts"
+      - "one exception_to fact"
+      - "one conflict fact"

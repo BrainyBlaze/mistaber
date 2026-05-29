@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_6.
+
+item(case_spice_bag_without_idolatrous_wine_jar).
+legal_category(case_spice_bag_without_idolatrous_wine_jar, spice_bag).
+legal_category(case_spice_bag_without_idolatrous_wine_jar, pepper_or_ginger).
+legal_category(case_spice_bag_without_idolatrous_wine_jar, ordinary_smelling_context).
+
+item(case_havdalah_spices_without_jar_placement).
+legal_category(case_havdalah_spices_without_jar_placement, spice_bag).
+legal_category(case_havdalah_spices_without_jar_placement, pepper_or_ginger).
+legal_category(case_havdalah_spices_without_jar_placement, havdalah_spice_use).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
