@@ -2,8 +2,9 @@
 - Slice id: `smicha86_u08_s76_seif_6`
 - Branch: `encode/smicha86/u08/yd-76/seif-6`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `machine_validated`
+- Lifecycle state: `awaiting_human`
 - Related discussion: none
+- Pull request: `https://github.com/BrainyBlaze/mistaber/pull/184`
 - Evidence manifest: `xlog/evidence/smicha86/u08/yd_76/seif_6/evidence-manifest.yaml`
 
 ## Human Reviewer Request
