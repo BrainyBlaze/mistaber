@@ -1,0 +1,80 @@
+slice_id: smicha86_u06_s103_seif_2
+generated_at: '2026-05-27T10:29:06Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_2/positive.xlog
+    purpose: "The law applies to slight continuous spoilage, the limiting opinion's small-issur scope, the taste-only exception, and Rema's vessel boundaries."
+    source_claims:
+      - claim_yd_103_2_slight_pagum_suffices
+      - claim_yd_103_2_small_issur_majority_heter_scope
+      - claim_yd_103_2_taste_only_slight_pagum_permits
+      - claim_yd_103_2_rema_food_permitted_but_pot_forbidden
+      - claim_yd_103_2_rema_second_food_within_day_needs_sixty
+      - claim_yd_103_2_rema_spoon_second_pagum_pot_permitted
+      - claim_yd_103_2_rema_tasteless_honey_cauldron_permitted
+    expected_outputs:
+      - "mechaber case_small_issur_slight_pagum mixture_permitted_by_slight_pagum"
+      - "yesh_mi_sheomer case_small_issur_slight_pagum mixture_permitted_when_small_issur_slight_pagum"
+      - "mechaber case_taste_only_large_slight_pagum mixture_permitted_by_slight_pagum"
+      - "yesh_mi_sheomer case_taste_only_large_slight_pagum taste_only_large_issur_permitted_by_slight_pagum"
+      - "rema case_food_permitted_pot_absorbed food_permitted_but_pot_forbidden"
+      - "rema case_second_food_has_sixty second_food_not_forbidden_with_sixty_against_first_issur"
+      - "rema case_spoon_second_pagum pot_not_forbidden_by_spoon_transfer"
+      - "rema case_honey_bee_legs cauldron_not_forbidden_by_tasteless_contaminant"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_2/negative.xlog
+    purpose: "No outcome fires for taste that improves rather than worsens, a second cooking outside the stated twenty-four-hour condition, or a spoon transfer that improves the second food."
+    source_claims:
+      - claim_yd_103_2_slight_pagum_suffices
+      - claim_yd_103_2_rema_second_food_within_day_needs_sixty
+      - claim_yd_103_2_rema_spoon_second_pagum_pot_permitted
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_2/boundary.xlog
+    purpose: "Separates large/equal forbidden substance, full spoilage, quantity-benefit stringency, and non-continuous taste-change boundaries."
+    source_claims:
+      - claim_yd_103_2_large_or_equal_substance_requires_unfit
+      - claim_yd_103_2_quantity_benefit_stringency
+      - claim_yd_103_2_non_continuous_pagum_forbidden
+    expected_outputs:
+      - "mechaber case_large_substance_slight_pagum mixture_permitted_by_slight_pagum"
+      - "yesh_mi_sheomer case_large_substance_slight_pagum mixture_forbidden_until_unfit_for_human_food"
+      - "yesh_mi_sheomer case_equal_substance_unfit mixture_permitted_after_full_spoilage"
+      - "mechaber case_quantity_benefit_exceeds_loss mixture_permitted_by_slight_pagum"
+      - "chochech_stringency case_quantity_benefit_exceeds_loss mixture_forbidden_until_unfit_for_human_food"
+      - "mechaber case_improves_then_worsens mixture_forbidden_due_non_continuous_pagum"
+      - "mechaber case_worsens_then_improves mixture_forbidden_due_non_continuous_pagum"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_2/conflict.xlog
+    purpose: "Records the Mechaber slight-spoilage baseline alongside the limiting and stringent opinions that require full spoilage in specified cases."
+    source_claims:
+      - claim_yd_103_2_slight_pagum_suffices
+      - claim_yd_103_2_large_or_equal_substance_requires_unfit
+      - claim_yd_103_2_quantity_benefit_stringency
+    expected_outputs:
+      - "mechaber case_ratio_divergence mixture_permitted_by_slight_pagum"
+      - "yesh_mi_sheomer case_ratio_divergence mixture_forbidden_until_unfit_for_human_food"
+      - "mechaber case_quantity_divergence mixture_permitted_by_slight_pagum"
+      - "chochech_stringency case_quantity_divergence mixture_forbidden_until_unfit_for_human_food"
+      - "conflict ratio_requires_full_spoilage"
+      - "conflict quantity_benefit_requires_full_spoilage"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_2/provenance.xlog
+    purpose: "Claims, supports, exceptions, and conflicts trace to the Sefaria-backed source reference."
+    source_claims:
+      - claim_yd_103_2_slight_pagum_suffices
+      - claim_yd_103_2_small_issur_majority_heter_scope
+      - claim_yd_103_2_large_or_equal_substance_requires_unfit
+      - claim_yd_103_2_taste_only_slight_pagum_permits
+      - claim_yd_103_2_quantity_benefit_stringency
+      - claim_yd_103_2_non_continuous_pagum_forbidden
+      - claim_yd_103_2_rema_food_permitted_but_pot_forbidden
+      - claim_yd_103_2_rema_second_food_within_day_needs_sixty
+      - claim_yd_103_2_rema_spoon_second_pagum_pot_permitted
+      - claim_yd_103_2_rema_tasteless_honey_cauldron_permitted
+    expected_outputs:
+      - "source_ref ref_yd_103_2"
+      - "all source_claim/supports_claim facts"
+      - "exception_to ratio, taste-only, quantity-benefit, temporal, and vessel limitations"
+      - "conflict ratio and quantity-benefit boundaries"

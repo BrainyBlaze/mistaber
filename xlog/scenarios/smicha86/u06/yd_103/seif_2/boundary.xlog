@@ -1,0 +1,58 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.
+
+item(case_large_substance_slight_pagum).
+legal_category(case_large_substance_slight_pagum, forbidden_food).
+legal_category(case_large_substance_slight_pagum, issur_substance_present).
+legal_category(case_large_substance_slight_pagum, issur_major_heter_minor).
+legal_category(case_large_substance_slight_pagum, slightly_pagum).
+legal_category(case_large_substance_slight_pagum, pagum_from_start_to_end).
+
+item(case_equal_substance_unfit).
+legal_category(case_equal_substance_unfit, forbidden_food).
+legal_category(case_equal_substance_unfit, issur_substance_present).
+legal_category(case_equal_substance_unfit, half_forbidden_half_permitted).
+legal_category(case_equal_substance_unfit, fully_spoiled_not_fit_human_food).
+
+item(case_quantity_benefit_exceeds_loss).
+legal_category(case_quantity_benefit_exceeds_loss, forbidden_food).
+legal_category(case_quantity_benefit_exceeds_loss, slightly_pagum).
+legal_category(case_quantity_benefit_exceeds_loss, pagum_from_start_to_end).
+legal_category(case_quantity_benefit_exceeds_loss, forbidden_quantity_increases_measure).
+legal_category(case_quantity_benefit_exceeds_loss, quantity_benefit_exceeds_taste_loss).
+
+item(case_improves_then_worsens).
+legal_category(case_improves_then_worsens, forbidden_food).
+legal_category(case_improves_then_worsens, improves_then_worsens).
+
+item(case_worsens_then_improves).
+legal_category(case_worsens_then_improves, forbidden_food).
+legal_category(case_worsens_then_improves, worsens_then_improves).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_large_substance_slight_pagum, mixture_permitted_by_slight_pagum, claim_yd_103_2_slight_pagum_suffices).
+expected_normative(yesh_mi_sheomer, case_large_substance_slight_pagum, mixture_forbidden_until_unfit_for_human_food, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_normative(yesh_mi_sheomer, case_equal_substance_unfit, mixture_permitted_after_full_spoilage, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_normative(mechaber, case_quantity_benefit_exceeds_loss, mixture_permitted_by_slight_pagum, claim_yd_103_2_slight_pagum_suffices).
+expected_normative(chochech_stringency, case_quantity_benefit_exceeds_loss, mixture_forbidden_until_unfit_for_human_food, claim_yd_103_2_quantity_benefit_stringency).
+expected_normative(mechaber, case_improves_then_worsens, mixture_forbidden_due_non_continuous_pagum, claim_yd_103_2_non_continuous_pagum_forbidden).
+expected_normative(mechaber, case_worsens_then_improves, mixture_forbidden_due_non_continuous_pagum, claim_yd_103_2_non_continuous_pagum_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
