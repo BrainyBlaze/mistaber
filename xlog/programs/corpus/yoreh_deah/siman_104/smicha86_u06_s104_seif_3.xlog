@@ -1,0 +1,66 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_104_3, "Shulchan Arukh, Yoreh De'ah 104:3").
+
+source_claim(claim_yd_104_3_repulsive_insects_majority_permits, ref_yd_104_3, "Repulsive things such as ants, flies, and mosquitoes, from which people separate because of disgust, are permitted when dissolved into food if the permitted food is greater than them.").
+source_claim(claim_yd_104_3_filter_when_possible, ref_yd_104_3, "Even when the dissolved repulsive mixture is permitted by majority, wherever checking and passing through a strainer is possible one checks and strains.").
+source_claim(claim_yd_104_3_rema_vinegar_beer_mouse_concern, ref_yd_104_3, "Rema says that for vinegar and beer one should be concerned as with the mouse case.").
+
+supports_claim(rule_yd_104_3_repulsive_insects_majority_permits, claim_yd_104_3_repulsive_insects_majority_permits).
+supports_claim(rule_yd_104_3_filter_when_possible, claim_yd_104_3_filter_when_possible).
+supports_claim(rule_yd_104_3_rema_vinegar_beer_mouse_concern, claim_yd_104_3_rema_vinegar_beer_mouse_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_104_3_repulsive_insects_majority_permits).
+holds_in(mechaber, mechaber, claim_yd_104_3_filter_when_possible).
+holds_in(rema, rema, claim_yd_104_3_rema_vinegar_beer_mouse_concern).
+
+condition(claim_yd_104_3_repulsive_insects_majority_permits, repulsive_insect).
+condition(claim_yd_104_3_repulsive_insects_majority_permits, people_recoil_due_disgust).
+condition(claim_yd_104_3_repulsive_insects_majority_permits, dissolved_body_in_food).
+condition(claim_yd_104_3_repulsive_insects_majority_permits, permitted_food_majority).
+condition(claim_yd_104_3_filter_when_possible, dissolved_body_in_food).
+condition(claim_yd_104_3_filter_when_possible, checking_possible).
+condition(claim_yd_104_3_filter_when_possible, straining_possible).
+condition(claim_yd_104_3_rema_vinegar_beer_mouse_concern, vinegar_or_beer).
+condition(claim_yd_104_3_rema_vinegar_beer_mouse_concern, repulsive_insect).
+condition(claim_yd_104_3_rema_vinegar_beer_mouse_concern, mouse_case_caution_applies).
+
+normative_outcome(mechaber, Case, repulsive_insects_dissolved_permitted_by_majority, claim_yd_104_3_repulsive_insects_majority_permits) :-
+  legal_category(Case, repulsive_insect),
+  legal_category(Case, people_recoil_due_disgust),
+  legal_category(Case, dissolved_body_in_food),
+  legal_category(Case, permitted_food_majority).
+
+normative_outcome(mechaber, Case, must_check_and_strain_when_possible, claim_yd_104_3_filter_when_possible) :-
+  legal_category(Case, dissolved_body_in_food),
+  legal_category(Case, checking_possible),
+  legal_category(Case, straining_possible).
+
+normative_outcome(rema, Case, vinegar_or_beer_requires_mouse_case_caution, claim_yd_104_3_rema_vinegar_beer_mouse_concern) :-
+  legal_category(Case, vinegar_or_beer),
+  legal_category(Case, repulsive_insect),
+  legal_category(Case, mouse_case_caution_applies).

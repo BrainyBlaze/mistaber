@@ -1,0 +1,35 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_104/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_104_3 | Shulchan Arukh, Yoreh De'ah 104:3 |
++--------------+-----------------------------------+
+__xlog_query_1
++---------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                | c1           | c2                                                                                                                                                                                      |
++---------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_104_3_repulsive_insects_majority_permits | ref_yd_104_3 | Repulsive things such as ants, flies, and mosquitoes, from which people separate because of disgust, are permitted when dissolved into food if the permitted food is greater than them. |
+| claim_yd_104_3_filter_when_possible               | ref_yd_104_3 | Even when the dissolved repulsive mixture is permitted by majority, wherever checking and passing through a strainer is possible one checks and strains.                                |
+| claim_yd_104_3_rema_vinegar_beer_mouse_concern    | ref_yd_104_3 | Rema says that for vinegar and beer one should be concerned as with the mouse case.                                                                                                     |
++---------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------+---------------------------------------------------+
+| c0                                               | c1                                                |
++--------------------------------------------------+---------------------------------------------------+
+| rule_yd_104_3_repulsive_insects_majority_permits | claim_yd_104_3_repulsive_insects_majority_permits |
+| rule_yd_104_3_filter_when_possible               | claim_yd_104_3_filter_when_possible               |
+| rule_yd_104_3_rema_vinegar_beer_mouse_concern    | claim_yd_104_3_rema_vinegar_beer_mouse_concern    |
++--------------------------------------------------+---------------------------------------------------+
+__xlog_query_3
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":523,"strata":[{"stratum":0,"rules":44,"recursive":false,"iterations":1,"duration_ms":498,"ops":[{"op":"join","calls":7,"duration_ms":0},{"op":"scan","calls":51,"duration_ms":3},{"op":"union","calls":44,"duration_ms":493},{"op":"filter","calls":10,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":24,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":22},{"op":"union","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 24 interned (1693 bytes)
