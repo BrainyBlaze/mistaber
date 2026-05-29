@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.
+
+item(case_repugnant_item_removed).
+legal_category(case_repugnant_item_removed, repugnant_item).
+legal_category(case_repugnant_item_removed, found_in_cooked_food).
+legal_category(case_repugnant_item_removed, item_removed).
+legal_category(case_repugnant_item_removed, pagum_emission).
+
+item(case_rema_lenient_custom).
+legal_category(case_rema_lenient_custom, repugnant_item).
+legal_category(case_rema_lenient_custom, found_in_cooked_food).
+legal_category(case_rema_lenient_custom, item_removed).
+legal_category(case_rema_lenient_custom, accepted_lenient_custom).
+
+item(case_spoon_not_returned).
+legal_category(case_spoon_not_returned, non_pagum_forbidden_item).
+legal_category(case_spoon_not_returned, removed_with_spoon).
+legal_category(case_spoon_not_returned, pot_contains_permitted_food).
+legal_category(case_spoon_not_returned, spoon_not_returned_to_pot).
+
+item(case_returned_spoon_item_only).
+legal_category(case_returned_spoon_item_only, non_pagum_forbidden_item).
+legal_category(case_returned_spoon_item_only, removed_with_spoon).
+legal_category(case_returned_spoon_item_only, spoon_returned_to_pot).
+legal_category(case_returned_spoon_item_only, pot_contains_permitted_food).
+legal_category(case_returned_spoon_item_only, forbidden_item_in_spoon).
+legal_category(case_returned_spoon_item_only, spoon_contains_only_forbidden_item).
+
+item(case_returned_spoon_food_with_item).
+legal_category(case_returned_spoon_food_with_item, non_pagum_forbidden_item).
+legal_category(case_returned_spoon_food_with_item, removed_with_spoon).
+legal_category(case_returned_spoon_food_with_item, spoon_returned_to_pot).
+legal_category(case_returned_spoon_food_with_item, pot_contains_permitted_food).
+legal_category(case_returned_spoon_food_with_item, forbidden_item_in_spoon).
+legal_category(case_returned_spoon_food_with_item, permitted_food_in_spoon_with_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_repugnant_item_removed, food_permitted_after_repugnant_item_removed, claim_yd_107_2_repugnant_item_removed_food_permitted).
+expected_normative(rema, case_rema_lenient_custom, accepted_custom_permits_repugnant_item, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+expected_normative(rema, case_spoon_not_returned, do_not_return_spoon_to_pot, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+expected_normative(rema, case_returned_spoon_item_only, pot_requires_sixty_against_forbidden_item_not_whole_spoon, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_normative(rema, case_returned_spoon_food_with_item, pot_requires_sixty_against_forbidden_item_and_spoon_food, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

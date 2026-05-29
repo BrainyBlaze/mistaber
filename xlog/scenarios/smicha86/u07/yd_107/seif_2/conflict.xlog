@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.
+
+item(case_rema_lenient_custom).
+legal_category(case_rema_lenient_custom, repugnant_item).
+legal_category(case_rema_lenient_custom, found_in_cooked_food).
+legal_category(case_rema_lenient_custom, item_removed).
+legal_category(case_rema_lenient_custom, accepted_lenient_custom).
+
+item(case_stringent_repugnant_view).
+legal_category(case_stringent_repugnant_view, repugnant_item).
+legal_category(case_stringent_repugnant_view, found_in_cooked_food).
+legal_category(case_stringent_repugnant_view, stringent_view).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_lenient_custom, accepted_custom_permits_repugnant_item, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+expected_normative(stringent_authorities, case_stringent_repugnant_view, stringent_view_forbids_repugnant_item, claim_yd_107_2_some_stringent_repugnant_view).
+expected_conflict(claim_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, accepted_custom_rejects_repugnant_item_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

@@ -1,0 +1,66 @@
+slice_id: smicha86_u07_s107_seif_2
+generated_at: '2026-05-29T18:54:42+00:00'
+
+claims:
+  - id: claim_yd_107_2_repugnant_item_removed_food_permitted
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "זבוב וכיוצא בו מדברים המאוסים שנפשו של אדם קצה בהם שנמצא בתבשיל זורקן והתבשיל מותר שאין פליטת דברים אלו הפגומים אוסרת"
+    normalized_claim: "A fly or similar repugnant item found in cooked food is removed, and the food remains permitted because its pagum emission does not forbid the dish."
+    claim_role: repugnant_pagum_food_permission
+    certainty: direct
+    notes: "The key condition is that the emitted taste is pagum."
+    encoded_by:
+      - rule_yd_107_2_repugnant_food_permitted
+  - id: claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "וכן המנהג פשוט אף על גב דיש מחמירין דברי המקילין עיקר ואין לשנות המנהג"
+    normalized_claim: "The accepted custom follows the lenient view for repugnant items and should not be changed."
+    claim_role: accepted_rema_lenient_custom
+    certainty: direct
+    notes: "Encoded in Rema world as the accepted custom boundary."
+    encoded_by:
+      - rule_yd_107_2_rema_lenient_custom_permits
+  - id: claim_yd_107_2_some_stringent_repugnant_view
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "אף על גב דיש מחמירין"
+    normalized_claim: "Some authorities are stringent about the repugnant-item case, but the source rejects changing the accepted lenient custom."
+    claim_role: rejected_stringent_view
+    certainty: direct
+    notes: "Preserved as a separate stringent_authorities outcome and conflict for review traceability."
+    encoded_by:
+      - rule_yd_107_2_some_stringent_repugnant_view
+  - id: claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "ואם לקח עם הכף דג טמא מן הקדירה או שאר דבר שאינו פוגם אסור להחזיר הכף לקדרה"
+    normalized_claim: "If an impure fish or other non-pagum forbidden item was removed from the pot with a spoon, the spoon may not be returned to the pot."
+    claim_role: spoon_return_prohibition
+    certainty: direct
+    notes: "This applies to non-pagum forbidden items, unlike the repugnant-item leniency."
+    encoded_by:
+      - rule_yd_107_2_do_not_return_spoon
+  - id: claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "ואם החזירו צריך ס' מן הקדירה נגד האיסור ולא נגד כל הכף"
+    normalized_claim: "If the spoon was returned, the pot needs sixty against the forbidden item, not against the whole spoon."
+    claim_role: returned_spoon_sixty_boundary
+    certainty: direct
+    notes: "The source explicitly limits the sixty calculation to the issur rather than the entire utensil."
+    encoded_by:
+      - rule_yd_107_2_returned_spoon_sixty_against_item
+  - id: claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    source_ref: ref_yd_107_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 107:2"
+    source_span: "אבל אם היה מעט מן התבשיל עם האיסור בכף והוחזר לקדירה צריך ס' גם נגד מעט התבשיל דהרי נעשה נבילה בכף"
+    normalized_claim: "If the spoon also held some food with the forbidden item and was returned, the pot needs sixty against the forbidden item and that food because the food became forbidden in the spoon."
+    claim_role: spoon_food_chann_boundary
+    certainty: direct
+    notes: "The spoon-held permitted food is treated as newly forbidden in the spoon."
+    encoded_by:
+      - rule_yd_107_2_spoon_food_sixty_against_both
+
+open_questions: []

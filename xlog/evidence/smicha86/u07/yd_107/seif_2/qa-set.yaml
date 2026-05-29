@@ -1,0 +1,65 @@
+slice_id: smicha86_u07_s107_seif_2
+generated_at: '2026-05-29T19:05:47+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/positive.xlog
+    purpose: "Source-matching repugnant-item, accepted-custom, and spoon-return cases produce their encoded outcomes."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "mechaber case_repugnant_item_removed food_permitted_after_repugnant_item_removed"
+      - "rema case_rema_lenient_custom accepted_custom_permits_repugnant_item"
+      - "rema case_spoon_not_returned do_not_return_spoon_to_pot"
+      - "rema case_returned_spoon_item_only pot_requires_sixty_against_forbidden_item_not_whole_spoon"
+      - "rema case_returned_spoon_food_with_item pot_requires_sixty_against_forbidden_item_and_spoon_food"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/negative.xlog
+    purpose: "Missing removal, repugnant status, pot food, forbidden-item-in-spoon, or spoon-food conditions do not trigger slice outcomes."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/boundary.xlog
+    purpose: "Separates repugnant pagum-item permission from non-pagum spoon return and the two sixty-calculation cases."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "mechaber case_repugnant_item_removed food_permitted_after_repugnant_item_removed"
+      - "rema case_spoon_not_returned do_not_return_spoon_to_pot"
+      - "rema case_returned_spoon_item_only pot_requires_sixty_against_forbidden_item_not_whole_spoon"
+      - "rema case_returned_spoon_food_with_item pot_requires_sixty_against_forbidden_item_and_spoon_food"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/conflict.xlog
+    purpose: "Records the rejected stringent view against Rema's accepted lenient custom for repugnant items."
+    source_claims:
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_some_stringent_repugnant_view
+    expected_outputs:
+      - "rema case_rema_lenient_custom accepted_custom_permits_repugnant_item"
+      - "stringent_authorities case_stringent_repugnant_view stringent_view_forbids_repugnant_item"
+      - "conflict claim_yd_107_2_some_stringent_repugnant_view claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item accepted_custom_rejects_repugnant_item_stringency"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/provenance.xlog
+    purpose: "Claims, support facts, and the rejected-stringency conflict trace to the Sefaria-backed YD 107:2 source reference."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_some_stringent_repugnant_view
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "source_ref ref_yd_107_2"
+      - "all source_claim/supports_claim facts"
+      - "one boundary conflict fact"

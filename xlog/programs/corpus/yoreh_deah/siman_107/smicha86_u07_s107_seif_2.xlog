@@ -1,0 +1,119 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_107_2, "Shulchan Arukh, Yoreh De'ah 107:2").
+
+source_claim(claim_yd_107_2_repugnant_item_removed_food_permitted, ref_yd_107_2, "A fly or similar repugnant item found in cooked food is removed, and the food remains permitted because its pagum emission does not forbid the dish.").
+source_claim(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, ref_yd_107_2, "The accepted custom follows the lenient view for repugnant items and should not be changed.").
+source_claim(claim_yd_107_2_some_stringent_repugnant_view, ref_yd_107_2, "Some authorities are stringent about the repugnant-item case, but the accepted custom rejects changing the lenient practice.").
+source_claim(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item, ref_yd_107_2, "If an impure fish or other non-pagum forbidden item was removed from the pot with a spoon, the spoon may not be returned to the pot.").
+source_claim(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, ref_yd_107_2, "If the spoon was returned, the pot needs sixty against the forbidden item, not against the whole spoon.").
+source_claim(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, ref_yd_107_2, "If the spoon also held some food with the forbidden item and was returned, the pot needs sixty against the forbidden item and that food because the food became forbidden in the spoon.").
+
+supports_claim(rule_yd_107_2_repugnant_food_permitted, claim_yd_107_2_repugnant_item_removed_food_permitted).
+supports_claim(rule_yd_107_2_rema_lenient_custom_permits, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+supports_claim(rule_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_some_stringent_repugnant_view).
+supports_claim(rule_yd_107_2_do_not_return_spoon, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+supports_claim(rule_yd_107_2_returned_spoon_sixty_against_item, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+supports_claim(rule_yd_107_2_spoon_food_sixty_against_both, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_authorities).
+world(mechaber).
+world(rema).
+world(stringent_authorities).
+
+holds_in(mechaber, mechaber, claim_yd_107_2_repugnant_item_removed_food_permitted).
+holds_in(rema, rema, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_107_2_some_stringent_repugnant_view).
+holds_in(rema, rema, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+holds_in(rema, rema, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+holds_in(rema, rema, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+
+condition(claim_yd_107_2_repugnant_item_removed_food_permitted, repugnant_item).
+condition(claim_yd_107_2_repugnant_item_removed_food_permitted, found_in_cooked_food).
+condition(claim_yd_107_2_repugnant_item_removed_food_permitted, item_removed).
+condition(claim_yd_107_2_repugnant_item_removed_food_permitted, pagum_emission).
+condition(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, repugnant_item).
+condition(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, found_in_cooked_food).
+condition(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, item_removed).
+condition(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, accepted_lenient_custom).
+condition(claim_yd_107_2_some_stringent_repugnant_view, repugnant_item).
+condition(claim_yd_107_2_some_stringent_repugnant_view, found_in_cooked_food).
+condition(claim_yd_107_2_some_stringent_repugnant_view, stringent_view).
+condition(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item, non_pagum_forbidden_item).
+condition(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item, removed_with_spoon).
+condition(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item, pot_contains_permitted_food).
+condition(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item, spoon_not_returned_to_pot).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, non_pagum_forbidden_item).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, removed_with_spoon).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, spoon_returned_to_pot).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, pot_contains_permitted_food).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, forbidden_item_in_spoon).
+condition(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, spoon_contains_only_forbidden_item).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, non_pagum_forbidden_item).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, removed_with_spoon).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, spoon_returned_to_pot).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, pot_contains_permitted_food).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, forbidden_item_in_spoon).
+condition(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, permitted_food_in_spoon_with_forbidden_item).
+
+conflict(claim_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, accepted_custom_rejects_repugnant_item_stringency).
+
+normative_outcome(mechaber, Case, food_permitted_after_repugnant_item_removed, claim_yd_107_2_repugnant_item_removed_food_permitted) :-
+  legal_category(Case, repugnant_item),
+  legal_category(Case, found_in_cooked_food),
+  legal_category(Case, item_removed),
+  legal_category(Case, pagum_emission).
+
+normative_outcome(rema, Case, accepted_custom_permits_repugnant_item, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item) :-
+  legal_category(Case, repugnant_item),
+  legal_category(Case, found_in_cooked_food),
+  legal_category(Case, item_removed),
+  legal_category(Case, accepted_lenient_custom).
+
+normative_outcome(stringent_authorities, Case, stringent_view_forbids_repugnant_item, claim_yd_107_2_some_stringent_repugnant_view) :-
+  legal_category(Case, repugnant_item),
+  legal_category(Case, found_in_cooked_food),
+  legal_category(Case, stringent_view).
+
+normative_outcome(rema, Case, do_not_return_spoon_to_pot, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item) :-
+  legal_category(Case, non_pagum_forbidden_item),
+  legal_category(Case, removed_with_spoon),
+  legal_category(Case, pot_contains_permitted_food),
+  legal_category(Case, spoon_not_returned_to_pot).
+
+normative_outcome(rema, Case, pot_requires_sixty_against_forbidden_item_not_whole_spoon, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon) :-
+  legal_category(Case, non_pagum_forbidden_item),
+  legal_category(Case, removed_with_spoon),
+  legal_category(Case, spoon_returned_to_pot),
+  legal_category(Case, pot_contains_permitted_food),
+  legal_category(Case, forbidden_item_in_spoon),
+  legal_category(Case, spoon_contains_only_forbidden_item).
+
+normative_outcome(rema, Case, pot_requires_sixty_against_forbidden_item_and_spoon_food, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both) :-
+  legal_category(Case, non_pagum_forbidden_item),
+  legal_category(Case, removed_with_spoon),
+  legal_category(Case, spoon_returned_to_pot),
+  legal_category(Case, pot_contains_permitted_food),
+  legal_category(Case, forbidden_item_in_spoon),
+  legal_category(Case, permitted_food_in_spoon_with_forbidden_item).
