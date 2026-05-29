@@ -1,0 +1,23 @@
+TDD red-pilot note for smicha86_u08_s76_seif_6.
+
+The scenario files were written before the production XLOG module
+xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.xlog.
+
+The intended red pilot was:
+
+xlog run xlog/scenarios/smicha86/u08/yd_76/seif_6/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+That command failed before module resolution with CUDA context creation:
+
+Error: Kernel("Failed to create CUDA device 0: DriverError(CUDA_ERROR_OUT_OF_MEMORY, \"out of memory\")")
+
+Full transcript:
+xlog/evidence/smicha86/u08/yd_76/seif_6/pilot-red-run-cuda-blocked.txt
+
+A follow-up static probe using xlog explain is recorded at:
+xlog/evidence/smicha86/u08/yd_76/seif_6/pilot-red-explain-nonblocking.txt
+
+xlog explain does not exercise the same production runtime path and did not
+provide a missing-module red failure. This note keeps the TDD evidence honest:
+tests/scenarios existed first, while the normal runtime red signal was blocked
+by the host CUDA state.

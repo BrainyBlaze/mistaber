@@ -1,0 +1,36 @@
+slice_id: smicha86_u08_s76_seif_6
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/positive.xlog
+    expected_output_rows: 3
+    expectations:
+      - "Before the roast reaches the edible-by-this-roasting threshold, a vessel must not be placed under unsalted roasting meat to collect dripping fat."
+      - "After the edible-by-this-roasting threshold, vessel collection of dripping fat is permitted."
+      - "The after-edible case also records the operative fit-to-eat-by-this-roasting threshold."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Salted meat before the edible threshold does not trigger this unsalted-roast restriction."
+      - "Unsalted roasting meat without a vessel under it does not trigger a vessel-collection outcome."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/boundary.xlog
+    expected_output_rows: 2
+    expectations:
+      - "At the exact edible-by-this-roasting threshold, the threshold definition is recorded."
+      - "At the exact threshold, vessel collection is permitted."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/conflict.xlog
+    expected_output_rows: 4
+    expectations:
+      - "The pre-threshold restriction and post-threshold permission are recorded as a boundary conflict."
+      - "The post-threshold permission is recorded as an exception to the pre-threshold vessel restriction."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/provenance.xlog
+    expected_output_rows: 11
+    expectations:
+      - "One source ref is present under ref_yd_76_6."
+      - "Three source claims are present under the source ref."
+      - "Three supports_claim links connect encoded rules to source claims."
+      - "Three holds_in facts connect Mechaber's authority world to source claims."

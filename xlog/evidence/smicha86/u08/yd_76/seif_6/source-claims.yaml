@@ -1,0 +1,32 @@
+slice_id: smicha86_u08_s76_seif_6
+generated_at: '2026-05-29T14:56:00Z'
+source_refs:
+  - ref_id: ref_yd_76_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 76:6"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_76/seif_6/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_76/seif_6/sources/seif-translations.json
+claims:
+  - id: claim_yd_76_6_no_vessel_under_unsalted_roast_before_edible
+    source_ref: ref_yd_76_6
+    source_span: "Meat that is roasting without first having been salted should not have a vessel be placed below it in order to catch the fats that are dripping off it."
+    summary: "Before the roast reaches the edible threshold, one should not place a vessel under unsalted roasting meat to collect its dripping fat."
+    role: pre_edible_unsalted_roast_drippings_collection_restriction
+    needs_domain_escalation: false
+  - id: claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible
+    source_ref: ref_yd_76_6
+    source_span: "A vessel should not be placed below it to catch the fats until it has been roasted to the point that it can be eaten."
+    summary: "After the unsalted roast reaches the edible threshold, the vessel-collection restriction ceases."
+    role: post_edible_unsalted_roast_drippings_collection_permission
+    needs_domain_escalation: false
+  - id: claim_yd_76_6_threshold_is_fit_to_eat_by_this_roasting
+    source_ref: ref_yd_76_6
+    source_span: "Until it has been roasted to the point that it can be eaten by this roasting."
+    summary: "The operative threshold is that the meat is fit to eat through this roasting."
+    role: edible_by_this_roasting_threshold_definition
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice reuses canonical source_ref, source_claim, supports_claim, authority, world, holds_in, legal_category, condition, exception_to, conflict, and normative_outcome predicates."
+  - "Unsalted roast, vessel placement, dripping-fat collection, and edible-by-this-roasting threshold are represented as legal_category atoms on scenario cases."
+  - "Restriction and permission are represented as normative_outcome outcome symbols, not as new public predicates."
+  - "No new public predicates are introduced."

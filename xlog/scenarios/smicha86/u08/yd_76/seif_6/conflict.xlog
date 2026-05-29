@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_76_6_no_vessel_under_unsalted_roast_before_edible, claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible, vessel_collection_boundary_at_edible_roast_threshold).
+expected_exception(claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible, claim_yd_76_6_no_vessel_under_unsalted_roast_before_edible).
+
+actual_conflict(ClaimA, ClaimB, Kind) :-
+  conflict(ClaimA, ClaimB, Kind).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Kind) :-
+  expected_conflict(ClaimA, ClaimB, Kind),
+  not actual_conflict(ClaimA, ClaimB, Kind).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+:- missing_conflict(ClaimA, ClaimB, Kind).
+:- missing_exception(ClaimA, ClaimB).
+
+?- conflict(ClaimA, ClaimB, Kind).
+?- exception_to(ClaimA, ClaimB).

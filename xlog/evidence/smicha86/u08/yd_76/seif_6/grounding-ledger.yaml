@@ -1,0 +1,128 @@
+slice_id: smicha86_u08_s76_seif_6
+generated_at: '2026-05-29T14:56:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized source claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber's vessel/drippings threshold rule as an authority-world claim."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(mechaber)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 slices model Mechaber as authority/world."
+      - atom: "holds_in(World, Authority, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.xlog
+        score: 0.98
+        reason: "Canonical authority-world claim acceptance pattern."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent unsalted roasting, vessel placement, dripping-fat collection, edible threshold, restriction, and permission outcomes."
+    selected_canonical:
+      - item
+      - food
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, unsalted_meat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 slice models unsalted roast conditions through legal_category atoms."
+      - atom: "legal_category(Case, roasted_by_fire)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 roasting slices use roasted_by_fire."
+      - atom: "normative_outcome(World, Case, Outcome, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 slices represent permissions and restrictions through normative_outcome."
+      - alias: permitted/4
+        reason: "Represent permission as a normative_outcome outcome symbol."
+      - alias: prohibited/4
+        reason: "Represent restriction as a normative_outcome outcome symbol."
+    rejected_aliases:
+      - alias: permitted
+        canonical: normative_outcome
+        reason: "Alias registry marks permitted/4 as review-reuse; this slice emits normative_outcome instead."
+      - alias: prohibited
+        canonical: normative_outcome
+        reason: "Alias registry marks prohibited/4 as review-reuse; this slice emits normative_outcome instead."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/boundary.xlog
+    review_required: false
+  - intent_id: threshold_exception_boundary
+    intent: "Represent the post-threshold permission as an exception/boundary to the pre-threshold vessel restriction."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute, tension, or boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception and boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_6/conflict.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

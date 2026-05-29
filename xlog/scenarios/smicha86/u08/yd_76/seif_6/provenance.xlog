@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_support(rule_yd_76_6_pre_edible_vessel_restriction, claim_yd_76_6_no_vessel_under_unsalted_roast_before_edible).
+expected_support(rule_yd_76_6_post_edible_vessel_permission, claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible).
+expected_support(rule_yd_76_6_edible_threshold_definition, claim_yd_76_6_threshold_is_fit_to_eat_by_this_roasting).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_support(Rule, Claim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

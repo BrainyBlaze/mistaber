@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+item(case_exact_edible_by_this_roasting).
+food(case_exact_edible_by_this_roasting).
+legal_category(case_exact_edible_by_this_roasting, unsalted_meat).
+legal_category(case_exact_edible_by_this_roasting, roasted_by_fire).
+legal_category(case_exact_edible_by_this_roasting, vessel_under_roast).
+legal_category(case_exact_edible_by_this_roasting, collecting_dripping_fat).
+legal_category(case_exact_edible_by_this_roasting, edible_by_this_roasting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_exact_edible_by_this_roasting, fit_to_eat_by_this_roasting_threshold, claim_yd_76_6_threshold_is_fit_to_eat_by_this_roasting).
+expected_normative(mechaber, case_exact_edible_by_this_roasting, vessel_collection_permitted_after_edible_roast, claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

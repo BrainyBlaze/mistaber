@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_6/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------+------------------------------------------------+------------------------------------------------------------------+
+| computed_0 | c0                                 | computed_2                                     | computed_3                                                       |
++------------+------------------------------------+------------------------------------------------+------------------------------------------------------------------+
+| mechaber   | case_exact_edible_by_this_roasting | fit_to_eat_by_this_roasting_threshold          | claim_yd_76_6_threshold_is_fit_to_eat_by_this_roasting           |
+| mechaber   | case_exact_edible_by_this_roasting | vessel_collection_permitted_after_edible_roast | claim_yd_76_6_vessel_collecting_drippings_permitted_after_edible |
++------------+------------------------------------+------------------------------------------------+------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3159,"strata":[{"stratum":0,"rules":40,"recursive":false,"iterations":1,"duration_ms":2905,"ops":[{"op":"join","calls":9,"duration_ms":2},{"op":"union","calls":40,"duration_ms":2866},{"op":"filter","calls":12,"duration_ms":5},{"op":"scan","calls":49,"duration_ms":22},{"op":"project","calls":3,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":253,"ops":[{"op":"scan","calls":8,"duration_ms":2},{"op":"diff","calls":2,"duration_ms":245},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 23 interned (1647 bytes)
