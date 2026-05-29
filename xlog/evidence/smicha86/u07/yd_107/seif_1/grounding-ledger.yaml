@@ -1,0 +1,143 @@
+slice_id: smicha86_u07_s107_seif_1
+generated_at: '2026-05-29T18:41:14+00:00'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, extracted legal claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule-support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_106_2, \"Shulchan Arukh, Yoreh De'ah 106:2\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.xlog
+        score: 0.98
+        reason: "Adjacent refreshed source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_106/seif_2/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline, stringent authorities, and Rema accepted ruling as authority worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: egg_fish_cooling_and_presumption_boundaries
+    intent: "Represent egg cooling precautions, possible chick left-last risk, stringent transfer concerns, Rema no-presumption permission, and utensil chazakah boundary."
+    proposed_name: "cooling_precaution/permitted/forbidden/presumed_last/conflict"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_1/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for caution, risk, prohibition, permission, and utensil-boundary conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for recording stringent/Rema source-level boundaries."
+    top_k_atoms:
+      - atom: "legal_category(Case, left_in_place_until_cool)."
+        file: xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.xlog
+        score: 0.91
+        reason: "Adjacent cooling-remedy family, reused conceptually for until-cool precautions."
+      - atom: "legal_category(Case, remaining_food_lacks_sixty)."
+        file: xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.xlog
+        score: 0.90
+        reason: "Same source family of remaining-quantity sixty concerns."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u07/yd_106/seif_2/explain/conflict.json
+        score: 0.94
+        reason: "Adjacent source-level authority-boundary outcome and conflict pattern."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Permission is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: forbidden
+        reason: "Prohibition and risk are represented as normative_outcome outcome symbols, not as new public predicates."
+      - alias: presumption
+        reason: "Presumption conditions are represented as legal_category atoms, not as a new public predicate."
+      - alias: exception_to
+        reason: "The Rema boundary is represented by authority-scoped outcomes plus conflict, avoiding another public predicate in the refreshed chain."
+    review_required: false
+
+new_public_predicates: []
+review_required: false
+review_notes: []

@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.
+
+item(case_stringent_egg_transfer).
+legal_category(case_stringent_egg_transfer, eggs_poured_to_bowl).
+legal_category(case_stringent_egg_transfer, treifah_egg_found).
+legal_category(case_stringent_egg_transfer, forbidden_egg_left_last).
+legal_category(case_stringent_egg_transfer, remaining_food_lacks_sixty).
+
+item(case_stringent_small_fish_batch).
+legal_category(case_stringent_small_fish_batch, small_fish_batch).
+legal_category(case_stringent_small_fish_batch, impure_fish_found).
+legal_category(case_stringent_small_fish_batch, not_all_poured_at_once).
+legal_category(case_stringent_small_fish_batch, forbidden_fish_left_last).
+legal_category(case_stringent_small_fish_batch, remaining_food_lacks_sixty).
+
+item(case_rema_egg_lenient).
+legal_category(case_rema_egg_lenient, eggs_poured_to_bowl).
+legal_category(case_rema_egg_lenient, treifah_egg_found).
+legal_category(case_rema_egg_lenient, forbidden_left_last_not_established).
+
+item(case_rema_fish_lenient).
+legal_category(case_rema_fish_lenient, small_fish_batch).
+legal_category(case_rema_fish_lenient, impure_fish_found).
+legal_category(case_rema_fish_lenient, forbidden_left_last_not_established).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(stringent_authorities, case_stringent_egg_transfer, stringent_view_forbids_all_eggs_after_transfer, claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_normative(stringent_authorities, case_stringent_small_fish_batch, stringent_view_forbids_small_fish_batch, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+expected_normative(rema, case_rema_egg_lenient, accepted_view_permits_eggs_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_normative(rema, case_rema_fish_lenient, accepted_view_permits_small_fish_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_conflict(claim_yd_107_1_stringent_egg_transfer_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+expected_conflict(claim_yd_107_1_stringent_small_fish_batch_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.
+
+item(case_many_eggs_hot_water).
+legal_category(case_many_eggs_hot_water, many_eggs).
+legal_category(case_many_eggs_hot_water, eggs_cooked_in_shells).
+legal_category(case_many_eggs_hot_water, cooking_water).
+legal_category(case_many_eggs_hot_water, hot_cooking_water).
+legal_category(case_many_eggs_hot_water, eggs_not_yet_cooled).
+
+item(case_cold_water_cooling).
+legal_category(case_cold_water_cooling, many_eggs).
+legal_category(case_cold_water_cooling, eggs_cooked_in_shells).
+legal_category(case_cold_water_cooling, cooking_water).
+legal_category(case_cold_water_cooling, hot_cooking_water).
+legal_category(case_cold_water_cooling, cold_water_poured_to_cool).
+
+item(case_rema_egg_lenient).
+legal_category(case_rema_egg_lenient, eggs_poured_to_bowl).
+legal_category(case_rema_egg_lenient, treifah_egg_found).
+legal_category(case_rema_egg_lenient, forbidden_left_last_not_established).
+
+item(case_utensil_boundary).
+legal_category(case_utensil_boundary, utensil_from_cooking).
+legal_category(case_utensil_boundary, stringent_view).
+legal_category(case_utensil_boundary, pot_presumed_permitted).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_many_eggs_hot_water, do_not_remove_eggs_from_cooking_water_until_cool, claim_yd_107_1_do_not_remove_eggs_until_cool).
+expected_normative(mechaber, case_cold_water_cooling, may_cool_with_cold_water_before_removal, claim_yd_107_1_cold_water_cooling_option).
+expected_normative(rema, case_rema_egg_lenient, accepted_view_permits_eggs_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_normative(rema, case_utensil_boundary, utensils_remain_permitted_even_under_stringent_view, claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,77 @@
+slice_id: smicha86_u07_s107_seif_1
+generated_at: '2026-05-29T18:50:58+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_1/positive.xlog
+    purpose: "All source-matching Mechaber, stringent-authority, Rema lenient, and utensil-boundary cases produce their encoded outcomes."
+    source_claims:
+      - claim_yd_107_1_do_not_remove_eggs_until_cool
+      - claim_yd_107_1_cold_water_cooling_option
+      - claim_yd_107_1_chick_left_last_without_sixty_concern
+      - claim_yd_107_1_stringent_egg_transfer_forbidden
+      - claim_yd_107_1_stringent_small_fish_batch_forbidden
+      - claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden
+      - claim_yd_107_1_stringent_view_does_not_forbid_utensils
+    expected_outputs:
+      - "mechaber case_many_eggs_hot_water do_not_remove_eggs_from_cooking_water_until_cool"
+      - "mechaber case_cold_water_cooling may_cool_with_cold_water_before_removal"
+      - "mechaber case_chick_left_last_without_sixty eggs_risk_forbidden_if_chick_egg_left_last_without_sixty"
+      - "stringent_authorities case_stringent_egg_transfer stringent_view_forbids_all_eggs_after_transfer"
+      - "stringent_authorities case_stringent_small_fish_batch stringent_view_forbids_small_fish_batch"
+      - "rema case_rema_egg_lenient accepted_view_permits_eggs_when_last_forbidden_not_established"
+      - "rema case_rema_fish_lenient accepted_view_permits_small_fish_when_last_forbidden_not_established"
+      - "rema case_utensil_boundary utensils_remain_permitted_even_under_stringent_view"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_1/negative.xlog
+    purpose: "Missing shell, cooling, left-last, no-sixty, no-presumption, or utensil-presumption conditions do not trigger slice outcomes."
+    source_claims:
+      - claim_yd_107_1_do_not_remove_eggs_until_cool
+      - claim_yd_107_1_cold_water_cooling_option
+      - claim_yd_107_1_chick_left_last_without_sixty_concern
+      - claim_yd_107_1_stringent_egg_transfer_forbidden
+      - claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden
+      - claim_yd_107_1_stringent_view_does_not_forbid_utensils
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_1/boundary.xlog
+    purpose: "Separates the until-cool precaution, cold-water cooling option, accepted Rema leniency, and utensil chazakah boundary."
+    source_claims:
+      - claim_yd_107_1_do_not_remove_eggs_until_cool
+      - claim_yd_107_1_cold_water_cooling_option
+      - claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden
+      - claim_yd_107_1_stringent_view_does_not_forbid_utensils
+    expected_outputs:
+      - "mechaber case_many_eggs_hot_water do_not_remove_eggs_from_cooking_water_until_cool"
+      - "mechaber case_cold_water_cooling may_cool_with_cold_water_before_removal"
+      - "rema case_rema_egg_lenient accepted_view_permits_eggs_when_last_forbidden_not_established"
+      - "rema case_utensil_boundary utensils_remain_permitted_even_under_stringent_view"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_1/conflict.xlog
+    purpose: "Records the stringent egg/fish transfer views and Rema's accepted no-presumption leniency as source-level boundaries."
+    source_claims:
+      - claim_yd_107_1_stringent_egg_transfer_forbidden
+      - claim_yd_107_1_stringent_small_fish_batch_forbidden
+      - claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden
+    expected_outputs:
+      - "stringent_authorities case_stringent_egg_transfer stringent_view_forbids_all_eggs_after_transfer"
+      - "stringent_authorities case_stringent_small_fish_batch stringent_view_forbids_small_fish_batch"
+      - "rema case_rema_egg_lenient accepted_view_permits_eggs_when_last_forbidden_not_established"
+      - "rema case_rema_fish_lenient accepted_view_permits_small_fish_when_last_forbidden_not_established"
+      - "conflict claim_yd_107_1_stringent_egg_transfer_forbidden claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden rema_accepts_no_presumption_against_stringent_last_forbidden_concern"
+      - "conflict claim_yd_107_1_stringent_small_fish_batch_forbidden claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden rema_accepts_no_presumption_against_stringent_last_forbidden_concern"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_1/provenance.xlog
+    purpose: "Claims, support facts, and conflict facts trace to the Sefaria-backed YD 107:1 source reference."
+    source_claims:
+      - claim_yd_107_1_do_not_remove_eggs_until_cool
+      - claim_yd_107_1_cold_water_cooling_option
+      - claim_yd_107_1_chick_left_last_without_sixty_concern
+      - claim_yd_107_1_stringent_egg_transfer_forbidden
+      - claim_yd_107_1_stringent_small_fish_batch_forbidden
+      - claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden
+      - claim_yd_107_1_stringent_view_does_not_forbid_utensils
+    expected_outputs:
+      - "source_ref ref_yd_107_1"
+      - "all source_claim/supports_claim facts"
+      - "two boundary conflict facts"

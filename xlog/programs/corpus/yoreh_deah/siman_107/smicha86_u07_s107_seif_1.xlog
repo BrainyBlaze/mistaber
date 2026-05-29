@@ -1,0 +1,135 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_107_1, "Shulchan Arukh, Yoreh De'ah 107:1").
+
+source_claim(claim_yd_107_1_do_not_remove_eggs_until_cool, ref_yd_107_1, "Many eggs cooked in their shells should not be removed from their cooking water until they cool.").
+source_claim(claim_yd_107_1_cold_water_cooling_option, ref_yd_107_1, "Cold water may be placed on the eggs to cool them, and afterward they may be removed.").
+source_claim(claim_yd_107_1_chick_left_last_without_sixty_concern, ref_yd_107_1, "The cooling precaution is due to concern that an egg with a chick may remain with the last eggs when less than sixty remains to nullify it.").
+source_claim(claim_yd_107_1_stringent_egg_transfer_forbidden, ref_yd_107_1, "Some authorities forbid all eggs when they were poured into a bowl and one is found treifah, because the forbidden egg may have remained last without sixty.").
+source_claim(claim_yd_107_1_stringent_small_fish_batch_forbidden, ref_yd_107_1, "The stringent concern also applies to small fish when an impure fish is found after the fish were not all poured into the bowl at once.").
+source_claim(claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, ref_yd_107_1, "The accepted Rema ruling permits in all cases because we do not presume the forbidden item remained last without sixty.").
+source_claim(claim_yd_107_1_stringent_view_does_not_forbid_utensils, ref_yd_107_1, "Even according to the stringent authorities, the cooking utensils are not forbidden because the utensil retains its presumptive status.").
+
+supports_claim(rule_yd_107_1_do_not_remove_eggs_until_cool, claim_yd_107_1_do_not_remove_eggs_until_cool).
+supports_claim(rule_yd_107_1_cold_water_cooling_option, claim_yd_107_1_cold_water_cooling_option).
+supports_claim(rule_yd_107_1_chick_left_last_without_sixty_concern, claim_yd_107_1_chick_left_last_without_sixty_concern).
+supports_claim(rule_yd_107_1_stringent_egg_transfer_forbidden, claim_yd_107_1_stringent_egg_transfer_forbidden).
+supports_claim(rule_yd_107_1_stringent_small_fish_batch_forbidden, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+supports_claim(rule_yd_107_1_rema_lenient_eggs_permitted, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+supports_claim(rule_yd_107_1_rema_lenient_fish_permitted, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+supports_claim(rule_yd_107_1_utensils_not_forbidden, claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_authorities).
+world(mechaber).
+world(rema).
+world(stringent_authorities).
+
+holds_in(mechaber, mechaber, claim_yd_107_1_do_not_remove_eggs_until_cool).
+holds_in(mechaber, mechaber, claim_yd_107_1_cold_water_cooling_option).
+holds_in(mechaber, mechaber, claim_yd_107_1_chick_left_last_without_sixty_concern).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_107_1_stringent_egg_transfer_forbidden).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+holds_in(rema, rema, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+holds_in(rema, rema, claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+
+condition(claim_yd_107_1_do_not_remove_eggs_until_cool, many_eggs).
+condition(claim_yd_107_1_do_not_remove_eggs_until_cool, eggs_cooked_in_shells).
+condition(claim_yd_107_1_do_not_remove_eggs_until_cool, cooking_water).
+condition(claim_yd_107_1_do_not_remove_eggs_until_cool, hot_cooking_water).
+condition(claim_yd_107_1_do_not_remove_eggs_until_cool, eggs_not_yet_cooled).
+condition(claim_yd_107_1_cold_water_cooling_option, many_eggs).
+condition(claim_yd_107_1_cold_water_cooling_option, eggs_cooked_in_shells).
+condition(claim_yd_107_1_cold_water_cooling_option, cooking_water).
+condition(claim_yd_107_1_cold_water_cooling_option, hot_cooking_water).
+condition(claim_yd_107_1_cold_water_cooling_option, cold_water_poured_to_cool).
+condition(claim_yd_107_1_chick_left_last_without_sixty_concern, many_eggs).
+condition(claim_yd_107_1_chick_left_last_without_sixty_concern, eggs_cooked_in_shells).
+condition(claim_yd_107_1_chick_left_last_without_sixty_concern, chick_found_in_one_egg).
+condition(claim_yd_107_1_chick_left_last_without_sixty_concern, forbidden_egg_left_last).
+condition(claim_yd_107_1_chick_left_last_without_sixty_concern, remaining_food_lacks_sixty).
+condition(claim_yd_107_1_stringent_egg_transfer_forbidden, eggs_poured_to_bowl).
+condition(claim_yd_107_1_stringent_egg_transfer_forbidden, treifah_egg_found).
+condition(claim_yd_107_1_stringent_egg_transfer_forbidden, forbidden_egg_left_last).
+condition(claim_yd_107_1_stringent_egg_transfer_forbidden, remaining_food_lacks_sixty).
+condition(claim_yd_107_1_stringent_small_fish_batch_forbidden, small_fish_batch).
+condition(claim_yd_107_1_stringent_small_fish_batch_forbidden, impure_fish_found).
+condition(claim_yd_107_1_stringent_small_fish_batch_forbidden, not_all_poured_at_once).
+condition(claim_yd_107_1_stringent_small_fish_batch_forbidden, forbidden_fish_left_last).
+condition(claim_yd_107_1_stringent_small_fish_batch_forbidden, remaining_food_lacks_sixty).
+condition(claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, forbidden_left_last_not_established).
+condition(claim_yd_107_1_stringent_view_does_not_forbid_utensils, utensil_from_cooking).
+condition(claim_yd_107_1_stringent_view_does_not_forbid_utensils, stringent_view).
+condition(claim_yd_107_1_stringent_view_does_not_forbid_utensils, pot_presumed_permitted).
+
+conflict(claim_yd_107_1_stringent_egg_transfer_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+conflict(claim_yd_107_1_stringent_small_fish_batch_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+
+normative_outcome(mechaber, Case, do_not_remove_eggs_from_cooking_water_until_cool, claim_yd_107_1_do_not_remove_eggs_until_cool) :-
+  legal_category(Case, many_eggs),
+  legal_category(Case, eggs_cooked_in_shells),
+  legal_category(Case, cooking_water),
+  legal_category(Case, hot_cooking_water),
+  legal_category(Case, eggs_not_yet_cooled).
+
+normative_outcome(mechaber, Case, may_cool_with_cold_water_before_removal, claim_yd_107_1_cold_water_cooling_option) :-
+  legal_category(Case, many_eggs),
+  legal_category(Case, eggs_cooked_in_shells),
+  legal_category(Case, cooking_water),
+  legal_category(Case, hot_cooking_water),
+  legal_category(Case, cold_water_poured_to_cool).
+
+normative_outcome(mechaber, Case, eggs_risk_forbidden_if_chick_egg_left_last_without_sixty, claim_yd_107_1_chick_left_last_without_sixty_concern) :-
+  legal_category(Case, many_eggs),
+  legal_category(Case, eggs_cooked_in_shells),
+  legal_category(Case, chick_found_in_one_egg),
+  legal_category(Case, forbidden_egg_left_last),
+  legal_category(Case, remaining_food_lacks_sixty).
+
+normative_outcome(stringent_authorities, Case, stringent_view_forbids_all_eggs_after_transfer, claim_yd_107_1_stringent_egg_transfer_forbidden) :-
+  legal_category(Case, eggs_poured_to_bowl),
+  legal_category(Case, treifah_egg_found),
+  legal_category(Case, forbidden_egg_left_last),
+  legal_category(Case, remaining_food_lacks_sixty).
+
+normative_outcome(stringent_authorities, Case, stringent_view_forbids_small_fish_batch, claim_yd_107_1_stringent_small_fish_batch_forbidden) :-
+  legal_category(Case, small_fish_batch),
+  legal_category(Case, impure_fish_found),
+  legal_category(Case, not_all_poured_at_once),
+  legal_category(Case, forbidden_fish_left_last),
+  legal_category(Case, remaining_food_lacks_sixty).
+
+normative_outcome(rema, Case, accepted_view_permits_eggs_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden) :-
+  legal_category(Case, eggs_poured_to_bowl),
+  legal_category(Case, treifah_egg_found),
+  legal_category(Case, forbidden_left_last_not_established).
+
+normative_outcome(rema, Case, accepted_view_permits_small_fish_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden) :-
+  legal_category(Case, small_fish_batch),
+  legal_category(Case, impure_fish_found),
+  legal_category(Case, forbidden_left_last_not_established).
+
+normative_outcome(rema, Case, utensils_remain_permitted_even_under_stringent_view, claim_yd_107_1_stringent_view_does_not_forbid_utensils) :-
+  legal_category(Case, utensil_from_cooking),
+  legal_category(Case, stringent_view),
+  legal_category(Case, pot_presumed_permitted).
