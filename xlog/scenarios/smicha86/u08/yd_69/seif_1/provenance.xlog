@@ -1,0 +1,113 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_1_meat_requires_washing_before_salting).
+expected_claim(claim_yd_69_1_butcher_washing_removes_home_washing).
+expected_claim(claim_yd_69_1_cut_after_washing_requires_rewashing).
+expected_claim(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing).
+expected_claim(claim_yd_69_1_no_rewashing_counts_unwashed).
+expected_claim(claim_yd_69_1_ideal_half_hour_soaking).
+expected_claim(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient).
+expected_claim(claim_yd_69_1_drain_before_salting_protects_salt_action).
+expected_claim(claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+expected_claim(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+expected_claim(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern).
+expected_claim(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking).
+
+expected_support(rule_yd_69_1_meat_requires_washing_before_salting, claim_yd_69_1_meat_requires_washing_before_salting).
+expected_support(rule_yd_69_1_butcher_washing_removes_home_washing, claim_yd_69_1_butcher_washing_removes_home_washing).
+expected_support(rule_yd_69_1_cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing).
+expected_support(rule_yd_69_1_hooves_removed_after_washing_requires_rewashing, claim_yd_69_1_hooves_removed_after_washing_requires_rewashing).
+expected_support(rule_yd_69_1_no_rewashing_counts_unwashed, claim_yd_69_1_no_rewashing_counts_unwashed).
+expected_support(rule_yd_69_1_ideal_half_hour_soaking, claim_yd_69_1_ideal_half_hour_soaking).
+expected_support(rule_yd_69_1_thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient).
+expected_support(rule_yd_69_1_drain_before_salting_protects_salt_action, claim_yd_69_1_drain_before_salting_protects_salt_action).
+expected_support(rule_yd_69_1_soaking_vessel_not_used_other_purposes, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+expected_support(rule_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+expected_support(rule_yd_69_1_less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern).
+expected_support(rule_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking).
+
+expected_exception(claim_yd_69_1_butcher_washing_removes_home_washing, claim_yd_69_1_meat_requires_washing_before_salting).
+expected_exception(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_ideal_half_hour_soaking).
+expected_exception(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+expected_exception(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+
+expected_conflict(claim_yd_69_1_ideal_half_hour_soaking, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, ideal_vs_sufficient_washing_boundary).
+expected_conflict(claim_yd_69_1_soaking_vessel_not_used_other_purposes, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, other_use_custom_vs_meat_soaking_reuse_boundary).
+
+expected_condition(claim_yd_69_1_meat_requires_washing_before_salting, meat).
+expected_condition(claim_yd_69_1_meat_requires_washing_before_salting, before_salting).
+expected_condition(claim_yd_69_1_butcher_washing_removes_home_washing, butcher_washed).
+expected_condition(claim_yd_69_1_cut_after_washing_requires_rewashing, cut_after_washing).
+expected_condition(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing, hooves_removed_after_washing).
+expected_condition(claim_yd_69_1_no_rewashing_counts_unwashed, no_rewashing_after_cut).
+expected_condition(claim_yd_69_1_ideal_half_hour_soaking, soak_half_hour).
+expected_condition(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, thorough_rinse).
+expected_condition(claim_yd_69_1_drain_before_salting_protects_salt_action, water_on_surface).
+expected_condition(claim_yd_69_1_soaking_vessel_not_used_other_purposes, other_use_context).
+expected_condition(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, soaked_twenty_four_hours).
+expected_condition(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, less_than_twenty_four_hours).
+expected_condition(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, vessel_forbidden_by_twenty_four_hour_soak).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_1, Display).
+?- source_claim(Claim, ref_yd_69_1, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

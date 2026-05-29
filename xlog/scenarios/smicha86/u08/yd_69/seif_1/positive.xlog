@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.
+
+item(case_meat_before_salting).
+legal_category(case_meat_before_salting, meat).
+legal_category(case_meat_before_salting, before_salting).
+legal_category(case_meat_before_salting, not_washed_before_salting).
+
+item(case_butcher_washed).
+legal_category(case_butcher_washed, meat).
+legal_category(case_butcher_washed, before_salting).
+legal_category(case_butcher_washed, butcher_washed).
+
+item(case_cut_after_washing).
+legal_category(case_cut_after_washing, meat).
+legal_category(case_cut_after_washing, washed_before_salting).
+legal_category(case_cut_after_washing, cut_after_washing).
+
+item(case_cut_after_washing_no_rewash).
+legal_category(case_cut_after_washing_no_rewash, meat).
+legal_category(case_cut_after_washing_no_rewash, washed_before_salting).
+legal_category(case_cut_after_washing_no_rewash, cut_after_washing).
+legal_category(case_cut_after_washing_no_rewash, no_rewashing_after_cut).
+
+item(case_ideal_soak).
+legal_category(case_ideal_soak, meat).
+legal_category(case_ideal_soak, washing_preparation).
+legal_category(case_ideal_soak, soak_half_hour).
+legal_category(case_ideal_soak, rinse_in_soaking_water).
+
+item(case_rinse_only).
+legal_category(case_rinse_only, meat).
+legal_category(case_rinse_only, washing_preparation).
+legal_category(case_rinse_only, thorough_rinse).
+legal_category(case_rinse_only, no_soak).
+
+item(case_drain_before_salt).
+legal_category(case_drain_before_salt, meat).
+legal_category(case_drain_before_salt, washed_before_salting).
+legal_category(case_drain_before_salt, water_on_surface).
+legal_category(case_drain_before_salt, salt_pending).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_meat_before_salting, meat_requires_washing_before_salting, claim_yd_69_1_meat_requires_washing_before_salting).
+expected_normative(rema, case_butcher_washed, home_washing_not_required_after_butcher_washing, claim_yd_69_1_butcher_washing_removes_home_washing).
+expected_normative(mechaber, case_cut_after_washing, cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing).
+expected_normative(mechaber, case_cut_after_washing_no_rewash, cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing).
+expected_normative(rema, case_cut_after_washing_no_rewash, unrewashed_after_new_cut_treated_as_unwashed, claim_yd_69_1_no_rewashing_counts_unwashed).
+expected_normative(rema, case_ideal_soak, ideal_washing_is_half_hour_soaking, claim_yd_69_1_ideal_half_hour_soaking).
+expected_normative(rema, case_rinse_only, thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient).
+expected_normative(rema, case_drain_before_salt, wait_to_drain_before_salting, claim_yd_69_1_drain_before_salting_protects_salt_action).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

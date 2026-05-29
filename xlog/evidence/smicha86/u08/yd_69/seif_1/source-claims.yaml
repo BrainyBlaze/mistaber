@@ -1,0 +1,85 @@
+slice_id: smicha86_u08_s69_seif_1
+generated_at: '2026-05-29T21:40:33+00:00'
+source_refs:
+  - ref_id: ref_yd_69_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:1"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_1/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_1/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_1_meat_requires_washing_before_salting
+    source_ref: ref_yd_69_1
+    source_span: "Meat must be washed before salting."
+    summary: "Meat requires washing before the salting process."
+    role: pre_salting_washing_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_butcher_washing_removes_home_washing
+    source_ref: ref_yd_69_1
+    source_span: "If the butcher washed it, one need not wash it again at home."
+    summary: "Prior butcher washing satisfies the pre-salting washing requirement at home."
+    role: prior_washing_sufficiency
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_cut_after_washing_requires_rewashing
+    source_ref: ref_yd_69_1
+    source_span: "If after washing each piece was cut into two or three pieces, it must be rewashed."
+    summary: "Cutting meat after washing requires a new washing before salting."
+    role: post_wash_cut_rewash_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_hooves_removed_after_washing_requires_rewashing
+    source_ref: ref_yd_69_1
+    source_span: "If the hooves were removed after washing, it must be rewashed."
+    summary: "Removing hooves after washing requires re-washing."
+    role: post_wash_hoof_removal_rewash_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_no_rewashing_counts_unwashed
+    source_ref: ref_yd_69_1
+    source_span: "If the required re-washing was not done, it is as though the meat was never washed."
+    summary: "Missing required re-washing after a new cut or hoof removal leaves the meat treated as unwashed."
+    role: missed_rewash_unwashed_status
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_ideal_half_hour_soaking
+    source_ref: ref_yd_69_1
+    source_span: "Ideally one should soak the meat for about half an hour and wash it well in the soaking water."
+    summary: "The preferred washing method is about a half-hour soak followed by washing in that water."
+    role: ideal_pre_salting_soak_method
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_thorough_rinsing_without_soaking_sufficient
+    source_ref: ref_yd_69_1
+    source_span: "If one did not soak it and only washed it thoroughly, that is sufficient."
+    summary: "Thorough rinsing without soaking is sufficient after the fact."
+    role: rinse_only_sufficiency
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_drain_before_salting_protects_salt_action
+    source_ref: ref_yd_69_1
+    source_span: "After washing, one waits a little so the water drips off before salting, lest water dissolve the salt and prevent blood extraction."
+    summary: "After washing, meat should drain briefly before salting so the salt can draw blood."
+    role: drain_before_salting
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_soaking_vessel_not_used_other_purposes
+    source_ref: ref_yd_69_1
+    source_span: "The custom is not to use the vessel used for soaking meat for other purposes."
+    summary: "The meat-soaking vessel is not used for other purposes."
+    role: soaking_vessel_custom
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel
+    source_ref: ref_yd_69_1
+    source_span: "If the meat stayed soaking for twenty-four hours, the meat and the vessel are forbidden."
+    summary: "Twenty-four-hour meat soaking forbids both meat and vessel."
+    role: twenty_four_hour_soak_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern
+    source_ref: ref_yd_69_1
+    source_span: "If it soaked less than twenty-four hours, there is no concern."
+    summary: "Less-than-twenty-four-hour soaking does not trigger the prohibition."
+    role: short_soak_no_concern
+    needs_domain_escalation: false
+  - id: claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking
+    source_ref: ref_yd_69_1
+    source_span: "Even where the vessel became forbidden, one may reuse it to soak meat."
+    summary: "A forbidden soaking vessel may still be used again for meat soaking."
+    role: forbidden_vessel_reuse_for_soaking
+    needs_domain_escalation: false
+domain_notes:
+  - "Washing, soaking, post-wash cutting, hoof removal, draining, and vessel duration are represented as legal_category/2 atoms on concrete cases."
+  - "Mechaber baseline and Rema glosses are represented with authority/1, world/1, and holds_in/3 following existing source-voice style."
+  - "Lekhatchila soaking versus sufficient rinse-only, and other-use vessel custom versus meat-soaking reuse, are represented as exception_to/2 and conflict/3 review boundaries."

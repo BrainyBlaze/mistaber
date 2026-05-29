@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s69_seif_1
+generated_at: '2026-05-29T21:45:23+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_1/positive.xlog
+    purpose: "Source-matching pre-salting washing, butcher-washing, post-wash cutting, ideal soaking, rinse-only, and draining cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_meat_before_salting meat_requires_washing_before_salting"
+      - "rema case_butcher_washed home_washing_not_required_after_butcher_washing"
+      - "mechaber case_cut_after_washing cut_after_washing_requires_rewashing"
+      - "mechaber case_cut_after_washing_no_rewash cut_after_washing_requires_rewashing"
+      - "rema case_cut_after_washing_no_rewash unrewashed_after_new_cut_treated_as_unwashed"
+      - "rema case_ideal_soak ideal_washing_is_half_hour_soaking"
+      - "rema case_rinse_only thorough_rinsing_without_soaking_sufficient"
+      - "rema case_drain_before_salt wait_to_drain_before_salting"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_1/negative.xlog
+    purpose: "Already-washed meat without a new cut, cut-before-washing, incomplete rinse-only, and unknown soak duration do not trigger YD 69:1 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_1/boundary.xlog
+    purpose: "Covers hoof removal after washing, soaking-vessel other-use custom, 24-hour soak prohibition, shorter-soak allowance, and forbidden-vessel meat-soaking reuse."
+    expected_outputs:
+      - "rema case_hooves_removed_after_washing hooves_removed_after_washing_requires_rewashing"
+      - "rema case_soaking_vessel_other_use soaking_vessel_not_used_for_other_purposes"
+      - "rema case_soaked_twenty_four_hours meat_and_vessel_forbidden_after_twenty_four_hour_soak"
+      - "rema case_soaked_less_than_twenty_four_hours less_than_twenty_four_hour_soak_no_concern"
+      - "rema case_forbidden_vessel_reuse forbidden_soaking_vessel_may_be_reused_for_meat_soaking"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_1/conflict.xlog
+    purpose: "Records ideal-versus-sufficient washing and soaking-vessel custom-versus-reuse review boundaries."
+    expected_outputs:
+      - "claim_yd_69_1_ideal_half_hour_soaking claim_yd_69_1_thorough_rinsing_without_soaking_sufficient ideal_vs_sufficient_washing_boundary"
+      - "claim_yd_69_1_soaking_vessel_not_used_other_purposes claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking other_use_custom_vs_meat_soaking_reuse_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_1/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 69:1 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_1"
+      - "twelve source_claim/supports_claim facts"
+      - "four exception_to facts"
+      - "two conflict facts"
+      - "representative condition facts for washing, cutting, soaking, draining, and vessel boundaries"
