@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+item(case_washed_before_salting).
+legal_category(case_washed_before_salting, meat).
+legal_category(case_washed_before_salting, washed_before_salting).
+
+item(case_unsalted_unwashed).
+legal_category(case_unsalted_unwashed, meat).
+legal_category(case_unsalted_unwashed, not_washed_before_salting).
+
+item(case_slight_rinse_without_bedieved).
+legal_category(case_slight_rinse_without_bedieved, meat).
+legal_category(case_slight_rinse_without_bedieved, salted_after_slight_prior_rinse).
+
+item(case_mixed_without_identity).
+legal_category(case_mixed_without_identity, meat).
+legal_category(case_mixed_without_identity, unwashed_piece).
+legal_category(case_mixed_without_identity, salted_with_other_pieces).
+legal_category(case_mixed_without_identity, other_pieces_present).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

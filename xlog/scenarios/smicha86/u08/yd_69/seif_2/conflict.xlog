@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, claim_yd_69_2_some_forbid_salted_unwashed, salted_unwashed_repairability_dispute).
+expected_conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_great_loss_permits_salted_unwashed, great_loss_exception_to_custom).
+expected_conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_sixty_against_surface_blood_permits, sixty_against_blood_exception_to_custom).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

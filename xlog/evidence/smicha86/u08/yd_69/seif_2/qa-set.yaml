@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s69_seif_2
+generated_at: '2026-05-29T22:06:03+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_2/positive.xlog
+    purpose: "Source-matching salted-unwashed repair, strict prohibition, Rema custom, weak/short salting, great-loss, slight-rinse, and sixty-against-blood cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_salted_unwashed_repair wash_and_resalt_required"
+      - "yesh_osrim case_strict_view salted_unwashed_forbidden_by_strict_view"
+      - "rema case_rema_custom_regular salted_unwashed_forbidden_by_custom"
+      - "rema case_weak_salting weak_salting_without_prior_washing_forbidden"
+      - "rema case_short_salting short_salting_without_prior_washing_forbidden"
+      - "rema case_great_loss salted_unwashed_permitted_in_great_loss"
+      - "rema case_slight_prior_rinse slight_prior_rinse_permits_bedieved"
+      - "rema case_sixty_against_blood permitted_with_sixty_against_surface_blood"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_2/negative.xlog
+    purpose: "Washed-before-salting, unsalted-unwashed, slight-rinse without bedieved context, and mixed pieces without identity do not trigger YD 69:2 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_2/boundary.xlog
+    purpose: "Covers the distinction between other pieces and the unwashed piece, plus the post-salt repair-attempt edge."
+    expected_outputs:
+      - "rema case_mixed_other_piece other_pieces_permitted_when_salted_with_unwashed_piece"
+      - "rema case_mixed_unwashed_piece unwashed_piece_forbidden_when_salted_with_others"
+      - "mechaber case_post_salt_repair_attempt wash_and_resalt_required"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_2/conflict.xlog
+    purpose: "Records repairability dispute and Rema custom exceptions for great loss and sixty-against-blood."
+    expected_outputs:
+      - "claim_yd_69_2_salted_unwashed_requires_wash_and_resalt claim_yd_69_2_some_forbid_salted_unwashed salted_unwashed_repairability_dispute"
+      - "claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting claim_yd_69_2_great_loss_permits_salted_unwashed great_loss_exception_to_custom"
+      - "claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting claim_yd_69_2_sixty_against_surface_blood_permits sixty_against_blood_exception_to_custom"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_2/provenance.xlog
+    purpose: "Claims, support facts, exception facts, conflict facts, and condition facts trace to the Sefaria-backed YD 69:2 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_69_2"
+      - "eight source_claim facts"
+      - "ten supports_claim facts"
+      - "four exception_to facts"
+      - "three conflict facts"
+      - "representative condition facts for salted-unwashed, weak/short salting, loss, slight rinse, sixty-against-blood, and mixed-piece identity"

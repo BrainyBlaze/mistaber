@@ -1,0 +1,71 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+item(case_salted_unwashed_repair).
+legal_category(case_salted_unwashed_repair, meat).
+legal_category(case_salted_unwashed_repair, salted_without_prior_washing).
+legal_category(case_salted_unwashed_repair, repair_required_context).
+
+item(case_strict_view).
+legal_category(case_strict_view, meat).
+legal_category(case_strict_view, salted_without_prior_washing).
+legal_category(case_strict_view, strict_view_context).
+
+item(case_rema_custom_regular).
+legal_category(case_rema_custom_regular, meat).
+legal_category(case_rema_custom_regular, salted_without_prior_washing).
+legal_category(case_rema_custom_regular, rema_custom_context).
+
+item(case_weak_salting).
+legal_category(case_weak_salting, meat).
+legal_category(case_weak_salting, salted_without_prior_washing).
+legal_category(case_weak_salting, weak_salting_like_roasting).
+
+item(case_short_salting).
+legal_category(case_short_salting, meat).
+legal_category(case_short_salting, salted_without_prior_washing).
+legal_category(case_short_salting, less_than_salting_duration).
+
+item(case_great_loss).
+legal_category(case_great_loss, meat).
+legal_category(case_great_loss, salted_without_prior_washing).
+legal_category(case_great_loss, significant_loss).
+
+item(case_slight_prior_rinse).
+legal_category(case_slight_prior_rinse, meat).
+legal_category(case_slight_prior_rinse, salted_after_slight_prior_rinse).
+legal_category(case_slight_prior_rinse, bedieved_context).
+
+item(case_sixty_against_blood).
+legal_category(case_sixty_against_blood, meat).
+legal_category(case_sixty_against_blood, salted_without_prior_washing).
+legal_category(case_sixty_against_blood, has_sixty_against_surface_blood).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salted_unwashed_repair, wash_and_resalt_required, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+expected_normative(yesh_osrim, case_strict_view, salted_unwashed_forbidden_by_strict_view, claim_yd_69_2_some_forbid_salted_unwashed).
+expected_normative(rema, case_rema_custom_regular, salted_unwashed_forbidden_by_custom, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_normative(rema, case_weak_salting, weak_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_normative(rema, case_short_salting, short_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_normative(rema, case_great_loss, salted_unwashed_permitted_in_great_loss, claim_yd_69_2_great_loss_permits_salted_unwashed).
+expected_normative(rema, case_slight_prior_rinse, slight_prior_rinse_permits_bedieved, claim_yd_69_2_slight_prior_rinse_permits_bedieved).
+expected_normative(rema, case_sixty_against_blood, permitted_with_sixty_against_surface_blood, claim_yd_69_2_sixty_against_surface_blood_permits).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
