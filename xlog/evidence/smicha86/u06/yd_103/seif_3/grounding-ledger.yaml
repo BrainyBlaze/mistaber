@@ -1,0 +1,152 @@
+slice_id: smicha86_u06_s103_seif_3
+generated_at: '2026-05-27T11:04:47Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, extracted legal claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_103/seif_3/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_103_2, \"Shulchan Arukh, Yoreh De'ah 103:2\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+        score: 0.99
+        reason: "Same siman source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u06/yd_103/seif_2/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood in prior seif."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent the anonymous Shulchan Arukh ruling as a Mechaber authority world."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_3.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(mechaber, mechaber, claim_yd_103_2_slight_pagum_suffices)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+        score: 0.98
+        reason: "Same Mechaber noten taam lifgam modeling shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u06/yd_103/seif_2/explain/provenance.json
+        score: 0.96
+        reason: "Same authority-to-claim support neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: legal_conditions_and_outcomes
+    intent: "Represent assisted detrimental taste conditions, salt and spice examples, and the permitted legal result."
+    proposed_name: "case_condition/permitted"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+      - conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_103/seif_3/positive.xlog
+      - xlog/scenarios/smicha86/u06/yd_103/seif_3/negative.xlog
+      - xlog/scenarios/smicha86/u06/yd_103/seif_3/boundary.xlog
+      - xlog/scenarios/smicha86/u06/yd_103/seif_3/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for permitted and forbidden legal outcomes."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate retained for the no-conflict scenario surface."
+    top_k_atoms:
+      - atom: "normative_outcome(mechaber, Case, mixture_permitted_by_slight_pagum, claim_yd_103_2_slight_pagum_suffices)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+        score: 0.95
+        reason: "Same detrimental-taste permission outcome shape."
+      - atom: "legal_category(Case, slightly_pagum)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.xlog
+        score: 0.92
+        reason: "Existing detrimental-taste category shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u06/yd_103/seif_2/explain/positive.json
+        score: 0.94
+        reason: "Same legal-category-to-outcome rule neighborhood."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Public permitted/prohibited predicates would drift from the established normative_outcome outcome-symbol representation."
+      - alias: has_salt
+        reason: "Salt and spice are encoded as legal_category atoms, not new public predicates."
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+review_required: false
+review_notes: []

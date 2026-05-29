@@ -1,0 +1,66 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_103_3, "Shulchan Arukh, Yoreh De'ah 103:3").
+
+source_claim(claim_yd_103_3_assisted_pagum_permits, ref_yd_103_3, "A forbidden item that cannot make the mixture detrimental by itself still permits the mixture when another ingredient assists it in producing detrimental taste.").
+source_claim(claim_yd_103_3_salt_or_spice_assistance_example, ref_yd_103_3, "Salt or crushed spice in the pot can be the assisting factor that gives the forbidden item power to make the mixture detrimental.").
+
+supports_claim(rule_yd_103_3_assisted_pagum_permits, claim_yd_103_3_assisted_pagum_permits).
+supports_claim(rule_yd_103_3_salt_assisted_pagum_example, claim_yd_103_3_salt_or_spice_assistance_example).
+supports_claim(rule_yd_103_3_spice_assisted_pagum_example, claim_yd_103_3_salt_or_spice_assistance_example).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_103_3_assisted_pagum_permits).
+holds_in(mechaber, mechaber, claim_yd_103_3_salt_or_spice_assistance_example).
+
+condition(claim_yd_103_3_assisted_pagum_permits, forbidden_food).
+condition(claim_yd_103_3_assisted_pagum_permits, falls_into_pot).
+condition(claim_yd_103_3_assisted_pagum_permits, lacks_independent_pagum_power).
+condition(claim_yd_103_3_assisted_pagum_permits, assisting_ingredient_present).
+condition(claim_yd_103_3_assisted_pagum_permits, assisted_pagum_taste).
+condition(claim_yd_103_3_salt_or_spice_assistance_example, salt_in_pot).
+condition(claim_yd_103_3_salt_or_spice_assistance_example, crushed_spice_in_pot).
+
+normative_outcome(mechaber, Case, mixture_permitted_by_assisted_pagum, claim_yd_103_3_assisted_pagum_permits) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, falls_into_pot),
+  legal_category(Case, lacks_independent_pagum_power),
+  legal_category(Case, assisting_ingredient_present),
+  legal_category(Case, assisted_pagum_taste).
+
+normative_outcome(mechaber, Case, mixture_permitted_by_salt_assisted_pagum_example, claim_yd_103_3_salt_or_spice_assistance_example) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, falls_into_pot),
+  legal_category(Case, lacks_independent_pagum_power),
+  legal_category(Case, assisting_ingredient_present),
+  legal_category(Case, salt_in_pot),
+  legal_category(Case, assisted_pagum_taste).
+
+normative_outcome(mechaber, Case, mixture_permitted_by_spice_assisted_pagum_example, claim_yd_103_3_salt_or_spice_assistance_example) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, falls_into_pot),
+  legal_category(Case, lacks_independent_pagum_power),
+  legal_category(Case, assisting_ingredient_present),
+  legal_category(Case, crushed_spice_in_pot),
+  legal_category(Case, assisted_pagum_taste).

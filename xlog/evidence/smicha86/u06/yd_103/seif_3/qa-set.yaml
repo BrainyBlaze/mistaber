@@ -1,0 +1,52 @@
+slice_id: smicha86_u06_s103_seif_3
+generated_at: '2026-05-27T11:04:47Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_3/positive.xlog
+    purpose: "The assisted-spoilage permission fires for the source's salt and crushed-spice examples."
+    source_claims:
+      - claim_yd_103_3_assisted_pagum_permits
+      - claim_yd_103_3_salt_or_spice_assistance_example
+    expected_outputs:
+      - "mechaber case_salt_assisted_pagum mixture_permitted_by_assisted_pagum"
+      - "mechaber case_salt_assisted_pagum mixture_permitted_by_salt_assisted_pagum_example"
+      - "mechaber case_spice_assisted_pagum mixture_permitted_by_assisted_pagum"
+      - "mechaber case_spice_assisted_pagum mixture_permitted_by_spice_assisted_pagum_example"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_3/negative.xlog
+    purpose: "No YD 103:3 outcome fires when the assisting factor is absent, the taste is not detrimental, or the forbidden-item condition is absent."
+    source_claims:
+      - claim_yd_103_3_assisted_pagum_permits
+      - claim_yd_103_3_salt_or_spice_assistance_example
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_3/boundary.xlog
+    purpose: "Separates the general assisted-spoilage rule from independent spoilage and from the source's salt/spice examples."
+    source_claims:
+      - claim_yd_103_3_assisted_pagum_permits
+      - claim_yd_103_3_salt_or_spice_assistance_example
+    expected_outputs:
+      - "mechaber case_other_assister mixture_permitted_by_assisted_pagum"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_3/conflict.xlog
+    purpose: "Records that the seif has a single Mechaber assisted-spoilage ruling and no encoded authority conflict."
+    source_claims:
+      - claim_yd_103_3_assisted_pagum_permits
+      - claim_yd_103_3_salt_or_spice_assistance_example
+    expected_outputs:
+      - "mechaber case_salt_assisted_pagum mixture_permitted_by_assisted_pagum"
+      - "mechaber case_spice_assisted_pagum mixture_permitted_by_assisted_pagum"
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_3/provenance.xlog
+    purpose: "Claims and supports trace to the Sefaria-backed source reference; no conflict fact is introduced."
+    source_claims:
+      - claim_yd_103_3_assisted_pagum_permits
+      - claim_yd_103_3_salt_or_spice_assistance_example
+    expected_outputs:
+      - "source_ref ref_yd_103_3"
+      - "claim_yd_103_3_assisted_pagum_permits"
+      - "claim_yd_103_3_salt_or_spice_assistance_example"
+      - "all supports_claim facts"
+      - "no conflict rows"
