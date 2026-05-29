@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_102/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------+--------------------------------------------------------+---------------------------------------------------+
+| computed_0 | c0                                | computed_2                                             | computed_3                                        |
++------------+-----------------------------------+--------------------------------------------------------+---------------------------------------------------+
+| mechaber   | case_permit_certain_tomorrow      | considered_davar_sheyesh_lo_matirin                    | claim_yd_102_2_future_permit_certain_counts       |
+| mechaber   | case_permit_in_hand_without_loss  | considered_davar_sheyesh_lo_matirin                    | claim_yd_102_2_permit_in_hand_without_loss_counts |
+| mechaber   | case_uncertain_not_in_hand        | not_davar_sheyesh_lo_matirin_due_uncertain_not_in_hand | claim_yd_102_2_uncertain_not_in_hand_excluded     |
+| mechaber   | case_doubtful_treifah_egg_mixture | doubtful_treifah_egg_not_davar_sheyesh_lo_matirin      | claim_yd_102_2_doubtful_treifah_egg_excluded      |
++------------+-----------------------------------+--------------------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":4142,"strata":[{"stratum":0,"rules":54,"recursive":false,"iterations":1,"duration_ms":3872,"ops":[{"op":"filter","calls":12,"duration_ms":7},{"op":"scan","calls":62,"duration_ms":22},{"op":"join","calls":8,"duration_ms":5},{"op":"project","calls":4,"duration_ms":1},{"op":"union","calls":54,"duration_ms":3834}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":269,"ops":[{"op":"project","calls":4,"duration_ms":2},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":263},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 30 interned (2083 bytes)

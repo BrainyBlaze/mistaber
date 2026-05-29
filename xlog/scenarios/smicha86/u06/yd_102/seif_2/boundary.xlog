@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_2.
+
+item(case_in_hand_without_loss_boundary).
+legal_category(case_in_hand_without_loss_boundary, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_in_hand_without_loss_boundary, permit_in_hand).
+legal_category(case_in_hand_without_loss_boundary, no_loss_to_make_permitted).
+
+item(case_uncertain_and_not_in_hand_boundary).
+legal_category(case_uncertain_and_not_in_hand_boundary, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_uncertain_and_not_in_hand_boundary, future_permit_uncertain).
+legal_category(case_uncertain_and_not_in_hand_boundary, permit_not_in_hand).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_in_hand_without_loss_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts).
+expected_normative(mechaber, case_uncertain_and_not_in_hand_boundary, not_davar_sheyesh_lo_matirin_due_uncertain_not_in_hand, claim_yd_102_2_uncertain_not_in_hand_excluded).
+forbidden_normative(mechaber, case_uncertain_and_not_in_hand_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_future_permit_certain_counts).
+forbidden_normative(mechaber, case_uncertain_and_not_in_hand_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
