@@ -1,0 +1,18 @@
+Red pilot for smicha86_u08_s73_seif_2
+Generated at: 2026-05-29T03:51:30Z
+
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_73/seif_2/positive.xlog --module-path xlog/programs
+
+Exit code:
+1
+
+Observed failure:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_73/seif_2/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+  = help: check the module path spelling or add to --module-path")
+
+Interpretation:
+The real XLOG scenario exists and fails before implementation because the YD 73:2 module is absent. This is the intended red state for the slice; no file-existence or transcript-substring validator is used as an oracle.

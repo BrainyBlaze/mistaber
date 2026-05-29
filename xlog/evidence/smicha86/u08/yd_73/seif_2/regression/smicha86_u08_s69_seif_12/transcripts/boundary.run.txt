@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_12/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------+-------------------------------------------+---------------------------------------------------+
+| computed_0 | c0                                | computed_2                                | computed_3                                        |
++------------+-----------------------------------+-------------------------------------------+---------------------------------------------------+
+| mechaber   | case_exact_three_days_status      | blood_dried_inside_meat                   | claim_yd_69_12_three_days_blood_dried             |
+| mechaber   | case_exact_three_days_status      | salting_no_longer_extracts_blood          | claim_yd_69_12_salting_no_longer_extracts         |
+| mechaber   | case_initial_after_roast_cooking  | blood_dried_inside_meat                   | claim_yd_69_12_three_days_blood_dried             |
+| mechaber   | case_initial_after_roast_cooking  | salting_no_longer_extracts_blood          | claim_yd_69_12_salting_no_longer_extracts         |
+| mechaber   | case_initial_after_roast_cooking  | cooking_after_roasting_forbidden          | claim_yd_69_12_after_roasting_do_not_cook         |
+| mechaber   | case_post_fact_after_roast_cooked | blood_dried_inside_meat                   | claim_yd_69_12_three_days_blood_dried             |
+| mechaber   | case_post_fact_after_roast_cooked | salting_no_longer_extracts_blood          | claim_yd_69_12_salting_no_longer_extracts         |
+| mechaber   | case_post_fact_after_roast_cooked | cooked_after_roasting_post_fact_permitted | claim_yd_69_12_if_cooked_after_roasting_permitted |
++------------+-----------------------------------+-------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":8466,"strata":[{"stratum":0,"rules":80,"recursive":false,"iterations":1,"duration_ms":8094,"ops":[{"op":"join","calls":14,"duration_ms":10},{"op":"project","calls":10,"duration_ms":8},{"op":"union","calls":80,"duration_ms":8004},{"op":"scan","calls":94,"duration_ms":41},{"op":"filter","calls":23,"duration_ms":26}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":372,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":5},{"op":"project","calls":4,"duration_ms":3},{"op":"diff","calls":2,"duration_ms":363}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 44 interned (2895 bytes)

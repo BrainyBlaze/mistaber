@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_4/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------+------------------------------------+----------------------------------------------------------+
+| computed_0 | c0                        | computed_2                         | computed_3                                               |
++------------+---------------------------+------------------------------------+----------------------------------------------------------+
+| mechaber   | case_both_lean_touching   | klipah_required_due_treifah_tzir   | claim_yd_70_4_both_lean_klipah_limit                     |
+| mechaber   | case_fatty_lower_touching | issur_spreads_through_entire_piece | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_fatty_lower_touching | prohibited_entirely                | claim_yd_70_4_one_fatty_lower_salted_treifah_spreads_all |
+| mechaber   | case_fatty_lower_touching | lower_dominates                    | claim_yd_70_4_lower_salted_treifah_tataah_gavar          |
++------------+---------------------------+------------------------------------+----------------------------------------------------------+
+
+[stderr]
+{"total_ms":24035,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":23529,"ops":[{"op":"project","calls":5,"duration_ms":12},{"op":"filter","calls":20,"duration_ms":172},{"op":"scan","calls":84,"duration_ms":144},{"op":"union","calls":69,"duration_ms":23074},{"op":"join","calls":15,"duration_ms":122}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":506,"ops":[{"op":"union","calls":4,"duration_ms":1},{"op":"project","calls":4,"duration_ms":1},{"op":"scan","calls":8,"duration_ms":4},{"op":"diff","calls":2,"duration_ms":494},{"op":"join","calls":2,"duration_ms":4}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 39 interned (2497 bytes)

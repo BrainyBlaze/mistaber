@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.
+
+item(case_strict_law_scalded_liver_prepared_for_cooking).
+legal_category(case_strict_law_scalded_liver_prepared_for_cooking, liver).
+legal_category(case_strict_law_scalded_liver_prepared_for_cooking, scalded_in_vinegar_or_boiling_water).
+legal_category(case_strict_law_scalded_liver_prepared_for_cooking, punctured).
+legal_category(case_strict_law_scalded_liver_prepared_for_cooking, blood_vessels_removed).
+legal_category(case_strict_law_scalded_liver_prepared_for_cooking, cooking_after_scalding_preparation).
+
+item(case_geonim_lchatchila_scalding_restriction).
+legal_category(case_geonim_lchatchila_scalding_restriction, liver).
+legal_category(case_geonim_lchatchila_scalding_restriction, scalded_in_vinegar_or_boiling_water).
+legal_category(case_geonim_lchatchila_scalding_restriction, punctured).
+legal_category(case_geonim_lchatchila_scalding_restriction, blood_vessels_removed).
+legal_category(case_geonim_lchatchila_scalding_restriction, lchatchila).
+
+item(case_scalded_liver_bedieved).
+legal_category(case_scalded_liver_bedieved, liver).
+legal_category(case_scalded_liver_bedieved, scalded_in_vinegar_or_boiling_water).
+legal_category(case_scalded_liver_bedieved, punctured).
+legal_category(case_scalded_liver_bedieved, blood_vessels_removed).
+legal_category(case_scalded_liver_bedieved, cooked_after_scalding_preparation).
+legal_category(case_scalded_liver_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_strict_law_scalded_liver_prepared_for_cooking, strict_law_cooking_permitted_after_scald_puncture_vessel_removal, claim_yd_73_2_strict_law_scalded_liver_cookable).
+expected_normative(geonim, case_geonim_lchatchila_scalding_restriction, geonim_forbid_lchatchila_scalding_liver_for_cooking, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+expected_normative(mechaber, case_scalded_liver_bedieved, liver_permitted_bedieved_after_scalding_method, claim_yd_73_2_bedieved_scalded_liver_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

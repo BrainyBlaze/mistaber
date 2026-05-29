@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_73_2_strict_law_scalded_liver_cookable, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, strict_law_permission_vs_geonim_lchatchila_restriction).
+expected_exception(claim_yd_73_2_bedieved_scalded_liver_permitted, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+:- missing_exception(ClaimA, ClaimB).
+
+?- conflict(ClaimA, ClaimB, Reason).

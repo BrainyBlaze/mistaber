@@ -1,0 +1,47 @@
+slice_id: smicha86_u08_s73_seif_2
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_2/positive.xlog
+    source_claims:
+      - claim_yd_73_2_strict_law_scalded_liver_cookable
+      - claim_yd_73_2_geonim_forbid_lchatchila_scalding_method
+      - claim_yd_73_2_bedieved_scalded_liver_permitted
+    expected_outputs:
+      - "strict-law cooking permission is produced for scalded, punctured liver with blood vessels removed"
+      - "Geonim lchatchila restriction is produced for the complete scalding method before the act"
+      - "bedieved permission is produced after the complete scalding method was already used"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_2/negative.xlog
+    source_claims:
+      - claim_yd_73_2_strict_law_scalded_liver_cookable
+      - claim_yd_73_2_bedieved_scalded_liver_permitted
+    expected_outputs:
+      - "scalding and puncturing without removing blood vessels does not trigger a watched normative outcome"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_2/boundary.xlog
+    source_claims:
+      - claim_yd_73_2_strict_law_scalded_liver_cookable
+      - claim_yd_73_2_geonim_forbid_lchatchila_scalding_method
+      - claim_yd_73_2_bedieved_scalded_liver_permitted
+    expected_outputs:
+      - "complete lchatchila preparation produces strict-law permission and Geonim restriction"
+      - "complete lchatchila preparation does not produce the bedieved permission outcome"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_2/conflict.xlog
+    source_claims:
+      - claim_yd_73_2_strict_law_scalded_liver_cookable
+      - claim_yd_73_2_geonim_forbid_lchatchila_scalding_method
+      - claim_yd_73_2_bedieved_scalded_liver_permitted
+    expected_outputs:
+      - "conflict records strict-law permission versus Geonim lchatchila restriction"
+      - "exception_to records the bedieved permission as limiting the lchatchila restriction"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    source_claims:
+      - claim_yd_73_2_strict_law_scalded_liver_cookable
+      - claim_yd_73_2_geonim_forbid_lchatchila_scalding_method
+      - claim_yd_73_2_bedieved_scalded_liver_permitted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_73_2, _)"
+      - "supports_claim(<rule>, <claim>)"

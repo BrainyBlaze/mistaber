@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_73_2_strict_law_scalded_liver_cookable).
+expected_claim(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+expected_claim(claim_yd_73_2_bedieved_scalded_liver_permitted).
+
+expected_support(rule_yd_73_2_strict_law_scalded_liver_cookable, claim_yd_73_2_strict_law_scalded_liver_cookable).
+expected_support(rule_yd_73_2_geonim_forbid_lchatchila_scalding_method, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+expected_support(rule_yd_73_2_bedieved_scalded_liver_permitted, claim_yd_73_2_bedieved_scalded_liver_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).

@@ -1,0 +1,88 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_73_2, "Shulchan Arukh, Yoreh De'ah 73:2").
+
+source_claim(claim_yd_73_2_strict_law_scalded_liver_cookable, ref_yd_73_2, "When liver was scalded in vinegar or boiling water, punctured, and its blood vessels were removed, according to strict law it may be cooked.").
+source_claim(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, ref_yd_73_2, "The Geonim forbade using the scalding method initially.").
+source_claim(claim_yd_73_2_bedieved_scalded_liver_permitted, ref_yd_73_2, "Post facto, liver prepared through the scalding method is permitted.").
+
+supports_claim(rule_yd_73_2_strict_law_scalded_liver_cookable, claim_yd_73_2_strict_law_scalded_liver_cookable).
+supports_claim(rule_yd_73_2_geonim_forbid_lchatchila_scalding_method, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+supports_claim(rule_yd_73_2_bedieved_scalded_liver_permitted, claim_yd_73_2_bedieved_scalded_liver_permitted).
+
+authority(mechaber).
+authority(geonim).
+world(mechaber).
+world(geonim).
+
+holds_in(mechaber, mechaber, claim_yd_73_2_strict_law_scalded_liver_cookable).
+holds_in(geonim, geonim, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+holds_in(mechaber, mechaber, claim_yd_73_2_bedieved_scalded_liver_permitted).
+
+condition(claim_yd_73_2_strict_law_scalded_liver_cookable, liver).
+condition(claim_yd_73_2_strict_law_scalded_liver_cookable, scalded_in_vinegar_or_boiling_water).
+condition(claim_yd_73_2_strict_law_scalded_liver_cookable, punctured).
+condition(claim_yd_73_2_strict_law_scalded_liver_cookable, blood_vessels_removed).
+condition(claim_yd_73_2_strict_law_scalded_liver_cookable, cooking_after_scalding_preparation).
+condition(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, liver).
+condition(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, scalded_in_vinegar_or_boiling_water).
+condition(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, punctured).
+condition(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, blood_vessels_removed).
+condition(claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, lchatchila).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, liver).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, scalded_in_vinegar_or_boiling_water).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, punctured).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, blood_vessels_removed).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, cooked_after_scalding_preparation).
+condition(claim_yd_73_2_bedieved_scalded_liver_permitted, bedieved).
+
+exception_to(claim_yd_73_2_bedieved_scalded_liver_permitted, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method).
+conflict(claim_yd_73_2_strict_law_scalded_liver_cookable, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method, strict_law_permission_vs_geonim_lchatchila_restriction).
+
+normative_outcome(mechaber, Case, strict_law_cooking_permitted_after_scald_puncture_vessel_removal, claim_yd_73_2_strict_law_scalded_liver_cookable) :-
+  legal_category(Case, liver),
+  legal_category(Case, scalded_in_vinegar_or_boiling_water),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, cooking_after_scalding_preparation).
+
+normative_outcome(geonim, Case, geonim_forbid_lchatchila_scalding_liver_for_cooking, claim_yd_73_2_geonim_forbid_lchatchila_scalding_method) :-
+  legal_category(Case, liver),
+  legal_category(Case, scalded_in_vinegar_or_boiling_water),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, liver_permitted_bedieved_after_scalding_method, claim_yd_73_2_bedieved_scalded_liver_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, scalded_in_vinegar_or_boiling_water),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, cooked_after_scalding_preparation),
+  legal_category(Case, bedieved).

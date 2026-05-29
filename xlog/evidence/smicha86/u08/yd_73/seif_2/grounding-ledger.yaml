@@ -1,0 +1,120 @@
+slice_id: smicha86_u08_s73_seif_2
+generated_at: '2026-05-29T03:54:20Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized legal claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber strict-law and bedieved statements plus the Geonim forbidding voice."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(mechaber)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+        score: 0.99
+        reason: "Immediate liver slice uses the same primary authority representation."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.97
+        reason: "Existing lchatchila/bedieved authority-world pattern."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent scalded liver preparation states and resulting halachic outcomes."
+    selected_canonical:
+      - legal_category
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, liver)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+        score: 0.99
+        reason: "Immediate liver slice represents liver state through legal_category atoms."
+      - atom: "legal_category(Case, bedieved)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.97
+        reason: "Existing post-facto boundary representation."
+      - atom: "normative_outcome(rema, Case, permitted_bedieved, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.97
+        reason: "Existing lchatchila/bedieved outcome pattern."
+    rejected_aliases:
+      - alias: liver_scalding_method/2
+        reason: "Represent preparation details as legal_category atoms on the case."
+      - alias: permitted/4
+        reason: "Represent permission as a normative_outcome outcome symbol."
+      - alias: prohibited/4
+        reason: "Represent prohibition as a normative_outcome outcome symbol."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/boundary.xlog
+    review_required: false
+  - intent_id: dispute_and_exception_boundaries
+    intent: "Represent the tension between strict-law permission and Geonim initial prohibition, plus the bedieved exception."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute/tension predicate used in prior XLOG slices."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception/boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/conflict.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false
