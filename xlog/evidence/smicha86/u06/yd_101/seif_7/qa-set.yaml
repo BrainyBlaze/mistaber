@@ -1,0 +1,48 @@
+slice_id: smicha86_u06_s101_seif_7
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_7/positive.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_single_cut_uncertain_piece, single_cut_piece_permitted, claim_yd_101_7_single_cut_piece_permitted]
+        - [mechaber, case_single_cut_if_forbidden_source, cut_piece_permitted_if_forbidden_source, claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted]
+        - [mechaber, case_single_cut_if_permitted_source, cut_piece_permitted_if_permitted_source, claim_yd_101_7_if_cut_was_permitted_it_is_permitted]
+        - [mechaber, case_majority_cut_cut_pieces, cut_pieces_permitted_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden]
+        - [mechaber, case_majority_cut_whole_pieces, whole_pieces_forbidden_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden]
+  - name: negative
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_7/negative.xlog
+    expected_outputs:
+      normative_outcome: []
+  - name: boundary
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_7/boundary.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_single_cut_remaining_whole_pieces, remaining_whole_pieces_forbidden_after_single_cut, claim_yd_101_7_no_presumption_to_permit_all]
+        - [mechaber, case_majority_cut_cut_pieces_boundary, cut_pieces_permitted_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden]
+        - [mechaber, case_majority_cut_whole_pieces_boundary, whole_pieces_forbidden_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_single_cut_remaining_whole_pieces, whole_mixture_permitted_by_single_cut_presumption, claim_yd_101_7_no_presumption_to_permit_all]
+        - [mechaber, case_majority_cut_whole_pieces_boundary, cut_pieces_permitted_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden]
+  - name: conflict
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_7/conflict.xlog
+    expected_outputs:
+      exception_to:
+        - [claim_yd_101_7_no_presumption_to_permit_all, claim_yd_101_7_single_cut_piece_permitted]
+      normative_outcome:
+        - [mechaber, case_single_cut_global_permission_pressure, remaining_whole_pieces_forbidden_after_single_cut, claim_yd_101_7_no_presumption_to_permit_all]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_single_cut_global_permission_pressure, whole_mixture_permitted_by_single_cut_presumption, claim_yd_101_7_no_presumption_to_permit_all]
+  - name: provenance
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_7/provenance.xlog
+    expected_outputs:
+      source_claim:
+        - claim_yd_101_7_single_cut_piece_permitted
+        - claim_yd_101_7_no_presumption_to_permit_all
+        - claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted
+        - claim_yd_101_7_if_cut_was_permitted_it_is_permitted
+        - claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden
+notes:
+  - "Expected answers are review evidence; machine enforcement lives in the XLOG scenario constraints."

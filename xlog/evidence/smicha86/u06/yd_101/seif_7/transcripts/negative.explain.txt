@@ -1,0 +1,124 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_101/seif_7/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 11,
+    "cache_hits": 0,
+    "cache_misses": 11
+  },
+  "ast": {
+    "rules": 7,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:0155e5d6ba38c72e",
+      "head": "item(case_cut_without_source_uncertainty_or_majority)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "0155e5d6ba38c72e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:2efed461763d433e",
+      "head": "legal_category(case_cut_without_source_uncertainty_or_majority, cut_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "2efed461763d433e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:e5dd1582ee824885",
+      "head": "item(case_whole_without_majority_cut)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "e5dd1582ee824885",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:a4633a8d65dbda66",
+      "head": "legal_category(case_whole_without_majority_cut, whole_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "a4633a8d65dbda66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:3d789b658f80c5e3",
+      "head": "item(case_majority_cut_without_piece_partition)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "3d789b658f80c5e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:28c2d0c93a1f1f8d",
+      "head": "legal_category(case_majority_cut_without_piece_partition, majority_of_mixture_cut)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "28c2d0c93a1f1f8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

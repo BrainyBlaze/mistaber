@@ -1,0 +1,50 @@
+slice_id: smicha86_u06_s101_seif_7
+generated_at: '2026-05-29T15:31:30Z'
+claims:
+  - id: claim_yd_101_7_single_cut_piece_permitted
+    source_ref: ref_yd_101_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:7"
+    source_span: "When one piece was cut, only that cut piece is permitted by either side of the uncertainty."
+    normalized_claim: "Mechaber permits the single cut piece from the mixture, regardless of whether it was the forbidden or permitted piece."
+    claim_role: single_cut_piece_permission
+    certainty: direct
+    rules:
+      - rule_yd_101_7_single_cut_piece_permitted
+  - id: claim_yd_101_7_no_presumption_to_permit_all
+    source_ref: ref_yd_101_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:7"
+    source_span: "We do not assume the forbidden piece was cut and nullified so that all pieces become permitted."
+    normalized_claim: "Mechaber rejects using a single cut piece as a presumption to permit the whole mixture."
+    claim_role: no_single_cut_global_presumption
+    certainty: direct
+    rules:
+      - rule_yd_101_7_remaining_whole_pieces_forbidden_after_single_cut
+  - id: claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted
+    source_ref: ref_yd_101_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:7"
+    source_span: "If the cut piece was the forbidden piece, all would be permitted because the forbidden piece has lost presentable status."
+    normalized_claim: "Mechaber explains one side of the single-cut permission: if the cut piece was the forbidden one, the prohibition is no longer a presentable whole piece."
+    claim_role: forbidden_source_side_of_either_way_reason
+    certainty: direct
+    rules:
+      - rule_yd_101_7_cut_piece_if_forbidden_source_reason
+  - id: claim_yd_101_7_if_cut_was_permitted_it_is_permitted
+    source_ref: ref_yd_101_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:7"
+    source_span: "If the cut piece was from the permitted pieces, it is permitted by its own nature."
+    normalized_claim: "Mechaber explains the other side of the single-cut permission: if the cut piece was permitted, the cut piece remains permitted."
+    claim_role: permitted_source_side_of_either_way_reason
+    certainty: direct
+    rules:
+      - rule_yd_101_7_cut_piece_if_permitted_source_reason
+  - id: claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden
+    source_ref: ref_yd_101_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:7"
+    source_span: "Even if most pieces were cut, we do not attribute the prohibition to the cut majority; all cut pieces are permitted and the whole pieces remain forbidden."
+    normalized_claim: "Mechaber permits all cut pieces when most were cut, but leaves the whole pieces forbidden."
+    claim_role: majority_cut_partition_rule
+    certainty: direct
+    rules:
+      - rule_yd_101_7_majority_cut_pieces_permitted
+      - rule_yd_101_7_majority_cut_whole_pieces_forbidden
+open_questions: []

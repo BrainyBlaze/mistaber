@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_7.
+
+item(case_single_cut_uncertain_piece).
+legal_category(case_single_cut_uncertain_piece, single_cut_piece).
+legal_category(case_single_cut_uncertain_piece, uncertain_if_forbidden_piece).
+legal_category(case_single_cut_uncertain_piece, cut_piece).
+
+item(case_single_cut_if_forbidden_source).
+legal_category(case_single_cut_if_forbidden_source, single_cut_piece).
+legal_category(case_single_cut_if_forbidden_source, cut_piece).
+legal_category(case_single_cut_if_forbidden_source, cut_piece_was_forbidden_piece).
+
+item(case_single_cut_if_permitted_source).
+legal_category(case_single_cut_if_permitted_source, single_cut_piece).
+legal_category(case_single_cut_if_permitted_source, cut_piece).
+legal_category(case_single_cut_if_permitted_source, cut_piece_was_permitted_piece).
+
+item(case_majority_cut_cut_pieces).
+legal_category(case_majority_cut_cut_pieces, majority_of_mixture_cut).
+legal_category(case_majority_cut_cut_pieces, cut_piece).
+
+item(case_majority_cut_whole_pieces).
+legal_category(case_majority_cut_whole_pieces, majority_of_mixture_cut).
+legal_category(case_majority_cut_whole_pieces, whole_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_single_cut_uncertain_piece, single_cut_piece_permitted, claim_yd_101_7_single_cut_piece_permitted).
+expected_normative(mechaber, case_single_cut_if_forbidden_source, cut_piece_permitted_if_forbidden_source, claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted).
+expected_normative(mechaber, case_single_cut_if_permitted_source, cut_piece_permitted_if_permitted_source, claim_yd_101_7_if_cut_was_permitted_it_is_permitted).
+expected_normative(mechaber, case_majority_cut_cut_pieces, cut_pieces_permitted_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden).
+expected_normative(mechaber, case_majority_cut_whole_pieces, whole_pieces_forbidden_after_majority_cut, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

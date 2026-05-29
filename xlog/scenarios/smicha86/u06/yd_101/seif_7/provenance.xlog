@@ -1,0 +1,68 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_7.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_ref(ref_yd_101_7).
+expected_claim(claim_yd_101_7_single_cut_piece_permitted).
+expected_claim(claim_yd_101_7_no_presumption_to_permit_all).
+expected_claim(claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted).
+expected_claim(claim_yd_101_7_if_cut_was_permitted_it_is_permitted).
+expected_claim(claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden).
+
+expected_support(rule_yd_101_7_single_cut_piece_permitted, claim_yd_101_7_single_cut_piece_permitted).
+expected_support(rule_yd_101_7_remaining_whole_pieces_forbidden_after_single_cut, claim_yd_101_7_no_presumption_to_permit_all).
+expected_support(rule_yd_101_7_cut_piece_if_forbidden_source_reason, claim_yd_101_7_if_cut_was_forbidden_all_would_be_permitted).
+expected_support(rule_yd_101_7_cut_piece_if_permitted_source_reason, claim_yd_101_7_if_cut_was_permitted_it_is_permitted).
+expected_support(rule_yd_101_7_majority_cut_pieces_permitted, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden).
+expected_support(rule_yd_101_7_majority_cut_whole_pieces_forbidden, claim_yd_101_7_majority_cut_pieces_permitted_whole_forbidden).
+
+expected_exception(claim_yd_101_7_no_presumption_to_permit_all, claim_yd_101_7_single_cut_piece_permitted).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_101_7, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(Claim, BaseClaim) :-
+  exception_to(Claim, BaseClaim).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(Claim, BaseClaim) :-
+  expected_exception(Claim, BaseClaim),
+  not actual_exception(Claim, BaseClaim).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(Claim, BaseClaim).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(Claim, BaseClaim).
