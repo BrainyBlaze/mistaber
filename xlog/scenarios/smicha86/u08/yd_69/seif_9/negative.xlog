@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9.
+
+item(case_missing_meat).
+legal_category(case_missing_meat, after_salting).
+legal_category(case_missing_meat, cooked_without_final_rinse).
+legal_category(case_missing_meat, surface_salt_present).
+
+item(case_missing_no_final_rinse).
+legal_category(case_missing_no_final_rinse, meat).
+legal_category(case_missing_no_final_rinse, after_salting).
+legal_category(case_missing_no_final_rinse, surface_salt_present).
+
+item(case_missing_salt_tzir).
+legal_category(case_missing_salt_tzir, meat).
+legal_category(case_missing_salt_tzir, after_salting).
+legal_category(case_missing_salt_tzir, cooked_without_final_rinse).
+legal_category(case_missing_salt_tzir, lacks_sixty_against_surface_salt).
+legal_category(case_missing_salt_tzir, kli_sheini).
+
+item(case_dried_without_bedieved).
+legal_category(case_dried_without_bedieved, meat).
+legal_category(case_dried_without_bedieved, after_salting).
+legal_category(case_dried_without_bedieved, cooked_without_final_rinse).
+legal_category(case_dried_without_bedieved, dried_meat).
+legal_category(case_dried_without_bedieved, kli_rishon).
+legal_category(case_dried_without_bedieved, has_sixty_against_dried_salt).
+
+item(case_used_salt_no_action).
+legal_category(case_used_salt_no_action, used_salting_salt).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

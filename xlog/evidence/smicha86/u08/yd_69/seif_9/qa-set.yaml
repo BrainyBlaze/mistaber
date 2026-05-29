@@ -1,0 +1,43 @@
+slice_id: smicha86_u08_s69_seif_9
+generated_at: '2026-05-29T23:43:15+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/positive.xlog
+    purpose: "Post-salting cooked meat and used-salt cases produce sixty-requirement, pot-measurement, permission, prohibition, hot-water caution, one-rinse, and used-salt outcomes."
+    expected_outputs:
+      - "mechaber case_no_final_rinse_sixty requires_sixty_against_surface_salt_without_final_rinse"
+      - "rema case_whole_pot_measure whole_pot_joins_sixty_against_salt"
+      - "rema case_equal_pot_contents all_permitted_when_pot_equals_unwashed_piece"
+      - "rema case_no_sixty_kli_sheini all_forbidden_without_sixty_even_kli_sheini"
+      - "rema case_dried_bedieved_kli_rishon dried_meat_permitted_bedieved_even_kli_rishon"
+      - "rema case_lechatchila_hot_water avoid_hot_water_without_final_rinse_lechatchila"
+      - "rema case_one_final_rinse one_final_rinse_sufficient_bedieved"
+      - "rema case_used_salt_reuse used_salting_salt_not_reused"
+      - "rema case_used_salt_eating used_salting_salt_not_eaten"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/negative.xlog
+    purpose: "Cases missing meat, no-final-rinse, salt/tzir, bedieved, or used-salt action categories do not trigger YD 69:9 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/boundary.xlog
+    purpose: "Separates no-sixty kli-sheini prohibition, dried-meat bedieved permission, and one-rinse bedieved permission."
+    expected_outputs:
+      - "rema case_no_sixty_boundary all_forbidden_without_sixty_even_kli_sheini"
+      - "rema case_dried_bedieved_boundary dried_meat_permitted_bedieved_even_kli_rishon"
+      - "rema case_one_rinse_boundary one_final_rinse_sufficient_bedieved"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/conflict.xlog
+    purpose: "Records the dried-meat bedieved permission against the lechatchila hot-water caution."
+    expected_outputs:
+      - "claim_yd_69_9_rema_dried_meat_permitted_bedieved claim_yd_69_9_rema_lechatchila_hot_water_caution bedieved_permission_vs_lechatchila_caution"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/provenance.xlog
+    purpose: "Source reference, claims, supports, representative conditions, exceptions, and conflict boundary are queryable."
+    expected_outputs:
+      - "source_ref ref_yd_69_9"
+      - "nine source_claim facts"
+      - "nine supports_claim facts"
+      - "two exception_to facts"
+      - "one conflict fact"
+      - "representative condition facts for final rinse, sixty, kli sheini, dried meat, one-rinse bedieved, and used salt"

@@ -1,0 +1,102 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_9/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------+
+| c1                               |
++----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 69:9 |
++----------------------------------+
+__xlog_query_1
++--------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------+
+| c0                                                     | c2                                                                                                                     |
++--------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_9_no_final_rinse_requires_sixty            | Salted meat cooked without a final post-salting rinse requires sixty against the salt upon it.                         |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | Rema includes the whole pot contents in the sixty calculation against the salt.                                        |
+| claim_yd_69_9_rema_equal_pot_content_permits           | Rema permits everything when the pot contents equal the unwashed piece because that ensures sixty against the salt.    |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | Rema forbids everything without sixty against the salt even in a kli sheini because salt and tzir cook.                |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | Rema permits dried meat post facto even in a kli rishon because it is certainly sixty against its dried salt.          |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | Rema says lechatchila even dried meat should not be cooked or rinsed in hand-scalding hot water without final rinsing. |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | Rema permits post facto when salted meat was rinsed once after salting and then cooked.                                |
+| claim_yd_69_9_rema_used_salt_not_reused                | Rema forbids reusing salt that was already used for salting meat.                                                      |
+| claim_yd_69_9_rema_used_salt_not_eaten                 | Rema forbids eating salt that was already used for salting meat.                                                       |
++--------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------------------+--------------------------------------------------------+
+| c0                                                    | c1                                                     |
++-------------------------------------------------------+--------------------------------------------------------+
+| rule_yd_69_9_no_final_rinse_requires_sixty            | claim_yd_69_9_no_final_rinse_requires_sixty            |
+| rule_yd_69_9_rema_whole_pot_joins_sixty               | claim_yd_69_9_rema_whole_pot_joins_sixty               |
+| rule_yd_69_9_rema_equal_pot_content_permits           | claim_yd_69_9_rema_equal_pot_content_permits           |
+| rule_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  |
+| rule_yd_69_9_rema_dried_meat_permitted_bedieved       | claim_yd_69_9_rema_dried_meat_permitted_bedieved       |
+| rule_yd_69_9_rema_lechatchila_hot_water_caution       | claim_yd_69_9_rema_lechatchila_hot_water_caution       |
+| rule_yd_69_9_rema_one_final_rinse_sufficient_bedieved | claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved |
+| rule_yd_69_9_rema_used_salt_not_reused                | claim_yd_69_9_rema_used_salt_not_reused                |
+| rule_yd_69_9_rema_used_salt_not_eaten                 | claim_yd_69_9_rema_used_salt_not_eaten                 |
++-------------------------------------------------------+--------------------------------------------------------+
+__xlog_query_3
++--------------------------------------------------------+-------------------------------------------------------+
+| c0                                                     | c1                                                    |
++--------------------------------------------------------+-------------------------------------------------------+
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | claim_yd_69_9_no_final_rinse_requires_sixty           |
++--------------------------------------------------------+-------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------+--------------------------------------------------+--------------------------------------------+
+| c0                                               | c1                                               | c2                                         |
++--------------------------------------------------+--------------------------------------------------+--------------------------------------------+
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved | claim_yd_69_9_rema_lechatchila_hot_water_caution | bedieved_permission_vs_lechatchila_caution |
++--------------------------------------------------+--------------------------------------------------+--------------------------------------------+
+__xlog_query_5
++--------------------------------------------------------+------------------------------------+
+| c0                                                     | c1                                 |
++--------------------------------------------------------+------------------------------------+
+| claim_yd_69_9_no_final_rinse_requires_sixty            | cooked_without_final_rinse         |
+| claim_yd_69_9_no_final_rinse_requires_sixty            | surface_salt_present               |
+| claim_yd_69_9_no_final_rinse_requires_sixty            | meat                               |
+| claim_yd_69_9_no_final_rinse_requires_sixty            | after_salting                      |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | cooked_without_final_rinse         |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | whole_pot_contents                 |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | meat                               |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | after_salting                      |
+| claim_yd_69_9_rema_whole_pot_joins_sixty               | sixty_against_surface_salt_measure |
+| claim_yd_69_9_rema_equal_pot_content_permits           | cooked_without_final_rinse         |
+| claim_yd_69_9_rema_equal_pot_content_permits           | has_sixty_against_surface_salt     |
+| claim_yd_69_9_rema_equal_pot_content_permits           | meat                               |
+| claim_yd_69_9_rema_equal_pot_content_permits           | after_salting                      |
+| claim_yd_69_9_rema_equal_pot_content_permits           | pot_contents_equal_unwashed_piece  |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | cooked_without_final_rinse         |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | kli_sheini                         |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | salt_and_tzir_present              |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | meat                               |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | after_salting                      |
+| claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini  | lacks_sixty_against_surface_salt   |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | cooked_without_final_rinse         |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | dried_meat                         |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | has_sixty_against_dried_salt       |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | meat                               |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | after_salting                      |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | kli_rishon                         |
+| claim_yd_69_9_rema_dried_meat_permitted_bedieved       | bedieved                           |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | cooked_without_final_rinse         |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | dried_meat                         |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | hot_water_yad_soledet              |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | meat                               |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | after_salting                      |
+| claim_yd_69_9_rema_lechatchila_hot_water_caution       | lechatchila                        |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | washed_once_after_salting          |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | meat                               |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | after_salting                      |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | bedieved                           |
+| claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved | cooked_after_one_final_rinse       |
+| claim_yd_69_9_rema_used_salt_not_reused                | reuse_for_salting                  |
+| claim_yd_69_9_rema_used_salt_not_reused                | used_salting_salt                  |
+| claim_yd_69_9_rema_used_salt_not_eaten                 | eating_salt                        |
+| claim_yd_69_9_rema_used_salt_not_eaten                 | used_salting_salt                  |
++--------------------------------------------------------+------------------------------------+
+
+[stderr]
+{"total_ms":2499,"strata":[{"stratum":0,"rules":130,"recursive":false,"iterations":1,"duration_ms":2396,"ops":[{"op":"union","calls":130,"duration_ms":2375},{"op":"join","calls":33,"duration_ms":0},{"op":"scan","calls":163,"duration_ms":14},{"op":"project","calls":12,"duration_ms":0},{"op":"filter","calls":45,"duration_ms":2}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":102,"ops":[{"op":"scan","calls":20,"duration_ms":1},{"op":"project","calls":10,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":98},{"op":"join","calls":5,"duration_ms":0},{"op":"union","calls":10,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":66}
+Symbols: 63 interned (4285 bytes)

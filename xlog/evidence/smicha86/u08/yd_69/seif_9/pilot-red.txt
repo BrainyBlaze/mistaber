@@ -1,0 +1,16 @@
+RED pilot for smicha86_u08_s69_seif_9
+
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_69/seif_9/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+Result:
+exit_code: 1
+
+Expected RED reason:
+The validation scenario imports corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9 before that module exists.
+
+Observed diagnostic:
+Module resolution failed: module not found: `corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9`
+
+Conclusion:
+Scenario constraints were in place before implementation, and the first run failed for the expected missing-module reason.

@@ -1,0 +1,92 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9.
+
+item(case_no_final_rinse_sixty).
+legal_category(case_no_final_rinse_sixty, meat).
+legal_category(case_no_final_rinse_sixty, after_salting).
+legal_category(case_no_final_rinse_sixty, cooked_without_final_rinse).
+legal_category(case_no_final_rinse_sixty, surface_salt_present).
+
+item(case_whole_pot_measure).
+legal_category(case_whole_pot_measure, meat).
+legal_category(case_whole_pot_measure, after_salting).
+legal_category(case_whole_pot_measure, cooked_without_final_rinse).
+legal_category(case_whole_pot_measure, whole_pot_contents).
+legal_category(case_whole_pot_measure, sixty_against_surface_salt_measure).
+
+item(case_equal_pot_contents).
+legal_category(case_equal_pot_contents, meat).
+legal_category(case_equal_pot_contents, after_salting).
+legal_category(case_equal_pot_contents, cooked_without_final_rinse).
+legal_category(case_equal_pot_contents, pot_contents_equal_unwashed_piece).
+legal_category(case_equal_pot_contents, has_sixty_against_surface_salt).
+
+item(case_no_sixty_kli_sheini).
+legal_category(case_no_sixty_kli_sheini, meat).
+legal_category(case_no_sixty_kli_sheini, after_salting).
+legal_category(case_no_sixty_kli_sheini, cooked_without_final_rinse).
+legal_category(case_no_sixty_kli_sheini, lacks_sixty_against_surface_salt).
+legal_category(case_no_sixty_kli_sheini, kli_sheini).
+legal_category(case_no_sixty_kli_sheini, salt_and_tzir_present).
+
+item(case_dried_bedieved_kli_rishon).
+legal_category(case_dried_bedieved_kli_rishon, meat).
+legal_category(case_dried_bedieved_kli_rishon, after_salting).
+legal_category(case_dried_bedieved_kli_rishon, cooked_without_final_rinse).
+legal_category(case_dried_bedieved_kli_rishon, dried_meat).
+legal_category(case_dried_bedieved_kli_rishon, kli_rishon).
+legal_category(case_dried_bedieved_kli_rishon, bedieved).
+legal_category(case_dried_bedieved_kli_rishon, has_sixty_against_dried_salt).
+
+item(case_lechatchila_hot_water).
+legal_category(case_lechatchila_hot_water, meat).
+legal_category(case_lechatchila_hot_water, after_salting).
+legal_category(case_lechatchila_hot_water, cooked_without_final_rinse).
+legal_category(case_lechatchila_hot_water, dried_meat).
+legal_category(case_lechatchila_hot_water, hot_water_yad_soledet).
+legal_category(case_lechatchila_hot_water, lechatchila).
+
+item(case_one_final_rinse).
+legal_category(case_one_final_rinse, meat).
+legal_category(case_one_final_rinse, after_salting).
+legal_category(case_one_final_rinse, washed_once_after_salting).
+legal_category(case_one_final_rinse, cooked_after_one_final_rinse).
+legal_category(case_one_final_rinse, bedieved).
+
+item(case_used_salt_reuse).
+legal_category(case_used_salt_reuse, used_salting_salt).
+legal_category(case_used_salt_reuse, reuse_for_salting).
+
+item(case_used_salt_eating).
+legal_category(case_used_salt_eating, used_salting_salt).
+legal_category(case_used_salt_eating, eating_salt).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_no_final_rinse_sixty, requires_sixty_against_surface_salt_without_final_rinse, claim_yd_69_9_no_final_rinse_requires_sixty).
+expected_normative(rema, case_whole_pot_measure, whole_pot_joins_sixty_against_salt, claim_yd_69_9_rema_whole_pot_joins_sixty).
+expected_normative(rema, case_equal_pot_contents, all_permitted_when_pot_equals_unwashed_piece, claim_yd_69_9_rema_equal_pot_content_permits).
+expected_normative(rema, case_no_sixty_kli_sheini, all_forbidden_without_sixty_even_kli_sheini, claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini).
+expected_normative(rema, case_dried_bedieved_kli_rishon, dried_meat_permitted_bedieved_even_kli_rishon, claim_yd_69_9_rema_dried_meat_permitted_bedieved).
+expected_normative(rema, case_lechatchila_hot_water, avoid_hot_water_without_final_rinse_lechatchila, claim_yd_69_9_rema_lechatchila_hot_water_caution).
+expected_normative(rema, case_one_final_rinse, one_final_rinse_sufficient_bedieved, claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved).
+expected_normative(rema, case_used_salt_reuse, used_salting_salt_not_reused, claim_yd_69_9_rema_used_salt_not_reused).
+expected_normative(rema, case_used_salt_eating, used_salting_salt_not_eaten, claim_yd_69_9_rema_used_salt_not_eaten).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
