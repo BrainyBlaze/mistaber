@@ -1,0 +1,65 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2.
+
+item(case_roasted_not_separate_pots).
+legal_category(case_roasted_not_separate_pots, permitted_food).
+legal_category(case_roasted_not_separate_pots, forbidden_food).
+legal_category(case_roasted_not_separate_pots, same_oven).
+legal_category(case_roasted_not_separate_pots, roasted).
+
+item(case_separate_pots_missing_food_pair).
+legal_category(case_separate_pots_missing_food_pair, same_oven).
+legal_category(case_separate_pots_missing_food_pair, cooked_in_separate_pots).
+legal_category(case_separate_pots_missing_food_pair, small_oven).
+legal_category(case_separate_pots_missing_food_pair, oven_mouth_closed).
+legal_category(case_separate_pots_missing_food_pair, pots_uncovered).
+
+item(case_slightly_open_missing_separate_pots).
+legal_category(case_slightly_open_missing_separate_pots, permitted_food).
+legal_category(case_slightly_open_missing_separate_pots, forbidden_food).
+legal_category(case_slightly_open_missing_separate_pots, same_oven).
+legal_category(case_slightly_open_missing_separate_pots, oven_slightly_open).
+
+item(case_sealed_missing_shabbat_style).
+legal_category(case_sealed_missing_shabbat_style, permitted_food).
+legal_category(case_sealed_missing_shabbat_style, forbidden_food).
+legal_category(case_sealed_missing_shabbat_style, same_oven).
+legal_category(case_sealed_missing_shabbat_style, cooked_in_separate_pots).
+legal_category(case_sealed_missing_shabbat_style, oven_sealed_all_sides).
+
+item(case_stringent_uncovered_missing_bedieved).
+legal_category(case_stringent_uncovered_missing_bedieved, permitted_food).
+legal_category(case_stringent_uncovered_missing_bedieved, forbidden_food).
+legal_category(case_stringent_uncovered_missing_bedieved, same_oven).
+legal_category(case_stringent_uncovered_missing_bedieved, cooked_in_separate_pots).
+legal_category(case_stringent_uncovered_missing_bedieved, pots_uncovered).
+legal_category(case_stringent_uncovered_missing_bedieved, stringent_view).
+
+item(case_loss_missing_great_loss).
+legal_category(case_loss_missing_great_loss, permitted_food).
+legal_category(case_loss_missing_great_loss, forbidden_food).
+legal_category(case_loss_missing_great_loss, same_oven).
+legal_category(case_loss_missing_great_loss, cooked_in_separate_pots).
+legal_category(case_loss_missing_great_loss, oven_sealed_all_sides).
+legal_category(case_loss_missing_great_loss, pots_uncovered).
+legal_category(case_loss_missing_great_loss, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

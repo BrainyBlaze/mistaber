@@ -1,0 +1,56 @@
+slice_id: smicha86_u07_s108_seif_2
+generated_at: '2026-05-29T19:45:37+00:00'
+
+claims:
+  - id: claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered
+    source_ref: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    source_span: "בד\"א בצלי ... אבל אם בא לבשלם בקדרה זה לעצמו וזה לעצמו אפילו בתנור קטן ופיו סתום מותר ואף על פי שפי הקדרות מגולה"
+    normalized_claim: "The previous aroma restriction concerns roasting, but if permitted and forbidden foods are cooked in separate pots, the permitted food is allowed even in a small closed oven with uncovered pot mouths."
+    claim_role: separate_pots_cooking_permission
+    certainty: direct
+    notes: "Encoded in the Mechaber world as a cooked-in-separate-pots permission."
+    encoded_by:
+      - rule_yd_108_2_separate_pots_permission
+  - id: claim_yd_108_2_rema_permission_requires_slightly_open_oven
+    source_ref: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    source_span: "הגה ודוקא שהתנור פתוח קצת"
+    normalized_claim: "Rema limits the separate-pot permission to an oven that is slightly open."
+    claim_role: rema_slightly_open_condition
+    certainty: direct
+    notes: "Recorded as an exception limiting the Mechaber small-closed permission."
+    encoded_by:
+      - rule_yd_108_2_slightly_open_permission
+  - id: claim_yd_108_2_sealed_oven_forbidden
+    source_ref: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    source_span: "אבל אם הוא סתום מכל הצדדים כדרך שמטמינים החמין לצורך שבת אסור"
+    normalized_claim: "If the oven is sealed on all sides like Shabbat hot-food insulation, the separate-pot case is forbidden."
+    claim_role: sealed_oven_stringency
+    certainty: direct
+    notes: "Preserves the sealed-on-all-sides and Shabbat-insulation boundary."
+    encoded_by:
+      - rule_yd_108_2_sealed_oven_forbidden
+  - id: claim_yd_108_2_some_stringent_bedieved_uncovered_pots
+    source_ref: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    source_span: "ואפילו בדיעבד יש מחמירין ואוסרין אם האיסור וההיתר מגולה"
+    normalized_claim: "Some stringent authorities forbid even bedieved when the forbidden and permitted foods are cooked uncovered."
+    claim_role: stringent_bedieved_uncovered_pots
+    certainty: direct
+    notes: "Recorded in a stringent_authorities world."
+    encoded_by:
+      - rule_yd_108_2_stringent_bedieved_uncovered
+  - id: claim_yd_108_2_great_loss_lenient
+    source_ref: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    source_span: "ובמקום הפסד מרובה יש להקל"
+    normalized_claim: "In a great-loss case, one may be lenient and rely on the lenient view."
+    claim_role: great_loss_leniency
+    certainty: direct
+    notes: "Encoded as a loss_custom exception to the sealed-oven and stringent-uncovered-pot stringencies."
+    encoded_by:
+      - rule_yd_108_2_great_loss_leniency
+
+open_questions: []

@@ -1,0 +1,39 @@
+slice_id: smicha86_u07_s108_seif_2
+generated_at: '2026-05-29T19:45:37+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_2/positive.xlog
+    purpose: "Source-matching separate-pot, slightly-open, sealed, stringent uncovered, and great-loss cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_separate_pots_small_closed_uncovered separate_pots_permitted_even_small_closed_uncovered"
+      - "rema case_separate_pots_slightly_open separate_pots_permitted_when_oven_slightly_open"
+      - "rema case_sealed_all_sides sealed_oven_separate_pots_forbidden"
+      - "stringent_authorities case_bedieved_uncovered_pots bedieved_uncovered_separate_pots_forbidden"
+      - "loss_custom case_great_loss_sealed_uncovered great_loss_relies_on_lenient_view_for_separate_pots"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_2/negative.xlog
+    purpose: "Roasting and incomplete separate-pot condition sets do not trigger YD 108:2 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_2/boundary.xlog
+    purpose: "Separates small closed uncovered permission, slightly-open Rema permission, sealed-oven prohibition, and great-loss leniency."
+    expected_outputs:
+      - "mechaber case_small_closed_uncovered_boundary separate_pots_permitted_even_small_closed_uncovered"
+      - "rema case_slightly_open_boundary separate_pots_permitted_when_oven_slightly_open"
+      - "rema case_sealed_boundary sealed_oven_separate_pots_forbidden"
+      - "loss_custom case_great_loss_boundary great_loss_relies_on_lenient_view_for_separate_pots"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_2/conflict.xlog
+    purpose: "Records source-level exceptions and conflicts among Mechaber permission, Rema sealed-oven stringency, uncovered-pot stringency, and great-loss leniency."
+    expected_outputs:
+      - "conflict claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered claim_yd_108_2_sealed_oven_forbidden rema_sealed_oven_limits_mechaber_permission"
+      - "conflict claim_yd_108_2_some_stringent_bedieved_uncovered_pots claim_yd_108_2_great_loss_lenient great_loss_relies_on_lenient_view"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_2/provenance.xlog
+    purpose: "Claims, support facts, exceptions, and conflict facts trace to the Sefaria-backed YD 108:2 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_2"
+      - "five source_claim/supports_claim facts"
+      - "four exception_to facts"
+      - "two conflict facts"

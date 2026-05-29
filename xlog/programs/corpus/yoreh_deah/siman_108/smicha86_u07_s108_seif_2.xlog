@@ -1,0 +1,135 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_108_2, "Shulchan Arukh, Yoreh De'ah 108:2").
+
+source_claim(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, ref_yd_108_2, "The prior aroma restriction concerns roasting, but if permitted and forbidden foods are cooked in separate pots in one oven, the permitted food is allowed even in a small closed oven with uncovered pot mouths.").
+source_claim(claim_yd_108_2_rema_permission_requires_slightly_open_oven, ref_yd_108_2, "Rema limits the separate-pot cooking permission to an oven that is slightly open.").
+source_claim(claim_yd_108_2_sealed_oven_forbidden, ref_yd_108_2, "Rema forbids the separate-pot case when the oven is sealed on all sides like Shabbat hot-food insulation.").
+source_claim(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, ref_yd_108_2, "Some authorities forbid even bedieved when the permitted and forbidden foods are cooked uncovered in separate vessels.").
+source_claim(claim_yd_108_2_great_loss_lenient, ref_yd_108_2, "In a great-loss case, one may rely on the lenient view for the separate-pot sealed or uncovered-vessel stringency.").
+
+supports_claim(rule_yd_108_2_separate_pots_permission, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+supports_claim(rule_yd_108_2_slightly_open_permission, claim_yd_108_2_rema_permission_requires_slightly_open_oven).
+supports_claim(rule_yd_108_2_sealed_oven_forbidden, claim_yd_108_2_sealed_oven_forbidden).
+supports_claim(rule_yd_108_2_stringent_bedieved_uncovered, claim_yd_108_2_some_stringent_bedieved_uncovered_pots).
+supports_claim(rule_yd_108_2_great_loss_leniency, claim_yd_108_2_great_loss_lenient).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_authorities).
+authority(loss_custom).
+world(mechaber).
+world(rema).
+world(stringent_authorities).
+world(loss_custom).
+
+holds_in(mechaber, mechaber, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+holds_in(rema, rema, claim_yd_108_2_rema_permission_requires_slightly_open_oven).
+holds_in(rema, rema, claim_yd_108_2_sealed_oven_forbidden).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_108_2_some_stringent_bedieved_uncovered_pots).
+holds_in(loss_custom, loss_custom, claim_yd_108_2_great_loss_lenient).
+
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, permitted_food).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, forbidden_food).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, same_oven).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, cooked_in_separate_pots).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, small_oven).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, oven_mouth_closed).
+condition(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, pots_uncovered).
+condition(claim_yd_108_2_rema_permission_requires_slightly_open_oven, permitted_food).
+condition(claim_yd_108_2_rema_permission_requires_slightly_open_oven, forbidden_food).
+condition(claim_yd_108_2_rema_permission_requires_slightly_open_oven, same_oven).
+condition(claim_yd_108_2_rema_permission_requires_slightly_open_oven, cooked_in_separate_pots).
+condition(claim_yd_108_2_rema_permission_requires_slightly_open_oven, oven_slightly_open).
+condition(claim_yd_108_2_sealed_oven_forbidden, permitted_food).
+condition(claim_yd_108_2_sealed_oven_forbidden, forbidden_food).
+condition(claim_yd_108_2_sealed_oven_forbidden, same_oven).
+condition(claim_yd_108_2_sealed_oven_forbidden, cooked_in_separate_pots).
+condition(claim_yd_108_2_sealed_oven_forbidden, oven_sealed_all_sides).
+condition(claim_yd_108_2_sealed_oven_forbidden, shabbat_insulation_style).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, permitted_food).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, forbidden_food).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, same_oven).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, cooked_in_separate_pots).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, pots_uncovered).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, bedieved).
+condition(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, stringent_view).
+condition(claim_yd_108_2_great_loss_lenient, permitted_food).
+condition(claim_yd_108_2_great_loss_lenient, forbidden_food).
+condition(claim_yd_108_2_great_loss_lenient, same_oven).
+condition(claim_yd_108_2_great_loss_lenient, cooked_in_separate_pots).
+condition(claim_yd_108_2_great_loss_lenient, oven_sealed_all_sides).
+condition(claim_yd_108_2_great_loss_lenient, pots_uncovered).
+condition(claim_yd_108_2_great_loss_lenient, bedieved).
+condition(claim_yd_108_2_great_loss_lenient, great_loss).
+
+exception_to(claim_yd_108_2_rema_permission_requires_slightly_open_oven, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+exception_to(claim_yd_108_2_sealed_oven_forbidden, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+exception_to(claim_yd_108_2_great_loss_lenient, claim_yd_108_2_sealed_oven_forbidden).
+exception_to(claim_yd_108_2_great_loss_lenient, claim_yd_108_2_some_stringent_bedieved_uncovered_pots).
+
+conflict(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, claim_yd_108_2_sealed_oven_forbidden, rema_sealed_oven_limits_mechaber_permission).
+conflict(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, claim_yd_108_2_great_loss_lenient, great_loss_relies_on_lenient_view).
+
+normative_outcome(mechaber, Case, separate_pots_permitted_even_small_closed_uncovered, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered) :-
+  legal_category(Case, permitted_food),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, same_oven),
+  legal_category(Case, cooked_in_separate_pots),
+  legal_category(Case, small_oven),
+  legal_category(Case, oven_mouth_closed),
+  legal_category(Case, pots_uncovered).
+
+normative_outcome(rema, Case, separate_pots_permitted_when_oven_slightly_open, claim_yd_108_2_rema_permission_requires_slightly_open_oven) :-
+  legal_category(Case, permitted_food),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, same_oven),
+  legal_category(Case, cooked_in_separate_pots),
+  legal_category(Case, oven_slightly_open).
+
+normative_outcome(rema, Case, sealed_oven_separate_pots_forbidden, claim_yd_108_2_sealed_oven_forbidden) :-
+  legal_category(Case, permitted_food),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, same_oven),
+  legal_category(Case, cooked_in_separate_pots),
+  legal_category(Case, oven_sealed_all_sides),
+  legal_category(Case, shabbat_insulation_style).
+
+normative_outcome(stringent_authorities, Case, bedieved_uncovered_separate_pots_forbidden, claim_yd_108_2_some_stringent_bedieved_uncovered_pots) :-
+  legal_category(Case, permitted_food),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, same_oven),
+  legal_category(Case, cooked_in_separate_pots),
+  legal_category(Case, pots_uncovered),
+  legal_category(Case, bedieved),
+  legal_category(Case, stringent_view).
+
+normative_outcome(loss_custom, Case, great_loss_relies_on_lenient_view_for_separate_pots, claim_yd_108_2_great_loss_lenient) :-
+  legal_category(Case, permitted_food),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, same_oven),
+  legal_category(Case, cooked_in_separate_pots),
+  legal_category(Case, oven_sealed_all_sides),
+  legal_category(Case, pots_uncovered),
+  legal_category(Case, bedieved),
+  legal_category(Case, great_loss).

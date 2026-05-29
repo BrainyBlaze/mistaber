@@ -1,0 +1,20 @@
+RED pilot for smicha86_u07_s108_seif_2
+
+Command:
+python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u07_s108_seif_2 --evidence-dir xlog/evidence/smicha86/u07/yd_108/seif_2 --scenario-dir xlog/scenarios/smicha86/u07/yd_108/seif_2 --module-path xlog/programs
+
+Observed at:
+2026-05-29T19:44:45+00:00
+
+Expected failure:
+The five scenario oracle files import corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2 before that module exists.
+
+Representative failure:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u07/yd_108/seif_2/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2.xlog
+  = help: check the module path spelling or add to --module-path")
+
+Result:
+RED confirmed. The scenario oracle fails because the target slice module is absent, not because source acquisition or scenario files are missing.
