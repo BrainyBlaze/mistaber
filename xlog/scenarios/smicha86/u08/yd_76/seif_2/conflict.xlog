@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, claim_yd_76_2_delayed_salt_requires_wash_before_roast, salt_roast_permission_vs_delayed_salt_wash_boundary).
+expected_conflict(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, lchatchila_custom_vs_bedieved_permission).
+expected_conflict(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, claim_yd_76_2_rema_full_salting_duration_forbidden, bedieved_permission_vs_full_salting_duration_forbidden).
+expected_conflict(claim_yd_76_2_rema_hollow_poultry_same_as_meat, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, hollow_poultry_vs_stuffed_poultry_cooking_boundary).
+expected_conflict(claim_yd_76_2_rema_post_roast_wash_custom, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, post_roast_wash_custom_vs_bedieved_permission).
+
+actual_conflict(Left, Right, Reason) :-
+  conflict(Left, Right, Reason).
+
+missing_expected(Left, Right, Reason) :-
+  expected_conflict(Left, Right, Reason),
+  not actual_conflict(Left, Right, Reason).
+
+unexpected_conflict(Left, Right, Reason) :-
+  actual_conflict(Left, Right, Reason),
+  not expected_conflict(Left, Right, Reason).
+
+:- missing_expected(Left, Right, Reason).
+:- unexpected_conflict(Left, Right, Reason).
+
+?- conflict(Left, Right, Reason).

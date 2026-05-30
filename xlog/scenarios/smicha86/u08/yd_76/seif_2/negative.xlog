@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+item(case_salted_not_roasted).
+legal_category(case_salted_not_roasted, roast_meat).
+legal_category(case_salted_not_roasted, salting_before_roast).
+
+item(case_hollow_poultry_unknown_stuffing).
+legal_category(case_hollow_poultry_unknown_stuffing, hollow_poultry).
+
+item(case_roasted_without_bedieved_marker).
+legal_category(case_roasted_without_bedieved_marker, roast_meat).
+legal_category(case_roasted_without_bedieved_marker, no_wash).
+legal_category(case_roasted_without_bedieved_marker, no_salt).
+legal_category(case_roasted_without_bedieved_marker, roasted).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

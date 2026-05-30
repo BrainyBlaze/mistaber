@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.
+
+private pred provenance_record(symbol, symbol, symbol, symbol).
+private pred expected_provenance(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_provenance(symbol, symbol, symbol, symbol).
+
+provenance_record(Ref, Claim, Rule, World) :-
+  source_ref(Ref, SourceLabel),
+  source_claim(Claim, Ref, ClaimText),
+  supports_claim(Rule, Claim),
+  holds_in(World, Authority, Claim).
+
+expected_provenance(ref_yd_76_2, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, rule_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, mechaber).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_immediate_roasting_limits_salt_permission, rule_yd_76_2_immediate_roasting_limits_salt_permission, yesh_omrim).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_delayed_salt_requires_wash_before_roast, rule_yd_76_2_delayed_salt_requires_wash_before_roast, yesh_omrim).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_pre_wash_and_light_salt_custom, rule_yd_76_2_rema_pre_wash_and_light_salt_custom, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, rule_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_full_salting_duration_forbidden, rule_yd_76_2_rema_full_salting_duration_forbidden, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_hollow_poultry_same_as_meat, rule_yd_76_2_rema_hollow_poultry_same_as_meat, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, rule_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, rule_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_half_roast_suffices_before_cooking, rule_yd_76_2_rema_half_roast_suffices_before_cooking, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_post_roast_wash_custom, rule_yd_76_2_rema_post_roast_wash_custom, rema).
+expected_provenance(ref_yd_76_2, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, rule_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, rema).
+
+missing_expected(Ref, Claim, Rule, World) :-
+  expected_provenance(Ref, Claim, Rule, World),
+  not provenance_record(Ref, Claim, Rule, World).
+
+unexpected_provenance(Ref, Claim, Rule, World) :-
+  provenance_record(Ref, Claim, Rule, World),
+  not expected_provenance(Ref, Claim, Rule, World).
+
+:- missing_expected(Ref, Claim, Rule, World).
+:- unexpected_provenance(Ref, Claim, Rule, World).
+
+?- provenance_record(Ref, Claim, Rule, World).

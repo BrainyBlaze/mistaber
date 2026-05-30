@@ -1,0 +1,190 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_2, "Shulchan Arukh, Yoreh De'ah 76:2").
+
+source_claim(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, ref_yd_76_2, "Mechaber permits salting meat intended for roasting and eating it without washing afterward; blood on the salt is not a concern.").
+source_claim(claim_yd_76_2_immediate_roasting_limits_salt_permission, ref_yd_76_2, "A cited view limits that salting permission to a case where the meat is roasted immediately after salting.").
+source_claim(claim_yd_76_2_delayed_salt_requires_wash_before_roast, ref_yd_76_2, "If the meat remained in its salt, the salt absorbs blood and becomes forbidden, so the meat must be washed well before roasting.").
+source_claim(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, ref_yd_76_2, "Rema records the custom to wash first, lightly salt the meat when placed on the skewer, and roast it immediately.").
+source_claim(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, ref_yd_76_2, "Rema permits after the fact if the meat was neither washed nor salted, or was salted without prior washing, and then roasted.").
+source_claim(claim_yd_76_2_rema_full_salting_duration_forbidden, ref_yd_76_2, "Rema forbids meat that remained in salt without washing for the full salting duration before roasting.").
+source_claim(claim_yd_76_2_rema_hollow_poultry_same_as_meat, ref_yd_76_2, "Rema applies these roasting and salting rules equally to geese and other hollow poultry.").
+source_claim(claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, ref_yd_76_2, "Rema treats poultry stuffed with eggs or meat as cooked food that needs salting like meat for a pot.").
+source_claim(claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, ref_yd_76_2, "Rema records a stringent custom when roasting unsalted meat not to keep turning the skewer, so the blood can drain.").
+source_claim(claim_yd_76_2_rema_half_roast_suffices_before_cooking, ref_yd_76_2, "Rema permits later cooking after roasting first until the meat is edible, about half-roasted.").
+source_claim(claim_yd_76_2_rema_post_roast_wash_custom, ref_yd_76_2, "Rema records the initial custom to wash every roast after roasting because of blood stuck to it.").
+source_claim(claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, ref_yd_76_2, "Rema permits after the fact if the roast was not washed after roasting, even if later cooked and even if it had been salted first, because fire draws out the blood.").
+
+supports_claim(rule_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted).
+supports_claim(rule_yd_76_2_immediate_roasting_limits_salt_permission, claim_yd_76_2_immediate_roasting_limits_salt_permission).
+supports_claim(rule_yd_76_2_delayed_salt_requires_wash_before_roast, claim_yd_76_2_delayed_salt_requires_wash_before_roast).
+supports_claim(rule_yd_76_2_rema_pre_wash_and_light_salt_custom, claim_yd_76_2_rema_pre_wash_and_light_salt_custom).
+supports_claim(rule_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted).
+supports_claim(rule_yd_76_2_rema_full_salting_duration_forbidden, claim_yd_76_2_rema_full_salting_duration_forbidden).
+supports_claim(rule_yd_76_2_rema_hollow_poultry_same_as_meat, claim_yd_76_2_rema_hollow_poultry_same_as_meat).
+supports_claim(rule_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting).
+supports_claim(rule_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom).
+supports_claim(rule_yd_76_2_rema_half_roast_suffices_before_cooking, claim_yd_76_2_rema_half_roast_suffices_before_cooking).
+supports_claim(rule_yd_76_2_rema_post_roast_wash_custom, claim_yd_76_2_rema_post_roast_wash_custom).
+supports_claim(rule_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted).
+
+authority(mechaber).
+authority(yesh_omrim).
+authority(rema).
+world(mechaber).
+world(yesh_omrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_76_2_immediate_roasting_limits_salt_permission).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_76_2_delayed_salt_requires_wash_before_roast).
+holds_in(rema, rema, claim_yd_76_2_rema_pre_wash_and_light_salt_custom).
+holds_in(rema, rema, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted).
+holds_in(rema, rema, claim_yd_76_2_rema_full_salting_duration_forbidden).
+holds_in(rema, rema, claim_yd_76_2_rema_hollow_poultry_same_as_meat).
+holds_in(rema, rema, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting).
+holds_in(rema, rema, claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom).
+holds_in(rema, rema, claim_yd_76_2_rema_half_roast_suffices_before_cooking).
+holds_in(rema, rema, claim_yd_76_2_rema_post_roast_wash_custom).
+holds_in(rema, rema, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted).
+
+condition(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, roast_meat).
+condition(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, salting_before_roast).
+condition(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, no_post_salt_wash).
+condition(claim_yd_76_2_immediate_roasting_limits_salt_permission, roast_meat).
+condition(claim_yd_76_2_immediate_roasting_limits_salt_permission, salting_before_roast).
+condition(claim_yd_76_2_immediate_roasting_limits_salt_permission, immediate_roasting).
+condition(claim_yd_76_2_delayed_salt_requires_wash_before_roast, roast_meat).
+condition(claim_yd_76_2_delayed_salt_requires_wash_before_roast, salting_before_roast).
+condition(claim_yd_76_2_delayed_salt_requires_wash_before_roast, delayed_in_salt).
+condition(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, roast_meat).
+condition(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, pre_wash).
+condition(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, light_salting).
+condition(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, on_skewer).
+condition(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, immediate_roasting).
+condition(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, roast_meat).
+condition(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, bedieved).
+condition(claim_yd_76_2_rema_full_salting_duration_forbidden, roast_meat).
+condition(claim_yd_76_2_rema_full_salting_duration_forbidden, full_salting_duration).
+condition(claim_yd_76_2_rema_hollow_poultry_same_as_meat, hollow_poultry).
+condition(claim_yd_76_2_rema_hollow_poultry_same_as_meat, not_stuffed).
+condition(claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, hollow_poultry).
+condition(claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, stuffed_with_eggs_or_meat).
+condition(claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, roast_meat).
+condition(claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, unsalted_meat).
+condition(claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom, on_skewer).
+condition(claim_yd_76_2_rema_half_roast_suffices_before_cooking, later_cooking).
+condition(claim_yd_76_2_rema_half_roast_suffices_before_cooking, half_roasted).
+condition(claim_yd_76_2_rema_post_roast_wash_custom, roasted).
+condition(claim_yd_76_2_rema_post_roast_wash_custom, post_roast_wash).
+condition(claim_yd_76_2_rema_post_roast_wash_custom, lchatchila).
+condition(claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, roasted).
+condition(claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, no_post_roast_wash).
+condition(claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, bedieved).
+
+exception_to(claim_yd_76_2_immediate_roasting_limits_salt_permission, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted).
+exception_to(claim_yd_76_2_delayed_salt_requires_wash_before_roast, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted).
+exception_to(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, claim_yd_76_2_rema_pre_wash_and_light_salt_custom).
+exception_to(claim_yd_76_2_rema_full_salting_duration_forbidden, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted).
+exception_to(claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, claim_yd_76_2_rema_hollow_poultry_same_as_meat).
+exception_to(claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, claim_yd_76_2_rema_post_roast_wash_custom).
+
+conflict(claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted, claim_yd_76_2_delayed_salt_requires_wash_before_roast, salt_roast_permission_vs_delayed_salt_wash_boundary).
+conflict(claim_yd_76_2_rema_pre_wash_and_light_salt_custom, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, lchatchila_custom_vs_bedieved_permission).
+conflict(claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted, claim_yd_76_2_rema_full_salting_duration_forbidden, bedieved_permission_vs_full_salting_duration_forbidden).
+conflict(claim_yd_76_2_rema_hollow_poultry_same_as_meat, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting, hollow_poultry_vs_stuffed_poultry_cooking_boundary).
+conflict(claim_yd_76_2_rema_post_roast_wash_custom, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted, post_roast_wash_custom_vs_bedieved_permission).
+
+normative_outcome(mechaber, Case, salted_roast_without_post_wash_permitted, claim_yd_76_2_mechaber_salt_roast_without_post_wash_permitted) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, salting_before_roast),
+  legal_category(Case, no_post_salt_wash).
+
+normative_outcome(yesh_omrim, Case, immediate_roasting_required_for_salt_permission, claim_yd_76_2_immediate_roasting_limits_salt_permission) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, salting_before_roast),
+  legal_category(Case, immediate_roasting).
+
+normative_outcome(yesh_omrim, Case, delayed_salted_roast_requires_pre_roast_wash, claim_yd_76_2_delayed_salt_requires_wash_before_roast) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, salting_before_roast),
+  legal_category(Case, delayed_in_salt).
+
+normative_outcome(rema, Case, pre_wash_light_salt_and_immediate_roast_custom, claim_yd_76_2_rema_pre_wash_and_light_salt_custom) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, pre_wash),
+  legal_category(Case, light_salting),
+  legal_category(Case, on_skewer),
+  legal_category(Case, immediate_roasting).
+
+normative_outcome(rema, Case, no_wash_or_no_salt_roasted_bedieved_permitted, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, no_wash),
+  legal_category(Case, no_salt),
+  legal_category(Case, roasted),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, no_wash_or_no_salt_roasted_bedieved_permitted, claim_yd_76_2_rema_no_wash_or_no_salt_bedieved_permitted) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, salting_before_roast),
+  legal_category(Case, no_pre_wash),
+  legal_category(Case, no_full_salting_duration),
+  legal_category(Case, roasted),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, full_salting_duration_before_roast_forbidden, claim_yd_76_2_rema_full_salting_duration_forbidden) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, salting_before_roast),
+  legal_category(Case, full_salting_duration),
+  legal_category(Case, no_pre_roast_wash).
+
+normative_outcome(rema, Case, hollow_poultry_same_as_meat_for_roasting, claim_yd_76_2_rema_hollow_poultry_same_as_meat) :-
+  legal_category(Case, hollow_poultry),
+  legal_category(Case, not_stuffed).
+
+normative_outcome(rema, Case, stuffed_poultry_treated_as_cooked_requires_salting, claim_yd_76_2_rema_stuffed_poultry_cooking_requires_salting) :-
+  legal_category(Case, hollow_poultry),
+  legal_category(Case, stuffed_with_eggs_or_meat).
+
+normative_outcome(rema, Case, avoid_constant_skewer_turning_custom, claim_yd_76_2_rema_unsalted_roast_do_not_turn_skewer_custom) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, on_skewer),
+  legal_category(Case, roasting).
+
+normative_outcome(rema, Case, half_roast_suffices_before_later_cooking, claim_yd_76_2_rema_half_roast_suffices_before_cooking) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, later_cooking),
+  legal_category(Case, half_roasted).
+
+normative_outcome(rema, Case, wash_after_roasting_lchatchila_custom, claim_yd_76_2_rema_post_roast_wash_custom) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, roasted),
+  legal_category(Case, post_roast_wash),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, no_post_roast_wash_bedieved_permitted, claim_yd_76_2_rema_no_post_roast_wash_bedieved_permitted) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, roasted),
+  legal_category(Case, no_post_roast_wash),
+  legal_category(Case, bedieved).
