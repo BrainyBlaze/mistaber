@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.
+
+item(case_majority_and_filterable).
+legal_category(case_majority_and_filterable, repulsive_insect).
+legal_category(case_majority_and_filterable, people_recoil_due_disgust).
+legal_category(case_majority_and_filterable, dissolved_body_in_food).
+legal_category(case_majority_and_filterable, permitted_food_majority).
+legal_category(case_majority_and_filterable, checking_possible).
+legal_category(case_majority_and_filterable, straining_possible).
+
+item(case_vinegar_mouse_caution).
+legal_category(case_vinegar_mouse_caution, vinegar_or_beer).
+legal_category(case_vinegar_mouse_caution, repulsive_insect).
+legal_category(case_vinegar_mouse_caution, mouse_case_caution_applies).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_majority_and_filterable, repulsive_insects_dissolved_permitted_by_majority, claim_yd_104_3_repulsive_insects_majority_permits).
+expected_normative(mechaber, case_majority_and_filterable, must_check_and_strain_when_possible, claim_yd_104_3_filter_when_possible).
+expected_normative(rema, case_vinegar_mouse_caution, vinegar_or_beer_requires_mouse_case_caution, claim_yd_104_3_rema_vinegar_beer_mouse_concern).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

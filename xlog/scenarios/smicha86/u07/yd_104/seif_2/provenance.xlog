@@ -1,0 +1,66 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_104_2).
+expected_claim(claim_yd_104_2_liquids_spoiled_no_sixty).
+expected_claim(claim_yd_104_2_rema_fat_same_rule).
+expected_claim(claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+expected_claim(claim_yd_104_2_solid_fat_place_removal_permits).
+expected_claim(claim_yd_104_2_repulsive_fat_not_synagogue_lamp).
+expected_claim(claim_yd_104_2_large_loss_rely_lenient).
+
+expected_support(rule_yd_104_2_wine_oil_liquid_no_sixty, claim_yd_104_2_liquids_spoiled_no_sixty).
+expected_support(rule_yd_104_2_rema_fat_same_rule, claim_yd_104_2_rema_fat_same_rule).
+expected_support(rule_yd_104_2_stringent_hot_pouring_fat_forbids, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+expected_support(rule_yd_104_2_solid_fat_no_hot_pouring_permits, claim_yd_104_2_solid_fat_place_removal_permits).
+expected_support(rule_yd_104_2_solid_fat_absent_when_poured_permits, claim_yd_104_2_solid_fat_place_removal_permits).
+expected_support(rule_yd_104_2_repulsive_fat_not_synagogue_lamp, claim_yd_104_2_repulsive_fat_not_synagogue_lamp).
+expected_support(rule_yd_104_2_large_loss_rely_lenient, claim_yd_104_2_large_loss_rely_lenient).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

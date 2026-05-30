@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.
+
+item(case_cold_short_whole_removed).
+legal_category(case_cold_short_whole_removed, house_mouse).
+legal_category(case_cold_short_whole_removed, beer_or_vinegar).
+legal_category(case_cold_short_whole_removed, cold_liquid).
+legal_category(case_cold_short_whole_removed, mouse_removed_whole).
+legal_category(case_cold_short_whole_removed, less_than_twenty_four_hours).
+
+item(case_cold_soaked_without_sixty).
+legal_category(case_cold_soaked_without_sixty, house_mouse).
+legal_category(case_cold_soaked_without_sixty, beer_or_vinegar).
+legal_category(case_cold_soaked_without_sixty, cold_liquid).
+legal_category(case_cold_soaked_without_sixty, stayed_twenty_four_hours).
+legal_category(case_cold_soaked_without_sixty, no_mouse_substance_remains_after_removal_or_filtering).
+
+item(case_cold_soaked_filterable_sixty).
+legal_category(case_cold_soaked_filterable_sixty, house_mouse).
+legal_category(case_cold_soaked_filterable_sixty, beer_or_vinegar).
+legal_category(case_cold_soaked_filterable_sixty, cold_liquid).
+legal_category(case_cold_soaked_filterable_sixty, stayed_twenty_four_hours).
+legal_category(case_cold_soaked_filterable_sixty, no_mouse_substance_remains_after_removal_or_filtering).
+legal_category(case_cold_soaked_filterable_sixty, sixty_against_mouse).
+
+item(case_hot_filterable_sixty).
+legal_category(case_hot_filterable_sixty, house_mouse).
+legal_category(case_hot_filterable_sixty, beer_or_vinegar).
+legal_category(case_hot_filterable_sixty, hot_liquid).
+legal_category(case_hot_filterable_sixty, no_mouse_substance_remains_after_removal_or_filtering).
+legal_category(case_hot_filterable_sixty, sixty_against_mouse).
+
+item(case_unfilterable_thick_food).
+legal_category(case_unfilterable_thick_food, sheretz_mouse).
+legal_category(case_unfilterable_thick_food, cut_small_pieces).
+legal_category(case_unfilterable_thick_food, cannot_filter).
+legal_category(case_unfilterable_thick_food, thick_food_mixture).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cold_short_whole_removed, liquid_permitted_after_whole_mouse_removed_before_twenty_four_hours, claim_yd_104_1_cold_short_whole_removed_permitted).
+expected_normative(mechaber, case_cold_soaked_filterable_sixty, liquid_permitted_with_sixty_after_heat_or_twenty_four_hours, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits).
+expected_normative(mechaber, case_hot_filterable_sixty, liquid_permitted_with_sixty_after_heat_or_twenty_four_hours, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits).
+expected_normative(mechaber, case_unfilterable_thick_food, all_forbidden_due_unfilterable_sheretz_substance, claim_yd_104_1_unfilterable_thick_food_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
