@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.
+
+item(case_salt_available).
+legal_category(case_salt_available, meat).
+legal_category(case_salt_available, salt_available).
+legal_category(case_salt_available, roast_until_blood_drains).
+
+item(case_unroasted_cooking).
+legal_category(case_unroasted_cooking, meat).
+legal_category(case_unroasted_cooking, salt_unavailable).
+legal_category(case_unroasted_cooking, cooking_context).
+
+item(case_roast_not_blood_drained).
+legal_category(case_roast_not_blood_drained, meat).
+legal_category(case_roast_not_blood_drained, salt_unavailable).
+legal_category(case_roast_not_blood_drained, roasted_without_blood_drained).
+legal_category(case_roast_not_blood_drained, cooking_context).
+
+item(case_non_meat_roast).
+legal_category(case_non_meat_roast, non_meat_food).
+legal_category(case_non_meat_roast, salt_unavailable).
+legal_category(case_non_meat_roast, roast_until_blood_drains).
+
+?- normative_outcome(World, Item, Outcome, Claim).

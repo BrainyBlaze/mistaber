@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.
+
+item(case_no_salt_roast).
+legal_category(case_no_salt_roast, meat).
+legal_category(case_no_salt_roast, salt_unavailable).
+legal_category(case_no_salt_roast, roast_until_blood_drains).
+
+item(case_cook_after_blood_drained_roast).
+legal_category(case_cook_after_blood_drained_roast, meat).
+legal_category(case_cook_after_blood_drained_roast, salt_unavailable).
+legal_category(case_cook_after_blood_drained_roast, roasted_until_blood_drained).
+legal_category(case_cook_after_blood_drained_roast, cooking_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_no_salt_roast, roast_until_blood_drains_before_cooking, claim_yd_69_21_no_salt_roast_until_blood_drains).
+expected_normative(mechaber, case_cook_after_blood_drained_roast, cook_after_blood_drained_roast_permitted, claim_yd_69_21_cook_after_blood_drained_roast).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

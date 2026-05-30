@@ -1,0 +1,35 @@
+slice_id: smicha86_u08_s69_seif_21
+generated_at: '2026-05-30T02:36:40+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:21"
+cases:
+  - scenario: positive
+    expected_rows: 2
+    covers:
+      - salt-unavailable meat must be roasted until blood drains
+      - after blood-draining roast, the meat may be cooked
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - salt-available meat is outside the salt-unavailable rule
+      - unroasted meat is not permitted for cooking through this seif
+      - roast without blood draining is insufficient
+      - non-meat food is outside the meat-blood rule
+  - scenario: boundary
+    expected_rows: 2
+    covers:
+      - roasting requirement before cooking
+      - cooking permission only after blood-draining roast
+  - scenario: conflict
+    expected_rows: 0
+    covers:
+      - no source-level exception or conflict boundary is introduced by this seif
+  - scenario: provenance
+    expected_rows: 15
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_21/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------------+------------------------------------------+-------------------------------------------------+
+| computed_0 | c0                                  | computed_2                               | computed_3                                      |
++------------+-------------------------------------+------------------------------------------+-------------------------------------------------+
+| mechaber   | case_no_salt_roast                  | roast_until_blood_drains_before_cooking  | claim_yd_69_21_no_salt_roast_until_blood_drains |
+| mechaber   | case_cook_after_blood_drained_roast | cook_after_blood_drained_roast_permitted | claim_yd_69_21_cook_after_blood_drained_roast   |
++------------+-------------------------------------+------------------------------------------+-------------------------------------------------+
+
+[stderr]
+{"total_ms":2658,"strata":[{"stratum":0,"rules":31,"recursive":false,"iterations":1,"duration_ms":2353,"ops":[{"op":"join","calls":5,"duration_ms":5},{"op":"union","calls":31,"duration_ms":2326},{"op":"scan","calls":36,"duration_ms":12},{"op":"filter","calls":7,"duration_ms":5},{"op":"project","calls":2,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":304,"ops":[{"op":"scan","calls":8,"duration_ms":3},{"op":"diff","calls":2,"duration_ms":297},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 18 interned (1096 bytes)
