@@ -1,0 +1,43 @@
+slice_id: smicha86_u08_s69_seif_16
+generated_at: '2026-05-30T01:35:36+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:16"
+cases:
+  - scenario: positive
+    expected_rows: 15
+    covers:
+      - drainage-capable salting surfaces
+      - smooth-board and unplaned-board Rema boundaries
+      - perforated-vessel lechatchila hole precautions and bedieved no-concern clause
+      - hot, dry-hot, liquid-hot, and cold-use consequences for a non-perforated salting vessel
+      - reuse after making holes and placement of already-salted-and-washed meat
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - non-meat salting surface is outside the meat-salting rule
+      - smooth board without water flow does not receive the no-slope exception
+      - non-perforated vessel not used for salting does not trigger hot-use restriction
+      - clean vessel hot-dry use and cold use after washing do not trigger this slice
+      - raw unsalted meat in an unrepaired non-perforated vessel does not receive the reuse permission
+  - scenario: boundary
+    expected_rows: 5
+    covers:
+      - smooth-board no-slope permission versus unplaned-board slope requirement
+      - lechatchila perforated-vessel precautions versus bedieved no-concern clause
+      - placement on the ground as a non-perforated boundary
+  - scenario: conflict
+    expected_rows: 5
+    covers:
+      - smooth-board exception to the baseline drainage requirement
+      - bedieved exception to lechatchila hole precautions
+      - repaired-vessel reuse boundary against non-perforated hot-use restriction
+  - scenario: provenance
+    expected_rows: 70
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

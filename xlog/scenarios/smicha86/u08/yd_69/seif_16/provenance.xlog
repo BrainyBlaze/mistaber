@@ -1,0 +1,95 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_source_ref(ref_yd_69_16, "Shulchan Arukh, Yoreh De'ah 69:16").
+expected_claim(claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_claim(claim_yd_69_16_rema_smooth_board_no_slope_needed).
+expected_claim(claim_yd_69_16_rema_unplaned_board_requires_slope).
+expected_claim(claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_claim(claim_yd_69_16_rema_bedieved_hole_precautions_no_concern).
+expected_claim(claim_yd_69_16_nonperforated_vessel_forbidden_hot_use).
+expected_claim(claim_yd_69_16_rema_hot_dry_requires_klipah).
+expected_claim(claim_yd_69_16_rema_hot_liquid_requires_sixty).
+expected_claim(claim_yd_69_16_cold_use_requires_washing).
+expected_claim(claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat).
+
+expected_support(rule_yd_69_16_meat_salted_only_on_drainage_surface, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_support(rule_yd_69_16_rema_smooth_board_no_slope_needed, claim_yd_69_16_rema_smooth_board_no_slope_needed).
+expected_support(rule_yd_69_16_rema_unplaned_board_requires_slope, claim_yd_69_16_rema_unplaned_board_requires_slope).
+expected_support(rule_yd_69_16_rema_hole_precautions_lechatchila, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_support(rule_yd_69_16_rema_bedieved_hole_precautions_no_concern, claim_yd_69_16_rema_bedieved_hole_precautions_no_concern).
+expected_support(rule_yd_69_16_nonperforated_vessel_forbidden_hot_use, claim_yd_69_16_nonperforated_vessel_forbidden_hot_use).
+expected_support(rule_yd_69_16_rema_hot_dry_requires_klipah, claim_yd_69_16_rema_hot_dry_requires_klipah).
+expected_support(rule_yd_69_16_rema_hot_liquid_requires_sixty, claim_yd_69_16_rema_hot_liquid_requires_sixty).
+expected_support(rule_yd_69_16_cold_use_requires_washing, claim_yd_69_16_cold_use_requires_washing).
+expected_support(rule_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat).
+
+expected_condition(claim_yd_69_16_meat_salted_only_on_drainage_surface, salting_before_koshering).
+expected_condition(claim_yd_69_16_meat_salted_only_on_drainage_surface, perforated_vessel).
+expected_condition(claim_yd_69_16_rema_smooth_board_no_slope_needed, planed_smooth_board).
+expected_condition(claim_yd_69_16_rema_unplaned_board_requires_slope, unplaned_board).
+expected_condition(claim_yd_69_16_rema_hole_precautions_lechatchila, perforated_vessel).
+expected_condition(claim_yd_69_16_rema_bedieved_hole_precautions_no_concern, bedieved_salting).
+expected_condition(claim_yd_69_16_nonperforated_vessel_forbidden_hot_use, salted_meat_in_nonperforated_vessel).
+expected_condition(claim_yd_69_16_rema_hot_dry_requires_klipah, hot_dry_food_used_in_vessel).
+expected_condition(claim_yd_69_16_rema_hot_liquid_requires_sixty, hot_liquid_food_used_in_vessel).
+expected_condition(claim_yd_69_16_cold_use_requires_washing, cold_food_used_without_washing_vessel).
+expected_condition(claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, holes_made_afterward).
+expected_condition(claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, already_salted_and_washed_meat).
+
+expected_exception(claim_yd_69_16_rema_smooth_board_no_slope_needed, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_exception(claim_yd_69_16_rema_bedieved_hole_precautions_no_concern, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_exception(claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, claim_yd_69_16_nonperforated_vessel_forbidden_hot_use).
+expected_conflict(claim_yd_69_16_rema_hole_precautions_lechatchila, claim_yd_69_16_rema_bedieved_hole_precautions_no_concern, lechatchila_precaution_vs_bedieved_no_concern).
+expected_conflict(claim_yd_69_16_nonperforated_vessel_forbidden_hot_use, claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, forbidden_hot_use_vs_reuse_after_repair).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_16, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

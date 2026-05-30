@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_16_rema_smooth_board_no_slope_needed, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_exception(claim_yd_69_16_rema_bedieved_hole_precautions_no_concern, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_exception(claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, claim_yd_69_16_nonperforated_vessel_forbidden_hot_use).
+expected_conflict(claim_yd_69_16_rema_hole_precautions_lechatchila, claim_yd_69_16_rema_bedieved_hole_precautions_no_concern, lechatchila_precaution_vs_bedieved_no_concern).
+expected_conflict(claim_yd_69_16_nonperforated_vessel_forbidden_hot_use, claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat, forbidden_hot_use_vs_reuse_after_repair).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_smooth_board_boundary).
+legal_category(case_smooth_board_boundary, salting_before_koshering).
+legal_category(case_smooth_board_boundary, planed_smooth_board).
+legal_category(case_smooth_board_boundary, water_flows_off_surface).
+legal_category(case_smooth_board_boundary, no_slope).
+
+item(case_unplaned_board_boundary).
+legal_category(case_unplaned_board_boundary, salting_before_koshering).
+legal_category(case_unplaned_board_boundary, unplaned_board).
+legal_category(case_unplaned_board_boundary, no_slope).
+
+item(case_perforated_lechatchila_boundary).
+legal_category(case_perforated_lechatchila_boundary, perforated_vessel).
+legal_category(case_perforated_lechatchila_boundary, lechatchila_salting).
+
+item(case_perforated_ground_boundary).
+legal_category(case_perforated_ground_boundary, perforated_vessel).
+legal_category(case_perforated_ground_boundary, placed_on_ground).
+
+item(case_bedieved_boundary).
+legal_category(case_bedieved_boundary, bedieved_salting).
+legal_category(case_bedieved_boundary, omitted_hole_precautions).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_smooth_board_boundary, smooth_board_no_slope_needed, claim_yd_69_16_rema_smooth_board_no_slope_needed).
+expected_normative(rema, case_unplaned_board_boundary, unplaned_board_requires_slope, claim_yd_69_16_rema_unplaned_board_requires_slope).
+expected_normative(rema, case_perforated_lechatchila_boundary, open_holes_required_lechatchila, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_normative(rema, case_perforated_ground_boundary, placed_on_ground_treated_as_nonperforated, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_normative(rema, case_bedieved_boundary, bedieved_no_concern_for_hole_precautions, claim_yd_69_16_rema_bedieved_hole_precautions_no_concern).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

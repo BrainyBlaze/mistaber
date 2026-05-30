@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_non_meat_perforated_surface).
+legal_category(case_non_meat_perforated_surface, vegetable).
+legal_category(case_non_meat_perforated_surface, salting_before_koshering).
+legal_category(case_non_meat_perforated_surface, perforated_vessel).
+
+item(case_smooth_board_no_water_flow).
+legal_category(case_smooth_board_no_water_flow, salting_before_koshering).
+legal_category(case_smooth_board_no_water_flow, planed_smooth_board).
+legal_category(case_smooth_board_no_water_flow, no_water_flow_off_surface).
+legal_category(case_smooth_board_no_water_flow, no_slope).
+
+item(case_nonperforated_not_salted).
+legal_category(case_nonperforated_not_salted, vessel).
+legal_category(case_nonperforated_not_salted, nonperforated_vessel).
+legal_category(case_nonperforated_not_salted, hot_food_use).
+
+item(case_hot_dry_clean_vessel).
+legal_category(case_hot_dry_clean_vessel, vessel).
+legal_category(case_hot_dry_clean_vessel, clean_vessel).
+legal_category(case_hot_dry_clean_vessel, hot_dry_food_used_in_vessel).
+
+item(case_cold_used_after_washing).
+legal_category(case_cold_used_after_washing, vessel).
+legal_category(case_cold_used_after_washing, salted_meat_in_nonperforated_vessel).
+legal_category(case_cold_used_after_washing, cold_food_used_after_washing_vessel).
+
+item(case_reuse_no_holes_raw_meat).
+legal_category(case_reuse_no_holes_raw_meat, vessel).
+legal_category(case_reuse_no_holes_raw_meat, nonperforated_vessel).
+legal_category(case_reuse_no_holes_raw_meat, unsalted_raw_meat).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

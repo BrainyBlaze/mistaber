@@ -1,0 +1,112 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_16/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_16 | Shulchan Arukh, Yoreh De'ah 69:16 |
++--------------+-----------------------------------+
+__xlog_query_1
++-------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                          | c1           | c2                                                                                                                                                          |
++-------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | ref_yd_69_16 | Mechaber requires salting meat only on a drainage-capable surface: perforated vessel, straw or shavings, or an immediate-draining slope.                    |
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | ref_yd_69_16 | Rema permits salting on a smooth planed board without an incline when water flows off it.                                                                   |
+| claim_yd_69_16_rema_unplaned_board_requires_slope           | ref_yd_69_16 | Rema requires an incline for an unplaned board so that water flows away.                                                                                    |
+| claim_yd_69_16_rema_hole_precautions_lechatchila            | ref_yd_69_16 | Rema records lechatchila hole precautions for a perforated salting vessel: open holes, not placed on the ground, and straw or shavings to prevent blockage. |
+| claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    | ref_yd_69_16 | Rema says omitted hole precautions do not create concern post facto.                                                                                        |
+| claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       | ref_yd_69_16 | Mechaber forbids hot use of a vessel in which meat was salted without perforation.                                                                          |
+| claim_yd_69_16_rema_hot_dry_requires_klipah                 | ref_yd_69_16 | Rema requires removing a klipah when a dry hot item was used in the non-perforated salting vessel.                                                          |
+| claim_yd_69_16_rema_hot_liquid_requires_sixty               | ref_yd_69_16 | Rema requires sixty against the vessel's klipah when liquid was used in the non-perforated salting vessel.                                                  |
+| claim_yd_69_16_cold_use_requires_washing                    | ref_yd_69_16 | Mechaber records the view that cold use of the vessel requires prior washing, and food used without that washing must itself be washed.                     |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | ref_yd_69_16 | Rema permits reusing the vessel for salting after piercing it, and permits placing already-salted-and-washed meat in it even without piercing.              |
++-------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++------------------------------------------------------------+-------------------------------------------------------------+
+| c0                                                         | c1                                                          |
++------------------------------------------------------------+-------------------------------------------------------------+
+| rule_yd_69_16_meat_salted_only_on_drainage_surface         | claim_yd_69_16_meat_salted_only_on_drainage_surface         |
+| rule_yd_69_16_rema_smooth_board_no_slope_needed            | claim_yd_69_16_rema_smooth_board_no_slope_needed            |
+| rule_yd_69_16_rema_unplaned_board_requires_slope           | claim_yd_69_16_rema_unplaned_board_requires_slope           |
+| rule_yd_69_16_rema_hole_precautions_lechatchila            | claim_yd_69_16_rema_hole_precautions_lechatchila            |
+| rule_yd_69_16_rema_bedieved_hole_precautions_no_concern    | claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    |
+| rule_yd_69_16_nonperforated_vessel_forbidden_hot_use       | claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       |
+| rule_yd_69_16_rema_hot_dry_requires_klipah                 | claim_yd_69_16_rema_hot_dry_requires_klipah                 |
+| rule_yd_69_16_rema_hot_liquid_requires_sixty               | claim_yd_69_16_rema_hot_liquid_requires_sixty               |
+| rule_yd_69_16_cold_use_requires_washing                    | claim_yd_69_16_cold_use_requires_washing                    |
+| rule_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat |
++------------------------------------------------------------+-------------------------------------------------------------+
+__xlog_query_3
++----------+----------+-------------------------------------------------------------+
+| c0       | c1       | c2                                                          |
++----------+----------+-------------------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_16_meat_salted_only_on_drainage_surface         |
+| mechaber | mechaber | claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       |
+| mechaber | mechaber | claim_yd_69_16_cold_use_requires_washing                    |
+| rema     | rema     | claim_yd_69_16_rema_smooth_board_no_slope_needed            |
+| rema     | rema     | claim_yd_69_16_rema_unplaned_board_requires_slope           |
+| rema     | rema     | claim_yd_69_16_rema_hole_precautions_lechatchila            |
+| rema     | rema     | claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    |
+| rema     | rema     | claim_yd_69_16_rema_hot_dry_requires_klipah                 |
+| rema     | rema     | claim_yd_69_16_rema_hot_liquid_requires_sixty               |
+| rema     | rema     | claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat |
++----------+----------+-------------------------------------------------------------+
+__xlog_query_4
++-------------------------------------------------------------+----------------------------------------+
+| c0                                                          | c1                                     |
++-------------------------------------------------------------+----------------------------------------+
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | salting_before_koshering               |
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | perforated_vessel                      |
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | meat                                   |
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | straw_or_shavings_surface              |
+| claim_yd_69_16_meat_salted_only_on_drainage_surface         | sloped_surface_water_flows_immediately |
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | salting_before_koshering               |
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | planed_smooth_board                    |
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | water_flows_off_surface                |
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | no_slope                               |
+| claim_yd_69_16_rema_unplaned_board_requires_slope           | salting_before_koshering               |
+| claim_yd_69_16_rema_unplaned_board_requires_slope           | unplaned_board                         |
+| claim_yd_69_16_rema_hole_precautions_lechatchila            | perforated_vessel                      |
+| claim_yd_69_16_rema_hole_precautions_lechatchila            | lechatchila_salting                    |
+| claim_yd_69_16_rema_hole_precautions_lechatchila            | placed_on_ground                       |
+| claim_yd_69_16_rema_hole_precautions_lechatchila            | meat_may_block_holes                   |
+| claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    | bedieved_salting                       |
+| claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    | omitted_hole_precautions               |
+| claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       | salted_meat_in_nonperforated_vessel    |
+| claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       | vessel                                 |
+| claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       | hot_food_use                           |
+| claim_yd_69_16_rema_hot_dry_requires_klipah                 | salted_meat_in_nonperforated_vessel    |
+| claim_yd_69_16_rema_hot_dry_requires_klipah                 | hot_dry_food_used_in_vessel            |
+| claim_yd_69_16_rema_hot_dry_requires_klipah                 | vessel                                 |
+| claim_yd_69_16_rema_hot_liquid_requires_sixty               | salted_meat_in_nonperforated_vessel    |
+| claim_yd_69_16_rema_hot_liquid_requires_sixty               | hot_liquid_food_used_in_vessel         |
+| claim_yd_69_16_rema_hot_liquid_requires_sixty               | vessel                                 |
+| claim_yd_69_16_cold_use_requires_washing                    | salted_meat_in_nonperforated_vessel    |
+| claim_yd_69_16_cold_use_requires_washing                    | cold_food_used_without_washing_vessel  |
+| claim_yd_69_16_cold_use_requires_washing                    | vessel                                 |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | holes_made_afterward                   |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | already_salted_and_washed_meat         |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | vessel                                 |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | nonperforated_vessel                   |
++-------------------------------------------------------------+----------------------------------------+
+__xlog_query_5
++-------------------------------------------------------------+-------------------------------------------------------+
+| c0                                                          | c1                                                    |
++-------------------------------------------------------------+-------------------------------------------------------+
+| claim_yd_69_16_rema_smooth_board_no_slope_needed            | claim_yd_69_16_meat_salted_only_on_drainage_surface   |
+| claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    | claim_yd_69_16_rema_hole_precautions_lechatchila      |
+| claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | claim_yd_69_16_nonperforated_vessel_forbidden_hot_use |
++-------------------------------------------------------------+-------------------------------------------------------+
+__xlog_query_6
++-------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------+
+| c0                                                    | c1                                                          | c2                                            |
++-------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------+
+| claim_yd_69_16_rema_hole_precautions_lechatchila      | claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    | lechatchila_precaution_vs_bedieved_no_concern |
+| claim_yd_69_16_nonperforated_vessel_forbidden_hot_use | claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat | forbidden_hot_use_vs_reuse_after_repair       |
++-------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":2515,"strata":[{"stratum":0,"rules":133,"recursive":false,"iterations":1,"duration_ms":2438,"ops":[{"op":"filter","calls":42,"duration_ms":1},{"op":"join","calls":27,"duration_ms":1},{"op":"union","calls":133,"duration_ms":2417},{"op":"scan","calls":160,"duration_ms":14},{"op":"project","calls":15,"duration_ms":0}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":77,"ops":[{"op":"filter","calls":1,"duration_ms":0},{"op":"union","calls":12,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":1},{"op":"diff","calls":6,"duration_ms":74},{"op":"project","calls":13,"duration_ms":0},{"op":"join","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":70}
+Symbols: 72 interned (5179 bytes)

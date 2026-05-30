@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_16/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------+----------------------------------------------------+-------------------------------------------------------------+
+| computed_0 | c0                                    | computed_2                                         | computed_3                                                  |
++------------+---------------------------------------+----------------------------------------------------+-------------------------------------------------------------+
+| mechaber   | case_perforated_salting_surface       | salting_surface_valid_for_meat                     | claim_yd_69_16_meat_salted_only_on_drainage_surface         |
+| mechaber   | case_straw_salting_surface            | salting_surface_valid_for_meat                     | claim_yd_69_16_meat_salted_only_on_drainage_surface         |
+| mechaber   | case_sloped_salting_surface           | salting_surface_valid_for_meat                     | claim_yd_69_16_meat_salted_only_on_drainage_surface         |
+| mechaber   | case_nonperforated_hot_use            | nonperforated_salting_vessel_forbidden_for_hot_use | claim_yd_69_16_nonperforated_vessel_forbidden_hot_use       |
+| mechaber   | case_cold_used_without_washing        | cold_food_must_be_washed                           | claim_yd_69_16_cold_use_requires_washing                    |
+| rema       | case_smooth_board_no_slope            | smooth_board_no_slope_needed                       | claim_yd_69_16_rema_smooth_board_no_slope_needed            |
+| rema       | case_unplaned_board_no_slope          | unplaned_board_requires_slope                      | claim_yd_69_16_rema_unplaned_board_requires_slope           |
+| rema       | case_perforated_lechatchila           | open_holes_required_lechatchila                    | claim_yd_69_16_rema_hole_precautions_lechatchila            |
+| rema       | case_perforated_on_ground             | placed_on_ground_treated_as_nonperforated          | claim_yd_69_16_rema_hole_precautions_lechatchila            |
+| rema       | case_perforated_blockage_stringency   | straw_shavings_stringency_prevents_blocked_holes   | claim_yd_69_16_rema_hole_precautions_lechatchila            |
+| rema       | case_bedieved_omitted_precautions     | bedieved_no_concern_for_hole_precautions           | claim_yd_69_16_rema_bedieved_hole_precautions_no_concern    |
+| rema       | case_hot_dry_used                     | hot_dry_food_requires_klipah                       | claim_yd_69_16_rema_hot_dry_requires_klipah                 |
+| rema       | case_hot_liquid_used                  | hot_liquid_requires_sixty_against_vessel_klipah    | claim_yd_69_16_rema_hot_liquid_requires_sixty               |
+| rema       | case_reuse_after_holes                | vessel_reusable_for_salting_after_holes            | claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat |
+| rema       | case_salted_washed_meat_without_holes | salted_washed_meat_may_be_placed_without_holes     | claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat |
++------------+---------------------------------------+----------------------------------------------------+-------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3858,"strata":[{"stratum":0,"rules":162,"recursive":false,"iterations":1,"duration_ms":3775,"ops":[{"op":"union","calls":162,"duration_ms":3722},{"op":"project","calls":15,"duration_ms":4},{"op":"join","calls":27,"duration_ms":8},{"op":"filter","calls":42,"duration_ms":13},{"op":"scan","calls":189,"duration_ms":21}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":83,"ops":[{"op":"project","calls":4,"duration_ms":1},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":80},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 87 interned (6009 bytes)

@@ -1,0 +1,110 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_perforated_salting_surface).
+legal_category(case_perforated_salting_surface, meat).
+legal_category(case_perforated_salting_surface, salting_before_koshering).
+legal_category(case_perforated_salting_surface, perforated_vessel).
+
+item(case_straw_salting_surface).
+legal_category(case_straw_salting_surface, meat).
+legal_category(case_straw_salting_surface, salting_before_koshering).
+legal_category(case_straw_salting_surface, straw_or_shavings_surface).
+
+item(case_sloped_salting_surface).
+legal_category(case_sloped_salting_surface, meat).
+legal_category(case_sloped_salting_surface, salting_before_koshering).
+legal_category(case_sloped_salting_surface, sloped_surface_water_flows_immediately).
+
+item(case_smooth_board_no_slope).
+legal_category(case_smooth_board_no_slope, salting_before_koshering).
+legal_category(case_smooth_board_no_slope, planed_smooth_board).
+legal_category(case_smooth_board_no_slope, water_flows_off_surface).
+legal_category(case_smooth_board_no_slope, no_slope).
+
+item(case_unplaned_board_no_slope).
+legal_category(case_unplaned_board_no_slope, salting_before_koshering).
+legal_category(case_unplaned_board_no_slope, unplaned_board).
+legal_category(case_unplaned_board_no_slope, no_slope).
+
+item(case_perforated_lechatchila).
+legal_category(case_perforated_lechatchila, perforated_vessel).
+legal_category(case_perforated_lechatchila, lechatchila_salting).
+
+item(case_perforated_on_ground).
+legal_category(case_perforated_on_ground, perforated_vessel).
+legal_category(case_perforated_on_ground, placed_on_ground).
+
+item(case_perforated_blockage_stringency).
+legal_category(case_perforated_blockage_stringency, perforated_vessel).
+legal_category(case_perforated_blockage_stringency, meat_may_block_holes).
+
+item(case_bedieved_omitted_precautions).
+legal_category(case_bedieved_omitted_precautions, bedieved_salting).
+legal_category(case_bedieved_omitted_precautions, omitted_hole_precautions).
+
+item(case_nonperforated_hot_use).
+legal_category(case_nonperforated_hot_use, vessel).
+legal_category(case_nonperforated_hot_use, salted_meat_in_nonperforated_vessel).
+legal_category(case_nonperforated_hot_use, hot_food_use).
+
+item(case_hot_dry_used).
+legal_category(case_hot_dry_used, vessel).
+legal_category(case_hot_dry_used, salted_meat_in_nonperforated_vessel).
+legal_category(case_hot_dry_used, hot_dry_food_used_in_vessel).
+
+item(case_hot_liquid_used).
+legal_category(case_hot_liquid_used, vessel).
+legal_category(case_hot_liquid_used, salted_meat_in_nonperforated_vessel).
+legal_category(case_hot_liquid_used, hot_liquid_food_used_in_vessel).
+
+item(case_cold_used_without_washing).
+legal_category(case_cold_used_without_washing, vessel).
+legal_category(case_cold_used_without_washing, salted_meat_in_nonperforated_vessel).
+legal_category(case_cold_used_without_washing, cold_food_used_without_washing_vessel).
+
+item(case_reuse_after_holes).
+legal_category(case_reuse_after_holes, vessel).
+legal_category(case_reuse_after_holes, nonperforated_vessel).
+legal_category(case_reuse_after_holes, holes_made_afterward).
+
+item(case_salted_washed_meat_without_holes).
+legal_category(case_salted_washed_meat_without_holes, vessel).
+legal_category(case_salted_washed_meat_without_holes, nonperforated_vessel).
+legal_category(case_salted_washed_meat_without_holes, already_salted_and_washed_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_perforated_salting_surface, salting_surface_valid_for_meat, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_normative(mechaber, case_straw_salting_surface, salting_surface_valid_for_meat, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_normative(mechaber, case_sloped_salting_surface, salting_surface_valid_for_meat, claim_yd_69_16_meat_salted_only_on_drainage_surface).
+expected_normative(rema, case_smooth_board_no_slope, smooth_board_no_slope_needed, claim_yd_69_16_rema_smooth_board_no_slope_needed).
+expected_normative(rema, case_unplaned_board_no_slope, unplaned_board_requires_slope, claim_yd_69_16_rema_unplaned_board_requires_slope).
+expected_normative(rema, case_perforated_lechatchila, open_holes_required_lechatchila, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_normative(rema, case_perforated_on_ground, placed_on_ground_treated_as_nonperforated, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_normative(rema, case_perforated_blockage_stringency, straw_shavings_stringency_prevents_blocked_holes, claim_yd_69_16_rema_hole_precautions_lechatchila).
+expected_normative(rema, case_bedieved_omitted_precautions, bedieved_no_concern_for_hole_precautions, claim_yd_69_16_rema_bedieved_hole_precautions_no_concern).
+expected_normative(mechaber, case_nonperforated_hot_use, nonperforated_salting_vessel_forbidden_for_hot_use, claim_yd_69_16_nonperforated_vessel_forbidden_hot_use).
+expected_normative(rema, case_hot_dry_used, hot_dry_food_requires_klipah, claim_yd_69_16_rema_hot_dry_requires_klipah).
+expected_normative(rema, case_hot_liquid_used, hot_liquid_requires_sixty_against_vessel_klipah, claim_yd_69_16_rema_hot_liquid_requires_sixty).
+expected_normative(mechaber, case_cold_used_without_washing, cold_food_must_be_washed, claim_yd_69_16_cold_use_requires_washing).
+expected_normative(rema, case_reuse_after_holes, vessel_reusable_for_salting_after_holes, claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat).
+expected_normative(rema, case_salted_washed_meat_without_holes, salted_washed_meat_may_be_placed_without_holes, claim_yd_69_16_rema_reuse_after_holes_or_salted_washed_meat).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
