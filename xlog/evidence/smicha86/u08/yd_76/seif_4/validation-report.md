@@ -16,7 +16,7 @@
 | Explain/provenance gate | pass | explain/*.json plus provenance scenario |
 | Epistemic boundary gate | pass | no epistemic literals used |
 | Regression gate | not_run | run separately for changed prior-slice coverage when applicable |
-| Human review gate | pending | review artifact not opened yet |
+| Human review gate | pending | https://github.com/BrainyBlaze/mistaber/pull/251 |
 | Merge validation gate | not_run | blocked until human approval |
 ## Commands
 - `xlog run xlog/scenarios/smicha86/u08/yd_76/seif_4/positive.xlog --module-path xlog/programs --stats --stats-format json` -> exit 0 (xlog/evidence/smicha86/u08/yd_76/seif_4/transcripts/positive.run.txt)
@@ -57,4 +57,4 @@
 - Unexpected deltas: not checked by this slice-local runner.
 ## Verdict
 Machine verdict: pass
-Human verdict status: awaiting_human_not_opened
+Human verdict status: awaiting_human_opened
