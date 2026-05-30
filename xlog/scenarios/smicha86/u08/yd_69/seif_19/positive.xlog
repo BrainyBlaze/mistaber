@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_19.
+
+item(case_nonboiling_water_after_salted_washed).
+legal_category(case_nonboiling_water_after_salted_washed, meat).
+legal_category(case_nonboiling_water_after_salted_washed, salted_meat).
+legal_category(case_nonboiling_water_after_salted_washed, washed_after_salting).
+legal_category(case_nonboiling_water_after_salted_washed, nonboiling_water_placement).
+
+item(case_strict_boiling_water).
+legal_category(case_strict_boiling_water, meat).
+legal_category(case_strict_boiling_water, salted_meat).
+legal_category(case_strict_boiling_water, washed_after_salting).
+legal_category(case_strict_boiling_water, water_placement).
+legal_category(case_strict_boiling_water, strict_boiling_water_view).
+
+item(case_rema_custom_nonboiling_water).
+legal_category(case_rema_custom_nonboiling_water, meat).
+legal_category(case_rema_custom_nonboiling_water, salted_meat).
+legal_category(case_rema_custom_nonboiling_water, washed_after_salting).
+legal_category(case_rema_custom_nonboiling_water, nonboiling_water_placement).
+legal_category(case_rema_custom_nonboiling_water, custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(first_opinion, case_nonboiling_water_after_salted_washed, nonboiling_water_permitted_after_salted_washed, claim_yd_69_19_salted_washed_nonboiling_water_permitted).
+expected_normative(yesh_omrim, case_strict_boiling_water, boiling_water_required_after_salted_washed, claim_yd_69_19_some_require_boiling_water).
+expected_normative(first_opinion, case_rema_custom_nonboiling_water, nonboiling_water_permitted_after_salted_washed, claim_yd_69_19_salted_washed_nonboiling_water_permitted).
+expected_normative(rema, case_rema_custom_nonboiling_water, custom_follows_first_opinion, claim_yd_69_19_rema_custom_first_opinion).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

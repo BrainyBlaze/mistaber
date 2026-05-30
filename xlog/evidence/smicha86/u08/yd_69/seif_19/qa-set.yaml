@@ -1,0 +1,40 @@
+slice_id: smicha86_u08_s69_seif_19
+generated_at: '2026-05-30T02:10:21+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:19"
+cases:
+  - scenario: positive
+    expected_rows: 4
+    covers:
+      - first opinion permits non-boiling water after salting and washing
+      - stricter yesh omrim view requires boiling water after salting and washing
+      - Rema custom follows the first opinion
+      - Rema custom context preserves the first-opinion non-boiling-water permission
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - unsalted meat is outside the salted-and-washed rule
+      - salted but unwashed meat is outside the rule
+      - non-meat food is outside the meat-salting rule
+      - strict view does not trigger without water-placement context
+  - scenario: boundary
+    expected_rows: 4
+    covers:
+      - non-boiling water permission after salting and washing
+      - boiling-water requirement under the stricter view
+      - custom context producing both first-opinion and Rema-scoped outcomes
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - Rema custom as an exception to the stricter boiling-water requirement
+      - first opinion versus stricter view as a review-visible conflict
+  - scenario: provenance
+    expected_rows: 29
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."
