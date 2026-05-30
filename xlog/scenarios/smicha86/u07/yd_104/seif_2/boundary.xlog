@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.
+
+item(case_liquid_no_sixty).
+legal_category(case_liquid_no_sixty, mouse_fell_in).
+legal_category(case_liquid_no_sixty, wine_oil_or_other_liquid).
+legal_category(case_liquid_no_sixty, taste_certainly_spoiled).
+
+item(case_fat_even_with_sixty_strict).
+legal_category(case_fat_even_with_sixty_strict, fat).
+legal_category(case_fat_even_with_sixty_strict, hot_fat_poured_daily).
+legal_category(case_fat_even_with_sixty_strict, doubt_mouse_present_during_hot_pouring).
+legal_category(case_fat_even_with_sixty_strict, sixty_against_mouse).
+
+item(case_solid_fat_place_removed).
+legal_category(case_solid_fat_place_removed, fat).
+legal_category(case_solid_fat_place_removed, solid_fat_before_us).
+legal_category(case_solid_fat_place_removed, no_hot_pouring_over_mouse).
+legal_category(case_solid_fat_place_removed, place_around_mouse_removed).
+legal_category(case_solid_fat_place_removed, double_doubt_softened_before_soaking).
+
+item(case_solid_fat_known_absent).
+legal_category(case_solid_fat_known_absent, fat).
+legal_category(case_solid_fat_known_absent, solid_fat_before_us).
+legal_category(case_solid_fat_known_absent, known_mouse_absent_during_hot_pouring).
+legal_category(case_solid_fat_known_absent, place_around_mouse_removed).
+legal_category(case_solid_fat_known_absent, double_doubt_softened_before_soaking).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_liquid_no_sixty, liquid_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_liquids_spoiled_no_sixty).
+expected_normative(stringent_opinion, case_fat_even_with_sixty_strict, fat_forbidden_due_possible_hot_pouring_over_mouse_even_with_sixty, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+expected_normative(rema, case_solid_fat_place_removed, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits).
+expected_normative(rema, case_solid_fat_known_absent, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.
+
+item(case_stringent_fat).
+legal_category(case_stringent_fat, fat).
+legal_category(case_stringent_fat, hot_fat_poured_daily).
+legal_category(case_stringent_fat, doubt_mouse_present_during_hot_pouring).
+legal_category(case_stringent_fat, sixty_against_mouse).
+
+item(case_large_loss).
+legal_category(case_large_loss, great_loss).
+legal_category(case_large_loss, lenient_opinions_available).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(stringent_opinion, case_stringent_fat, fat_forbidden_due_possible_hot_pouring_over_mouse_even_with_sixty, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+expected_normative(rema, case_large_loss, great_loss_may_rely_on_lenient_opinions, claim_yd_104_2_large_loss_rely_lenient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
