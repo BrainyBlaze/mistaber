@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+item(case_red_loaf_fit_boundary).
+legal_category(case_red_loaf_fit_boundary, unsalted_meat).
+legal_category(case_red_loaf_fit_boundary, roast_meat).
+legal_category(case_red_loaf_fit_boundary, cut_over_bread).
+legal_category(case_red_loaf_fit_boundary, red_appearance).
+legal_category(case_red_loaf_fit_boundary, fit_for_most_people).
+
+item(case_red_loaf_less_than_threshold).
+legal_category(case_red_loaf_less_than_threshold, unsalted_meat).
+legal_category(case_red_loaf_less_than_threshold, roast_meat).
+legal_category(case_red_loaf_less_than_threshold, cut_over_bread).
+legal_category(case_red_loaf_less_than_threshold, red_appearance).
+legal_category(case_red_loaf_less_than_threshold, less_than_half_roasted).
+
+item(case_half_roasted_boundary).
+legal_category(case_half_roasted_boundary, half_roasted).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_red_loaf_fit_boundary, red_loaf_from_unsalted_roast_permitted, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted).
+expected_normative(rema, case_half_roasted_boundary, half_roasted_counts_fit_for_most_people, claim_yd_76_5_half_roasted_counts_fit_for_most_people).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+item(case_red_loaf_not_fit_for_most).
+legal_category(case_red_loaf_not_fit_for_most, unsalted_meat).
+legal_category(case_red_loaf_not_fit_for_most, roast_meat).
+legal_category(case_red_loaf_not_fit_for_most, cut_over_bread).
+legal_category(case_red_loaf_not_fit_for_most, red_appearance).
+legal_category(case_red_loaf_not_fit_for_most, not_fit_for_most_people).
+
+item(case_meat_juice_not_half_roasted).
+legal_category(case_meat_juice_not_half_roasted, unsalted_meat).
+legal_category(case_meat_juice_not_half_roasted, roast_meat).
+legal_category(case_meat_juice_not_half_roasted, meat_juice).
+legal_category(case_meat_juice_not_half_roasted, no_bread).
+legal_category(case_meat_juice_not_half_roasted, less_than_half_roasted).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

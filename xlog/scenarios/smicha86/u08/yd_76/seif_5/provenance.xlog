@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+private pred provenance_record(symbol, symbol, symbol, symbol).
+private pred expected_provenance(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_provenance(symbol, symbol, symbol, symbol).
+
+provenance_record(Ref, Claim, Rule, World) :-
+  source_ref(Ref, SourceLabel),
+  source_claim(Claim, Ref, ClaimText),
+  supports_claim(Rule, Claim),
+  holds_in(World, Authority, Claim).
+
+expected_provenance(ref_yd_76_5, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, rule_yd_76_5_red_loaf_from_unsalted_roast_permitted, mechaber).
+expected_provenance(ref_yd_76_5, claim_yd_76_5_half_roasted_counts_fit_for_most_people, rule_yd_76_5_half_roasted_counts_fit_for_most_people, rema).
+expected_provenance(ref_yd_76_5, claim_yd_76_5_meat_juice_without_loaf_permitted, rule_yd_76_5_meat_juice_without_loaf_permitted, rema).
+
+missing_expected(Ref, Claim, Rule, World) :-
+  expected_provenance(Ref, Claim, Rule, World),
+  not provenance_record(Ref, Claim, Rule, World).
+
+unexpected_provenance(Ref, Claim, Rule, World) :-
+  provenance_record(Ref, Claim, Rule, World),
+  not expected_provenance(Ref, Claim, Rule, World).
+
+:- missing_expected(Ref, Claim, Rule, World).
+:- unexpected_provenance(Ref, Claim, Rule, World).
+
+?- provenance_record(Ref, Claim, Rule, World).

@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_5.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, claim_yd_76_5_half_roasted_counts_fit_for_most_people, red_loaf_permission_depends_on_half_roast_threshold).
+
+actual_conflict(Left, Right, Reason) :-
+  conflict(Left, Right, Reason).
+
+missing_expected(Left, Right, Reason) :-
+  expected_conflict(Left, Right, Reason),
+  not actual_conflict(Left, Right, Reason).
+
+unexpected_conflict(Left, Right, Reason) :-
+  actual_conflict(Left, Right, Reason),
+  not expected_conflict(Left, Right, Reason).
+
+:- missing_expected(Left, Right, Reason).
+:- unexpected_conflict(Left, Right, Reason).
+
+?- conflict(Left, Right, Reason).

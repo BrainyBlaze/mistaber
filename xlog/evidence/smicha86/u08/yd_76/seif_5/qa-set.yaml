@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s76_seif_5
+generated_at: '2026-05-30T22:42:51+00:00'
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/positive.xlog
+    purpose: "Covers red-loaf permission after the edible-for-most threshold, Rema's half-roast threshold, and the meat-juice-without-loaf extension."
+    expected_rows: 4
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/negative.xlog
+    purpose: "Confirms red loaf before the edible threshold and meat juice before half-roasting produce no source-supported permission."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/boundary.xlog
+    purpose: "Covers the red-loaf edible threshold boundary and the half-roast definition."
+    expected_rows: 2
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/conflict.xlog
+    purpose: "Records the source-visible boundary that red appearance is permitted only once the roast reaches the half-roast/edible threshold."
+    expected_rows: 2
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_5/provenance.xlog
+    purpose: "Checks every source-supported rule has a source reference, claim support, and authority-world binding."
+    expected_rows: 3

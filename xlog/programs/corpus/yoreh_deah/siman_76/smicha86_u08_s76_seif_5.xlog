@@ -1,0 +1,73 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_5, "Shulchan Arukh, Yoreh De'ah 76:5").
+
+source_claim(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, ref_yd_76_5, "If unsalted roast was cut over a loaf, the loaf is permitted even when it has a red appearance, provided the meat was roasted enough to be edible for most people.").
+source_claim(claim_yd_76_5_half_roasted_counts_fit_for_most_people, ref_yd_76_5, "Rema identifies the edible-for-most threshold as half-roasted.").
+source_claim(claim_yd_76_5_meat_juice_without_loaf_permitted, ref_yd_76_5, "The same permission applies to the meat juice alone even without a loaf.").
+
+supports_claim(rule_yd_76_5_red_loaf_from_unsalted_roast_permitted, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted).
+supports_claim(rule_yd_76_5_half_roasted_counts_fit_for_most_people, claim_yd_76_5_half_roasted_counts_fit_for_most_people).
+supports_claim(rule_yd_76_5_meat_juice_without_loaf_permitted, claim_yd_76_5_meat_juice_without_loaf_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted).
+holds_in(rema, rema, claim_yd_76_5_half_roasted_counts_fit_for_most_people).
+holds_in(rema, rema, claim_yd_76_5_meat_juice_without_loaf_permitted).
+
+condition(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, unsalted_meat).
+condition(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, roast_meat).
+condition(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, cut_over_bread).
+condition(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, red_appearance).
+condition(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, fit_for_most_people).
+condition(claim_yd_76_5_half_roasted_counts_fit_for_most_people, half_roasted).
+condition(claim_yd_76_5_half_roasted_counts_fit_for_most_people, fit_for_most_people).
+condition(claim_yd_76_5_meat_juice_without_loaf_permitted, unsalted_meat).
+condition(claim_yd_76_5_meat_juice_without_loaf_permitted, roast_meat).
+condition(claim_yd_76_5_meat_juice_without_loaf_permitted, meat_juice).
+condition(claim_yd_76_5_meat_juice_without_loaf_permitted, no_bread).
+condition(claim_yd_76_5_meat_juice_without_loaf_permitted, half_roasted).
+
+exception_to(claim_yd_76_5_half_roasted_counts_fit_for_most_people, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted).
+conflict(claim_yd_76_5_red_loaf_from_unsalted_roast_permitted, claim_yd_76_5_half_roasted_counts_fit_for_most_people, red_loaf_permission_depends_on_half_roast_threshold).
+
+normative_outcome(mechaber, Case, red_loaf_from_unsalted_roast_permitted, claim_yd_76_5_red_loaf_from_unsalted_roast_permitted) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, cut_over_bread),
+  legal_category(Case, red_appearance),
+  legal_category(Case, fit_for_most_people).
+
+normative_outcome(rema, Case, half_roasted_counts_fit_for_most_people, claim_yd_76_5_half_roasted_counts_fit_for_most_people) :-
+  legal_category(Case, half_roasted).
+
+normative_outcome(rema, Case, meat_juice_without_loaf_permitted, claim_yd_76_5_meat_juice_without_loaf_permitted) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, meat_juice),
+  legal_category(Case, no_bread),
+  legal_category(Case, half_roasted).
