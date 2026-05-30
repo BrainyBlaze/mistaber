@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_76_1_external_blood_drip_requires_netilah, claim_yd_76_1_fire_draws_internal_blood).
+
+expected_conflict(claim_yd_76_1_fire_draws_internal_blood, claim_yd_76_1_external_blood_drip_requires_netilah, internal_blood_fire_draw_vs_external_blood_netilah).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

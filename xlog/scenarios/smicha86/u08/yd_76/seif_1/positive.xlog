@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+item(case_roast_meat_unsalted).
+legal_category(case_roast_meat_unsalted, roast_meat).
+
+item(case_roast_internal_blood).
+legal_category(case_roast_internal_blood, roast_meat).
+legal_category(case_roast_internal_blood, internal_blood).
+legal_category(case_roast_internal_blood, fire_draws_blood).
+
+item(case_external_cold_blood_dripped).
+legal_category(case_external_cold_blood_dripped, roast_meat).
+legal_category(case_external_cold_blood_dripped, external_blood_dripped).
+legal_category(case_external_cold_blood_dripped, cold_blood).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_roast_meat_unsalted, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required).
+expected_normative(mechaber, case_roast_internal_blood, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required).
+expected_normative(mechaber, case_roast_internal_blood, fire_draws_internal_blood, claim_yd_76_1_fire_draws_internal_blood).
+expected_normative(mechaber, case_external_cold_blood_dripped, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required).
+expected_normative(mechaber, case_external_cold_blood_dripped, external_blood_drip_requires_netilah, claim_yd_76_1_external_blood_drip_requires_netilah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

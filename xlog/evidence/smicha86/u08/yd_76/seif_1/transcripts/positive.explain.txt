@@ -1,0 +1,223 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_76/seif_1/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 26,
+    "cache_hits": 0,
+    "cache_misses": 26
+  },
+  "ast": {
+    "rules": 18,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:256328f742becb18",
+      "head": "item(case_roast_meat_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "256328f742becb18",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:6c547ff98ffa9e9a",
+      "head": "legal_category(case_roast_meat_unsalted, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "6c547ff98ffa9e9a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:15838f09fc854292",
+      "head": "item(case_roast_internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "15838f09fc854292",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:3a641307fc4404be",
+      "head": "legal_category(case_roast_internal_blood, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "3a641307fc4404be",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:9367fe2f86e44ff7",
+      "head": "legal_category(case_roast_internal_blood, internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "9367fe2f86e44ff7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:78b61279739f86c8",
+      "head": "legal_category(case_roast_internal_blood, fire_draws_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "78b61279739f86c8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:578d18987e4b1afa",
+      "head": "item(case_external_cold_blood_dripped)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "578d18987e4b1afa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a642b3f1adbad3b8",
+      "head": "legal_category(case_external_cold_blood_dripped, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a642b3f1adbad3b8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:9645b9c25605959e",
+      "head": "legal_category(case_external_cold_blood_dripped, external_blood_dripped)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "9645b9c25605959e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:5046e44ab7a05a74",
+      "head": "legal_category(case_external_cold_blood_dripped, cold_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "5046e44ab7a05a74",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:51c7295db3bf8d13",
+      "head": "expected_normative(mechaber, case_roast_meat_unsalted, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "51c7295db3bf8d13",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:5350248bb7bee979",
+      "head": "expected_normative(mechaber, case_roast_internal_blood, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "5350248bb7bee979",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c8956223ce897819",
+      "head": "expected_normative(mechaber, case_roast_internal_blood, fire_draws_internal_blood, claim_yd_76_1_fire_draws_internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c8956223ce897819",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:b8ecc6c0cf35c9a1",
+      "head": "expected_normative(mechaber, case_external_cold_blood_dripped, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "b8ecc6c0cf35c9a1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:6e32771560b180b1",
+      "head": "expected_normative(mechaber, case_external_cold_blood_dripped, external_blood_drip_requires_netilah, claim_yd_76_1_external_blood_drip_requires_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "6e32771560b180b1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------+--------------------------------------+----------------------------------------------------+
+| computed_0 | c0                          | computed_2                           | computed_3                                         |
++------------+-----------------------------+--------------------------------------+----------------------------------------------------+
+| mechaber   | case_internal_fire_boundary | roast_meat_no_salting_required       | claim_yd_76_1_roast_meat_no_salting_required       |
+| mechaber   | case_internal_fire_boundary | fire_draws_internal_blood            | claim_yd_76_1_fire_draws_internal_blood            |
+| mechaber   | case_external_cold_boundary | roast_meat_no_salting_required       | claim_yd_76_1_roast_meat_no_salting_required       |
+| mechaber   | case_external_cold_boundary | external_blood_drip_requires_netilah | claim_yd_76_1_external_blood_drip_requires_netilah |
++------------+-----------------------------+--------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":1075,"strata":[{"stratum":0,"rules":39,"recursive":false,"iterations":1,"duration_ms":963,"ops":[{"op":"filter","calls":7,"duration_ms":2},{"op":"scan","calls":43,"duration_ms":5},{"op":"union","calls":39,"duration_ms":952},{"op":"join","calls":4,"duration_ms":1},{"op":"project","calls":3,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":111,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":108}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 24 interned (1526 bytes)

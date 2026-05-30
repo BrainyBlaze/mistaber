@@ -1,0 +1,64 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_1, "Shulchan Arukh, Yoreh De'ah 76:1").
+
+source_claim(claim_yd_76_1_roast_meat_no_salting_required, ref_yd_76_1, "Meat for roasting does not require salting.").
+source_claim(claim_yd_76_1_fire_draws_internal_blood, ref_yd_76_1, "The reason is that fire draws out the blood within the roast by itself.").
+source_claim(claim_yd_76_1_external_blood_drip_requires_netilah, ref_yd_76_1, "If other blood drips onto the roast, even cold blood, fire is not said to draw it out and the roast is forbidden to the depth of netilah.").
+
+supports_claim(rule_yd_76_1_roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required).
+supports_claim(rule_yd_76_1_fire_draws_internal_blood, claim_yd_76_1_fire_draws_internal_blood).
+supports_claim(rule_yd_76_1_external_blood_drip_requires_netilah, claim_yd_76_1_external_blood_drip_requires_netilah).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_76_1_roast_meat_no_salting_required).
+holds_in(mechaber, mechaber, claim_yd_76_1_fire_draws_internal_blood).
+holds_in(mechaber, mechaber, claim_yd_76_1_external_blood_drip_requires_netilah).
+
+condition(claim_yd_76_1_roast_meat_no_salting_required, roast_meat).
+condition(claim_yd_76_1_fire_draws_internal_blood, roast_meat).
+condition(claim_yd_76_1_fire_draws_internal_blood, internal_blood).
+condition(claim_yd_76_1_fire_draws_internal_blood, fire_draws_blood).
+condition(claim_yd_76_1_external_blood_drip_requires_netilah, roast_meat).
+condition(claim_yd_76_1_external_blood_drip_requires_netilah, external_blood_dripped).
+condition(claim_yd_76_1_external_blood_drip_requires_netilah, cold_blood).
+condition(claim_yd_76_1_external_blood_drip_requires_netilah, netilah_depth_required).
+
+exception_to(claim_yd_76_1_external_blood_drip_requires_netilah, claim_yd_76_1_fire_draws_internal_blood).
+
+conflict(claim_yd_76_1_fire_draws_internal_blood, claim_yd_76_1_external_blood_drip_requires_netilah, internal_blood_fire_draw_vs_external_blood_netilah).
+
+normative_outcome(mechaber, Case, roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required) :-
+  legal_category(Case, roast_meat).
+
+normative_outcome(mechaber, Case, fire_draws_internal_blood, claim_yd_76_1_fire_draws_internal_blood) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, internal_blood),
+  legal_category(Case, fire_draws_blood).
+
+normative_outcome(mechaber, Case, external_blood_drip_requires_netilah, claim_yd_76_1_external_blood_drip_requires_netilah) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, external_blood_dripped),
+  legal_category(Case, cold_blood).

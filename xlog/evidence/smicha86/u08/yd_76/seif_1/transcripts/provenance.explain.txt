@@ -1,0 +1,316 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_76/seif_1/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 49,
+    "cache_hits": 0,
+    "cache_misses": 49
+  },
+  "ast": {
+    "rules": 23,
+    "queries": 7,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 32
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:cad295772bd3e04e",
+      "head": "expected_source_ref(ref_yd_76_1, \"Shulchan Arukh, Yoreh De'ah 76:1\")",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "cad295772bd3e04e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:fa42e52148ef3084",
+      "head": "expected_claim(claim_yd_76_1_roast_meat_no_salting_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "fa42e52148ef3084",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:373d28466e4d2d05",
+      "head": "expected_claim(claim_yd_76_1_fire_draws_internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "373d28466e4d2d05",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:66cf951876737587",
+      "head": "expected_claim(claim_yd_76_1_external_blood_drip_requires_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "66cf951876737587",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:f10c70d3727fe2e2",
+      "head": "expected_support(rule_yd_76_1_roast_meat_no_salting_required, claim_yd_76_1_roast_meat_no_salting_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "f10c70d3727fe2e2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:1bd11efac687e326",
+      "head": "expected_support(rule_yd_76_1_fire_draws_internal_blood, claim_yd_76_1_fire_draws_internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "1bd11efac687e326",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:8c463ebe36672f3a",
+      "head": "expected_support(rule_yd_76_1_external_blood_drip_requires_netilah, claim_yd_76_1_external_blood_drip_requires_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "8c463ebe36672f3a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:bc5228caf813a0fe",
+      "head": "expected_condition(claim_yd_76_1_roast_meat_no_salting_required, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "bc5228caf813a0fe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:aea21f1b65a9c811",
+      "head": "expected_condition(claim_yd_76_1_fire_draws_internal_blood, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "aea21f1b65a9c811",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:421fcee887eb4598",
+      "head": "expected_condition(claim_yd_76_1_fire_draws_internal_blood, internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "421fcee887eb4598",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:786f0e49855ab597",
+      "head": "expected_condition(claim_yd_76_1_fire_draws_internal_blood, fire_draws_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "786f0e49855ab597",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:7f0e330983bcf779",
+      "head": "expected_condition(claim_yd_76_1_external_blood_drip_requires_netilah, roast_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "7f0e330983bcf779",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:11e6e26e48891233",
+      "head": "expected_condition(claim_yd_76_1_external_blood_drip_requires_netilah, external_blood_dripped)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "11e6e26e48891233",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:3364a58eb20f2ac5",
+      "head": "expected_condition(claim_yd_76_1_external_blood_drip_requires_netilah, cold_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "3364a58eb20f2ac5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:d3778d28243790eb",
+      "head": "expected_condition(claim_yd_76_1_external_blood_drip_requires_netilah, netilah_depth_required)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "d3778d28243790eb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:feed3f490dd7c740",
+      "head": "expected_exception(claim_yd_76_1_external_blood_drip_requires_netilah, claim_yd_76_1_fire_draws_internal_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "feed3f490dd7c740",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:9f9995576870b046",
+      "head": "expected_conflict(claim_yd_76_1_fire_draws_internal_blood, claim_yd_76_1_external_blood_drip_requires_netilah, internal_blood_fire_draw_vs_external_blood_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "9f9995576870b046",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:875dd2f5cff6ac95",
+      "head": "missing_source_ref(Ref, Text)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "875dd2f5cff6ac95",
+      "support_relation_ids": ["expected_source_ref", "source_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:442b3cb10f723998",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "442b3cb10f723998",
+      "support_relation_ids": ["expected_claim", "source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:2a190e015acfd361",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "2a190e015acfd361",
+      "support_relation_ids": ["expected_support", "supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:92927ed34bba0a1c",
+      "head": "missing_condition(Claim, Condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "92927ed34bba0a1c",
+      "support_relation_ids": ["condition", "expected_condition"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:54e15d20b6854e7b",
+      "head": "missing_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "54e15d20b6854e7b",
+      "support_relation_ids": ["exception_to", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:8144187af3ccb8ed",
+      "head": "missing_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "8144187af3ccb8ed",
+      "support_relation_ids": ["conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_ref(Ref, Text)",
+      "query": "source_ref(Ref, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:source_claim(Claim, Ref, Summary)",
+      "query": "source_claim(Claim, Ref, Summary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:4:condition(Claim, Condition)",
+      "query": "condition(Claim, Condition)",
+      "answer_relation": "__xlog_query_4",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:5:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_5",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:6:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_6",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

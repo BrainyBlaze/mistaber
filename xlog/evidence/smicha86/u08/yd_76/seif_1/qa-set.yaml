@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s76_seif_1
+generated_at: '2026-05-30T05:33:06+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers roast meat no-salting, fire drawing internal blood, and external cold blood drip requiring netilah."
+    expected_output_rows: 5
+  - scenario: negative
+    purpose: "Confirms cooked meat, non-roast internal blood, non-roast external blood, and external blood without the cold-blood boundary do not trigger YD 76:1 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates internal blood handled by fire from external cold blood that requires netilah."
+    expected_output_rows: 4
+  - scenario: conflict
+    purpose: "Records external blood as the exception/conflict boundary to the internal-blood fire rationale."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exception, and conflict are queryable."
+    expected_output_rows: 23
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."
