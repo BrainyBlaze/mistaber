@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.
+
+item(case_unsalted_not_mixed).
+legal_category(case_unsalted_not_mixed, meat).
+legal_category(case_unsalted_not_mixed, three_full_days_unsalted).
+legal_category(case_unsalted_not_mixed, not_mixed_with_other_pieces).
+
+item(case_no_majority).
+legal_category(case_no_majority, meat).
+legal_category(case_no_majority, three_full_days_unsalted).
+legal_category(case_no_majority, mixed_with_other_pieces).
+legal_category(case_no_majority, no_permissible_majority).
+
+item(case_salted_piece_mixed).
+legal_category(case_salted_piece_mixed, meat).
+legal_category(case_salted_piece_mixed, salted_before_three_days).
+legal_category(case_salted_piece_mixed, mixed_with_other_pieces).
+legal_category(case_salted_piece_mixed, permissible_majority_present).
+
+item(case_cooked_without_salting_not_mixed).
+legal_category(case_cooked_without_salting_not_mixed, meat).
+legal_category(case_cooked_without_salting_not_mixed, cooked_without_salting).
+legal_category(case_cooked_without_salting_not_mixed, not_mixed_with_other_pieces).
+
+item(case_non_meat_mixed).
+legal_category(case_non_meat_mixed, vegetable).
+legal_category(case_non_meat_mixed, three_full_days_unsalted).
+legal_category(case_non_meat_mixed, mixed_with_other_pieces).
+legal_category(case_non_meat_mixed, permissible_majority_present).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

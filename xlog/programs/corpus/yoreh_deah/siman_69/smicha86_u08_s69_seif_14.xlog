@@ -1,0 +1,89 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_14, "Shulchan Arukh, Yoreh De'ah 69:14").
+
+source_claim(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, ref_yd_69_14, "Mechaber rules that a three-day unsalted meat piece mixed with other pieces is nullified in the majority.").
+source_claim(claim_yd_69_14_all_mixed_pieces_may_be_cooked, ref_yd_69_14, "Mechaber permits cooking all pieces after the three-day unsalted piece is nullified in the majority.").
+source_claim(claim_yd_69_14_honorable_piece_still_nullified, ref_yd_69_14, "Mechaber applies the nullification and cooking permission even when the forbidden piece was fit to be served honorably.").
+source_claim(claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, ref_yd_69_14, "Rema applies the same majority-nullification permission to a piece cooked without salting that later mixed with other pieces.").
+
+supports_claim(rule_yd_69_14_unsalted_three_day_piece_nullified_in_majority, claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority).
+supports_claim(rule_yd_69_14_all_mixed_pieces_may_be_cooked, claim_yd_69_14_all_mixed_pieces_may_be_cooked).
+supports_claim(rule_yd_69_14_honorable_piece_still_nullified, claim_yd_69_14_honorable_piece_still_nullified).
+supports_claim(rule_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority).
+holds_in(mechaber, mechaber, claim_yd_69_14_all_mixed_pieces_may_be_cooked).
+holds_in(mechaber, mechaber, claim_yd_69_14_honorable_piece_still_nullified).
+holds_in(rema, rema, claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule).
+
+condition(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, meat).
+condition(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, three_full_days_unsalted).
+condition(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, mixed_with_other_pieces).
+condition(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, permissible_majority_present).
+condition(claim_yd_69_14_all_mixed_pieces_may_be_cooked, meat).
+condition(claim_yd_69_14_all_mixed_pieces_may_be_cooked, three_full_days_unsalted).
+condition(claim_yd_69_14_all_mixed_pieces_may_be_cooked, mixed_with_other_pieces).
+condition(claim_yd_69_14_all_mixed_pieces_may_be_cooked, permissible_majority_present).
+condition(claim_yd_69_14_honorable_piece_still_nullified, meat).
+condition(claim_yd_69_14_honorable_piece_still_nullified, three_full_days_unsalted).
+condition(claim_yd_69_14_honorable_piece_still_nullified, mixed_with_other_pieces).
+condition(claim_yd_69_14_honorable_piece_still_nullified, permissible_majority_present).
+condition(claim_yd_69_14_honorable_piece_still_nullified, fit_to_be_served_honorably).
+condition(claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, meat).
+condition(claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, cooked_without_salting).
+condition(claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, mixed_after_cooking_with_other_pieces).
+condition(claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule, permissible_majority_present).
+
+exception_to(claim_yd_69_14_honorable_piece_still_nullified, claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority).
+conflict(claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority, claim_yd_69_14_honorable_piece_still_nullified, honorable_piece_majority_nullification_boundary).
+
+normative_outcome(mechaber, Case, three_day_unsalted_piece_nullified_in_majority, claim_yd_69_14_unsalted_three_day_piece_nullified_in_majority) :-
+  legal_category(Case, meat),
+  legal_category(Case, three_full_days_unsalted),
+  legal_category(Case, mixed_with_other_pieces),
+  legal_category(Case, permissible_majority_present).
+
+normative_outcome(mechaber, Case, all_mixed_pieces_may_be_cooked, claim_yd_69_14_all_mixed_pieces_may_be_cooked) :-
+  legal_category(Case, meat),
+  legal_category(Case, three_full_days_unsalted),
+  legal_category(Case, mixed_with_other_pieces),
+  legal_category(Case, permissible_majority_present).
+
+normative_outcome(mechaber, Case, honorable_piece_still_nullified, claim_yd_69_14_honorable_piece_still_nullified) :-
+  legal_category(Case, meat),
+  legal_category(Case, three_full_days_unsalted),
+  legal_category(Case, mixed_with_other_pieces),
+  legal_category(Case, permissible_majority_present),
+  legal_category(Case, fit_to_be_served_honorably).
+
+normative_outcome(rema, Case, cooked_unsalted_piece_mixed_same_rule_permitted, claim_yd_69_14_rema_cooked_unsalted_piece_mixed_same_rule) :-
+  legal_category(Case, meat),
+  legal_category(Case, cooked_without_salting),
+  legal_category(Case, mixed_after_cooking_with_other_pieces),
+  legal_category(Case, permissible_majority_present).

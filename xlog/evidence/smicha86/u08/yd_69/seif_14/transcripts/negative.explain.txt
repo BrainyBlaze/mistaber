@@ -1,0 +1,277 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_14/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 28,
+    "cache_hits": 0,
+    "cache_misses": 28
+  },
+  "ast": {
+    "rules": 24,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:0db7451a6f8f84be",
+      "head": "item(case_unsalted_not_mixed)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "0db7451a6f8f84be",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:7f6b48a6e1a7cff4",
+      "head": "legal_category(case_unsalted_not_mixed, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "7f6b48a6e1a7cff4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:0ffdcee56d6da10a",
+      "head": "legal_category(case_unsalted_not_mixed, three_full_days_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "0ffdcee56d6da10a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:534a787898c37d00",
+      "head": "legal_category(case_unsalted_not_mixed, not_mixed_with_other_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "534a787898c37d00",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:a6e76cb0ed8f7d29",
+      "head": "item(case_no_majority)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "a6e76cb0ed8f7d29",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:36f7ef0aa9d85dcd",
+      "head": "legal_category(case_no_majority, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "36f7ef0aa9d85dcd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:d33c8043e2f95a23",
+      "head": "legal_category(case_no_majority, three_full_days_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "d33c8043e2f95a23",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:6ccecbf7b6e9afcd",
+      "head": "legal_category(case_no_majority, mixed_with_other_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "6ccecbf7b6e9afcd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:dba04bae6cbeb617",
+      "head": "legal_category(case_no_majority, no_permissible_majority)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "dba04bae6cbeb617",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:47a628c2f28904ca",
+      "head": "item(case_salted_piece_mixed)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "47a628c2f28904ca",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:3e7c717865468528",
+      "head": "legal_category(case_salted_piece_mixed, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "3e7c717865468528",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:97d829b591b73ec1",
+      "head": "legal_category(case_salted_piece_mixed, salted_before_three_days)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "97d829b591b73ec1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:0983f43955c82226",
+      "head": "legal_category(case_salted_piece_mixed, mixed_with_other_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0983f43955c82226",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:7125d157ca3ff38c",
+      "head": "legal_category(case_salted_piece_mixed, permissible_majority_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "7125d157ca3ff38c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:6f32d3ef8f0cf9b7",
+      "head": "item(case_cooked_without_salting_not_mixed)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "6f32d3ef8f0cf9b7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c97b799739a092ed",
+      "head": "legal_category(case_cooked_without_salting_not_mixed, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c97b799739a092ed",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:348b9bf9018a4b43",
+      "head": "legal_category(case_cooked_without_salting_not_mixed, cooked_without_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "348b9bf9018a4b43",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:53b39d8c8a19de4f",
+      "head": "legal_category(case_cooked_without_salting_not_mixed, not_mixed_with_other_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "53b39d8c8a19de4f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:f4d61da31c520f37",
+      "head": "item(case_non_meat_mixed)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "f4d61da31c520f37",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:b501d868369edfb3",
+      "head": "legal_category(case_non_meat_mixed, vegetable)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "b501d868369edfb3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:47473bb0d0867b77",
+      "head": "legal_category(case_non_meat_mixed, three_full_days_unsalted)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "47473bb0d0867b77",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:8ed53c33581ddf49",
+      "head": "legal_category(case_non_meat_mixed, mixed_with_other_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "8ed53c33581ddf49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:b27b1a0943a21fe9",
+      "head": "legal_category(case_non_meat_mixed, permissible_majority_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "b27b1a0943a21fe9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:704dd3dfe62b6945",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "704dd3dfe62b6945",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

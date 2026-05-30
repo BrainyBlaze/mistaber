@@ -1,0 +1,40 @@
+slice_id: smicha86_u08_s69_seif_14
+generated_at: '2026-05-30T01:09:46+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:14"
+cases:
+  - scenario: positive
+    expected_rows: 6
+    covers:
+      - three-day unsalted piece mixed with a permissible majority is nullified
+      - all mixed pieces may be cooked
+      - fit-to-honor status does not block the nullification rule
+      - Rema's cooked-without-salting mixed-afterward case receives the same permission
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - unmixed three-day unsalted meat is not covered by this slice
+      - mixed meat without a permissible majority is not covered
+      - salted meat is outside this three-day-unsalted mixture rule
+      - cooked-without-salting meat not mixed afterward is outside Rema's gloss
+      - non-meat cases do not trigger this slice
+  - scenario: boundary
+    expected_rows: 5
+    covers:
+      - majority present versus majority absent
+      - fit-to-honor piece remains within the majority-nullification permission
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - honorable-piece clause as a review-visible boundary
+      - exception link for the honorable-piece claim
+  - scenario: provenance
+    expected_rows: 35
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - conditions
+      - exception and conflict boundary
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."
