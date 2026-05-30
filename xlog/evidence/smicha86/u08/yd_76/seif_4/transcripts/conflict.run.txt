@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------+
+| c0                                                                | c1                                                         | c2                                            |
++-------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------+
+| claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden | claim_yd_76_4_custom_permits_all_knife_skewer_cases        | strict_knife_forbidden_vs_custom_permission   |
+| claim_yd_76_4_custom_permits_all_knife_skewer_cases               | claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted | custom_permission_vs_rema_lechatchila_caution |
+| claim_yd_76_4_unsalted_roast_skewer_forbidden                     | claim_yd_76_4_custom_permits_all_knife_skewer_cases        | strict_skewer_forbidden_vs_custom_permission  |
+| claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden      | claim_yd_76_4_custom_permits_all_knife_skewer_cases        | reabsorption_forbidden_vs_custom_permission   |
++-------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":1210,"strata":[{"stratum":0,"rules":67,"recursive":false,"iterations":1,"duration_ms":1153,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":13,"duration_ms":0},{"op":"scan","calls":80,"duration_ms":6},{"op":"union","calls":67,"duration_ms":1144},{"op":"filter","calls":19,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":57,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":55},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 48 interned (3201 bytes)

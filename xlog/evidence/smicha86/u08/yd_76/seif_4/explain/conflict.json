@@ -1,0 +1,118 @@
+{
+  "parse": {
+    "statements": 15,
+    "cache_hits": 0,
+    "cache_misses": 15
+  },
+  "ast": {
+    "rules": 7,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 8
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:0123a55baea84fe8",
+      "head": "expected_conflict(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_knife_forbidden_vs_custom_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "0123a55baea84fe8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:7d31cf34d7dfb0d2",
+      "head": "expected_conflict(claim_yd_76_4_unsalted_roast_skewer_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_skewer_forbidden_vs_custom_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "7d31cf34d7dfb0d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:fda144ded81f90b4",
+      "head": "expected_conflict(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, reabsorption_forbidden_vs_custom_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "fda144ded81f90b4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:b013aa21452d6cde",
+      "head": "expected_conflict(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, custom_permission_vs_rema_lechatchila_caution)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "b013aa21452d6cde",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:16c70f330a8ffdb5",
+      "head": "actual_conflict(Left, Right, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "16c70f330a8ffdb5",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:58816da98009a77e",
+      "head": "missing_expected(Left, Right, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "58816da98009a77e",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:d0edf393c8040591",
+      "head": "unexpected_conflict(Left, Right, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "d0edf393c8040591",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:conflict(Left, Right, Reason)",
+      "query": "conflict(Left, Right, Reason)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

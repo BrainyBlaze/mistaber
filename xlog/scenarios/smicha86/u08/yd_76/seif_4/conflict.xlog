@@ -1,0 +1,27 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_knife_forbidden_vs_custom_permission).
+expected_conflict(claim_yd_76_4_unsalted_roast_skewer_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_skewer_forbidden_vs_custom_permission).
+expected_conflict(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, reabsorption_forbidden_vs_custom_permission).
+expected_conflict(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, custom_permission_vs_rema_lechatchila_caution).
+
+actual_conflict(Left, Right, Reason) :-
+  conflict(Left, Right, Reason).
+
+missing_expected(Left, Right, Reason) :-
+  expected_conflict(Left, Right, Reason),
+  not actual_conflict(Left, Right, Reason).
+
+unexpected_conflict(Left, Right, Reason) :-
+  actual_conflict(Left, Right, Reason),
+  not expected_conflict(Left, Right, Reason).
+
+:- missing_expected(Left, Right, Reason).
+:- unexpected_conflict(Left, Right, Reason).
+
+?- conflict(Left, Right, Reason).

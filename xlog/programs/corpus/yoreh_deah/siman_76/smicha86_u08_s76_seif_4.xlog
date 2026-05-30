@@ -1,0 +1,115 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_4, "Shulchan Arukh, Yoreh De'ah 76:4").
+
+source_claim(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, ref_yd_76_4, "One view forbids cutting unsalted roasted meat near the fire with a knife while it is not fully roasted, because blood is absorbed into the knife.").
+source_claim(claim_yd_76_4_unsalted_roast_skewer_forbidden, ref_yd_76_4, "Another view forbids the skewer on which unsalted meat was roasted.").
+source_claim(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, ref_yd_76_4, "A further ruling forbids leaving the roast on the skewer after it is removed from the fire and after the meat stops exuding, lest the hot meat reabsorb from it.").
+source_claim(claim_yd_76_4_custom_permits_all_knife_skewer_cases, ref_yd_76_4, "Some permit all of these knife, skewer, and post-fire cases, and the custom is to permit.").
+source_claim(claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, ref_yd_76_4, "Rema records that the practice is to be careful initially, but to permit post facto.").
+
+supports_claim(rule_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden).
+supports_claim(rule_yd_76_4_unsalted_roast_skewer_forbidden, claim_yd_76_4_unsalted_roast_skewer_forbidden).
+supports_claim(rule_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden).
+supports_claim(rule_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_custom_permits_all_knife_skewer_cases).
+supports_claim(rule_yd_76_4_rema_lechatchila_caution_required, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted).
+supports_claim(rule_yd_76_4_rema_bedieved_permitted, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted).
+
+authority(strict_knife_view).
+authority(strict_skewer_view).
+authority(strict_reabsorption_view).
+authority(permissive_custom).
+authority(rema).
+world(strict_knife_view).
+world(strict_skewer_view).
+world(strict_reabsorption_view).
+world(permissive_custom).
+world(rema).
+
+holds_in(strict_knife_view, strict_knife_view, claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden).
+holds_in(strict_skewer_view, strict_skewer_view, claim_yd_76_4_unsalted_roast_skewer_forbidden).
+holds_in(strict_reabsorption_view, strict_reabsorption_view, claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden).
+holds_in(permissive_custom, permissive_custom, claim_yd_76_4_custom_permits_all_knife_skewer_cases).
+holds_in(rema, rema, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted).
+
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, unsalted_meat).
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, roast_meat).
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, near_fire).
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, not_fully_roasted).
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, knife_cutting).
+condition(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, blood_absorbed_in_knife).
+condition(claim_yd_76_4_unsalted_roast_skewer_forbidden, unsalted_meat).
+condition(claim_yd_76_4_unsalted_roast_skewer_forbidden, roast_meat).
+condition(claim_yd_76_4_unsalted_roast_skewer_forbidden, skewer).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, roast_meat).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, skewer).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, removed_from_fire).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, stopped_exuding_blood).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, hot_meat).
+condition(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, reabsorption_concern).
+condition(claim_yd_76_4_custom_permits_all_knife_skewer_cases, knife_skewer_reabsorption_cases).
+condition(claim_yd_76_4_custom_permits_all_knife_skewer_cases, custom_permissive).
+condition(claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, knife_skewer_reabsorption_cases).
+condition(claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, lechatchila).
+condition(claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, bedieved).
+
+exception_to(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden).
+exception_to(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_unsalted_roast_skewer_forbidden).
+exception_to(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden).
+exception_to(claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, claim_yd_76_4_custom_permits_all_knife_skewer_cases).
+
+conflict(claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_knife_forbidden_vs_custom_permission).
+conflict(claim_yd_76_4_unsalted_roast_skewer_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, strict_skewer_forbidden_vs_custom_permission).
+conflict(claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, claim_yd_76_4_custom_permits_all_knife_skewer_cases, reabsorption_forbidden_vs_custom_permission).
+conflict(claim_yd_76_4_custom_permits_all_knife_skewer_cases, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, custom_permission_vs_rema_lechatchila_caution).
+
+normative_outcome(strict_knife_view, Case, knife_cutting_unsalted_underroasted_roast_forbidden, claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, near_fire),
+  legal_category(Case, not_fully_roasted),
+  legal_category(Case, knife_cutting).
+
+normative_outcome(strict_skewer_view, Case, unsalted_roast_skewer_forbidden, claim_yd_76_4_unsalted_roast_skewer_forbidden) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, skewer).
+
+normative_outcome(strict_reabsorption_view, Case, post_fire_skewer_delay_after_exuding_forbidden, claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden) :-
+  legal_category(Case, roast_meat),
+  legal_category(Case, skewer),
+  legal_category(Case, removed_from_fire),
+  legal_category(Case, stopped_exuding_blood),
+  legal_category(Case, hot_meat).
+
+normative_outcome(permissive_custom, Case, custom_permits_all_knife_skewer_cases, claim_yd_76_4_custom_permits_all_knife_skewer_cases) :-
+  legal_category(Case, knife_skewer_reabsorption_cases),
+  legal_category(Case, custom_permissive).
+
+normative_outcome(rema, Case, lechatchila_caution_required, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted) :-
+  legal_category(Case, knife_skewer_reabsorption_cases),
+  legal_category(Case, lechatchila).
+
+normative_outcome(rema, Case, bedieved_permitted, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted) :-
+  legal_category(Case, knife_skewer_reabsorption_cases),
+  legal_category(Case, bedieved).

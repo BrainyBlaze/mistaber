@@ -1,0 +1,116 @@
+slice_id: smicha86_u08_s76_seif_4
+generated_at: '2026-05-30T22:31:52Z'
+catalog_version: 1
+drift_policy_version: 1
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent Sefaria source reference, normalized claims, and claim-to-rule support."
+    selected_canonical: [source_ref, source_claim, supports_claim]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    top_k_predicates:
+      - {name: source_ref, arity: 2, score: 1.0, reason: "Catalog provenance ref predicate."}
+      - {name: source_claim, arity: 3, score: 1.0, reason: "Catalog source claim predicate."}
+      - {name: supports_claim, arity: 2, score: 1.0, reason: "Catalog rule support predicate."}
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_76/seif_3/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent YD 76 source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent strict views, permissive custom, and Rema's practice split as authority-scoped worlds."
+    selected_canonical: [authority, world, holds_in]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.xlog
+    top_k_predicates:
+      - {name: authority, arity: 1, score: 1.0, reason: "Catalog authority predicate."}
+      - {name: world, arity: 1, score: 1.0, reason: "Catalog reasoning-world predicate."}
+      - {name: holds_in, arity: 3, score: 1.0, reason: "Catalog authority-world claim acceptance predicate."}
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_76/seif_3/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent YD 76 authority/world pattern."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: roasting_equipment_outcomes
+    intent: "Represent knife cutting, skewer status, post-fire reabsorption, permissive custom, and lechatchila/bedieved practice outcomes."
+    selected_canonical: [item, legal_category, condition, normative_outcome]
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    top_k_predicates:
+      - {name: normative_outcome, arity: 4, score: 0.96, reason: "Catalog predicate for source-supported legal conclusions."}
+      - {name: legal_category, arity: 2, score: 0.95, reason: "Catalog predicate for scenario condition atoms."}
+      - {name: condition, arity: 2, score: 0.94, reason: "Catalog predicate for source-claim condition inventory."}
+    top_k_atoms:
+      - atom: "legal_category(Case, absorbed_blood)"
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.90
+        reason: "Existing absorbed-blood condition vocabulary."
+      - atom: "legal_category(Case, bedieved)"
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+        score: 0.89
+        reason: "Existing post-facto practice boundary vocabulary."
+      - atom: "legal_category(Case, roast_meat)"
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.xlog
+        score: 0.88
+        reason: "Adjacent roasting condition vocabulary."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_76/seif_3/explain/positive.json
+        score: 0.92
+        reason: "Adjacent outcome graph using legal_category conditions."
+    rejected_aliases:
+      - {alias: forbidden, reason: "Prohibition is represented as a normative_outcome/4 outcome symbol."}
+      - {alias: permitted, reason: "Permission is represented as a normative_outcome/4 outcome symbol."}
+      - {alias: cautious_practice, reason: "Practice level is represented as lechatchila/bedieved category atoms plus outcome symbols."}
+      - {alias: equipment_absorption, reason: "Knife and skewer cases reuse legal_category/2 condition atoms rather than new public predicates."}
+    review_required: false
+  - intent_id: strict_vs_permissive_boundaries
+    intent: "Represent source-visible tension between strict equipment views, permissive custom, and Rema's lechatchila/bedieved practice boundary."
+    selected_canonical: [exception_to, conflict]
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.16
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    top_k_predicates:
+      - {name: exception_to, arity: 2, score: 0.93, reason: "Catalog predicate for source-visible boundaries."}
+      - {name: conflict, arity: 3, score: 0.92, reason: "Catalog predicate for review-visible source-claim tension."}
+    top_k_subgraphs:
+      - root_predicate: conflict
+        evidence_file: xlog/evidence/smicha86/u08/yd_76/seif_3/explain/conflict.json
+        score: 0.90
+        reason: "Adjacent YD 76 boundary conflict graph."
+    rejected_aliases: []
+    review_required: false
+new_public_predicates: []
+review_required: false
+review_notes: []
+gate:
+  public_predicate_grounding_coverage: "12/12"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.
+
+private pred provenance_record(symbol, symbol, symbol, symbol).
+private pred expected_provenance(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_provenance(symbol, symbol, symbol, symbol).
+
+provenance_record(Ref, Claim, Rule, World) :-
+  source_ref(Ref, SourceLabel),
+  source_claim(Claim, Ref, ClaimText),
+  supports_claim(Rule, Claim),
+  holds_in(World, Authority, Claim).
+
+expected_provenance(ref_yd_76_4, claim_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, rule_yd_76_4_knife_cutting_unsalted_underroasted_roast_forbidden, strict_knife_view).
+expected_provenance(ref_yd_76_4, claim_yd_76_4_unsalted_roast_skewer_forbidden, rule_yd_76_4_unsalted_roast_skewer_forbidden, strict_skewer_view).
+expected_provenance(ref_yd_76_4, claim_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, rule_yd_76_4_post_fire_skewer_delay_after_exuding_forbidden, strict_reabsorption_view).
+expected_provenance(ref_yd_76_4, claim_yd_76_4_custom_permits_all_knife_skewer_cases, rule_yd_76_4_custom_permits_all_knife_skewer_cases, permissive_custom).
+expected_provenance(ref_yd_76_4, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, rule_yd_76_4_rema_lechatchila_caution_required, rema).
+expected_provenance(ref_yd_76_4, claim_yd_76_4_rema_zechirut_lechatchila_bedieved_permitted, rule_yd_76_4_rema_bedieved_permitted, rema).
+
+missing_expected(Ref, Claim, Rule, World) :-
+  expected_provenance(Ref, Claim, Rule, World),
+  not provenance_record(Ref, Claim, Rule, World).
+
+unexpected_provenance(Ref, Claim, Rule, World) :-
+  provenance_record(Ref, Claim, Rule, World),
+  not expected_provenance(Ref, Claim, Rule, World).
+
+:- missing_expected(Ref, Claim, Rule, World).
+:- unexpected_provenance(Ref, Claim, Rule, World).
+
+?- provenance_record(Ref, Claim, Rule, World).
