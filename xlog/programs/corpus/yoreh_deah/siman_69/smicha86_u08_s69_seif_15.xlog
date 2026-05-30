@@ -1,0 +1,75 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_15, "Shulchan Arukh, Yoreh De'ah 69:15").
+
+source_claim(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, ref_yd_69_15, "Mechaber records the view that blood-soiled meat soaked in water for twenty-four hours is restricted to roasting when no sixty-to-one water exception applies.").
+source_claim(claim_yd_69_15_sixty_water_allows_cooking, ref_yd_69_15, "Mechaber records that water containing sixty against the meat is an exception that allows the cooked-water path.").
+source_claim(claim_yd_69_15_rema_custom_forbids_even_roasting, ref_yd_69_15, "Rema records the custom to forbid even roasting for the blood-soiled meat soaked a full day when the sixty-water exception is absent.").
+
+supports_claim(rule_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting).
+supports_claim(rule_yd_69_15_sixty_water_allows_cooking, claim_yd_69_15_sixty_water_allows_cooking).
+supports_claim(rule_yd_69_15_rema_custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roasting).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting).
+holds_in(mechaber, mechaber, claim_yd_69_15_sixty_water_allows_cooking).
+holds_in(rema, rema, claim_yd_69_15_rema_custom_forbids_even_roasting).
+
+condition(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, meat).
+condition(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, blood_soiled).
+condition(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, soaked_in_water_twenty_four_hours).
+condition(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, without_water_sixty_against_meat).
+condition(claim_yd_69_15_sixty_water_allows_cooking, meat).
+condition(claim_yd_69_15_sixty_water_allows_cooking, blood_soiled).
+condition(claim_yd_69_15_sixty_water_allows_cooking, soaked_in_water_twenty_four_hours).
+condition(claim_yd_69_15_sixty_water_allows_cooking, water_sixty_against_meat).
+condition(claim_yd_69_15_rema_custom_forbids_even_roasting, meat).
+condition(claim_yd_69_15_rema_custom_forbids_even_roasting, blood_soiled).
+condition(claim_yd_69_15_rema_custom_forbids_even_roasting, soaked_in_water_twenty_four_hours).
+condition(claim_yd_69_15_rema_custom_forbids_even_roasting, without_water_sixty_against_meat).
+
+exception_to(claim_yd_69_15_sixty_water_allows_cooking, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting).
+exception_to(claim_yd_69_15_rema_custom_forbids_even_roasting, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting).
+conflict(claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting, claim_yd_69_15_rema_custom_forbids_even_roasting, custom_vs_roasting_only_boundary).
+
+normative_outcome(mechaber, Case, bloody_meat_soaked_day_restricted_to_roasting, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting) :-
+  legal_category(Case, meat),
+  legal_category(Case, blood_soiled),
+  legal_category(Case, soaked_in_water_twenty_four_hours),
+  legal_category(Case, without_water_sixty_against_meat).
+
+normative_outcome(mechaber, Case, sixty_water_allows_cooking, claim_yd_69_15_sixty_water_allows_cooking) :-
+  legal_category(Case, meat),
+  legal_category(Case, blood_soiled),
+  legal_category(Case, soaked_in_water_twenty_four_hours),
+  legal_category(Case, water_sixty_against_meat).
+
+normative_outcome(rema, Case, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roasting) :-
+  legal_category(Case, meat),
+  legal_category(Case, blood_soiled),
+  legal_category(Case, soaked_in_water_twenty_four_hours),
+  legal_category(Case, without_water_sixty_against_meat).

@@ -1,0 +1,39 @@
+slice_id: smicha86_u08_s69_seif_15
+generated_at: '2026-05-30T01:24:28+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:15"
+cases:
+  - scenario: positive
+    expected_rows: 3
+    covers:
+      - blood-soiled meat soaked in water for twenty-four hours without sixty is restricted to roasting in the Mechaber world
+      - the same no-sixty case receives the Rema custom forbidding even roasting
+      - water containing sixty against the meat routes to the cooking-allowed exception
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - clean meat soaked for a day is not covered by this slice
+      - blood-soiled meat soaked for less than twenty-four hours is not covered
+      - non-meat cases do not trigger this meat-specific slice
+      - missing soaking duration or missing blood-soil status does not trigger an outcome
+  - scenario: boundary
+    expected_rows: 3
+    covers:
+      - no-sixty path versus sixty-water path
+      - twenty-four-hour soak versus less-than-day soak
+      - Rema custom is scoped to the no-sixty path
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - sixty-water exception to the roasting-only restriction
+      - Rema custom as a stricter boundary against the roasting-only route
+  - scenario: provenance
+    expected_rows: 27
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - conditions
+      - exception and conflict boundary
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

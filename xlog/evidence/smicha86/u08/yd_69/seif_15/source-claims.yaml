@@ -1,0 +1,31 @@
+slice_id: smicha86_u08_s69_seif_15
+generated_at: '2026-05-30T01:25:00+00:00'
+source_refs:
+  - ref_id: ref_yd_69_15
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:15"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_15/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_15/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting
+    source_ref: ref_yd_69_15
+    source_span: "Meat soiled with blood that soaked in water for a full day: some forbid eating it except roasted."
+    summary: "Mechaber records the view that blood-soiled meat soaked in water for twenty-four hours is restricted to roasting when no sixty-to-one water exception applies."
+    role: bloody_meat_soaked_day_restricted_to_roasting
+    needs_domain_escalation: false
+  - id: claim_yd_69_15_sixty_water_allows_cooking
+    source_ref: ref_yd_69_15
+    source_span: "Unless the water has sixty against it."
+    summary: "Mechaber records that water containing sixty against the meat is an exception that allows the cooked-water path."
+    role: sixty_water_exception_allows_cooking
+    needs_domain_escalation: false
+  - id: claim_yd_69_15_rema_custom_forbids_even_roasting
+    source_ref: ref_yd_69_15
+    source_span: "Rema: some forbid it even for roasting, and this is the custom."
+    summary: "Rema records the custom to forbid even roasting for the blood-soiled meat soaked a full day when the sixty-water exception is absent."
+    role: custom_forbids_even_roasting
+    needs_domain_escalation: false
+domain_notes:
+  - "The source's twenty-four-hour soaking condition is modeled as soaked_in_water_twenty_four_hours."
+  - "The sixty-water phrase is modeled as a separate exception claim using water_sixty_against_meat."
+  - "The Rema custom is scoped to the no-sixty-water path because the gloss rejects the roasting route rather than the explicit sixty-water exception."

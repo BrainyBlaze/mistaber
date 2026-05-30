@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.
+
+item(case_clean_meat_soaked_day).
+legal_category(case_clean_meat_soaked_day, meat).
+legal_category(case_clean_meat_soaked_day, clean_of_surface_blood).
+legal_category(case_clean_meat_soaked_day, soaked_in_water_twenty_four_hours).
+legal_category(case_clean_meat_soaked_day, without_water_sixty_against_meat).
+
+item(case_bloody_meat_less_than_day).
+legal_category(case_bloody_meat_less_than_day, meat).
+legal_category(case_bloody_meat_less_than_day, blood_soiled).
+legal_category(case_bloody_meat_less_than_day, soaked_less_than_twenty_four_hours).
+legal_category(case_bloody_meat_less_than_day, without_water_sixty_against_meat).
+
+item(case_non_meat_soaked_day).
+legal_category(case_non_meat_soaked_day, vegetable).
+legal_category(case_non_meat_soaked_day, blood_soiled).
+legal_category(case_non_meat_soaked_day, soaked_in_water_twenty_four_hours).
+legal_category(case_non_meat_soaked_day, without_water_sixty_against_meat).
+
+item(case_bloody_meat_no_soaking_time).
+legal_category(case_bloody_meat_no_soaking_time, meat).
+legal_category(case_bloody_meat_no_soaking_time, blood_soiled).
+legal_category(case_bloody_meat_no_soaking_time, soaking_duration_unproven).
+legal_category(case_bloody_meat_no_soaking_time, without_water_sixty_against_meat).
+
+item(case_plain_soaked_meat_no_blood_status).
+legal_category(case_plain_soaked_meat_no_blood_status, meat).
+legal_category(case_plain_soaked_meat_no_blood_status, soaked_in_water_twenty_four_hours).
+legal_category(case_plain_soaked_meat_no_blood_status, without_water_sixty_against_meat).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

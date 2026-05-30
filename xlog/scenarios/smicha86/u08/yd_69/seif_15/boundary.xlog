@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.
+
+item(case_no_sixty_boundary).
+legal_category(case_no_sixty_boundary, meat).
+legal_category(case_no_sixty_boundary, blood_soiled).
+legal_category(case_no_sixty_boundary, soaked_in_water_twenty_four_hours).
+legal_category(case_no_sixty_boundary, without_water_sixty_against_meat).
+
+item(case_sixty_boundary).
+legal_category(case_sixty_boundary, meat).
+legal_category(case_sixty_boundary, blood_soiled).
+legal_category(case_sixty_boundary, soaked_in_water_twenty_four_hours).
+legal_category(case_sixty_boundary, water_sixty_against_meat).
+
+item(case_less_than_day_boundary).
+legal_category(case_less_than_day_boundary, meat).
+legal_category(case_less_than_day_boundary, blood_soiled).
+legal_category(case_less_than_day_boundary, soaked_less_than_twenty_four_hours).
+legal_category(case_less_than_day_boundary, without_water_sixty_against_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_no_sixty_boundary, bloody_meat_soaked_day_restricted_to_roasting, claim_yd_69_15_bloody_meat_soaked_day_restricted_to_roasting).
+expected_normative(rema, case_no_sixty_boundary, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roasting).
+expected_normative(mechaber, case_sixty_boundary, sixty_water_allows_cooking, claim_yd_69_15_sixty_water_allows_cooking).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
