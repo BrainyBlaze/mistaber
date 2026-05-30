@@ -1,0 +1,71 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+item(case_mechaber_salt_below_meat).
+legal_category(case_mechaber_salt_below_meat, liver).
+legal_category(case_mechaber_salt_below_meat, meat).
+legal_category(case_mechaber_salt_below_meat, salting_liver_with_meat).
+legal_category(case_mechaber_salt_below_meat, liver_below_meat).
+legal_category(case_mechaber_salt_below_meat, lchatchila).
+
+item(case_rema_no_salt_custom).
+legal_category(case_rema_no_salt_custom, liver).
+legal_category(case_rema_no_salt_custom, no_salt_custom).
+legal_category(case_rema_no_salt_custom, even_alone).
+
+item(case_light_salt_on_spit).
+legal_category(case_light_salt_on_spit, liver).
+legal_category(case_light_salt_on_spit, light_salting).
+legal_category(case_light_salt_on_spit, on_spit_or_fire).
+legal_category(case_light_salt_on_spit, roasting).
+
+item(case_bedieved_salted_above_meat).
+legal_category(case_bedieved_salted_above_meat, liver).
+legal_category(case_bedieved_salted_above_meat, salted_liver).
+legal_category(case_bedieved_salted_above_meat, salted_with_meat).
+legal_category(case_bedieved_salted_above_meat, liver_above_meat).
+legal_category(case_bedieved_salted_above_meat, bedieved).
+
+item(case_liver_attached_to_poultry).
+legal_category(case_liver_attached_to_poultry, liver_attached_to_poultry).
+legal_category(case_liver_attached_to_poultry, peel_around_liver).
+legal_category(case_liver_attached_to_poultry, stringency).
+
+item(case_post_roast_wash).
+legal_category(case_post_roast_wash, liver).
+legal_category(case_post_roast_wash, roasted).
+legal_category(case_post_roast_wash, post_roast_wash).
+legal_category(case_post_roast_wash, attached_blood).
+
+item(case_no_wash_bedieved).
+legal_category(case_no_wash_bedieved, liver).
+legal_category(case_no_wash_bedieved, no_post_roast_wash).
+legal_category(case_no_wash_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_salt_below_meat, liver_salted_below_meat_lchatchila, claim_yd_73_5_lchatchila_salt_liver_below_meat).
+expected_normative(rema, case_rema_no_salt_custom, custom_not_to_salt_liver, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_normative(rema, case_light_salt_on_spit, light_salt_while_roasting_allowed, claim_yd_73_5_light_salt_while_roasting).
+expected_normative(rema, case_bedieved_salted_above_meat, salted_liver_bedieved_permitted, claim_yd_73_5_bedieved_salted_liver_permitted).
+expected_normative(yesh_omrim, case_liver_attached_to_poultry, peel_around_attached_liver_stringency, claim_yd_73_5_attached_poultry_peel_stringency).
+expected_normative(rema, case_post_roast_wash, wash_liver_after_roasting_custom, claim_yd_73_5_wash_after_roasting_custom).
+expected_normative(rema, case_no_wash_bedieved, no_post_roast_wash_bedieved_permitted, claim_yd_73_5_no_wash_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

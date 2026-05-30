@@ -1,0 +1,99 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_source_ref(ref_yd_73_5, "Shulchan Arukh, Yoreh De'ah 73:5").
+
+expected_claim(claim_yd_73_5_lchatchila_salt_liver_below_meat).
+expected_claim(claim_yd_73_5_rema_custom_no_salt_liver).
+expected_claim(claim_yd_73_5_light_salt_while_roasting).
+expected_claim(claim_yd_73_5_bedieved_salted_liver_permitted).
+expected_claim(claim_yd_73_5_attached_poultry_peel_stringency).
+expected_claim(claim_yd_73_5_wash_after_roasting_custom).
+expected_claim(claim_yd_73_5_no_wash_bedieved_permitted).
+
+expected_support(rule_yd_73_5_lchatchila_salt_liver_below_meat, claim_yd_73_5_lchatchila_salt_liver_below_meat).
+expected_support(rule_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_support(rule_yd_73_5_light_salt_while_roasting, claim_yd_73_5_light_salt_while_roasting).
+expected_support(rule_yd_73_5_bedieved_salted_liver_permitted, claim_yd_73_5_bedieved_salted_liver_permitted).
+expected_support(rule_yd_73_5_attached_poultry_peel_stringency, claim_yd_73_5_attached_poultry_peel_stringency).
+expected_support(rule_yd_73_5_wash_after_roasting_custom, claim_yd_73_5_wash_after_roasting_custom).
+expected_support(rule_yd_73_5_no_wash_bedieved_permitted, claim_yd_73_5_no_wash_bedieved_permitted).
+
+expected_condition(claim_yd_73_5_lchatchila_salt_liver_below_meat, liver_below_meat).
+expected_condition(claim_yd_73_5_lchatchila_salt_liver_below_meat, lchatchila).
+expected_condition(claim_yd_73_5_rema_custom_no_salt_liver, no_salt_custom).
+expected_condition(claim_yd_73_5_rema_custom_no_salt_liver, even_alone).
+expected_condition(claim_yd_73_5_light_salt_while_roasting, light_salting).
+expected_condition(claim_yd_73_5_light_salt_while_roasting, on_spit_or_fire).
+expected_condition(claim_yd_73_5_light_salt_while_roasting, roasting).
+expected_condition(claim_yd_73_5_bedieved_salted_liver_permitted, salted_liver).
+expected_condition(claim_yd_73_5_bedieved_salted_liver_permitted, salted_alone_or_with_meat).
+expected_condition(claim_yd_73_5_bedieved_salted_liver_permitted, liver_above_meat).
+expected_condition(claim_yd_73_5_bedieved_salted_liver_permitted, bedieved).
+expected_condition(claim_yd_73_5_attached_poultry_peel_stringency, liver_attached_to_poultry).
+expected_condition(claim_yd_73_5_attached_poultry_peel_stringency, stringency).
+expected_condition(claim_yd_73_5_wash_after_roasting_custom, post_roast_wash).
+expected_condition(claim_yd_73_5_wash_after_roasting_custom, attached_blood).
+expected_condition(claim_yd_73_5_no_wash_bedieved_permitted, no_post_roast_wash).
+expected_condition(claim_yd_73_5_no_wash_bedieved_permitted, bedieved).
+
+expected_exception(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_lchatchila_salt_liver_below_meat).
+expected_exception(claim_yd_73_5_light_salt_while_roasting, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_exception(claim_yd_73_5_bedieved_salted_liver_permitted, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_exception(claim_yd_73_5_no_wash_bedieved_permitted, claim_yd_73_5_wash_after_roasting_custom).
+
+expected_conflict(claim_yd_73_5_lchatchila_salt_liver_below_meat, claim_yd_73_5_rema_custom_no_salt_liver, mechaber_salt_below_vs_rema_no_salt_custom).
+expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_light_salt_while_roasting, no_salt_custom_vs_light_salting_roast_allowance).
+expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_bedieved_salted_liver_permitted, no_salt_custom_vs_bedieved_salted_permission).
+expected_conflict(claim_yd_73_5_wash_after_roasting_custom, claim_yd_73_5_no_wash_bedieved_permitted, post_roast_wash_custom_vs_bedieved_no_wash_permission).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_73_5, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

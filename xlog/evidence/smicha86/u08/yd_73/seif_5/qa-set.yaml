@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_5
+generated_at: '2026-05-30T05:08:17+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers Mechaber liver-below-meat salting, Rema no-salting custom, light salting while roasting, bedieved salted-liver permission, attached-poultry stringency, post-roast washing custom, and no-wash bedieved permission."
+    expected_output_rows: 7
+  - scenario: negative
+    purpose: "Confirms missing placement, missing even-alone custom scope, non-bedieved salting, and non-bedieved no-wash cases do not trigger YD 73:5 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates light salting while roasting, salted-liver bedieved permission, and no-wash bedieved permission from the surrounding customs."
+    expected_output_rows: 3
+  - scenario: conflict
+    purpose: "Records Mechaber salting placement versus Rema no-salting custom, Rema light-salting and bedieved exceptions, and post-roast washing versus no-wash bedieved permission."
+    expected_output_rows: 8
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 58
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

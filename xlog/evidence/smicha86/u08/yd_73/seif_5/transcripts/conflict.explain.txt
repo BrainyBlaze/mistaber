@@ -1,0 +1,159 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_73/seif_5/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 19,
+    "cache_hits": 0,
+    "cache_misses": 19
+  },
+  "ast": {
+    "rules": 10,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:c6b764c4dbc43918",
+      "head": "expected_exception(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_lchatchila_salt_liver_below_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "c6b764c4dbc43918",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:62be0b3cdaca4642",
+      "head": "expected_exception(claim_yd_73_5_light_salt_while_roasting, claim_yd_73_5_rema_custom_no_salt_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "62be0b3cdaca4642",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:b529d6efd83116d9",
+      "head": "expected_exception(claim_yd_73_5_bedieved_salted_liver_permitted, claim_yd_73_5_rema_custom_no_salt_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "b529d6efd83116d9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:873945043901cb6f",
+      "head": "expected_exception(claim_yd_73_5_no_wash_bedieved_permitted, claim_yd_73_5_wash_after_roasting_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "873945043901cb6f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:1420a3c1d46b99aa",
+      "head": "expected_conflict(claim_yd_73_5_lchatchila_salt_liver_below_meat, claim_yd_73_5_rema_custom_no_salt_liver, mechaber_salt_below_vs_rema_no_salt_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "1420a3c1d46b99aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:d2d6b22118abdc78",
+      "head": "expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_light_salt_while_roasting, no_salt_custom_vs_light_salting_roast_allowance)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "d2d6b22118abdc78",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:1ca110a642507371",
+      "head": "expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_bedieved_salted_liver_permitted, no_salt_custom_vs_bedieved_salted_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "1ca110a642507371",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:743d4c67450a8a37",
+      "head": "expected_conflict(claim_yd_73_5_wash_after_roasting_custom, claim_yd_73_5_no_wash_bedieved_permitted, post_roast_wash_custom_vs_bedieved_no_wash_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "743d4c67450a8a37",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:54e15d20b6854e7b",
+      "head": "missing_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "54e15d20b6854e7b",
+      "support_relation_ids": ["exception_to", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:8144187af3ccb8ed",
+      "head": "missing_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "8144187af3ccb8ed",
+      "support_relation_ids": ["conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

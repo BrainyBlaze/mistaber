@@ -1,0 +1,110 @@
+slice_id: smicha86_u08_s73_seif_5
+generated_at: '2026-05-30T04:58:53+00:00'
+catalog_version: 1
+drift_policy_version: 1
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent Sefaria source reference, normalized claims, and claim-to-rule support."
+    selected_canonical: [source_ref, source_claim, supports_claim]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    top_k_predicates:
+      - {name: source_ref, arity: 2, score: 1.0, reason: "Catalog provenance ref predicate."}
+      - {name: source_claim, arity: 3, score: 1.0, reason: "Catalog source claim predicate."}
+      - {name: supports_claim, arity: 2, score: 1.0, reason: "Catalog rule support predicate."}
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_4/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent YD 73 source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber salting placement and Rema custom/bedieved boundaries as authority-scoped worlds."
+    selected_canonical: [authority, world, holds_in]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+    top_k_predicates:
+      - {name: authority, arity: 1, score: 1.0, reason: "Catalog authority predicate."}
+      - {name: world, arity: 1, score: 1.0, reason: "Catalog reasoning-world predicate."}
+      - {name: holds_in, arity: 3, score: 1.0, reason: "Catalog authority-world claim acceptance predicate."}
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_4/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent YD 73 authority-to-claim provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: liver_salting_and_washing_outcomes
+    intent: "Represent liver salting placement, no-salting custom, light salting while roasting, bedieved permission, poultry stringency, and washing boundaries."
+    selected_canonical: [item, legal_category, condition, normative_outcome]
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    top_k_predicates:
+      - {name: normative_outcome, arity: 4, score: 0.96, reason: "Catalog predicate for source-supported legal conclusions."}
+      - {name: legal_category, arity: 2, score: 0.95, reason: "Catalog predicate for scenario condition atoms."}
+      - {name: condition, arity: 2, score: 0.94, reason: "Catalog predicate for source-claim condition inventory."}
+    top_k_atoms:
+      - atom: "normative_outcome(rema, Case, salted_liver_roast_with_meat_permitted, claim_yd_73_4_salted_liver_roast_with_meat_permitted)"
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.91
+        reason: "Adjacent salted-liver boundary encoded as source-supported outcome."
+      - atom: "normative_outcome(rema, Case, wash_after_roasting_before_cooking, claim_yd_73_1_wash_after_roasting_before_cooking)"
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+        score: 0.88
+        reason: "Adjacent liver post-roast washing boundary pattern."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_4/explain/positive.json
+        score: 0.92
+        reason: "Adjacent liver-roasting outcome graph."
+    rejected_aliases:
+      - {alias: permitted, reason: "Permission is represented as a normative_outcome/4 outcome symbol."}
+      - {alias: forbidden, reason: "Prohibition/custom is represented as a normative_outcome/4 outcome symbol."}
+    review_required: false
+  - intent_id: liver_salting_boundaries
+    intent: "Represent custom, light-salting, bedieved, and washing exception/conflict boundaries."
+    selected_canonical: [exception_to, conflict]
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.16
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_5/provenance.xlog
+    top_k_predicates:
+      - {name: exception_to, arity: 2, score: 0.93, reason: "Catalog predicate for source-visible boundaries."}
+      - {name: conflict, arity: 3, score: 0.92, reason: "Catalog predicate for review-visible source-claim tension."}
+    top_k_subgraphs:
+      - root_predicate: conflict
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_4/explain/conflict.json
+        score: 0.91
+        reason: "Adjacent YD 73 salting/roasting boundary graph."
+    rejected_aliases: []
+    review_required: false
+new_public_predicates: []
+review_required: false
+review_notes: []
+gate:
+  public_predicate_grounding_coverage: "12/12"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

@@ -1,0 +1,20 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_5/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------+---------------------------------------+------------------------------------------------+
+| computed_0 | c0                              | computed_2                            | computed_3                                     |
++------------+---------------------------------+---------------------------------------+------------------------------------------------+
+| mechaber   | case_mechaber_salt_below_meat   | liver_salted_below_meat_lchatchila    | claim_yd_73_5_lchatchila_salt_liver_below_meat |
+| rema       | case_rema_no_salt_custom        | custom_not_to_salt_liver              | claim_yd_73_5_rema_custom_no_salt_liver        |
+| rema       | case_light_salt_on_spit         | light_salt_while_roasting_allowed     | claim_yd_73_5_light_salt_while_roasting        |
+| rema       | case_bedieved_salted_above_meat | salted_liver_bedieved_permitted       | claim_yd_73_5_bedieved_salted_liver_permitted  |
+| rema       | case_post_roast_wash            | wash_liver_after_roasting_custom      | claim_yd_73_5_wash_after_roasting_custom       |
+| rema       | case_no_wash_bedieved           | no_post_roast_wash_bedieved_permitted | claim_yd_73_5_no_wash_bedieved_permitted       |
+| yesh_omrim | case_liver_attached_to_poultry  | peel_around_attached_liver_stringency | claim_yd_73_5_attached_poultry_peel_stringency |
++------------+---------------------------------+---------------------------------------+------------------------------------------------+
+
+[stderr]
+{"total_ms":2503,"strata":[{"stratum":0,"rules":113,"recursive":false,"iterations":1,"duration_ms":2424,"ops":[{"op":"union","calls":113,"duration_ms":2389},{"op":"scan","calls":131,"duration_ms":13},{"op":"filter","calls":25,"duration_ms":8},{"op":"project","calls":7,"duration_ms":2},{"op":"join","calls":18,"duration_ms":6}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":79,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":77},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
+Symbols: 66 interned (3998 bytes)

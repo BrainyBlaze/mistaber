@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_lchatchila_salt_liver_below_meat).
+expected_exception(claim_yd_73_5_light_salt_while_roasting, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_exception(claim_yd_73_5_bedieved_salted_liver_permitted, claim_yd_73_5_rema_custom_no_salt_liver).
+expected_exception(claim_yd_73_5_no_wash_bedieved_permitted, claim_yd_73_5_wash_after_roasting_custom).
+
+expected_conflict(claim_yd_73_5_lchatchila_salt_liver_below_meat, claim_yd_73_5_rema_custom_no_salt_liver, mechaber_salt_below_vs_rema_no_salt_custom).
+expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_light_salt_while_roasting, no_salt_custom_vs_light_salting_roast_allowance).
+expected_conflict(claim_yd_73_5_rema_custom_no_salt_liver, claim_yd_73_5_bedieved_salted_liver_permitted, no_salt_custom_vs_bedieved_salted_permission).
+expected_conflict(claim_yd_73_5_wash_after_roasting_custom, claim_yd_73_5_no_wash_bedieved_permitted, post_roast_wash_custom_vs_bedieved_no_wash_permission).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
