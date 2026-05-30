@@ -1,0 +1,49 @@
+slice_id: smicha86_u08_s69_seif_12
+generated_at: '2026-05-30T00:37:05+00:00'
+source_refs:
+  - ref_id: ref_yd_69_12
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:12"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_12/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_12/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_12_three_days_blood_dried
+    source_ref: ref_yd_69_12
+    source_span: "Meat that remained three full days without salting has dried blood inside."
+    summary: "Mechaber treats meat left three full days unsalted as having dried blood inside."
+    role: three_days_blood_dried
+    needs_domain_escalation: false
+  - id: claim_yd_69_12_salting_no_longer_extracts
+    source_ref: ref_yd_69_12
+    source_span: "The blood will no longer leave through salting."
+    summary: "Mechaber rules that salting no longer extracts the blood of meat left three full days unsalted."
+    role: salting_no_longer_extracts
+    needs_domain_escalation: false
+  - id: claim_yd_69_12_not_cooked_only_roasted
+    source_ref: ref_yd_69_12
+    source_span: "It should not be eaten cooked in a pot, only roasted."
+    summary: "Mechaber forbids eating such meat cooked in a pot and permits it only by roasting."
+    role: pot_cooking_forbidden_roasting_only
+    needs_domain_escalation: false
+  - id: claim_yd_69_12_after_roasting_do_not_cook
+    source_ref: ref_yd_69_12
+    source_span: "After it has been roasted, one should not cook it."
+    summary: "Mechaber forbids cooking the meat after it has been roasted."
+    role: after_roasting_do_not_cook
+    needs_domain_escalation: false
+  - id: claim_yd_69_12_if_cooked_after_roasting_permitted
+    source_ref: ref_yd_69_12
+    source_span: "If one cooked it after roasting, it is permitted."
+    summary: "Mechaber permits the meat after the fact if it was cooked after roasting."
+    role: post_fact_after_roast_permission
+    needs_domain_escalation: false
+  - id: claim_yd_69_12_rema_do_not_leave_three_days
+    source_ref: ref_yd_69_12
+    source_span: "Rema says not to leave meat three days without salting because we are concerned it may be cooked."
+    summary: "Rema instructs not to leave meat unsalted for three days because of concern it may be cooked."
+    role: preventive_delay_warning
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models three-day delay, roasting, cooking, and preventive delay risk as legal_category/2 condition atoms."
+  - "Initial prohibition and post-fact permission are retained as separate claims and exposed through exception_to/2 and conflict/3."
+  - "No new public predicates are introduced; status, prohibition, permission, and warning are represented as normative_outcome/4 outcome symbols."

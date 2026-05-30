@@ -1,0 +1,79 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_source_ref(ref_yd_69_12, "Shulchan Arukh, Yoreh De'ah 69:12").
+expected_claim(claim_yd_69_12_three_days_blood_dried).
+expected_claim(claim_yd_69_12_salting_no_longer_extracts).
+expected_claim(claim_yd_69_12_not_cooked_only_roasted).
+expected_claim(claim_yd_69_12_after_roasting_do_not_cook).
+expected_claim(claim_yd_69_12_if_cooked_after_roasting_permitted).
+expected_claim(claim_yd_69_12_rema_do_not_leave_three_days).
+
+expected_support(rule_yd_69_12_three_days_blood_dried, claim_yd_69_12_three_days_blood_dried).
+expected_support(rule_yd_69_12_salting_no_longer_extracts, claim_yd_69_12_salting_no_longer_extracts).
+expected_support(rule_yd_69_12_not_cooked_in_pot, claim_yd_69_12_not_cooked_only_roasted).
+expected_support(rule_yd_69_12_roasting_only_permitted, claim_yd_69_12_not_cooked_only_roasted).
+expected_support(rule_yd_69_12_after_roasting_do_not_cook, claim_yd_69_12_after_roasting_do_not_cook).
+expected_support(rule_yd_69_12_if_cooked_after_roasting_permitted, claim_yd_69_12_if_cooked_after_roasting_permitted).
+expected_support(rule_yd_69_12_rema_do_not_leave_three_days, claim_yd_69_12_rema_do_not_leave_three_days).
+
+expected_condition(claim_yd_69_12_three_days_blood_dried, three_full_days_unsalted).
+expected_condition(claim_yd_69_12_salting_no_longer_extracts, three_full_days_unsalted).
+expected_condition(claim_yd_69_12_not_cooked_only_roasted, cooked_in_pot_without_roasting).
+expected_condition(claim_yd_69_12_after_roasting_do_not_cook, intends_cooking_after_roasting).
+expected_condition(claim_yd_69_12_if_cooked_after_roasting_permitted, cooked_after_roasting).
+expected_condition(claim_yd_69_12_rema_do_not_leave_three_days, risk_of_pot_cooking).
+
+expected_exception(claim_yd_69_12_if_cooked_after_roasting_permitted, claim_yd_69_12_after_roasting_do_not_cook).
+expected_conflict(claim_yd_69_12_after_roasting_do_not_cook, claim_yd_69_12_if_cooked_after_roasting_permitted, initial_prohibition_vs_post_fact_permission).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_12, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

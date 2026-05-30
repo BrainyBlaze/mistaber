@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.
+
+item(case_three_days_unsalted_status).
+legal_category(case_three_days_unsalted_status, meat).
+legal_category(case_three_days_unsalted_status, three_full_days_unsalted).
+
+item(case_three_days_unsalted_cooked).
+legal_category(case_three_days_unsalted_cooked, meat).
+legal_category(case_three_days_unsalted_cooked, three_full_days_unsalted).
+legal_category(case_three_days_unsalted_cooked, cooked_in_pot_without_roasting).
+
+item(case_after_roasting_before_cooking).
+legal_category(case_after_roasting_before_cooking, meat).
+legal_category(case_after_roasting_before_cooking, three_full_days_unsalted).
+legal_category(case_after_roasting_before_cooking, roasted_after_three_days_unsalted).
+legal_category(case_after_roasting_before_cooking, intends_cooking_after_roasting).
+
+item(case_after_roasting_cooked_post_fact).
+legal_category(case_after_roasting_cooked_post_fact, meat).
+legal_category(case_after_roasting_cooked_post_fact, three_full_days_unsalted).
+legal_category(case_after_roasting_cooked_post_fact, roasted_after_three_days_unsalted).
+legal_category(case_after_roasting_cooked_post_fact, cooked_after_roasting).
+
+item(case_rema_preventive_delay).
+legal_category(case_rema_preventive_delay, meat).
+legal_category(case_rema_preventive_delay, left_unsalted_near_three_days).
+legal_category(case_rema_preventive_delay, risk_of_pot_cooking).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_three_days_unsalted_status, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_three_days_unsalted_status, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_three_days_unsalted_cooked, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_three_days_unsalted_cooked, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_three_days_unsalted_cooked, cooked_pot_eating_forbidden, claim_yd_69_12_not_cooked_only_roasted).
+expected_normative(mechaber, case_three_days_unsalted_cooked, roasting_only_permitted, claim_yd_69_12_not_cooked_only_roasted).
+expected_normative(mechaber, case_after_roasting_before_cooking, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_after_roasting_before_cooking, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_after_roasting_before_cooking, cooking_after_roasting_forbidden, claim_yd_69_12_after_roasting_do_not_cook).
+expected_normative(mechaber, case_after_roasting_cooked_post_fact, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_after_roasting_cooked_post_fact, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_after_roasting_cooked_post_fact, cooked_after_roasting_post_fact_permitted, claim_yd_69_12_if_cooked_after_roasting_permitted).
+expected_normative(rema, case_rema_preventive_delay, should_not_leave_unsalted_three_days, claim_yd_69_12_rema_do_not_leave_three_days).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

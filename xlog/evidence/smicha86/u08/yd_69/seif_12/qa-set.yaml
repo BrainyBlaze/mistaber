@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s69_seif_12
+generated_at: '2026-05-30T00:42:18+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/positive.xlog
+    purpose: "Three-day unsalted status, salting ineffectiveness, pot-cooking prohibition, roasting-only path, after-roast cooking prohibition and post-fact permission, and Rema preventive delay warning produce expected outcomes."
+    expected_outputs:
+      - "mechaber case_three_days_unsalted_status blood_dried_inside_meat"
+      - "mechaber case_three_days_unsalted_status salting_no_longer_extracts_blood"
+      - "mechaber case_three_days_unsalted_cooked cooked_pot_eating_forbidden"
+      - "mechaber case_three_days_unsalted_cooked roasting_only_permitted"
+      - "mechaber case_after_roasting_before_cooking cooking_after_roasting_forbidden"
+      - "mechaber case_after_roasting_cooked_post_fact cooked_after_roasting_post_fact_permitted"
+      - "rema case_rema_preventive_delay should_not_leave_unsalted_three_days"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/negative.xlog
+    purpose: "Cases under three days, salted within time, non-meat, ordinary post-roast cooking, or delay without cooking risk do not trigger YD 69:12 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/boundary.xlog
+    purpose: "Separates exact three-day status from under-three-day status and separates initial after-roast cooking prohibition from post-fact permission."
+    expected_outputs:
+      - "mechaber case_exact_three_days_status blood_dried_inside_meat"
+      - "mechaber case_exact_three_days_status salting_no_longer_extracts_blood"
+      - "mechaber case_initial_after_roast_cooking cooking_after_roasting_forbidden"
+      - "mechaber case_post_fact_after_roast_cooked cooked_after_roasting_post_fact_permitted"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/conflict.xlog
+    purpose: "Records post-fact permission as an exception and conflict boundary against initial after-roast cooking prohibition."
+    expected_outputs:
+      - "claim_yd_69_12_if_cooked_after_roasting_permitted exception_to claim_yd_69_12_after_roasting_do_not_cook"
+      - "claim_yd_69_12_after_roasting_do_not_cook claim_yd_69_12_if_cooked_after_roasting_permitted initial_prohibition_vs_post_fact_permission"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog
+    purpose: "Source reference, claims, supports, representative conditions, exception, and conflict boundary are queryable."
+    expected_outputs:
+      - "source_ref ref_yd_69_12"
+      - "six source_claim facts"
+      - "seven supports_claim facts"
+      - "six holds_in facts"
+      - "representative condition facts for three-day delay, cooking, roasting, and risk of pot cooking"
+      - "one exception_to fact"
+      - "one conflict fact"
