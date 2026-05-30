@@ -1,0 +1,41 @@
+slice_id: smicha86_u08_s69_seif_10
+generated_at: '2026-05-30T00:07:41+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/positive.xlog
+    purpose: "Worker-trust cases produce Mechaber adult/child trust outcomes, Rema casual-statement and supervision-fear trust outcomes, and the Rema disobedience prohibition."
+    expected_outputs:
+      - "mechaber case_worker_adult_inout worker_statement_trusted_final_rinse"
+      - "mechaber case_worker_child_present worker_statement_trusted_final_rinse"
+      - "rema case_rema_casual_statement casual_statement_trusted_final_rinse"
+      - "rema case_rema_inout_fear supervision_fear_sufficient_for_trust"
+      - "rema case_disobeyed_no_wash_instruction meat_forbidden_worker_not_relied_on"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/negative.xlog
+    purpose: "Cases missing meat, custom knowledge, supervision/casual-statement, or disobedience evidence do not trigger YD 69:10 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/boundary.xlog
+    purpose: "Separates discerning-child supervision, casual statement, and disobedience no-fear exception boundaries."
+    expected_outputs:
+      - "mechaber case_child_supervision_boundary worker_statement_trusted_final_rinse"
+      - "rema case_casual_statement_boundary casual_statement_trusted_final_rinse"
+      - "rema case_disobedience_boundary meat_forbidden_worker_not_relied_on"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/conflict.xlog
+    purpose: "Records the disobedience no-fear exception against adult/child trust, casual-statement trust, and supervision-fear trust pathways."
+    expected_outputs:
+      - "four exception_to facts from disobedience to trust claims"
+      - "claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden casual_statement_vs_disobedience_no_fear"
+      - "claim_yd_69_10_rema_inout_sufficient_due_fear claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden supervision_fear_vs_disobedience_no_fear"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/provenance.xlog
+    purpose: "Source reference, claims, supports, representative conditions, exceptions, and conflict boundaries are queryable."
+    expected_outputs:
+      - "source_ref ref_yd_69_10"
+      - "five source_claim facts"
+      - "five supports_claim facts"
+      - "four exception_to facts"
+      - "two conflict facts"
+      - "representative condition facts for worker knowledge, statement, adult/child supervision, casual speech, fear, and disobedience"

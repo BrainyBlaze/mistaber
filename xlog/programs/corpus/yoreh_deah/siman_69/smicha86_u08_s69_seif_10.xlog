@@ -1,0 +1,151 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_10, "Shulchan Arukh, Yoreh De'ah 69:10").
+
+source_claim(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, ref_yd_69_10, "A non-Jewish household worker who knows Jewish practice is trusted about the final rinse when an adult Jew was coming and going.").
+source_claim(claim_yd_69_10_worker_trusted_with_customs_and_child, ref_yd_69_10, "A non-Jewish household worker who knows Jewish practice is trusted about the final rinse when a discerning child was present.").
+source_claim(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, ref_yd_69_10, "Rema says a casual unprompted statement that the meat was washed well is sufficient trust evidence.").
+source_claim(claim_yd_69_10_rema_inout_sufficient_due_fear, ref_yd_69_10, "Rema says Jewish or discerning-child traffic is sufficient because the worker fears deviating from known Jewish practice.").
+source_claim(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, ref_yd_69_10, "Rema forbids the meat and does not rely on the worker when the worker violated an explicit instruction not to wash without permission.").
+
+supports_claim(rule_yd_69_10_worker_trusted_with_customs_and_adult_inout, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+supports_claim(rule_yd_69_10_worker_trusted_with_customs_and_child, claim_yd_69_10_worker_trusted_with_customs_and_child).
+supports_claim(rule_yd_69_10_rema_mesiach_lefi_tumo_sufficient, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+supports_claim(rule_yd_69_10_rema_inout_sufficient_due_fear, claim_yd_69_10_rema_inout_sufficient_due_fear).
+supports_claim(rule_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+holds_in(mechaber, mechaber, claim_yd_69_10_worker_trusted_with_customs_and_child).
+holds_in(rema, rema, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+holds_in(rema, rema, claim_yd_69_10_rema_inout_sufficient_due_fear).
+holds_in(rema, rema, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, meat).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, after_salting).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, final_rinse_uncertain).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, non_jewish_household_worker).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, worker_knows_jewish_customs).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, worker_says_rinsed).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, adult_jew_in_and_out).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, worker_reliance_not_disqualified).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, meat).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, after_salting).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, final_rinse_uncertain).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, non_jewish_household_worker).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, worker_knows_jewish_customs).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, worker_says_rinsed).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, discerning_child_present).
+condition(claim_yd_69_10_worker_trusted_with_customs_and_child, worker_reliance_not_disqualified).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, meat).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, after_salting).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, final_rinse_uncertain).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, non_jewish_household_worker).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, casual_unprompted_statement).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, says_rinsed_well).
+condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, worker_reliance_not_disqualified).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, meat).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, after_salting).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, final_rinse_uncertain).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, non_jewish_household_worker).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, worker_knows_jewish_customs).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, adult_jew_in_and_out).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, discerning_child_present).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, worker_fears_deviation).
+condition(claim_yd_69_10_rema_inout_sufficient_due_fear, worker_reliance_not_disqualified).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, meat).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, after_salting).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, final_rinse_uncertain).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, non_jewish_household_worker).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, explicit_no_wash_without_permission).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, worker_disobeyed_instruction).
+condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, worker_not_afraid).
+
+exception_to(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+exception_to(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_worker_trusted_with_customs_and_child).
+exception_to(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+exception_to(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_inout_sufficient_due_fear).
+conflict(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, casual_statement_vs_disobedience_no_fear).
+conflict(claim_yd_69_10_rema_inout_sufficient_due_fear, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, supervision_fear_vs_disobedience_no_fear).
+
+normative_outcome(mechaber, Case, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, worker_knows_jewish_customs),
+  legal_category(Case, worker_says_rinsed),
+  legal_category(Case, adult_jew_in_and_out),
+  legal_category(Case, worker_reliance_not_disqualified).
+
+normative_outcome(mechaber, Case, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_child) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, worker_knows_jewish_customs),
+  legal_category(Case, worker_says_rinsed),
+  legal_category(Case, discerning_child_present),
+  legal_category(Case, worker_reliance_not_disqualified).
+
+normative_outcome(rema, Case, casual_statement_trusted_final_rinse, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, casual_unprompted_statement),
+  legal_category(Case, says_rinsed_well),
+  legal_category(Case, worker_reliance_not_disqualified).
+
+normative_outcome(rema, Case, supervision_fear_sufficient_for_trust, claim_yd_69_10_rema_inout_sufficient_due_fear) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, worker_knows_jewish_customs),
+  legal_category(Case, adult_jew_in_and_out),
+  legal_category(Case, worker_fears_deviation),
+  legal_category(Case, worker_reliance_not_disqualified).
+
+normative_outcome(rema, Case, supervision_fear_sufficient_for_trust, claim_yd_69_10_rema_inout_sufficient_due_fear) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, worker_knows_jewish_customs),
+  legal_category(Case, discerning_child_present),
+  legal_category(Case, worker_fears_deviation),
+  legal_category(Case, worker_reliance_not_disqualified).
+
+normative_outcome(rema, Case, meat_forbidden_worker_not_relied_on, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinse_uncertain),
+  legal_category(Case, non_jewish_household_worker),
+  legal_category(Case, explicit_no_wash_without_permission),
+  legal_category(Case, worker_disobeyed_instruction),
+  legal_category(Case, worker_not_afraid).

@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.
+
+item(case_non_meat_worker_claim).
+legal_category(case_non_meat_worker_claim, fish).
+legal_category(case_non_meat_worker_claim, after_salting).
+legal_category(case_non_meat_worker_claim, final_rinse_uncertain).
+legal_category(case_non_meat_worker_claim, non_jewish_household_worker).
+legal_category(case_non_meat_worker_claim, worker_knows_jewish_customs).
+legal_category(case_non_meat_worker_claim, worker_says_rinsed).
+legal_category(case_non_meat_worker_claim, adult_jew_in_and_out).
+
+item(case_worker_no_custom_knowledge).
+legal_category(case_worker_no_custom_knowledge, meat).
+legal_category(case_worker_no_custom_knowledge, after_salting).
+legal_category(case_worker_no_custom_knowledge, final_rinse_uncertain).
+legal_category(case_worker_no_custom_knowledge, non_jewish_household_worker).
+legal_category(case_worker_no_custom_knowledge, worker_says_rinsed).
+legal_category(case_worker_no_custom_knowledge, adult_jew_in_and_out).
+
+item(case_worker_no_supervision_or_casual_statement).
+legal_category(case_worker_no_supervision_or_casual_statement, meat).
+legal_category(case_worker_no_supervision_or_casual_statement, after_salting).
+legal_category(case_worker_no_supervision_or_casual_statement, final_rinse_uncertain).
+legal_category(case_worker_no_supervision_or_casual_statement, non_jewish_household_worker).
+legal_category(case_worker_no_supervision_or_casual_statement, worker_knows_jewish_customs).
+legal_category(case_worker_no_supervision_or_casual_statement, worker_says_rinsed).
+
+item(case_instruction_without_disobedience).
+legal_category(case_instruction_without_disobedience, meat).
+legal_category(case_instruction_without_disobedience, after_salting).
+legal_category(case_instruction_without_disobedience, final_rinse_uncertain).
+legal_category(case_instruction_without_disobedience, non_jewish_household_worker).
+legal_category(case_instruction_without_disobedience, explicit_no_wash_without_permission).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

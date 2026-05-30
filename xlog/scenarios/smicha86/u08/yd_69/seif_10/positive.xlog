@@ -1,0 +1,76 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.
+
+item(case_worker_adult_inout).
+legal_category(case_worker_adult_inout, meat).
+legal_category(case_worker_adult_inout, after_salting).
+legal_category(case_worker_adult_inout, final_rinse_uncertain).
+legal_category(case_worker_adult_inout, non_jewish_household_worker).
+legal_category(case_worker_adult_inout, worker_knows_jewish_customs).
+legal_category(case_worker_adult_inout, worker_says_rinsed).
+legal_category(case_worker_adult_inout, adult_jew_in_and_out).
+legal_category(case_worker_adult_inout, worker_reliance_not_disqualified).
+
+item(case_worker_child_present).
+legal_category(case_worker_child_present, meat).
+legal_category(case_worker_child_present, after_salting).
+legal_category(case_worker_child_present, final_rinse_uncertain).
+legal_category(case_worker_child_present, non_jewish_household_worker).
+legal_category(case_worker_child_present, worker_knows_jewish_customs).
+legal_category(case_worker_child_present, worker_says_rinsed).
+legal_category(case_worker_child_present, discerning_child_present).
+legal_category(case_worker_child_present, worker_reliance_not_disqualified).
+
+item(case_rema_casual_statement).
+legal_category(case_rema_casual_statement, meat).
+legal_category(case_rema_casual_statement, after_salting).
+legal_category(case_rema_casual_statement, final_rinse_uncertain).
+legal_category(case_rema_casual_statement, non_jewish_household_worker).
+legal_category(case_rema_casual_statement, casual_unprompted_statement).
+legal_category(case_rema_casual_statement, says_rinsed_well).
+legal_category(case_rema_casual_statement, worker_reliance_not_disqualified).
+
+item(case_rema_inout_fear).
+legal_category(case_rema_inout_fear, meat).
+legal_category(case_rema_inout_fear, after_salting).
+legal_category(case_rema_inout_fear, final_rinse_uncertain).
+legal_category(case_rema_inout_fear, non_jewish_household_worker).
+legal_category(case_rema_inout_fear, worker_knows_jewish_customs).
+legal_category(case_rema_inout_fear, adult_jew_in_and_out).
+legal_category(case_rema_inout_fear, worker_fears_deviation).
+legal_category(case_rema_inout_fear, worker_reliance_not_disqualified).
+
+item(case_disobeyed_no_wash_instruction).
+legal_category(case_disobeyed_no_wash_instruction, meat).
+legal_category(case_disobeyed_no_wash_instruction, after_salting).
+legal_category(case_disobeyed_no_wash_instruction, final_rinse_uncertain).
+legal_category(case_disobeyed_no_wash_instruction, non_jewish_household_worker).
+legal_category(case_disobeyed_no_wash_instruction, explicit_no_wash_without_permission).
+legal_category(case_disobeyed_no_wash_instruction, worker_disobeyed_instruction).
+legal_category(case_disobeyed_no_wash_instruction, worker_not_afraid).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_worker_adult_inout, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+expected_normative(mechaber, case_worker_child_present, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_child).
+expected_normative(rema, case_rema_casual_statement, casual_statement_trusted_final_rinse, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_normative(rema, case_rema_inout_fear, supervision_fear_sufficient_for_trust, claim_yd_69_10_rema_inout_sufficient_due_fear).
+expected_normative(rema, case_disobeyed_no_wash_instruction, meat_forbidden_worker_not_relied_on, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

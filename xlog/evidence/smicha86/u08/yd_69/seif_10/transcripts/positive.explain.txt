@@ -1,0 +1,520 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_10/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 59,
+    "cache_hits": 0,
+    "cache_misses": 59
+  },
+  "ast": {
+    "rules": 51,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:52ce9742d9cc478f",
+      "head": "item(case_worker_adult_inout)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "52ce9742d9cc478f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:9809875b3c5ea8d9",
+      "head": "legal_category(case_worker_adult_inout, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "9809875b3c5ea8d9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:ce9050bbfa59d279",
+      "head": "legal_category(case_worker_adult_inout, after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "ce9050bbfa59d279",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:0074e2de8aab8e3c",
+      "head": "legal_category(case_worker_adult_inout, final_rinse_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "0074e2de8aab8e3c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:03a1f9e3c1f78a63",
+      "head": "legal_category(case_worker_adult_inout, non_jewish_household_worker)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "03a1f9e3c1f78a63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:8415083ea8cf7a5b",
+      "head": "legal_category(case_worker_adult_inout, worker_knows_jewish_customs)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "8415083ea8cf7a5b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:da8149ea706fbc45",
+      "head": "legal_category(case_worker_adult_inout, worker_says_rinsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "da8149ea706fbc45",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:30c66791ecc5a998",
+      "head": "legal_category(case_worker_adult_inout, adult_jew_in_and_out)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "30c66791ecc5a998",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:f99b24839929ae45",
+      "head": "legal_category(case_worker_adult_inout, worker_reliance_not_disqualified)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "f99b24839929ae45",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:ed9c50714c4cb6d7",
+      "head": "item(case_worker_child_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "ed9c50714c4cb6d7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:fe5c17f0a64eeb51",
+      "head": "legal_category(case_worker_child_present, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "fe5c17f0a64eeb51",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:26d9f81feec30e71",
+      "head": "legal_category(case_worker_child_present, after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "26d9f81feec30e71",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:38bdf8efa9c25994",
+      "head": "legal_category(case_worker_child_present, final_rinse_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "38bdf8efa9c25994",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:98056ac6909ee47b",
+      "head": "legal_category(case_worker_child_present, non_jewish_household_worker)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "98056ac6909ee47b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:bd8f5c502d5bf283",
+      "head": "legal_category(case_worker_child_present, worker_knows_jewish_customs)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "bd8f5c502d5bf283",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:90be289b356a339d",
+      "head": "legal_category(case_worker_child_present, worker_says_rinsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "90be289b356a339d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:8701976cb9a294df",
+      "head": "legal_category(case_worker_child_present, discerning_child_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "8701976cb9a294df",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:59ea22a0bf501bcd",
+      "head": "legal_category(case_worker_child_present, worker_reliance_not_disqualified)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "59ea22a0bf501bcd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:ae88fc1a4a737a8d",
+      "head": "item(case_rema_casual_statement)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "ae88fc1a4a737a8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:ac6b3b51ece04869",
+      "head": "legal_category(case_rema_casual_statement, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "ac6b3b51ece04869",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:74122e4a0b785969",
+      "head": "legal_category(case_rema_casual_statement, after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "74122e4a0b785969",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:832a40148747f7ec",
+      "head": "legal_category(case_rema_casual_statement, final_rinse_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "832a40148747f7ec",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:2a40dfa7e9dd2fb3",
+      "head": "legal_category(case_rema_casual_statement, non_jewish_household_worker)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "2a40dfa7e9dd2fb3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:58bcad976ef84c3a",
+      "head": "legal_category(case_rema_casual_statement, casual_unprompted_statement)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "58bcad976ef84c3a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:76be5351205e8b01",
+      "head": "legal_category(case_rema_casual_statement, says_rinsed_well)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "76be5351205e8b01",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:a008f9efc58da255",
+      "head": "legal_category(case_rema_casual_statement, worker_reliance_not_disqualified)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "a008f9efc58da255",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:20c67f8d7f53783c",
+      "head": "item(case_rema_inout_fear)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "20c67f8d7f53783c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:1399baa39e96e890",
+      "head": "legal_category(case_rema_inout_fear, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "1399baa39e96e890",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:3cb7e84746e63cf6",
+      "head": "legal_category(case_rema_inout_fear, after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "3cb7e84746e63cf6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:65394899c00a162f",
+      "head": "legal_category(case_rema_inout_fear, final_rinse_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "65394899c00a162f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:029e8af320941f6c",
+      "head": "legal_category(case_rema_inout_fear, non_jewish_household_worker)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "029e8af320941f6c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:8230c6f913f73ff8",
+      "head": "legal_category(case_rema_inout_fear, worker_knows_jewish_customs)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "8230c6f913f73ff8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:2dc20175e9c50301",
+      "head": "legal_category(case_rema_inout_fear, adult_jew_in_and_out)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "2dc20175e9c50301",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:84280529d110941b",
+      "head": "legal_category(case_rema_inout_fear, worker_fears_deviation)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "84280529d110941b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:202ec71c213d848c",
+      "head": "legal_category(case_rema_inout_fear, worker_reliance_not_disqualified)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "202ec71c213d848c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:215845081a117ed3",
+      "head": "item(case_disobeyed_no_wash_instruction)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "215845081a117ed3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:209f3047b50c0a37",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "209f3047b50c0a37",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:1fd3274a953fcd53",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "1fd3274a953fcd53",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:d4446418ba3ec972",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, final_rinse_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "d4446418ba3ec972",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:2c4e270929e2c381",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, non_jewish_household_worker)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "2c4e270929e2c381",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:61177e035747116d",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, explicit_no_wash_without_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "61177e035747116d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:732f3129926af42e",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, worker_disobeyed_instruction)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "732f3129926af42e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:bf009e695dfa369e",
+      "head": "legal_category(case_disobeyed_no_wash_instruction, worker_not_afraid)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "bf009e695dfa369e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:3416a1ff8b1934d0",
+      "head": "expected_normative(mechaber, case_worker_adult_inout, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "3416a1ff8b1934d0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:50d7fc381c14417c",
+      "head": "expected_normative(mechaber, case_worker_child_present, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_child)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "50d7fc381c14417c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:d8f40042685ca276",
+      "head": "expected_normative(rema, case_rema_casual_statement, casual_statement_trusted_final_rinse, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "d8f40042685ca276",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:bc0e71ea896a9e05",
+      "head": "expected_normative(rema, case_rema_inout_fear, supervision_fear_sufficient_for_trust, claim_yd_69_10_rema_inout_sufficient_due_fear)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "bc0e71ea896a9e05",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:9a35ecfb666549fb",
+      "head": "expected_normative(rema, case_disobeyed_no_wash_instruction, meat_forbidden_worker_not_relied_on, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "9a35ecfb666549fb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

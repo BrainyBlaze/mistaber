@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.
+
+item(case_child_supervision_boundary).
+legal_category(case_child_supervision_boundary, meat).
+legal_category(case_child_supervision_boundary, after_salting).
+legal_category(case_child_supervision_boundary, final_rinse_uncertain).
+legal_category(case_child_supervision_boundary, non_jewish_household_worker).
+legal_category(case_child_supervision_boundary, worker_knows_jewish_customs).
+legal_category(case_child_supervision_boundary, worker_says_rinsed).
+legal_category(case_child_supervision_boundary, discerning_child_present).
+legal_category(case_child_supervision_boundary, worker_reliance_not_disqualified).
+
+item(case_casual_statement_boundary).
+legal_category(case_casual_statement_boundary, meat).
+legal_category(case_casual_statement_boundary, after_salting).
+legal_category(case_casual_statement_boundary, final_rinse_uncertain).
+legal_category(case_casual_statement_boundary, non_jewish_household_worker).
+legal_category(case_casual_statement_boundary, casual_unprompted_statement).
+legal_category(case_casual_statement_boundary, says_rinsed_well).
+legal_category(case_casual_statement_boundary, worker_reliance_not_disqualified).
+
+item(case_disobedience_boundary).
+legal_category(case_disobedience_boundary, meat).
+legal_category(case_disobedience_boundary, after_salting).
+legal_category(case_disobedience_boundary, final_rinse_uncertain).
+legal_category(case_disobedience_boundary, non_jewish_household_worker).
+legal_category(case_disobedience_boundary, worker_knows_jewish_customs).
+legal_category(case_disobedience_boundary, worker_says_rinsed).
+legal_category(case_disobedience_boundary, adult_jew_in_and_out).
+legal_category(case_disobedience_boundary, worker_fears_deviation).
+legal_category(case_disobedience_boundary, casual_unprompted_statement).
+legal_category(case_disobedience_boundary, says_rinsed_well).
+legal_category(case_disobedience_boundary, explicit_no_wash_without_permission).
+legal_category(case_disobedience_boundary, worker_disobeyed_instruction).
+legal_category(case_disobedience_boundary, worker_not_afraid).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_child_supervision_boundary, worker_statement_trusted_final_rinse, claim_yd_69_10_worker_trusted_with_customs_and_child).
+expected_normative(rema, case_casual_statement_boundary, casual_statement_trusted_final_rinse, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_normative(rema, case_disobedience_boundary, meat_forbidden_worker_not_relied_on, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

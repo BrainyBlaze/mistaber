@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_worker_trusted_with_customs_and_child).
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_inout_sufficient_due_fear).
+expected_conflict(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, casual_statement_vs_disobedience_no_fear).
+expected_conflict(claim_yd_69_10_rema_inout_sufficient_due_fear, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, supervision_fear_vs_disobedience_no_fear).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
