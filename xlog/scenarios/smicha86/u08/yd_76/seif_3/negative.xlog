@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+item(case_roast_poultry_without_unpunctured_marker).
+legal_category(case_roast_poultry_without_unpunctured_marker, poultry).
+legal_category(case_roast_poultry_without_unpunctured_marker, roast_meat).
+
+item(case_cleaned_raw_without_no_salting_marker).
+legal_category(case_cleaned_raw_without_no_salting_marker, poultry).
+legal_category(case_cleaned_raw_without_no_salting_marker, blood_vessels_removed).
+legal_category(case_cleaned_raw_without_no_salting_marker, raw_meat).
+
+item(case_stringent_missing_simanim_cut).
+legal_category(case_stringent_missing_simanim_cut, poultry).
+legal_category(case_stringent_missing_simanim_cut, whole_piece).
+legal_category(case_stringent_missing_simanim_cut, roast_meat).
+legal_category(case_stringent_missing_simanim_cut, veins_cut).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

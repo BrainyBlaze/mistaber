@@ -1,0 +1,135 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_3, "Shulchan Arukh, Yoreh De'ah 76:3").
+
+source_claim(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, ref_yd_76_3, "If the poultry veins were not punctured at slaughter, it may not be eaten even roasted until it is cut limb by limb and roasted.").
+source_claim(claim_yd_76_3_limb_by_limb_roasting_permits, ref_yd_76_3, "Cutting the poultry limb by limb and roasting is the preparation path that permits the unpunctured-vein poultry for roasted eating.").
+source_claim(claim_yd_76_3_raw_meat_requires_cut_and_salt, ref_yd_76_3, "To eat raw meat from this poultry, it remains forbidden until the meat is cut and salted.").
+source_claim(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, ref_yd_76_3, "If the meat was cleaned of blood vessels or threads, it may be eaten raw even without salting.").
+source_claim(claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, ref_yd_76_3, "If the meat was cleaned of blood vessels or threads, it may also be eaten roasted without salting.").
+source_claim(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, ref_yd_76_3, "After the blood vessels or threads are removed, the meat may be eaten even all together as one piece.").
+source_claim(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, ref_yd_76_3, "A stringent view forbids eating it whole at once even roasted, unless the veins and most of both simanim were cut.").
+
+supports_claim(rule_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast).
+supports_claim(rule_yd_76_3_limb_by_limb_roasting_permits, claim_yd_76_3_limb_by_limb_roasting_permits).
+supports_claim(rule_yd_76_3_raw_meat_requires_cut_and_salt, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+supports_claim(rule_yd_76_3_raw_meat_cut_and_salted_permitted, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+supports_claim(rule_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt).
+supports_claim(rule_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt).
+supports_claim(rule_yd_76_3_blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted).
+supports_claim(rule_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut).
+
+authority(mechaber).
+authority(yesh_machmirim).
+world(mechaber).
+world(yesh_machmirim).
+
+holds_in(mechaber, mechaber, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast).
+holds_in(mechaber, mechaber, claim_yd_76_3_limb_by_limb_roasting_permits).
+holds_in(mechaber, mechaber, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+holds_in(mechaber, mechaber, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt).
+holds_in(mechaber, mechaber, claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt).
+holds_in(mechaber, mechaber, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted).
+holds_in(yesh_machmirim, yesh_machmirim, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut).
+
+condition(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, poultry).
+condition(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, unpunctured_veins_at_slaughter).
+condition(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, roast_meat).
+condition(claim_yd_76_3_limb_by_limb_roasting_permits, poultry).
+condition(claim_yd_76_3_limb_by_limb_roasting_permits, unpunctured_veins_at_slaughter).
+condition(claim_yd_76_3_limb_by_limb_roasting_permits, cut_limb_by_limb).
+condition(claim_yd_76_3_limb_by_limb_roasting_permits, roasted).
+condition(claim_yd_76_3_raw_meat_requires_cut_and_salt, poultry).
+condition(claim_yd_76_3_raw_meat_requires_cut_and_salt, unpunctured_veins_at_slaughter).
+condition(claim_yd_76_3_raw_meat_requires_cut_and_salt, raw_meat).
+condition(claim_yd_76_3_raw_meat_requires_cut_and_salt, cut_and_salted).
+condition(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, poultry).
+condition(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, blood_vessels_removed).
+condition(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, raw_meat).
+condition(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, no_salting).
+condition(claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, poultry).
+condition(claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, blood_vessels_removed).
+condition(claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, roast_meat).
+condition(claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, no_salting).
+condition(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, poultry).
+condition(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, blood_vessels_removed).
+condition(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, whole_piece).
+condition(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, poultry).
+condition(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, whole_piece).
+condition(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, roast_meat).
+condition(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, veins_cut).
+condition(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, majority_two_simanim_cut).
+
+exception_to(claim_yd_76_3_limb_by_limb_roasting_permits, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast).
+exception_to(claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+exception_to(claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted).
+
+conflict(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, claim_yd_76_3_limb_by_limb_roasting_permits, unpunctured_veins_prohibition_vs_limb_roast_permission_path).
+conflict(claim_yd_76_3_raw_meat_requires_cut_and_salt, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, raw_cut_salt_requirement_vs_blood_vessels_removed_permission).
+conflict(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, whole_piece_permission_vs_stringent_roast_requirement).
+
+normative_outcome(mechaber, Case, unpunctured_poultry_veins_require_limb_by_limb_roasting, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast) :-
+  legal_category(Case, poultry),
+  legal_category(Case, unpunctured_veins_at_slaughter),
+  legal_category(Case, roast_meat).
+
+normative_outcome(mechaber, Case, limb_by_limb_roasted_poultry_permitted, claim_yd_76_3_limb_by_limb_roasting_permits) :-
+  legal_category(Case, poultry),
+  legal_category(Case, unpunctured_veins_at_slaughter),
+  legal_category(Case, cut_limb_by_limb),
+  legal_category(Case, roasted).
+
+normative_outcome(mechaber, Case, raw_meat_requires_cut_and_salt, claim_yd_76_3_raw_meat_requires_cut_and_salt) :-
+  legal_category(Case, poultry),
+  legal_category(Case, unpunctured_veins_at_slaughter),
+  legal_category(Case, raw_meat).
+
+normative_outcome(mechaber, Case, raw_meat_cut_and_salted_permitted, claim_yd_76_3_raw_meat_requires_cut_and_salt) :-
+  legal_category(Case, poultry),
+  legal_category(Case, unpunctured_veins_at_slaughter),
+  legal_category(Case, raw_meat),
+  legal_category(Case, cut_and_salted).
+
+normative_outcome(mechaber, Case, blood_vessels_removed_raw_without_salting_permitted, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt) :-
+  legal_category(Case, poultry),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, raw_meat),
+  legal_category(Case, no_salting).
+
+normative_outcome(mechaber, Case, blood_vessels_removed_roast_without_salting_permitted, claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt) :-
+  legal_category(Case, poultry),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, roast_meat),
+  legal_category(Case, no_salting).
+
+normative_outcome(mechaber, Case, blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted) :-
+  legal_category(Case, poultry),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, whole_piece).
+
+normative_outcome(yesh_machmirim, Case, whole_roast_requires_veins_and_majority_simanim_cut, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut) :-
+  legal_category(Case, poultry),
+  legal_category(Case, whole_piece),
+  legal_category(Case, roast_meat),
+  legal_category(Case, veins_cut),
+  legal_category(Case, majority_two_simanim_cut).

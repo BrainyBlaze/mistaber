@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+item(case_unpunctured_poultry_roast).
+legal_category(case_unpunctured_poultry_roast, poultry).
+legal_category(case_unpunctured_poultry_roast, unpunctured_veins_at_slaughter).
+legal_category(case_unpunctured_poultry_roast, roast_meat).
+
+item(case_limb_by_limb_roasted_poultry).
+legal_category(case_limb_by_limb_roasted_poultry, poultry).
+legal_category(case_limb_by_limb_roasted_poultry, unpunctured_veins_at_slaughter).
+legal_category(case_limb_by_limb_roasted_poultry, cut_limb_by_limb).
+legal_category(case_limb_by_limb_roasted_poultry, roasted).
+
+item(case_raw_meat_from_unpunctured_poultry).
+legal_category(case_raw_meat_from_unpunctured_poultry, poultry).
+legal_category(case_raw_meat_from_unpunctured_poultry, unpunctured_veins_at_slaughter).
+legal_category(case_raw_meat_from_unpunctured_poultry, raw_meat).
+
+item(case_raw_cleaned_blood_vessels).
+legal_category(case_raw_cleaned_blood_vessels, poultry).
+legal_category(case_raw_cleaned_blood_vessels, blood_vessels_removed).
+legal_category(case_raw_cleaned_blood_vessels, raw_meat).
+legal_category(case_raw_cleaned_blood_vessels, no_salting).
+
+item(case_roast_cleaned_blood_vessels).
+legal_category(case_roast_cleaned_blood_vessels, poultry).
+legal_category(case_roast_cleaned_blood_vessels, blood_vessels_removed).
+legal_category(case_roast_cleaned_blood_vessels, roast_meat).
+legal_category(case_roast_cleaned_blood_vessels, no_salting).
+
+item(case_whole_cleaned_blood_vessels).
+legal_category(case_whole_cleaned_blood_vessels, poultry).
+legal_category(case_whole_cleaned_blood_vessels, blood_vessels_removed).
+legal_category(case_whole_cleaned_blood_vessels, whole_piece).
+
+item(case_stringent_whole_roast).
+legal_category(case_stringent_whole_roast, poultry).
+legal_category(case_stringent_whole_roast, whole_piece).
+legal_category(case_stringent_whole_roast, roast_meat).
+legal_category(case_stringent_whole_roast, veins_cut).
+legal_category(case_stringent_whole_roast, majority_two_simanim_cut).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unpunctured_poultry_roast, unpunctured_poultry_veins_require_limb_by_limb_roasting, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast).
+expected_normative(mechaber, case_limb_by_limb_roasted_poultry, limb_by_limb_roasted_poultry_permitted, claim_yd_76_3_limb_by_limb_roasting_permits).
+expected_normative(mechaber, case_raw_meat_from_unpunctured_poultry, raw_meat_requires_cut_and_salt, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+expected_normative(mechaber, case_raw_cleaned_blood_vessels, blood_vessels_removed_raw_without_salting_permitted, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt).
+expected_normative(mechaber, case_roast_cleaned_blood_vessels, blood_vessels_removed_roast_without_salting_permitted, claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt).
+expected_normative(mechaber, case_whole_cleaned_blood_vessels, blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted).
+expected_normative(yesh_machmirim, case_stringent_whole_roast, whole_roast_requires_veins_and_majority_simanim_cut, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

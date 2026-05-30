@@ -1,0 +1,45 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+item(case_raw_cut_and_salted_poultry).
+legal_category(case_raw_cut_and_salted_poultry, poultry).
+legal_category(case_raw_cut_and_salted_poultry, unpunctured_veins_at_slaughter).
+legal_category(case_raw_cut_and_salted_poultry, raw_meat).
+legal_category(case_raw_cut_and_salted_poultry, cut_and_salted).
+
+item(case_cleaned_whole_not_roast).
+legal_category(case_cleaned_whole_not_roast, poultry).
+legal_category(case_cleaned_whole_not_roast, blood_vessels_removed).
+legal_category(case_cleaned_whole_not_roast, whole_piece).
+
+item(case_stringent_whole_roast_boundary).
+legal_category(case_stringent_whole_roast_boundary, poultry).
+legal_category(case_stringent_whole_roast_boundary, whole_piece).
+legal_category(case_stringent_whole_roast_boundary, roast_meat).
+legal_category(case_stringent_whole_roast_boundary, veins_cut).
+legal_category(case_stringent_whole_roast_boundary, majority_two_simanim_cut).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_raw_cut_and_salted_poultry, raw_meat_requires_cut_and_salt, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+expected_normative(mechaber, case_raw_cut_and_salted_poultry, raw_meat_cut_and_salted_permitted, claim_yd_76_3_raw_meat_requires_cut_and_salt).
+expected_normative(mechaber, case_cleaned_whole_not_roast, blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted).
+expected_normative(yesh_machmirim, case_stringent_whole_roast_boundary, whole_roast_requires_veins_and_majority_simanim_cut, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+private pred provenance_record(symbol, symbol, symbol, symbol).
+private pred expected_provenance(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_provenance(symbol, symbol, symbol, symbol).
+
+provenance_record(Ref, Claim, Rule, World) :-
+  source_ref(Ref, SourceLabel),
+  source_claim(Claim, Ref, ClaimText),
+  supports_claim(Rule, Claim),
+  holds_in(World, Authority, Claim).
+
+expected_provenance(ref_yd_76_3, claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, rule_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_limb_by_limb_roasting_permits, rule_yd_76_3_limb_by_limb_roasting_permits, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_raw_meat_requires_cut_and_salt, rule_yd_76_3_raw_meat_requires_cut_and_salt, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_raw_meat_requires_cut_and_salt, rule_yd_76_3_raw_meat_cut_and_salted_permitted, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, rule_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, rule_yd_76_3_blood_vessels_removed_roast_permitted_without_salt, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, rule_yd_76_3_blood_vessels_removed_whole_piece_permitted, mechaber).
+expected_provenance(ref_yd_76_3, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, rule_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, yesh_machmirim).
+
+missing_expected(Ref, Claim, Rule, World) :-
+  expected_provenance(Ref, Claim, Rule, World),
+  not provenance_record(Ref, Claim, Rule, World).
+
+unexpected_provenance(Ref, Claim, Rule, World) :-
+  provenance_record(Ref, Claim, Rule, World),
+  not expected_provenance(Ref, Claim, Rule, World).
+
+:- missing_expected(Ref, Claim, Rule, World).
+:- unexpected_provenance(Ref, Claim, Rule, World).
+
+?- provenance_record(Ref, Claim, Rule, World).

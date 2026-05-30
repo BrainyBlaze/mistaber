@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_3_unpunctured_poultry_veins_forbid_until_limb_roast, claim_yd_76_3_limb_by_limb_roasting_permits, unpunctured_veins_prohibition_vs_limb_roast_permission_path).
+expected_conflict(claim_yd_76_3_raw_meat_requires_cut_and_salt, claim_yd_76_3_blood_vessels_removed_raw_permitted_without_salt, raw_cut_salt_requirement_vs_blood_vessels_removed_permission).
+expected_conflict(claim_yd_76_3_blood_vessels_removed_whole_piece_permitted, claim_yd_76_3_stringent_whole_roast_requires_veins_and_simanim_cut, whole_piece_permission_vs_stringent_roast_requirement).
+
+actual_conflict(Left, Right, Reason) :-
+  conflict(Left, Right, Reason).
+
+missing_expected(Left, Right, Reason) :-
+  expected_conflict(Left, Right, Reason),
+  not actual_conflict(Left, Right, Reason).
+
+unexpected_conflict(Left, Right, Reason) :-
+  actual_conflict(Left, Right, Reason),
+  not expected_conflict(Left, Right, Reason).
+
+:- missing_expected(Left, Right, Reason).
+:- unexpected_conflict(Left, Right, Reason).
+
+?- conflict(Left, Right, Reason).
