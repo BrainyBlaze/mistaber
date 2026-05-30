@@ -1,0 +1,42 @@
+slice_id: smicha86_u08_s69_seif_17
+generated_at: '2026-05-30T01:52:00+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:17"
+cases:
+  - scenario: positive
+    expected_rows: 5
+    covers:
+      - Mechaber permission for hot food use in a perforated salting vessel
+      - stricter view forbidding hot food use in that perforated vessel context
+      - Rema lechatchila caution against hot food use
+      - Rema bedieved permission for the same hot food use
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - non-perforated vessel does not trigger the perforated-vessel permission
+      - cold food use is outside this hot-food slice
+      - ordinary serving vessel is outside the salting-vessel condition
+      - strict view context without hot food use does not trigger the strict outcome
+  - scenario: boundary
+    expected_rows: 3
+    covers:
+      - perforated hot-food permission versus non-perforated boundary
+      - lechatchila caution as a separate Rema outcome
+      - bedieved permission as a separate Rema outcome
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - permissive and strict views as a review-visible dispute
+      - bedieved permission as an exception to lechatchila caution
+      - bedieved permission as an exception to the stricter hot-food view
+      - lechatchila and bedieved outcomes as a boundary pair
+  - scenario: provenance
+    expected_rows: 35
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

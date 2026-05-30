@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.
+
+item(case_nonperforated_hot_food).
+legal_category(case_nonperforated_hot_food, vessel).
+legal_category(case_nonperforated_hot_food, nonperforated_vessel).
+legal_category(case_nonperforated_hot_food, salting_vessel).
+legal_category(case_nonperforated_hot_food, hot_food_use).
+
+item(case_perforated_cold_food).
+legal_category(case_perforated_cold_food, vessel).
+legal_category(case_perforated_cold_food, perforated_vessel).
+legal_category(case_perforated_cold_food, salting_vessel).
+legal_category(case_perforated_cold_food, cold_food_use).
+
+item(case_perforated_not_salting_vessel).
+legal_category(case_perforated_not_salting_vessel, vessel).
+legal_category(case_perforated_not_salting_vessel, perforated_vessel).
+legal_category(case_perforated_not_salting_vessel, ordinary_serving_vessel).
+legal_category(case_perforated_not_salting_vessel, hot_food_use).
+
+item(case_strict_context_missing_hot).
+legal_category(case_strict_context_missing_hot, vessel).
+legal_category(case_strict_context_missing_hot, perforated_vessel).
+legal_category(case_strict_context_missing_hot, salting_vessel).
+legal_category(case_strict_context_missing_hot, strict_view_context).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

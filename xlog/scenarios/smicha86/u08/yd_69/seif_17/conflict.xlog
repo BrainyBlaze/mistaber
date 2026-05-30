@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_17_rema_bedieved_hot_food_permitted, claim_yd_69_17_rema_lechatchila_avoid_hot_food).
+expected_exception(claim_yd_69_17_rema_bedieved_hot_food_permitted, claim_yd_69_17_some_forbid_hot_food).
+expected_conflict(claim_yd_69_17_perforated_vessel_hot_food_permitted, claim_yd_69_17_some_forbid_hot_food, perforated_vessel_hot_food_dispute).
+expected_conflict(claim_yd_69_17_rema_lechatchila_avoid_hot_food, claim_yd_69_17_rema_bedieved_hot_food_permitted, lechatchila_vs_bedieved_hot_food_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

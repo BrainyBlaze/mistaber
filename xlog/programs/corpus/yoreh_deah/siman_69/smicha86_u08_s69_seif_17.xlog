@@ -1,0 +1,93 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_17, "Shulchan Arukh, Yoreh De'ah 69:17").
+
+source_claim(claim_yd_69_17_perforated_vessel_hot_food_permitted, ref_yd_69_17, "Mechaber permits hot food use in a perforated salting vessel.").
+source_claim(claim_yd_69_17_some_forbid_hot_food, ref_yd_69_17, "Mechaber records a stricter view forbidding hot food use in the perforated salting vessel.").
+source_claim(claim_yd_69_17_rema_lechatchila_avoid_hot_food, ref_yd_69_17, "Rema says to avoid hot food use in the perforated salting vessel lechatchila.").
+source_claim(claim_yd_69_17_rema_bedieved_hot_food_permitted, ref_yd_69_17, "Rema permits the hot food use post facto.").
+
+supports_claim(rule_yd_69_17_perforated_vessel_hot_food_permitted, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+supports_claim(rule_yd_69_17_some_forbid_hot_food, claim_yd_69_17_some_forbid_hot_food).
+supports_claim(rule_yd_69_17_rema_lechatchila_avoid_hot_food, claim_yd_69_17_rema_lechatchila_avoid_hot_food).
+supports_claim(rule_yd_69_17_rema_bedieved_hot_food_permitted, claim_yd_69_17_rema_bedieved_hot_food_permitted).
+
+authority(mechaber).
+authority(yesh_osrim).
+authority(rema).
+world(mechaber).
+world(yesh_osrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+holds_in(yesh_osrim, yesh_osrim, claim_yd_69_17_some_forbid_hot_food).
+holds_in(rema, rema, claim_yd_69_17_rema_lechatchila_avoid_hot_food).
+holds_in(rema, rema, claim_yd_69_17_rema_bedieved_hot_food_permitted).
+
+condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, vessel).
+condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, perforated_vessel).
+condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, salting_vessel).
+condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, hot_food_use).
+condition(claim_yd_69_17_some_forbid_hot_food, vessel).
+condition(claim_yd_69_17_some_forbid_hot_food, perforated_vessel).
+condition(claim_yd_69_17_some_forbid_hot_food, salting_vessel).
+condition(claim_yd_69_17_some_forbid_hot_food, hot_food_use).
+condition(claim_yd_69_17_some_forbid_hot_food, strict_view_context).
+condition(claim_yd_69_17_rema_lechatchila_avoid_hot_food, vessel).
+condition(claim_yd_69_17_rema_lechatchila_avoid_hot_food, perforated_vessel).
+condition(claim_yd_69_17_rema_lechatchila_avoid_hot_food, salting_vessel).
+condition(claim_yd_69_17_rema_lechatchila_avoid_hot_food, lechatchila_hot_food_use).
+condition(claim_yd_69_17_rema_bedieved_hot_food_permitted, vessel).
+condition(claim_yd_69_17_rema_bedieved_hot_food_permitted, perforated_vessel).
+condition(claim_yd_69_17_rema_bedieved_hot_food_permitted, salting_vessel).
+condition(claim_yd_69_17_rema_bedieved_hot_food_permitted, bedieved_hot_food_use).
+
+exception_to(claim_yd_69_17_rema_bedieved_hot_food_permitted, claim_yd_69_17_rema_lechatchila_avoid_hot_food).
+exception_to(claim_yd_69_17_rema_bedieved_hot_food_permitted, claim_yd_69_17_some_forbid_hot_food).
+conflict(claim_yd_69_17_perforated_vessel_hot_food_permitted, claim_yd_69_17_some_forbid_hot_food, perforated_vessel_hot_food_dispute).
+conflict(claim_yd_69_17_rema_lechatchila_avoid_hot_food, claim_yd_69_17_rema_bedieved_hot_food_permitted, lechatchila_vs_bedieved_hot_food_boundary).
+
+normative_outcome(mechaber, Case, perforated_vessel_hot_food_permitted, claim_yd_69_17_perforated_vessel_hot_food_permitted) :-
+  legal_category(Case, vessel),
+  legal_category(Case, perforated_vessel),
+  legal_category(Case, salting_vessel),
+  legal_category(Case, hot_food_use).
+
+normative_outcome(yesh_osrim, Case, perforated_vessel_hot_food_forbidden_by_strict_view, claim_yd_69_17_some_forbid_hot_food) :-
+  legal_category(Case, vessel),
+  legal_category(Case, perforated_vessel),
+  legal_category(Case, salting_vessel),
+  legal_category(Case, hot_food_use),
+  legal_category(Case, strict_view_context).
+
+normative_outcome(rema, Case, lechatchila_avoid_hot_food_in_perforated_vessel, claim_yd_69_17_rema_lechatchila_avoid_hot_food) :-
+  legal_category(Case, vessel),
+  legal_category(Case, perforated_vessel),
+  legal_category(Case, salting_vessel),
+  legal_category(Case, lechatchila_hot_food_use).
+
+normative_outcome(rema, Case, bedieved_hot_food_permitted_in_perforated_vessel, claim_yd_69_17_rema_bedieved_hot_food_permitted) :-
+  legal_category(Case, vessel),
+  legal_category(Case, perforated_vessel),
+  legal_category(Case, salting_vessel),
+  legal_category(Case, bedieved_hot_food_use).

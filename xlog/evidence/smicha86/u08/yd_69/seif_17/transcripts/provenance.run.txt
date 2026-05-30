@@ -1,0 +1,77 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_17/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_17 | Shulchan Arukh, Yoreh De'ah 69:17 |
++--------------+-----------------------------------+
+__xlog_query_1
++-----------------------------------------------------+--------------+--------------------------------------------------------------------------------------------+
+| c0                                                  | c1           | c2                                                                                         |
++-----------------------------------------------------+--------------+--------------------------------------------------------------------------------------------+
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | ref_yd_69_17 | Mechaber permits hot food use in a perforated salting vessel.                              |
+| claim_yd_69_17_some_forbid_hot_food                 | ref_yd_69_17 | Mechaber records a stricter view forbidding hot food use in the perforated salting vessel. |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | ref_yd_69_17 | Rema says to avoid hot food use in the perforated salting vessel lechatchila.              |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted     | ref_yd_69_17 | Rema permits the hot food use post facto.                                                  |
++-----------------------------------------------------+--------------+--------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------+-----------------------------------------------------+
+| c0                                                 | c1                                                  |
++----------------------------------------------------+-----------------------------------------------------+
+| rule_yd_69_17_perforated_vessel_hot_food_permitted | claim_yd_69_17_perforated_vessel_hot_food_permitted |
+| rule_yd_69_17_some_forbid_hot_food                 | claim_yd_69_17_some_forbid_hot_food                 |
+| rule_yd_69_17_rema_lechatchila_avoid_hot_food      | claim_yd_69_17_rema_lechatchila_avoid_hot_food      |
+| rule_yd_69_17_rema_bedieved_hot_food_permitted     | claim_yd_69_17_rema_bedieved_hot_food_permitted     |
++----------------------------------------------------+-----------------------------------------------------+
+__xlog_query_3
++------------+------------+-----------------------------------------------------+
+| c0         | c1         | c2                                                  |
++------------+------------+-----------------------------------------------------+
+| mechaber   | mechaber   | claim_yd_69_17_perforated_vessel_hot_food_permitted |
+| yesh_osrim | yesh_osrim | claim_yd_69_17_some_forbid_hot_food                 |
+| rema       | rema       | claim_yd_69_17_rema_lechatchila_avoid_hot_food      |
+| rema       | rema       | claim_yd_69_17_rema_bedieved_hot_food_permitted     |
++------------+------------+-----------------------------------------------------+
+__xlog_query_4
++-----------------------------------------------------+--------------------------+
+| c0                                                  | c1                       |
++-----------------------------------------------------+--------------------------+
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | perforated_vessel        |
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | hot_food_use             |
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | vessel                   |
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | salting_vessel           |
+| claim_yd_69_17_some_forbid_hot_food                 | perforated_vessel        |
+| claim_yd_69_17_some_forbid_hot_food                 | hot_food_use             |
+| claim_yd_69_17_some_forbid_hot_food                 | strict_view_context      |
+| claim_yd_69_17_some_forbid_hot_food                 | vessel                   |
+| claim_yd_69_17_some_forbid_hot_food                 | salting_vessel           |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | perforated_vessel        |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | lechatchila_hot_food_use |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | vessel                   |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | salting_vessel           |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted     | perforated_vessel        |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted     | bedieved_hot_food_use    |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted     | vessel                   |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted     | salting_vessel           |
++-----------------------------------------------------+--------------------------+
+__xlog_query_5
++-------------------------------------------------+------------------------------------------------+
+| c0                                              | c1                                             |
++-------------------------------------------------+------------------------------------------------+
+| claim_yd_69_17_rema_bedieved_hot_food_permitted | claim_yd_69_17_some_forbid_hot_food            |
+| claim_yd_69_17_rema_bedieved_hot_food_permitted | claim_yd_69_17_rema_lechatchila_avoid_hot_food |
++-------------------------------------------------+------------------------------------------------+
+__xlog_query_6
++-----------------------------------------------------+-------------------------------------------------+-------------------------------------------+
+| c0                                                  | c1                                              | c2                                        |
++-----------------------------------------------------+-------------------------------------------------+-------------------------------------------+
+| claim_yd_69_17_perforated_vessel_hot_food_permitted | claim_yd_69_17_some_forbid_hot_food             | perforated_vessel_hot_food_dispute        |
+| claim_yd_69_17_rema_lechatchila_avoid_hot_food      | claim_yd_69_17_rema_bedieved_hot_food_permitted | lechatchila_vs_bedieved_hot_food_boundary |
++-----------------------------------------------------+-------------------------------------------------+-------------------------------------------+
+
+[stderr]
+{"total_ms":4625,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":4200,"ops":[{"op":"union","calls":69,"duration_ms":4174},{"op":"scan","calls":82,"duration_ms":22},{"op":"join","calls":13,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"filter","calls":17,"duration_ms":0}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":424,"ops":[{"op":"project","calls":13,"duration_ms":4},{"op":"filter","calls":1,"duration_ms":1},{"op":"scan","calls":24,"duration_ms":8},{"op":"union","calls":12,"duration_ms":1},{"op":"join","calls":6,"duration_ms":1},{"op":"diff","calls":6,"duration_ms":407}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":35}
+Symbols: 30 interned (1900 bytes)
