@@ -1,0 +1,154 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+item(case_strict_absorbing_contact).
+legal_category(case_strict_absorbing_contact, meat).
+legal_category(case_strict_absorbing_contact, unsalted_or_spent_blood_meat).
+legal_category(case_strict_absorbing_contact, active_salted_meat_before_blood_emission_complete).
+
+item(case_later_salting_permission).
+legal_category(case_later_salting_permission, meat).
+legal_category(case_later_salting_permission, absorbed_from_other_piece).
+legal_category(case_later_salting_permission, subsequent_salting_planned).
+
+item(case_all_cases_permission).
+legal_category(case_all_cases_permission, meat).
+legal_category(case_all_cases_permission, mixed_salting_contact).
+
+item(case_lchatchila_strict).
+legal_category(case_lchatchila_strict, lchatchila).
+legal_category(case_lchatchila_strict, strict_absorbing_contact_boundary).
+
+item(case_rema_custom_spent_tzir).
+legal_category(case_rema_custom_spent_tzir, meat).
+legal_category(case_rema_custom_spent_tzir, spent_blood_and_tzir).
+legal_category(case_rema_custom_spent_tzir, fell_to_incomplete_salted_meat).
+
+item(case_twenty_four_contact).
+legal_category(case_twenty_four_contact, meat).
+legal_category(case_twenty_four_contact, within_twenty_four_hours_after_salting).
+legal_category(case_twenty_four_contact, touches_incomplete_salted_meat).
+
+item(case_after_twelve_no_loss).
+legal_category(case_after_twelve_no_loss, meat).
+legal_category(case_after_twelve_no_loss, no_great_loss).
+legal_category(case_after_twelve_no_loss, after_twelve_hours).
+
+item(case_before_twelve).
+legal_category(case_before_twelve, meat).
+legal_category(case_before_twelve, before_twelve_hours).
+
+item(case_unsalted_tzir).
+legal_category(case_unsalted_tzir, meat).
+legal_category(case_unsalted_tzir, unsalted_meat).
+legal_category(case_unsalted_tzir, fell_into_tzir).
+legal_category(case_unsalted_tzir, not_soaked_full_day).
+
+item(case_incomplete_salted_tzir).
+legal_category(case_incomplete_salted_tzir, meat).
+legal_category(case_incomplete_salted_tzir, salted_not_required_time).
+legal_category(case_incomplete_salted_tzir, fell_into_tzir).
+legal_category(case_incomplete_salted_tzir, not_soaked_full_day).
+
+item(case_completed_salted_tzir).
+legal_category(case_completed_salted_tzir, meat).
+legal_category(case_completed_salted_tzir, completed_required_salting_time).
+legal_category(case_completed_salted_tzir, fell_into_tzir).
+
+item(case_great_loss_within_twelve).
+legal_category(case_great_loss_within_twelve, meat).
+legal_category(case_great_loss_within_twelve, completed_required_salting_time).
+legal_category(case_great_loss_within_twelve, fell_into_tzir).
+legal_category(case_great_loss_within_twelve, great_loss).
+legal_category(case_great_loss_within_twelve, within_twelve_hours).
+legal_category(case_great_loss_within_twelve, wash_and_resalt).
+
+item(case_fell_tzir_before_required_time).
+legal_category(case_fell_tzir_before_required_time, meat).
+legal_category(case_fell_tzir_before_required_time, fell_into_tzir_before_required_salting_time).
+legal_category(case_fell_tzir_before_required_time, wash_and_resalt).
+
+item(case_resalted_without_wash).
+legal_category(case_resalted_without_wash, meat).
+legal_category(case_resalted_without_wash, fell_into_tzir).
+legal_category(case_resalted_without_wash, salted_again_without_prior_wash).
+legal_category(case_resalted_without_wash, bedieved).
+
+item(case_blood_in_kind).
+legal_category(case_blood_in_kind, meat).
+legal_category(case_blood_in_kind, blood_in_kind_fell_on_meat).
+legal_category(case_blood_in_kind, within_required_salting_time).
+legal_category(case_blood_in_kind, hot_as_roasting).
+
+item(case_part_in_tzir).
+legal_category(case_part_in_tzir, meat).
+legal_category(case_part_in_tzir, part_in_tzir).
+
+item(case_part_above_tzir).
+legal_category(case_part_above_tzir, meat).
+legal_category(case_part_above_tzir, part_above_tzir).
+
+item(case_ground_tzir).
+legal_category(case_ground_tzir, meat).
+legal_category(case_ground_tzir, fell_into_tzir_on_ground).
+
+item(case_nonperforated_contact).
+legal_category(case_nonperforated_contact, meat).
+legal_category(case_nonperforated_contact, touched_forbidden_nonperforated_vessel_piece).
+
+item(case_doubt_tzir_water).
+legal_category(case_doubt_tzir_water, meat).
+legal_category(case_doubt_tzir_water, doubt_tzir_or_water).
+
+item(case_tzir_mixed_water).
+legal_category(case_tzir_mixed_water, meat).
+legal_category(case_tzir_mixed_water, tzir_mixed_with_water).
+
+item(case_soaked_meat_cross_ref).
+legal_category(case_soaked_meat_cross_ref, meat).
+legal_category(case_soaked_meat_cross_ref, soaked_meat_case).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(strict_view, case_strict_absorbing_contact, strict_forbids_absorbing_contact, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+expected_normative(strict_view, case_strict_absorbing_contact, blood_absorption_risk, claim_yd_70_6_absorption_reason).
+expected_normative(later_salting_view, case_later_salting_permission, later_salting_releases_absorbed_blood, claim_yd_70_6_subsequent_salting_permits).
+expected_normative(all_cases_permissive_view, case_all_cases_permission, all_contact_cases_permitted, claim_yd_70_6_all_cases_permitted_view).
+expected_normative(mechaber, case_lchatchila_strict, lchatchila_follow_strict_view, claim_yd_70_6_lchatchila_follow_strict).
+expected_normative(rema, case_rema_custom_spent_tzir, custom_forbids_spent_blood_tzir_contact_even_bedieved, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted).
+expected_normative(rema, case_twenty_four_contact, within_twenty_four_tzir_emission_contact_not_forbidden, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch).
+expected_normative(rema, case_after_twelve_no_loss, no_great_loss_after_twelve_forbidden, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+expected_normative(rema, case_before_twelve, before_twelve_no_stringency, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+expected_normative(rema, case_unsalted_tzir, unsalted_into_tzir_not_forbidden_before_full_day, claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day).
+expected_normative(rema, case_incomplete_salted_tzir, incomplete_salted_into_tzir_permitted_before_full_day, claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day).
+expected_normative(some_authorities, case_completed_salted_tzir, completed_salting_into_tzir_forbidden, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+expected_normative(some_authorities, case_great_loss_within_twelve, completed_salting_into_tzir_forbidden, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+expected_normative(rema, case_great_loss_within_twelve, great_loss_within_twelve_permitted_by_wash_resalt, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt).
+expected_normative(rema, case_fell_tzir_before_required_time, fell_into_tzir_before_required_time_wash_and_resalt, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved).
+expected_normative(rema, case_resalted_without_wash, resalted_without_prior_wash_bedieved_permitted, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved).
+expected_normative(rema, case_blood_in_kind, blood_in_kind_forbids_meat_during_salting, claim_yd_70_6_blood_in_kind_during_salting_forbidden).
+expected_normative(rema, case_part_in_tzir, part_inside_tzir_forbidden_immediately, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+expected_normative(rema, case_part_above_tzir, part_above_tzir_permitted, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+expected_normative(rema, case_ground_tzir, ground_tzir_treated_like_vessel_tzir, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir).
+expected_normative(rema, case_nonperforated_contact, nonperforated_forbidden_piece_contact_treated_like_tzir, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir).
+expected_normative(rema, case_doubt_tzir_water, doubt_tzir_or_water_permitted, claim_yd_70_6_doubt_tzir_or_water_permitted).
+expected_normative(rema, case_tzir_mixed_water, tzir_mixed_water_not_hot_and_not_forbidding, claim_yd_70_6_tzir_mixed_water_not_hot).
+expected_normative(rema, case_soaked_meat_cross_ref, soaked_meat_law_deferred_to_yd_105, claim_yd_70_6_soaked_meat_cross_ref_105).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

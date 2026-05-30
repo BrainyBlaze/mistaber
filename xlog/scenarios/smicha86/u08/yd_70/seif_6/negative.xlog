@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+item(case_plain_water_contact).
+legal_category(case_plain_water_contact, meat).
+legal_category(case_plain_water_contact, water_only).
+legal_category(case_plain_water_contact, no_tzir).
+legal_category(case_plain_water_contact, no_blood_in_kind).
+
+item(case_salted_completed_without_tzir_contact).
+legal_category(case_salted_completed_without_tzir_contact, meat).
+legal_category(case_salted_completed_without_tzir_contact, completed_required_salting_time).
+legal_category(case_salted_completed_without_tzir_contact, no_tzir).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

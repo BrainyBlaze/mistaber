@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+item(case_after_twelve_no_loss).
+legal_category(case_after_twelve_no_loss, meat).
+legal_category(case_after_twelve_no_loss, no_great_loss).
+legal_category(case_after_twelve_no_loss, after_twelve_hours).
+
+item(case_before_twelve).
+legal_category(case_before_twelve, meat).
+legal_category(case_before_twelve, before_twelve_hours).
+
+item(case_part_in_tzir).
+legal_category(case_part_in_tzir, meat).
+legal_category(case_part_in_tzir, part_in_tzir).
+
+item(case_part_above_tzir).
+legal_category(case_part_above_tzir, meat).
+legal_category(case_part_above_tzir, part_above_tzir).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_after_twelve_no_loss, no_great_loss_after_twelve_forbidden, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+expected_normative(rema, case_before_twelve, before_twelve_no_stringency, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+expected_normative(rema, case_part_in_tzir, part_inside_tzir_forbidden_immediately, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+expected_normative(rema, case_part_above_tzir, part_above_tzir_permitted, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,160 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_6/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_70_6 | Shulchan Arukh, Yoreh De'ah 70:6 |
++-------------+----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                             | c1          | c2                                                                                                                                    |
++--------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        | ref_yd_70_6 | The strict view forbids contact between unsalted or blood-expended meat and salted meat still expelling blood.                        |
+| claim_yd_70_6_absorption_reason                                                | ref_yd_70_6 | The reason for the strict prohibition is absorption from the actively expelling neighboring meat.                                     |
+| claim_yd_70_6_subsequent_salting_permits                                       | ref_yd_70_6 | One permissive view allows the case when later salting will expel absorbed blood.                                                     |
+| claim_yd_70_6_all_cases_permitted_view                                         | ref_yd_70_6 | A broader permissive view permits the contact case in all listed forms.                                                               |
+| claim_yd_70_6_lchatchila_follow_strict                                         | ref_yd_70_6 | Lechatchila, the practice follows the strict forbidding view.                                                                         |
+| claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      | ref_yd_70_6 | Rema records a custom to forbid, even bedieved, spent-blood-and-tzir meat that contacts meat still within its salting period.         |
+| claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       | ref_yd_70_6 | Rema records the custom that meat still within the twenty-four-hour tzir-emission window is not forbidden by this contact.            |
+| claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent | ref_yd_70_6 | Rema distinguishes no-great-loss cases after twelve hours from the before-twelve-hours boundary.                                      |
+| claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 | ref_yd_70_6 | Unsalted meat that fell into tzir is not forbidden before full-day soaking because its own blood emission expels what it absorbed.    |
+| claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            | ref_yd_70_6 | Meat salted for less than the required time that fell into tzir may be permitted if not soaked a full day.                            |
+| claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       | ref_yd_70_6 | Some forbid meat that completed the salting time and then fell into tzir.                                                             |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | ref_yd_70_6 | For great loss, completed-salting meat that fell into tzir may be permitted within twelve hours through washing and resalting.        |
+| claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           | ref_yd_70_6 | A fall into tzir before salting completion requires washing and resalting, but resalting without prior washing is bedieved permitted. |
+| claim_yd_70_6_blood_in_kind_during_salting_forbidden                           | ref_yd_70_6 | Rema distinguishes blood-in-kind from tzir: blood-in-kind on meat during the salting time forbids the meat.                           |
+| claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    | ref_yd_70_6 | The tzir prohibition applies immediately only to the submerged portion; the portion above the tzir remains permitted.                 |
+| claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    | ref_yd_70_6 | Rema treats ground tzir like vessel tzir, and treats contact with a forbidden non-perforated-vessel salted piece like tzir contact.   |
+| claim_yd_70_6_doubt_tzir_or_water_permitted                                    | ref_yd_70_6 | Doubt between tzir and water is permitted due to rabbinic-doubt leniency.                                                             |
+| claim_yd_70_6_tzir_mixed_water_not_hot                                         | ref_yd_70_6 | Water mixed into tzir removes its hot-status effect and prevents it from forbidding.                                                  |
+| claim_yd_70_6_soaked_meat_cross_ref_105                                        | ref_yd_70_6 | Rema defers the law of soaked meat to YD 105.                                                                                         |
++--------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-----------------------------------------------+--------------------------------------------------------------------------------+
+| c0                                            | c1                                                                             |
++-----------------------------------------------+--------------------------------------------------------------------------------+
+| rule_yd_70_6_strict_forbids_contact           | claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        |
+| rule_yd_70_6_absorption_reason                | claim_yd_70_6_absorption_reason                                                |
+| rule_yd_70_6_later_salting_permits            | claim_yd_70_6_subsequent_salting_permits                                       |
+| rule_yd_70_6_all_cases_permitted              | claim_yd_70_6_all_cases_permitted_view                                         |
+| rule_yd_70_6_lchatchila_strict                | claim_yd_70_6_lchatchila_follow_strict                                         |
+| rule_yd_70_6_rema_custom_forbids_spent_tzir   | claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      |
+| rule_yd_70_6_tzir_twenty_four_custom          | claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       |
+| rule_yd_70_6_twelve_hour_boundary             | claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent |
+| rule_yd_70_6_unsalted_tzir_not_forbidden      | claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 |
+| rule_yd_70_6_incomplete_salted_tzir_permitted | claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            |
+| rule_yd_70_6_completed_salting_tzir_forbidden | claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       |
+| rule_yd_70_6_great_loss_wash_resalt           | claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   |
+| rule_yd_70_6_tzir_fall_resalt_bedieved        | claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           |
+| rule_yd_70_6_blood_in_kind_forbidden          | claim_yd_70_6_blood_in_kind_during_salting_forbidden                           |
+| rule_yd_70_6_tzir_part_boundary               | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    |
+| rule_yd_70_6_tzir_equivalence_cases           | claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    |
+| rule_yd_70_6_doubt_tzir_water                 | claim_yd_70_6_doubt_tzir_or_water_permitted                                    |
+| rule_yd_70_6_tzir_mixed_water                 | claim_yd_70_6_tzir_mixed_water_not_hot                                         |
+| rule_yd_70_6_soaked_meat_cross_ref            | claim_yd_70_6_soaked_meat_cross_ref_105                                        |
++-----------------------------------------------+--------------------------------------------------------------------------------+
+__xlog_query_3
++---------------------------+---------------------------+--------------------------------------------------------------------------------+
+| c0                        | c1                        | c2                                                                             |
++---------------------------+---------------------------+--------------------------------------------------------------------------------+
+| strict_view               | strict_view               | claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        |
+| strict_view               | strict_view               | claim_yd_70_6_absorption_reason                                                |
+| later_salting_view        | later_salting_view        | claim_yd_70_6_subsequent_salting_permits                                       |
+| all_cases_permissive_view | all_cases_permissive_view | claim_yd_70_6_all_cases_permitted_view                                         |
+| mechaber                  | mechaber                  | claim_yd_70_6_lchatchila_follow_strict                                         |
+| rema                      | rema                      | claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      |
+| rema                      | rema                      | claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       |
+| rema                      | rema                      | claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent |
+| rema                      | rema                      | claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 |
+| rema                      | rema                      | claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            |
+| rema                      | rema                      | claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   |
+| rema                      | rema                      | claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           |
+| rema                      | rema                      | claim_yd_70_6_blood_in_kind_during_salting_forbidden                           |
+| rema                      | rema                      | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    |
+| rema                      | rema                      | claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    |
+| rema                      | rema                      | claim_yd_70_6_doubt_tzir_or_water_permitted                                    |
+| rema                      | rema                      | claim_yd_70_6_tzir_mixed_water_not_hot                                         |
+| rema                      | rema                      | claim_yd_70_6_soaked_meat_cross_ref_105                                        |
+| some_authorities          | some_authorities          | claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       |
++---------------------------+---------------------------+--------------------------------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------------------------------+---------------------------------------------------+
+| c0                                                                             | c1                                                |
++--------------------------------------------------------------------------------+---------------------------------------------------+
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        | active_salted_meat_before_blood_emission_complete |
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        | meat                                              |
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        | unsalted_or_spent_blood_meat                      |
+| claim_yd_70_6_absorption_reason                                                | active_salted_meat_before_blood_emission_complete |
+| claim_yd_70_6_absorption_reason                                                | absorbs_from_neighbor                             |
+| claim_yd_70_6_subsequent_salting_permits                                       | subsequent_salting_planned                        |
+| claim_yd_70_6_subsequent_salting_permits                                       | absorbed_from_other_piece                         |
+| claim_yd_70_6_all_cases_permitted_view                                         | mixed_salting_contact                             |
+| claim_yd_70_6_lchatchila_follow_strict                                         | lchatchila                                        |
+| claim_yd_70_6_lchatchila_follow_strict                                         | strict_absorbing_contact_boundary                 |
+| claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      | spent_blood_and_tzir                              |
+| claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      | fell_to_incomplete_salted_meat                    |
+| claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       | within_twenty_four_hours_after_salting            |
+| claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       | touches_incomplete_salted_meat                    |
+| claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent | after_twelve_hours                                |
+| claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent | no_great_loss                                     |
+| claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent | before_twelve_hours                               |
+| claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 | unsalted_meat                                     |
+| claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 | fell_into_tzir                                    |
+| claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 | not_soaked_full_day                               |
+| claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            | salted_not_required_time                          |
+| claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            | fell_into_tzir                                    |
+| claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            | not_soaked_full_day                               |
+| claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       | completed_required_salting_time                   |
+| claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       | fell_into_tzir                                    |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | completed_required_salting_time                   |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | great_loss                                        |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | fell_into_tzir                                    |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | within_twelve_hours                               |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   | wash_and_resalt                                   |
+| claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           | salted_again_without_prior_wash                   |
+| claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           | wash_and_resalt                                   |
+| claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           | fell_into_tzir_before_required_salting_time       |
+| claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           | bedieved                                          |
+| claim_yd_70_6_blood_in_kind_during_salting_forbidden                           | blood_in_kind_fell_on_meat                        |
+| claim_yd_70_6_blood_in_kind_during_salting_forbidden                           | within_required_salting_time                      |
+| claim_yd_70_6_blood_in_kind_during_salting_forbidden                           | hot_as_roasting                                   |
+| claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    | part_in_tzir                                      |
+| claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    | part_above_tzir                                   |
+| claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    | fell_into_tzir_on_ground                          |
+| claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    | touched_forbidden_nonperforated_vessel_piece      |
+| claim_yd_70_6_doubt_tzir_or_water_permitted                                    | doubt_tzir_or_water                               |
+| claim_yd_70_6_doubt_tzir_or_water_permitted                                    | rabbinic_doubt                                    |
+| claim_yd_70_6_tzir_mixed_water_not_hot                                         | tzir_mixed_with_water                             |
+| claim_yd_70_6_tzir_mixed_water_not_hot                                         | not_hot_as_roasting                               |
+| claim_yd_70_6_soaked_meat_cross_ref_105                                        | soaked_meat_case                                  |
+| claim_yd_70_6_soaked_meat_cross_ref_105                                        | cross_reference_yd_105                            |
++--------------------------------------------------------------------------------+---------------------------------------------------+
+__xlog_query_5
++--------------------------------------------------------------+---------------------------------------------------------------------------+
+| c0                                                           | c1                                                                        |
++--------------------------------------------------------------+---------------------------------------------------------------------------+
+| claim_yd_70_6_subsequent_salting_permits                     | claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted   |
+| claim_yd_70_6_all_cases_permitted_view                       | claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted   |
+| claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch     | claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted |
+| claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt | claim_yd_70_6_completed_salting_into_tzir_forbidden_some                  |
+| claim_yd_70_6_doubt_tzir_or_water_permitted                  | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted               |
+| claim_yd_70_6_tzir_mixed_water_not_hot                       | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted               |
++--------------------------------------------------------------+---------------------------------------------------------------------------+
+__xlog_query_6
++---------------------------------------------------------------------------+--------------------------------------------------------------+--------------------------------------------------+
+| c0                                                                        | c1                                                           | c2                                               |
++---------------------------------------------------------------------------+--------------------------------------------------------------+--------------------------------------------------+
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted   | claim_yd_70_6_subsequent_salting_permits                     | strict_contact_vs_later_salting_permission       |
+| claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted   | claim_yd_70_6_all_cases_permitted_view                       | strict_contact_vs_all_cases_permission           |
+| claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted | claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch     | spent_tzir_custom_vs_tzir_emission_window        |
+| claim_yd_70_6_completed_salting_into_tzir_forbidden_some                  | claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt | completed_tzir_forbidden_vs_great_loss_exception |
+| claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted               | claim_yd_70_6_doubt_tzir_or_water_permitted                  | tzir_forbidden_vs_rabbinic_doubt_leniency        |
+| claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted               | claim_yd_70_6_tzir_mixed_water_not_hot                       | tzir_forbidden_vs_water_dilution_boundary        |
++---------------------------------------------------------------------------+--------------------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":3977,"strata":[{"stratum":0,"rules":227,"recursive":false,"iterations":1,"duration_ms":3863,"ops":[{"op":"project","calls":23,"duration_ms":0},{"op":"filter","calls":66,"duration_ms":1},{"op":"scan","calls":270,"duration_ms":20},{"op":"union","calls":227,"duration_ms":3836},{"op":"join","calls":43,"duration_ms":0}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":113,"ops":[{"op":"diff","calls":6,"duration_ms":108},{"op":"join","calls":6,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":2},{"op":"union","calls":12,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0},{"op":"project","calls":13,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":118}
+Symbols: 134 interned (9486 bytes)

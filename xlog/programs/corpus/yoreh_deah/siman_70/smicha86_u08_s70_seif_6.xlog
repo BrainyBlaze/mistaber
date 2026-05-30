@@ -1,0 +1,270 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_6, "Shulchan Arukh, Yoreh De'ah 70:6").
+
+source_claim(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, ref_yd_70_6, "The strict view forbids contact between unsalted or blood-expended meat and salted meat still expelling blood.").
+source_claim(claim_yd_70_6_absorption_reason, ref_yd_70_6, "The reason for the strict prohibition is absorption from the actively expelling neighboring meat.").
+source_claim(claim_yd_70_6_subsequent_salting_permits, ref_yd_70_6, "One permissive view allows the case when later salting will expel absorbed blood.").
+source_claim(claim_yd_70_6_all_cases_permitted_view, ref_yd_70_6, "A broader permissive view permits the contact case in all listed forms.").
+source_claim(claim_yd_70_6_lchatchila_follow_strict, ref_yd_70_6, "Lechatchila, the practice follows the strict forbidding view.").
+source_claim(claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted, ref_yd_70_6, "Rema records a custom to forbid, even bedieved, spent-blood-and-tzir meat that contacts meat still within its salting period.").
+source_claim(claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, ref_yd_70_6, "Rema records the custom that meat still within the twenty-four-hour tzir-emission window is not forbidden by this contact.").
+source_claim(claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent, ref_yd_70_6, "Rema distinguishes no-great-loss cases after twelve hours from the before-twelve-hours boundary.").
+source_claim(claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day, ref_yd_70_6, "Unsalted meat that fell into tzir is not forbidden before full-day soaking because its own blood emission expels what it absorbed.").
+source_claim(claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day, ref_yd_70_6, "Meat salted for less than the required time that fell into tzir may be permitted if not soaked a full day.").
+source_claim(claim_yd_70_6_completed_salting_into_tzir_forbidden_some, ref_yd_70_6, "Some forbid meat that completed the salting time and then fell into tzir.").
+source_claim(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, ref_yd_70_6, "For great loss, completed-salting meat that fell into tzir may be permitted within twelve hours through washing and resalting.").
+source_claim(claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved, ref_yd_70_6, "A fall into tzir before salting completion requires washing and resalting, but resalting without prior washing is bedieved permitted.").
+source_claim(claim_yd_70_6_blood_in_kind_during_salting_forbidden, ref_yd_70_6, "Rema distinguishes blood-in-kind from tzir: blood-in-kind on meat during the salting time forbids the meat.").
+source_claim(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, ref_yd_70_6, "The tzir prohibition applies immediately only to the submerged portion; the portion above the tzir remains permitted.").
+source_claim(claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir, ref_yd_70_6, "Rema treats ground tzir like vessel tzir, and treats contact with a forbidden non-perforated-vessel salted piece like tzir contact.").
+source_claim(claim_yd_70_6_doubt_tzir_or_water_permitted, ref_yd_70_6, "Doubt between tzir and water is permitted due to rabbinic-doubt leniency.").
+source_claim(claim_yd_70_6_tzir_mixed_water_not_hot, ref_yd_70_6, "Water mixed into tzir removes its hot-status effect and prevents it from forbidding.").
+source_claim(claim_yd_70_6_soaked_meat_cross_ref_105, ref_yd_70_6, "Rema defers the law of soaked meat to YD 105.").
+
+supports_claim(rule_yd_70_6_strict_forbids_contact, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+supports_claim(rule_yd_70_6_absorption_reason, claim_yd_70_6_absorption_reason).
+supports_claim(rule_yd_70_6_later_salting_permits, claim_yd_70_6_subsequent_salting_permits).
+supports_claim(rule_yd_70_6_all_cases_permitted, claim_yd_70_6_all_cases_permitted_view).
+supports_claim(rule_yd_70_6_lchatchila_strict, claim_yd_70_6_lchatchila_follow_strict).
+supports_claim(rule_yd_70_6_rema_custom_forbids_spent_tzir, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted).
+supports_claim(rule_yd_70_6_tzir_twenty_four_custom, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch).
+supports_claim(rule_yd_70_6_twelve_hour_boundary, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+supports_claim(rule_yd_70_6_unsalted_tzir_not_forbidden, claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day).
+supports_claim(rule_yd_70_6_incomplete_salted_tzir_permitted, claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day).
+supports_claim(rule_yd_70_6_completed_salting_tzir_forbidden, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+supports_claim(rule_yd_70_6_great_loss_wash_resalt, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt).
+supports_claim(rule_yd_70_6_tzir_fall_resalt_bedieved, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved).
+supports_claim(rule_yd_70_6_blood_in_kind_forbidden, claim_yd_70_6_blood_in_kind_during_salting_forbidden).
+supports_claim(rule_yd_70_6_tzir_part_boundary, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+supports_claim(rule_yd_70_6_tzir_equivalence_cases, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir).
+supports_claim(rule_yd_70_6_doubt_tzir_water, claim_yd_70_6_doubt_tzir_or_water_permitted).
+supports_claim(rule_yd_70_6_tzir_mixed_water, claim_yd_70_6_tzir_mixed_water_not_hot).
+supports_claim(rule_yd_70_6_soaked_meat_cross_ref, claim_yd_70_6_soaked_meat_cross_ref_105).
+
+authority(strict_view).
+authority(later_salting_view).
+authority(all_cases_permissive_view).
+authority(mechaber).
+authority(rema).
+authority(some_authorities).
+world(strict_view).
+world(later_salting_view).
+world(all_cases_permissive_view).
+world(mechaber).
+world(rema).
+world(some_authorities).
+
+holds_in(strict_view, strict_view, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+holds_in(strict_view, strict_view, claim_yd_70_6_absorption_reason).
+holds_in(later_salting_view, later_salting_view, claim_yd_70_6_subsequent_salting_permits).
+holds_in(all_cases_permissive_view, all_cases_permissive_view, claim_yd_70_6_all_cases_permitted_view).
+holds_in(mechaber, mechaber, claim_yd_70_6_lchatchila_follow_strict).
+holds_in(rema, rema, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted).
+holds_in(rema, rema, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch).
+holds_in(rema, rema, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent).
+holds_in(rema, rema, claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day).
+holds_in(rema, rema, claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day).
+holds_in(some_authorities, some_authorities, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+holds_in(rema, rema, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt).
+holds_in(rema, rema, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved).
+holds_in(rema, rema, claim_yd_70_6_blood_in_kind_during_salting_forbidden).
+holds_in(rema, rema, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+holds_in(rema, rema, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir).
+holds_in(rema, rema, claim_yd_70_6_doubt_tzir_or_water_permitted).
+holds_in(rema, rema, claim_yd_70_6_tzir_mixed_water_not_hot).
+holds_in(rema, rema, claim_yd_70_6_soaked_meat_cross_ref_105).
+
+condition(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, meat).
+condition(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, unsalted_or_spent_blood_meat).
+condition(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, active_salted_meat_before_blood_emission_complete).
+condition(claim_yd_70_6_absorption_reason, absorbs_from_neighbor).
+condition(claim_yd_70_6_absorption_reason, active_salted_meat_before_blood_emission_complete).
+condition(claim_yd_70_6_subsequent_salting_permits, absorbed_from_other_piece).
+condition(claim_yd_70_6_subsequent_salting_permits, subsequent_salting_planned).
+condition(claim_yd_70_6_all_cases_permitted_view, mixed_salting_contact).
+condition(claim_yd_70_6_lchatchila_follow_strict, lchatchila).
+condition(claim_yd_70_6_lchatchila_follow_strict, strict_absorbing_contact_boundary).
+condition(claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted, spent_blood_and_tzir).
+condition(claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted, fell_to_incomplete_salted_meat).
+condition(claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, within_twenty_four_hours_after_salting).
+condition(claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, touches_incomplete_salted_meat).
+condition(claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent, no_great_loss).
+condition(claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent, after_twelve_hours).
+condition(claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent, before_twelve_hours).
+condition(claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day, unsalted_meat).
+condition(claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day, fell_into_tzir).
+condition(claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day, not_soaked_full_day).
+condition(claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day, salted_not_required_time).
+condition(claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day, fell_into_tzir).
+condition(claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day, not_soaked_full_day).
+condition(claim_yd_70_6_completed_salting_into_tzir_forbidden_some, completed_required_salting_time).
+condition(claim_yd_70_6_completed_salting_into_tzir_forbidden_some, fell_into_tzir).
+condition(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, completed_required_salting_time).
+condition(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, fell_into_tzir).
+condition(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, great_loss).
+condition(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, within_twelve_hours).
+condition(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, wash_and_resalt).
+condition(claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved, fell_into_tzir_before_required_salting_time).
+condition(claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved, wash_and_resalt).
+condition(claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved, salted_again_without_prior_wash).
+condition(claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved, bedieved).
+condition(claim_yd_70_6_blood_in_kind_during_salting_forbidden, blood_in_kind_fell_on_meat).
+condition(claim_yd_70_6_blood_in_kind_during_salting_forbidden, within_required_salting_time).
+condition(claim_yd_70_6_blood_in_kind_during_salting_forbidden, hot_as_roasting).
+condition(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, part_in_tzir).
+condition(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, part_above_tzir).
+condition(claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir, fell_into_tzir_on_ground).
+condition(claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir, touched_forbidden_nonperforated_vessel_piece).
+condition(claim_yd_70_6_doubt_tzir_or_water_permitted, doubt_tzir_or_water).
+condition(claim_yd_70_6_doubt_tzir_or_water_permitted, rabbinic_doubt).
+condition(claim_yd_70_6_tzir_mixed_water_not_hot, tzir_mixed_with_water).
+condition(claim_yd_70_6_tzir_mixed_water_not_hot, not_hot_as_roasting).
+condition(claim_yd_70_6_soaked_meat_cross_ref_105, soaked_meat_case).
+condition(claim_yd_70_6_soaked_meat_cross_ref_105, cross_reference_yd_105).
+
+exception_to(claim_yd_70_6_subsequent_salting_permits, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+exception_to(claim_yd_70_6_all_cases_permitted_view, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+exception_to(claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted).
+exception_to(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+exception_to(claim_yd_70_6_doubt_tzir_or_water_permitted, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+exception_to(claim_yd_70_6_tzir_mixed_water_not_hot, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+
+conflict(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, claim_yd_70_6_subsequent_salting_permits, strict_contact_vs_later_salting_permission).
+conflict(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, claim_yd_70_6_all_cases_permitted_view, strict_contact_vs_all_cases_permission).
+conflict(claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, spent_tzir_custom_vs_tzir_emission_window).
+conflict(claim_yd_70_6_completed_salting_into_tzir_forbidden_some, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, completed_tzir_forbidden_vs_great_loss_exception).
+conflict(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, claim_yd_70_6_doubt_tzir_or_water_permitted, tzir_forbidden_vs_rabbinic_doubt_leniency).
+conflict(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, claim_yd_70_6_tzir_mixed_water_not_hot, tzir_forbidden_vs_water_dilution_boundary).
+
+normative_outcome(strict_view, Case, strict_forbids_absorbing_contact, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted) :-
+  legal_category(Case, meat),
+  legal_category(Case, unsalted_or_spent_blood_meat),
+  legal_category(Case, active_salted_meat_before_blood_emission_complete).
+
+normative_outcome(strict_view, Case, blood_absorption_risk, claim_yd_70_6_absorption_reason) :-
+  legal_category(Case, meat),
+  legal_category(Case, unsalted_or_spent_blood_meat),
+  legal_category(Case, active_salted_meat_before_blood_emission_complete).
+
+normative_outcome(later_salting_view, Case, later_salting_releases_absorbed_blood, claim_yd_70_6_subsequent_salting_permits) :-
+  legal_category(Case, meat),
+  legal_category(Case, absorbed_from_other_piece),
+  legal_category(Case, subsequent_salting_planned).
+
+normative_outcome(all_cases_permissive_view, Case, all_contact_cases_permitted, claim_yd_70_6_all_cases_permitted_view) :-
+  legal_category(Case, meat),
+  legal_category(Case, mixed_salting_contact).
+
+normative_outcome(mechaber, Case, lchatchila_follow_strict_view, claim_yd_70_6_lchatchila_follow_strict) :-
+  legal_category(Case, lchatchila),
+  legal_category(Case, strict_absorbing_contact_boundary).
+
+normative_outcome(rema, Case, custom_forbids_spent_blood_tzir_contact_even_bedieved, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted) :-
+  legal_category(Case, meat),
+  legal_category(Case, spent_blood_and_tzir),
+  legal_category(Case, fell_to_incomplete_salted_meat).
+
+normative_outcome(rema, Case, within_twenty_four_tzir_emission_contact_not_forbidden, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch) :-
+  legal_category(Case, meat),
+  legal_category(Case, within_twenty_four_hours_after_salting),
+  legal_category(Case, touches_incomplete_salted_meat).
+
+normative_outcome(rema, Case, no_great_loss_after_twelve_forbidden, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent) :-
+  legal_category(Case, meat),
+  legal_category(Case, no_great_loss),
+  legal_category(Case, after_twelve_hours).
+
+normative_outcome(rema, Case, before_twelve_no_stringency, claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent) :-
+  legal_category(Case, meat),
+  legal_category(Case, before_twelve_hours).
+
+normative_outcome(rema, Case, unsalted_into_tzir_not_forbidden_before_full_day, claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day) :-
+  legal_category(Case, meat),
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, fell_into_tzir),
+  legal_category(Case, not_soaked_full_day).
+
+normative_outcome(rema, Case, incomplete_salted_into_tzir_permitted_before_full_day, claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_not_required_time),
+  legal_category(Case, fell_into_tzir),
+  legal_category(Case, not_soaked_full_day).
+
+normative_outcome(some_authorities, Case, completed_salting_into_tzir_forbidden, claim_yd_70_6_completed_salting_into_tzir_forbidden_some) :-
+  legal_category(Case, meat),
+  legal_category(Case, completed_required_salting_time),
+  legal_category(Case, fell_into_tzir).
+
+normative_outcome(rema, Case, great_loss_within_twelve_permitted_by_wash_resalt, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt) :-
+  legal_category(Case, meat),
+  legal_category(Case, completed_required_salting_time),
+  legal_category(Case, fell_into_tzir),
+  legal_category(Case, great_loss),
+  legal_category(Case, within_twelve_hours),
+  legal_category(Case, wash_and_resalt).
+
+normative_outcome(rema, Case, fell_into_tzir_before_required_time_wash_and_resalt, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved) :-
+  legal_category(Case, meat),
+  legal_category(Case, fell_into_tzir_before_required_salting_time),
+  legal_category(Case, wash_and_resalt).
+
+normative_outcome(rema, Case, resalted_without_prior_wash_bedieved_permitted, claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved) :-
+  legal_category(Case, meat),
+  legal_category(Case, fell_into_tzir),
+  legal_category(Case, salted_again_without_prior_wash),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, blood_in_kind_forbids_meat_during_salting, claim_yd_70_6_blood_in_kind_during_salting_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, blood_in_kind_fell_on_meat),
+  legal_category(Case, within_required_salting_time),
+  legal_category(Case, hot_as_roasting).
+
+normative_outcome(rema, Case, part_inside_tzir_forbidden_immediately, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, part_in_tzir).
+
+normative_outcome(rema, Case, part_above_tzir_permitted, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, part_above_tzir).
+
+normative_outcome(rema, Case, ground_tzir_treated_like_vessel_tzir, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir) :-
+  legal_category(Case, meat),
+  legal_category(Case, fell_into_tzir_on_ground).
+
+normative_outcome(rema, Case, nonperforated_forbidden_piece_contact_treated_like_tzir, claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir) :-
+  legal_category(Case, meat),
+  legal_category(Case, touched_forbidden_nonperforated_vessel_piece).
+
+normative_outcome(rema, Case, doubt_tzir_or_water_permitted, claim_yd_70_6_doubt_tzir_or_water_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, doubt_tzir_or_water).
+
+normative_outcome(rema, Case, tzir_mixed_water_not_hot_and_not_forbidding, claim_yd_70_6_tzir_mixed_water_not_hot) :-
+  legal_category(Case, meat),
+  legal_category(Case, tzir_mixed_with_water).
+
+normative_outcome(rema, Case, soaked_meat_law_deferred_to_yd_105, claim_yd_70_6_soaked_meat_cross_ref_105) :-
+  legal_category(Case, meat),
+  legal_category(Case, soaked_meat_case).

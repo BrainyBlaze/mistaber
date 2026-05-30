@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_6/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------+-------------------------------------+---------------------------------------------------------+--------------------------------------------------------------------------------+
+| computed_0                | c0                                  | computed_2                                              | computed_3                                                                     |
++---------------------------+-------------------------------------+---------------------------------------------------------+--------------------------------------------------------------------------------+
+| strict_view               | case_strict_absorbing_contact       | strict_forbids_absorbing_contact                        | claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted        |
+| strict_view               | case_strict_absorbing_contact       | blood_absorption_risk                                   | claim_yd_70_6_absorption_reason                                                |
+| later_salting_view        | case_later_salting_permission       | later_salting_releases_absorbed_blood                   | claim_yd_70_6_subsequent_salting_permits                                       |
+| all_cases_permissive_view | case_all_cases_permission           | all_contact_cases_permitted                             | claim_yd_70_6_all_cases_permitted_view                                         |
+| mechaber                  | case_lchatchila_strict              | lchatchila_follow_strict_view                           | claim_yd_70_6_lchatchila_follow_strict                                         |
+| rema                      | case_rema_custom_spent_tzir         | custom_forbids_spent_blood_tzir_contact_even_bedieved   | claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted      |
+| rema                      | case_twenty_four_contact            | within_twenty_four_tzir_emission_contact_not_forbidden  | claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch                       |
+| rema                      | case_after_twelve_no_loss           | no_great_loss_after_twelve_forbidden                    | claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent |
+| rema                      | case_before_twelve                  | before_twelve_no_stringency                             | claim_yd_70_6_no_great_loss_after_twelve_forbidden_before_twelve_not_stringent |
+| rema                      | case_unsalted_tzir                  | unsalted_into_tzir_not_forbidden_before_full_day        | claim_yd_70_6_unsalted_into_tzir_not_forbidden_before_full_day                 |
+| rema                      | case_incomplete_salted_tzir         | incomplete_salted_into_tzir_permitted_before_full_day   | claim_yd_70_6_incomplete_salted_into_tzir_permitted_before_full_day            |
+| rema                      | case_great_loss_within_twelve       | great_loss_within_twelve_permitted_by_wash_resalt       | claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt                   |
+| rema                      | case_fell_tzir_before_required_time | fell_into_tzir_before_required_time_wash_and_resalt     | claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           |
+| rema                      | case_resalted_without_wash          | resalted_without_prior_wash_bedieved_permitted          | claim_yd_70_6_tzir_fall_resalt_without_wash_bedieved                           |
+| rema                      | case_blood_in_kind                  | blood_in_kind_forbids_meat_during_salting               | claim_yd_70_6_blood_in_kind_during_salting_forbidden                           |
+| rema                      | case_part_in_tzir                   | part_inside_tzir_forbidden_immediately                  | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    |
+| rema                      | case_part_above_tzir                | part_above_tzir_permitted                               | claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted                    |
+| rema                      | case_ground_tzir                    | ground_tzir_treated_like_vessel_tzir                    | claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    |
+| rema                      | case_nonperforated_contact          | nonperforated_forbidden_piece_contact_treated_like_tzir | claim_yd_70_6_ground_tzir_and_nonperforated_contact_as_tzir                    |
+| rema                      | case_doubt_tzir_water               | doubt_tzir_or_water_permitted                           | claim_yd_70_6_doubt_tzir_or_water_permitted                                    |
+| rema                      | case_tzir_mixed_water               | tzir_mixed_water_not_hot_and_not_forbidding             | claim_yd_70_6_tzir_mixed_water_not_hot                                         |
+| rema                      | case_soaked_meat_cross_ref          | soaked_meat_law_deferred_to_yd_105                      | claim_yd_70_6_soaked_meat_cross_ref_105                                        |
+| some_authorities          | case_completed_salted_tzir          | completed_salting_into_tzir_forbidden                   | claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       |
+| some_authorities          | case_great_loss_within_twelve       | completed_salting_into_tzir_forbidden                   | claim_yd_70_6_completed_salting_into_tzir_forbidden_some                       |
++---------------------------+-------------------------------------+---------------------------------------------------------+--------------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":5774,"strata":[{"stratum":0,"rules":263,"recursive":false,"iterations":1,"duration_ms":5699,"ops":[{"op":"join","calls":43,"duration_ms":10},{"op":"union","calls":263,"duration_ms":5631},{"op":"filter","calls":66,"duration_ms":17},{"op":"scan","calls":306,"duration_ms":29},{"op":"project","calls":23,"duration_ms":5}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":74,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":73},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":24}
+Symbols: 156 interned (10627 bytes)

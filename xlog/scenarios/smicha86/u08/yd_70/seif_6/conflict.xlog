@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_6.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_6_subsequent_salting_permits, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+expected_exception(claim_yd_70_6_all_cases_permitted_view, claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted).
+expected_exception(claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted).
+expected_exception(claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, claim_yd_70_6_completed_salting_into_tzir_forbidden_some).
+expected_exception(claim_yd_70_6_doubt_tzir_or_water_permitted, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+expected_exception(claim_yd_70_6_tzir_mixed_water_not_hot, claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted).
+
+expected_conflict(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, claim_yd_70_6_subsequent_salting_permits, strict_contact_vs_later_salting_permission).
+expected_conflict(claim_yd_70_6_strict_forbids_unsalted_or_spent_blood_with_active_salted, claim_yd_70_6_all_cases_permitted_view, strict_contact_vs_all_cases_permission).
+expected_conflict(claim_yd_70_6_rema_custom_forbids_spent_blood_tzir_with_incomplete_salted, claim_yd_70_6_tzir_twenty_four_hour_custom_permits_touch, spent_tzir_custom_vs_tzir_emission_window).
+expected_conflict(claim_yd_70_6_completed_salting_into_tzir_forbidden_some, claim_yd_70_6_great_loss_within_twelve_permitted_wash_resalt, completed_tzir_forbidden_vs_great_loss_exception).
+expected_conflict(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, claim_yd_70_6_doubt_tzir_or_water_permitted, tzir_forbidden_vs_rabbinic_doubt_leniency).
+expected_conflict(claim_yd_70_6_tzir_submerged_part_forbidden_above_permitted, claim_yd_70_6_tzir_mixed_water_not_hot, tzir_forbidden_vs_water_dilution_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
