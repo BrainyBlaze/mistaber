@@ -16,7 +16,7 @@
 | Explain/provenance gate | pass | explain/*.json plus provenance scenario |
 | Epistemic boundary gate | pass | no epistemic literals used |
 | Regression gate | not_run | run separately for changed prior-slice coverage when applicable |
-| Human review gate | pending | review artifact not opened yet |
+| Human review gate | pending | draft PR opened at https://github.com/BrainyBlaze/mistaber/pull/239; awaiting human semantic verdict |
 | Merge validation gate | not_run | blocked until human approval |
 ## Commands
 - `xlog run xlog/scenarios/smicha86/u08/yd_70/seif_4/positive.xlog --module-path xlog/programs --stats --stats-format json` -> exit 0 (xlog/evidence/smicha86/u08/yd_70/seif_4/transcripts/positive.run.txt)
