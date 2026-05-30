@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_11_rema_pressing_need_leniency, claim_yd_69_11_rema_piece_forbidden_custom).
+expected_conflict(claim_yd_69_11_sixty_permits_everything, claim_yd_69_11_rema_piece_forbidden_custom, mechaber_permission_vs_rema_piece_forbidden_custom).
+expected_conflict(claim_yd_69_11_rema_piece_forbidden_custom, claim_yd_69_11_rema_pressing_need_leniency, custom_prohibition_vs_pressing_need_leniency).
+
+actual_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+actual_conflict(Left, Right, Boundary) :-
+  conflict(Left, Right, Boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not actual_exception(Exception, Base).
+
+unexpected_exception(Exception, Base) :-
+  actual_exception(Exception, Base),
+  not expected_exception(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not actual_conflict(Left, Right, Boundary).
+
+unexpected_conflict(Left, Right, Boundary) :-
+  actual_conflict(Left, Right, Boundary),
+  not expected_conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- unexpected_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+:- unexpected_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

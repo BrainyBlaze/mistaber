@@ -1,0 +1,49 @@
+slice_id: smicha86_u08_s69_seif_11
+generated_at: '2026-05-30T00:29:31+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/positive.xlog
+    purpose: "Unsalted-cooked meat, sixty-against-meat permission, Rema custom prohibition, pressing-need leniency, improper salting status, and three-day unsalted status produce their expected outcomes."
+    expected_outputs:
+      - "mechaber case_unsalted_requires_sixty requires_sixty_against_unsalted_meat"
+      - "mechaber case_unsalted_sixty_permits_all all_permitted_with_sixty_against_unsalted_meat"
+      - "mechaber case_rema_piece_forbidden_custom all_permitted_with_sixty_against_unsalted_meat"
+      - "mechaber case_rema_pressing_need all_permitted_with_sixty_against_unsalted_meat"
+      - "rema case_rema_piece_forbidden_custom unsalted_piece_forbidden_by_custom_even_with_sixty"
+      - "rema case_rema_pressing_need rely_on_lenient_permission_for_need"
+      - "rema case_improperly_salted treated_as_unsalted"
+      - "rema case_three_days_unsalted_status three_days_unsalted_treated_as_unsalted"
+      - "rema case_three_days_unsalted_cooked three_days_unsalted_treated_as_unsalted"
+      - "rema case_three_days_unsalted_cooked requires_sixty_against_three_day_unsalted_meat"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/negative.xlog
+    purpose: "Cases missing unsalted cooking, meat status, or improper three-day conditions do not trigger YD 69:11 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/boundary.xlog
+    purpose: "Separates the no-sixty requirement, ordinary custom prohibition with sixty, and guests/Shabbat exception boundary."
+    expected_outputs:
+      - "mechaber case_no_sixty_requirement_only requires_sixty_against_unsalted_meat"
+      - "mechaber case_ordinary_need_custom all_permitted_with_sixty_against_unsalted_meat"
+      - "rema case_ordinary_need_custom unsalted_piece_forbidden_by_custom_even_with_sixty"
+      - "mechaber case_need_exception all_permitted_with_sixty_against_unsalted_meat"
+      - "rema case_need_exception rely_on_lenient_permission_for_need"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/conflict.xlog
+    purpose: "Records the pressing-need exception to the Rema custom and the conflict boundaries between Mechaber permission, Rema custom, and Rema leniency."
+    expected_outputs:
+      - "claim_yd_69_11_rema_pressing_need_leniency exception_to claim_yd_69_11_rema_piece_forbidden_custom"
+      - "claim_yd_69_11_sixty_permits_everything claim_yd_69_11_rema_piece_forbidden_custom mechaber_permission_vs_rema_piece_forbidden_custom"
+      - "claim_yd_69_11_rema_piece_forbidden_custom claim_yd_69_11_rema_pressing_need_leniency custom_prohibition_vs_pressing_need_leniency"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/provenance.xlog
+    purpose: "Source reference, claims, supports, representative conditions, exception, and conflict boundaries are queryable."
+    expected_outputs:
+      - "source_ref ref_yd_69_11"
+      - "six source_claim facts"
+      - "seven supports_claim facts"
+      - "six holds_in facts"
+      - "representative condition facts for salting status, sixty threshold, ordinary need, pressing need, and three-day status"
+      - "one exception_to fact"
+      - "two conflict facts"
