@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_4_one_fatty_piece_spreads_throughout, claim_yd_70_4_lean_pieces_klipah_only).
+expected_exception(claim_yd_70_4_salted_treifah_below_lower_dominates, claim_yd_70_4_one_fatty_piece_spreads_throughout).
+
+expected_conflict(claim_yd_70_4_lean_pieces_klipah_only, claim_yd_70_4_one_fatty_piece_spreads_throughout, lean_vs_fatty_spread_boundary).
+expected_conflict(claim_yd_70_4_one_fatty_piece_spreads_throughout, claim_yd_70_4_salted_treifah_below_lower_dominates, lower_position_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

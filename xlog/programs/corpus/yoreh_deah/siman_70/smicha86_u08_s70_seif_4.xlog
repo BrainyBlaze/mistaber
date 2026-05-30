@@ -1,0 +1,99 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_4, "Shulchan Arukh, Yoreh De'ah 70:4").
+
+source_claim(claim_yd_70_4_lean_pieces_klipah_only, ref_yd_70_4, "Klipah-only treatment applies to kosher-treifah contact when both pieces are lean.").
+source_claim(claim_yd_70_4_one_fatty_piece_spreads_throughout, ref_yd_70_4, "When either the kosher or treifah piece is fatty, the prohibition spreads throughout rather than remaining klipah-only.").
+source_claim(claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads, ref_yd_70_4, "The whole-piece spread applies even when the treifah is lean but the kosher piece is fatty.").
+source_claim(claim_yd_70_4_salted_treifah_below_lower_dominates, ref_yd_70_4, "The whole-piece fatty-spread rule is conditioned on the salted treifah being below, under tataah gavar/lower-dominates logic.").
+source_claim(claim_yd_70_4_rema_practice_deferred_to_yd_105, ref_yd_70_4, "Rema cross-references YD 105 for practical custom in this fatty salting-contact case.").
+
+supports_claim(rule_yd_70_4_lean_pieces_klipah_only, claim_yd_70_4_lean_pieces_klipah_only).
+supports_claim(rule_yd_70_4_one_fatty_salted_treifah_below_spreads, claim_yd_70_4_one_fatty_piece_spreads_throughout).
+supports_claim(rule_yd_70_4_one_fatty_salted_treifah_below_spreads, claim_yd_70_4_salted_treifah_below_lower_dominates).
+supports_claim(rule_yd_70_4_kosher_fatty_treifah_lean_spreads, claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads).
+supports_claim(rule_yd_70_4_kosher_fatty_treifah_lean_spreads, claim_yd_70_4_salted_treifah_below_lower_dominates).
+supports_claim(rule_yd_70_4_lower_dominates, claim_yd_70_4_salted_treifah_below_lower_dominates).
+supports_claim(rule_yd_70_4_rema_yd105_practice_reference, claim_yd_70_4_rema_practice_deferred_to_yd_105).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_4_lean_pieces_klipah_only).
+holds_in(mechaber, mechaber, claim_yd_70_4_one_fatty_piece_spreads_throughout).
+holds_in(mechaber, mechaber, claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads).
+holds_in(mechaber, mechaber, claim_yd_70_4_salted_treifah_below_lower_dominates).
+holds_in(rema, rema, claim_yd_70_4_rema_practice_deferred_to_yd_105).
+
+condition(claim_yd_70_4_lean_pieces_klipah_only, kosher_meat).
+condition(claim_yd_70_4_lean_pieces_klipah_only, treifah_meat).
+condition(claim_yd_70_4_lean_pieces_klipah_only, touching).
+condition(claim_yd_70_4_lean_pieces_klipah_only, both_lean).
+condition(claim_yd_70_4_one_fatty_piece_spreads_throughout, kosher_meat).
+condition(claim_yd_70_4_one_fatty_piece_spreads_throughout, treifah_meat).
+condition(claim_yd_70_4_one_fatty_piece_spreads_throughout, touching).
+condition(claim_yd_70_4_one_fatty_piece_spreads_throughout, one_piece_fatty).
+condition(claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads, kosher_fatty).
+condition(claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads, treifah_lean).
+condition(claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads, touching).
+condition(claim_yd_70_4_salted_treifah_below_lower_dominates, salted_treifah_below).
+condition(claim_yd_70_4_salted_treifah_below_lower_dominates, lower_dominates).
+condition(claim_yd_70_4_rema_practice_deferred_to_yd_105, cross_reference_yd_105).
+condition(claim_yd_70_4_rema_practice_deferred_to_yd_105, fatty_salting_contact).
+
+exception_to(claim_yd_70_4_one_fatty_piece_spreads_throughout, claim_yd_70_4_lean_pieces_klipah_only).
+exception_to(claim_yd_70_4_salted_treifah_below_lower_dominates, claim_yd_70_4_one_fatty_piece_spreads_throughout).
+
+conflict(claim_yd_70_4_lean_pieces_klipah_only, claim_yd_70_4_one_fatty_piece_spreads_throughout, lean_vs_fatty_spread_boundary).
+conflict(claim_yd_70_4_one_fatty_piece_spreads_throughout, claim_yd_70_4_salted_treifah_below_lower_dominates, lower_position_boundary).
+
+normative_outcome(mechaber, Case, lean_pieces_require_klipah_only, claim_yd_70_4_lean_pieces_klipah_only) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, touching),
+  legal_category(Case, both_lean).
+
+normative_outcome(mechaber, Case, one_fatty_piece_forbidden_throughout, claim_yd_70_4_one_fatty_piece_spreads_throughout) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, touching),
+  legal_category(Case, one_piece_fatty),
+  legal_category(Case, salted_treifah_below).
+
+normative_outcome(mechaber, Case, kosher_fatty_treifah_lean_forbidden_throughout, claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, touching),
+  legal_category(Case, kosher_fatty),
+  legal_category(Case, treifah_lean),
+  legal_category(Case, salted_treifah_below).
+
+normative_outcome(mechaber, Case, lower_dominates, claim_yd_70_4_salted_treifah_below_lower_dominates) :-
+  legal_category(Case, salted_treifah_below),
+  legal_category(Case, touching).
+
+normative_outcome(rema, Case, practice_deferred_to_yd_105, claim_yd_70_4_rema_practice_deferred_to_yd_105) :-
+  legal_category(Case, cross_reference_yd_105),
+  legal_category(Case, fatty_salting_contact).

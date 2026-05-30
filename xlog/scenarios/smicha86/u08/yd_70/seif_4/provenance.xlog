@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_4.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_70_4_lean_pieces_klipah_only).
+expected_claim(claim_yd_70_4_one_fatty_piece_spreads_throughout).
+expected_claim(claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads).
+expected_claim(claim_yd_70_4_salted_treifah_below_lower_dominates).
+expected_claim(claim_yd_70_4_rema_practice_deferred_to_yd_105).
+
+expected_support(rule_yd_70_4_lean_pieces_klipah_only, claim_yd_70_4_lean_pieces_klipah_only).
+expected_support(rule_yd_70_4_one_fatty_salted_treifah_below_spreads, claim_yd_70_4_one_fatty_piece_spreads_throughout).
+expected_support(rule_yd_70_4_one_fatty_salted_treifah_below_spreads, claim_yd_70_4_salted_treifah_below_lower_dominates).
+expected_support(rule_yd_70_4_kosher_fatty_treifah_lean_spreads, claim_yd_70_4_kosher_fatty_treifah_lean_still_spreads).
+expected_support(rule_yd_70_4_kosher_fatty_treifah_lean_spreads, claim_yd_70_4_salted_treifah_below_lower_dominates).
+expected_support(rule_yd_70_4_lower_dominates, claim_yd_70_4_salted_treifah_below_lower_dominates).
+expected_support(rule_yd_70_4_rema_yd105_practice_reference, claim_yd_70_4_rema_practice_deferred_to_yd_105).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_70_4, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

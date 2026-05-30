@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s70_seif_4
+generated_at: '2026-05-30T03:34:13+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers lean klipah-only treatment, fatty whole-piece spread, salted-treifah-below lower-dominates logic, and Rema's YD 105 practice reference."
+    expected_output_rows: 6
+  - scenario: negative
+    purpose: "Confirms a fatty contact case without salted treifah below does not trigger the whole-piece spread outcome."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates the lean/fatty boundary and the salted-treifah-below condition."
+    expected_output_rows: 3
+  - scenario: conflict
+    purpose: "Records source-visible exceptions and conflicts for lean versus fatty spread and lower-position boundaries."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 38
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."
