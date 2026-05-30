@@ -1,0 +1,223 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_70/seif_1/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 20,
+    "cache_hits": 0,
+    "cache_misses": 20
+  },
+  "ast": {
+    "rules": 18,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 4
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:3c18cc587ab6e6f5",
+      "head": "item(case_unsalted_stack)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "3c18cc587ab6e6f5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:448ebfe2fdb61a1b",
+      "head": "legal_category(case_unsalted_stack, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "448ebfe2fdb61a1b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:2bafa604f6b438e3",
+      "head": "legal_category(case_unsalted_stack, stacked_many_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "2bafa604f6b438e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:5ef332cb8853ff8f",
+      "head": "item(case_fish_without_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "5ef332cb8853ff8f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:9b139518360f0ce0",
+      "head": "legal_category(case_fish_without_meat, fish)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "9b139518360f0ce0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:ec8872d9cfd17810",
+      "head": "legal_category(case_fish_without_meat, salting_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "ec8872d9cfd17810",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:c8960656ac3f94ad",
+      "head": "item(case_flat_piece_initial)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "c8960656ac3f94ad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:aeb0aad2a2e834cb",
+      "head": "legal_category(case_flat_piece_initial, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "aeb0aad2a2e834cb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:af99b362b52e3ed0",
+      "head": "legal_category(case_flat_piece_initial, flat_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "af99b362b52e3ed0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:9e7a77adceb9a5da",
+      "head": "legal_category(case_flat_piece_initial, initial_practice)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "9e7a77adceb9a5da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:70467d0a9e53ae9f",
+      "head": "item(case_scaled_without_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "70467d0a9e53ae9f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:8026727e601ac25e",
+      "head": "legal_category(case_scaled_without_poultry, fish)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "8026727e601ac25e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:596dbc523a3ac0b9",
+      "head": "legal_category(case_scaled_without_poultry, fish_with_scales)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "596dbc523a3ac0b9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:ef259fce282f5f63",
+      "head": "item(case_sixty_against_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "ef259fce282f5f63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:803269a73bf245bb",
+      "head": "legal_category(case_sixty_against_poultry, poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "803269a73bf245bb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:7966109a820057f4",
+      "head": "legal_category(case_sixty_against_poultry, fish)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "7966109a820057f4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:5ee9414bacfa7e63",
+      "head": "legal_category(case_sixty_against_poultry, fish_without_scales)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "5ee9414bacfa7e63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:5f9cc2cc746a19b7",
+      "head": "legal_category(case_sixty_against_poultry, sixty_against_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "5f9cc2cc746a19b7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

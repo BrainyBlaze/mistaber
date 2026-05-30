@@ -1,0 +1,175 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_1, "Shulchan Arukh, Yoreh De'ah 70:1").
+
+source_claim(claim_yd_70_1_many_meat_pieces_stacked_permitted, ref_yd_70_1, "Mechaber permits salting many meat pieces stacked one on top of another.").
+source_claim(claim_yd_70_1_tzir_emission_prevents_reabsorption, ref_yd_70_1, "Ongoing tzir emission prevents the lower piece from absorbing upper blood, even when tzir gathers between pieces.").
+source_claim(claim_yd_70_1_meat_with_meat_scope_includes_poultry, ref_yd_70_1, "The stacked-meat permission applies to meat with meat, including ox with kid, lamb, or poultry.").
+source_claim(claim_yd_70_1_rema_concave_piece_invert_initially, ref_yd_70_1, "Rema records an initial custom to invert concave pieces for drainage, while post facto there is no concern.").
+source_claim(claim_yd_70_1_double_salted_piece_permitted, ref_yd_70_1, "Rema permits a twice-salted piece and rejects concern that the second salting drives first-salting blood inward.").
+source_claim(claim_yd_70_1_meat_with_fish_forbidden_to_salt, ref_yd_70_1, "Mechaber forbids salting meat, including poultry, together with fish because fish finish emitting tzir earlier.").
+source_claim(claim_yd_70_1_poultry_permitted_fish_requires_klipah, ref_yd_70_1, "If poultry and fish were salted together, the poultry is permitted while the fish require klipah.").
+source_claim(claim_yd_70_1_fish_with_scales_permitted, ref_yd_70_1, "Fish salted with meat are permitted when their scales remained on during salting.").
+source_claim(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, ref_yd_70_1, "Rema records the custom to forbid all fish without sixty against the poultry when the fish lack scales, while scaled fish remain permitted.").
+
+supports_claim(rule_yd_70_1_many_meat_pieces_stacked_permitted, claim_yd_70_1_many_meat_pieces_stacked_permitted).
+supports_claim(rule_yd_70_1_tzir_emission_prevents_reabsorption, claim_yd_70_1_tzir_emission_prevents_reabsorption).
+supports_claim(rule_yd_70_1_meat_with_meat_scope_includes_poultry, claim_yd_70_1_meat_with_meat_scope_includes_poultry).
+supports_claim(rule_yd_70_1_rema_concave_piece_invert_initially, claim_yd_70_1_rema_concave_piece_invert_initially).
+supports_claim(rule_yd_70_1_double_salted_piece_permitted, claim_yd_70_1_double_salted_piece_permitted).
+supports_claim(rule_yd_70_1_meat_with_fish_forbidden_to_salt, claim_yd_70_1_meat_with_fish_forbidden_to_salt).
+supports_claim(rule_yd_70_1_poultry_permitted_fish_requires_klipah, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+supports_claim(rule_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_fish_with_scales_permitted).
+supports_claim(rule_yd_70_1_rema_all_fish_forbidden_without_sixty, claim_yd_70_1_rema_all_fish_forbidden_without_sixty).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_1_many_meat_pieces_stacked_permitted).
+holds_in(mechaber, mechaber, claim_yd_70_1_tzir_emission_prevents_reabsorption).
+holds_in(mechaber, mechaber, claim_yd_70_1_meat_with_meat_scope_includes_poultry).
+holds_in(rema, rema, claim_yd_70_1_rema_concave_piece_invert_initially).
+holds_in(rema, rema, claim_yd_70_1_double_salted_piece_permitted).
+holds_in(mechaber, mechaber, claim_yd_70_1_meat_with_fish_forbidden_to_salt).
+holds_in(mechaber, mechaber, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+holds_in(mechaber, mechaber, claim_yd_70_1_fish_with_scales_permitted).
+holds_in(rema, rema, claim_yd_70_1_rema_all_fish_forbidden_without_sixty).
+
+condition(claim_yd_70_1_many_meat_pieces_stacked_permitted, meat).
+condition(claim_yd_70_1_many_meat_pieces_stacked_permitted, stacked_many_pieces).
+condition(claim_yd_70_1_many_meat_pieces_stacked_permitted, salting_context).
+condition(claim_yd_70_1_tzir_emission_prevents_reabsorption, meat).
+condition(claim_yd_70_1_tzir_emission_prevents_reabsorption, lower_piece_finished_before_upper).
+condition(claim_yd_70_1_tzir_emission_prevents_reabsorption, upper_blood_emitting).
+condition(claim_yd_70_1_tzir_emission_prevents_reabsorption, lower_tzir_emitting).
+condition(claim_yd_70_1_tzir_emission_prevents_reabsorption, gathered_tzir_between_pieces).
+condition(claim_yd_70_1_meat_with_meat_scope_includes_poultry, meat).
+condition(claim_yd_70_1_meat_with_meat_scope_includes_poultry, meat_with_meat).
+condition(claim_yd_70_1_meat_with_meat_scope_includes_poultry, ox_with_poultry).
+condition(claim_yd_70_1_meat_with_meat_scope_includes_poultry, salting_context).
+condition(claim_yd_70_1_rema_concave_piece_invert_initially, meat).
+condition(claim_yd_70_1_rema_concave_piece_invert_initially, concave_piece).
+condition(claim_yd_70_1_rema_concave_piece_invert_initially, initial_practice).
+condition(claim_yd_70_1_rema_concave_piece_invert_initially, post_facto).
+condition(claim_yd_70_1_double_salted_piece_permitted, meat).
+condition(claim_yd_70_1_double_salted_piece_permitted, salted_twice).
+condition(claim_yd_70_1_double_salted_piece_permitted, second_salting_context).
+condition(claim_yd_70_1_meat_with_fish_forbidden_to_salt, meat).
+condition(claim_yd_70_1_meat_with_fish_forbidden_to_salt, fish).
+condition(claim_yd_70_1_meat_with_fish_forbidden_to_salt, meat_with_fish).
+condition(claim_yd_70_1_meat_with_fish_forbidden_to_salt, salting_context).
+condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, poultry).
+condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, fish).
+condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, salted_together_after_the_fact).
+condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, fish_without_scales).
+condition(claim_yd_70_1_fish_with_scales_permitted, poultry).
+condition(claim_yd_70_1_fish_with_scales_permitted, fish).
+condition(claim_yd_70_1_fish_with_scales_permitted, fish_with_scales).
+condition(claim_yd_70_1_fish_with_scales_permitted, salted_together_after_the_fact).
+condition(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, poultry).
+condition(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, fish).
+condition(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, fish_without_scales).
+condition(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, less_than_sixty_against_poultry).
+condition(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, fish_with_scales).
+
+exception_to(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_meat_with_fish_forbidden_to_salt).
+exception_to(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+exception_to(claim_yd_70_1_double_salted_piece_permitted, claim_yd_70_1_tzir_emission_prevents_reabsorption).
+
+conflict(claim_yd_70_1_meat_with_meat_scope_includes_poultry, claim_yd_70_1_meat_with_fish_forbidden_to_salt, meat_with_meat_vs_meat_with_fish_boundary).
+conflict(claim_yd_70_1_poultry_permitted_fish_requires_klipah, claim_yd_70_1_rema_all_fish_forbidden_without_sixty, fish_klipah_vs_all_fish_forbidden_custom).
+conflict(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_rema_all_fish_forbidden_without_sixty, scales_permission_vs_no_scales_sixty_custom).
+
+normative_outcome(mechaber, Case, stacked_meat_pieces_salted_together_permitted, claim_yd_70_1_many_meat_pieces_stacked_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, stacked_many_pieces),
+  legal_category(Case, salting_context).
+
+normative_outcome(mechaber, Case, lower_piece_does_not_reabsorb_upper_blood, claim_yd_70_1_tzir_emission_prevents_reabsorption) :-
+  legal_category(Case, meat),
+  legal_category(Case, lower_piece_finished_before_upper),
+  legal_category(Case, upper_blood_emitting),
+  legal_category(Case, lower_tzir_emitting).
+
+normative_outcome(mechaber, Case, gathered_tzir_between_pieces_permitted, claim_yd_70_1_tzir_emission_prevents_reabsorption) :-
+  legal_category(Case, meat),
+  legal_category(Case, gathered_tzir_between_pieces),
+  legal_category(Case, lower_tzir_emitting).
+
+normative_outcome(mechaber, Case, meat_with_meat_including_poultry_permitted, claim_yd_70_1_meat_with_meat_scope_includes_poultry) :-
+  legal_category(Case, meat),
+  legal_category(Case, meat_with_meat),
+  legal_category(Case, ox_with_poultry),
+  legal_category(Case, salting_context).
+
+normative_outcome(rema, Case, invert_concave_piece_initially_to_drain_blood, claim_yd_70_1_rema_concave_piece_invert_initially) :-
+  legal_category(Case, meat),
+  legal_category(Case, concave_piece),
+  legal_category(Case, initial_practice).
+
+normative_outcome(rema, Case, concave_piece_postfacto_no_concern, claim_yd_70_1_rema_concave_piece_invert_initially) :-
+  legal_category(Case, meat),
+  legal_category(Case, concave_piece),
+  legal_category(Case, post_facto).
+
+normative_outcome(rema, Case, double_salted_piece_permitted, claim_yd_70_1_double_salted_piece_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_twice),
+  legal_category(Case, second_salting_context).
+
+normative_outcome(mechaber, Case, forbidden_to_salt_meat_with_fish, claim_yd_70_1_meat_with_fish_forbidden_to_salt) :-
+  legal_category(Case, meat),
+  legal_category(Case, fish),
+  legal_category(Case, meat_with_fish),
+  legal_category(Case, salting_context).
+
+normative_outcome(mechaber, Case, poultry_permitted_after_fish_salting, claim_yd_70_1_poultry_permitted_fish_requires_klipah) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, salted_together_after_the_fact),
+  legal_category(Case, fish_without_scales).
+
+normative_outcome(mechaber, Case, fish_requires_klipah_after_poultry_salting, claim_yd_70_1_poultry_permitted_fish_requires_klipah) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, salted_together_after_the_fact),
+  legal_category(Case, fish_without_scales).
+
+normative_outcome(mechaber, Case, scaled_fish_salted_with_meat_permitted, claim_yd_70_1_fish_with_scales_permitted) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, salted_together_after_the_fact),
+  legal_category(Case, fish_with_scales).
+
+normative_outcome(rema, Case, all_fish_forbidden_without_sixty_against_poultry, claim_yd_70_1_rema_all_fish_forbidden_without_sixty) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, fish_without_scales),
+  legal_category(Case, less_than_sixty_against_poultry).
+
+normative_outcome(rema, Case, scaled_fish_permitted_under_rema_custom, claim_yd_70_1_rema_all_fish_forbidden_without_sixty) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, fish_with_scales).

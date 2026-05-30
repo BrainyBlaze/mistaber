@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_meat_with_fish_forbidden_to_salt).
+expected_exception(claim_yd_70_1_rema_all_fish_forbidden_without_sixty, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_exception(claim_yd_70_1_double_salted_piece_permitted, claim_yd_70_1_tzir_emission_prevents_reabsorption).
+
+expected_conflict(claim_yd_70_1_meat_with_meat_scope_includes_poultry, claim_yd_70_1_meat_with_fish_forbidden_to_salt, meat_with_meat_vs_meat_with_fish_boundary).
+expected_conflict(claim_yd_70_1_poultry_permitted_fish_requires_klipah, claim_yd_70_1_rema_all_fish_forbidden_without_sixty, fish_klipah_vs_all_fish_forbidden_custom).
+expected_conflict(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_rema_all_fish_forbidden_without_sixty, scales_permission_vs_no_scales_sixty_custom).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
