@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.
+
+item(case_status_reversal_forbidden).
+legal_category(case_status_reversal_forbidden, kosher_meat).
+legal_category(case_status_reversal_forbidden, treifah_meat).
+legal_category(case_status_reversal_forbidden, salted_treifah).
+legal_category(case_status_reversal_forbidden, unsalted_kosher).
+legal_category(case_status_reversal_forbidden, touching).
+
+item(case_status_reversal_permitted).
+legal_category(case_status_reversal_permitted, kosher_meat).
+legal_category(case_status_reversal_permitted, treifah_meat).
+legal_category(case_status_reversal_permitted, salted_kosher).
+legal_category(case_status_reversal_permitted, unsalted_treifah).
+legal_category(case_status_reversal_permitted, kosher_above).
+
+item(case_touching_dissent).
+legal_category(case_touching_dissent, kosher_meat).
+legal_category(case_touching_dissent, treifah_meat).
+legal_category(case_touching_dissent, salted_kosher).
+legal_category(case_touching_dissent, unsalted_treifah).
+legal_category(case_touching_dissent, touching).
+
+item(case_nearby_dissent).
+legal_category(case_nearby_dissent, kosher_meat).
+legal_category(case_nearby_dissent, treifah_meat).
+legal_category(case_nearby_dissent, salted_kosher).
+legal_category(case_nearby_dissent, unsalted_treifah).
+legal_category(case_nearby_dissent, nearby_tzir_contact).
+
+item(case_rema_nearby_status_reversal).
+legal_category(case_rema_nearby_status_reversal, kosher_meat).
+legal_category(case_rema_nearby_status_reversal, treifah_meat).
+legal_category(case_rema_nearby_status_reversal, salted_treifah).
+legal_category(case_rema_nearby_status_reversal, unsalted_kosher).
+legal_category(case_rema_nearby_status_reversal, nearby_tzir_contact).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_status_reversal_forbidden, salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah).
+expected_normative(mechaber, case_status_reversal_permitted, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only).
+expected_normative(yesh_omrim, case_touching_dissent, touching_kosher_treifah_forbidden_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+expected_normative(yesh_omrim, case_nearby_dissent, nearby_tzir_contact_permitted_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+expected_normative(rema, case_rema_nearby_status_reversal, salted_treifah_unsalted_kosher_forbidden_even_nearby_tzir_contact, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not normative_outcome(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

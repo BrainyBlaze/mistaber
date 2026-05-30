@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, claim_yd_70_3_touching_kosher_treifah_requires_klipah).
+expected_exception(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only).
+expected_exception(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+
+expected_conflict(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, salting_status_reversal_boundary).
+expected_conflict(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, touching_vs_nearby_tzir_contact_boundary).
+expected_conflict(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, salted_treifah_nearby_contact_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

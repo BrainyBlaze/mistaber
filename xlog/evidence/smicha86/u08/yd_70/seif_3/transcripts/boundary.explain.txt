@@ -1,0 +1,385 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_70/seif_3/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 41,
+    "cache_hits": 0,
+    "cache_misses": 41
+  },
+  "ast": {
+    "rules": 36,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 7
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:60e3679f96a6af61",
+      "head": "item(case_status_reversal_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "60e3679f96a6af61",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:e497cd69d8c44f72",
+      "head": "legal_category(case_status_reversal_forbidden, kosher_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "e497cd69d8c44f72",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:9fe6871b6c938385",
+      "head": "legal_category(case_status_reversal_forbidden, treifah_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "9fe6871b6c938385",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:208493521fc5b84f",
+      "head": "legal_category(case_status_reversal_forbidden, salted_treifah)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "208493521fc5b84f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:37318cd9c97e8829",
+      "head": "legal_category(case_status_reversal_forbidden, unsalted_kosher)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "37318cd9c97e8829",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:ba34f0af11186e4b",
+      "head": "legal_category(case_status_reversal_forbidden, touching)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "ba34f0af11186e4b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:f0377693e4519eca",
+      "head": "item(case_status_reversal_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "f0377693e4519eca",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:8a184cf72aeb1fa7",
+      "head": "legal_category(case_status_reversal_permitted, kosher_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "8a184cf72aeb1fa7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:db7689152a84a466",
+      "head": "legal_category(case_status_reversal_permitted, treifah_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "db7689152a84a466",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:7a01ec59ad525cbf",
+      "head": "legal_category(case_status_reversal_permitted, salted_kosher)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "7a01ec59ad525cbf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:1fd71a99ec491581",
+      "head": "legal_category(case_status_reversal_permitted, unsalted_treifah)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "1fd71a99ec491581",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:5bbd8bed3136cf67",
+      "head": "legal_category(case_status_reversal_permitted, kosher_above)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "5bbd8bed3136cf67",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:5b52e6fb2d171a62",
+      "head": "item(case_touching_dissent)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "5b52e6fb2d171a62",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:670f8e99d92fd7a1",
+      "head": "legal_category(case_touching_dissent, kosher_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "670f8e99d92fd7a1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:97c7f506d1e5da24",
+      "head": "legal_category(case_touching_dissent, treifah_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "97c7f506d1e5da24",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:2d4c65db173d445d",
+      "head": "legal_category(case_touching_dissent, salted_kosher)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "2d4c65db173d445d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:afff13dac1d192cf",
+      "head": "legal_category(case_touching_dissent, unsalted_treifah)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "afff13dac1d192cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:92145de2c546c81a",
+      "head": "legal_category(case_touching_dissent, touching)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "92145de2c546c81a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:adcc81f79b5f35ac",
+      "head": "item(case_nearby_dissent)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "adcc81f79b5f35ac",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:ef0a1e095b1db36b",
+      "head": "legal_category(case_nearby_dissent, kosher_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "ef0a1e095b1db36b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:7a1323749594658a",
+      "head": "legal_category(case_nearby_dissent, treifah_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "7a1323749594658a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:ffecba5f1ca0520b",
+      "head": "legal_category(case_nearby_dissent, salted_kosher)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "ffecba5f1ca0520b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:6eb4706446cb747d",
+      "head": "legal_category(case_nearby_dissent, unsalted_treifah)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "6eb4706446cb747d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:1b1006e306dd94e1",
+      "head": "legal_category(case_nearby_dissent, nearby_tzir_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "1b1006e306dd94e1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:ba2e6c8d4004c4bb",
+      "head": "item(case_rema_nearby_status_reversal)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "ba2e6c8d4004c4bb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:7f70feac54bb1e68",
+      "head": "legal_category(case_rema_nearby_status_reversal, kosher_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "7f70feac54bb1e68",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:f25deb21b1e59f67",
+      "head": "legal_category(case_rema_nearby_status_reversal, treifah_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "f25deb21b1e59f67",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:93e1f7da398cc60d",
+      "head": "legal_category(case_rema_nearby_status_reversal, salted_treifah)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "93e1f7da398cc60d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:2c861c1c22942537",
+      "head": "legal_category(case_rema_nearby_status_reversal, unsalted_kosher)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "2c861c1c22942537",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:25782f94c7bce40a",
+      "head": "legal_category(case_rema_nearby_status_reversal, nearby_tzir_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "25782f94c7bce40a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:4f8d97bd9d3caa8a",
+      "head": "expected_normative(mechaber, case_status_reversal_forbidden, salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "4f8d97bd9d3caa8a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:48741382b1048d60",
+      "head": "expected_normative(mechaber, case_status_reversal_permitted, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "48741382b1048d60",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:bb46afe42d9fcae5",
+      "head": "expected_normative(yesh_omrim, case_touching_dissent, touching_kosher_treifah_forbidden_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "bb46afe42d9fcae5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:ec4a54adef014c60",
+      "head": "expected_normative(yesh_omrim, case_nearby_dissent, nearby_tzir_contact_permitted_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "ec4a54adef014c60",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:2d1c430c4914c253",
+      "head": "expected_normative(rema, case_rema_nearby_status_reversal, salted_treifah_unsalted_kosher_forbidden_even_nearby_tzir_contact, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "2d1c430c4914c253",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:c068fbf79932abac",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "c068fbf79932abac",
+      "support_relation_ids": ["expected_normative", "normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

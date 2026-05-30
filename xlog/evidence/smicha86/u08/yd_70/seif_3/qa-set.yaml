@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s70_seif_3
+generated_at: '2026-05-30T03:18:00+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers touching kosher/treifah klipah cases, tzir rationale, salted-kosher/unsalted-treifah washing permission, dissent, and Rema nearby-contact boundary."
+    expected_output_rows: 11
+  - scenario: negative
+    purpose: "Confirms out-of-scope missing salting/contact cases do not trigger YD 70:3 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates salting-status reversal, touching versus nearby tzir contact, and Rema's nearby-contact override."
+    expected_output_rows: 8
+  - scenario: conflict
+    purpose: "Records source-visible exceptions and conflicts among Mechaber, dissenting view, and Rema boundaries."
+    expected_output_rows: 6
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 49
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

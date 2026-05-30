@@ -1,0 +1,158 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_3, "Shulchan Arukh, Yoreh De'ah 70:3").
+
+source_claim(claim_yd_70_3_touching_kosher_treifah_requires_klipah, ref_yd_70_3, "Kosher meat salted together with treifah meat requires klipah when the pieces touch.").
+source_claim(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, ref_yd_70_3, "Salted treifah meat touching unsalted kosher meat requires klipah.").
+source_claim(claim_yd_70_3_tzir_absorption_reason, ref_yd_70_3, "The klipah requirement is due to absorbing treifah tzir rather than treifah blood.").
+source_claim(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, ref_yd_70_3, "Salted kosher meat with unsalted treifah meat is permitted after washing without klipah regardless of above/below placement.").
+source_claim(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, ref_yd_70_3, "A dissenting view forbids touching pieces and limits permission to nearby pieces whose exudate reaches each other.").
+source_claim(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, ref_yd_70_3, "Rema forbids salted treifah with unsalted kosher meat even in the nearby exudate-contact case.").
+
+supports_claim(rule_yd_70_3_touching_kosher_treifah_requires_klipah, claim_yd_70_3_touching_kosher_treifah_requires_klipah).
+supports_claim(rule_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah).
+supports_claim(rule_yd_70_3_tzir_absorption_reason, claim_yd_70_3_tzir_absorption_reason).
+supports_claim(rule_yd_70_3_salted_kosher_unsalted_treifah_washing_only, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only).
+supports_claim(rule_yd_70_3_dissent_touching_forbidden, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+supports_claim(rule_yd_70_3_dissent_nearby_tzir_contact_permitted, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+supports_claim(rule_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby).
+
+authority(mechaber).
+authority(yesh_omrim).
+authority(rema).
+world(mechaber).
+world(yesh_omrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_3_touching_kosher_treifah_requires_klipah).
+holds_in(mechaber, mechaber, claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah).
+holds_in(mechaber, mechaber, claim_yd_70_3_tzir_absorption_reason).
+holds_in(mechaber, mechaber, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+holds_in(rema, rema, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby).
+
+condition(claim_yd_70_3_touching_kosher_treifah_requires_klipah, kosher_meat).
+condition(claim_yd_70_3_touching_kosher_treifah_requires_klipah, treifah_meat).
+condition(claim_yd_70_3_touching_kosher_treifah_requires_klipah, salted_together).
+condition(claim_yd_70_3_touching_kosher_treifah_requires_klipah, touching).
+condition(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, kosher_meat).
+condition(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, treifah_meat).
+condition(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, salted_treifah).
+condition(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, unsalted_kosher).
+condition(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, touching).
+condition(claim_yd_70_3_tzir_absorption_reason, treifah_tzir).
+condition(claim_yd_70_3_tzir_absorption_reason, treifah_blood_not_absorbed).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, kosher_meat).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, treifah_meat).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, salted_kosher).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, unsalted_treifah).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, kosher_above).
+condition(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, kosher_below).
+condition(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, touching).
+condition(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, nearby_tzir_contact).
+condition(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, salted_treifah).
+condition(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, unsalted_kosher).
+condition(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, nearby_tzir_contact).
+
+exception_to(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, claim_yd_70_3_touching_kosher_treifah_requires_klipah).
+exception_to(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only).
+exception_to(claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted).
+
+conflict(claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, salting_status_reversal_boundary).
+conflict(claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, touching_vs_nearby_tzir_contact_boundary).
+conflict(claim_yd_70_3_dissent_touching_forbidden_nearby_permitted, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby, salted_treifah_nearby_contact_boundary).
+
+normative_outcome(mechaber, Case, kosher_treifah_touching_requires_klipah, claim_yd_70_3_touching_kosher_treifah_requires_klipah) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_together),
+  legal_category(Case, touching).
+
+normative_outcome(mechaber, Case, salted_treifah_unsalted_kosher_requires_klipah, claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_treifah),
+  legal_category(Case, unsalted_kosher),
+  legal_category(Case, touching).
+
+normative_outcome(mechaber, Case, klipah_reason_treifah_tzir_absorbed_not_blood, claim_yd_70_3_tzir_absorption_reason) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, touching),
+  legal_category(Case, salted_together).
+
+normative_outcome(mechaber, Case, klipah_reason_treifah_tzir_absorbed_not_blood, claim_yd_70_3_tzir_absorption_reason) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, touching),
+  legal_category(Case, salted_treifah),
+  legal_category(Case, unsalted_kosher).
+
+normative_outcome(mechaber, Case, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, kosher_above).
+
+normative_outcome(mechaber, Case, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, kosher_below).
+
+normative_outcome(mechaber, Case, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, touching).
+
+normative_outcome(mechaber, Case, salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah, claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, nearby_tzir_contact).
+
+normative_outcome(yesh_omrim, Case, touching_kosher_treifah_forbidden_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, touching).
+
+normative_outcome(yesh_omrim, Case, nearby_tzir_contact_permitted_under_dissent, claim_yd_70_3_dissent_touching_forbidden_nearby_permitted) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_kosher),
+  legal_category(Case, unsalted_treifah),
+  legal_category(Case, nearby_tzir_contact).
+
+normative_outcome(rema, Case, salted_treifah_unsalted_kosher_forbidden_even_nearby_tzir_contact, claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, treifah_meat),
+  legal_category(Case, salted_treifah),
+  legal_category(Case, unsalted_kosher),
+  legal_category(Case, nearby_tzir_contact).

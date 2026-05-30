@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_70/seif_3/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------+--------------------------------------------------------------------+-------------------------------------------------------------------------+
+| computed_0 | c0                               | computed_2                                                         | computed_3                                                              |
++------------+----------------------------------+--------------------------------------------------------------------+-------------------------------------------------------------------------+
+| mechaber   | case_status_reversal_forbidden   | salted_treifah_unsalted_kosher_requires_klipah                     | claim_yd_70_3_salted_treifah_unsalted_kosher_requires_klipah            |
+| mechaber   | case_status_reversal_forbidden   | klipah_reason_treifah_tzir_absorbed_not_blood                      | claim_yd_70_3_tzir_absorption_reason                                    |
+| mechaber   | case_status_reversal_permitted   | salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah | claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only               |
+| mechaber   | case_touching_dissent            | salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah | claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only               |
+| mechaber   | case_nearby_dissent              | salted_kosher_unsalted_treifah_permitted_by_washing_without_klipah | claim_yd_70_3_salted_kosher_unsalted_treifah_washing_only               |
+| yesh_omrim | case_touching_dissent            | touching_kosher_treifah_forbidden_under_dissent                    | claim_yd_70_3_dissent_touching_forbidden_nearby_permitted               |
+| yesh_omrim | case_nearby_dissent              | nearby_tzir_contact_permitted_under_dissent                        | claim_yd_70_3_dissent_touching_forbidden_nearby_permitted               |
+| rema       | case_rema_nearby_status_reversal | salted_treifah_unsalted_kosher_forbidden_even_nearby_tzir_contact  | claim_yd_70_3_rema_salted_treifah_unsalted_kosher_forbidden_even_nearby |
++------------+----------------------------------+--------------------------------------------------------------------+-------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2481,"strata":[{"stratum":0,"rules":101,"recursive":false,"iterations":1,"duration_ms":2453,"ops":[{"op":"project","calls":11,"duration_ms":2},{"op":"filter","calls":53,"duration_ms":19},{"op":"join","calls":42,"duration_ms":12},{"op":"union","calls":101,"duration_ms":2398},{"op":"scan","calls":143,"duration_ms":17}]},{"stratum":1,"rules":2,"recursive":false,"iterations":1,"duration_ms":27,"ops":[{"op":"scan","calls":4,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":27},{"op":"join","calls":1,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0},{"op":"project","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 52 interned (3558 bytes)
