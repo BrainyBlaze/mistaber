@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_18_rema_custom_forbids_whole_touching_piece, claim_yd_69_18_outside_brine_requires_klipah).
+expected_exception(claim_yd_69_18_rema_upper_pieces_permitted, claim_yd_69_18_rema_custom_forbids_whole_touching_piece).
+expected_conflict(claim_yd_69_18_outside_brine_requires_klipah, claim_yd_69_18_rema_custom_forbids_whole_touching_piece, klipah_vs_whole_piece_custom).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

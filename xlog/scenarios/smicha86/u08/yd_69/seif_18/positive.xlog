@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.
+
+item(case_brine_portion_boiled_time).
+legal_category(case_brine_portion_boiled_time, meat).
+legal_category(case_brine_portion_boiled_time, salted_meat).
+legal_category(case_brine_portion_boiled_time, nonperforated_vessel).
+legal_category(case_brine_portion_boiled_time, brine_contact).
+legal_category(case_brine_portion_boiled_time, boil_time_wait).
+
+item(case_outside_brine_fatty).
+legal_category(case_outside_brine_fatty, meat).
+legal_category(case_outside_brine_fatty, salted_meat).
+legal_category(case_outside_brine_fatty, nonperforated_vessel).
+legal_category(case_outside_brine_fatty, outside_brine).
+legal_category(case_outside_brine_fatty, boil_time_wait).
+legal_category(case_outside_brine_fatty, fatty_piece).
+
+item(case_rema_touching_piece_visible_brine).
+legal_category(case_rema_touching_piece_visible_brine, meat).
+legal_category(case_rema_touching_piece_visible_brine, salted_meat).
+legal_category(case_rema_touching_piece_visible_brine, nonperforated_vessel).
+legal_category(case_rema_touching_piece_visible_brine, lower_piece_touching_brine).
+legal_category(case_rema_touching_piece_visible_brine, outside_brine).
+legal_category(case_rema_touching_piece_visible_brine, visible_brine).
+legal_category(case_rema_touching_piece_visible_brine, light_roast_salt).
+legal_category(case_rema_touching_piece_visible_brine, short_wait).
+
+item(case_rema_upper_pieces).
+legal_category(case_rema_upper_pieces, meat).
+legal_category(case_rema_upper_pieces, salted_meat).
+legal_category(case_rema_upper_pieces, nonperforated_vessel).
+legal_category(case_rema_upper_pieces, upper_piece_not_touching_brine).
+legal_category(case_rema_upper_pieces, salted_with_lower_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_brine_portion_boiled_time, brine_portion_forbidden_even_roast, claim_yd_69_18_brine_portion_forbidden_even_roast).
+expected_normative(mechaber, case_outside_brine_fatty, outside_brine_requires_klipah, claim_yd_69_18_outside_brine_requires_klipah).
+expected_normative(rema, case_rema_touching_piece_visible_brine, whole_touching_piece_forbidden_by_custom, claim_yd_69_18_rema_custom_forbids_whole_touching_piece).
+expected_normative(rema, case_rema_upper_pieces, upper_pieces_permitted, claim_yd_69_18_rema_upper_pieces_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

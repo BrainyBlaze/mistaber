@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.
+
+item(case_perforated_brine_contact).
+legal_category(case_perforated_brine_contact, meat).
+legal_category(case_perforated_brine_contact, salted_meat).
+legal_category(case_perforated_brine_contact, perforated_vessel).
+legal_category(case_perforated_brine_contact, brine_contact).
+legal_category(case_perforated_brine_contact, boil_time_wait).
+
+item(case_non_meat_in_brine).
+legal_category(case_non_meat_in_brine, fish).
+legal_category(case_non_meat_in_brine, salted_food).
+legal_category(case_non_meat_in_brine, nonperforated_vessel).
+legal_category(case_non_meat_in_brine, brine_contact).
+legal_category(case_non_meat_in_brine, boil_time_wait).
+
+item(case_nonperforated_no_wait_no_brine).
+legal_category(case_nonperforated_no_wait_no_brine, meat).
+legal_category(case_nonperforated_no_wait_no_brine, salted_meat).
+legal_category(case_nonperforated_no_wait_no_brine, nonperforated_vessel).
+
+item(case_upper_piece_without_salted_with_lower).
+legal_category(case_upper_piece_without_salted_with_lower, meat).
+legal_category(case_upper_piece_without_salted_with_lower, salted_meat).
+legal_category(case_upper_piece_without_salted_with_lower, nonperforated_vessel).
+legal_category(case_upper_piece_without_salted_with_lower, upper_piece_not_touching_brine).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

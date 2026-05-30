@@ -1,0 +1,41 @@
+slice_id: smicha86_u08_s69_seif_18
+generated_at: '2026-05-30T02:02:22+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:18"
+cases:
+  - scenario: positive
+    expected_rows: 4
+    covers:
+      - Mechaber's prohibition on the brine-contact portion after a boil-time wait
+      - Mechaber's outside-brine klipah boundary, even for fatty meat
+      - Rema's custom forbidding the whole lower piece touching brine once visible brine forms
+      - Rema's permission for upper pieces salted with the lower piece
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - perforated-vessel salting is outside this non-perforated-vessel rule
+      - non-meat food is outside the meat-salting rule
+      - non-perforated vessel without brine or wait conditions does not trigger outcomes
+      - upper-piece status alone does not trigger permission without being salted with the lower piece
+  - scenario: boundary
+    expected_rows: 4
+    covers:
+      - brine-contact portion versus outside-brine portion
+      - outside-brine klipah rule versus Rema's whole-piece custom
+      - lower brine-touching piece versus upper non-touching pieces
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - Rema's custom as an exception to Mechaber's outside-brine klipah boundary
+      - upper-piece permission as an exception to the lower-piece custom
+      - the klipah-versus-whole-piece boundary as a review-visible conflict
+  - scenario: provenance
+    expected_rows: 43
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."
