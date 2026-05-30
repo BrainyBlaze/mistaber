@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_6
+generated_at: '2026-05-30T05:22:34+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers roasted poultry liver permission and peel stringency, cooked-poultry sixty requirement, attached whole-liver and attached-piece consequences, detached-liver nullification, liver-itself prohibition, and egg/meat stuffed-poultry boundaries."
+    expected_output_rows: 12
+  - scenario: negative
+    purpose: "Confirms underspecified roasted, cooked, attached, detached, egg-stuffed, and meat-stuffed cases do not trigger YD 73:6 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates attached whole-liver stringency from detached-liver nullification and meat-stuffed roasted-law treatment."
+    expected_output_rows: 4
+  - scenario: conflict
+    purpose: "Records roasted/cooked, attached/detached, pot-permission/liver-itself, and egg-stuffed/meat-stuffed exception boundaries."
+    expected_output_rows: 10
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 72
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

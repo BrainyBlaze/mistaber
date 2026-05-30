@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_73_6_roasted_poultry_peel_stringency, claim_yd_73_6_roasted_poultry_liver_found_permitted).
+expected_exception(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_exception(claim_yd_73_6_detached_liver_pot_combines_to_nullify, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+expected_exception(claim_yd_73_6_liver_itself_forbidden, claim_yd_73_6_detached_liver_pot_combines_to_nullify).
+expected_exception(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law).
+
+expected_conflict(claim_yd_73_6_roasted_poultry_liver_found_permitted, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, roasted_poultry_permission_vs_cooked_sixty_requirement).
+expected_conflict(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, cooked_sixty_liver_vs_attached_whole_poultry_neveilah).
+expected_conflict(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, claim_yd_73_6_detached_liver_pot_combines_to_nullify, attached_whole_liver_vs_detached_liver_nullification).
+expected_conflict(claim_yd_73_6_detached_liver_pot_combines_to_nullify, claim_yd_73_6_liver_itself_forbidden, detached_liver_pot_permission_vs_liver_itself_forbidden).
+expected_conflict(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, egg_stuffed_cooked_law_vs_meat_stuffed_roasted_law).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

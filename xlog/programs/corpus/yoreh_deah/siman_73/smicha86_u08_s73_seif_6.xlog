@@ -1,0 +1,167 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_73_6, "Shulchan Arukh, Yoreh De'ah 73:6").
+
+source_claim(claim_yd_73_6_roasted_poultry_liver_found_permitted, ref_yd_73_6, "When liver is found in roasted poultry, it is permitted.").
+source_claim(claim_yd_73_6_roasted_poultry_peel_stringency, ref_yd_73_6, "Some say to peel a little around the liver in roasted poultry, but this is only a stringency.").
+source_claim(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, ref_yd_73_6, "If the poultry was cooked with liver, it requires sixty against the liver.").
+source_claim(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, ref_yd_73_6, "If a whole liver is attached to the poultry, the poultry becomes a forbidden piece and the rest of the pot needs sixty against the entire poultry.").
+source_claim(claim_yd_73_6_attached_liver_piece_without_sixty_neveilah, ref_yd_73_6, "The same applies when a piece of liver is attached to a piece of poultry and there is not sixty against it.").
+source_claim(claim_yd_73_6_detached_liver_pot_combines_to_nullify, ref_yd_73_6, "If the liver is not attached, everything in the pot combines to nullify the liver, and if there is sixty in all, everything is permitted.").
+source_claim(claim_yd_73_6_liver_itself_forbidden, ref_yd_73_6, "Nevertheless, the liver itself is forbidden, like the heart.").
+source_claim(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, ref_yd_73_6, "Poultry stuffed with eggs in which a heart or liver is found is treated as cooked; sixty is needed from the poultry excluding the stuffing, and without that everything is forbidden.").
+source_claim(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, ref_yd_73_6, "If the poultry was stuffed with meat and there are no congealed eggs blocking the blood, it is treated as roasted.").
+
+supports_claim(rule_yd_73_6_roasted_poultry_liver_found_permitted, claim_yd_73_6_roasted_poultry_liver_found_permitted).
+supports_claim(rule_yd_73_6_roasted_poultry_peel_stringency, claim_yd_73_6_roasted_poultry_peel_stringency).
+supports_claim(rule_yd_73_6_cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+supports_claim(rule_yd_73_6_attached_whole_liver_poultry_neveilah, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+supports_claim(rule_yd_73_6_attached_liver_piece_without_sixty_neveilah, claim_yd_73_6_attached_liver_piece_without_sixty_neveilah).
+supports_claim(rule_yd_73_6_detached_liver_pot_combines_to_nullify, claim_yd_73_6_detached_liver_pot_combines_to_nullify).
+supports_claim(rule_yd_73_6_liver_itself_forbidden, claim_yd_73_6_liver_itself_forbidden).
+supports_claim(rule_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law).
+supports_claim(rule_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law).
+
+authority(mechaber).
+authority(rema).
+authority(yesh_omrim).
+world(mechaber).
+world(rema).
+world(yesh_omrim).
+
+holds_in(mechaber, mechaber, claim_yd_73_6_roasted_poultry_liver_found_permitted).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_73_6_roasted_poultry_peel_stringency).
+holds_in(mechaber, mechaber, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+holds_in(rema, rema, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+holds_in(rema, rema, claim_yd_73_6_attached_liver_piece_without_sixty_neveilah).
+holds_in(rema, rema, claim_yd_73_6_detached_liver_pot_combines_to_nullify).
+holds_in(rema, rema, claim_yd_73_6_liver_itself_forbidden).
+holds_in(rema, rema, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law).
+holds_in(rema, rema, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law).
+
+condition(claim_yd_73_6_roasted_poultry_liver_found_permitted, roasted_poultry).
+condition(claim_yd_73_6_roasted_poultry_liver_found_permitted, liver_found_in_poultry).
+condition(claim_yd_73_6_roasted_poultry_peel_stringency, roasted_poultry).
+condition(claim_yd_73_6_roasted_poultry_peel_stringency, liver_found_in_poultry).
+condition(claim_yd_73_6_roasted_poultry_peel_stringency, peel_around_liver).
+condition(claim_yd_73_6_roasted_poultry_peel_stringency, stringency).
+condition(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, cooked_poultry).
+condition(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, liver_found_in_poultry).
+condition(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, sixty_against_liver).
+condition(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, cooked_poultry).
+condition(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, whole_liver).
+condition(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, liver_attached_to_poultry).
+condition(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, poultry_becomes_neveilah).
+condition(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, sixty_against_whole_poultry_from_pot).
+condition(claim_yd_73_6_attached_liver_piece_without_sixty_neveilah, liver_piece_attached_to_poultry_piece).
+condition(claim_yd_73_6_attached_liver_piece_without_sixty_neveilah, insufficient_sixty_against_liver_piece).
+condition(claim_yd_73_6_attached_liver_piece_without_sixty_neveilah, piece_becomes_neveilah).
+condition(claim_yd_73_6_detached_liver_pot_combines_to_nullify, liver_not_attached).
+condition(claim_yd_73_6_detached_liver_pot_combines_to_nullify, whole_pot_combines).
+condition(claim_yd_73_6_detached_liver_pot_combines_to_nullify, has_sixty_against_liver).
+condition(claim_yd_73_6_detached_liver_pot_combines_to_nullify, pot_contents_permitted).
+condition(claim_yd_73_6_liver_itself_forbidden, liver_itself).
+condition(claim_yd_73_6_liver_itself_forbidden, cooked_with_poultry).
+condition(claim_yd_73_6_liver_itself_forbidden, forbidden_like_heart).
+condition(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, poultry_stuffed_with_eggs).
+condition(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, heart_or_liver_found).
+condition(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, cooked_law).
+condition(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, sixty_from_poultry_excluding_stuffing).
+condition(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, lacks_sixty_excluding_stuffing).
+condition(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, poultry_stuffed_with_meat).
+condition(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, no_congealed_eggs).
+condition(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, blood_not_blocked).
+condition(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, roasted_law).
+
+exception_to(claim_yd_73_6_roasted_poultry_peel_stringency, claim_yd_73_6_roasted_poultry_liver_found_permitted).
+exception_to(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+exception_to(claim_yd_73_6_detached_liver_pot_combines_to_nullify, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+exception_to(claim_yd_73_6_liver_itself_forbidden, claim_yd_73_6_detached_liver_pot_combines_to_nullify).
+exception_to(claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law).
+
+conflict(claim_yd_73_6_roasted_poultry_liver_found_permitted, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, roasted_poultry_permission_vs_cooked_sixty_requirement).
+conflict(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, cooked_sixty_liver_vs_attached_whole_poultry_neveilah).
+conflict(claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah, claim_yd_73_6_detached_liver_pot_combines_to_nullify, attached_whole_liver_vs_detached_liver_nullification).
+conflict(claim_yd_73_6_detached_liver_pot_combines_to_nullify, claim_yd_73_6_liver_itself_forbidden, detached_liver_pot_permission_vs_liver_itself_forbidden).
+conflict(claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law, egg_stuffed_cooked_law_vs_meat_stuffed_roasted_law).
+
+normative_outcome(mechaber, Case, roasted_poultry_liver_permitted, claim_yd_73_6_roasted_poultry_liver_found_permitted) :-
+  legal_category(Case, roasted_poultry),
+  legal_category(Case, liver_found_in_poultry).
+
+normative_outcome(yesh_omrim, Case, peel_around_roasted_liver_stringency, claim_yd_73_6_roasted_poultry_peel_stringency) :-
+  legal_category(Case, roasted_poultry),
+  legal_category(Case, liver_found_in_poultry),
+  legal_category(Case, peel_around_liver),
+  legal_category(Case, stringency).
+
+normative_outcome(mechaber, Case, cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver) :-
+  legal_category(Case, cooked_poultry),
+  legal_category(Case, liver_found_in_poultry),
+  legal_category(Case, sixty_against_liver).
+
+normative_outcome(rema, Case, attached_whole_liver_poultry_neveilah, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah) :-
+  legal_category(Case, cooked_poultry),
+  legal_category(Case, whole_liver),
+  legal_category(Case, liver_attached_to_poultry),
+  legal_category(Case, poultry_becomes_neveilah).
+
+normative_outcome(rema, Case, attached_whole_liver_requires_sixty_against_whole_poultry, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah) :-
+  legal_category(Case, cooked_poultry),
+  legal_category(Case, whole_liver),
+  legal_category(Case, liver_attached_to_poultry),
+  legal_category(Case, sixty_against_whole_poultry_from_pot).
+
+normative_outcome(rema, Case, attached_liver_piece_without_sixty_piece_neveilah, claim_yd_73_6_attached_liver_piece_without_sixty_neveilah) :-
+  legal_category(Case, liver_piece_attached_to_poultry_piece),
+  legal_category(Case, insufficient_sixty_against_liver_piece),
+  legal_category(Case, piece_becomes_neveilah).
+
+normative_outcome(rema, Case, detached_liver_pot_sixty_permits_all, claim_yd_73_6_detached_liver_pot_combines_to_nullify) :-
+  legal_category(Case, liver_not_attached),
+  legal_category(Case, whole_pot_combines),
+  legal_category(Case, has_sixty_against_liver),
+  legal_category(Case, pot_contents_permitted).
+
+normative_outcome(rema, Case, liver_itself_forbidden_after_cooking, claim_yd_73_6_liver_itself_forbidden) :-
+  legal_category(Case, liver_itself),
+  legal_category(Case, cooked_with_poultry),
+  legal_category(Case, forbidden_like_heart).
+
+normative_outcome(rema, Case, egg_stuffed_viscera_requires_sixty_excluding_stuffing, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law) :-
+  legal_category(Case, poultry_stuffed_with_eggs),
+  legal_category(Case, heart_or_liver_found),
+  legal_category(Case, cooked_law),
+  legal_category(Case, sixty_from_poultry_excluding_stuffing).
+
+normative_outcome(rema, Case, egg_stuffed_viscera_all_forbidden_without_sixty, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law) :-
+  legal_category(Case, poultry_stuffed_with_eggs),
+  legal_category(Case, heart_or_liver_found),
+  legal_category(Case, cooked_law),
+  legal_category(Case, lacks_sixty_excluding_stuffing).
+
+normative_outcome(rema, Case, meat_stuffed_no_congealed_eggs_treated_roasted, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law) :-
+  legal_category(Case, poultry_stuffed_with_meat),
+  legal_category(Case, no_congealed_eggs),
+  legal_category(Case, blood_not_blocked),
+  legal_category(Case, roasted_law).

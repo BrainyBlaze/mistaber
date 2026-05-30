@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+item(case_attached_whole_liver_boundary).
+legal_category(case_attached_whole_liver_boundary, cooked_poultry).
+legal_category(case_attached_whole_liver_boundary, whole_liver).
+legal_category(case_attached_whole_liver_boundary, liver_attached_to_poultry).
+legal_category(case_attached_whole_liver_boundary, poultry_becomes_neveilah).
+legal_category(case_attached_whole_liver_boundary, sixty_against_whole_poultry_from_pot).
+
+item(case_detached_liver_pot_boundary).
+legal_category(case_detached_liver_pot_boundary, liver_not_attached).
+legal_category(case_detached_liver_pot_boundary, whole_pot_combines).
+legal_category(case_detached_liver_pot_boundary, has_sixty_against_liver).
+legal_category(case_detached_liver_pot_boundary, pot_contents_permitted).
+
+item(case_meat_stuffed_roasted_boundary).
+legal_category(case_meat_stuffed_roasted_boundary, poultry_stuffed_with_meat).
+legal_category(case_meat_stuffed_roasted_boundary, no_congealed_eggs).
+legal_category(case_meat_stuffed_roasted_boundary, blood_not_blocked).
+legal_category(case_meat_stuffed_roasted_boundary, roasted_law).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_attached_whole_liver_boundary, attached_whole_liver_poultry_neveilah, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+expected_normative(rema, case_attached_whole_liver_boundary, attached_whole_liver_requires_sixty_against_whole_poultry, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah).
+expected_normative(rema, case_detached_liver_pot_boundary, detached_liver_pot_sixty_permits_all, claim_yd_73_6_detached_liver_pot_combines_to_nullify).
+expected_normative(rema, case_meat_stuffed_roasted_boundary, meat_stuffed_no_congealed_eggs_treated_roasted, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

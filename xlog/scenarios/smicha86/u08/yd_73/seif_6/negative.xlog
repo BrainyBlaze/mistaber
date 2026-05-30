@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+item(case_roasted_poultry_missing_liver).
+legal_category(case_roasted_poultry_missing_liver, roasted_poultry).
+
+item(case_cooked_poultry_missing_sixty_marker).
+legal_category(case_cooked_poultry_missing_sixty_marker, cooked_poultry).
+legal_category(case_cooked_poultry_missing_sixty_marker, liver_found_in_poultry).
+
+item(case_attached_whole_liver_missing_attachment).
+legal_category(case_attached_whole_liver_missing_attachment, cooked_poultry).
+legal_category(case_attached_whole_liver_missing_attachment, whole_liver).
+legal_category(case_attached_whole_liver_missing_attachment, poultry_becomes_neveilah).
+
+item(case_detached_liver_without_sixty).
+legal_category(case_detached_liver_without_sixty, liver_not_attached).
+legal_category(case_detached_liver_without_sixty, whole_pot_combines).
+legal_category(case_detached_liver_without_sixty, pot_contents_permitted).
+
+item(case_egg_stuffed_without_cooked_law).
+legal_category(case_egg_stuffed_without_cooked_law, poultry_stuffed_with_eggs).
+legal_category(case_egg_stuffed_without_cooked_law, heart_or_liver_found).
+
+item(case_meat_stuffed_with_congealed_eggs).
+legal_category(case_meat_stuffed_with_congealed_eggs, poultry_stuffed_with_meat).
+legal_category(case_meat_stuffed_with_congealed_eggs, congealed_eggs).
+legal_category(case_meat_stuffed_with_congealed_eggs, blood_blocked).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

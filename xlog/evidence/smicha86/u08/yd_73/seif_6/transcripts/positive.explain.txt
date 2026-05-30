@@ -1,0 +1,610 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_73/seif_6/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 69,
+    "cache_hits": 0,
+    "cache_misses": 69
+  },
+  "ast": {
+    "rules": 61,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:1e6b71e95378b47e",
+      "head": "item(case_roasted_poultry_liver_found)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "1e6b71e95378b47e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:65c1c3bd19b67a15",
+      "head": "legal_category(case_roasted_poultry_liver_found, roasted_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "65c1c3bd19b67a15",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:4ada760f54fb5ac8",
+      "head": "legal_category(case_roasted_poultry_liver_found, liver_found_in_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "4ada760f54fb5ac8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:8743bbd304c294d4",
+      "head": "item(case_roasted_poultry_peel_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "8743bbd304c294d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:d2a583bca62d4993",
+      "head": "legal_category(case_roasted_poultry_peel_stringency, roasted_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "d2a583bca62d4993",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:32daef3f7c7ea67e",
+      "head": "legal_category(case_roasted_poultry_peel_stringency, liver_found_in_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "32daef3f7c7ea67e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:aa9b7f69f17bb246",
+      "head": "legal_category(case_roasted_poultry_peel_stringency, peel_around_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "aa9b7f69f17bb246",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:838b569eb649f06f",
+      "head": "legal_category(case_roasted_poultry_peel_stringency, stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "838b569eb649f06f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0d3b01fa2806985b",
+      "head": "item(case_cooked_poultry_liver_found)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0d3b01fa2806985b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:7428172d03d76375",
+      "head": "legal_category(case_cooked_poultry_liver_found, cooked_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "7428172d03d76375",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:1ae8fddd12e64e7f",
+      "head": "legal_category(case_cooked_poultry_liver_found, liver_found_in_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "1ae8fddd12e64e7f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:0bee5ff897b159a2",
+      "head": "legal_category(case_cooked_poultry_liver_found, sixty_against_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "0bee5ff897b159a2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:8132f46a98b4f787",
+      "head": "item(case_attached_whole_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "8132f46a98b4f787",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:d2f6e3548267bd49",
+      "head": "legal_category(case_attached_whole_liver, cooked_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "d2f6e3548267bd49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:27a4dc08cab0fb3e",
+      "head": "legal_category(case_attached_whole_liver, whole_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "27a4dc08cab0fb3e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:9b68c497cd5c2d99",
+      "head": "legal_category(case_attached_whole_liver, liver_attached_to_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "9b68c497cd5c2d99",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:736e3d386e5fbac3",
+      "head": "legal_category(case_attached_whole_liver, poultry_becomes_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "736e3d386e5fbac3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:b2b6cb9e0b8420a2",
+      "head": "legal_category(case_attached_whole_liver, sixty_against_whole_poultry_from_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "b2b6cb9e0b8420a2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:b6b060989c1122f9",
+      "head": "item(case_attached_liver_piece_without_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "b6b060989c1122f9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:6511c60eb408cb33",
+      "head": "legal_category(case_attached_liver_piece_without_sixty, liver_piece_attached_to_poultry_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "6511c60eb408cb33",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:0a3f68c715e0ae45",
+      "head": "legal_category(case_attached_liver_piece_without_sixty, insufficient_sixty_against_liver_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "0a3f68c715e0ae45",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:4a48e31f2724f32e",
+      "head": "legal_category(case_attached_liver_piece_without_sixty, piece_becomes_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "4a48e31f2724f32e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:4457f000a445882d",
+      "head": "item(case_detached_liver_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "4457f000a445882d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:e8081a0304b6dbbf",
+      "head": "legal_category(case_detached_liver_sixty, liver_not_attached)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "e8081a0304b6dbbf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:1ad2e16275aaa3a0",
+      "head": "legal_category(case_detached_liver_sixty, whole_pot_combines)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "1ad2e16275aaa3a0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:adbaaf9564d111d1",
+      "head": "legal_category(case_detached_liver_sixty, has_sixty_against_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "adbaaf9564d111d1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:2c82ab8308a53efd",
+      "head": "legal_category(case_detached_liver_sixty, pot_contents_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "2c82ab8308a53efd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:f5730410347e2326",
+      "head": "item(case_liver_itself_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "f5730410347e2326",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:ad12f3cfe300e17b",
+      "head": "legal_category(case_liver_itself_forbidden, liver_itself)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "ad12f3cfe300e17b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:cf14ee7abdae6f39",
+      "head": "legal_category(case_liver_itself_forbidden, cooked_with_poultry)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "cf14ee7abdae6f39",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:a4dc1c0547b246f7",
+      "head": "legal_category(case_liver_itself_forbidden, forbidden_like_heart)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "a4dc1c0547b246f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:961d59692513fd9f",
+      "head": "item(case_egg_stuffed_poultry_with_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "961d59692513fd9f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:015732aa95de1325",
+      "head": "legal_category(case_egg_stuffed_poultry_with_liver, poultry_stuffed_with_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "015732aa95de1325",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:6c67292f43b3e2e4",
+      "head": "legal_category(case_egg_stuffed_poultry_with_liver, heart_or_liver_found)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "6c67292f43b3e2e4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:2771c1cb7057c18e",
+      "head": "legal_category(case_egg_stuffed_poultry_with_liver, cooked_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "2771c1cb7057c18e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:7495df630a8b2ccf",
+      "head": "legal_category(case_egg_stuffed_poultry_with_liver, sixty_from_poultry_excluding_stuffing)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "7495df630a8b2ccf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:96873d10f4af2c52",
+      "head": "item(case_egg_stuffed_without_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "96873d10f4af2c52",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:03b2439ed9a50e88",
+      "head": "legal_category(case_egg_stuffed_without_sixty, poultry_stuffed_with_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "03b2439ed9a50e88",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:d856c947b150e88f",
+      "head": "legal_category(case_egg_stuffed_without_sixty, heart_or_liver_found)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "d856c947b150e88f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:981d713aa58ee8f5",
+      "head": "legal_category(case_egg_stuffed_without_sixty, cooked_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "981d713aa58ee8f5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:5c4c3fec18b96906",
+      "head": "legal_category(case_egg_stuffed_without_sixty, lacks_sixty_excluding_stuffing)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "5c4c3fec18b96906",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:8b4dd9e978f49f93",
+      "head": "item(case_meat_stuffed_no_congealed_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "8b4dd9e978f49f93",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:e5f12d31c012b836",
+      "head": "legal_category(case_meat_stuffed_no_congealed_eggs, poultry_stuffed_with_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "e5f12d31c012b836",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:b90e6aa44cb698e3",
+      "head": "legal_category(case_meat_stuffed_no_congealed_eggs, no_congealed_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "b90e6aa44cb698e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:ebd55ec674177711",
+      "head": "legal_category(case_meat_stuffed_no_congealed_eggs, blood_not_blocked)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "ebd55ec674177711",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:a483f6d96a889cc3",
+      "head": "legal_category(case_meat_stuffed_no_congealed_eggs, roasted_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "a483f6d96a889cc3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:c80a2aad1f41a9b4",
+      "head": "expected_normative(mechaber, case_roasted_poultry_liver_found, roasted_poultry_liver_permitted, claim_yd_73_6_roasted_poultry_liver_found_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "c80a2aad1f41a9b4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:3e8a219fadb3931a",
+      "head": "expected_normative(mechaber, case_roasted_poultry_peel_stringency, roasted_poultry_liver_permitted, claim_yd_73_6_roasted_poultry_liver_found_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "3e8a219fadb3931a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:c8d3f833ed34f62f",
+      "head": "expected_normative(yesh_omrim, case_roasted_poultry_peel_stringency, peel_around_roasted_liver_stringency, claim_yd_73_6_roasted_poultry_peel_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "c8d3f833ed34f62f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:3e210063960747da",
+      "head": "expected_normative(mechaber, case_cooked_poultry_liver_found, cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "3e210063960747da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:4950fac03898dd42",
+      "head": "expected_normative(rema, case_attached_whole_liver, attached_whole_liver_poultry_neveilah, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "4950fac03898dd42",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:51:7b8c624148f35892",
+      "head": "expected_normative(rema, case_attached_whole_liver, attached_whole_liver_requires_sixty_against_whole_poultry, claim_yd_73_6_attached_whole_liver_makes_poultry_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:51",
+      "generation_trace_hash": "7b8c624148f35892",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:52:170d1dbd3b03d027",
+      "head": "expected_normative(rema, case_attached_liver_piece_without_sixty, attached_liver_piece_without_sixty_piece_neveilah, claim_yd_73_6_attached_liver_piece_without_sixty_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:52",
+      "generation_trace_hash": "170d1dbd3b03d027",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:53:63175a647b5343b2",
+      "head": "expected_normative(rema, case_detached_liver_sixty, detached_liver_pot_sixty_permits_all, claim_yd_73_6_detached_liver_pot_combines_to_nullify)",
+      "source_kind": "source",
+      "source_span": "rule_index:53",
+      "generation_trace_hash": "63175a647b5343b2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:54:343bbaa86d19c91f",
+      "head": "expected_normative(rema, case_liver_itself_forbidden, liver_itself_forbidden_after_cooking, claim_yd_73_6_liver_itself_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:54",
+      "generation_trace_hash": "343bbaa86d19c91f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:55:19e9d3e9816c89c8",
+      "head": "expected_normative(rema, case_egg_stuffed_poultry_with_liver, egg_stuffed_viscera_requires_sixty_excluding_stuffing, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:55",
+      "generation_trace_hash": "19e9d3e9816c89c8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:56:8cbf761e2d06c9de",
+      "head": "expected_normative(rema, case_egg_stuffed_without_sixty, egg_stuffed_viscera_all_forbidden_without_sixty, claim_yd_73_6_egg_stuffed_poultry_with_viscera_cooked_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:56",
+      "generation_trace_hash": "8cbf761e2d06c9de",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:57:eb4cd402452b98e2",
+      "head": "expected_normative(rema, case_meat_stuffed_no_congealed_eggs, meat_stuffed_no_congealed_eggs_treated_roasted, claim_yd_73_6_meat_stuffed_without_congealed_eggs_roasted_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:57",
+      "generation_trace_hash": "eb4cd402452b98e2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:58:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:58",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:59:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:59",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:60:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:60",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
