@@ -1,0 +1,40 @@
+slice_id: smicha86_u08_s70_seif_2
+generated_at: '2026-05-30T03:04:00+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 70:2"
+cases:
+  - scenario: positive
+    expected_rows: 9
+    covers:
+      - both-salted and salted-poultry/unsalted-washed-fish forbidden cases
+      - salted-fish/unsalted-poultry permission without klipah
+      - Rema fish-on-top, after-poultry-salting-time, vessel, washed-fish, and never-salted-fish clauses
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - incomplete fish/poultry salting status cases
+      - salted fish without poultry
+      - fish beside poultry without the forbidden salted status
+      - clean vessel without meat-salting-vessel status
+  - scenario: boundary
+    expected_rows: 6
+    covers:
+      - washed fish with salted poultry versus never-salted fish
+      - salted fish with unsalted poultry
+      - fish on top of poultry despite both being salted
+  - scenario: conflict
+    expected_rows: 7
+    covers:
+      - salted-fish/unsalted-poultry as an exception to the forbidden-case boundary
+      - fish-on-top and after-salting-time permissions as exceptions
+      - never-salted fish as an exception to the washed-fish boundary
+  - scenario: provenance
+    expected_rows: 56
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

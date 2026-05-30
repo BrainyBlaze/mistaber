@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+item(case_unsalted_both).
+legal_category(case_unsalted_both, fish).
+legal_category(case_unsalted_both, poultry).
+
+item(case_salted_fish_without_poultry).
+legal_category(case_salted_fish_without_poultry, salted_fish).
+legal_category(case_salted_fish_without_poultry, adjacent_or_stacked).
+
+item(case_fish_beside_poultry_not_on_top).
+legal_category(case_fish_beside_poultry_not_on_top, fish).
+legal_category(case_fish_beside_poultry_not_on_top, poultry).
+legal_category(case_fish_beside_poultry_not_on_top, fish_beside_poultry).
+
+item(case_clean_vessel).
+legal_category(case_clean_vessel, fish).
+legal_category(case_clean_vessel, clean_vessel).
+
+?- normative_outcome(World, Item, Outcome, Claim).

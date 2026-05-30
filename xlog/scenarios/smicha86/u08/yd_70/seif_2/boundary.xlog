@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+item(case_salted_poultry_unsalted_washed_fish).
+legal_category(case_salted_poultry_unsalted_washed_fish, poultry).
+legal_category(case_salted_poultry_unsalted_washed_fish, salted_poultry).
+legal_category(case_salted_poultry_unsalted_washed_fish, fish).
+legal_category(case_salted_poultry_unsalted_washed_fish, unsalted_fish).
+legal_category(case_salted_poultry_unsalted_washed_fish, fish_expelled_blood_and_washed).
+
+item(case_salted_fish_unsalted_poultry).
+legal_category(case_salted_fish_unsalted_poultry, salted_fish).
+legal_category(case_salted_fish_unsalted_poultry, unsalted_poultry).
+legal_category(case_salted_fish_unsalted_poultry, adjacent_or_stacked).
+
+item(case_fish_on_top).
+legal_category(case_fish_on_top, fish).
+legal_category(case_fish_on_top, poultry).
+legal_category(case_fish_on_top, fish_on_top_of_poultry).
+legal_category(case_fish_on_top, both_salted).
+
+item(case_never_salted_fish).
+legal_category(case_never_salted_fish, fish).
+legal_category(case_never_salted_fish, salted_poultry).
+legal_category(case_never_salted_fish, fish_never_salted).
+legal_category(case_never_salted_fish, fish_not_yet_expelled_blood).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salted_poultry_unsalted_washed_fish, fish_poultry_salting_forbidden_case, claim_yd_70_2_fish_poultry_forbidden_cases).
+expected_normative(rema, case_salted_poultry_unsalted_washed_fish, washed_fish_boundary_for_forbidden_case, claim_yd_70_2_rema_washed_fish_boundary).
+expected_normative(mechaber, case_salted_fish_unsalted_poultry, salted_fish_with_unsalted_poultry_permitted_without_klipah, claim_yd_70_2_salted_fish_unsalted_poultry_permitted).
+expected_normative(mechaber, case_fish_on_top, fish_poultry_salting_forbidden_case, claim_yd_70_2_fish_poultry_forbidden_cases).
+expected_normative(rema, case_fish_on_top, fish_on_top_permitted_blood_does_not_rise, claim_yd_70_2_rema_fish_on_top_permitted).
+expected_normative(rema, case_never_salted_fish, never_salted_fish_permitted_by_later_expulsion, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+expected_exception(claim_yd_70_2_rema_fish_on_top_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+expected_exception(claim_yd_70_2_rema_after_poultry_salting_time_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+expected_exception(claim_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_washed_fish_boundary).
+
+expected_conflict(claim_yd_70_2_fish_poultry_forbidden_cases, claim_yd_70_2_salted_fish_unsalted_poultry_permitted, salted_poultry_vs_salted_fish_status_boundary).
+expected_conflict(claim_yd_70_2_fish_poultry_forbidden_cases, claim_yd_70_2_rema_fish_on_top_permitted, fish_below_vs_fish_on_top_boundary).
+expected_conflict(claim_yd_70_2_rema_washed_fish_boundary, claim_yd_70_2_rema_never_salted_fish_permitted, washed_fish_vs_never_salted_fish_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

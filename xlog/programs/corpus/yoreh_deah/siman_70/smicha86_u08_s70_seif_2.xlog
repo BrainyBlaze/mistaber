@@ -1,0 +1,133 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_2, "Shulchan Arukh, Yoreh De'ah 70:2").
+
+source_claim(claim_yd_70_2_fish_poultry_forbidden_cases, ref_yd_70_2, "The fish/poultry salting concern applies when both are salted or when salted poultry is with unsalted fish.").
+source_claim(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, ref_yd_70_2, "Salted fish placed with unsalted poultry is permitted without klipah, whether adjacent or stacked.").
+source_claim(claim_yd_70_2_rema_fish_on_top_permitted, ref_yd_70_2, "Rema permits fish placed above poultry even when salted together, because blood does not move upward.").
+source_claim(claim_yd_70_2_rema_after_poultry_salting_time_permitted, ref_yd_70_2, "Rema permits fish placed near poultry after the poultry completed the required salting time, even when both are salty.").
+source_claim(claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted, ref_yd_70_2, "Rema permits fish salted in a meat-salting vessel because salting does not transfer vessel blood.").
+source_claim(claim_yd_70_2_rema_washed_fish_boundary, ref_yd_70_2, "Rema limits the unsalted-fish prohibition to fish that already expelled blood and was washed.").
+source_claim(claim_yd_70_2_rema_never_salted_fish_permitted, ref_yd_70_2, "Rema permits never-salted fish with salted poultry because its own later blood expulsion will remove absorbed poultry blood.").
+
+supports_claim(rule_yd_70_2_fish_poultry_forbidden_cases, claim_yd_70_2_fish_poultry_forbidden_cases).
+supports_claim(rule_yd_70_2_salted_fish_unsalted_poultry_permitted, claim_yd_70_2_salted_fish_unsalted_poultry_permitted).
+supports_claim(rule_yd_70_2_rema_fish_on_top_permitted, claim_yd_70_2_rema_fish_on_top_permitted).
+supports_claim(rule_yd_70_2_rema_after_poultry_salting_time_permitted, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+supports_claim(rule_yd_70_2_rema_fish_in_meat_salting_vessel_permitted, claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted).
+supports_claim(rule_yd_70_2_rema_washed_fish_boundary, claim_yd_70_2_rema_washed_fish_boundary).
+supports_claim(rule_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_2_fish_poultry_forbidden_cases).
+holds_in(mechaber, mechaber, claim_yd_70_2_salted_fish_unsalted_poultry_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_fish_on_top_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_washed_fish_boundary).
+holds_in(rema, rema, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+condition(claim_yd_70_2_fish_poultry_forbidden_cases, poultry).
+condition(claim_yd_70_2_fish_poultry_forbidden_cases, fish).
+condition(claim_yd_70_2_fish_poultry_forbidden_cases, both_salted).
+condition(claim_yd_70_2_fish_poultry_forbidden_cases, salted_poultry).
+condition(claim_yd_70_2_fish_poultry_forbidden_cases, unsalted_fish).
+condition(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, salted_fish).
+condition(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, unsalted_poultry).
+condition(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, adjacent_or_stacked).
+condition(claim_yd_70_2_rema_fish_on_top_permitted, fish).
+condition(claim_yd_70_2_rema_fish_on_top_permitted, poultry).
+condition(claim_yd_70_2_rema_fish_on_top_permitted, fish_on_top_of_poultry).
+condition(claim_yd_70_2_rema_fish_on_top_permitted, both_salted).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, fish).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, poultry).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, poultry_completed_required_salting_time).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, both_salty).
+condition(claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted, fish).
+condition(claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted, meat_salting_vessel).
+condition(claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted, fish_salted_in_vessel).
+condition(claim_yd_70_2_rema_washed_fish_boundary, fish).
+condition(claim_yd_70_2_rema_washed_fish_boundary, unsalted_fish).
+condition(claim_yd_70_2_rema_washed_fish_boundary, fish_expelled_blood_and_washed).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, salted_poultry).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_never_salted).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_not_yet_expelled_blood).
+
+exception_to(claim_yd_70_2_salted_fish_unsalted_poultry_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+exception_to(claim_yd_70_2_rema_fish_on_top_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+exception_to(claim_yd_70_2_rema_after_poultry_salting_time_permitted, claim_yd_70_2_fish_poultry_forbidden_cases).
+exception_to(claim_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_washed_fish_boundary).
+
+conflict(claim_yd_70_2_fish_poultry_forbidden_cases, claim_yd_70_2_salted_fish_unsalted_poultry_permitted, salted_poultry_vs_salted_fish_status_boundary).
+conflict(claim_yd_70_2_fish_poultry_forbidden_cases, claim_yd_70_2_rema_fish_on_top_permitted, fish_below_vs_fish_on_top_boundary).
+conflict(claim_yd_70_2_rema_washed_fish_boundary, claim_yd_70_2_rema_never_salted_fish_permitted, washed_fish_vs_never_salted_fish_boundary).
+
+normative_outcome(mechaber, Case, fish_poultry_salting_forbidden_case, claim_yd_70_2_fish_poultry_forbidden_cases) :-
+  legal_category(Case, poultry),
+  legal_category(Case, fish),
+  legal_category(Case, both_salted).
+
+normative_outcome(mechaber, Case, fish_poultry_salting_forbidden_case, claim_yd_70_2_fish_poultry_forbidden_cases) :-
+  legal_category(Case, poultry),
+  legal_category(Case, salted_poultry),
+  legal_category(Case, fish),
+  legal_category(Case, unsalted_fish),
+  legal_category(Case, fish_expelled_blood_and_washed).
+
+normative_outcome(mechaber, Case, salted_fish_with_unsalted_poultry_permitted_without_klipah, claim_yd_70_2_salted_fish_unsalted_poultry_permitted) :-
+  legal_category(Case, salted_fish),
+  legal_category(Case, unsalted_poultry),
+  legal_category(Case, adjacent_or_stacked).
+
+normative_outcome(rema, Case, fish_on_top_permitted_blood_does_not_rise, claim_yd_70_2_rema_fish_on_top_permitted) :-
+  legal_category(Case, fish),
+  legal_category(Case, poultry),
+  legal_category(Case, fish_on_top_of_poultry),
+  legal_category(Case, both_salted).
+
+normative_outcome(rema, Case, fish_after_poultry_salting_time_permitted, claim_yd_70_2_rema_after_poultry_salting_time_permitted) :-
+  legal_category(Case, fish),
+  legal_category(Case, poultry),
+  legal_category(Case, poultry_completed_required_salting_time),
+  legal_category(Case, both_salty).
+
+normative_outcome(rema, Case, fish_in_meat_salting_vessel_permitted, claim_yd_70_2_rema_fish_in_meat_salting_vessel_permitted) :-
+  legal_category(Case, fish),
+  legal_category(Case, meat_salting_vessel),
+  legal_category(Case, fish_salted_in_vessel).
+
+normative_outcome(rema, Case, washed_fish_boundary_for_forbidden_case, claim_yd_70_2_rema_washed_fish_boundary) :-
+  legal_category(Case, fish),
+  legal_category(Case, unsalted_fish),
+  legal_category(Case, fish_expelled_blood_and_washed).
+
+normative_outcome(rema, Case, never_salted_fish_permitted_by_later_expulsion, claim_yd_70_2_rema_never_salted_fish_permitted) :-
+  legal_category(Case, fish),
+  legal_category(Case, salted_poultry),
+  legal_category(Case, fish_never_salted),
+  legal_category(Case, fish_not_yet_expelled_blood).
