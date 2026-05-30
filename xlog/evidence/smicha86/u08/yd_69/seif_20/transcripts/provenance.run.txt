@@ -1,0 +1,138 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_20 | Shulchan Arukh, Yoreh De'ah 69:20 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                     | c1           | c2                                                                                                                                               |
++--------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | ref_yd_69_20 | Mechaber permits required-time salted meat placed unwashed into a non-perforated vessel that fills with tzir.                                    |
+| claim_yd_69_20_fell_into_after_salting_tzir_permitted  | ref_yd_69_20 | Mechaber permits meat that fell into tzir produced after the meat already completed the required salting time.                                   |
+| claim_yd_69_20_strict_view_forbids_both_initially      | ref_yd_69_20 | A stricter view forbids both post-salting tzir cases for initial practice.                                                                       |
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | ref_yd_69_20 | Rema records the custom to require klipah for the portion lying in tzir while permitting the portion outside the tzir.                           |
+| claim_yd_69_20_rema_tzir_vessel_forbidden              | ref_yd_69_20 | Rema forbids the vessel into which the tzir fell.                                                                                                |
+| claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    | ref_yd_69_20 | Rema forbids meat contacting tzir in a dirty dairy vessel because post-salting tzir is treated as hot.                                           |
+| claim_yd_69_20_rema_great_loss_mitzvah_leniency        | ref_yd_69_20 | Rema permits leniency for great loss plus mitzvah-meal need by not treating post-salting tzir as hot.                                            |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | ref_yd_69_20 | Mechaber requires thorough washing before eating and requires kashering a knife used to cut before washing.                                      |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | ref_yd_69_20 | Rema permits cutting with a knife after the required salting time, while requiring knife washing or insertion in earth if tzir dried on it.      |
+| claim_yd_69_20_cut_before_salting_time_wash_and_resalt | ref_yd_69_20 | Rema treats cutting before the required salting time as a visible-blood-on-meat issue remediated by washing the cut area and salting again.      |
+| claim_yd_69_20_preservation_requires_wash_and_resalt   | ref_yd_69_20 | Preservation salting requires washing after proper blood-removal salting, then a second preservation salting even in a non-perforated vessel.    |
+| claim_yd_69_20_roast_without_postwash_boundary         | ref_yd_69_20 | Immediate roasting after salting may proceed without post-washing, but meat that lingered in its salt requires thorough washing before roasting. |
++--------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------------------+--------------------------------------------------------+
+| c0                                                    | c1                                                     |
++-------------------------------------------------------+--------------------------------------------------------+
+| rule_yd_69_20_post_salting_tzir_vessel_permitted      | claim_yd_69_20_post_salting_tzir_vessel_permitted      |
+| rule_yd_69_20_fell_into_after_salting_tzir_permitted  | claim_yd_69_20_fell_into_after_salting_tzir_permitted  |
+| rule_yd_69_20_strict_view_forbids_both_initially      | claim_yd_69_20_strict_view_forbids_both_initially      |
+| rule_yd_69_20_rema_klipah_custom_for_tzir_part        | claim_yd_69_20_rema_klipah_custom_for_tzir_part        |
+| rule_yd_69_20_rema_tzir_vessel_forbidden              | claim_yd_69_20_rema_tzir_vessel_forbidden              |
+| rule_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    | claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    |
+| rule_yd_69_20_rema_great_loss_mitzvah_leniency        | claim_yd_69_20_rema_great_loss_mitzvah_leniency        |
+| rule_yd_69_20_wash_before_eating_and_knife_kashering  | claim_yd_69_20_wash_before_eating_and_knife_kashering  |
+| rule_yd_69_20_rema_cut_after_salting_permitted        | claim_yd_69_20_rema_cut_after_salting_permitted        |
+| rule_yd_69_20_cut_before_salting_time_wash_and_resalt | claim_yd_69_20_cut_before_salting_time_wash_and_resalt |
+| rule_yd_69_20_preservation_requires_wash_and_resalt   | claim_yd_69_20_preservation_requires_wash_and_resalt   |
+| rule_yd_69_20_roast_without_postwash_boundary         | claim_yd_69_20_roast_without_postwash_boundary         |
++-------------------------------------------------------+--------------------------------------------------------+
+__xlog_query_3
++------------+------------+--------------------------------------------------------+
+| c0         | c1         | c2                                                     |
++------------+------------+--------------------------------------------------------+
+| mechaber   | mechaber   | claim_yd_69_20_post_salting_tzir_vessel_permitted      |
+| mechaber   | mechaber   | claim_yd_69_20_fell_into_after_salting_tzir_permitted  |
+| mechaber   | mechaber   | claim_yd_69_20_wash_before_eating_and_knife_kashering  |
+| mechaber   | mechaber   | claim_yd_69_20_preservation_requires_wash_and_resalt   |
+| mechaber   | mechaber   | claim_yd_69_20_roast_without_postwash_boundary         |
+| yesh_omrim | yesh_omrim | claim_yd_69_20_strict_view_forbids_both_initially      |
+| rema       | rema       | claim_yd_69_20_rema_klipah_custom_for_tzir_part        |
+| rema       | rema       | claim_yd_69_20_rema_tzir_vessel_forbidden              |
+| rema       | rema       | claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    |
+| rema       | rema       | claim_yd_69_20_rema_great_loss_mitzvah_leniency        |
+| rema       | rema       | claim_yd_69_20_rema_cut_after_salting_permitted        |
+| rema       | rema       | claim_yd_69_20_cut_before_salting_time_wash_and_resalt |
++------------+------------+--------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------+---------------------------------------+
+| c0                                                     | c1                                    |
++--------------------------------------------------------+---------------------------------------+
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | filled_with_tzir                      |
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | meat                                  |
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | salted_required_time                  |
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | unwashed_after_salting                |
+| claim_yd_69_20_post_salting_tzir_vessel_permitted      | nonperforated_vessel                  |
+| claim_yd_69_20_fell_into_after_salting_tzir_permitted  | fell_into_after_salting_tzir          |
+| claim_yd_69_20_fell_into_after_salting_tzir_permitted  | meat                                  |
+| claim_yd_69_20_fell_into_after_salting_tzir_permitted  | salted_required_time                  |
+| claim_yd_69_20_strict_view_forbids_both_initially      | strict_initial_concern                |
+| claim_yd_69_20_strict_view_forbids_both_initially      | meat                                  |
+| claim_yd_69_20_strict_view_forbids_both_initially      | salted_required_time                  |
+| claim_yd_69_20_strict_view_forbids_both_initially      | post_salting_tzir_case                |
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | part_in_tzir                          |
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | meat                                  |
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | post_salting_tzir_contact             |
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | outside_tzir                          |
+| claim_yd_69_20_rema_tzir_vessel_forbidden              | tzir_fell_into_vessel                 |
+| claim_yd_69_20_rema_tzir_vessel_forbidden              | vessel                                |
+| claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    | dirty_dairy_vessel_regular            |
+| claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    | meat                                  |
+| claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    | post_salting_tzir_hot_status          |
+| claim_yd_69_20_rema_great_loss_mitzvah_leniency        | dirty_dairy_vessel_great_loss_mitzvah |
+| claim_yd_69_20_rema_great_loss_mitzvah_leniency        | meat                                  |
+| claim_yd_69_20_rema_great_loss_mitzvah_leniency        | salted_required_time                  |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | cut_before_washing                    |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | meat                                  |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | salted_required_time                  |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | unwashed_after_salting                |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | eating_context                        |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering  | knife                                 |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | cut_with_knife_after_salting          |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | meat                                  |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | salted_required_time                  |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | knife                                 |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | tzir_dried_on_blade                   |
+| claim_yd_69_20_cut_before_salting_time_wash_and_resalt | visible_blood_on_cut_face             |
+| claim_yd_69_20_cut_before_salting_time_wash_and_resalt | meat                                  |
+| claim_yd_69_20_cut_before_salting_time_wash_and_resalt | cut_before_required_salting_time      |
+| claim_yd_69_20_preservation_requires_wash_and_resalt   | preservation_context                  |
+| claim_yd_69_20_preservation_requires_wash_and_resalt   | meat                                  |
+| claim_yd_69_20_preservation_requires_wash_and_resalt   | salted_required_time                  |
+| claim_yd_69_20_preservation_requires_wash_and_resalt   | salted_in_perforated_vessel           |
+| claim_yd_69_20_roast_without_postwash_boundary         | immediate_roast                       |
+| claim_yd_69_20_roast_without_postwash_boundary         | meat                                  |
+| claim_yd_69_20_roast_without_postwash_boundary         | salt_for_roasting                     |
+| claim_yd_69_20_roast_without_postwash_boundary         | no_postwash                           |
+| claim_yd_69_20_roast_without_postwash_boundary         | lingered_in_salt                      |
+| claim_yd_69_20_roast_without_postwash_boundary         | roasting_context                      |
++--------------------------------------------------------+---------------------------------------+
+__xlog_query_5
++--------------------------------------------------------+-------------------------------------------------------+
+| c0                                                     | c1                                                    |
++--------------------------------------------------------+-------------------------------------------------------+
+| claim_yd_69_20_rema_klipah_custom_for_tzir_part        | claim_yd_69_20_post_salting_tzir_vessel_permitted     |
+| claim_yd_69_20_rema_great_loss_mitzvah_leniency        | claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat   |
+| claim_yd_69_20_rema_cut_after_salting_permitted        | claim_yd_69_20_wash_before_eating_and_knife_kashering |
+| claim_yd_69_20_cut_before_salting_time_wash_and_resalt | claim_yd_69_20_wash_before_eating_and_knife_kashering |
+| claim_yd_69_20_roast_without_postwash_boundary         | claim_yd_69_20_wash_before_eating_and_knife_kashering |
++--------------------------------------------------------+-------------------------------------------------------+
+__xlog_query_6
++-------------------------------------------------------+---------------------------------------------------+-----------------------------------------------+
+| c0                                                    | c1                                                | c2                                            |
++-------------------------------------------------------+---------------------------------------------------+-----------------------------------------------+
+| claim_yd_69_20_post_salting_tzir_vessel_permitted     | claim_yd_69_20_strict_view_forbids_both_initially | tzir_permission_vs_strict_initial_prohibition |
+| claim_yd_69_20_post_salting_tzir_vessel_permitted     | claim_yd_69_20_rema_klipah_custom_for_tzir_part   | full_tzir_permission_vs_klipah_custom         |
+| claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat   | claim_yd_69_20_rema_great_loss_mitzvah_leniency   | dirty_dairy_forbidden_vs_great_loss_leniency  |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering | claim_yd_69_20_rema_cut_after_salting_permitted   | knife_kashering_vs_cutting_permission         |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering | claim_yd_69_20_roast_without_postwash_boundary    | wash_before_eating_vs_roast_without_postwash  |
++-------------------------------------------------------+---------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":2826,"strata":[{"stratum":0,"rules":171,"recursive":false,"iterations":1,"duration_ms":2727,"ops":[{"op":"project","calls":16,"duration_ms":0},{"op":"scan","calls":208,"duration_ms":14},{"op":"join","calls":37,"duration_ms":0},{"op":"filter","calls":53,"duration_ms":0},{"op":"union","calls":171,"duration_ms":2707}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":99,"ops":[{"op":"join","calls":6,"duration_ms":0},{"op":"union","calls":12,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0},{"op":"diff","calls":6,"duration_ms":94},{"op":"scan","calls":24,"duration_ms":2},{"op":"project","calls":13,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":96}
+Symbols: 92 interned (6535 bytes)

@@ -1,0 +1,44 @@
+slice_id: smicha86_u08_s69_seif_20
+generated_at: '2026-05-30T02:26:49+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:20"
+cases:
+  - scenario: positive
+    expected_rows: 16
+    covers:
+      - Mechaber's permission for required-time salted meat placed unwashed into tzir
+      - the stricter initial-practice prohibition
+      - Rema's klipah custom and outside-tzir permission
+      - vessel, dirty dairy vessel, great-loss mitzvah leniency, knife, preservation, and roasting outcomes
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - unsalted meat is outside the post-salting tzir permission
+      - washed meat in tzir is outside the unwashed-post-salting case
+      - clean dairy vessel status does not trigger the dirty-vessel rule
+      - knife presence without cutting does not trigger knife outcomes
+      - roasting without salting does not trigger the roast-without-postwash permission
+  - scenario: boundary
+    expected_rows: 8
+    covers:
+      - part lying in tzir versus part outside tzir
+      - regular dirty dairy vessel prohibition versus great-loss mitzvah leniency
+      - cutting before washing versus Rema's after-salting cutting permission
+      - immediate roast without post-wash versus lingering in salt before roast
+  - scenario: conflict
+    expected_rows: 10
+    covers:
+      - Rema's klipah custom as a limit on Mechaber's broad tzir permission
+      - great-loss mitzvah leniency as an exception to dirty dairy vessel prohibition
+      - knife and roasting permissions as boundaries against the washing/knife-kashering rule
+      - strict initial-practice and Rema custom tensions with the broad permission
+  - scenario: provenance
+    expected_rows: 96
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - representative conditions
+      - exception and conflict boundaries
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

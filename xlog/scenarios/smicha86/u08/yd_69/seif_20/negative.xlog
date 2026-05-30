@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+item(case_unsalted_tzir_vessel).
+legal_category(case_unsalted_tzir_vessel, meat).
+legal_category(case_unsalted_tzir_vessel, unwashed_after_salting).
+legal_category(case_unsalted_tzir_vessel, nonperforated_vessel).
+legal_category(case_unsalted_tzir_vessel, filled_with_tzir).
+
+item(case_washed_before_tzir).
+legal_category(case_washed_before_tzir, meat).
+legal_category(case_washed_before_tzir, salted_required_time).
+legal_category(case_washed_before_tzir, washed_after_salting).
+legal_category(case_washed_before_tzir, nonperforated_vessel).
+legal_category(case_washed_before_tzir, filled_with_tzir).
+
+item(case_clean_dairy_vessel).
+legal_category(case_clean_dairy_vessel, meat).
+legal_category(case_clean_dairy_vessel, clean_dairy_vessel).
+legal_category(case_clean_dairy_vessel, post_salting_tzir_hot_status).
+
+item(case_knife_without_cut).
+legal_category(case_knife_without_cut, knife).
+legal_category(case_knife_without_cut, salted_required_time).
+
+item(case_roast_without_salting).
+legal_category(case_roast_without_salting, meat).
+legal_category(case_roast_without_salting, no_postwash).
+legal_category(case_roast_without_salting, immediate_roast).
+
+?- normative_outcome(World, Item, Outcome, Claim).

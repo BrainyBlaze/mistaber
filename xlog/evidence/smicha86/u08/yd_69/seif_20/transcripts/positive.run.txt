@@ -1,0 +1,29 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------+-------------------------------------------------------+--------------------------------------------------------+
+| computed_0 | c0                                    | computed_2                                            | computed_3                                             |
++------------+---------------------------------------+-------------------------------------------------------+--------------------------------------------------------+
+| mechaber   | case_post_salting_tzir_vessel         | post_salting_tzir_vessel_permitted                    | claim_yd_69_20_post_salting_tzir_vessel_permitted      |
+| mechaber   | case_fell_after_salting_tzir          | fell_into_after_salting_tzir_permitted                | claim_yd_69_20_fell_into_after_salting_tzir_permitted  |
+| mechaber   | case_unwashed_eating                  | thorough_wash_required_before_eating                  | claim_yd_69_20_wash_before_eating_and_knife_kashering  |
+| mechaber   | case_cut_before_wash                  | knife_requires_kashering_if_cut_before_washing        | claim_yd_69_20_wash_before_eating_and_knife_kashering  |
+| mechaber   | case_preservation_salting             | preservation_requires_wash_and_resalt                 | claim_yd_69_20_preservation_requires_wash_and_resalt   |
+| mechaber   | case_immediate_roast_without_postwash | roast_without_postwash_permitted_if_immediate         | claim_yd_69_20_roast_without_postwash_boundary         |
+| mechaber   | case_lingered_in_salt_before_roast    | wash_required_before_roasting_after_lingering_in_salt | claim_yd_69_20_roast_without_postwash_boundary         |
+| yesh_omrim | case_strict_initial_tzir_concern      | post_salting_tzir_cases_forbidden_initially           | claim_yd_69_20_strict_view_forbids_both_initially      |
+| rema       | case_part_in_tzir                     | klipah_required_for_part_in_tzir                      | claim_yd_69_20_rema_klipah_custom_for_tzir_part        |
+| rema       | case_outside_tzir                     | outside_tzir_permitted                                | claim_yd_69_20_rema_klipah_custom_for_tzir_part        |
+| rema       | case_tzir_vessel                      | tzir_vessel_forbidden                                 | claim_yd_69_20_rema_tzir_vessel_forbidden              |
+| rema       | case_dirty_dairy_vessel               | meat_forbidden_in_dirty_dairy_vessel                  | claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat    |
+| rema       | case_great_loss_mitzvah               | great_loss_mitzvah_leniency_after_salting_not_hot     | claim_yd_69_20_rema_great_loss_mitzvah_leniency        |
+| rema       | case_cut_after_salting                | cutting_after_required_salting_permitted              | claim_yd_69_20_rema_cut_after_salting_permitted        |
+| rema       | case_dried_tzir_knife                 | knife_requires_wash_or_ground_thrust                  | claim_yd_69_20_rema_cut_after_salting_permitted        |
+| rema       | case_cut_before_salting_time          | wash_cut_face_and_resalt_permitted                    | claim_yd_69_20_cut_before_salting_time_wash_and_resalt |
++------------+---------------------------------------+-------------------------------------------------------+--------------------------------------------------------+
+
+[stderr]
+{"total_ms":3848,"strata":[{"stratum":0,"rules":204,"recursive":false,"iterations":1,"duration_ms":3774,"ops":[{"op":"scan","calls":241,"duration_ms":21},{"op":"join","calls":37,"duration_ms":8},{"op":"filter","calls":53,"duration_ms":13},{"op":"union","calls":204,"duration_ms":3723},{"op":"project","calls":16,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":73,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":71},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":16}
+Symbols: 108 interned (7375 bytes)

@@ -1,0 +1,215 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_20, "Shulchan Arukh, Yoreh De'ah 69:20").
+
+source_claim(claim_yd_69_20_post_salting_tzir_vessel_permitted, ref_yd_69_20, "Mechaber permits required-time salted meat placed unwashed into a non-perforated vessel that fills with tzir.").
+source_claim(claim_yd_69_20_fell_into_after_salting_tzir_permitted, ref_yd_69_20, "Mechaber permits meat that fell into tzir produced after the meat already completed the required salting time.").
+source_claim(claim_yd_69_20_strict_view_forbids_both_initially, ref_yd_69_20, "A stricter view forbids both post-salting tzir cases for initial practice.").
+source_claim(claim_yd_69_20_rema_klipah_custom_for_tzir_part, ref_yd_69_20, "Rema records the custom to require klipah for the portion lying in tzir while permitting the portion outside the tzir.").
+source_claim(claim_yd_69_20_rema_tzir_vessel_forbidden, ref_yd_69_20, "Rema forbids the vessel into which the tzir fell.").
+source_claim(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, ref_yd_69_20, "Rema forbids meat contacting tzir in a dirty dairy vessel because post-salting tzir is treated as hot.").
+source_claim(claim_yd_69_20_rema_great_loss_mitzvah_leniency, ref_yd_69_20, "Rema permits leniency for great loss plus mitzvah-meal need by not treating post-salting tzir as hot.").
+source_claim(claim_yd_69_20_wash_before_eating_and_knife_kashering, ref_yd_69_20, "Mechaber requires thorough washing before eating and requires kashering a knife used to cut before washing.").
+source_claim(claim_yd_69_20_rema_cut_after_salting_permitted, ref_yd_69_20, "Rema permits cutting with a knife after the required salting time, while requiring knife washing or insertion in earth if tzir dried on it.").
+source_claim(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, ref_yd_69_20, "Rema treats cutting before the required salting time as a visible-blood-on-meat issue remediated by washing the cut area and salting again.").
+source_claim(claim_yd_69_20_preservation_requires_wash_and_resalt, ref_yd_69_20, "Preservation salting requires washing after proper blood-removal salting, then a second preservation salting even in a non-perforated vessel.").
+source_claim(claim_yd_69_20_roast_without_postwash_boundary, ref_yd_69_20, "Immediate roasting after salting may proceed without post-washing, but meat that lingered in its salt requires thorough washing before roasting.").
+
+supports_claim(rule_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_post_salting_tzir_vessel_permitted).
+supports_claim(rule_yd_69_20_fell_into_after_salting_tzir_permitted, claim_yd_69_20_fell_into_after_salting_tzir_permitted).
+supports_claim(rule_yd_69_20_strict_view_forbids_both_initially, claim_yd_69_20_strict_view_forbids_both_initially).
+supports_claim(rule_yd_69_20_rema_klipah_custom_for_tzir_part, claim_yd_69_20_rema_klipah_custom_for_tzir_part).
+supports_claim(rule_yd_69_20_rema_tzir_vessel_forbidden, claim_yd_69_20_rema_tzir_vessel_forbidden).
+supports_claim(rule_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat).
+supports_claim(rule_yd_69_20_rema_great_loss_mitzvah_leniency, claim_yd_69_20_rema_great_loss_mitzvah_leniency).
+supports_claim(rule_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+supports_claim(rule_yd_69_20_rema_cut_after_salting_permitted, claim_yd_69_20_rema_cut_after_salting_permitted).
+supports_claim(rule_yd_69_20_cut_before_salting_time_wash_and_resalt, claim_yd_69_20_cut_before_salting_time_wash_and_resalt).
+supports_claim(rule_yd_69_20_preservation_requires_wash_and_resalt, claim_yd_69_20_preservation_requires_wash_and_resalt).
+supports_claim(rule_yd_69_20_roast_without_postwash_boundary, claim_yd_69_20_roast_without_postwash_boundary).
+
+authority(mechaber).
+authority(yesh_omrim).
+authority(rema).
+world(mechaber).
+world(yesh_omrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_20_post_salting_tzir_vessel_permitted).
+holds_in(mechaber, mechaber, claim_yd_69_20_fell_into_after_salting_tzir_permitted).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_69_20_strict_view_forbids_both_initially).
+holds_in(rema, rema, claim_yd_69_20_rema_klipah_custom_for_tzir_part).
+holds_in(rema, rema, claim_yd_69_20_rema_tzir_vessel_forbidden).
+holds_in(rema, rema, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat).
+holds_in(rema, rema, claim_yd_69_20_rema_great_loss_mitzvah_leniency).
+holds_in(mechaber, mechaber, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+holds_in(rema, rema, claim_yd_69_20_rema_cut_after_salting_permitted).
+holds_in(rema, rema, claim_yd_69_20_cut_before_salting_time_wash_and_resalt).
+holds_in(mechaber, mechaber, claim_yd_69_20_preservation_requires_wash_and_resalt).
+holds_in(mechaber, mechaber, claim_yd_69_20_roast_without_postwash_boundary).
+
+condition(claim_yd_69_20_post_salting_tzir_vessel_permitted, meat).
+condition(claim_yd_69_20_post_salting_tzir_vessel_permitted, salted_required_time).
+condition(claim_yd_69_20_post_salting_tzir_vessel_permitted, unwashed_after_salting).
+condition(claim_yd_69_20_post_salting_tzir_vessel_permitted, nonperforated_vessel).
+condition(claim_yd_69_20_post_salting_tzir_vessel_permitted, filled_with_tzir).
+condition(claim_yd_69_20_fell_into_after_salting_tzir_permitted, meat).
+condition(claim_yd_69_20_fell_into_after_salting_tzir_permitted, salted_required_time).
+condition(claim_yd_69_20_fell_into_after_salting_tzir_permitted, fell_into_after_salting_tzir).
+condition(claim_yd_69_20_strict_view_forbids_both_initially, meat).
+condition(claim_yd_69_20_strict_view_forbids_both_initially, salted_required_time).
+condition(claim_yd_69_20_strict_view_forbids_both_initially, post_salting_tzir_case).
+condition(claim_yd_69_20_strict_view_forbids_both_initially, strict_initial_concern).
+condition(claim_yd_69_20_rema_klipah_custom_for_tzir_part, meat).
+condition(claim_yd_69_20_rema_klipah_custom_for_tzir_part, post_salting_tzir_contact).
+condition(claim_yd_69_20_rema_klipah_custom_for_tzir_part, part_in_tzir).
+condition(claim_yd_69_20_rema_klipah_custom_for_tzir_part, outside_tzir).
+condition(claim_yd_69_20_rema_tzir_vessel_forbidden, vessel).
+condition(claim_yd_69_20_rema_tzir_vessel_forbidden, tzir_fell_into_vessel).
+condition(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, meat).
+condition(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, dirty_dairy_vessel_regular).
+condition(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, post_salting_tzir_hot_status).
+condition(claim_yd_69_20_rema_great_loss_mitzvah_leniency, meat).
+condition(claim_yd_69_20_rema_great_loss_mitzvah_leniency, dirty_dairy_vessel_great_loss_mitzvah).
+condition(claim_yd_69_20_rema_great_loss_mitzvah_leniency, salted_required_time).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, meat).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, salted_required_time).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, unwashed_after_salting).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, eating_context).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, knife).
+condition(claim_yd_69_20_wash_before_eating_and_knife_kashering, cut_before_washing).
+condition(claim_yd_69_20_rema_cut_after_salting_permitted, meat).
+condition(claim_yd_69_20_rema_cut_after_salting_permitted, knife).
+condition(claim_yd_69_20_rema_cut_after_salting_permitted, salted_required_time).
+condition(claim_yd_69_20_rema_cut_after_salting_permitted, cut_with_knife_after_salting).
+condition(claim_yd_69_20_rema_cut_after_salting_permitted, tzir_dried_on_blade).
+condition(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, meat).
+condition(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, cut_before_required_salting_time).
+condition(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, visible_blood_on_cut_face).
+condition(claim_yd_69_20_preservation_requires_wash_and_resalt, meat).
+condition(claim_yd_69_20_preservation_requires_wash_and_resalt, preservation_context).
+condition(claim_yd_69_20_preservation_requires_wash_and_resalt, salted_in_perforated_vessel).
+condition(claim_yd_69_20_preservation_requires_wash_and_resalt, salted_required_time).
+condition(claim_yd_69_20_roast_without_postwash_boundary, meat).
+condition(claim_yd_69_20_roast_without_postwash_boundary, salt_for_roasting).
+condition(claim_yd_69_20_roast_without_postwash_boundary, no_postwash).
+condition(claim_yd_69_20_roast_without_postwash_boundary, immediate_roast).
+condition(claim_yd_69_20_roast_without_postwash_boundary, lingered_in_salt).
+condition(claim_yd_69_20_roast_without_postwash_boundary, roasting_context).
+
+exception_to(claim_yd_69_20_rema_klipah_custom_for_tzir_part, claim_yd_69_20_post_salting_tzir_vessel_permitted).
+exception_to(claim_yd_69_20_rema_great_loss_mitzvah_leniency, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat).
+exception_to(claim_yd_69_20_rema_cut_after_salting_permitted, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+exception_to(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+exception_to(claim_yd_69_20_roast_without_postwash_boundary, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+
+conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_strict_view_forbids_both_initially, tzir_permission_vs_strict_initial_prohibition).
+conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_rema_klipah_custom_for_tzir_part, full_tzir_permission_vs_klipah_custom).
+conflict(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, claim_yd_69_20_rema_great_loss_mitzvah_leniency, dirty_dairy_forbidden_vs_great_loss_leniency).
+conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_rema_cut_after_salting_permitted, knife_kashering_vs_cutting_permission).
+conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_roast_without_postwash_boundary, wash_before_eating_vs_roast_without_postwash).
+
+normative_outcome(mechaber, Case, post_salting_tzir_vessel_permitted, claim_yd_69_20_post_salting_tzir_vessel_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_required_time),
+  legal_category(Case, unwashed_after_salting),
+  legal_category(Case, nonperforated_vessel),
+  legal_category(Case, filled_with_tzir).
+
+normative_outcome(mechaber, Case, fell_into_after_salting_tzir_permitted, claim_yd_69_20_fell_into_after_salting_tzir_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_required_time),
+  legal_category(Case, fell_into_after_salting_tzir).
+
+normative_outcome(yesh_omrim, Case, post_salting_tzir_cases_forbidden_initially, claim_yd_69_20_strict_view_forbids_both_initially) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_required_time),
+  legal_category(Case, post_salting_tzir_case),
+  legal_category(Case, strict_initial_concern).
+
+normative_outcome(rema, Case, klipah_required_for_part_in_tzir, claim_yd_69_20_rema_klipah_custom_for_tzir_part) :-
+  legal_category(Case, meat),
+  legal_category(Case, post_salting_tzir_contact),
+  legal_category(Case, part_in_tzir).
+
+normative_outcome(rema, Case, outside_tzir_permitted, claim_yd_69_20_rema_klipah_custom_for_tzir_part) :-
+  legal_category(Case, meat),
+  legal_category(Case, post_salting_tzir_contact),
+  legal_category(Case, outside_tzir).
+
+normative_outcome(rema, Case, tzir_vessel_forbidden, claim_yd_69_20_rema_tzir_vessel_forbidden) :-
+  legal_category(Case, vessel),
+  legal_category(Case, tzir_fell_into_vessel).
+
+normative_outcome(rema, Case, meat_forbidden_in_dirty_dairy_vessel, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat) :-
+  legal_category(Case, meat),
+  legal_category(Case, dirty_dairy_vessel_regular),
+  legal_category(Case, post_salting_tzir_hot_status).
+
+normative_outcome(rema, Case, great_loss_mitzvah_leniency_after_salting_not_hot, claim_yd_69_20_rema_great_loss_mitzvah_leniency) :-
+  legal_category(Case, meat),
+  legal_category(Case, dirty_dairy_vessel_great_loss_mitzvah),
+  legal_category(Case, salted_required_time).
+
+normative_outcome(mechaber, Case, thorough_wash_required_before_eating, claim_yd_69_20_wash_before_eating_and_knife_kashering) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_required_time),
+  legal_category(Case, unwashed_after_salting),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, knife_requires_kashering_if_cut_before_washing, claim_yd_69_20_wash_before_eating_and_knife_kashering) :-
+  legal_category(Case, knife),
+  legal_category(Case, cut_before_washing),
+  legal_category(Case, salted_required_time).
+
+normative_outcome(rema, Case, cutting_after_required_salting_permitted, claim_yd_69_20_rema_cut_after_salting_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, knife),
+  legal_category(Case, salted_required_time),
+  legal_category(Case, cut_with_knife_after_salting).
+
+normative_outcome(rema, Case, knife_requires_wash_or_ground_thrust, claim_yd_69_20_rema_cut_after_salting_permitted) :-
+  legal_category(Case, knife),
+  legal_category(Case, tzir_dried_on_blade).
+
+normative_outcome(rema, Case, wash_cut_face_and_resalt_permitted, claim_yd_69_20_cut_before_salting_time_wash_and_resalt) :-
+  legal_category(Case, meat),
+  legal_category(Case, cut_before_required_salting_time),
+  legal_category(Case, visible_blood_on_cut_face).
+
+normative_outcome(mechaber, Case, preservation_requires_wash_and_resalt, claim_yd_69_20_preservation_requires_wash_and_resalt) :-
+  legal_category(Case, meat),
+  legal_category(Case, preservation_context),
+  legal_category(Case, salted_in_perforated_vessel),
+  legal_category(Case, salted_required_time).
+
+normative_outcome(mechaber, Case, roast_without_postwash_permitted_if_immediate, claim_yd_69_20_roast_without_postwash_boundary) :-
+  legal_category(Case, meat),
+  legal_category(Case, salt_for_roasting),
+  legal_category(Case, no_postwash),
+  legal_category(Case, immediate_roast).
+
+normative_outcome(mechaber, Case, wash_required_before_roasting_after_lingering_in_salt, claim_yd_69_20_roast_without_postwash_boundary) :-
+  legal_category(Case, meat),
+  legal_category(Case, lingered_in_salt),
+  legal_category(Case, roasting_context).

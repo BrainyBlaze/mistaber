@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_20_rema_klipah_custom_for_tzir_part, claim_yd_69_20_post_salting_tzir_vessel_permitted).
+expected_exception(claim_yd_69_20_rema_great_loss_mitzvah_leniency, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat).
+expected_exception(claim_yd_69_20_rema_cut_after_salting_permitted, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+expected_exception(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+expected_exception(claim_yd_69_20_roast_without_postwash_boundary, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+
+expected_conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_strict_view_forbids_both_initially, tzir_permission_vs_strict_initial_prohibition).
+expected_conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_rema_klipah_custom_for_tzir_part, full_tzir_permission_vs_klipah_custom).
+expected_conflict(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, claim_yd_69_20_rema_great_loss_mitzvah_leniency, dirty_dairy_forbidden_vs_great_loss_leniency).
+expected_conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_rema_cut_after_salting_permitted, knife_kashering_vs_cutting_permission).
+expected_conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_roast_without_postwash_boundary, wash_before_eating_vs_roast_without_postwash).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

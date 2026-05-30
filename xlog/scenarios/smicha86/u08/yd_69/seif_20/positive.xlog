@@ -1,0 +1,124 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+item(case_post_salting_tzir_vessel).
+legal_category(case_post_salting_tzir_vessel, meat).
+legal_category(case_post_salting_tzir_vessel, salted_required_time).
+legal_category(case_post_salting_tzir_vessel, unwashed_after_salting).
+legal_category(case_post_salting_tzir_vessel, nonperforated_vessel).
+legal_category(case_post_salting_tzir_vessel, filled_with_tzir).
+
+item(case_fell_after_salting_tzir).
+legal_category(case_fell_after_salting_tzir, meat).
+legal_category(case_fell_after_salting_tzir, salted_required_time).
+legal_category(case_fell_after_salting_tzir, fell_into_after_salting_tzir).
+
+item(case_strict_initial_tzir_concern).
+legal_category(case_strict_initial_tzir_concern, meat).
+legal_category(case_strict_initial_tzir_concern, salted_required_time).
+legal_category(case_strict_initial_tzir_concern, post_salting_tzir_case).
+legal_category(case_strict_initial_tzir_concern, strict_initial_concern).
+
+item(case_part_in_tzir).
+legal_category(case_part_in_tzir, meat).
+legal_category(case_part_in_tzir, post_salting_tzir_contact).
+legal_category(case_part_in_tzir, part_in_tzir).
+
+item(case_outside_tzir).
+legal_category(case_outside_tzir, meat).
+legal_category(case_outside_tzir, post_salting_tzir_contact).
+legal_category(case_outside_tzir, outside_tzir).
+
+item(case_tzir_vessel).
+legal_category(case_tzir_vessel, vessel).
+legal_category(case_tzir_vessel, tzir_fell_into_vessel).
+
+item(case_dirty_dairy_vessel).
+legal_category(case_dirty_dairy_vessel, meat).
+legal_category(case_dirty_dairy_vessel, dirty_dairy_vessel_regular).
+legal_category(case_dirty_dairy_vessel, post_salting_tzir_hot_status).
+
+item(case_great_loss_mitzvah).
+legal_category(case_great_loss_mitzvah, meat).
+legal_category(case_great_loss_mitzvah, dirty_dairy_vessel_great_loss_mitzvah).
+legal_category(case_great_loss_mitzvah, salted_required_time).
+
+item(case_unwashed_eating).
+legal_category(case_unwashed_eating, meat).
+legal_category(case_unwashed_eating, salted_required_time).
+legal_category(case_unwashed_eating, unwashed_after_salting).
+legal_category(case_unwashed_eating, eating_context).
+
+item(case_cut_before_wash).
+legal_category(case_cut_before_wash, knife).
+legal_category(case_cut_before_wash, cut_before_washing).
+legal_category(case_cut_before_wash, salted_required_time).
+
+item(case_cut_after_salting).
+legal_category(case_cut_after_salting, meat).
+legal_category(case_cut_after_salting, knife).
+legal_category(case_cut_after_salting, salted_required_time).
+legal_category(case_cut_after_salting, cut_with_knife_after_salting).
+
+item(case_dried_tzir_knife).
+legal_category(case_dried_tzir_knife, knife).
+legal_category(case_dried_tzir_knife, tzir_dried_on_blade).
+
+item(case_cut_before_salting_time).
+legal_category(case_cut_before_salting_time, meat).
+legal_category(case_cut_before_salting_time, cut_before_required_salting_time).
+legal_category(case_cut_before_salting_time, visible_blood_on_cut_face).
+
+item(case_preservation_salting).
+legal_category(case_preservation_salting, meat).
+legal_category(case_preservation_salting, preservation_context).
+legal_category(case_preservation_salting, salted_in_perforated_vessel).
+legal_category(case_preservation_salting, salted_required_time).
+
+item(case_immediate_roast_without_postwash).
+legal_category(case_immediate_roast_without_postwash, meat).
+legal_category(case_immediate_roast_without_postwash, salt_for_roasting).
+legal_category(case_immediate_roast_without_postwash, no_postwash).
+legal_category(case_immediate_roast_without_postwash, immediate_roast).
+
+item(case_lingered_in_salt_before_roast).
+legal_category(case_lingered_in_salt_before_roast, meat).
+legal_category(case_lingered_in_salt_before_roast, lingered_in_salt).
+legal_category(case_lingered_in_salt_before_roast, roasting_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_post_salting_tzir_vessel, post_salting_tzir_vessel_permitted, claim_yd_69_20_post_salting_tzir_vessel_permitted).
+expected_normative(mechaber, case_fell_after_salting_tzir, fell_into_after_salting_tzir_permitted, claim_yd_69_20_fell_into_after_salting_tzir_permitted).
+expected_normative(yesh_omrim, case_strict_initial_tzir_concern, post_salting_tzir_cases_forbidden_initially, claim_yd_69_20_strict_view_forbids_both_initially).
+expected_normative(rema, case_part_in_tzir, klipah_required_for_part_in_tzir, claim_yd_69_20_rema_klipah_custom_for_tzir_part).
+expected_normative(rema, case_outside_tzir, outside_tzir_permitted, claim_yd_69_20_rema_klipah_custom_for_tzir_part).
+expected_normative(rema, case_tzir_vessel, tzir_vessel_forbidden, claim_yd_69_20_rema_tzir_vessel_forbidden).
+expected_normative(rema, case_dirty_dairy_vessel, meat_forbidden_in_dirty_dairy_vessel, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat).
+expected_normative(rema, case_great_loss_mitzvah, great_loss_mitzvah_leniency_after_salting_not_hot, claim_yd_69_20_rema_great_loss_mitzvah_leniency).
+expected_normative(mechaber, case_unwashed_eating, thorough_wash_required_before_eating, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+expected_normative(mechaber, case_cut_before_wash, knife_requires_kashering_if_cut_before_washing, claim_yd_69_20_wash_before_eating_and_knife_kashering).
+expected_normative(rema, case_cut_after_salting, cutting_after_required_salting_permitted, claim_yd_69_20_rema_cut_after_salting_permitted).
+expected_normative(rema, case_dried_tzir_knife, knife_requires_wash_or_ground_thrust, claim_yd_69_20_rema_cut_after_salting_permitted).
+expected_normative(rema, case_cut_before_salting_time, wash_cut_face_and_resalt_permitted, claim_yd_69_20_cut_before_salting_time_wash_and_resalt).
+expected_normative(mechaber, case_preservation_salting, preservation_requires_wash_and_resalt, claim_yd_69_20_preservation_requires_wash_and_resalt).
+expected_normative(mechaber, case_immediate_roast_without_postwash, roast_without_postwash_permitted_if_immediate, claim_yd_69_20_roast_without_postwash_boundary).
+expected_normative(mechaber, case_lingered_in_salt_before_roast, wash_required_before_roasting_after_lingering_in_salt, claim_yd_69_20_roast_without_postwash_boundary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

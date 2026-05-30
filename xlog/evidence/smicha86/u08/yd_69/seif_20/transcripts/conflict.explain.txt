@@ -1,0 +1,177 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_20/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:f1aca103d13fddb0",
+      "head": "expected_exception(claim_yd_69_20_rema_klipah_custom_for_tzir_part, claim_yd_69_20_post_salting_tzir_vessel_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "f1aca103d13fddb0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:e21bad54a35c3746",
+      "head": "expected_exception(claim_yd_69_20_rema_great_loss_mitzvah_leniency, claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "e21bad54a35c3746",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:17e7ec328bdd381a",
+      "head": "expected_exception(claim_yd_69_20_rema_cut_after_salting_permitted, claim_yd_69_20_wash_before_eating_and_knife_kashering)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "17e7ec328bdd381a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:d8d5f8eb9efd29f2",
+      "head": "expected_exception(claim_yd_69_20_cut_before_salting_time_wash_and_resalt, claim_yd_69_20_wash_before_eating_and_knife_kashering)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "d8d5f8eb9efd29f2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:47d6a8a9b78cf01c",
+      "head": "expected_exception(claim_yd_69_20_roast_without_postwash_boundary, claim_yd_69_20_wash_before_eating_and_knife_kashering)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "47d6a8a9b78cf01c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:b0f6479d97c2fb9b",
+      "head": "expected_conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_strict_view_forbids_both_initially, tzir_permission_vs_strict_initial_prohibition)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "b0f6479d97c2fb9b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:a85dcd999c2ffd86",
+      "head": "expected_conflict(claim_yd_69_20_post_salting_tzir_vessel_permitted, claim_yd_69_20_rema_klipah_custom_for_tzir_part, full_tzir_permission_vs_klipah_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "a85dcd999c2ffd86",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:bfb778703aac76f5",
+      "head": "expected_conflict(claim_yd_69_20_rema_dirty_dairy_vessel_forbids_meat, claim_yd_69_20_rema_great_loss_mitzvah_leniency, dirty_dairy_forbidden_vs_great_loss_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "bfb778703aac76f5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:8a22dff53aaae1e8",
+      "head": "expected_conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_rema_cut_after_salting_permitted, knife_kashering_vs_cutting_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "8a22dff53aaae1e8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:6ada55aed92bb186",
+      "head": "expected_conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_roast_without_postwash_boundary, wash_before_eating_vs_roast_without_postwash)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "6ada55aed92bb186",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:54e15d20b6854e7b",
+      "head": "missing_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "54e15d20b6854e7b",
+      "support_relation_ids": ["exception_to", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:8144187af3ccb8ed",
+      "head": "missing_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "8144187af3ccb8ed",
+      "support_relation_ids": ["conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
