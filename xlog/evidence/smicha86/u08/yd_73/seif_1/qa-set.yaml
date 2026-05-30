@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_1
+generated_at: '2026-05-30T04:17:28+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers liver blood status, salting insufficiency, cross-cut/downward roasting, Rema substitutions, cut-liver boundary, post-roast washing, bedieved cooked-alone, pot prohibition, and Rema custom stringency."
+    expected_output_rows: 15
+  - scenario: negative
+    purpose: "Confirms ordinary meat and liver without a cooking/preparation context do not trigger YD 73:1 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates cut liver from whole-liver preparation, post-roast wash from bedieved no-wash permission, and Mechaber cooked-alone permission from stricter cooked-alone prohibition."
+    expected_output_rows: 6
+  - scenario: conflict
+    purpose: "Records procedural substitution, bedieved wash, and Mechaber-versus-strict/Rema custom boundaries."
+    expected_output_rows: 9
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, representative conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 81
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

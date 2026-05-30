@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_73_1_knife_holes_equivalent_cut, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_gall_piece_removal_allows_blood_flow, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_cut_liver_needs_nothing_extra, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_no_wash_bedieved_permitted, claim_yd_73_1_wash_after_roasting_before_cooking).
+expected_exception(claim_yd_73_1_some_forbid_cooked_alone, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+expected_exception(claim_yd_73_1_rema_custom_forbids_all_even_salted, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+
+expected_conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_some_forbid_cooked_alone, mechaber_bedieved_permission_vs_strict_forbidden).
+expected_conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_rema_custom_forbids_all_even_salted, mechaber_bedieved_permission_vs_rema_custom).
+expected_conflict(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, claim_yd_73_1_rema_custom_forbids_all_even_salted, salting_not_enough_vs_even_salted_custom).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

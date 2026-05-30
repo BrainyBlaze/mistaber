@@ -1,0 +1,183 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_73_1, "Shulchan Arukh, Yoreh De'ah 73:1").
+
+source_claim(claim_yd_73_1_liver_contains_much_blood, ref_yd_73_1, "Liver is treated as containing abundant blood.").
+source_claim(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, ref_yd_73_1, "Lechatchila, salting alone is not an adequate preparation for cooking liver.").
+source_claim(claim_yd_73_1_cross_cut_downward_roast_then_cook, ref_yd_73_1, "The ordinary lechatchila preparation is two-way cutting, cut-side down roasting until edible, then cooking is permitted.").
+source_claim(claim_yd_73_1_knife_holes_equivalent_cut, ref_yd_73_1, "Rema treats many knife perforations as equivalent to the two-way cut.").
+source_claim(claim_yd_73_1_gall_piece_removal_allows_blood_flow, ref_yd_73_1, "Rema treats removing the gall with a piece of liver as a blood-flow preparation path.").
+source_claim(claim_yd_73_1_after_roast_remove_vessels_if_not_cut, ref_yd_73_1, "If the preparatory cutting was not done, Rema allows cooking after roasting once the vessels are removed.").
+source_claim(claim_yd_73_1_cut_liver_needs_nothing_extra, ref_yd_73_1, "The extra preparation requirements apply to whole liver; cut liver needs no extra cutting procedure.").
+source_claim(claim_yd_73_1_wash_after_roasting_before_cooking, ref_yd_73_1, "Before cooking liver after roasting, Rema requires washing after roasting.").
+source_claim(claim_yd_73_1_no_wash_bedieved_permitted, ref_yd_73_1, "If the post-roast wash was omitted and the liver was cooked, it remains permitted bedieved.").
+source_claim(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, ref_yd_73_1, "Mechaber permits liver cooked alone without roasting after the fact, while forbidding the pot.").
+source_claim(claim_yd_73_1_some_forbid_cooked_alone, ref_yd_73_1, "A stricter view forbids the cooked-alone liver case.").
+source_claim(claim_yd_73_1_rema_custom_forbids_all_even_salted, ref_yd_73_1, "Rema records the custom to forbid everything in the cooked-without-roasting case, even if the liver had been salted first.").
+
+supports_claim(rule_yd_73_1_liver_blood_status, claim_yd_73_1_liver_contains_much_blood).
+supports_claim(rule_yd_73_1_salting_not_enough, claim_yd_73_1_lchatchila_salting_not_enough_for_cooking).
+supports_claim(rule_yd_73_1_cross_cut_roast_then_cook, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+supports_claim(rule_yd_73_1_knife_holes_equivalent, claim_yd_73_1_knife_holes_equivalent_cut).
+supports_claim(rule_yd_73_1_gall_piece_blood_flow, claim_yd_73_1_gall_piece_removal_allows_blood_flow).
+supports_claim(rule_yd_73_1_remove_vessels_after_roast, claim_yd_73_1_after_roast_remove_vessels_if_not_cut).
+supports_claim(rule_yd_73_1_cut_liver_no_extra, claim_yd_73_1_cut_liver_needs_nothing_extra).
+supports_claim(rule_yd_73_1_post_roast_wash, claim_yd_73_1_wash_after_roasting_before_cooking).
+supports_claim(rule_yd_73_1_no_wash_bedieved, claim_yd_73_1_no_wash_bedieved_permitted).
+supports_claim(rule_yd_73_1_cooked_alone_bedieved, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+supports_claim(rule_yd_73_1_some_forbid, claim_yd_73_1_some_forbid_cooked_alone).
+supports_claim(rule_yd_73_1_rema_custom_forbids_all, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+authority(mechaber).
+authority(rema).
+authority(yesh_omrim).
+world(mechaber).
+world(rema).
+world(yesh_omrim).
+
+holds_in(mechaber, mechaber, claim_yd_73_1_liver_contains_much_blood).
+holds_in(mechaber, mechaber, claim_yd_73_1_lchatchila_salting_not_enough_for_cooking).
+holds_in(mechaber, mechaber, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+holds_in(rema, rema, claim_yd_73_1_knife_holes_equivalent_cut).
+holds_in(rema, rema, claim_yd_73_1_gall_piece_removal_allows_blood_flow).
+holds_in(rema, rema, claim_yd_73_1_after_roast_remove_vessels_if_not_cut).
+holds_in(rema, rema, claim_yd_73_1_cut_liver_needs_nothing_extra).
+holds_in(rema, rema, claim_yd_73_1_wash_after_roasting_before_cooking).
+holds_in(rema, rema, claim_yd_73_1_no_wash_bedieved_permitted).
+holds_in(mechaber, mechaber, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_73_1_some_forbid_cooked_alone).
+holds_in(rema, rema, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+condition(claim_yd_73_1_liver_contains_much_blood, liver).
+condition(claim_yd_73_1_liver_contains_much_blood, abundant_blood).
+condition(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, liver).
+condition(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, lchatchila).
+condition(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, cook_after_salting).
+condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, liver).
+condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, cut_lengthwise_and_crosswise).
+condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, cut_side_down).
+condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, roasted_until_edible).
+condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, cooking_after_roasting).
+condition(claim_yd_73_1_knife_holes_equivalent_cut, liver).
+condition(claim_yd_73_1_knife_holes_equivalent_cut, many_knife_holes).
+condition(claim_yd_73_1_gall_piece_removal_allows_blood_flow, liver).
+condition(claim_yd_73_1_gall_piece_removal_allows_blood_flow, gall_removed_with_liver_piece).
+condition(claim_yd_73_1_after_roast_remove_vessels_if_not_cut, whole_liver).
+condition(claim_yd_73_1_after_roast_remove_vessels_if_not_cut, roasted_without_preparatory_cut).
+condition(claim_yd_73_1_after_roast_remove_vessels_if_not_cut, vessels_removed_after_roasting).
+condition(claim_yd_73_1_cut_liver_needs_nothing_extra, cut_liver).
+condition(claim_yd_73_1_wash_after_roasting_before_cooking, liver).
+condition(claim_yd_73_1_wash_after_roasting_before_cooking, roasted).
+condition(claim_yd_73_1_wash_after_roasting_before_cooking, before_cooking).
+condition(claim_yd_73_1_no_wash_bedieved_permitted, liver).
+condition(claim_yd_73_1_no_wash_bedieved_permitted, cooked_after_roasting_without_wash).
+condition(claim_yd_73_1_no_wash_bedieved_permitted, bedieved).
+condition(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, liver).
+condition(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, cooked_alone_in_pot).
+condition(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, without_roasting).
+condition(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, bedieved).
+condition(claim_yd_73_1_some_forbid_cooked_alone, liver).
+condition(claim_yd_73_1_some_forbid_cooked_alone, cooked_alone_in_pot).
+condition(claim_yd_73_1_some_forbid_cooked_alone, without_roasting).
+condition(claim_yd_73_1_rema_custom_forbids_all_even_salted, liver).
+condition(claim_yd_73_1_rema_custom_forbids_all_even_salted, cooked_without_roasting).
+condition(claim_yd_73_1_rema_custom_forbids_all_even_salted, salted_before_cooking).
+
+exception_to(claim_yd_73_1_knife_holes_equivalent_cut, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+exception_to(claim_yd_73_1_gall_piece_removal_allows_blood_flow, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+exception_to(claim_yd_73_1_cut_liver_needs_nothing_extra, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+exception_to(claim_yd_73_1_no_wash_bedieved_permitted, claim_yd_73_1_wash_after_roasting_before_cooking).
+exception_to(claim_yd_73_1_some_forbid_cooked_alone, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+exception_to(claim_yd_73_1_rema_custom_forbids_all_even_salted, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+
+conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_some_forbid_cooked_alone, mechaber_bedieved_permission_vs_strict_forbidden).
+conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_rema_custom_forbids_all_even_salted, mechaber_bedieved_permission_vs_rema_custom).
+conflict(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, claim_yd_73_1_rema_custom_forbids_all_even_salted, salting_not_enough_vs_even_salted_custom).
+
+normative_outcome(mechaber, Case, liver_contains_much_blood, claim_yd_73_1_liver_contains_much_blood) :-
+  legal_category(Case, liver),
+  legal_category(Case, liver_blood_status_case).
+
+normative_outcome(mechaber, Case, salting_not_enough_for_liver_cooking, claim_yd_73_1_lchatchila_salting_not_enough_for_cooking) :-
+  legal_category(Case, liver),
+  legal_category(Case, lchatchila),
+  legal_category(Case, cook_after_salting).
+
+normative_outcome(mechaber, Case, cross_cut_downward_roast_then_cook, claim_yd_73_1_cross_cut_downward_roast_then_cook) :-
+  legal_category(Case, liver),
+  legal_category(Case, cut_lengthwise_and_crosswise),
+  legal_category(Case, cut_side_down),
+  legal_category(Case, roasted_until_edible),
+  legal_category(Case, cooking_after_roasting).
+
+normative_outcome(rema, Case, many_knife_holes_equivalent_to_two_way_cut, claim_yd_73_1_knife_holes_equivalent_cut) :-
+  legal_category(Case, liver),
+  legal_category(Case, many_knife_holes).
+
+normative_outcome(rema, Case, gall_piece_removal_allows_blood_flow, claim_yd_73_1_gall_piece_removal_allows_blood_flow) :-
+  legal_category(Case, liver),
+  legal_category(Case, gall_removed_with_liver_piece).
+
+normative_outcome(rema, Case, after_roast_remove_vessels_then_cook, claim_yd_73_1_after_roast_remove_vessels_if_not_cut) :-
+  legal_category(Case, whole_liver),
+  legal_category(Case, roasted_without_preparatory_cut),
+  legal_category(Case, vessels_removed_after_roasting).
+
+normative_outcome(rema, Case, cut_liver_needs_no_extra_preparation, claim_yd_73_1_cut_liver_needs_nothing_extra) :-
+  legal_category(Case, cut_liver).
+
+normative_outcome(rema, Case, wash_after_roasting_before_cooking, claim_yd_73_1_wash_after_roasting_before_cooking) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted),
+  legal_category(Case, before_cooking).
+
+normative_outcome(rema, Case, no_post_roast_wash_bedieved_permitted, claim_yd_73_1_no_wash_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, cooked_after_roasting_without_wash),
+  legal_category(Case, bedieved).
+
+normative_outcome(mechaber, Case, cooked_alone_liver_permitted_bedieved, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden) :-
+  legal_category(Case, liver),
+  legal_category(Case, cooked_alone_in_pot),
+  legal_category(Case, without_roasting),
+  legal_category(Case, bedieved).
+
+normative_outcome(mechaber, Case, pot_forbidden_after_liver_cooked_alone, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden) :-
+  legal_category(Case, liver),
+  legal_category(Case, cooked_alone_in_pot),
+  legal_category(Case, without_roasting),
+  legal_category(Case, bedieved).
+
+normative_outcome(yesh_omrim, Case, cooked_alone_liver_forbidden, claim_yd_73_1_some_forbid_cooked_alone) :-
+  legal_category(Case, liver),
+  legal_category(Case, cooked_alone_in_pot),
+  legal_category(Case, without_roasting).
+
+normative_outcome(rema, Case, custom_forbids_all_cooked_without_roasting, claim_yd_73_1_rema_custom_forbids_all_even_salted) :-
+  legal_category(Case, liver),
+  legal_category(Case, cooked_without_roasting).
+
+normative_outcome(rema, Case, custom_forbids_all_even_salted_before_cooking, claim_yd_73_1_rema_custom_forbids_all_even_salted) :-
+  legal_category(Case, liver),
+  legal_category(Case, salted_before_cooking),
+  legal_category(Case, cooked_without_roasting).

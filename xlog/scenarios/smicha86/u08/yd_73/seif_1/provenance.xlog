@@ -1,0 +1,105 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_source_ref(ref_yd_73_1, "Shulchan Arukh, Yoreh De'ah 73:1").
+
+expected_claim(claim_yd_73_1_liver_contains_much_blood).
+expected_claim(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking).
+expected_claim(claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_claim(claim_yd_73_1_knife_holes_equivalent_cut).
+expected_claim(claim_yd_73_1_gall_piece_removal_allows_blood_flow).
+expected_claim(claim_yd_73_1_after_roast_remove_vessels_if_not_cut).
+expected_claim(claim_yd_73_1_cut_liver_needs_nothing_extra).
+expected_claim(claim_yd_73_1_wash_after_roasting_before_cooking).
+expected_claim(claim_yd_73_1_no_wash_bedieved_permitted).
+expected_claim(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+expected_claim(claim_yd_73_1_some_forbid_cooked_alone).
+expected_claim(claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+expected_support(rule_yd_73_1_liver_blood_status, claim_yd_73_1_liver_contains_much_blood).
+expected_support(rule_yd_73_1_salting_not_enough, claim_yd_73_1_lchatchila_salting_not_enough_for_cooking).
+expected_support(rule_yd_73_1_cross_cut_roast_then_cook, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_support(rule_yd_73_1_knife_holes_equivalent, claim_yd_73_1_knife_holes_equivalent_cut).
+expected_support(rule_yd_73_1_gall_piece_blood_flow, claim_yd_73_1_gall_piece_removal_allows_blood_flow).
+expected_support(rule_yd_73_1_remove_vessels_after_roast, claim_yd_73_1_after_roast_remove_vessels_if_not_cut).
+expected_support(rule_yd_73_1_cut_liver_no_extra, claim_yd_73_1_cut_liver_needs_nothing_extra).
+expected_support(rule_yd_73_1_post_roast_wash, claim_yd_73_1_wash_after_roasting_before_cooking).
+expected_support(rule_yd_73_1_no_wash_bedieved, claim_yd_73_1_no_wash_bedieved_permitted).
+expected_support(rule_yd_73_1_cooked_alone_bedieved, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+expected_support(rule_yd_73_1_some_forbid, claim_yd_73_1_some_forbid_cooked_alone).
+expected_support(rule_yd_73_1_rema_custom_forbids_all, claim_yd_73_1_rema_custom_forbids_all_even_salted).
+
+expected_condition(claim_yd_73_1_liver_contains_much_blood, liver).
+expected_condition(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, cook_after_salting).
+expected_condition(claim_yd_73_1_cross_cut_downward_roast_then_cook, cut_side_down).
+expected_condition(claim_yd_73_1_knife_holes_equivalent_cut, many_knife_holes).
+expected_condition(claim_yd_73_1_gall_piece_removal_allows_blood_flow, gall_removed_with_liver_piece).
+expected_condition(claim_yd_73_1_after_roast_remove_vessels_if_not_cut, vessels_removed_after_roasting).
+expected_condition(claim_yd_73_1_cut_liver_needs_nothing_extra, cut_liver).
+expected_condition(claim_yd_73_1_wash_after_roasting_before_cooking, before_cooking).
+expected_condition(claim_yd_73_1_no_wash_bedieved_permitted, cooked_after_roasting_without_wash).
+expected_condition(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, cooked_alone_in_pot).
+expected_condition(claim_yd_73_1_some_forbid_cooked_alone, cooked_alone_in_pot).
+expected_condition(claim_yd_73_1_rema_custom_forbids_all_even_salted, salted_before_cooking).
+
+expected_exception(claim_yd_73_1_knife_holes_equivalent_cut, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_gall_piece_removal_allows_blood_flow, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_cut_liver_needs_nothing_extra, claim_yd_73_1_cross_cut_downward_roast_then_cook).
+expected_exception(claim_yd_73_1_no_wash_bedieved_permitted, claim_yd_73_1_wash_after_roasting_before_cooking).
+expected_exception(claim_yd_73_1_some_forbid_cooked_alone, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+expected_exception(claim_yd_73_1_rema_custom_forbids_all_even_salted, claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden).
+
+expected_conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_some_forbid_cooked_alone, mechaber_bedieved_permission_vs_strict_forbidden).
+expected_conflict(claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden, claim_yd_73_1_rema_custom_forbids_all_even_salted, mechaber_bedieved_permission_vs_rema_custom).
+expected_conflict(claim_yd_73_1_lchatchila_salting_not_enough_for_cooking, claim_yd_73_1_rema_custom_forbids_all_even_salted, salting_not_enough_vs_even_salted_custom).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_73_1, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

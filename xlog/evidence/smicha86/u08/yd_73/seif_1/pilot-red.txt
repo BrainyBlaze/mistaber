@@ -1,0 +1,9 @@
+command: xlog run xlog/scenarios/smicha86/u08/yd_73/seif_1/positive.xlog --module-path xlog/programs
+exit_code: 1
+expected_failure: missing implementation module before YD 73:1 encoding
+stderr: |
+  Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1`
+    = note: searched in:
+            - xlog/scenarios/smicha86/u08/yd_73/seif_1/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+            - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+    = help: check the module path spelling or add to --module-path")

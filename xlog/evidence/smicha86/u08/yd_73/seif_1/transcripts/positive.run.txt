@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_1/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------------+-----------------------------------------------+-------------------------------------------------------------------+
+| computed_0 | c0                                       | computed_2                                    | computed_3                                                        |
++------------+------------------------------------------+-----------------------------------------------+-------------------------------------------------------------------+
+| mechaber   | case_liver_status                        | liver_contains_much_blood                     | claim_yd_73_1_liver_contains_much_blood                           |
+| mechaber   | case_lchatchila_salting_for_cooking      | salting_not_enough_for_liver_cooking          | claim_yd_73_1_lchatchila_salting_not_enough_for_cooking           |
+| mechaber   | case_cross_cut_roast_then_cook           | cross_cut_downward_roast_then_cook            | claim_yd_73_1_cross_cut_downward_roast_then_cook                  |
+| mechaber   | case_cooked_alone_without_roast          | cooked_alone_liver_permitted_bedieved         | claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden |
+| mechaber   | case_cooked_alone_without_roast          | pot_forbidden_after_liver_cooked_alone        | claim_yd_73_1_bedieved_cooked_alone_liver_permitted_pot_forbidden |
+| rema       | case_knife_holes                         | many_knife_holes_equivalent_to_two_way_cut    | claim_yd_73_1_knife_holes_equivalent_cut                          |
+| rema       | case_gall_piece_removed                  | gall_piece_removal_allows_blood_flow          | claim_yd_73_1_gall_piece_removal_allows_blood_flow                |
+| rema       | case_no_cut_vessels_removed              | after_roast_remove_vessels_then_cook          | claim_yd_73_1_after_roast_remove_vessels_if_not_cut               |
+| rema       | case_cut_liver                           | cut_liver_needs_no_extra_preparation          | claim_yd_73_1_cut_liver_needs_nothing_extra                       |
+| rema       | case_post_roast_wash                     | wash_after_roasting_before_cooking            | claim_yd_73_1_wash_after_roasting_before_cooking                  |
+| rema       | case_no_wash_bedieved                    | no_post_roast_wash_bedieved_permitted         | claim_yd_73_1_no_wash_bedieved_permitted                          |
+| rema       | case_rema_custom_cooked_without_roast    | custom_forbids_all_cooked_without_roasting    | claim_yd_73_1_rema_custom_forbids_all_even_salted                 |
+| rema       | case_salted_before_cooking_without_roast | custom_forbids_all_cooked_without_roasting    | claim_yd_73_1_rema_custom_forbids_all_even_salted                 |
+| rema       | case_salted_before_cooking_without_roast | custom_forbids_all_even_salted_before_cooking | claim_yd_73_1_rema_custom_forbids_all_even_salted                 |
+| yesh_omrim | case_cooked_alone_without_roast          | cooked_alone_liver_forbidden                  | claim_yd_73_1_some_forbid_cooked_alone                            |
++------------+------------------------------------------+-----------------------------------------------+-------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3301,"strata":[{"stratum":0,"rules":162,"recursive":false,"iterations":1,"duration_ms":3223,"ops":[{"op":"scan","calls":188,"duration_ms":17},{"op":"filter","calls":40,"duration_ms":10},{"op":"join","calls":26,"duration_ms":6},{"op":"union","calls":162,"duration_ms":3179},{"op":"project","calls":14,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"diff","calls":2,"duration_ms":76},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 93 interned (6028 bytes)
