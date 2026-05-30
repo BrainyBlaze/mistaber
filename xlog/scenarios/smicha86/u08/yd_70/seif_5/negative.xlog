@@ -1,0 +1,16 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+item(case_before_twelve_hours_in_salt).
+legal_category(case_before_twelve_hours_in_salt, salted_meat).
+legal_category(case_before_twelve_hours_in_salt, remains_in_salt).
+legal_category(case_before_twelve_hours_in_salt, before_twelve_hours).
+
+private pred premature_after_tzir_outcome(symbol, symbol, symbol, symbol).
+
+premature_after_tzir_outcome(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim),
+  Item = case_before_twelve_hours_in_salt.
+
+:- premature_after_tzir_outcome(World, Item, Outcome, Claim).
+
+?- premature_after_tzir_outcome(World, Item, Outcome, Claim).

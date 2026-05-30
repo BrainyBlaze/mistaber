@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_70_5_strict_forbids_after_tzir_expelled).
+expected_claim(claim_yd_70_5_twelve_hours_marks_after_tzir).
+expected_claim(claim_yd_70_5_reabsorption_blood_moisture_reason).
+expected_claim(claim_yd_70_5_lenient_permits_even_days).
+expected_claim(claim_yd_70_5_lchatchila_follow_strict).
+expected_claim(claim_yd_70_5_bedieved_permitted).
+
+expected_support(rule_yd_70_5_strict_forbids_after_tzir, claim_yd_70_5_strict_forbids_after_tzir_expelled).
+expected_support(rule_yd_70_5_strict_forbids_after_tzir, claim_yd_70_5_twelve_hours_marks_after_tzir).
+expected_support(rule_yd_70_5_strict_reabsorption_reason, claim_yd_70_5_reabsorption_blood_moisture_reason).
+expected_support(rule_yd_70_5_lenient_permits_even_days, claim_yd_70_5_lenient_permits_even_days).
+expected_support(rule_yd_70_5_lchatchila_follow_strict, claim_yd_70_5_lchatchila_follow_strict).
+expected_support(rule_yd_70_5_bedieved_permitted, claim_yd_70_5_bedieved_permitted).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_70_5, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

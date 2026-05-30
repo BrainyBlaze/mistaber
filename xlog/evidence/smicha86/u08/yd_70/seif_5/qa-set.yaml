@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s70_seif_5
+generated_at: '2026-05-30T03:45:51+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers strict after-tzir prohibition, twelve-hour marker, blood-moisture reabsorption reason, lenient several-days permission, lechatchila strictness, and bedieved permission."
+    expected_output_rows: 6
+  - scenario: negative
+    purpose: "Confirms salted meat before the twelve-hour/after-tzir boundary does not trigger the extended-salt outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates lechatchila strict practice from bedieved permission after the same timing boundary."
+    expected_output_rows: 2
+  - scenario: conflict
+    purpose: "Records source-visible strict-versus-lenient and lechatchila-versus-bedieved exception/conflict boundaries."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 41
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

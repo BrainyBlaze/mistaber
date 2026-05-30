@@ -1,0 +1,108 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_70_5, "Shulchan Arukh, Yoreh De'ah 70:5").
+
+source_claim(claim_yd_70_5_strict_forbids_after_tzir_expelled, ref_yd_70_5, "A strict view forbids leaving salted meat in its salt after all tzir has left.").
+source_claim(claim_yd_70_5_twelve_hours_marks_after_tzir, ref_yd_70_5, "The source defines the after-all-tzir point as twelve hours.").
+source_claim(claim_yd_70_5_reabsorption_blood_moisture_reason, ref_yd_70_5, "The strict reason is reabsorption of blood moisture from the meat surface and salt.").
+source_claim(claim_yd_70_5_lenient_permits_even_days, ref_yd_70_5, "A lenient view permits leaving salted meat in salt even for several days.").
+source_claim(claim_yd_70_5_lchatchila_follow_strict, ref_yd_70_5, "Lechatchila, one should follow the strict view and not leave the meat in salt after the boundary.").
+source_claim(claim_yd_70_5_bedieved_permitted, ref_yd_70_5, "Bedieved, meat left in salt past the boundary is permitted.").
+
+supports_claim(rule_yd_70_5_strict_forbids_after_tzir, claim_yd_70_5_strict_forbids_after_tzir_expelled).
+supports_claim(rule_yd_70_5_strict_forbids_after_tzir, claim_yd_70_5_twelve_hours_marks_after_tzir).
+supports_claim(rule_yd_70_5_strict_reabsorption_reason, claim_yd_70_5_reabsorption_blood_moisture_reason).
+supports_claim(rule_yd_70_5_lenient_permits_even_days, claim_yd_70_5_lenient_permits_even_days).
+supports_claim(rule_yd_70_5_lchatchila_follow_strict, claim_yd_70_5_lchatchila_follow_strict).
+supports_claim(rule_yd_70_5_bedieved_permitted, claim_yd_70_5_bedieved_permitted).
+
+authority(strict_view).
+authority(lenient_view).
+authority(mechaber).
+world(strict_view).
+world(lenient_view).
+world(mechaber).
+
+holds_in(strict_view, strict_view, claim_yd_70_5_strict_forbids_after_tzir_expelled).
+holds_in(strict_view, strict_view, claim_yd_70_5_twelve_hours_marks_after_tzir).
+holds_in(strict_view, strict_view, claim_yd_70_5_reabsorption_blood_moisture_reason).
+holds_in(lenient_view, lenient_view, claim_yd_70_5_lenient_permits_even_days).
+holds_in(mechaber, mechaber, claim_yd_70_5_lchatchila_follow_strict).
+holds_in(mechaber, mechaber, claim_yd_70_5_bedieved_permitted).
+
+condition(claim_yd_70_5_strict_forbids_after_tzir_expelled, salted_meat).
+condition(claim_yd_70_5_strict_forbids_after_tzir_expelled, remains_in_salt).
+condition(claim_yd_70_5_strict_forbids_after_tzir_expelled, after_all_tzir_expelled).
+condition(claim_yd_70_5_strict_forbids_after_tzir_expelled, twelve_hours_elapsed).
+condition(claim_yd_70_5_twelve_hours_marks_after_tzir, twelve_hours_elapsed).
+condition(claim_yd_70_5_twelve_hours_marks_after_tzir, after_all_tzir_expelled).
+condition(claim_yd_70_5_reabsorption_blood_moisture_reason, blood_moisture_on_meat).
+condition(claim_yd_70_5_reabsorption_blood_moisture_reason, blood_moisture_on_salt).
+condition(claim_yd_70_5_reabsorption_blood_moisture_reason, reabsorption_risk).
+condition(claim_yd_70_5_lenient_permits_even_days, salted_meat).
+condition(claim_yd_70_5_lenient_permits_even_days, remains_in_salt).
+condition(claim_yd_70_5_lenient_permits_even_days, several_days_elapsed).
+condition(claim_yd_70_5_lchatchila_follow_strict, lchatchila).
+condition(claim_yd_70_5_lchatchila_follow_strict, twelve_hours_elapsed).
+condition(claim_yd_70_5_lchatchila_follow_strict, strict_view).
+condition(claim_yd_70_5_bedieved_permitted, bedieved).
+condition(claim_yd_70_5_bedieved_permitted, twelve_hours_elapsed).
+
+exception_to(claim_yd_70_5_lenient_permits_even_days, claim_yd_70_5_strict_forbids_after_tzir_expelled).
+exception_to(claim_yd_70_5_bedieved_permitted, claim_yd_70_5_lchatchila_follow_strict).
+
+conflict(claim_yd_70_5_strict_forbids_after_tzir_expelled, claim_yd_70_5_lenient_permits_even_days, strict_vs_lenient_extended_salt_boundary).
+conflict(claim_yd_70_5_lchatchila_follow_strict, claim_yd_70_5_bedieved_permitted, lchatchila_vs_bedieved_boundary).
+
+normative_outcome(strict_view, Case, forbidden_to_leave_in_salt_after_tzir, claim_yd_70_5_strict_forbids_after_tzir_expelled) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, remains_in_salt),
+  legal_category(Case, after_all_tzir_expelled),
+  legal_category(Case, twelve_hours_elapsed).
+
+normative_outcome(strict_view, Case, twelve_hours_marks_after_tzir, claim_yd_70_5_twelve_hours_marks_after_tzir) :-
+  legal_category(Case, after_all_tzir_expelled),
+  legal_category(Case, twelve_hours_elapsed).
+
+normative_outcome(strict_view, Case, blood_moisture_reabsorption_risk, claim_yd_70_5_reabsorption_blood_moisture_reason) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, remains_in_salt),
+  legal_category(Case, after_all_tzir_expelled),
+  legal_category(Case, twelve_hours_elapsed).
+
+normative_outcome(lenient_view, Case, permitted_even_several_days_in_salt, claim_yd_70_5_lenient_permits_even_days) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, remains_in_salt),
+  legal_category(Case, several_days_elapsed).
+
+normative_outcome(mechaber, Case, lchatchila_follow_strict_view, claim_yd_70_5_lchatchila_follow_strict) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, remains_in_salt),
+  legal_category(Case, twelve_hours_elapsed),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, bedieved_permitted_after_extended_salt, claim_yd_70_5_bedieved_permitted) :-
+  legal_category(Case, salted_meat),
+  legal_category(Case, remains_in_salt),
+  legal_category(Case, twelve_hours_elapsed),
+  legal_category(Case, bedieved).

@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_5.
+
+item(case_lchatchila_after_twelve_hours).
+legal_category(case_lchatchila_after_twelve_hours, salted_meat).
+legal_category(case_lchatchila_after_twelve_hours, remains_in_salt).
+legal_category(case_lchatchila_after_twelve_hours, twelve_hours_elapsed).
+legal_category(case_lchatchila_after_twelve_hours, lchatchila).
+
+item(case_bedieved_after_twelve_hours).
+legal_category(case_bedieved_after_twelve_hours, salted_meat).
+legal_category(case_bedieved_after_twelve_hours, remains_in_salt).
+legal_category(case_bedieved_after_twelve_hours, twelve_hours_elapsed).
+legal_category(case_bedieved_after_twelve_hours, bedieved).
+
+private pred expected_boundary(symbol, symbol, symbol, symbol).
+private pred actual_boundary(symbol, symbol, symbol, symbol).
+private pred missing_boundary(symbol, symbol, symbol, symbol).
+
+expected_boundary(mechaber, case_lchatchila_after_twelve_hours, lchatchila_follow_strict_view, claim_yd_70_5_lchatchila_follow_strict).
+expected_boundary(mechaber, case_bedieved_after_twelve_hours, bedieved_permitted_after_extended_salt, claim_yd_70_5_bedieved_permitted).
+
+actual_boundary(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_boundary(World, Item, Outcome, Claim) :-
+  expected_boundary(World, Item, Outcome, Claim),
+  not actual_boundary(World, Item, Outcome, Claim).
+
+:- missing_boundary(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
