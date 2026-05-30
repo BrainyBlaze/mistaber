@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_13/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------+-----------------------------------------------------+---------------------------------------------------------+
+| computed_0 | c0                               | computed_2                                          | computed_3                                              |
++------------+----------------------------------+-----------------------------------------------------+---------------------------------------------------------+
+| mechaber   | case_valid_less_half_hour_window | renewed_unsalted_delay_permitted_after_soaking      | claim_yd_69_13_soaking_within_three_days_allows_delay   |
+| mechaber   | case_valid_less_half_hour_window | renewed_window_limited_to_three_days_less_half_hour | claim_yd_69_13_second_delay_less_half_hour              |
+| rema       | case_valid_salted_doubt          | salted_doubt_within_three_days_permitted            | claim_yd_69_13_doubt_salted_within_three_days_permitted |
++------------+----------------------------------+-----------------------------------------------------+---------------------------------------------------------+
+
+[stderr]
+{"total_ms":1058,"strata":[{"stratum":0,"rules":49,"recursive":false,"iterations":1,"duration_ms":994,"ops":[{"op":"filter","calls":9,"duration_ms":3},{"op":"scan","calls":55,"duration_ms":6},{"op":"join","calls":6,"duration_ms":1},{"op":"project","calls":3,"duration_ms":1},{"op":"union","calls":49,"duration_ms":980}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":64,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":62},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 28 interned (1906 bytes)

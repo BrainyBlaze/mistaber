@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.
+
+item(case_soaked_after_three_days).
+legal_category(case_soaked_after_three_days, meat).
+legal_category(case_soaked_after_three_days, soaked_in_water_after_three_days).
+legal_category(case_soaked_after_three_days, additional_delay_less_than_three_days_by_half_hour).
+
+item(case_unsoaked_renewed_window).
+legal_category(case_unsoaked_renewed_window, meat).
+legal_category(case_unsoaked_renewed_window, no_soak_within_three_days).
+legal_category(case_unsoaked_renewed_window, additional_delay_less_than_three_days_by_half_hour).
+
+item(case_full_extra_three_days).
+legal_category(case_full_extra_three_days, meat).
+legal_category(case_full_extra_three_days, soaked_in_water_within_three_days).
+legal_category(case_full_extra_three_days, additional_delay_full_three_days).
+
+item(case_doubt_unsalted_timing).
+legal_category(case_doubt_unsalted_timing, meat).
+legal_category(case_doubt_unsalted_timing, not_salted).
+legal_category(case_doubt_unsalted_timing, doubt_whether_salted_within_three_days).
+
+item(case_non_meat_soaked).
+legal_category(case_non_meat_soaked, vegetable).
+legal_category(case_non_meat_soaked, soaked_in_water_within_three_days).
+legal_category(case_non_meat_soaked, additional_delay_less_than_three_days_by_half_hour).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

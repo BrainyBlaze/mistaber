@@ -1,0 +1,64 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_13/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_13 | Shulchan Arukh, Yoreh De'ah 69:13 |
++--------------+-----------------------------------+
+__xlog_query_1
++---------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+| c0                                                      | c1           | c2                                                                                                                  |
++---------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_13_soaking_within_three_days_allows_delay   | ref_yd_69_13 | Mechaber permits extending the unsalted holding period when meat was soaked in water within the initial three days. |
+| claim_yd_69_13_second_delay_less_half_hour              | ref_yd_69_13 | Mechaber limits the renewed holding window to three further days minus half an hour.                                |
+| claim_yd_69_13_doubt_salted_within_three_days_permitted | ref_yd_69_13 | Rema permits meat that was salted when the only doubt is whether the salting happened within the three-day window.  |
++---------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------+---------------------------------------------------------+
+| c0                                                     | c1                                                      |
++--------------------------------------------------------+---------------------------------------------------------+
+| rule_yd_69_13_soaking_within_three_days_allows_delay   | claim_yd_69_13_soaking_within_three_days_allows_delay   |
+| rule_yd_69_13_second_delay_less_half_hour              | claim_yd_69_13_second_delay_less_half_hour              |
+| rule_yd_69_13_doubt_salted_within_three_days_permitted | claim_yd_69_13_doubt_salted_within_three_days_permitted |
++--------------------------------------------------------+---------------------------------------------------------+
+__xlog_query_3
++----------+----------+---------------------------------------------------------+
+| c0       | c1       | c2                                                      |
++----------+----------+---------------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_13_soaking_within_three_days_allows_delay   |
+| mechaber | mechaber | claim_yd_69_13_second_delay_less_half_hour              |
+| rema     | rema     | claim_yd_69_13_doubt_salted_within_three_days_permitted |
++----------+----------+---------------------------------------------------------+
+__xlog_query_4
++---------------------------------------------------------+----------------------------------------------------+
+| c0                                                      | c1                                                 |
++---------------------------------------------------------+----------------------------------------------------+
+| claim_yd_69_13_soaking_within_three_days_allows_delay   | soaked_in_water_within_three_days                  |
+| claim_yd_69_13_soaking_within_three_days_allows_delay   | additional_delay_less_than_three_days_by_half_hour |
+| claim_yd_69_13_soaking_within_three_days_allows_delay   | meat                                               |
+| claim_yd_69_13_second_delay_less_half_hour              | soaked_in_water_within_three_days                  |
+| claim_yd_69_13_second_delay_less_half_hour              | additional_delay_less_than_three_days_by_half_hour |
+| claim_yd_69_13_second_delay_less_half_hour              | meat                                               |
+| claim_yd_69_13_doubt_salted_within_three_days_permitted | salted                                             |
+| claim_yd_69_13_doubt_salted_within_three_days_permitted | doubt_whether_salted_within_three_days             |
+| claim_yd_69_13_doubt_salted_within_three_days_permitted | meat                                               |
++---------------------------------------------------------+----------------------------------------------------+
+__xlog_query_5
++--------------------------------------------+-------------------------------------------------------+
+| c0                                         | c1                                                    |
++--------------------------------------------+-------------------------------------------------------+
+| claim_yd_69_13_second_delay_less_half_hour | claim_yd_69_13_soaking_within_three_days_allows_delay |
++--------------------------------------------+-------------------------------------------------------+
+__xlog_query_6
++-------------------------------------------------------+--------------------------------------------+-------------------------------+
+| c0                                                    | c1                                         | c2                            |
++-------------------------------------------------------+--------------------------------------------+-------------------------------+
+| claim_yd_69_13_soaking_within_three_days_allows_delay | claim_yd_69_13_second_delay_less_half_hour | renewed_window_limit_boundary |
++-------------------------------------------------------+--------------------------------------------+-------------------------------+
+
+[stderr]
+{"total_ms":831,"strata":[{"stratum":0,"rules":49,"recursive":false,"iterations":1,"duration_ms":780,"ops":[{"op":"union","calls":49,"duration_ms":774},{"op":"filter","calls":9,"duration_ms":0},{"op":"project","calls":3,"duration_ms":0},{"op":"join","calls":6,"duration_ms":0},{"op":"scan","calls":55,"duration_ms":4}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":50,"ops":[{"op":"union","calls":12,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":1},{"op":"project","calls":13,"duration_ms":1},{"op":"join","calls":6,"duration_ms":0},{"op":"diff","calls":6,"duration_ms":46}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":24}
+Symbols: 22 interned (1580 bytes)

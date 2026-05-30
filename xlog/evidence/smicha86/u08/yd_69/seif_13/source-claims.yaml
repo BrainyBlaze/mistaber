@@ -1,0 +1,31 @@
+slice_id: smicha86_u08_s69_seif_13
+generated_at: '2026-05-30T00:57:29+00:00'
+source_refs:
+  - ref_id: ref_yd_69_13
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:13"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_13/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_13/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_13_soaking_within_three_days_allows_delay
+    source_ref: ref_yd_69_13
+    source_span: "If one soaked the meat in water within the three days, one may leave it longer."
+    summary: "Mechaber permits extending the unsalted holding period when meat was soaked in water within the initial three days."
+    role: soaking_within_three_days_resets_delay_window
+    needs_domain_escalation: false
+  - id: claim_yd_69_13_second_delay_less_half_hour
+    source_ref: ref_yd_69_13
+    source_span: "The further holding period is another three days less half an hour."
+    summary: "Mechaber limits the renewed holding window to three further days minus half an hour."
+    role: renewed_window_less_half_hour
+    needs_domain_escalation: false
+  - id: claim_yd_69_13_doubt_salted_within_three_days_permitted
+    source_ref: ref_yd_69_13
+    source_span: "Meat that was salted, and there is doubt whether it was salted within three days, is permitted."
+    summary: "Rema permits meat that was salted when the only doubt is whether the salting happened within the three-day window."
+    role: doubt_salted_within_three_days_permitted
+    needs_domain_escalation: false
+domain_notes:
+  - "Soaking in water within three days is modeled as a legal_category/2 condition that supports a renewed holding-window outcome."
+  - "The less-than-half-hour-short-of-three-days limit is retained as a separate claim and as an exception/limit on the broader renewed-window claim."
+  - "The doubt case requires both salted status and doubt over timing; it is not modeled as a blanket permission for unsalted doubt."

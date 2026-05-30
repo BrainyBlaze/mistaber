@@ -1,0 +1,39 @@
+slice_id: smicha86_u08_s69_seif_13
+generated_at: '2026-05-30T01:00:50+00:00'
+validation_model: scenario-local XLOG constraints
+source_ref: "Shulchan Arukh, Yoreh De'ah 69:13"
+cases:
+  - scenario: positive
+    expected_rows: 3
+    covers:
+      - soaking within three days permits a renewed holding window
+      - the renewed window is limited to three days less half an hour
+      - salted meat with doubt whether salting was within three days is permitted
+  - scenario: negative
+    expected_rows: 0
+    covers:
+      - soaking after three days does not trigger the renewed window
+      - no soak within three days does not trigger the renewed window
+      - a full extra three-day delay does not satisfy the less-half-hour limit
+      - doubt without salted status does not trigger the Rema permission
+      - non-meat cases do not trigger this slice
+  - scenario: boundary
+    expected_rows: 3
+    covers:
+      - less-half-hour renewed window versus full renewed window
+      - salted doubt versus unsalted doubt
+  - scenario: conflict
+    expected_rows: 4
+    covers:
+      - less-half-hour limit as exception to the broader renewed-window claim
+      - review-visible boundary between the two source claims
+  - scenario: provenance
+    expected_rows: 24
+    covers:
+      - source reference and claim facts
+      - supports_claim links
+      - conditions
+      - exception and conflict boundary
+notes:
+  - "Machine validation checks the shape of the encoded source claims; semantic fidelity remains pending human validation."
+  - "No new public predicates are introduced."

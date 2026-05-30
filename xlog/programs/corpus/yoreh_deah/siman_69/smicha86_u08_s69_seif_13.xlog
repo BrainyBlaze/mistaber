@@ -1,0 +1,68 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_69_13, "Shulchan Arukh, Yoreh De'ah 69:13").
+
+source_claim(claim_yd_69_13_soaking_within_three_days_allows_delay, ref_yd_69_13, "Mechaber permits extending the unsalted holding period when meat was soaked in water within the initial three days.").
+source_claim(claim_yd_69_13_second_delay_less_half_hour, ref_yd_69_13, "Mechaber limits the renewed holding window to three further days minus half an hour.").
+source_claim(claim_yd_69_13_doubt_salted_within_three_days_permitted, ref_yd_69_13, "Rema permits meat that was salted when the only doubt is whether the salting happened within the three-day window.").
+
+supports_claim(rule_yd_69_13_soaking_within_three_days_allows_delay, claim_yd_69_13_soaking_within_three_days_allows_delay).
+supports_claim(rule_yd_69_13_second_delay_less_half_hour, claim_yd_69_13_second_delay_less_half_hour).
+supports_claim(rule_yd_69_13_doubt_salted_within_three_days_permitted, claim_yd_69_13_doubt_salted_within_three_days_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_13_soaking_within_three_days_allows_delay).
+holds_in(mechaber, mechaber, claim_yd_69_13_second_delay_less_half_hour).
+holds_in(rema, rema, claim_yd_69_13_doubt_salted_within_three_days_permitted).
+
+condition(claim_yd_69_13_soaking_within_three_days_allows_delay, meat).
+condition(claim_yd_69_13_soaking_within_three_days_allows_delay, soaked_in_water_within_three_days).
+condition(claim_yd_69_13_soaking_within_three_days_allows_delay, additional_delay_less_than_three_days_by_half_hour).
+condition(claim_yd_69_13_second_delay_less_half_hour, meat).
+condition(claim_yd_69_13_second_delay_less_half_hour, soaked_in_water_within_three_days).
+condition(claim_yd_69_13_second_delay_less_half_hour, additional_delay_less_than_three_days_by_half_hour).
+condition(claim_yd_69_13_doubt_salted_within_three_days_permitted, meat).
+condition(claim_yd_69_13_doubt_salted_within_three_days_permitted, salted).
+condition(claim_yd_69_13_doubt_salted_within_three_days_permitted, doubt_whether_salted_within_three_days).
+
+exception_to(claim_yd_69_13_second_delay_less_half_hour, claim_yd_69_13_soaking_within_three_days_allows_delay).
+conflict(claim_yd_69_13_soaking_within_three_days_allows_delay, claim_yd_69_13_second_delay_less_half_hour, renewed_window_limit_boundary).
+
+normative_outcome(mechaber, Case, renewed_unsalted_delay_permitted_after_soaking, claim_yd_69_13_soaking_within_three_days_allows_delay) :-
+  legal_category(Case, meat),
+  legal_category(Case, soaked_in_water_within_three_days),
+  legal_category(Case, additional_delay_less_than_three_days_by_half_hour).
+
+normative_outcome(mechaber, Case, renewed_window_limited_to_three_days_less_half_hour, claim_yd_69_13_second_delay_less_half_hour) :-
+  legal_category(Case, meat),
+  legal_category(Case, soaked_in_water_within_three_days),
+  legal_category(Case, additional_delay_less_than_three_days_by_half_hour).
+
+normative_outcome(rema, Case, salted_doubt_within_three_days_permitted, claim_yd_69_13_doubt_salted_within_three_days_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted),
+  legal_category(Case, doubt_whether_salted_within_three_days).

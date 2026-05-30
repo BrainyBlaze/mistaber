@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_13_second_delay_less_half_hour, claim_yd_69_13_soaking_within_three_days_allows_delay).
+expected_conflict(claim_yd_69_13_soaking_within_three_days_allows_delay, claim_yd_69_13_second_delay_less_half_hour, renewed_window_limit_boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
