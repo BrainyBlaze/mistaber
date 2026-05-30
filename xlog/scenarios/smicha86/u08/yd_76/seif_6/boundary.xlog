@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+item(case_collection_before_threshold).
+legal_category(case_collection_before_threshold, unsalted_meat).
+legal_category(case_collection_before_threshold, roast_meat).
+legal_category(case_collection_before_threshold, collection_vessel_under_meat).
+legal_category(case_collection_before_threshold, collect_fat_drippings).
+legal_category(case_collection_before_threshold, not_edible_by_roasting).
+
+item(case_collection_after_threshold).
+legal_category(case_collection_after_threshold, unsalted_meat).
+legal_category(case_collection_after_threshold, roast_meat).
+legal_category(case_collection_after_threshold, collection_vessel_under_meat).
+legal_category(case_collection_after_threshold, collect_fat_drippings).
+legal_category(case_collection_after_threshold, edible_by_roasting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_collection_before_threshold, collection_vessel_forbidden_until_edible_roasted, claim_yd_76_6_no_collection_vessel_before_edible_roasted).
+expected_normative(mechaber, case_collection_after_threshold, collection_vessel_permitted_after_edible_roasted, claim_yd_76_6_edible_roasted_threshold_allows_collection).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

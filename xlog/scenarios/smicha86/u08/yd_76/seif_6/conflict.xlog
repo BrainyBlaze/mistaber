@@ -1,0 +1,24 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_76_6_no_collection_vessel_before_edible_roasted, claim_yd_76_6_edible_roasted_threshold_allows_collection, collection_forbidden_before_vs_permitted_after_edible_roasting).
+
+actual_conflict(Left, Right, Reason) :-
+  conflict(Left, Right, Reason).
+
+missing_expected(Left, Right, Reason) :-
+  expected_conflict(Left, Right, Reason),
+  not actual_conflict(Left, Right, Reason).
+
+unexpected_conflict(Left, Right, Reason) :-
+  actual_conflict(Left, Right, Reason),
+  not expected_conflict(Left, Right, Reason).
+
+:- missing_expected(Left, Right, Reason).
+:- unexpected_conflict(Left, Right, Reason).
+
+?- conflict(Left, Right, Reason).

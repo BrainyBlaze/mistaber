@@ -1,0 +1,63 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_76_6, "Shulchan Arukh, Yoreh De'ah 76:6").
+
+source_claim(claim_yd_76_6_no_collection_vessel_before_edible_roasted, ref_yd_76_6, "When unsalted meat is being roasted, one must not place a vessel underneath it to catch the fat dripping from it before the edible roasting threshold.").
+source_claim(claim_yd_76_6_edible_roasted_threshold_allows_collection, ref_yd_76_6, "The boundary is when the meat is roasted enough to be fit for eating through this roasting; after that threshold, collection is permitted.").
+
+supports_claim(rule_yd_76_6_no_collection_vessel_before_edible_roasted, claim_yd_76_6_no_collection_vessel_before_edible_roasted).
+supports_claim(rule_yd_76_6_edible_roasted_threshold_allows_collection, claim_yd_76_6_edible_roasted_threshold_allows_collection).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_76_6_no_collection_vessel_before_edible_roasted).
+holds_in(mechaber, mechaber, claim_yd_76_6_edible_roasted_threshold_allows_collection).
+
+condition(claim_yd_76_6_no_collection_vessel_before_edible_roasted, unsalted_meat).
+condition(claim_yd_76_6_no_collection_vessel_before_edible_roasted, roast_meat).
+condition(claim_yd_76_6_no_collection_vessel_before_edible_roasted, collection_vessel_under_meat).
+condition(claim_yd_76_6_no_collection_vessel_before_edible_roasted, collect_fat_drippings).
+condition(claim_yd_76_6_no_collection_vessel_before_edible_roasted, not_edible_by_roasting).
+condition(claim_yd_76_6_edible_roasted_threshold_allows_collection, unsalted_meat).
+condition(claim_yd_76_6_edible_roasted_threshold_allows_collection, roast_meat).
+condition(claim_yd_76_6_edible_roasted_threshold_allows_collection, collection_vessel_under_meat).
+condition(claim_yd_76_6_edible_roasted_threshold_allows_collection, collect_fat_drippings).
+condition(claim_yd_76_6_edible_roasted_threshold_allows_collection, edible_by_roasting).
+
+exception_to(claim_yd_76_6_edible_roasted_threshold_allows_collection, claim_yd_76_6_no_collection_vessel_before_edible_roasted).
+conflict(claim_yd_76_6_no_collection_vessel_before_edible_roasted, claim_yd_76_6_edible_roasted_threshold_allows_collection, collection_forbidden_before_vs_permitted_after_edible_roasting).
+
+normative_outcome(mechaber, Case, collection_vessel_forbidden_until_edible_roasted, claim_yd_76_6_no_collection_vessel_before_edible_roasted) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, collection_vessel_under_meat),
+  legal_category(Case, collect_fat_drippings),
+  legal_category(Case, not_edible_by_roasting).
+
+normative_outcome(mechaber, Case, collection_vessel_permitted_after_edible_roasted, claim_yd_76_6_edible_roasted_threshold_allows_collection) :-
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roast_meat),
+  legal_category(Case, collection_vessel_under_meat),
+  legal_category(Case, collect_fat_drippings),
+  legal_category(Case, edible_by_roasting).

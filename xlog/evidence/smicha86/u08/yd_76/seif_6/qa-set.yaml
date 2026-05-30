@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s76_seif_6
+generated_at: '2026-05-30T22:48:07+00:00'
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/positive.xlog
+    purpose: "Covers the prohibition on collecting drippings before the edible-roasting threshold and the permission after that threshold."
+    expected_rows: 2
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/negative.xlog
+    purpose: "Confirms salted meat and missing-vessel setups do not trigger the unsalted-roasting collection rule."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/boundary.xlog
+    purpose: "Covers the before/after edible-roasting threshold."
+    expected_rows: 2
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/conflict.xlog
+    purpose: "Records the source-visible boundary between forbidden collection before edible roasting and permitted collection afterward."
+    expected_rows: 2
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_6/provenance.xlog
+    purpose: "Checks every source-supported rule has a source reference, claim support, and authority-world binding."
+    expected_rows: 2

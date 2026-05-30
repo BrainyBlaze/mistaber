@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+item(case_salted_meat_collection_vessel).
+legal_category(case_salted_meat_collection_vessel, salted_meat).
+legal_category(case_salted_meat_collection_vessel, roast_meat).
+legal_category(case_salted_meat_collection_vessel, collection_vessel_under_meat).
+legal_category(case_salted_meat_collection_vessel, collect_fat_drippings).
+legal_category(case_salted_meat_collection_vessel, not_edible_by_roasting).
+
+item(case_unsalted_roast_no_vessel).
+legal_category(case_unsalted_roast_no_vessel, unsalted_meat).
+legal_category(case_unsalted_roast_no_vessel, roast_meat).
+legal_category(case_unsalted_roast_no_vessel, collect_fat_drippings).
+legal_category(case_unsalted_roast_no_vessel, not_edible_by_roasting).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

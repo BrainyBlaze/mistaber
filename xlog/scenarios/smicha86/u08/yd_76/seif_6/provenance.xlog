@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+private pred provenance_record(symbol, symbol, symbol, symbol).
+private pred expected_provenance(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_provenance(symbol, symbol, symbol, symbol).
+
+provenance_record(Ref, Claim, Rule, World) :-
+  source_ref(Ref, SourceLabel),
+  source_claim(Claim, Ref, ClaimText),
+  supports_claim(Rule, Claim),
+  holds_in(World, Authority, Claim).
+
+expected_provenance(ref_yd_76_6, claim_yd_76_6_no_collection_vessel_before_edible_roasted, rule_yd_76_6_no_collection_vessel_before_edible_roasted, mechaber).
+expected_provenance(ref_yd_76_6, claim_yd_76_6_edible_roasted_threshold_allows_collection, rule_yd_76_6_edible_roasted_threshold_allows_collection, mechaber).
+
+missing_expected(Ref, Claim, Rule, World) :-
+  expected_provenance(Ref, Claim, Rule, World),
+  not provenance_record(Ref, Claim, Rule, World).
+
+unexpected_provenance(Ref, Claim, Rule, World) :-
+  provenance_record(Ref, Claim, Rule, World),
+  not expected_provenance(Ref, Claim, Rule, World).
+
+:- missing_expected(Ref, Claim, Rule, World).
+:- unexpected_provenance(Ref, Claim, Rule, World).
+
+?- provenance_record(Ref, Claim, Rule, World).

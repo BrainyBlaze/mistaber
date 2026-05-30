@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_6.
+
+item(case_collect_drippings_before_edible).
+legal_category(case_collect_drippings_before_edible, unsalted_meat).
+legal_category(case_collect_drippings_before_edible, roast_meat).
+legal_category(case_collect_drippings_before_edible, collection_vessel_under_meat).
+legal_category(case_collect_drippings_before_edible, collect_fat_drippings).
+legal_category(case_collect_drippings_before_edible, not_edible_by_roasting).
+
+item(case_collect_drippings_after_edible).
+legal_category(case_collect_drippings_after_edible, unsalted_meat).
+legal_category(case_collect_drippings_after_edible, roast_meat).
+legal_category(case_collect_drippings_after_edible, collection_vessel_under_meat).
+legal_category(case_collect_drippings_after_edible, collect_fat_drippings).
+legal_category(case_collect_drippings_after_edible, edible_by_roasting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_collect_drippings_before_edible, collection_vessel_forbidden_until_edible_roasted, claim_yd_76_6_no_collection_vessel_before_edible_roasted).
+expected_normative(mechaber, case_collect_drippings_after_edible, collection_vessel_permitted_after_edible_roasted, claim_yd_76_6_edible_roasted_threshold_allows_collection).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
