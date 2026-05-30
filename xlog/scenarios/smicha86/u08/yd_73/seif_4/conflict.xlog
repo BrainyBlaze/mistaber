@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_73_4_oven_bedieved_permitted, claim_yd_73_4_oven_liver_below_required).
+expected_exception(claim_yd_73_4_salted_liver_roast_with_meat_permitted, claim_yd_73_4_spit_with_meat_lchatchila_forbidden).
+
+expected_conflict(claim_yd_73_4_oven_liver_below_required, claim_yd_73_4_oven_bedieved_permitted, oven_lchatchila_placement_vs_bedieved_permission).
+expected_conflict(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, claim_yd_73_4_salted_liver_roast_with_meat_permitted, spit_lchatchila_prohibition_vs_salted_permission).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

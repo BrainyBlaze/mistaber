@@ -1,0 +1,113 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_73_4, "Shulchan Arukh, Yoreh De'ah 73:4").
+
+source_claim(claim_yd_73_4_oven_liver_below_required, ref_yd_73_4, "When liver is roasted with meat in top-opening Talmudic ovens, the liver should be below the meat and not above it.").
+source_claim(claim_yd_73_4_oven_bedieved_permitted, ref_yd_73_4, "If the top-opening oven placement was not followed, the case is permitted after the fact.").
+source_claim(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, ref_yd_73_4, "On spits roasted by the fire, it is forbidden initially to roast liver with meat even if the liver is below.").
+source_claim(claim_yd_73_4_salted_liver_roast_with_meat_permitted, ref_yd_73_4, "Rema permits roasting liver with meat, even above the meat, once the liver was already salted.").
+source_claim(claim_yd_73_4_salted_liver_blood_reduced_like_meat, ref_yd_73_4, "Rema explains that salting reduces the liver's blood so it is treated like meat placed on meat.").
+
+supports_claim(rule_yd_73_4_oven_liver_below_required, claim_yd_73_4_oven_liver_below_required).
+supports_claim(rule_yd_73_4_oven_bedieved_permitted, claim_yd_73_4_oven_bedieved_permitted).
+supports_claim(rule_yd_73_4_spit_with_meat_lchatchila_forbidden, claim_yd_73_4_spit_with_meat_lchatchila_forbidden).
+supports_claim(rule_yd_73_4_salted_liver_roast_with_meat_permitted, claim_yd_73_4_salted_liver_roast_with_meat_permitted).
+supports_claim(rule_yd_73_4_salted_liver_blood_reduced_like_meat, claim_yd_73_4_salted_liver_blood_reduced_like_meat).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_73_4_oven_liver_below_required).
+holds_in(mechaber, mechaber, claim_yd_73_4_oven_bedieved_permitted).
+holds_in(mechaber, mechaber, claim_yd_73_4_spit_with_meat_lchatchila_forbidden).
+holds_in(rema, rema, claim_yd_73_4_salted_liver_roast_with_meat_permitted).
+holds_in(rema, rema, claim_yd_73_4_salted_liver_blood_reduced_like_meat).
+
+condition(claim_yd_73_4_oven_liver_below_required, liver).
+condition(claim_yd_73_4_oven_liver_below_required, meat).
+condition(claim_yd_73_4_oven_liver_below_required, roasted_with_meat).
+condition(claim_yd_73_4_oven_liver_below_required, talmudic_top_opening_oven).
+condition(claim_yd_73_4_oven_liver_below_required, liver_below_meat).
+condition(claim_yd_73_4_oven_bedieved_permitted, liver).
+condition(claim_yd_73_4_oven_bedieved_permitted, meat).
+condition(claim_yd_73_4_oven_bedieved_permitted, roasted_with_meat).
+condition(claim_yd_73_4_oven_bedieved_permitted, talmudic_top_opening_oven).
+condition(claim_yd_73_4_oven_bedieved_permitted, liver_above_meat).
+condition(claim_yd_73_4_oven_bedieved_permitted, bedieved).
+condition(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, liver).
+condition(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, meat).
+condition(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, roasted_with_meat).
+condition(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, spit_by_fire).
+condition(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, lchatchila).
+condition(claim_yd_73_4_salted_liver_roast_with_meat_permitted, liver).
+condition(claim_yd_73_4_salted_liver_roast_with_meat_permitted, meat).
+condition(claim_yd_73_4_salted_liver_roast_with_meat_permitted, roasted_with_meat).
+condition(claim_yd_73_4_salted_liver_roast_with_meat_permitted, salted_liver).
+condition(claim_yd_73_4_salted_liver_roast_with_meat_permitted, liver_above_meat).
+condition(claim_yd_73_4_salted_liver_blood_reduced_like_meat, liver).
+condition(claim_yd_73_4_salted_liver_blood_reduced_like_meat, salted_liver).
+condition(claim_yd_73_4_salted_liver_blood_reduced_like_meat, blood_reduced).
+condition(claim_yd_73_4_salted_liver_blood_reduced_like_meat, treated_like_meat_on_meat).
+
+exception_to(claim_yd_73_4_oven_bedieved_permitted, claim_yd_73_4_oven_liver_below_required).
+exception_to(claim_yd_73_4_salted_liver_roast_with_meat_permitted, claim_yd_73_4_spit_with_meat_lchatchila_forbidden).
+
+conflict(claim_yd_73_4_oven_liver_below_required, claim_yd_73_4_oven_bedieved_permitted, oven_lchatchila_placement_vs_bedieved_permission).
+conflict(claim_yd_73_4_spit_with_meat_lchatchila_forbidden, claim_yd_73_4_salted_liver_roast_with_meat_permitted, spit_lchatchila_prohibition_vs_salted_permission).
+
+normative_outcome(mechaber, Case, top_opening_oven_liver_below_required, claim_yd_73_4_oven_liver_below_required) :-
+  legal_category(Case, liver),
+  legal_category(Case, meat),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, talmudic_top_opening_oven),
+  legal_category(Case, liver_below_meat).
+
+normative_outcome(mechaber, Case, top_opening_oven_liver_above_bedieved_permitted, claim_yd_73_4_oven_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, meat),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, talmudic_top_opening_oven),
+  legal_category(Case, liver_above_meat),
+  legal_category(Case, bedieved).
+
+normative_outcome(mechaber, Case, spit_roasting_with_meat_forbidden_lchatchila, claim_yd_73_4_spit_with_meat_lchatchila_forbidden) :-
+  legal_category(Case, liver),
+  legal_category(Case, meat),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, spit_by_fire),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, salted_liver_roast_with_meat_permitted, claim_yd_73_4_salted_liver_roast_with_meat_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, meat),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, salted_liver),
+  legal_category(Case, liver_above_meat).
+
+normative_outcome(rema, Case, salted_liver_blood_reduced_like_meat, claim_yd_73_4_salted_liver_blood_reduced_like_meat) :-
+  legal_category(Case, liver),
+  legal_category(Case, salted_liver),
+  legal_category(Case, blood_reduced),
+  legal_category(Case, treated_like_meat_on_meat).

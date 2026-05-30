@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.
+
+item(case_top_opening_oven_liver_below).
+legal_category(case_top_opening_oven_liver_below, liver).
+legal_category(case_top_opening_oven_liver_below, meat).
+legal_category(case_top_opening_oven_liver_below, roasted_with_meat).
+legal_category(case_top_opening_oven_liver_below, talmudic_top_opening_oven).
+legal_category(case_top_opening_oven_liver_below, liver_below_meat).
+
+item(case_top_opening_oven_liver_above_bedieved).
+legal_category(case_top_opening_oven_liver_above_bedieved, liver).
+legal_category(case_top_opening_oven_liver_above_bedieved, meat).
+legal_category(case_top_opening_oven_liver_above_bedieved, roasted_with_meat).
+legal_category(case_top_opening_oven_liver_above_bedieved, talmudic_top_opening_oven).
+legal_category(case_top_opening_oven_liver_above_bedieved, liver_above_meat).
+legal_category(case_top_opening_oven_liver_above_bedieved, bedieved).
+
+item(case_spit_liver_below_lchatchila).
+legal_category(case_spit_liver_below_lchatchila, liver).
+legal_category(case_spit_liver_below_lchatchila, meat).
+legal_category(case_spit_liver_below_lchatchila, roasted_with_meat).
+legal_category(case_spit_liver_below_lchatchila, spit_by_fire).
+legal_category(case_spit_liver_below_lchatchila, liver_below_meat).
+legal_category(case_spit_liver_below_lchatchila, lchatchila).
+
+item(case_salted_liver_above_meat).
+legal_category(case_salted_liver_above_meat, liver).
+legal_category(case_salted_liver_above_meat, meat).
+legal_category(case_salted_liver_above_meat, roasted_with_meat).
+legal_category(case_salted_liver_above_meat, salted_liver).
+legal_category(case_salted_liver_above_meat, liver_above_meat).
+legal_category(case_salted_liver_above_meat, blood_reduced).
+legal_category(case_salted_liver_above_meat, treated_like_meat_on_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_top_opening_oven_liver_below, top_opening_oven_liver_below_required, claim_yd_73_4_oven_liver_below_required).
+expected_normative(mechaber, case_top_opening_oven_liver_above_bedieved, top_opening_oven_liver_above_bedieved_permitted, claim_yd_73_4_oven_bedieved_permitted).
+expected_normative(mechaber, case_spit_liver_below_lchatchila, spit_roasting_with_meat_forbidden_lchatchila, claim_yd_73_4_spit_with_meat_lchatchila_forbidden).
+expected_normative(rema, case_salted_liver_above_meat, salted_liver_roast_with_meat_permitted, claim_yd_73_4_salted_liver_roast_with_meat_permitted).
+expected_normative(rema, case_salted_liver_above_meat, salted_liver_blood_reduced_like_meat, claim_yd_73_4_salted_liver_blood_reduced_like_meat).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

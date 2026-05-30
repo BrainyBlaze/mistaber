@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_4
+generated_at: '2026-05-30T04:55:00+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers top-opening oven placement, oven bedieved permission, spit lchatchila prohibition, and Rema salted-liver permission/rationale."
+    expected_output_rows: 5
+  - scenario: negative
+    purpose: "Confirms underspecified oven placement, non-lchatchila spit use, and unsalted liver above meat do not trigger YD 73:4 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates top-opening oven bedieved permission from Rema's salted-liver blood-reduction rationale."
+    expected_output_rows: 2
+  - scenario: conflict
+    purpose: "Records oven lchatchila placement versus bedieved permission and spit prohibition versus salted-liver permission."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 46
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."
