@@ -1,0 +1,22 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.
+
+item(case_unpunctured_chalitah).
+legal_category(case_unpunctured_chalitah, liver).
+legal_category(case_unpunctured_chalitah, scalded_in_vinegar).
+legal_category(case_unpunctured_chalitah, blood_vessels_removed).
+legal_category(case_unpunctured_chalitah, cooking_after_chalitah).
+
+item(case_no_vessels_removed).
+legal_category(case_no_vessels_removed, liver).
+legal_category(case_no_vessels_removed, scalded_in_boiling_liquid).
+legal_category(case_no_vessels_removed, punctured).
+legal_category(case_no_vessels_removed, cooking_after_chalitah).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

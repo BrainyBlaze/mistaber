@@ -1,0 +1,101 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_73_2, "Shulchan Arukh, Yoreh De'ah 73:2").
+
+source_claim(claim_yd_73_2_chalitah_preparation_path, ref_yd_73_2, "The source describes a liver preparation path of scalding in vinegar or boiling liquid, puncturing, and removing internal blood vessels.").
+source_claim(claim_yd_73_2_by_law_cooking_permitted, ref_yd_73_2, "By baseline law, liver prepared through that chalitah path may be cooked.").
+source_claim(claim_yd_73_2_gaonim_forbid_lchatchila, ref_yd_73_2, "The Geonim prohibit using the chalitah path as the initial practice.").
+source_claim(claim_yd_73_2_bedieved_permitted, ref_yd_73_2, "If the chalitah path was used, the liver is permitted bedieved.").
+
+supports_claim(rule_yd_73_2_chalitah_preparation_path, claim_yd_73_2_chalitah_preparation_path).
+supports_claim(rule_yd_73_2_by_law_cooking_permitted, claim_yd_73_2_by_law_cooking_permitted).
+supports_claim(rule_yd_73_2_gaonim_forbid_lchatchila, claim_yd_73_2_gaonim_forbid_lchatchila).
+supports_claim(rule_yd_73_2_bedieved_permitted, claim_yd_73_2_bedieved_permitted).
+
+authority(mechaber).
+authority(gaonim).
+world(mechaber).
+world(gaonim).
+
+holds_in(mechaber, mechaber, claim_yd_73_2_chalitah_preparation_path).
+holds_in(mechaber, mechaber, claim_yd_73_2_by_law_cooking_permitted).
+holds_in(gaonim, gaonim, claim_yd_73_2_gaonim_forbid_lchatchila).
+holds_in(mechaber, mechaber, claim_yd_73_2_bedieved_permitted).
+
+condition(claim_yd_73_2_chalitah_preparation_path, liver).
+condition(claim_yd_73_2_chalitah_preparation_path, scalded_in_vinegar).
+condition(claim_yd_73_2_chalitah_preparation_path, scalded_in_boiling_liquid).
+condition(claim_yd_73_2_chalitah_preparation_path, punctured).
+condition(claim_yd_73_2_chalitah_preparation_path, blood_vessels_removed).
+condition(claim_yd_73_2_by_law_cooking_permitted, liver).
+condition(claim_yd_73_2_by_law_cooking_permitted, cooking_after_chalitah).
+condition(claim_yd_73_2_gaonim_forbid_lchatchila, liver).
+condition(claim_yd_73_2_gaonim_forbid_lchatchila, chalitah_preparation).
+condition(claim_yd_73_2_gaonim_forbid_lchatchila, lchatchila).
+condition(claim_yd_73_2_bedieved_permitted, liver).
+condition(claim_yd_73_2_bedieved_permitted, chalitah_preparation_done).
+condition(claim_yd_73_2_bedieved_permitted, bedieved).
+
+exception_to(claim_yd_73_2_gaonim_forbid_lchatchila, claim_yd_73_2_by_law_cooking_permitted).
+exception_to(claim_yd_73_2_bedieved_permitted, claim_yd_73_2_gaonim_forbid_lchatchila).
+
+conflict(claim_yd_73_2_by_law_cooking_permitted, claim_yd_73_2_gaonim_forbid_lchatchila, baseline_permission_vs_gaonim_lchatchila_prohibition).
+conflict(claim_yd_73_2_gaonim_forbid_lchatchila, claim_yd_73_2_bedieved_permitted, lchatchila_prohibition_vs_bedieved_permission).
+
+normative_outcome(mechaber, Case, chalitah_preparation_path, claim_yd_73_2_chalitah_preparation_path) :-
+  legal_category(Case, liver),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, scalded_in_vinegar).
+
+normative_outcome(mechaber, Case, chalitah_preparation_path, claim_yd_73_2_chalitah_preparation_path) :-
+  legal_category(Case, liver),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, scalded_in_boiling_liquid).
+
+normative_outcome(mechaber, Case, by_law_liver_cooking_permitted_after_chalitah, claim_yd_73_2_by_law_cooking_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, cooking_after_chalitah),
+  legal_category(Case, scalded_in_vinegar).
+
+normative_outcome(mechaber, Case, by_law_liver_cooking_permitted_after_chalitah, claim_yd_73_2_by_law_cooking_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, cooking_after_chalitah),
+  legal_category(Case, scalded_in_boiling_liquid).
+
+normative_outcome(gaonim, Case, gaonim_forbid_chalitah_lchatchila, claim_yd_73_2_gaonim_forbid_lchatchila) :-
+  legal_category(Case, liver),
+  legal_category(Case, chalitah_preparation),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, chalitah_bedieved_permitted, claim_yd_73_2_bedieved_permitted) :-
+  legal_category(Case, liver),
+  legal_category(Case, chalitah_preparation_done),
+  legal_category(Case, punctured),
+  legal_category(Case, blood_vessels_removed),
+  legal_category(Case, bedieved).

@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.
+
+item(case_vinegar_chalitah).
+legal_category(case_vinegar_chalitah, liver).
+legal_category(case_vinegar_chalitah, scalded_in_vinegar).
+legal_category(case_vinegar_chalitah, punctured).
+legal_category(case_vinegar_chalitah, blood_vessels_removed).
+legal_category(case_vinegar_chalitah, cooking_after_chalitah).
+
+item(case_boiling_chalitah).
+legal_category(case_boiling_chalitah, liver).
+legal_category(case_boiling_chalitah, scalded_in_boiling_liquid).
+legal_category(case_boiling_chalitah, punctured).
+legal_category(case_boiling_chalitah, blood_vessels_removed).
+legal_category(case_boiling_chalitah, cooking_after_chalitah).
+
+item(case_gaonim_lchatchila).
+legal_category(case_gaonim_lchatchila, liver).
+legal_category(case_gaonim_lchatchila, chalitah_preparation).
+legal_category(case_gaonim_lchatchila, lchatchila).
+
+item(case_bedieved_chalitah).
+legal_category(case_bedieved_chalitah, liver).
+legal_category(case_bedieved_chalitah, chalitah_preparation_done).
+legal_category(case_bedieved_chalitah, punctured).
+legal_category(case_bedieved_chalitah, blood_vessels_removed).
+legal_category(case_bedieved_chalitah, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_vinegar_chalitah, chalitah_preparation_path, claim_yd_73_2_chalitah_preparation_path).
+expected_normative(mechaber, case_vinegar_chalitah, by_law_liver_cooking_permitted_after_chalitah, claim_yd_73_2_by_law_cooking_permitted).
+expected_normative(mechaber, case_boiling_chalitah, chalitah_preparation_path, claim_yd_73_2_chalitah_preparation_path).
+expected_normative(mechaber, case_boiling_chalitah, by_law_liver_cooking_permitted_after_chalitah, claim_yd_73_2_by_law_cooking_permitted).
+expected_normative(gaonim, case_gaonim_lchatchila, gaonim_forbid_chalitah_lchatchila, claim_yd_73_2_gaonim_forbid_lchatchila).
+expected_normative(mechaber, case_bedieved_chalitah, chalitah_bedieved_permitted, claim_yd_73_2_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,110 @@
+slice_id: smicha86_u08_s73_seif_2
+generated_at: '2026-05-30T04:31:00+00:00'
+catalog_version: 1
+drift_policy_version: 1
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent Sefaria source reference, normalized claims, and claim-to-rule support."
+    selected_canonical: [source_ref, source_claim, supports_claim]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    top_k_predicates:
+      - {name: source_ref, arity: 2, score: 1.0, reason: "Catalog provenance ref predicate."}
+      - {name: source_claim, arity: 3, score: 1.0, reason: "Catalog source claim predicate."}
+      - {name: supports_claim, arity: 2, score: 1.0, reason: "Catalog rule support predicate."}
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_1/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent YD 73 source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent baseline Mechaber law and Geonim practice prohibition as authority-scoped worlds."
+    selected_canonical: [authority, world, holds_in]
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+    top_k_predicates:
+      - {name: authority, arity: 1, score: 1.0, reason: "Catalog authority predicate."}
+      - {name: world, arity: 1, score: 1.0, reason: "Catalog reasoning-world predicate."}
+      - {name: holds_in, arity: 3, score: 1.0, reason: "Catalog authority-world claim acceptance predicate."}
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_1/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent YD 73 authority-to-claim provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: liver_chalitah_outcomes
+    intent: "Represent chalitah preparation, baseline cooking permission, Geonim initial prohibition, and bedieved permission."
+    selected_canonical: [item, legal_category, condition, normative_outcome]
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    top_k_predicates:
+      - {name: normative_outcome, arity: 4, score: 0.96, reason: "Catalog predicate for source-supported legal conclusions."}
+      - {name: legal_category, arity: 2, score: 0.95, reason: "Catalog predicate for scenario condition atoms."}
+      - {name: condition, arity: 2, score: 0.94, reason: "Catalog predicate for source-claim condition inventory."}
+    top_k_atoms:
+      - atom: "normative_outcome(mechaber, Case, cross_cut_downward_roast_then_cook, claim_yd_73_1_cross_cut_downward_roast_then_cook)"
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+        score: 0.91
+        reason: "Adjacent liver preparation pathway encoded as source-supported outcome."
+      - atom: "normative_outcome(rema, Case, no_post_roast_wash_bedieved_permitted, claim_yd_73_1_no_wash_bedieved_permitted)"
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_1.xlog
+        score: 0.89
+        reason: "Adjacent liver bedieved boundary pattern."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_1/explain/positive.json
+        score: 0.92
+        reason: "Adjacent liver-preparation outcome graph."
+    rejected_aliases:
+      - {alias: permitted, reason: "Permission is represented as a normative_outcome/4 outcome symbol."}
+      - {alias: forbidden, reason: "Prohibition is represented as a normative_outcome/4 outcome symbol."}
+    review_required: false
+  - intent_id: chalitah_boundaries
+    intent: "Represent Geonim prohibition versus baseline permission and bedieved permission as exceptions/conflicts."
+    selected_canonical: [exception_to, conflict]
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.16
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_2.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog
+    top_k_predicates:
+      - {name: exception_to, arity: 2, score: 0.93, reason: "Catalog predicate for source-visible boundaries."}
+      - {name: conflict, arity: 3, score: 0.92, reason: "Catalog predicate for review-visible source-claim tension."}
+    top_k_subgraphs:
+      - root_predicate: conflict
+        evidence_file: xlog/evidence/smicha86/u08/yd_73/seif_1/explain/conflict.json
+        score: 0.91
+        reason: "Adjacent YD 73 practice/procedure boundary graph."
+    rejected_aliases: []
+    review_required: false
+new_public_predicates: []
+review_required: false
+review_notes: []
+gate:
+  public_predicate_grounding_coverage: "12/12"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_2
+generated_at: '2026-05-30T04:26:14+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers vinegar and boiling-liquid chalitah preparation, baseline cooking permission, Geonim lechatchila prohibition, and bedieved permission."
+    expected_output_rows: 6
+  - scenario: negative
+    purpose: "Confirms missing puncture or missing blood-vessel removal does not trigger YD 73:2 chalitah permission outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates Geonim lechatchila prohibition from bedieved permission after chalitah was done."
+    expected_output_rows: 2
+  - scenario: conflict
+    purpose: "Records baseline permission versus Geonim lechatchila prohibition and lechatchila prohibition versus bedieved permission."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, representative conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 31
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

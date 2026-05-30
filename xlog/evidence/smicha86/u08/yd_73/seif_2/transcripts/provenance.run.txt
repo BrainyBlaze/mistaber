@@ -1,0 +1,73 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_73_2 | Shulchan Arukh, Yoreh De'ah 73:2 |
++-------------+----------------------------------+
+__xlog_query_1
++-----------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                      | c1          | c2                                                                                                                                       |
++-----------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_73_2_chalitah_preparation_path | ref_yd_73_2 | The source describes a liver preparation path of scalding in vinegar or boiling liquid, puncturing, and removing internal blood vessels. |
+| claim_yd_73_2_by_law_cooking_permitted  | ref_yd_73_2 | By baseline law, liver prepared through that chalitah path may be cooked.                                                                |
+| claim_yd_73_2_gaonim_forbid_lchatchila  | ref_yd_73_2 | The Geonim prohibit using the chalitah path as the initial practice.                                                                     |
+| claim_yd_73_2_bedieved_permitted        | ref_yd_73_2 | If the chalitah path was used, the liver is permitted bedieved.                                                                          |
++-----------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------+-----------------------------------------+
+| c0                                     | c1                                      |
++----------------------------------------+-----------------------------------------+
+| rule_yd_73_2_chalitah_preparation_path | claim_yd_73_2_chalitah_preparation_path |
+| rule_yd_73_2_by_law_cooking_permitted  | claim_yd_73_2_by_law_cooking_permitted  |
+| rule_yd_73_2_gaonim_forbid_lchatchila  | claim_yd_73_2_gaonim_forbid_lchatchila  |
+| rule_yd_73_2_bedieved_permitted        | claim_yd_73_2_bedieved_permitted        |
++----------------------------------------+-----------------------------------------+
+__xlog_query_3
++----------+----------+-----------------------------------------+
+| c0       | c1       | c2                                      |
++----------+----------+-----------------------------------------+
+| mechaber | mechaber | claim_yd_73_2_chalitah_preparation_path |
+| mechaber | mechaber | claim_yd_73_2_by_law_cooking_permitted  |
+| mechaber | mechaber | claim_yd_73_2_bedieved_permitted        |
+| gaonim   | gaonim   | claim_yd_73_2_gaonim_forbid_lchatchila  |
++----------+----------+-----------------------------------------+
+__xlog_query_4
++-----------------------------------------+---------------------------+
+| c0                                      | c1                        |
++-----------------------------------------+---------------------------+
+| claim_yd_73_2_chalitah_preparation_path | scalded_in_vinegar        |
+| claim_yd_73_2_chalitah_preparation_path | scalded_in_boiling_liquid |
+| claim_yd_73_2_chalitah_preparation_path | punctured                 |
+| claim_yd_73_2_chalitah_preparation_path | blood_vessels_removed     |
+| claim_yd_73_2_chalitah_preparation_path | liver                     |
+| claim_yd_73_2_by_law_cooking_permitted  | cooking_after_chalitah    |
+| claim_yd_73_2_by_law_cooking_permitted  | liver                     |
+| claim_yd_73_2_gaonim_forbid_lchatchila  | lchatchila                |
+| claim_yd_73_2_gaonim_forbid_lchatchila  | liver                     |
+| claim_yd_73_2_gaonim_forbid_lchatchila  | chalitah_preparation      |
+| claim_yd_73_2_bedieved_permitted        | bedieved                  |
+| claim_yd_73_2_bedieved_permitted        | liver                     |
+| claim_yd_73_2_bedieved_permitted        | chalitah_preparation_done |
++-----------------------------------------+---------------------------+
+__xlog_query_5
++----------------------------------------+----------------------------------------+
+| c0                                     | c1                                     |
++----------------------------------------+----------------------------------------+
+| claim_yd_73_2_gaonim_forbid_lchatchila | claim_yd_73_2_by_law_cooking_permitted |
+| claim_yd_73_2_bedieved_permitted       | claim_yd_73_2_gaonim_forbid_lchatchila |
++----------------------------------------+----------------------------------------+
+__xlog_query_6
++----------------------------------------+----------------------------------------+------------------------------------------------------+
+| c0                                     | c1                                     | c2                                                   |
++----------------------------------------+----------------------------------------+------------------------------------------------------+
+| claim_yd_73_2_by_law_cooking_permitted | claim_yd_73_2_gaonim_forbid_lchatchila | baseline_permission_vs_gaonim_lchatchila_prohibition |
+| claim_yd_73_2_gaonim_forbid_lchatchila | claim_yd_73_2_bedieved_permitted       | lchatchila_prohibition_vs_bedieved_permission        |
++----------------------------------------+----------------------------------------+------------------------------------------------------+
+
+[stderr]
+{"total_ms":1109,"strata":[{"stratum":0,"rules":67,"recursive":false,"iterations":1,"duration_ms":1004,"ops":[{"op":"filter","calls":26,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":20,"duration_ms":0},{"op":"scan","calls":87,"duration_ms":6},{"op":"union","calls":67,"duration_ms":995}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":105,"ops":[{"op":"diff","calls":6,"duration_ms":101},{"op":"union","calls":12,"duration_ms":0},{"op":"project","calls":13,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":1},{"op":"filter","calls":1,"duration_ms":0},{"op":"join","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":31}
+Symbols: 32 interned (1973 bytes)
