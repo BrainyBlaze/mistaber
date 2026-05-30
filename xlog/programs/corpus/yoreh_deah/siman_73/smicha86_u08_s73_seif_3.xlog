@@ -1,0 +1,86 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_73_3, "Shulchan Arukh, Yoreh De'ah 73:3").
+
+source_claim(claim_yd_73_3_cut_required_for_roasting, ref_yd_73_3, "For roasting, liver requires cutting because of blood in the vessels.").
+source_claim(claim_yd_73_3_cut_after_roasting_if_missed, ref_yd_73_3, "If the liver was not cut before roasting, it should be cut afterward.").
+source_claim(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, ref_yd_73_3, "Some authorities say no cutting is needed at all for roasting.").
+source_claim(claim_yd_73_3_rema_custom_no_cut_lchatchila, ref_yd_73_3, "Rema records that the custom follows the no-cut-for-roasting view even initially.").
+
+supports_claim(rule_yd_73_3_cut_required_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+supports_claim(rule_yd_73_3_cut_after_roasting_if_missed, claim_yd_73_3_cut_after_roasting_if_missed).
+supports_claim(rule_yd_73_3_yesh_omrim_no_cut_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting).
+supports_claim(rule_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+authority(mechaber).
+authority(yesh_omrim).
+authority(rema).
+world(mechaber).
+world(yesh_omrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_73_3_cut_required_for_roasting).
+holds_in(mechaber, mechaber, claim_yd_73_3_cut_after_roasting_if_missed).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_73_3_yesh_omrim_no_cut_for_roasting).
+holds_in(rema, rema, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+condition(claim_yd_73_3_cut_required_for_roasting, liver).
+condition(claim_yd_73_3_cut_required_for_roasting, roasting).
+condition(claim_yd_73_3_cut_required_for_roasting, pre_roast_cutting).
+condition(claim_yd_73_3_cut_required_for_roasting, blood_in_vessels).
+condition(claim_yd_73_3_cut_after_roasting_if_missed, liver).
+condition(claim_yd_73_3_cut_after_roasting_if_missed, roasted_without_pre_roast_cut).
+condition(claim_yd_73_3_cut_after_roasting_if_missed, post_roast_cutting).
+condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, liver).
+condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, roasting).
+condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, no_cut_roasting_view).
+condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, liver).
+condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, roasting).
+condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, no_cut_roasting_custom).
+condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, lchatchila).
+
+exception_to(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+exception_to(claim_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_cut_required_for_roasting).
+
+conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting, mechaber_requirement_vs_no_cut_view).
+conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_rema_custom_no_cut_lchatchila, mechaber_requirement_vs_rema_custom).
+
+normative_outcome(mechaber, Case, liver_cutting_required_for_roasting, claim_yd_73_3_cut_required_for_roasting) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasting),
+  legal_category(Case, pre_roast_cutting).
+
+normative_outcome(mechaber, Case, post_roast_cut_required_if_pre_cut_missed, claim_yd_73_3_cut_after_roasting_if_missed) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasted_without_pre_roast_cut).
+
+normative_outcome(yesh_omrim, Case, no_cut_required_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasting),
+  legal_category(Case, no_cut_roasting_view).
+
+normative_outcome(rema, Case, custom_no_cut_required_for_roasting_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila) :-
+  legal_category(Case, liver),
+  legal_category(Case, roasting),
+  legal_category(Case, no_cut_roasting_custom),
+  legal_category(Case, lchatchila).

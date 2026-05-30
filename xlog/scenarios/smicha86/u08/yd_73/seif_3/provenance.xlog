@@ -1,0 +1,86 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_source_ref(ref_yd_73_3, "Shulchan Arukh, Yoreh De'ah 73:3").
+
+expected_claim(claim_yd_73_3_cut_required_for_roasting).
+expected_claim(claim_yd_73_3_cut_after_roasting_if_missed).
+expected_claim(claim_yd_73_3_yesh_omrim_no_cut_for_roasting).
+expected_claim(claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+expected_support(rule_yd_73_3_cut_required_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+expected_support(rule_yd_73_3_cut_after_roasting_if_missed, claim_yd_73_3_cut_after_roasting_if_missed).
+expected_support(rule_yd_73_3_yesh_omrim_no_cut_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting).
+expected_support(rule_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+expected_condition(claim_yd_73_3_cut_required_for_roasting, liver).
+expected_condition(claim_yd_73_3_cut_required_for_roasting, roasting).
+expected_condition(claim_yd_73_3_cut_required_for_roasting, pre_roast_cutting).
+expected_condition(claim_yd_73_3_cut_required_for_roasting, blood_in_vessels).
+expected_condition(claim_yd_73_3_cut_after_roasting_if_missed, liver).
+expected_condition(claim_yd_73_3_cut_after_roasting_if_missed, roasted_without_pre_roast_cut).
+expected_condition(claim_yd_73_3_cut_after_roasting_if_missed, post_roast_cutting).
+expected_condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, liver).
+expected_condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, roasting).
+expected_condition(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, no_cut_roasting_view).
+expected_condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, liver).
+expected_condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, roasting).
+expected_condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, no_cut_roasting_custom).
+expected_condition(claim_yd_73_3_rema_custom_no_cut_lchatchila, lchatchila).
+
+expected_exception(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+expected_exception(claim_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_cut_required_for_roasting).
+
+expected_conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting, mechaber_requirement_vs_no_cut_view).
+expected_conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_rema_custom_no_cut_lchatchila, mechaber_requirement_vs_rema_custom).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_73_3, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+item(case_after_roast_cut_correction).
+legal_category(case_after_roast_cut_correction, liver).
+legal_category(case_after_roast_cut_correction, roasted_without_pre_roast_cut).
+
+item(case_rema_custom_initial_no_cut).
+legal_category(case_rema_custom_initial_no_cut, liver).
+legal_category(case_rema_custom_initial_no_cut, roasting).
+legal_category(case_rema_custom_initial_no_cut, no_cut_roasting_custom).
+legal_category(case_rema_custom_initial_no_cut, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_after_roast_cut_correction, post_roast_cut_required_if_pre_cut_missed, claim_yd_73_3_cut_after_roasting_if_missed).
+expected_normative(rema, case_rema_custom_initial_no_cut, custom_no_cut_required_for_roasting_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

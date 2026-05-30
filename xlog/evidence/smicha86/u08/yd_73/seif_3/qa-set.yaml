@@ -1,0 +1,20 @@
+slice_id: smicha86_u08_s73_seif_3
+generated_at: '2026-05-30T04:44:15+00:00'
+validation_model: scenario-local XLOG constraints
+scenarios:
+  - scenario: positive
+    purpose: "Covers Mechaber pre-roast cutting requirement, post-roast cutting if missed, the alternate no-cut view, and Rema's lchatchila custom."
+    expected_output_rows: 4
+  - scenario: negative
+    purpose: "Confirms generic roasting, cutting without roasting, and custom no-cut without lchatchila do not trigger YD 73:3 outcomes."
+    expected_output_rows: 0
+  - scenario: boundary
+    purpose: "Separates post-roast cut correction from Rema's initial no-cut custom."
+    expected_output_rows: 2
+  - scenario: conflict
+    purpose: "Records Mechaber cutting requirement versus the alternate no-cut view and Rema custom."
+    expected_output_rows: 4
+  - scenario: provenance
+    purpose: "Ensures source ref, claims, supports, authority scopes, conditions, exceptions, and conflicts are queryable."
+    expected_output_rows: 32
+machine_oracle: "Each scenario encodes expected rows or provenance facts as XLOG constraints; nonzero exit means machine failure."

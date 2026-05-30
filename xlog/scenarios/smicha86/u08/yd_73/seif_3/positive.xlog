@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+item(case_mechaber_roasting_cut).
+legal_category(case_mechaber_roasting_cut, liver).
+legal_category(case_mechaber_roasting_cut, roasting).
+legal_category(case_mechaber_roasting_cut, pre_roast_cutting).
+
+item(case_post_roast_missed_cut).
+legal_category(case_post_roast_missed_cut, liver).
+legal_category(case_post_roast_missed_cut, roasted_without_pre_roast_cut).
+
+item(case_yesh_omrim_no_cut).
+legal_category(case_yesh_omrim_no_cut, liver).
+legal_category(case_yesh_omrim_no_cut, roasting).
+legal_category(case_yesh_omrim_no_cut, no_cut_roasting_view).
+
+item(case_rema_custom_lchatchila).
+legal_category(case_rema_custom_lchatchila, liver).
+legal_category(case_rema_custom_lchatchila, roasting).
+legal_category(case_rema_custom_lchatchila, no_cut_roasting_custom).
+legal_category(case_rema_custom_lchatchila, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_roasting_cut, liver_cutting_required_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+expected_normative(mechaber, case_post_roast_missed_cut, post_roast_cut_required_if_pre_cut_missed, claim_yd_73_3_cut_after_roasting_if_missed).
+expected_normative(yesh_omrim, case_yesh_omrim_no_cut, no_cut_required_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting).
+expected_normative(rema, case_rema_custom_lchatchila, custom_no_cut_required_for_roasting_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

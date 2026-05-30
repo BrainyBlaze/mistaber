@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+item(case_roasting_without_cutting_question).
+legal_category(case_roasting_without_cutting_question, liver).
+legal_category(case_roasting_without_cutting_question, roasting).
+
+item(case_pre_cutting_without_roasting).
+legal_category(case_pre_cutting_without_roasting, liver).
+legal_category(case_pre_cutting_without_roasting, pre_roast_cutting).
+
+item(case_custom_without_lchatchila).
+legal_category(case_custom_without_lchatchila, liver).
+legal_category(case_custom_without_lchatchila, roasting).
+legal_category(case_custom_without_lchatchila, no_cut_roasting_custom).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

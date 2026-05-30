@@ -1,0 +1,74 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_73/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+----------------------------------+
+| c0          | c1                               |
++-------------+----------------------------------+
+| ref_yd_73_3 | Shulchan Arukh, Yoreh De'ah 73:3 |
++-------------+----------------------------------+
+__xlog_query_1
++----------------------------------------------+-------------+-----------------------------------------------------------------------------------+
+| c0                                           | c1          | c2                                                                                |
++----------------------------------------------+-------------+-----------------------------------------------------------------------------------+
+| claim_yd_73_3_cut_required_for_roasting      | ref_yd_73_3 | For roasting, liver requires cutting because of blood in the vessels.             |
+| claim_yd_73_3_cut_after_roasting_if_missed   | ref_yd_73_3 | If the liver was not cut before roasting, it should be cut afterward.             |
+| claim_yd_73_3_yesh_omrim_no_cut_for_roasting | ref_yd_73_3 | Some authorities say no cutting is needed at all for roasting.                    |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | ref_yd_73_3 | Rema records that the custom follows the no-cut-for-roasting view even initially. |
++----------------------------------------------+-------------+-----------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------+----------------------------------------------+
+| c0                                          | c1                                           |
++---------------------------------------------+----------------------------------------------+
+| rule_yd_73_3_cut_required_for_roasting      | claim_yd_73_3_cut_required_for_roasting      |
+| rule_yd_73_3_cut_after_roasting_if_missed   | claim_yd_73_3_cut_after_roasting_if_missed   |
+| rule_yd_73_3_yesh_omrim_no_cut_for_roasting | claim_yd_73_3_yesh_omrim_no_cut_for_roasting |
+| rule_yd_73_3_rema_custom_no_cut_lchatchila  | claim_yd_73_3_rema_custom_no_cut_lchatchila  |
++---------------------------------------------+----------------------------------------------+
+__xlog_query_3
++------------+------------+----------------------------------------------+
+| c0         | c1         | c2                                           |
++------------+------------+----------------------------------------------+
+| mechaber   | mechaber   | claim_yd_73_3_cut_required_for_roasting      |
+| mechaber   | mechaber   | claim_yd_73_3_cut_after_roasting_if_missed   |
+| yesh_omrim | yesh_omrim | claim_yd_73_3_yesh_omrim_no_cut_for_roasting |
+| rema       | rema       | claim_yd_73_3_rema_custom_no_cut_lchatchila  |
++------------+------------+----------------------------------------------+
+__xlog_query_4
++----------------------------------------------+-------------------------------+
+| c0                                           | c1                            |
++----------------------------------------------+-------------------------------+
+| claim_yd_73_3_cut_required_for_roasting      | liver                         |
+| claim_yd_73_3_cut_required_for_roasting      | roasting                      |
+| claim_yd_73_3_cut_required_for_roasting      | pre_roast_cutting             |
+| claim_yd_73_3_cut_required_for_roasting      | blood_in_vessels              |
+| claim_yd_73_3_cut_after_roasting_if_missed   | liver                         |
+| claim_yd_73_3_cut_after_roasting_if_missed   | roasted_without_pre_roast_cut |
+| claim_yd_73_3_cut_after_roasting_if_missed   | post_roast_cutting            |
+| claim_yd_73_3_yesh_omrim_no_cut_for_roasting | liver                         |
+| claim_yd_73_3_yesh_omrim_no_cut_for_roasting | roasting                      |
+| claim_yd_73_3_yesh_omrim_no_cut_for_roasting | no_cut_roasting_view          |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | liver                         |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | roasting                      |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | no_cut_roasting_custom        |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | lchatchila                    |
++----------------------------------------------+-------------------------------+
+__xlog_query_5
++----------------------------------------------+-----------------------------------------+
+| c0                                           | c1                                      |
++----------------------------------------------+-----------------------------------------+
+| claim_yd_73_3_yesh_omrim_no_cut_for_roasting | claim_yd_73_3_cut_required_for_roasting |
+| claim_yd_73_3_rema_custom_no_cut_lchatchila  | claim_yd_73_3_cut_required_for_roasting |
++----------------------------------------------+-----------------------------------------+
+__xlog_query_6
++-----------------------------------------+----------------------------------------------+-------------------------------------+
+| c0                                      | c1                                           | c2                                  |
++-----------------------------------------+----------------------------------------------+-------------------------------------+
+| claim_yd_73_3_cut_required_for_roasting | claim_yd_73_3_yesh_omrim_no_cut_for_roasting | mechaber_requirement_vs_no_cut_view |
+| claim_yd_73_3_cut_required_for_roasting | claim_yd_73_3_rema_custom_no_cut_lchatchila  | mechaber_requirement_vs_rema_custom |
++-----------------------------------------+----------------------------------------------+-------------------------------------+
+
+[stderr]
+{"total_ms":1069,"strata":[{"stratum":0,"rules":75,"recursive":false,"iterations":1,"duration_ms":986,"ops":[{"op":"join","calls":8,"duration_ms":0},{"op":"filter","calls":12,"duration_ms":0},{"op":"union","calls":75,"duration_ms":978},{"op":"scan","calls":83,"duration_ms":5},{"op":"project","calls":4,"duration_ms":0}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":83,"ops":[{"op":"diff","calls":6,"duration_ms":80},{"op":"union","calls":12,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":1},{"op":"project","calls":13,"duration_ms":0},{"op":"join","calls":6,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":32}
+Symbols: 32 interned (1939 bytes)

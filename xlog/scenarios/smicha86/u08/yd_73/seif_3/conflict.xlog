@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_73_3_yesh_omrim_no_cut_for_roasting, claim_yd_73_3_cut_required_for_roasting).
+expected_exception(claim_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_cut_required_for_roasting).
+
+expected_conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_yesh_omrim_no_cut_for_roasting, mechaber_requirement_vs_no_cut_view).
+expected_conflict(claim_yd_73_3_cut_required_for_roasting, claim_yd_73_3_rema_custom_no_cut_lchatchila, mechaber_requirement_vs_rema_custom).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not exception_to(Exception, Base).
+
+missing_conflict(Left, Right, Boundary) :-
+  expected_conflict(Left, Right, Boundary),
+  not conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- missing_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
