@@ -1,30 +1,227 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_11/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_11/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+----------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                       | c2                                                                                                                                                                                          |
-+----------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_87_11_kosher_stomach_skin_taste_forbids         | Cheese set with skin of a kosher stomach is forbidden when it has the taste of meat.                                                                                                        |
-| claim_yd_87_11_kosher_stomach_skin_no_taste_permits      | Cheese set with skin of a kosher stomach is permitted when it does not have the taste of meat.                                                                                              |
-| claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids | Stomach skin from a neveilah, tereifah, or non-kosher animal forbids cheese in any amount.                                                                                                  |
-| claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified  | Rema explains that an intrinsically forbidden item used as the sole rennet is not nullified even in one thousand.                                                                           |
-| claim_yd_87_11_mixed_rennet_sixty_condition              | Rema limits the strict rennet rule to cases with no permitted coagulant; when permitted coagulant also acts, the cheese is permitted only with sixty times against the forbidden coagulant. |
-+----------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c1                                                          | c2                                                                                                                                                                              |
++----------------------------------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_11_kosher_stomach_skin_taste_forbids                     | ref_yd_87_11                                                | Cheese set with skin of a kosher stomach is forbidden when the cheese has meat taste.                                                                                           |
+| claim_yd_87_11_kosher_stomach_skin_no_taste_permits                  | ref_yd_87_11                                                | Cheese set with skin of a kosher stomach is permitted when the cheese has no meat taste.                                                                                        |
+| claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids             | ref_yd_87_11                                                | Stomach skin from a neveilah, tereifah, or non-kosher animal forbids cheese in any amount.                                                                                      |
+| claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified              | ref_yd_87_11                                                | Rema explains that an intrinsically forbidden item used as the sole rennet is not nullified even in one thousand.                                                               |
+| claim_yd_87_11_mixed_rennet_sixty_condition                          | ref_yd_87_11                                                | When a permitted coagulant also helps set the cheese, the cheese is permitted only if there is sixty against the forbidden coagulant.                                           |
+| claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_12       | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_87_12       | Taz explains that the case is a piece of kosher stomach skin placed into milk, clarifying the taste-based cheese-setting case.                                                  |
+| claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13       | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_87_13       | Taz grounds Rema's mixed-coagulant leniency in zeh v'zeh gorem but argues the forbidden coagulant must not be able to set the cheese by itself.                                 |
+| claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12       | Yad Avraham records the Rema/Taz/Ba'er HaGolah mixed-coagulant rule and the sixty-against-forbidden-coagulant condition.                                                        |
+| claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_34_1    | Shakh explains that taste means less than sixty against the skin and that in practice the case is measured by sixty rather than non-Jewish tasting.                             |
+| claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_35_1    | Shakh distinguishes kosher stomach skin, which is only a meat-milk taste concern, from intrinsically forbidden stomach skin, which forbids as a setting agent.                  |
+| claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_36_1    | Shakh limits zeh v'zeh gorem to a case where the forbidden coagulant cannot set the cheese without help from the permitted coagulant.                                           |
+| claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_28        | Ba'er Hetev summarizes that the taste clause is implemented for us as a sixty-against-skin measurement.                                                                         |
+| claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29       | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_29        | Ba'er Hetev summarizes the distinction between kosher stomach skin and intrinsically forbidden neveilah-like stomach skin.                                                      |
+| claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30       | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_30        | Ba'er Hetev records Shakh's condition that the forbidden coagulant must not be capable of setting the cheese alone.                                                             |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_92_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_92_1    | Kaf HaChayim follows Taz that the case is a piece of stomach skin placed in the milk.                                                                                           |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_93_1    | Kaf HaChayim records that present practice measures kosher stomach skin by sixty and does not rely on tasting.                                                                  |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_94_1    | Kaf HaChayim records Shakh's intrinsic-forbidden-skin distinction: forbidden stomach skin is treated as present because it sets the cheese.                                     |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_95_1    | Kaf HaChayim rules that zeh v'zeh gorem applies only when the forbidden coagulant cannot set the cheese alone.                                                                  |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_96_1    | Kaf HaChayim records that if the forbidden agent can independently sour or set after the permitted agent acted, the mixture is prohibited.                                      |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_97_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_97_1    | Kaf HaChayim records a practical leniency for bread soured with whey and other starters where the forbidden setting concern is absent.                                          |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_98_1    | Kaf HaChayim permits mixed permitted and forbidden setting agents only when neither alone can set and there is sufficient nullification.                                        |
+| claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_87_30        | Gra traces the forbidden setting-agent rule to Rambam and Rishonim: an intrinsically forbidden maamid is not nullified.                                                         |
+| claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_31        | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_87_31        | Gra grounds the zeh v'zeh gorem qualification in Pesachim, Avodah Zarah, and Temurah.                                                                                           |
+| claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_21     | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_21      | Be'er HaGolah cites the Mishnah in Chullin and Rishonim as the source for the stomach-skin cheese rule.                                                                         |
+| claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22     | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_22      | Be'er HaGolah records Rashba and Ran that intrinsically forbidden rennet is not nullified, while kosher stomach skin only forbids by meat taste.                                |
+| claim_yd_87_11_chullin_116a_17                                       | linked_chullin_116a_17                                      | The Mishnah in Chullin forbids the stomach of a gentile or neveilah and introduces the kosher-stomach-skin cheese-setting case.                                                 |
+| claim_yd_87_11_mishneh_torah_forbidden_foods_4_19                    | linked_mishneh_torah_forbidden_foods_4_19                   | Rambam distinguishes permitted stomach contents from stomach skin, which is treated like other prohibited intestines.                                                           |
+| claim_yd_87_11_mishneh_torah_forbidden_foods_9_16                    | linked_mishneh_torah_forbidden_foods_9_16                   | Rambam rules that kosher stomach skin forbids by meat taste, while neveilah, tereifah, or non-kosher stomach skin forbids because the setting agent is intrinsically forbidden. |
+| claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134         | linked_sefer_mitzvot_gadol_negative_commandments_134        | Smag grounds tereifah as an intrinsic Torah prohibition, supporting the tereifah-stomach-skin category.                                                                         |
+| claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_12_1   | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_12_1   | Pri Megadim explains Taz's kosher-stomach-skin case as skin pieces placed in milk.                                                                                              |
+| claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_13_1_2 | Pri Megadim accepts the strict mixed-coagulant condition: if the forbidden agent can act alone, zeh v'zeh gorem does not permit.                                                |
+| claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      | linked_peri_megadim_on_yoreh_deah_siftei_daat_87_34_1       | Pri Megadim records that tasting is not relied upon even for rabbinic prohibitions; the case is measured by sixty.                                                              |
+| claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1      | linked_peri_megadim_on_yoreh_deah_siftei_daat_87_35_1       | Pri Megadim distinguishes an intrinsically forbidden setting agent from a permitted agent that merely absorbed prohibition.                                                     |
+| claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1      | linked_peri_megadim_on_yoreh_deah_siftei_daat_87_36_1       | Pri Megadim agrees with Taz and Shakh that the forbidden coagulant must not be able to set the cheese alone.                                                                    |
+| claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            | linked_kereti_on_shulchan_arukh_yoreh_deah_87_23            | Kereti records that for us taste is implemented by sixty rather than tasting.                                                                                                   |
+| claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24            | linked_kereti_on_shulchan_arukh_yoreh_deah_87_24            | Kereti explains that Shulchan Arukh follows Rambam/Ri Migash: kosher skin is only meat-milk taste, but intrinsic forbidden skin forbids as a setting agent.                     |
+| claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25            | linked_kereti_on_shulchan_arukh_yoreh_deah_87_25            | Kereti records that zeh v'zeh gorem permits only when the forbidden agent cannot set the cheese alone.                                                                          |
+| claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20            | linked_peleti_on_shulchan_arukh_yoreh_deah_87_20            | Peleti explains the Rambam/Ri Migash rationale for intrinsically forbidden stomach skin and the cheese-setting decree.                                                          |
+| claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21            | linked_peleti_on_shulchan_arukh_yoreh_deah_87_21            | Peleti supports the strict view that zeh v'zeh gorem does not permit when each agent can independently set the cheese.                                                          |
+| claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_18 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_87_18 | R. Akiva Eiger raises the rabbinic meat-milk absorbed-taste issue and why present practice is stricter than simple tasting.                                                     |
+| claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_12   | linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_87_12   | Mateh Yehonatan questions Shakh's strict zeh v'zeh gorem condition and suggests a dissenting basis for leniency even when each agent can set.                                   |
+| claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42                    | linked_arukh_hashulchan_yoreh_deah_87_42                    | Arukh HaShulchan rules like Taz, Shakh, Pri Chadash, Kereti, and Peleti that the forbidden agent must not be able to set the cheese alone.                                      |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_29_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_29_1   | Kaf HaChayim links gentile-cheese concerns to stomach-skin setting and treats the meat-milk aspect as rabbinic in the cold setting context.                                     |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_35_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_35_1   | Kaf HaChayim records a practical cheese concern where a small amount of prohibited rennet is added but does not independently complete setting.                                 |
+| claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_37_1   | Kaf HaChayim rules that Karaite cheese set with stomach contents may be permitted, while cheese set with their slaughtered stomach skin is forbidden in any amount.             |
+| claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_16 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_87_16 | R. Akiva Eiger uses this seif to distinguish rabbinic meat-milk absorption from intrinsic forbidden maamid status.                                                              |
+| claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_10   | linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_87_10   | Mateh Yehonatan distinguishes absorbed forbidden taste from an intrinsically forbidden setting agent in the prior rennet case.                                                  |
++----------------------------------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+--------------------------------------------------------+----------------------------------------------------------+
-| c0                                                     | c1                                                       |
-+--------------------------------------------------------+----------------------------------------------------------+
-| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_kosher_stomach_skin_taste_forbids         |
-| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_kosher_stomach_skin_no_taste_permits      |
-| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids |
-| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified  |
-| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified  |
-| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_mixed_rennet_sixty_condition              |
-| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_mixed_rennet_sixty_condition              |
-+--------------------------------------------------------+----------------------------------------------------------+
++--------------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                     | c1                                                                   |
++--------------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_kosher_stomach_skin_taste_forbids                     |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_12       |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_92_1    |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_12_1   |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      |
+| rule_yd_87_11_kosher_skin_meat_taste_forbidden         | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_kosher_stomach_skin_no_taste_permits                  |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_12       |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_92_1    |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_12_1   |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      |
+| rule_yd_87_11_kosher_skin_no_meat_taste_permitted      | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids             |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1    |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29       |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1    |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22     |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_mishneh_torah_forbidden_foods_9_16                    |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134         |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1      |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24            |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20            |
+| rule_yd_87_11_forbidden_skin_any_amount                | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified              |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29       |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22     |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_mishneh_torah_forbidden_foods_9_16                    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134         |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1      |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24            |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20            |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_16 |
+| rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified | claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_10   |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified              |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29       |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22     |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_mishneh_torah_forbidden_foods_9_16                    |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134         |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1      |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24            |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20            |
+| rule_yd_87_11_intrinsic_forbidden_rennet_prohibited    | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_mixed_rennet_sixty_condition                          |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13       |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1    |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30       |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1    |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1    |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1    |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2 |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1      |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25            |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21            |
+| rule_yd_87_11_mixed_rennet_sixty_permitted             | claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42                    |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_mixed_rennet_sixty_condition                          |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13       |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1    |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30       |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1    |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1    |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1    |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2 |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1      |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25            |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21            |
+| rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited  | claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42                    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_12       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_92_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_97_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_31        |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_21     |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22     |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_chullin_116a_17                                       |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_mishneh_torah_forbidden_foods_4_19                    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_mishneh_torah_forbidden_foods_9_16                    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134         |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_12_1   |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2 |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1      |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1      |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24            |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25            |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20            |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21            |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_18 |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_12   |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42                    |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_29_1   |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_35_1   |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_16 |
+| rule_yd_87_11_source_chain_provenance                  | claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_10   |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13       |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12        |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1    |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30       |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1    |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1    |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1    |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30        |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2 |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1      |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25            |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21            |
+| rule_yd_87_11_forbidden_alone_can_set_prohibited       | claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42                    |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            |
+| rule_yd_87_11_kosher_skin_sixty_permitted              | claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_18 |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1    |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28       |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1    |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1      |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23            |
+| rule_yd_87_11_kosher_skin_less_than_sixty_prohibited   | claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_18 |
+| rule_yd_87_11_stomach_contents_permitted               | claim_yd_87_11_chullin_116a_17                                       |
+| rule_yd_87_11_stomach_contents_permitted               | claim_yd_87_11_mishneh_torah_forbidden_foods_4_19                    |
+| rule_yd_87_11_stomach_skin_prohibited                  | claim_yd_87_11_chullin_116a_17                                       |
+| rule_yd_87_11_stomach_skin_prohibited                  | claim_yd_87_11_mishneh_torah_forbidden_foods_4_19                    |
+| rule_yd_87_11_mateh_yehonatan_dissent                  | claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_12   |
+| rule_yd_87_11_gentile_cheese_skin_rabbinic_concern     | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_29_1   |
+| rule_yd_87_11_gentile_cheese_skin_rabbinic_concern     | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_35_1   |
+| rule_yd_87_11_karaite_stomach_contents_permitted       | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
+| rule_yd_87_11_karaite_stomach_skin_forbidden           | claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1   |
++--------------------------------------------------------+----------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":5455,"strata":[{"stratum":0,"rules":70,"recursive":false,"iterations":1,"duration_ms":5221,"ops":[{"op":"project","calls":12,"duration_ms":2},{"op":"join","calls":24,"duration_ms":3},{"op":"filter","calls":36,"duration_ms":7},{"op":"scan","calls":94,"duration_ms":32},{"op":"union","calls":70,"duration_ms":5172}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":234,"ops":[{"op":"scan","calls":16,"duration_ms":3},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":2},{"op":"diff","calls":4,"duration_ms":226},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
-Symbols: 41 interned (2728 bytes)
+{"total_ms":7382,"strata":[{"stratum":0,"rules":422,"recursive":false,"iterations":1,"duration_ms":7328,"ops":[{"op":"union","calls":422,"duration_ms":7276},{"op":"scan","calls":422,"duration_ms":40},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":54,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":52},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":209}
+Symbols: 154 interned (15841 bytes)
