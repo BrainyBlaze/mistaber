@@ -24,6 +24,30 @@ Failure conditions:
 - claim without source support;
 - unresolved source ambiguity not marked for escalation.
 
+## Gate V1a: Commentary Source-Chain Gate
+
+Purpose:
+
+- prove that commentary and upstream linked sources were treated as semantic
+  inputs, not as optional review notes;
+- prevent Shulchan-Arukh-first encodings from entering human review without the
+  second source pass.
+
+Required evidence:
+
+- `linked-source-selection.yaml`;
+- fetched linked-source text artifacts under `sources/linked/`;
+- source fetch log entries for every selected linked source;
+- skipped-major-link reasons;
+- commentary classification and source-claim updates.
+
+Failure conditions:
+
+- selected linked source lacks fetched text or a recorded blocker;
+- major linked source is skipped without reason;
+- commentary introduces semantic material that is absent from source claims;
+- slice moves to human review while source-chain expansion is incomplete.
+
 ## Gate V2: Ontology Grounding Gate
 
 Purpose:
@@ -47,6 +71,10 @@ Failure conditions:
 - high-confidence match not reused;
 - new public predicate without review payload;
 - private helper leaks into public scenario or cross-module contract.
+
+The grounding gate must be rerun after commentary expansion. New or preserved
+public predicates, authority worlds, and rule intents all require fresh top-k
+grounding evidence from the expanded source chain.
 
 ## Gate V3: Static XLOG Gate
 
@@ -82,6 +110,32 @@ Failure conditions:
 - module import cycle;
 - uncataloged public predicate;
 - scenario depends on private helper.
+
+## Gate V3a: Second-Pass Re-Encoding Gate
+
+Purpose:
+
+- prove that each seif was re-encoded after commentary expansion;
+- prove that commentaries were allowed to add or change semantics, worlds, and
+  rules.
+
+Required evidence:
+
+- second-pass claim/rule outcome ledger;
+- refreshed XLOG program artifact or explicit rule-by-rule preservation record;
+- refreshed grounding ledger after commentary expansion;
+- refreshed scenarios for any new commentary semantics;
+- validation report identifying preserved, refined, split, rejected, and
+  escalated first-pass items.
+
+Failure conditions:
+
+- first-pass rule has no second-pass outcome;
+- first-pass XLOG is reused wholesale without commentary-based review;
+- new commentary semantics lack XLOG representation or escalation;
+- ontology grounding was not rerun after commentary expansion;
+- scenarios were not refreshed after rule, world, exception, or boundary-case
+  changes.
 
 ## Gate V4: Runtime Scenario Gate
 
@@ -244,6 +298,8 @@ Failure conditions:
 - merge before human approval;
 - approval applies to older code after semantic changes;
 - missing source, formula, scenario, or evidence links in the review artifact.
+- human review requested before commentary source-chain and second-pass
+  re-encoding gates pass.
 
 ## Gate V8: Merge Validation Gate
 
