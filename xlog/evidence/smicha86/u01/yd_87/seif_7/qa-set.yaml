@@ -1,54 +1,85 @@
 slice_id: smicha86_u01_s87_seif_7
-generated_at: '2026-05-25T16:49:20Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T14:16:08+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_7/positive.xlog
-    purpose: "Fetus cooked or eaten with milk is liable."
-    source_claims:
-      - claim_yd_87_7_fetus_cooking_eating_liable
-    expected_outputs:
-      - "normative_outcome(mechaber, case_fetus_cooked_with_milk, liable, claim_yd_87_7_fetus_cooking_eating_liable)"
-      - "normative_outcome(mechaber, case_fetus_eaten_with_milk, liable, claim_yd_87_7_fetus_cooking_eating_liable)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_7/negative.xlog
-    purpose: "Placenta cooking and skin eating with milk are exempt rather than liable."
-    source_claims:
-      - claim_yd_87_7_nonmeat_parts_cooking_exempt
-      - claim_yd_87_7_nonmeat_parts_eating_exempt
-    expected_outputs:
-      - "normative_outcome(mechaber, case_placenta_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt)"
-      - "normative_outcome(mechaber, case_skin_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_7/boundary.xlog
-    purpose: "Tendons, bones, horn bases, and soft hoof parts stay in the exempt boundary."
-    source_claims:
-      - claim_yd_87_7_nonmeat_parts_cooking_exempt
-      - claim_yd_87_7_nonmeat_parts_eating_exempt
-    expected_outputs:
-      - "normative_outcome(mechaber, case_tendons_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt)"
-      - "normative_outcome(mechaber, case_bones_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt)"
-      - "normative_outcome(mechaber, case_horn_bases_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt)"
-      - "normative_outcome(mechaber, case_soft_hoof_parts_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_7/conflict.xlog
-    purpose: "Fetus liability and placenta exemption are distinct source boundaries and introduce no conflict fact."
-    source_claims:
-      - claim_yd_87_7_fetus_cooking_eating_liable
-      - claim_yd_87_7_nonmeat_parts_cooking_exempt
-    expected_outputs:
-      - "normative_outcome(mechaber, case_fetus_boundary, liable, claim_yd_87_7_fetus_cooking_eating_liable)"
-      - "normative_outcome(mechaber, case_placenta_boundary, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_7/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_7_fetus_cooking_eating_liable
-      - claim_yd_87_7_nonmeat_parts_cooking_exempt
-      - claim_yd_87_7_nonmeat_parts_eating_exempt
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_7, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_7/positive.xlog
+  purpose: Second-pass positive scenario for fetus liability in Mechaber and Rambam
+    worlds.
+  source_claims:
+  - claim_yd_87_7_fetus_cooking_eating_liable
+  - claim_yd_87_7_rambam_fetus_and_nonmeat_boundary
+  expected_outputs:
+  - 4 normative_outcome rows
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_7/negative.xlog
+  purpose: Second-pass negative scenario showing placenta/skin are exempt rather than
+    liable.
+  source_claims:
+  - claim_yd_87_7_nonmeat_parts_cooking_exempt
+  - claim_yd_87_7_nonmeat_parts_eating_exempt
+  - claim_yd_87_7_rambam_fetus_and_nonmeat_boundary
+  expected_outputs:
+  - 4 normative_outcome rows
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_7/boundary.xlog
+  purpose: Second-pass boundary scenario for exempt-but-forbidden, nonstandard milk,
+    and hard-bone semantics.
+  source_claims:
+  - claim_yd_87_7_shach_exempt_but_forbidden
+  - claim_yd_87_7_baer_hetev_exempt_but_forbidden
+  - claim_yd_87_7_kaf_exempt_but_forbidden
+  - claim_yd_87_7_peri_megadim_exempt_but_forbidden
+  - claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden
+  - claim_yd_87_7_kaf_hard_bones_rabbinic
+  - claim_yd_87_7_peri_megadim_hard_bones_rabbinic
+  expected_outputs:
+  - 7 normative_outcome rows
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_7/conflict.xlog
+  purpose: Second-pass conflict scenario for meatlike-skin doubt and hollow-bone/marrow
+    dispute.
+  source_claims:
+  - claim_yd_87_7_kaf_meatlike_skin_doubt
+  - claim_yd_87_7_pitchei_meatlike_skin_doubt
+  - claim_yd_87_7_peri_megadim_meatlike_skin_doubt
+  - claim_yd_87_7_kaf_bone_marrow_practical_boundary
+  - claim_yd_87_7_pitchei_bone_marrow_stringency
+  - claim_yd_87_7_pitchei_bone_marrow_leniency
+  expected_outputs:
+  - 7 normative_outcome rows
+  - 2 conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_7/provenance.xlog
+  purpose: All expanded source claims and support facts are queryable.
+  source_claims:
+  - claim_yd_87_7_fetus_cooking_eating_liable
+  - claim_yd_87_7_nonmeat_parts_cooking_exempt
+  - claim_yd_87_7_nonmeat_parts_eating_exempt
+  - claim_yd_87_7_shach_exempt_but_forbidden
+  - claim_yd_87_7_baer_hetev_exempt_but_forbidden
+  - claim_yd_87_7_kaf_exempt_but_forbidden
+  - claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden
+  - claim_yd_87_7_kaf_meatlike_skin_doubt
+  - claim_yd_87_7_kaf_hard_bones_rabbinic
+  - claim_yd_87_7_kaf_bone_marrow_practical_boundary
+  - claim_yd_87_7_gra_skin_placenta_source_chain
+  - claim_yd_87_7_gra_sinews_bones_source_chain
+  - claim_yd_87_7_beer_hagolah_fetus_source_chain
+  - claim_yd_87_7_beer_hagolah_nonmeat_source_chain
+  - claim_yd_87_7_pitchei_bone_marrow_stringency
+  - claim_yd_87_7_pitchei_bone_marrow_leniency
+  - claim_yd_87_7_pitchei_meatlike_skin_doubt
+  - claim_yd_87_7_chullin_fetus_inclusion
+  - claim_yd_87_7_chullin_placenta_exclusion
+  - claim_yd_87_7_chullin_milk_exclusions
+  - claim_yd_87_7_rambam_nonstandard_milk_exemptions
+  - claim_yd_87_7_rambam_fetus_and_nonmeat_boundary
+  - claim_yd_87_7_peri_megadim_exempt_but_forbidden
+  - claim_yd_87_7_peri_megadim_hard_bones_rabbinic
+  - claim_yd_87_7_peri_megadim_meatlike_skin_doubt
+  expected_outputs:
+  - 25 source_claim rows
+  - 33 supports_claim rows
