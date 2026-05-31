@@ -1,32 +1,92 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_3/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------+--------------------------------------------------------------------------------------------------------------+
-| c0                                            | c2                                                                                                           |
-+-----------------------------------------------+--------------------------------------------------------------------------------------------------------------+
-| claim_yd_87_3_scope_pure_domesticated         | The meat-with-milk law applies only to kosher domesticated animal meat with kosher animal milk.              |
-| claim_yd_87_3_impure_component_cook_benefit   | Kosher meat with non-kosher milk, or non-kosher meat with kosher milk, is permitted for cooking and benefit. |
-| claim_yd_87_3_wild_fowl_cook_benefit          | Wild animal meat and fowl with kosher milk are permitted for cooking and benefit.                            |
-| claim_yd_87_3_wild_fowl_eating_rabbinic       | Wild animal meat and fowl with kosher milk are prohibited to eat only rabbinically.                          |
-| claim_yd_87_3_fish_locust_no_rabbinic         | Fish and locusts with milk have no prohibition even rabbinically.                                            |
-| claim_yd_87_3_rema_poultry_almond_milk        | Rema records the custom to place poultry in almond milk because poultry with milk is only rabbinic.          |
-| claim_yd_87_3_rema_domesticated_almond_marker | Rema requires almonds near almond milk served with domesticated meat because of appearance.                  |
-+-----------------------------------------------+--------------------------------------------------------------------------------------------------------------+
++-------------------------------------------------------+--------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                    | c1                             | c2                                                                                                                                                                                   |
++-------------------------------------------------------+--------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_3_scope_pure_domesticated                 | ref_yd_87_3                    | The meat-with-milk law applies only to kosher domesticated animal meat with kosher animal milk.                                                                                      |
+| claim_yd_87_3_impure_component_cook_benefit           | ref_yd_87_3                    | Kosher meat with non-kosher milk, or non-kosher meat with kosher milk, is permitted for cooking and benefit.                                                                         |
+| claim_yd_87_3_wild_fowl_cook_benefit                  | ref_yd_87_3                    | Wild animal meat and fowl with kosher milk are permitted for cooking and benefit.                                                                                                    |
+| claim_yd_87_3_wild_fowl_eating_rabbinic               | ref_yd_87_3                    | Wild animal meat and fowl with kosher milk are prohibited to eat only rabbinically.                                                                                                  |
+| claim_yd_87_3_fish_locust_no_rabbinic                 | ref_yd_87_3                    | Fish and locusts with milk have no prohibition even rabbinically.                                                                                                                    |
+| claim_yd_87_3_rema_poultry_almond_milk                | ref_yd_87_3                    | Rema records the custom to place poultry in almond milk because poultry with milk is only rabbinic.                                                                                  |
+| claim_yd_87_3_rema_domesticated_almond_marker         | ref_yd_87_3                    | Rema requires almonds near almond milk served with domesticated meat because of appearance.                                                                                          |
+| claim_yd_87_3_rambam_pure_impure_scope                | ref_rambam_forbidden_foods_9_3 | Rambam limits Torah-level meat with milk to pure domesticated animal meat with pure domesticated animal milk, and permits cooking and benefit when one component is impure.          |
+| claim_yd_87_3_rambam_wild_fowl_rabbinic               | ref_rambam_forbidden_foods_9_4 | Rambam classifies wild animal and fowl with milk as not Torah-level, permits cooking and benefit, and prohibits eating rabbinically.                                                 |
+| claim_yd_87_3_rambam_fish_locust_permitted            | ref_rambam_forbidden_foods_9_5 | Rambam permits fish and locusts to be eaten with milk.                                                                                                                               |
+| claim_yd_87_3_chullin_all_meat_except_fish_locust     | ref_chullin_103b_16            | Chullin states that all meat is barred from cooking with milk except fish and locusts.                                                                                               |
+| claim_yd_87_3_chullin_torah_rabbinic_fish_locust      | ref_chullin_104a_7             | Chullin distinguishes Torah-level and rabbinic meat-with-milk cases and excludes fish and locusts from both.                                                                         |
+| claim_yd_87_3_chullin_mishnah_pure_impure_rakiva      | ref_chullin_113a_18            | Chullin states the pure-animal prohibition, the impure-component cooking and benefit permission, and Rabbi Akiva's exclusion of wild animal, fowl, and impure animal from Torah law. |
+| claim_yd_87_3_taz_impure_component_no_bbc_status      | ref_taz_yd_87_2                | Taz rejects giving an impure-component mixture rabbinic meat-with-milk status for meat-with-milk consequences.                                                                       |
+| claim_yd_87_3_taz_fish_milk_typo_no_danger            | ref_taz_yd_87_3                | Taz treats the fish-with-milk danger wording as an error and preserves the fish-with-milk permission.                                                                                |
+| claim_yd_87_3_taz_fowl_almond_marker_preferred        | ref_taz_yd_87_4                | Taz says almonds should ideally be placed even with fowl in almond milk, but absence of the marker does not forbid the eating.                                                       |
+| claim_yd_87_3_shach_impure_component_no_bbc_status    | ref_shach_yd_87_3_1            | Shach explains that impure meat or impure milk has no meat-with-milk prohibition even rabbinically, though the impure component remains independently forbidden for eating.          |
+| claim_yd_87_3_shach_wild_fowl_rabbinic_consensus      | ref_shach_yd_87_4_1            | Shach defends the position that wild animal and fowl with milk are rabbinic for eating and permitted for cooking and benefit.                                                        |
+| claim_yd_87_3_shach_fish_milk_no_danger               | ref_shach_yd_87_5_1            | Shach rejects a fish-with-milk danger prohibition and reports regular practice to cook and eat fish with milk.                                                                       |
+| claim_yd_87_3_shach_almond_marker_even_fowl           | ref_shach_yd_87_6_1            | Shach records the almond-milk marker rule and concludes that appearance concerns can apply even to rabbinic fowl cases.                                                              |
+| claim_yd_87_3_gra_wild_fowl_source_chain              | ref_gra_yd_87_5                | Gra points to the Chullin source chain for Rabbi Akiva's exclusion of wild animal and fowl from Torah-level meat with milk.                                                          |
+| claim_yd_87_3_gra_cooking_language_eating_boundary    | ref_gra_yd_87_6                | Gra discusses the rabbinic language around cooking and eating and supports the cooking-benefit permission with the eating boundary.                                                  |
+| claim_yd_87_3_gra_rabbinic_classification             | ref_gra_yd_87_7                | Gra identifies the wild animal and fowl eating prohibition as rabbinic.                                                                                                              |
+| claim_yd_87_3_gra_almond_practice_sources             | ref_gra_yd_87_8                | Gra directs the almond-milk practice to the Shach and Pri Chadash discussion.                                                                                                        |
+| claim_yd_87_3_beer_hagolah_mishnah_source             | ref_beer_hagolah_yd_87_4       | Be'er HaGolah identifies the Mishnah as the source for the pure-animal scope clause.                                                                                                 |
+| claim_yd_87_3_beer_hagolah_rambam_rakiva_source       | ref_beer_hagolah_yd_87_5       | Be'er HaGolah cites the Rif, Rosh, Rambam, Tur, and other authorities following Rabbi Akiva for the impure, wild, and fowl boundary.                                                 |
+| claim_yd_87_3_beer_hagolah_rav_ashi_source            | ref_beer_hagolah_yd_87_6       | Be'er HaGolah cites Rav Ashi in Chullin 104a as the source for the fish and locust exclusion.                                                                                        |
+| claim_yd_87_3_kaf_impure_component_practical_boundary | ref_kaf_hachayim_yd_87_18_1    | Kaf HaChayim preserves the impure-component cooking and benefit permission while distinguishing eating concerns from the impure taste itself.                                        |
+| claim_yd_87_3_kaf_fish_milk_safety_caution            | ref_kaf_hachayim_yd_87_24_1    | Kaf HaChayim records that fish with milk is not a meat-with-milk prohibition, while later authorities treat actual milk with fish as a safety concern.                               |
+| claim_yd_87_3_kaf_fowl_almond_public_marker           | ref_kaf_hachayim_yd_87_28_1    | Kaf HaChayim limits the fowl almond-milk marker requirement to public or observer-facing settings and permits it at home.                                                            |
++-------------------------------------------------------+--------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------+-----------------------------------------------+
-| c0                                           | c1                                            |
-+----------------------------------------------+-----------------------------------------------+
-| rule_yd_87_3_scope_pure_domesticated         | claim_yd_87_3_scope_pure_domesticated         |
-| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_impure_component_cook_benefit   |
-| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_wild_fowl_cook_benefit          |
-| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_wild_fowl_eating_rabbinic       |
-| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_fish_locust_no_rabbinic         |
-| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_rema_poultry_almond_milk        |
-| rule_yd_87_3_rema_domesticated_almond_marker | claim_yd_87_3_rema_domesticated_almond_marker |
-+----------------------------------------------+-----------------------------------------------+
++----------------------------------------------+-------------------------------------------------------+
+| c0                                           | c1                                                    |
++----------------------------------------------+-------------------------------------------------------+
+| rule_yd_87_3_scope_pure_domesticated         | claim_yd_87_3_scope_pure_domesticated                 |
+| rule_yd_87_3_scope_pure_domesticated         | claim_yd_87_3_rambam_pure_impure_scope                |
+| rule_yd_87_3_scope_pure_domesticated         | claim_yd_87_3_chullin_mishnah_pure_impure_rakiva      |
+| rule_yd_87_3_scope_pure_domesticated         | claim_yd_87_3_beer_hagolah_mishnah_source             |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_impure_component_cook_benefit           |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_rambam_pure_impure_scope                |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_chullin_mishnah_pure_impure_rakiva      |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_taz_impure_component_no_bbc_status      |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_shach_impure_component_no_bbc_status    |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_beer_hagolah_rambam_rakiva_source       |
+| rule_yd_87_3_impure_component_cook_benefit   | claim_yd_87_3_kaf_impure_component_practical_boundary |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_wild_fowl_cook_benefit                  |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_rambam_wild_fowl_rabbinic               |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_chullin_mishnah_pure_impure_rakiva      |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_shach_wild_fowl_rabbinic_consensus      |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_gra_cooking_language_eating_boundary    |
+| rule_yd_87_3_wild_fowl_cook_benefit          | claim_yd_87_3_beer_hagolah_rambam_rakiva_source       |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_wild_fowl_eating_rabbinic               |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_rambam_wild_fowl_rabbinic               |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_chullin_torah_rabbinic_fish_locust      |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_chullin_mishnah_pure_impure_rakiva      |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_shach_wild_fowl_rabbinic_consensus      |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_gra_wild_fowl_source_chain              |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_gra_rabbinic_classification             |
+| rule_yd_87_3_wild_fowl_eating_rabbinic       | claim_yd_87_3_beer_hagolah_rambam_rakiva_source       |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_fish_locust_no_rabbinic                 |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_rambam_fish_locust_permitted            |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_chullin_all_meat_except_fish_locust     |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_chullin_torah_rabbinic_fish_locust      |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_taz_fish_milk_typo_no_danger            |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_shach_fish_milk_no_danger               |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_beer_hagolah_rav_ashi_source            |
+| rule_yd_87_3_fish_locust_no_rabbinic         | claim_yd_87_3_kaf_fish_milk_safety_caution            |
+| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_rema_poultry_almond_milk                |
+| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_taz_fowl_almond_marker_preferred        |
+| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_shach_almond_marker_even_fowl           |
+| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_gra_almond_practice_sources             |
+| rule_yd_87_3_rema_poultry_almond_milk        | claim_yd_87_3_kaf_fowl_almond_public_marker           |
+| rule_yd_87_3_rema_domesticated_almond_marker | claim_yd_87_3_rema_domesticated_almond_marker         |
+| rule_yd_87_3_rema_domesticated_almond_marker | claim_yd_87_3_taz_fowl_almond_marker_preferred        |
+| rule_yd_87_3_rema_domesticated_almond_marker | claim_yd_87_3_shach_almond_marker_even_fowl           |
+| rule_yd_87_3_rema_fowl_almond_public_marker  | claim_yd_87_3_taz_fowl_almond_marker_preferred        |
+| rule_yd_87_3_rema_fowl_almond_public_marker  | claim_yd_87_3_shach_almond_marker_even_fowl           |
+| rule_yd_87_3_rema_fowl_almond_public_marker  | claim_yd_87_3_kaf_fowl_almond_public_marker           |
++----------------------------------------------+-------------------------------------------------------+
 
 [stderr]
-{"total_ms":1264,"strata":[{"stratum":0,"rules":74,"recursive":false,"iterations":1,"duration_ms":1168,"ops":[{"op":"project","calls":19,"duration_ms":0},{"op":"scan","calls":111,"duration_ms":8},{"op":"join","calls":37,"duration_ms":0},{"op":"union","calls":74,"duration_ms":1154},{"op":"filter","calls":56,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":95,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":91},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":14}
-Symbols: 49 interned (2956 bytes)
+{"total_ms":5059,"strata":[{"stratum":0,"rules":264,"recursive":false,"iterations":1,"duration_ms":5004,"ops":[{"op":"scan","calls":303,"duration_ms":27},{"op":"project","calls":19,"duration_ms":0},{"op":"union","calls":264,"duration_ms":4968},{"op":"filter","calls":57,"duration_ms":1},{"op":"join","calls":39,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":55,"ops":[{"op":"diff","calls":4,"duration_ms":53},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":74}
+Symbols: 164 interned (12065 bytes)

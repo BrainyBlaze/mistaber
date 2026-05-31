@@ -1,18 +1,23 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_1/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+---------------------------------+------------------------+-------------------------------------------------------+
-| computed_0 | c0                              | computed_2             | computed_3                                            |
-+------------+---------------------------------+------------------------+-------------------------------------------------------+
-| rema       | case_uncertain_ordinary_kavush  | prohibited             | claim_yd_105_1_uncertain_kavush_forbidden             |
-| rema       | case_uncertain_meat_milk_kavush | permitted_due_to_doubt | claim_yd_105_1_meat_milk_uncertain_kavush_lenient     |
-| mechaber   | case_brine_vinegar_boiling_time | treated_as_cooked      | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
-| mechaber   | case_brine_vinegar_boiling_time | prohibited_entirely    | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
-| mechaber   | case_brine_vinegar_short_time   | peel_layer_required    | claim_yd_105_1_brine_vinegar_short_time_peel_only     |
-+------------+---------------------------------+------------------------+-------------------------------------------------------+
++------------------+----------------------------------+----------------------------------------+--------------------------------------------------------------------+
+| computed_0       | c0                               | computed_2                             | computed_3                                                         |
++------------------+----------------------------------+----------------------------------------+--------------------------------------------------------------------+
+| rema             | case_uncertain_ordinary_kavush   | prohibited                             | claim_yd_105_1_uncertain_kavush_forbidden                          |
+| rema             | case_uncertain_meat_milk_kavush  | permitted_due_to_doubt                 | claim_yd_105_1_meat_milk_uncertain_kavush_lenient                  |
+| rema             | case_meat_milk_later_cooking     | permitted_due_to_doubt                 | claim_yd_105_1_meat_milk_uncertain_kavush_lenient                  |
+| kaf_hachayim     | case_meat_milk_later_cooking     | meat_milk_doubt_strict_if_later_cooked | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1  |
+| mechaber         | case_brine_vinegar_boiling_time  | treated_as_cooked                      | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked              |
+| mechaber         | case_brine_vinegar_boiling_time  | prohibited_entirely                    | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked              |
+| mechaber         | case_brine_vinegar_short_time    | peel_layer_required                    | claim_yd_105_1_brine_vinegar_short_time_peel_only                  |
+| shakh            | case_ordinary_vinegar_short_time | ordinary_vinegar_requires_24h          | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2 |
+| shakh            | case_short_salty_brine           | peel_layer_required                    | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1   |
+| arukh_hashulchan | case_strong_vinegar_boiling_time | strong_vinegar_quick_threshold         | claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11                  |
++------------------+----------------------------------+----------------------------------------+--------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":6225,"strata":[{"stratum":0,"rules":93,"recursive":false,"iterations":1,"duration_ms":5928,"ops":[{"op":"filter","calls":37,"duration_ms":32},{"op":"scan","calls":119,"duration_ms":41},{"op":"union","calls":93,"duration_ms":5833},{"op":"project","calls":11,"duration_ms":5},{"op":"join","calls":26,"duration_ms":10}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":296,"ops":[{"op":"scan","calls":8,"duration_ms":3},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":288},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
-Symbols: 60 interned (4041 bytes)
+{"total_ms":24897,"strata":[{"stratum":0,"rules":141,"recursive":false,"iterations":1,"duration_ms":23636,"ops":[{"op":"union","calls":141,"duration_ms":22995},{"op":"join","calls":47,"duration_ms":55},{"op":"filter","calls":71,"duration_ms":305},{"op":"scan","calls":188,"duration_ms":221},{"op":"project","calls":24,"duration_ms":51}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":1260,"ops":[{"op":"diff","calls":2,"duration_ms":1201},{"op":"scan","calls":8,"duration_ms":34},{"op":"union","calls":4,"duration_ms":1},{"op":"join","calls":2,"duration_ms":1},{"op":"project","calls":4,"duration_ms":21}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":10}
+Symbols: 118 interned (7523 bytes)
