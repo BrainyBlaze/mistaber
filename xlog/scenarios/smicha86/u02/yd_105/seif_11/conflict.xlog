@@ -12,16 +12,6 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred expected_conflict(symbol, symbol, symbol).
-private pred actual_conflict(symbol, symbol, symbol).
-private pred missing_conflict(symbol, symbol, symbol).
-private pred unexpected_conflict(symbol, symbol, symbol).
-
-expected_normative(mechaber, case_position_custom_conflict, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah).
-expected_normative(rema, case_position_custom_conflict, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_normative(rema, case_position_custom_conflict, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_normative(rema, case_position_custom_conflict, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_conflict(claim_yd_105_11_upper_salted_issur_requires_kelipah, claim_yd_105_11_rema_no_position_distinction_salting, salting_position_distinction_custom).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,6 +23,17 @@ missing_expected(World, Item, Outcome, Claim) :-
 unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_position_custom_conflict, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah).
+expected_normative(rema, case_position_custom_conflict, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_position_custom_conflict, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_position_custom_conflict, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_conflict(claim_yd_105_11_upper_salted_issur_requires_kelipah, claim_yd_105_11_rema_no_position_distinction_salting, salting_position_distinction_custom).
 
 actual_conflict(ClaimA, ClaimB, Topic) :-
   conflict(ClaimA, ClaimB, Topic).

@@ -1,17 +1,22 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13.
 
-item(case_salt_in_meat_bowl_used_with_milk).
-legal_category(case_salt_in_meat_bowl_used_with_milk, salt_or_spice).
-legal_category(case_salt_in_meat_bowl_used_with_milk, dry_food).
-legal_category(case_salt_in_meat_bowl_used_with_milk, in_meat_bowl).
-legal_category(case_salt_in_meat_bowl_used_with_milk, used_with_milk).
+item(case_salt_in_clean_meat_bowl_used_with_milk).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, salt_or_spice).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, dry_food).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, sharp_food).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, in_meat_bowl).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, used_with_milk).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, clean_vessel).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, no_attached_issur).
+legal_category(case_salt_in_clean_meat_bowl_used_with_milk, vessel_contact).
 
+expected_normative(mechaber, case_salt_in_clean_meat_bowl_used_with_milk, permitted_with_milk, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
+expected_normative(source_chain, case_salt_in_clean_meat_bowl_used_with_milk, salting_does_not_extract_vessel_absorption, claim_yd_105_13_salting_does_not_extract_vessel_absorption).
+expected_normative(source_chain, case_salt_in_clean_meat_bowl_used_with_milk, sharp_spice_not_nat_bar_nat_basis, claim_yd_105_13_sharp_spice_not_nat_bar_nat).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_salt_in_meat_bowl_used_with_milk, permitted_with_milk, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

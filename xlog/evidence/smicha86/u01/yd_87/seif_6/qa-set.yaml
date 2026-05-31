@@ -1,63 +1,122 @@
 slice_id: smicha86_u01_s87_seif_6
-generated_at: '2026-05-25T16:34:18Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T13:29:31+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_6/positive.xlog
-    purpose: "Dead-animal milk and whey are treated like milk for Rema's food and initial-cooking prohibitions."
-    source_claims:
-      - claim_yd_87_6_dead_milk_whey_forbidden_like_milk
-    expected_outputs:
-      - "normative_outcome(rema, case_dead_milk_fell_into_meat_pot, prohibited, claim_yd_87_6_dead_milk_whey_forbidden_like_milk)"
-      - "normative_outcome(rema, case_whey_initial_cooking_with_meat, prohibited, claim_yd_87_6_dead_milk_whey_forbidden_like_milk)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_6/negative.xlog
-    purpose: "Male milk falling into meat food does not prohibit the food."
-    source_claims:
-      - claim_yd_87_6_male_milk_not_milk
-    expected_outputs:
-      - "normative_outcome(rema, case_male_milk_fell_into_meat_pot, permitted, claim_yd_87_6_male_milk_not_milk)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_6/boundary.xlog
-    purpose: "Nonstandard cooking processes and ingredient cases are exempt from meat-with-milk lashes."
-    source_claims:
-      - claim_yd_87_6_nonstandard_cooking_no_lashes
-      - claim_yd_87_6_nonstandard_ingredients_exempt
-    expected_outputs:
-      - "normative_outcome(mechaber, case_smoked_meat_milk_lashes, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes)"
-      - "normative_outcome(mechaber, case_hot_spring_meat_milk_lashes, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes)"
-      - "normative_outcome(mechaber, case_meat_with_whey_lashes, exempt, claim_yd_87_6_nonstandard_ingredients_exempt)"
-      - "normative_outcome(mechaber, case_blood_with_milk_eating_lashes, exempt, claim_yd_87_6_nonstandard_ingredients_exempt)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_6/conflict.xlog
-    purpose: "Rema stringencies and after-fact leniency are represented without an explicit conflict fact."
-    source_claims:
-      - claim_yd_87_6_gentile_pot_stoking_stringency
-      - claim_yd_87_6_mixed_dishwash_benefit_forbidden
-      - claim_yd_87_6_ash_oven_vessel_stringency
-      - claim_yd_87_6_after_fact_leniency
-    expected_outputs:
-      - "normative_outcome(rema, case_gentile_pot_stoking, prohibited, claim_yd_87_6_gentile_pot_stoking_stringency)"
-      - "normative_outcome(rema, case_mixed_dishwash_water_benefit, prohibited, claim_yd_87_6_mixed_dishwash_benefit_forbidden)"
-      - "normative_outcome(rema, case_head_washing_vessel_use, prohibited, claim_yd_87_6_ash_oven_vessel_stringency)"
-      - "normative_outcome(rema, case_winter_oven_pot_use, prohibited, claim_yd_87_6_ash_oven_vessel_stringency)"
-      - "normative_outcome(rema, case_stringency_after_fact, permitted, claim_yd_87_6_after_fact_leniency)"
-      - "normative_outcome(rema, case_stringency_lenient_initial, permitted, claim_yd_87_6_after_fact_leniency)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_6/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_6_nonstandard_cooking_no_lashes
-      - claim_yd_87_6_nonstandard_ingredients_exempt
-      - claim_yd_87_6_male_milk_not_milk
-      - claim_yd_87_6_dead_milk_whey_forbidden_like_milk
-      - claim_yd_87_6_gentile_pot_stoking_stringency
-      - claim_yd_87_6_mixed_dishwash_benefit_forbidden
-      - claim_yd_87_6_ash_oven_vessel_stringency
-      - claim_yd_87_6_after_fact_leniency
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_6, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_6/positive.xlog
+  purpose: Second-pass positive scenario for expanded seif 6 source-chain semantics.
+  source_claims:
+  - claim_yd_87_6_dead_milk_whey_forbidden_like_milk
+  - claim_yd_87_6_kaf_ben_pekuah_milk_stringency
+  - claim_yd_87_6_kaf_male_milk_scope
+  - claim_yd_87_6_shach_male_milk_scope
+  expected_outputs:
+  - 5 normative_outcome rows
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_6/negative.xlog
+  purpose: Second-pass negative scenario for expanded seif 6 source-chain semantics.
+  source_claims:
+  - claim_yd_87_6_male_milk_not_milk
+  - claim_yd_87_6_shach_dishwash_hot_only
+  - claim_yd_87_6_shach_metal_pot_leniency
+  expected_outputs:
+  - 4 normative_outcome rows
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_6/boundary.xlog
+  purpose: Second-pass boundary scenario for expanded seif 6 source-chain semantics.
+  source_claims:
+  - claim_yd_87_6_kaf_fowl_and_wild_included
+  - claim_yd_87_6_kaf_no_lashes_but_forbidden
+  - claim_yd_87_6_nonstandard_cooking_no_lashes
+  - claim_yd_87_6_nonstandard_ingredients_exempt
+  - claim_yd_87_6_rambam_fetus_and_bones_boundary
+  - claim_yd_87_6_shach_blood_no_meat_milk_lashes
+  - claim_yd_87_6_shach_no_lashes_but_forbidden
+  expected_outputs:
+  - 10 normative_outcome rows
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_6/conflict.xlog
+  purpose: Second-pass conflict scenario for expanded seif 6 source-chain semantics.
+  source_claims:
+  - claim_yd_87_6_after_fact_leniency
+  - claim_yd_87_6_ash_oven_vessel_stringency
+  - claim_yd_87_6_gentile_pot_stoking_stringency
+  - claim_yd_87_6_kaf_metal_and_modern_oven_leniency
+  - claim_yd_87_6_kaf_tripod_bread_stringency
+  - claim_yd_87_6_mixed_dishwash_benefit_forbidden
+  - claim_yd_87_6_shach_headwashing_not_benefit
+  expected_outputs:
+  - 8 normative_outcome rows
+  - 3 conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_6/provenance.xlog
+  purpose: All expanded source claims and support facts are queryable.
+  source_claims:
+  - claim_yd_87_6_nonstandard_cooking_no_lashes
+  - claim_yd_87_6_nonstandard_ingredients_exempt
+  - claim_yd_87_6_male_milk_not_milk
+  - claim_yd_87_6_dead_milk_whey_forbidden_like_milk
+  - claim_yd_87_6_gentile_pot_stoking_stringency
+  - claim_yd_87_6_mixed_dishwash_benefit_forbidden
+  - claim_yd_87_6_ash_oven_vessel_stringency
+  - claim_yd_87_6_after_fact_leniency
+  - claim_yd_87_6_shach_no_lashes_but_forbidden
+  - claim_yd_87_6_shach_dead_milk_definition
+  - claim_yd_87_6_shach_blood_no_meat_milk_lashes
+  - claim_yd_87_6_shach_male_milk_scope
+  - claim_yd_87_6_shach_whey_after_cheese_forbids
+  - claim_yd_87_6_shach_stoking_chumra
+  - claim_yd_87_6_shach_dishwash_hot_only
+  - claim_yd_87_6_shach_headwashing_not_benefit
+  - claim_yd_87_6_shach_metal_pot_leniency
+  - claim_yd_87_6_kaf_no_lashes_but_forbidden
+  - claim_yd_87_6_kaf_smoking_definition
+  - claim_yd_87_6_kaf_whey_definition
+  - claim_yd_87_6_kaf_dead_milk_definition
+  - claim_yd_87_6_kaf_male_milk_scope
+  - claim_yd_87_6_kaf_fowl_and_wild_included
+  - claim_yd_87_6_kaf_ben_pekuah_milk_stringency
+  - claim_yd_87_6_kaf_blood_rabbinic
+  - claim_yd_87_6_kaf_human_male_milk_not_milk
+  - claim_yd_87_6_kaf_whey_forbids_food
+  - claim_yd_87_6_kaf_roasting_dispute
+  - claim_yd_87_6_kaf_frying_dispute
+  - claim_yd_87_6_kaf_doubtful_candles_after_purchase
+  - claim_yd_87_6_kaf_forbidden_butter_benefit
+  - claim_yd_87_6_kaf_chanukah_lamp_benefit
+  - claim_yd_87_6_kaf_liver_fried_in_butter
+  - claim_yd_87_6_kaf_stoking_chumra
+  - claim_yd_87_6_kaf_dishwash_hot_only
+  - claim_yd_87_6_kaf_headwashing_not_benefit
+  - claim_yd_87_6_kaf_ash_common_leniency
+  - claim_yd_87_6_kaf_metal_and_modern_oven_leniency
+  - claim_yd_87_6_kaf_draw_water_utensil_caution
+  - claim_yd_87_6_kaf_tripod_bread_stringency
+  - claim_yd_87_6_gra_smoked_source_chain
+  - claim_yd_87_6_gra_hot_spring_source_chain
+  - claim_yd_87_6_gra_dead_milk_source_chain
+  - claim_yd_87_6_gra_blood_source_chain
+  - claim_yd_87_6_gra_male_milk_source_chain
+  - claim_yd_87_6_gra_dead_milk_rabbinic_source
+  - claim_yd_87_6_gra_whey_source_chain
+  - claim_yd_87_6_beer_hagolah_smoked_source
+  - claim_yd_87_6_beer_hagolah_hot_spring_source
+  - claim_yd_87_6_beer_hagolah_whey_source
+  - claim_yd_87_6_beer_hagolah_dead_milk_source
+  - claim_yd_87_6_beer_hagolah_male_milk_source
+  - claim_yd_87_6_beer_hagolah_blood_source
+  - claim_yd_87_6_pitchei_male_milk_scope
+  - claim_yd_87_6_pitchei_ben_pekuah_question
+  - claim_yd_87_6_pitchei_pot_cross_reference
+  - claim_yd_87_6_chullin_dead_and_fetus_inclusion
+  - claim_yd_87_6_chullin_blood_placenta_impure_exclusion
+  - claim_yd_87_6_chullin_male_slaughtered_impure_milk_exclusion
+  - claim_yd_87_6_chullin_whey_blood_bones_exemption
+  - claim_yd_87_6_rambam_nonstandard_exemptions
+  - claim_yd_87_6_rambam_fetus_and_bones_boundary
+  - claim_yd_87_6_semag_derivation_chain
+  expected_outputs:
+  - 63 source_claim rows
+  - 80 supports_claim rows

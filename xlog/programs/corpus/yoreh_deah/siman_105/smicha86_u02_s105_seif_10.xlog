@@ -26,25 +26,17 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_105_10, "Shulchan Arukh, Yoreh De'ah 105:10").
-
-source_claim(claim_yd_105_10_salting_rules_apply_when_issur_salted, ref_yd_105_10, "The salting transfer rules apply when the issur and heter are both salted, and even when the issur is salted while the heter is bland.").
-source_claim(claim_yd_105_10_heter_salted_issur_bland_requires_washing, ref_yd_105_10, "If the heter is salted and the issur is bland, only washing is required.").
-source_claim(claim_yd_105_10_rema_touching_stringency_loss_leniency, ref_yd_105_10, "Rema records that some forbid when the heter-salted and issur-bland items touch, but one may be lenient in a case of loss.").
-
-supports_claim(rule_yd_105_10_both_salted_transfer_applies, claim_yd_105_10_salting_rules_apply_when_issur_salted).
-supports_claim(rule_yd_105_10_issur_salted_heter_bland_transfer_applies, claim_yd_105_10_salting_rules_apply_when_issur_salted).
-supports_claim(rule_yd_105_10_heter_salted_issur_bland_washing, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
-supports_claim(rule_yd_105_10_rema_some_forbid_touching, claim_yd_105_10_rema_touching_stringency_loss_leniency).
-supports_claim(rule_yd_105_10_rema_loss_leniency, claim_yd_105_10_rema_touching_stringency_loss_leniency).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_105_10_salting_rules_apply_when_issur_salted).
 holds_in(mechaber, mechaber, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
+holds_in(mechaber, mechaber, claim_yd_105_10_issur_salted_emission_reaches_without_touch).
+holds_in(mechaber, mechaber, claim_yd_105_10_no_touch_no_washing_required).
 holds_in(rema, rema, claim_yd_105_10_rema_touching_stringency_loss_leniency).
 
 condition(claim_yd_105_10_salting_rules_apply_when_issur_salted, issur_salted).
@@ -54,6 +46,13 @@ condition(claim_yd_105_10_salting_rules_apply_when_issur_salted, contact_between
 condition(claim_yd_105_10_heter_salted_issur_bland_requires_washing, heter_salted).
 condition(claim_yd_105_10_heter_salted_issur_bland_requires_washing, issur_bland).
 condition(claim_yd_105_10_heter_salted_issur_bland_requires_washing, contact_between_issur_and_heter).
+condition(claim_yd_105_10_issur_salted_emission_reaches_without_touch, issur_salted).
+condition(claim_yd_105_10_issur_salted_emission_reaches_without_touch, heter_bland).
+condition(claim_yd_105_10_issur_salted_emission_reaches_without_touch, issur_exudate_reaches_heter).
+condition(claim_yd_105_10_issur_salted_emission_reaches_without_touch, no_direct_touch).
+condition(claim_yd_105_10_no_touch_no_washing_required, heter_salted).
+condition(claim_yd_105_10_no_touch_no_washing_required, issur_bland).
+condition(claim_yd_105_10_no_touch_no_washing_required, no_contact_between_issur_and_heter).
 condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, heter_salted).
 condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, issur_bland).
 condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, contact_between_issur_and_heter).
@@ -61,6 +60,7 @@ condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, no_significant
 condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, significant_loss).
 
 exception_to(claim_yd_105_10_heter_salted_issur_bland_requires_washing, claim_yd_105_10_salting_rules_apply_when_issur_salted).
+exception_to(claim_yd_105_10_no_touch_no_washing_required, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 exception_to(claim_yd_105_10_rema_touching_stringency_loss_leniency, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 conflict(claim_yd_105_10_heter_salted_issur_bland_requires_washing, claim_yd_105_10_rema_touching_stringency_loss_leniency, heter_salted_issur_bland_touching).
 
@@ -74,10 +74,20 @@ normative_outcome(mechaber, Case, salting_transfer_rules_apply, claim_yd_105_10_
   legal_category(Case, heter_bland),
   legal_category(Case, contact_between_issur_and_heter).
 
+normative_outcome(mechaber, Case, salting_transfer_rules_apply, claim_yd_105_10_issur_salted_emission_reaches_without_touch) :-
+  legal_category(Case, issur_salted),
+  legal_category(Case, heter_bland),
+  legal_category(Case, issur_exudate_reaches_heter).
+
 normative_outcome(mechaber, Case, washing_required_only, claim_yd_105_10_heter_salted_issur_bland_requires_washing) :-
   legal_category(Case, heter_salted),
   legal_category(Case, issur_bland),
   legal_category(Case, contact_between_issur_and_heter).
+
+normative_outcome(mechaber, Case, no_washing_required, claim_yd_105_10_no_touch_no_washing_required) :-
+  legal_category(Case, heter_salted),
+  legal_category(Case, issur_bland),
+  legal_category(Case, no_contact_between_issur_and_heter).
 
 normative_outcome(rema, Case, touching_contact_forbidden_by_some, claim_yd_105_10_rema_touching_stringency_loss_leniency) :-
   legal_category(Case, heter_salted),

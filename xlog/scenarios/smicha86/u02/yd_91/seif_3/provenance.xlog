@@ -1,4 +1,4 @@
-use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3_sources::{source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -11,9 +11,25 @@ private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
 expected_claim(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+expected_claim(claim_yd_91_3_talmud_washing_no_kelipah_origin).
+expected_claim(claim_yd_91_3_wet_contact_condition).
+expected_claim(claim_yd_91_3_bread_contact_requires_washing_or_scraping).
+expected_claim(claim_yd_91_3_soft_or_roast_absorption_stricter).
+expected_claim(claim_yd_91_3_raw_meat_blood_contact_requires_scraping).
+expected_claim(claim_yd_91_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1).
+expected_claim(claim_yd_91_3_chullin_107b_15_16).
+expected_claim(claim_yd_91_3_baer_hetev_on_shulchan_arukh_yoreh_deah_91_4).
+expected_claim(claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_15_1).
+expected_claim(claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1).
+expected_claim(claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1).
+expected_claim(claim_yd_91_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_3).
+expected_claim(claim_yd_91_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_4).
+expected_claim(claim_yd_91_3_peri_megadim_on_yoreh_deah_siftei_daat_91_4_1).
+expected_claim(claim_yd_91_3_kereti_on_shulchan_arukh_yoreh_deah_91_3).
+expected_claim(claim_yd_91_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_4_1).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_91_3, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -27,6 +43,23 @@ expected_support(rule_yd_91_3_avoid_meat_bread_contact, claim_yd_91_3_meat_touch
 expected_support(rule_yd_91_3_meat_touched_bread_forbidden_with_cheese, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
 expected_support(rule_yd_91_3_avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
 expected_support(rule_yd_91_3_cheese_touched_bread_forbidden_with_meat, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+expected_support(rule_yd_91_3_talmud_washing_no_kelipah_origin, claim_yd_91_3_talmud_washing_no_kelipah_origin).
+expected_support(rule_yd_91_3_wet_contact_condition, claim_yd_91_3_wet_contact_condition).
+expected_support(rule_yd_91_3_dry_contact_no_cross_pairing_restriction, claim_yd_91_3_wet_contact_condition).
+expected_support(rule_yd_91_3_bread_contact_requires_washing_or_scraping, claim_yd_91_3_bread_contact_requires_washing_or_scraping).
+expected_support(rule_yd_91_3_soft_bread_or_roast_absorption_stricter, claim_yd_91_3_soft_or_roast_absorption_stricter).
+expected_support(rule_yd_91_3_raw_meat_blood_contact_requires_scraping, claim_yd_91_3_raw_meat_blood_contact_requires_scraping).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_chullin_107b_15_16).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_baer_hetev_on_shulchan_arukh_yoreh_deah_91_4).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_15_1).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_3).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_4).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_peri_megadim_on_yoreh_deah_siftei_daat_91_4_1).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_kereti_on_shulchan_arukh_yoreh_deah_91_3).
+expected_support(rule_yd_91_3_source_chain_provenance, claim_yd_91_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_4_1).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -44,5 +77,5 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_91_3, Text).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
