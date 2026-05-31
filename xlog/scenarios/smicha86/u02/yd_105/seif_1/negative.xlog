@@ -2,6 +2,8 @@ use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.
 
 item(case_short_cold_soak).
 item(case_short_brine_soak).
+item(case_interrupted_soak).
+item(case_no_liquid_medium).
 legal_category(case_short_cold_soak, forbidden_food).
 legal_category(case_short_cold_soak, permitted_food).
 legal_category(case_short_cold_soak, cold_liquid).
@@ -10,6 +12,9 @@ legal_category(case_short_brine_soak, forbidden_food).
 legal_category(case_short_brine_soak, permitted_food).
 legal_category(case_short_brine_soak, brine_or_vinegar).
 legal_category(case_short_brine_soak, less_than_boiling_time).
+legal_category(case_interrupted_soak, cold_liquid).
+legal_category(case_interrupted_soak, interrupted_before_24h).
+legal_category(case_no_liquid_medium, no_solid_in_liquid_medium).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -20,6 +25,8 @@ private pred unexpected_entire_prohibition(symbol, symbol, symbol).
 expected_normative(mechaber, case_short_cold_soak, rinsing_sufficient, claim_yd_105_1_less_than_24h_rinsing_sufficient).
 expected_normative(mechaber, case_short_cold_soak, permitted_after_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient).
 expected_normative(mechaber, case_short_brine_soak, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+expected_normative(rabbi_akiva_eiger, case_interrupted_soak, no_kavush_without_continuous_same_liquid, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1).
+expected_normative(peri_megadim, case_no_liquid_medium, no_kavush_without_solid_in_liquid, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

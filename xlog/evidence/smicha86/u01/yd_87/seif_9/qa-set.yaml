@@ -1,62 +1,79 @@
 slice_id: smicha86_u01_s87_seif_9
-generated_at: '2026-05-25T17:18:05Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T15:52:16+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_9/positive.xlog
-    purpose: "Mechaber permits cooking meat with stomach milk because it is not considered milk, while the forbidding view prohibits."
-    source_claims:
-      - claim_yd_87_9_stomach_milk_not_milk_permitted
-      - claim_yd_87_9_forbidding_view
-    expected_outputs:
-      - "normative_outcome(mechaber, case_mechaber_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)"
-      - "normative_outcome(mechaber, case_stomach_milk_status, not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted)"
-      - "normative_outcome(yesh_osrim, case_mechaber_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_9/negative.xlog
-    purpose: "Rema custom-context stomach milk is prohibited and has no Rema-world permission."
-    source_claims:
-      - claim_yd_87_9_rema_custom_forbids
-      - claim_yd_87_9_stomach_milk_not_milk_permitted
-      - claim_yd_87_9_forbidding_view
-    expected_outputs:
-      - "normative_outcome(rema, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_rema_custom_forbids)"
-      - "normative_outcome(mechaber, case_rema_custom_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)"
-      - "normative_outcome(yesh_osrim, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_9/boundary.xlog
-    purpose: "The liquid part of stomach milk is included in the permission/dispute, while ordinary milk is not covered by this permissive rule."
-    source_claims:
-      - claim_yd_87_9_stomach_milk_not_milk_permitted
-      - claim_yd_87_9_forbidding_view
-      - claim_yd_87_9_rema_custom_forbids
-    expected_outputs:
-      - "normative_outcome(mechaber, case_clear_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)"
-      - "normative_outcome(yesh_osrim, case_clear_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view)"
-      - "normative_outcome(rema, case_clear_stomach_milk_with_meat, prohibited, claim_yd_87_9_rema_custom_forbids)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_9/conflict.xlog
-    purpose: "The Mechaber permission, forbidding view, and Rema custom are represented as an explicit authority conflict."
-    source_claims:
-      - claim_yd_87_9_stomach_milk_not_milk_permitted
-      - claim_yd_87_9_forbidding_view
-      - claim_yd_87_9_rema_custom_forbids
-    expected_outputs:
-      - "normative_outcome(mechaber, case_authority_conflict_stomach_milk, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)"
-      - "normative_outcome(yesh_osrim, case_authority_conflict_stomach_milk, prohibited, claim_yd_87_9_forbidding_view)"
-      - "normative_outcome(rema, case_authority_conflict_stomach_milk, prohibited, claim_yd_87_9_rema_custom_forbids)"
-      - "conflict(claim_yd_87_9_stomach_milk_not_milk_permitted, claim_yd_87_9_forbidding_view, stomach_milk_authority_dispute)"
-      - "conflict(claim_yd_87_9_stomach_milk_not_milk_permitted, claim_yd_87_9_rema_custom_forbids, custom_follows_forbidding_view)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_9/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_9_stomach_milk_not_milk_permitted
-      - claim_yd_87_9_forbidding_view
-      - claim_yd_87_9_rema_custom_forbids
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_9, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_9/positive.xlog
+  purpose: Mechaber/Rambam/Arukh permissive stomach-milk branch.
+  source_claims:
+  - claim_yd_87_9_stomach_milk_not_milk_permitted
+  - claim_yd_87_9_rambam_stomach_milk_filth_permitted
+  - claim_yd_87_9_arukh_halacha_like_rif_rambam
+  expected_outputs:
+  - normative_outcome(<world>, <case>, permitted/not_milk, <claim>)
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_9/negative.xlog
+  purpose: Clear stomach milk is prohibited in the forbidding/Rema/Shach/Kaf branches.
+  source_claims:
+  - claim_yd_87_9_forbidding_view
+  - claim_yd_87_9_rema_custom_forbids
+  - claim_yd_87_9_kaf_clear_forbidden_bedieved
+  expected_outputs:
+  - normative_outcome(<authority>, case_clear_stomach_milk_*, prohibited, <claim>)
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_9/boundary.xlog
+  purpose: Congealed, salted/soaked, after-fact, setting-agent, and Bavli upstream
+    boundaries.
+  source_claims:
+  - claim_yd_87_9_shach_congealed_initial_marit_ayin
+  - claim_yd_87_9_arukh_salted_soaked_boundary
+  - claim_yd_87_9_baer_hetev_cross_after_fact
+  - claim_yd_87_9_kaf_cross_after_fact
+  - claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden
+  expected_outputs:
+  - normative_outcome(<world>, <case>, <outcome>, <claim>)
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_9/conflict.xlog
+  purpose: Dispute and practical-boundary conflict facts are queryable.
+  source_claims:
+  - claim_yd_87_9_stomach_milk_not_milk_permitted
+  - claim_yd_87_9_forbidding_view
+  - claim_yd_87_9_rema_custom_forbids
+  - claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden
+  expected_outputs:
+  - conflict(<claim>, <claim>, <reason>)
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_9/provenance.xlog
+  purpose: Expanded source claims and rule-support facts are queryable.
+  source_claims:
+  - claim_yd_87_9_stomach_milk_not_milk_permitted
+  - claim_yd_87_9_forbidding_view
+  - claim_yd_87_9_rema_custom_forbids
+  - claim_yd_87_9_rambam_stomach_milk_filth_permitted
+  - claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden
+  - claim_yd_87_9_shach_stomach_milk_filth_not_food
+  - claim_yd_87_9_baer_hetev_filth_reason
+  - claim_yd_87_9_kaf_stomach_milk_filth_not_food
+  - claim_yd_87_9_peri_still_filth_even_if_sets
+  - claim_yd_87_9_taz_rt_clear_only_rashi_congealed
+  - claim_yd_87_9_taz_rema_follows_rt
+  - claim_yd_87_9_shach_clear_forbidden_custom
+  - claim_yd_87_9_shach_congealed_initial_marit_ayin
+  - claim_yd_87_9_shach_rashi_maharshal_congealed_by_law
+  - claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin
+  - claim_yd_87_9_baer_hetev_maharshal_congealed_by_law
+  - claim_yd_87_9_kaf_clear_forbidden_bedieved
+  - claim_yd_87_9_kaf_congealed_initial_stringency
+  - claim_yd_87_9_kaf_sephardi_stringency_boundary
+  - claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map
+  - claim_yd_87_9_peri_forbidding_view_rt_not_rashi
+  - claim_yd_87_9_kereti_clear_digested_dispute
+  - claim_yd_87_9_arukh_halacha_like_rif_rambam
+  - claim_yd_87_9_arukh_salted_soaked_boundary
+  - claim_yd_87_9_baer_hetev_cross_after_fact
+  - claim_yd_87_9_kaf_cross_after_fact
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)
