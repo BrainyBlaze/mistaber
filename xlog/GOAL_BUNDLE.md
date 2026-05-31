@@ -19,6 +19,8 @@ Mistaber becomes an XLOG-native legal reasoning system where:
 - the corpus is encoded as audited `.xlog` programs;
 - rules are executable and explainable;
 - source references come from Sefaria MCP;
+- commentary and upstream sources are fetched before human review and drive a
+  mandatory second-pass re-encoding for every seif;
 - ontology reuse is enforced automatically when confidence is high;
 - predicate drift is detected before it pollutes the core model;
 - humans validate semantic correctness before merge;
@@ -158,7 +160,9 @@ Acceptance:
 ```text
 candidate
   -> sourced
+  -> source_chain_expanded
   -> comprehended
+  -> commentary_comprehended
   -> grounded
   -> encoded
   -> machine_validated
@@ -172,6 +176,7 @@ Allowed non-terminal states:
 
 - `human_changes_requested`
 - `ontology_review_required`
+- `source_chain_expansion_required`
 - `source_blocked`
 - `machine_validation_failed`
 - `domain_escalation_required`
@@ -190,6 +195,8 @@ discussions on every cycle and on a scheduled cadence.
 A branch may merge only when:
 
 - source evidence exists;
+- commentary and upstream source expansion is complete;
+- second-pass re-encoding from the expanded source chain is complete;
 - ontology grounding is complete;
 - machine validation is green;
 - human verdict is approved;
@@ -206,4 +213,3 @@ Stop the current slice and continue elsewhere when:
 - the source requires domain escalation before a faithful encoding can be made.
 
 Do not stop the whole pipeline for pending human validation.
-

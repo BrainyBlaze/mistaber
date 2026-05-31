@@ -1,0 +1,475 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_9, "Shulchan Arukh, Yoreh De'ah 105:9").
+source_ref(linked_shulchan_arukh_yoreh_deah_91_5, "Shulchan Arukh, Yoreh De'ah 91:5").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_19, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:19").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_20, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:20").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_21, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:21").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_22, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:22").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_23, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:23").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_24, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:24").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_25, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:25").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_26, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:26").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_10, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:10").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_11, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:11").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_12, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:12").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_13, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:13").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_26_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:26:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_27_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:27:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_28_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:28:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_29_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:29:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_30_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:30:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_31_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:31:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_32_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:32:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_33_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:33:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_34_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:34:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_35_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:35:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_36_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:36:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_37_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:37:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_38_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:38:1").
+source_ref(linked_shulchan_arukh_yoreh_deah_64, "Shulchan Arukh, Yoreh De'ah 64").
+source_ref(linked_chullin_112a_5_6, "Chullin 112a:5-6").
+source_ref(linked_chullin_113a_1, "Chullin 113a:1").
+source_ref(linked_chullin_97b_4_6, "Chullin 97b:4-6").
+source_ref(linked_chullin_111b_5, "Chullin 111b:5").
+source_ref(linked_pesachim_76a_11_14, "Pesachim 76a:11-14").
+source_ref(linked_mishneh_torah_forbidden_foods_9_18, "Mishneh Torah, Forbidden Foods 9:18").
+source_ref(linked_chullin_96b_9, "Chullin 96b:9").
+source_ref(linked_mishneh_torah_forbidden_foods_15_32, "Mishneh Torah, Forbidden Foods 15:32").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_21, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:21").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_22, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:22").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_23, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:23").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_24, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:24").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_25, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:25").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_26, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:26").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_27, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:27").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_28, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:28").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_29, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:29").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_91_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:91:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_92_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:92:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_93_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:93:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_94_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:94:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_95_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:95:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_96_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:96:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_97_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:97:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_98_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:98:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_99_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:99:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_100_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:100:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_101_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:101:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_102_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:102:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_103_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:103:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_104_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:104:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_105_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:105:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_106_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:106:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_107_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:107:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_108_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:108:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:109:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_110_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:110:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_111_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:111:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_112_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:112:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_113_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:113:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_114_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:114:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_115_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:115:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_116_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:116:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_117_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:117:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_118_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:118:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_119_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:119:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_120_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:120:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_50, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:50").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_51, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:51").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_52, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:52").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_53, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:53").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_54, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:54").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_55, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:55").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_56, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:56").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_57, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:57").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_58, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:58").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_59, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:59").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_60, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:60").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_61, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:61").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_62, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:62").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_63, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:63").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_64, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:64").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_65, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:65").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_66, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:66").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_67, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:67").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_68, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:68").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_69, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:69").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_70, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:70").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_71, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:71").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_25, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:25").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_26, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:26").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_27, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:27").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_28, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:28").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_29, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:29").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_30, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:30").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_31, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:31").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_32, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:32").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_14, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:14").
+source_ref(linked_sefer_mitzvot_gadol_negative_commandments_139, "Sefer Mitzvot Gadol, Negative Commandments 139").
+source_ref(linked_chullin_97b_4, "Chullin 97b:4").
+source_ref(linked_sefer_mitzvot_gadol_negative_commandments_141, "Sefer Mitzvot Gadol, Negative Commandments 141").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_19_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:19:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_20_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:20:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_21_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:21:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_22_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:22:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_23_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:23:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_24_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:24:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_25_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:25:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_26_1_2, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:26:1-2").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_26_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:26:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_27_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:27:1-4").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_28_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:28:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_29_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:29:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_30_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:30:1-4").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_31_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:31:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_32_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:32:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_33_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:33:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_34_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:34:1-2").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_35_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:35:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_36_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:36:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_37_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:37:1-2").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_38_1_16, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:38:1-16").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_19, "Kereti on Shulchan Arukh, Yoreh De'ah 105:19").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_20, "Kereti on Shulchan Arukh, Yoreh De'ah 105:20").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_21, "Kereti on Shulchan Arukh, Yoreh De'ah 105:21").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_14, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:14").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_15, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:15").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_16, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:16").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_17, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:17").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_18, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:18").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_19, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:19").
+source_ref(linked_chullin_97b_3, "Chullin 97b:3").
+source_ref(linked_arukh_hashulchan_yoreh_deah_105_58, "Arukh HaShulchan, Yoreh De'ah 105:58").
+source_ref(linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_6, "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:6").
+source_ref(linked_shulchan_arukh_yoreh_deah_105_5, "Shulchan Arukh, Yoreh De'ah 105:5").
+
+source_claim(claim_yd_105_9_meliah_like_hot_kelipah, ref_yd_105_9, "Food salted to the point that it is not eaten because of its salt is treated as hot and expels enough to forbid a kelipah.").
+source_claim(claim_yd_105_9_actual_chelev_requires_sixty, ref_yd_105_9, "If the salted prohibition is actual chelev, the meat requires sixty against the chelev to nullify it.").
+source_claim(claim_yd_105_9_other_pieces_require_individual_sixty, ref_yd_105_9, "For other pieces salted together, each piece must independently have sixty against the chelev; pieces do not combine because chelev does not spread from piece to piece without gravy.").
+source_claim(claim_yd_105_9_touch_uncertainty_rules, ref_yd_105_9, "If it is unknown whether the chelev touched all pieces, all are forbidden; if it is known that only one piece was touched but not which, all are permitted by majority, even notable pieces.").
+source_claim(claim_yd_105_9_rema_all_meliah_sixty_custom, ref_yd_105_9, "Rema records the custom to measure all salting with sixty like cooking because we are not expert in fatty versus lean status; with total sixty against the attached piece all other pieces are permitted, but without sixty all are forbidden.").
+source_claim(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, ref_yd_105_9, "Rema limits the salting-sixty custom to prohibitions with fattiness relevance; for a prohibition with no fattiness such as chametz on Pesach, salting forbids only a kelipah.").
+source_claim(claim_yd_105_9_shulchan_arukh_yoreh_deah_91_5, linked_shulchan_arukh_yoreh_deah_91_5, "Shulchan Arukh, Yoreh De'ah 91:5 is selected as linked commentary or upstream source-chain evidence for YD 105:9; linked Shulchan Arukh cross-reference for YD 105:9 salting and fatty-transfer source chain.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_19, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_19, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:19 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_20, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_20, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:20 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_21, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_21, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:21 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_22, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_22, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:22 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_23, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_23, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:23 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_24, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_24, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:24 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_25, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_25, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:25 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_26, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_26, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:26 is selected as Taz commentary evidence for YD 105:9; major Taz commentary directly tagged on YD 105:9 salting-sixty and chelev-transfer rules.").
+source_claim(claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_10, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_10, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:10 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Yad Avraham commentary directly tagged on YD 105:9 salting and fatty-transfer boundaries.").
+source_claim(claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_11, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_11, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:11 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Yad Avraham commentary directly tagged on YD 105:9 salting and fatty-transfer boundaries.").
+source_claim(claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_12, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_12, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:12 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Yad Avraham commentary directly tagged on YD 105:9 salting and fatty-transfer boundaries.").
+source_claim(claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_13, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_13, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:13 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Yad Avraham commentary directly tagged on YD 105:9 salting and fatty-transfer boundaries.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_26_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_26_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:26:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_27_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_27_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:27:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_28_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_28_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:28:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_29_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_29_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:29:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_30_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_30_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:30:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_31_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_31_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:31:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_32_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_32_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:32:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_33_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_33_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:33:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_34_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_34_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:34:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_35_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_35_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:35:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_36_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_36_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:36:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_37_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_37_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:37:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_38_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_38_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:38:1 is selected as Shakh commentary evidence for YD 105:9; major Shakh commentary directly tagged on YD 105:9 salting, chelev, and sixty rules.").
+source_claim(claim_yd_105_9_shulchan_arukh_yoreh_deah_64, linked_shulchan_arukh_yoreh_deah_64, "Shulchan Arukh, Yoreh De'ah 64 is selected as linked commentary or upstream source-chain evidence for YD 105:9; linked Shulchan Arukh cross-reference for YD 105:9 salting and fatty-transfer source chain.").
+source_claim(claim_yd_105_9_chullin_112a_5_6, linked_chullin_112a_5_6, "Chullin 112a:5-6 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_chullin_113a_1, linked_chullin_113a_1, "Chullin 113a:1 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_chullin_97b_4_6, linked_chullin_97b_4_6, "Chullin 97b:4-6 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_chullin_111b_5, linked_chullin_111b_5, "Chullin 111b:5 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_pesachim_76a_11_14, linked_pesachim_76a_11_14, "Pesachim 76a:11-14 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_mishneh_torah_forbidden_foods_9_18, linked_mishneh_torah_forbidden_foods_9_18, "Mishneh Torah, Forbidden Foods 9:18 is selected as Rambam upstream source-chain evidence for YD 105:9; Rambam upstream source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_chullin_96b_9, linked_chullin_96b_9, "Chullin 96b:9 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_mishneh_torah_forbidden_foods_15_32, linked_mishneh_torah_forbidden_foods_15_32, "Mishneh Torah, Forbidden Foods 15:32 is selected as Rambam upstream source-chain evidence for YD 105:9; Rambam upstream source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_21, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_21, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:21 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_22, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_22, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:22 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_23, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_23, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:23 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_24, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_24, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:24 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_25, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_25, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:25 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_26, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_26, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:26 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_27, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_27, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:27 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_28, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_28, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:28 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_29, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_29, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:29 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Ba'er Hetev digest commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_91_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_91_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:91:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_92_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_92_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:92:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_93_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_93_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:93:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_94_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_94_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:94:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_95_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_95_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:95:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_96_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_96_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:96:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_97_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_97_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:97:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_98_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_98_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:98:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_99_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_99_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:99:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_100_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_100_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:100:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_101_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_101_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:101:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_102_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_102_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:102:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_103_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_103_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:103:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_104_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_104_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:104:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_105_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_105_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:105:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_106_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_106_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:106:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_107_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_107_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:107:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_108_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_108_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:108:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:109:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_110_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_110_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:110:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_111_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_111_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:111:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_112_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_112_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:112:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_113_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_113_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:113:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_114_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_114_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:114:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_115_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_115_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:115:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_116_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_116_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:116:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_117_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_117_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:117:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_118_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_118_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:118:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_119_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_119_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:119:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_120_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_120_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:120:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:9; Kaf HaChayim practical-commentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_50, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_50, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:50 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_51, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_51, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:51 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_52, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_52, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:52 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_53, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_53, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:53 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_54, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_54, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:54 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_55, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_55, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:55 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_56, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_56, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:56 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_57, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_57, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:57 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_58, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_58, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:58 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_59, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_59, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:59 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_60, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_60, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:60 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_61, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_61, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:61 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_62, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_62, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:62 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_63, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_63, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:63 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_64, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_64, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:64 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_65, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_65, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:65 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_66, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_66, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:66 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_67, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_67, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:67 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_68, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_68, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:68 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_69, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_69, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:69 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_70, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_70, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:70 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_71, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_71, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:71 is selected as Gra source-chain evidence for YD 105:9; Beur HaGra source-chain note directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_25, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_25, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:25 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_26, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_26, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:26 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_27, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_27, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:27 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_28, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_28, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:28 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_29, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_29, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:29 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_30, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_30, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:30 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_31, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_31, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:31 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_32, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_32, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:32 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Be'er HaGolah source marker directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_14, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_14, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:14 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Pitchei Teshuva commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_sefer_mitzvot_gadol_negative_commandments_139, linked_sefer_mitzvot_gadol_negative_commandments_139, "Sefer Mitzvot Gadol, Negative Commandments 139 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Semag upstream halakhic source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_chullin_97b_4, linked_chullin_97b_4, "Chullin 97b:4 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_sefer_mitzvot_gadol_negative_commandments_141, linked_sefer_mitzvot_gadol_negative_commandments_141, "Sefer Mitzvot Gadol, Negative Commandments 141 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Semag upstream halakhic source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_19_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_19_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:19:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_20_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_20_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:20:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_21_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_21_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:21:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_22_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_22_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:22:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_23_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_23_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:23:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_24_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_24_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:24:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_25_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_25_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:25:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_26_1_2, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_26_1_2, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:26:1-2 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_26_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_26_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:26:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_27_1_4, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_27_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:27:1-4 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_28_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_28_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:28:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_29_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_29_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:29:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_30_1_4, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_30_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:30:1-4 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_31_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_31_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:31:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_32_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_32_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:32:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_33_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_33_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:33:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_34_1_2, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_34_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:34:1-2 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_35_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_35_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:35:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_36_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_36_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:36:1 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_37_1_2, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_37_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:37:1-2 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_38_1_16, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_38_1_16, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:38:1-16 is selected as Pri Megadim supercommentary evidence for YD 105:9; Pri Megadim supercommentary evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_19, linked_kereti_on_shulchan_arukh_yoreh_deah_105_19, "Kereti on Shulchan Arukh, Yoreh De'ah 105:19 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Kereti commentary directly linked to YD 105:9 salting law.").
+source_claim(claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_20, linked_kereti_on_shulchan_arukh_yoreh_deah_105_20, "Kereti on Shulchan Arukh, Yoreh De'ah 105:20 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Kereti commentary directly linked to YD 105:9 salting law.").
+source_claim(claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_21, linked_kereti_on_shulchan_arukh_yoreh_deah_105_21, "Kereti on Shulchan Arukh, Yoreh De'ah 105:21 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Kereti commentary directly linked to YD 105:9 salting law.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_14, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_14, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:14 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_15, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_15, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:15 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_16, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_16, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:16 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_17, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_17, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:17 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_18, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_18, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:18 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_19, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_19, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:19 is selected as linked commentary or upstream source-chain evidence for YD 105:9; R. Akiva Eiger commentary directly tagged on YD 105:9.").
+source_claim(claim_yd_105_9_chullin_97b_3, linked_chullin_97b_3, "Chullin 97b:3 is selected as upstream Talmud source-chain evidence for YD 105:9; upstream Talmud source-chain evidence directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_arukh_hashulchan_yoreh_deah_105_58, linked_arukh_hashulchan_yoreh_deah_105_58, "Arukh HaShulchan, Yoreh De'ah 105:58 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Arukh HaShulchan later halakhic reference directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_6, linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_6, "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:6 is selected as linked commentary or upstream source-chain evidence for YD 105:9; Nekudot HaKesef commentary directly linked to YD 105:9.").
+source_claim(claim_yd_105_9_shulchan_arukh_yoreh_deah_105_5, linked_shulchan_arukh_yoreh_deah_105_5, "Shulchan Arukh, Yoreh De'ah 105:5 is selected as linked commentary or upstream source-chain evidence for YD 105:9; linked Shulchan Arukh cross-reference for YD 105:9 salting and fatty-transfer source chain.").
+
+supports_claim(rule_yd_105_9_meliah_like_hot, claim_yd_105_9_meliah_like_hot_kelipah).
+supports_claim(rule_yd_105_9_meliah_kelipah, claim_yd_105_9_meliah_like_hot_kelipah).
+supports_claim(rule_yd_105_9_actual_chelev_sixty, claim_yd_105_9_actual_chelev_requires_sixty).
+supports_claim(rule_yd_105_9_actual_chelev_without_sixty_forbidden, claim_yd_105_9_actual_chelev_requires_sixty).
+supports_claim(rule_yd_105_9_other_piece_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+supports_claim(rule_yd_105_9_no_combining_without_gravy, claim_yd_105_9_other_pieces_require_individual_sixty).
+supports_claim(rule_yd_105_9_unknown_if_all_touched_forbidden, claim_yd_105_9_touch_uncertainty_rules).
+supports_claim(rule_yd_105_9_known_one_touched_majority_permits, claim_yd_105_9_touch_uncertainty_rules).
+supports_claim(rule_yd_105_9_rema_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_total_sixty_permits_others, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_no_sixty_forbids_all, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_nonfat_kelipah, claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_shulchan_arukh_yoreh_deah_91_5).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_19).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_20).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_21).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_22).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_23).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_24).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_25).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_turei_zahav_on_shulchan_arukh_yoreh_deah_105_26).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_10).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_11).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_12).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_yad_avraham_on_shulchan_arukh_yoreh_deah_105_13).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_26_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_27_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_28_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_29_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_30_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_31_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_32_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_33_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_34_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_35_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_36_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_37_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_38_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_shulchan_arukh_yoreh_deah_64).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_112a_5_6).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_113a_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_97b_4_6).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_111b_5).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_pesachim_76a_11_14).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_mishneh_torah_forbidden_foods_9_18).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_96b_9).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_mishneh_torah_forbidden_foods_15_32).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_21).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_22).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_23).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_24).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_25).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_26).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_27).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_28).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_baer_hetev_on_shulchan_arukh_yoreh_deah_105_29).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_91_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_92_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_93_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_94_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_95_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_96_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_97_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_98_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_99_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_100_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_101_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_102_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_103_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_104_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_105_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_106_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_107_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_108_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_110_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_111_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_112_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_113_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_114_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_115_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_116_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_117_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_118_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_119_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_120_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_50).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_51).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_52).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_53).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_54).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_55).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_56).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_57).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_58).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_59).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_60).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_61).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_62).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_63).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_64).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_65).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_66).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_67).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_68).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_69).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_70).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beur_hagra_on_shulchan_arukh_yoreh_deah_105_71).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_25).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_26).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_27).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_28).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_29).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_30).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_31).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_32).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_14).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_sefer_mitzvot_gadol_negative_commandments_139).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_97b_4).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_sefer_mitzvot_gadol_negative_commandments_141).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_19_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_20_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_21_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_22_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_23_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_24_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_25_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_26_1_2).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_26_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_27_1_4).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_28_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_29_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_30_1_4).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_31_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_32_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_33_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_34_1_2).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_35_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_36_1).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_37_1_2).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_peri_megadim_on_yoreh_deah_siftei_daat_105_38_1_16).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_19).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_20).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_kereti_on_shulchan_arukh_yoreh_deah_105_21).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_14).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_15).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_16).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_17).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_18).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_19).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_chullin_97b_3).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_arukh_hashulchan_yoreh_deah_105_58).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_6).
+supports_claim(rule_yd_105_9_source_chain_provenance, claim_yd_105_9_shulchan_arukh_yoreh_deah_105_5).
