@@ -1,0 +1,60 @@
+slice_id: "<slice-id>"
+generated_at: "<iso8601>"
+source_links_artifact: "xlog/evidence/<slice-id>/sources/seif-links.json"
+
+selection_policy:
+  fetch_all_links: false
+  select_major_relevant_sources: true
+  mandatory_second_pass_reencoding: true
+  sefaria_mcp_required: true
+  direct_http_allowed: false
+
+major_source_families:
+  - rema
+  - shach_siftei_kohen
+  - taz_turei_zahav
+  - beur_hagra
+  - kaf_hachayim
+  - pri_megadim
+  - tur
+  - mishneh_torah_rambam
+  - talmud
+  - mishnah
+  - tanakh
+
+links:
+  - ref: "<sefaria-ref>"
+    family: "<family>"
+    link_type: "<commentary|quotation|related|targum|other>"
+    selected: false
+    selection_reason: ""
+    skip_reason: ""
+    fetched_text_artifact: null
+    created_or_updated_claims: []
+
+gate:
+  selected_major_sources_fetched: false
+  skipped_major_sources_have_reasons: false
+  source_claims_updated: false
+  semantic_decomposition_rerun: false
+  ontology_grounding_rerun: false
+  xlog_second_pass_reencoded: false
+  first_pass_rule_outcomes_recorded: false
+  scenarios_refreshed_for_commentary_semantics: false
+  review_body_updated: false
+  status: not_run
+
+second_pass_reencoding:
+  previous_program_artifact: null
+  refreshed_program_artifact: null
+  outcome_ledger_artifact: null
+  first_pass_claims:
+    - claim_id: "<claim-id>"
+      outcome: "<preserved|refined|split|rejected|escalated>"
+      commentary_refs: []
+      notes: ""
+  first_pass_rules:
+    - rule_id: "<rule-id>"
+      outcome: "<preserved|refined|split|rejected|escalated>"
+      commentary_refs: []
+      notes: ""

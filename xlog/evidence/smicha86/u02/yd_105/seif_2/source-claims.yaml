@@ -1,67 +1,591 @@
 slice_id: smicha86_u02_s105_seif_2
-generated_at: '2026-05-25T18:20:13Z'
+generated_at: '2026-05-31T18:17:18+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, first-utensil yad-soledet clause"
-    normalized_claim: "Heat of a first utensil at yad-soledet temperature cooks and forbids the whole mixture."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as treated-as-cooked and entirely-prohibited outcomes for a first utensil at yad-soledet heat."
-    rules:
-      - rule_yd_105_2_kli_rishon_cooks
-      - rule_yd_105_2_kli_rishon_forbids_all
-  - id: claim_yd_105_2_kli_sheni_does_not_cook
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, second-utensil non-cooking clause"
-    normalized_claim: "Heat of a second utensil does not cook."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a second-utensil does-not-cook outcome."
-    rules:
-      - rule_yd_105_2_kli_sheni_not_cooking
-  - id: claim_yd_105_2_kli_sheni_no_emit_absorb_view
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, first view on second-utensil emission and absorption"
-    normalized_claim: "Some authorities say a second utensil also does not emit or absorb flavor."
-    claim_role: dispute
-    certainty: direct
-    notes: "Encoded as the lenient side of the second-utensil absorption dispute."
-    rules:
-      - rule_yd_105_2_kli_sheni_no_emit_absorb
-  - id: claim_yd_105_2_kli_sheni_emit_absorb_peel_view
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, stricter view on second-utensil emission and absorption"
-    normalized_claim: "Some authorities say a second utensil nevertheless emits and absorbs, forbidding a peel thickness."
-    claim_role: dispute
-    certainty: direct
-    notes: "Encoded as the stricter side of the dispute and as the lchatchila peel-thickness concern."
-    rules:
-      - rule_yd_105_2_kli_sheni_emits_absorbs
-      - rule_yd_105_2_kli_sheni_peel_lchatchila
-  - id: claim_yd_105_2_lchatchila_caution_for_kli_sheni
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, lchatchila caution clause"
-    normalized_claim: "It is proper to be concerned for the stricter second-utensil view initially."
-    claim_role: lchatchila_guidance
-    certainty: direct
-    notes: "Encoded as a practical-ruling lchatchila-avoid outcome."
-    rules:
-      - rule_yd_105_2_lchatchila_caution
-  - id: claim_yd_105_2_bedieved_rinse_sufficient
-    source_ref: ref_yd_105_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
-    source_span: "Segment 2, bedieved permission clause"
-    normalized_claim: "Post facto, the second-utensil case is permitted without peeling, and mere rinsing is sufficient."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as the bedieved exception to the lchatchila peel concern."
-    rules:
-      - rule_yd_105_2_bedieved_without_peeling
-      - rule_yd_105_2_bedieved_rinsing
+- id: claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: Heat of a first utensil at yad-soledet temperature cooks and forbids
+    the whole mixture.
+  claim_role: rule
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_kli_rishon_cooks
+  - rule_yd_105_2_kli_rishon_forbids_all
+- id: claim_yd_105_2_kli_sheni_does_not_cook
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: Heat of a second utensil does not cook, even when the liquid remains
+    hot.
+  claim_role: boundary
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_kli_sheni_not_cooking
+- id: claim_yd_105_2_kli_sheni_no_emit_absorb_view
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: One recorded view says a second utensil also does not emit or
+    absorb flavor.
+  claim_role: dispute
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_kli_sheni_no_emit_absorb
+- id: claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: A stricter view says a second utensil emits and absorbs enough
+    to require a peel thickness.
+  claim_role: dispute
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_kli_sheni_emits_absorbs
+  - rule_yd_105_2_kli_sheni_peel_lchatchila
+- id: claim_yd_105_2_lchatchila_caution_for_kli_sheni
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: Initially, it is proper to be concerned for the stricter second-utensil
+    absorption view.
+  claim_role: lchatchila_guidance
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_lchatchila_caution
+- id: claim_yd_105_2_bedieved_rinse_sufficient
+  source_ref: ref_yd_105_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Shulchan Arukh seif text
+  normalized_claim: Post facto, the second-utensil case is permitted without peeling,
+    and rinsing is sufficient.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Rechecked against expanded commentary/upstream source chain.
+  rules:
+  - rule_yd_105_2_bedieved_without_peeling
+  - rule_yd_105_2_bedieved_rinsing
+- id: claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Fetched linked source text
+  normalized_claim: Taz records Maharshal's strict yad-soledet second-vessel view,
+    but allows reliance on leniency for major loss or an important item.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: taz_turei_zahav
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_bedieved_major_loss_rinse
+  - rule_yd_105_2_hot_solid_gush_first_utensil
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole
+- id: claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:5:1
+  source_span: Fetched linked source text
+  normalized_claim: 'Shakh distinguishes irui from a second utensil: irui can require
+    peel, while second-vessel cases are not whole-mixture prohibition; lchatchila
+    caution remains.'
+  claim_role: commentary_or_upstream_source
+  source_chain_family: shach_siftei_kohen
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_irui_from_first_peel_only
+  - rule_yd_105_2_lchatchila_caution
+  - rule_yd_105_2_shakh_no_whole_kli_sheni
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_shulchan_arukh_yoreh_deah_68_13
+  source_ref: linked_shulchan_arukh_yoreh_deah_68_13
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 68:13
+  source_span: Fetched linked source text
+  normalized_claim: YD 68:13 supports the practical leniency that chickens scalded
+    together in a second utensil are not prohibited by one trefah chicken.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_bedieved_major_loss_rinse
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: Fetched linked source text
+  normalized_claim: 'Ba''er Hetev summarizes the Taz/Shakh dispute: Shakh does not
+    prohibit the whole second-vessel case, while Taz is stricter absent major loss.'
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_shakh_no_whole_kli_sheni
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole
+- id: claim_yd_105_2_shabbat_40b_8
+  source_ref: linked_shabbat_40b_8
+  sefaria_ref: Shabbat 40b:8
+  source_span: Fetched linked source text
+  normalized_claim: Shabbat 40b is the Bavli source-chain anchor that a second utensil
+    does not cook.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: talmud
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_mishneh_torah_sabbath_22_5
+  source_ref: linked_mishneh_torah_sabbath_22_5
+  sefaria_ref: Mishneh Torah, Sabbath 22:5
+  source_span: Fetched linked source text
+  normalized_claim: Rambam treats the bath or first-vessel setting as heat that cooks
+    or heats strongly.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: mishneh_torah_rambam
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_rishon_cooks
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_mishneh_torah_sabbath_22_6
+  source_ref: linked_mishneh_torah_sabbath_22_6
+  sefaria_ref: Mishneh Torah, Sabbath 22:6
+  source_span: Fetched linked source text
+  normalized_claim: Rambam states that an off-fire pot remains a first-vessel concern
+    while hot, while food poured into a bowl is a second vessel that does not cook.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: mishneh_torah_rambam
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_rishon_off_fire_still_first
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_shulchan_arukh_orach_chayim_318_13
+  source_ref: linked_shulchan_arukh_orach_chayim_318_13
+  sefaria_ref: Shulchan Arukh, Orach Chayim 318:13
+  source_span: Fetched linked source text
+  normalized_claim: OC 318:13 contrasts first-vessel prohibition with second-vessel
+    permission for placing liquids into hot water.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_rishon_cooks
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:27:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records that even a first utensil below yad-soledet
+    heat generally does not prohibit, though rinsing is still required.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_first_vessel_below_yad_soledet_rinse
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:28:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records that a first utensil remains governed as
+    a first utensil after removal from the fire while yad soledet bo.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_rishon_off_fire_still_first
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:29:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim says a second utensil does not cook even at yad-soledet
+    heat and frames the stricter view as a peel-level lchatchila concern.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_kli_sheni_peel_lchatchila
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:30:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim gives the yad-soledet threshold and records practical
+    uncertainty in assessing it.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_yad_soledet_uncertainty_caution
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:31:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records that irui from a first utensil prohibits
+    only a peel thickness.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_irui_from_first_peel_only
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:32:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim distinguishes food and vessel cases for irui whose
+    stream has stopped.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_stopped_irui_peel_boundary
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:33:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records that if a peel was required but not removed
+    before cooking, the food can remain permitted bedieved.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_bedieved_peel_not_removed_permitted
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:34:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim states that repeated irui from a first utensil still
+    does not prohibit beyond peel thickness.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_repeated_irui_peel_only
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:35:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records a vessel-use boundary when there is sixty
+    against the peel-level absorption.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_vessel_sixty_against_peel
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:36:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim records a doubt whether pouring from a spoon is first-
+    or second-vessel irui and permits leniency for major loss.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_spoon_pour_major_loss_lenient
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:37:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim repeats the lchatchila caution even for an item normally
+    washed afterward.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_lchatchila_caution
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:38:1
+  source_span: Fetched linked source text
+  normalized_claim: Kaf HaChayim rules that without major loss one should be stringent,
+    while with major loss one may rely on rinse/no-peel leniency.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kaf_hachayim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_bedieved_major_loss_rinse
+  - rule_yd_105_2_no_loss_second_vessel_stringency
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Fetched linked source text
+  normalized_claim: Beur HaGra anchors the first-vessel heat clause in Shabbat sources.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: beur_hagra
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_rishon_cooks
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Fetched linked source text
+  normalized_claim: Beur HaGra anchors second-vessel non-cooking even when the second
+    vessel remains hot.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: beur_hagra
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Fetched linked source text
+  normalized_claim: Beur HaGra supplies sources for the view that a non-cooking second
+    utensil can nevertheless absorb.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: beur_hagra
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_emits_absorbs
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:15
+  source_span: Fetched linked source text
+  normalized_claim: Beur HaGra records the peel-thickness limit for the stricter absorption
+    view.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: beur_hagra
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_irui_from_first_peel_only
+  - rule_yd_105_2_kli_sheni_peel_lchatchila
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Fetched linked source text
+  normalized_claim: Be'er HaGolah marks Shabbat 40b as source-chain anchor for the
+    first/second-vessel heat distinction.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_not_cooking
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:5
+  source_span: Fetched linked source text
+  normalized_claim: Be'er HaGolah marks Tur/Rashba as source chain for the stricter
+    second-vessel absorption view.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_emits_absorbs
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: Fetched linked source text
+  normalized_claim: Be'er HaGolah marks Rashba and heat-of-slaughter analogies for
+    peel-level heat transfer.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: other
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_kli_sheni_peel_lchatchila
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: Fetched linked source text
+  normalized_claim: Pitchei Teshuva records the first-vessel below-yad-soledet dispute
+    and distinguishes still-on-fire cases from ordinary off-fire cases.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: pitchei_teshuva
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_first_vessel_below_yad_soledet_rinse
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Fetched linked source text
+  normalized_claim: Pitchei Teshuva warns that yad-soledet assessment is uncertain
+    and requires investigation or stringency.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: pitchei_teshuva
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_yad_soledet_uncertainty_caution
+- id: claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Fetched linked source text
+  normalized_claim: Pitchei Teshuva points to responsa on lchatchila caution and adjacent
+    hot-issur timing boundaries.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: pitchei_teshuva
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_lchatchila_caution
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:4:1-4
+  source_span: Fetched linked source text
+  normalized_claim: Pri Megadim analyzes Taz/Maharshal and hot-solid/gush cases, distinguishing
+    ordinary second-vessel transfer from already-hot solids.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: pri_megadim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_hot_solid_gush_first_utensil
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole
+- id: claim_yd_105_2_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:5:1
+  source_span: Fetched linked source text
+  normalized_claim: Pri Megadim on Shakh records irui and second-vessel limits, including
+    no peel for a second utensil below yad-soledet heat.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: pri_megadim
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_first_vessel_below_yad_soledet_rinse
+  - rule_yd_105_2_irui_from_first_peel_only
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_kereti_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Fetched linked source text
+  normalized_claim: Kereti repeats the lchatchila caution even for an item whose ordinary
+    practice is later rinsing.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: kereti
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_lchatchila_caution
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_peleti_on_shulchan_arukh_yoreh_deah_105_5
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_105_5
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 105:5
+  source_span: Fetched linked source text
+  normalized_claim: Peleti analyzes whether stopped irui has peel-level effect and
+    treats the boundary as limited rather than whole-mixture prohibition.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: peleti
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+  - rule_yd_105_2_stopped_irui_peel_boundary
+- id: claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: Fetched linked source text
+  normalized_claim: R. Akiva Eiger records that utensils used hot in a second utensil
+    require lchatchila kashering when repairable.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: rabbi_akiva_eiger
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_second_vessel_utensil_lchatchila_kashering
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Fetched linked source text
+  normalized_claim: R. Akiva Eiger records that a first utensil not at yad-soledet
+    heat and not on the fire does not prohibit.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: rabbi_akiva_eiger
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_first_vessel_below_yad_soledet_rinse
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Fetched linked source text
+  normalized_claim: R. Akiva Eiger 105:8 is an adjacent lower/upper heat-transfer
+    note retained as source-chain context; it adds no YD 105:2 public predicate.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: rabbi_akiva_eiger
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_source_chain_provenance
+- id: claim_yd_105_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2
+  source_ref: linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: Fetched linked source text
+  normalized_claim: Nekudot HaKesef rejects broad whole-item absorption in a second
+    utensil and argues that even irui is generally limited to peel.
+  claim_role: commentary_or_upstream_source
+  source_chain_family: nekudot_hakesef
+  certainty: commentary_or_upstream_source
+  second_pass_outcome: added
+  rules:
+  - rule_yd_105_2_irui_from_first_peel_only
+  - rule_yd_105_2_shakh_no_whole_kli_sheni
+  - rule_yd_105_2_source_chain_provenance
 open_questions: []
+summary:
+  first_pass_claims: 6
+  linked_source_claims: 38
+  total_claims: 44
+  domain_escalations: 0
