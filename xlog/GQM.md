@@ -33,6 +33,7 @@ Questions:
 - Q1.1: Was every source acquired through Sefaria MCP?
 - Q1.2: Are source references exact enough for human validation?
 - Q1.3: Are semantic claims linked to source evidence?
+- Q1.4: Were commentary and upstream linked sources expanded before review?
 
 Metrics:
 
@@ -41,6 +42,10 @@ Metrics:
   100 percent.
 - M1.3: number of source fetch logs missing MCP tool metadata. Target: 0.
 - M1.4: number of unresolved translation or version mismatches.
+- M1.5: slices missing `linked-source-selection.yaml` after first-pass encoding.
+  Target: 0 before human review.
+- M1.6: selected linked sources without fetched text or recorded blocker. Target:
+  0 before human review.
 
 ## G2: Ontology Grounding
 
@@ -72,6 +77,7 @@ Questions:
 - Q3.1: Does each rule map to an explicit semantic claim?
 - Q3.2: Are provenance facts attached to each encoded law?
 - Q3.3: Are module boundaries stable as the corpus grows?
+- Q3.4: Was the slice re-encoded after commentary expansion?
 
 Metrics:
 
@@ -79,6 +85,10 @@ Metrics:
 - M3.2: rule-to-provenance coverage. Target: 100 percent.
 - M3.3: number of rules with untyped or uncataloged predicates. Target: 0.
 - M3.4: module boundary violations. Target: 0.
+- M3.5: first-pass rules without second-pass outcomes. Target: 0 before human
+  review.
+- M3.6: commentary-introduced semantics without XLOG encoding or escalation.
+  Target: 0.
 
 ## G4: Mechanical Validation
 
