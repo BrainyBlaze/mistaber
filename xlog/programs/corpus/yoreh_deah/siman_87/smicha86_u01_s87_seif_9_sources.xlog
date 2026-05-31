@@ -1,0 +1,200 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+source_ref(ref_shulchan_arukh_yoreh_deah_87_9, "Shulchan Arukh, Yoreh De'ah 87:9").
+source_ref(ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:7").
+source_ref(ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_24_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:24:1").
+source_ref(ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:25:1").
+source_ref(ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_21, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:21").
+source_ref(ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:22").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_74_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:74:1").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:75:1").
+source_ref(ref_chullin_109b_9, "Chullin 109b:9").
+source_ref(ref_mishneh_torah_forbidden_foods_9_15, "Mishneh Torah, Forbidden Foods 9:15").
+source_ref(ref_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_7_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:7:1").
+source_ref(ref_peri_megadim_on_yoreh_deah_siftei_daat_87_24_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 87:24:1").
+source_ref(ref_peri_megadim_on_yoreh_deah_siftei_daat_87_25_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 87:25:1").
+source_ref(ref_kereti_on_shulchan_arukh_yoreh_deah_87_18, "Kereti on Shulchan Arukh, Yoreh De'ah 87:18").
+source_ref(ref_arukh_hashulchan_yoreh_deah_87_38, "Arukh HaShulchan, Yoreh De'ah 87:38").
+source_ref(ref_baer_hetev_on_shulchan_arukh_yoreh_deah_81_13, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 81:13").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_81_46_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 81:46:1").
+
+source_claim(claim_yd_87_9_stomach_milk_not_milk_permitted, ref_shulchan_arukh_yoreh_deah_87_9, "Milk found in the stomach is not considered milk, and meat may be cooked in it, even in its liquid part.").
+source_claim(claim_yd_87_9_forbidding_view, ref_shulchan_arukh_yoreh_deah_87_9, "Some authorities forbid cooking meat with milk found in the stomach.").
+source_claim(claim_yd_87_9_rema_custom_forbids, ref_shulchan_arukh_yoreh_deah_87_9, "Rema records that the custom follows the forbidding view for milk found in the stomach.").
+source_claim(claim_yd_87_9_rambam_stomach_milk_filth_permitted, ref_mishneh_torah_forbidden_foods_9_15, "Rambam permits a stomach cooked with its own milk because that liquid is not milk but waste changed in the intestines.").
+source_claim(claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden, ref_chullin_109b_9, "Chullin records a source formulation in which a stomach cooked in its milk is forbidden.").
+source_claim(claim_yd_87_9_shach_stomach_milk_filth_not_food, ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_24_1, "Shach explains the permissive view: stomach milk left the category of food and is treated as waste or filth.").
+source_claim(claim_yd_87_9_baer_hetev_filth_reason, ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_21, "Ba'er Hetev gives the same reason: stomach milk left food status and is considered filth.").
+source_claim(claim_yd_87_9_kaf_stomach_milk_filth_not_food, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_74_1, "Kaf HaChayim records Beit Yosef and Shach's reason that stomach milk is no longer food but filth.").
+source_claim(claim_yd_87_9_peri_still_filth_even_if_sets, ref_peri_megadim_on_yoreh_deah_siftei_daat_87_24_1, "Peri Megadim says that even though stomach milk can improve flavor or act as a setting agent, the permissive view treats it as mere filth rather than milk.").
+source_claim(claim_yd_87_9_taz_rt_clear_only_rashi_congealed, ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7, "Taz explains that the forbidding view is Rabbeinu Tam's prohibition of clear stomach milk, while Rashi forbids even congealed stomach milk.").
+source_claim(claim_yd_87_9_taz_rema_follows_rt, ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7, "Taz reads Rema as following Rabbeinu Tam rather than Rashi for the stomach-milk custom.").
+source_claim(claim_yd_87_9_shach_clear_forbidden_custom, ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1, "Shach says the forbidding view and Rema's custom refer to clear stomach milk, which is forbidden even after the fact according to that custom.").
+source_claim(claim_yd_87_9_shach_congealed_initial_marit_ayin, ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1, "Shach records that congealed stomach milk may be permitted by the Rema path, but initially one should avoid it because of appearance concerns.").
+source_claim(claim_yd_87_9_shach_rashi_maharshal_congealed_by_law, ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1, "Shach records Maharshal's Rashi-based view that even congealed stomach milk is considered milk by law.").
+source_claim(claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin, ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22, "Ba'er Hetev records Shach's distinction: clear stomach milk is forbidden even after the fact, while congealed stomach milk has an initial appearance concern.").
+source_claim(claim_yd_87_9_baer_hetev_maharshal_congealed_by_law, ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22, "Ba'er Hetev records Maharshal, Ran, and Issur VeHeter as treating even congealed stomach milk as milk by law.").
+source_claim(claim_yd_87_9_kaf_clear_forbidden_bedieved, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1, "Kaf HaChayim rules stringently that clear stomach milk is forbidden even after the fact in line with Rema and Shach.").
+source_claim(claim_yd_87_9_kaf_congealed_initial_stringency, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1, "Kaf HaChayim says congealed stomach milk should be treated stringently at the initial-use stage because many authorities forbid even congealed milk.").
+source_claim(claim_yd_87_9_kaf_sephardi_stringency_boundary, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1, "Kaf HaChayim records that even those who generally follow Shulchan Arukh should be stringent with clear stomach milk in this case, while not protesting communities that follow Shulchan Arukh where custom permits.").
+source_claim(claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map, ref_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_7_1, "Peri Megadim maps the positions: Mechaber follows Rif and Rambam to permit even clear stomach milk, Rabbeinu Tam forbids clear milk, and Rashi forbids even congealed milk.").
+source_claim(claim_yd_87_9_peri_forbidding_view_rt_not_rashi, ref_peri_megadim_on_yoreh_deah_siftei_daat_87_25_1, "Peri Megadim clarifies that the Shulchan Arukh's forbidding view is Rabbeinu Tam's clear-milk view, not Rashi's congealed-milk prohibition.").
+source_claim(claim_yd_87_9_kereti_clear_digested_dispute, ref_kereti_on_shulchan_arukh_yoreh_deah_87_18, "Kereti frames the dispute as whether clear stomach milk is considered digested: the permissive view says yes, while the forbidding view says no.").
+source_claim(claim_yd_87_9_arukh_halacha_like_rif_rambam, ref_arukh_hashulchan_yoreh_deah_87_38, "Arukh HaShulchan reads Shulchan Arukh as ruling like Rif and Rambam, permitting even clear stomach milk; the forbidding view is Rabbeinu Tam's clear-milk view.").
+source_claim(claim_yd_87_9_arukh_salted_soaked_boundary, ref_arukh_hashulchan_yoreh_deah_87_38, "Arukh HaShulchan separates the next boundary: stomach milk salted or soaked with the stomach is forbidden for setting cheese because it absorbed meat taste, even according to Rif and Rambam.").
+source_claim(claim_yd_87_9_baer_hetev_cross_after_fact, ref_baer_hetev_on_shulchan_arukh_yoreh_deah_81_13, "Ba'er Hetev cross-references that after the fact, or when mixed with other stomachs, one may use it even when the stomach milk is clear.").
+source_claim(claim_yd_87_9_kaf_cross_after_fact, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_81_46_1, "Kaf HaChayim cross-references that after the fact, or where mixed with other stomachs, the clear stomach-milk case is permitted for setting.").
+
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted).
+supports_claim(rule_yd_87_9_stomach_milk_cooking_permit, claim_yd_87_9_stomach_milk_not_milk_permitted).
+supports_claim(rule_yd_87_9_forbidding_view, claim_yd_87_9_forbidding_view).
+supports_claim(rule_yd_87_9_rema_custom_forbids, claim_yd_87_9_rema_custom_forbids).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_rambam_stomach_milk_filth_permitted).
+supports_claim(rule_yd_87_9_stomach_milk_cooking_permit, claim_yd_87_9_rambam_stomach_milk_filth_permitted).
+supports_claim(rule_yd_87_9_forbidding_view, claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_shach_stomach_milk_filth_not_food).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_baer_hetev_filth_reason).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_kaf_stomach_milk_filth_not_food).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_peri_still_filth_even_if_sets).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+supports_claim(rule_yd_87_9_rashi_congealed_by_law, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+supports_claim(rule_yd_87_9_rema_custom_forbids, claim_yd_87_9_taz_rema_follows_rt).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_shach_clear_forbidden_custom).
+supports_claim(rule_yd_87_9_rema_custom_forbids, claim_yd_87_9_shach_clear_forbidden_custom).
+supports_claim(rule_yd_87_9_congealed_initial_marit_ayin, claim_yd_87_9_shach_congealed_initial_marit_ayin).
+supports_claim(rule_yd_87_9_rashi_congealed_by_law, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin).
+supports_claim(rule_yd_87_9_congealed_initial_marit_ayin, claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin).
+supports_claim(rule_yd_87_9_rashi_congealed_by_law, claim_yd_87_9_baer_hetev_maharshal_congealed_by_law).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_kaf_clear_forbidden_bedieved).
+supports_claim(rule_yd_87_9_congealed_initial_marit_ayin, claim_yd_87_9_kaf_congealed_initial_stringency).
+supports_claim(rule_yd_87_9_sephardi_stringency_boundary, claim_yd_87_9_kaf_sephardi_stringency_boundary).
+supports_claim(rule_yd_87_9_stomach_milk_cooking_permit, claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map).
+supports_claim(rule_yd_87_9_rashi_congealed_by_law, claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_peri_forbidding_view_rt_not_rashi).
+supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_kereti_clear_digested_dispute).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_kereti_clear_digested_dispute).
+supports_claim(rule_yd_87_9_stomach_milk_cooking_permit, claim_yd_87_9_arukh_halacha_like_rif_rambam).
+supports_claim(rule_yd_87_9_clear_stomach_milk_forbidden, claim_yd_87_9_arukh_halacha_like_rif_rambam).
+supports_claim(rule_yd_87_9_salted_soaked_stomach_boundary, claim_yd_87_9_arukh_salted_soaked_boundary).
+supports_claim(rule_yd_87_9_after_fact_cross_siman_permission, claim_yd_87_9_baer_hetev_cross_after_fact).
+supports_claim(rule_yd_87_9_after_fact_cross_siman_permission, claim_yd_87_9_kaf_cross_after_fact).
+
+authority(arukh_hashulchan).
+authority(baer_hetev).
+authority(bavli).
+authority(kaf_hachayim).
+authority(kereti).
+authority(maharshal).
+authority(mechaber).
+authority(peri_megadim).
+authority(rabbeinu_tam).
+authority(rambam).
+authority(rashi).
+authority(rema).
+authority(rif).
+authority(shach).
+authority(taz).
+authority(yesh_osrim).
+world(arukh_hashulchan).
+world(baer_hetev).
+world(bavli).
+world(kaf_hachayim).
+world(kereti).
+world(maharshal).
+world(mechaber).
+world(peri_megadim).
+world(rabbeinu_tam).
+world(rambam).
+world(rashi).
+world(rema).
+world(rif).
+world(shach).
+world(taz).
+world(yesh_osrim).
+
+holds_in(mechaber, mechaber, claim_yd_87_9_stomach_milk_not_milk_permitted).
+holds_in(mechaber, mechaber, claim_yd_87_9_forbidding_view).
+holds_in(rema, rema, claim_yd_87_9_rema_custom_forbids).
+holds_in(rambam, rambam, claim_yd_87_9_rambam_stomach_milk_filth_permitted).
+holds_in(bavli, bavli, claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden).
+holds_in(shach, shach, claim_yd_87_9_shach_stomach_milk_filth_not_food).
+holds_in(baer_hetev, baer_hetev, claim_yd_87_9_baer_hetev_filth_reason).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_9_kaf_stomach_milk_filth_not_food).
+holds_in(peri_megadim, peri_megadim, claim_yd_87_9_peri_still_filth_even_if_sets).
+holds_in(taz, taz, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+holds_in(taz, taz, claim_yd_87_9_taz_rema_follows_rt).
+holds_in(rabbeinu_tam, rabbeinu_tam, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+holds_in(rashi, rashi, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+holds_in(shach, shach, claim_yd_87_9_shach_clear_forbidden_custom).
+holds_in(shach, shach, claim_yd_87_9_shach_congealed_initial_marit_ayin).
+holds_in(shach, shach, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law).
+holds_in(maharshal, maharshal, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law).
+holds_in(baer_hetev, baer_hetev, claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin).
+holds_in(baer_hetev, baer_hetev, claim_yd_87_9_baer_hetev_maharshal_congealed_by_law).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_9_kaf_clear_forbidden_bedieved).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_9_kaf_congealed_initial_stringency).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_9_kaf_sephardi_stringency_boundary).
+holds_in(peri_megadim, peri_megadim, claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map).
+holds_in(peri_megadim, peri_megadim, claim_yd_87_9_peri_forbidding_view_rt_not_rashi).
+holds_in(kereti, kereti, claim_yd_87_9_kereti_clear_digested_dispute).
+holds_in(arukh_hashulchan, arukh_hashulchan, claim_yd_87_9_arukh_halacha_like_rif_rambam).
+holds_in(arukh_hashulchan, arukh_hashulchan, claim_yd_87_9_arukh_salted_soaked_boundary).
+holds_in(baer_hetev, baer_hetev, claim_yd_87_9_baer_hetev_cross_after_fact).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_9_kaf_cross_after_fact).
+
+condition(claim_yd_87_9_stomach_milk_not_milk_permitted, stomach_milk).
+condition(claim_yd_87_9_stomach_milk_not_milk_permitted, clear_stomach_milk).
+condition(claim_yd_87_9_stomach_milk_not_milk_permitted, meat).
+condition(claim_yd_87_9_stomach_milk_not_milk_permitted, cooking_context).
+condition(claim_yd_87_9_forbidding_view, clear_stomach_milk).
+condition(claim_yd_87_9_forbidding_view, meat).
+condition(claim_yd_87_9_forbidding_view, cooking_context).
+condition(claim_yd_87_9_rema_custom_forbids, clear_stomach_milk).
+condition(claim_yd_87_9_rema_custom_forbids, custom_context).
+condition(claim_yd_87_9_taz_rt_clear_only_rashi_congealed, clear_stomach_milk).
+condition(claim_yd_87_9_taz_rt_clear_only_rashi_congealed, congealed_stomach_milk).
+condition(claim_yd_87_9_shach_congealed_initial_marit_ayin, congealed_stomach_milk).
+condition(claim_yd_87_9_shach_congealed_initial_marit_ayin, initial_use_context).
+condition(claim_yd_87_9_shach_congealed_initial_marit_ayin, marit_ayin_context).
+condition(claim_yd_87_9_kaf_congealed_initial_stringency, congealed_stomach_milk).
+condition(claim_yd_87_9_kaf_congealed_initial_stringency, initial_use_context).
+condition(claim_yd_87_9_arukh_salted_soaked_boundary, salted_or_soaked_in_stomach).
+condition(claim_yd_87_9_arukh_salted_soaked_boundary, meat_taste_absorbed).
+condition(claim_yd_87_9_arukh_salted_soaked_boundary, cheese_setting_context).
+condition(claim_yd_87_9_baer_hetev_cross_after_fact, after_fact_context).
+condition(claim_yd_87_9_baer_hetev_cross_after_fact, mixed_stomachs).
+condition(claim_yd_87_9_baer_hetev_cross_after_fact, clear_stomach_milk).
+condition(claim_yd_87_9_kaf_cross_after_fact, after_fact_context).
+condition(claim_yd_87_9_kaf_cross_after_fact, mixed_stomachs).
+condition(claim_yd_87_9_kaf_cross_after_fact, clear_stomach_milk).
+exception_to(claim_yd_87_9_forbidding_view, claim_yd_87_9_stomach_milk_not_milk_permitted).
+exception_to(claim_yd_87_9_rema_custom_forbids, claim_yd_87_9_stomach_milk_not_milk_permitted).
+exception_to(claim_yd_87_9_baer_hetev_cross_after_fact, claim_yd_87_9_kaf_clear_forbidden_bedieved).
+exception_to(claim_yd_87_9_kaf_cross_after_fact, claim_yd_87_9_kaf_clear_forbidden_bedieved).
