@@ -1,30 +1,46 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_10.
 
 item(case_initial_left_until_cool).
-item(case_salted_stomach_milk_rennet).
-item(case_one_day_stomach_milk_rennet).
+item(case_effectively_salted_setting).
+item(case_one_day_setting).
+item(case_liquid_rennet_less_than_sixty).
+item(case_cooked_setting_agent).
+item(case_upstream_stomach_skin).
 legal_category(case_initial_left_until_cool, stomach_milk).
 legal_category(case_initial_left_until_cool, in_stomach).
 legal_category(case_initial_left_until_cool, initial_context).
 legal_category(case_initial_left_until_cool, left_until_cool).
-legal_category(case_salted_stomach_milk_rennet, stomach_milk).
-legal_category(case_salted_stomach_milk_rennet, in_stomach).
-legal_category(case_salted_stomach_milk_rennet, salted_in_stomach).
-legal_category(case_salted_stomach_milk_rennet, cheese_setting_context).
-legal_category(case_one_day_stomach_milk_rennet, stomach_milk).
-legal_category(case_one_day_stomach_milk_rennet, in_stomach).
-legal_category(case_one_day_stomach_milk_rennet, stood_one_day_in_stomach).
-legal_category(case_one_day_stomach_milk_rennet, cheese_setting_context).
+legal_category(case_effectively_salted_setting, stomach_milk).
+legal_category(case_effectively_salted_setting, in_stomach).
+legal_category(case_effectively_salted_setting, effective_salting).
+legal_category(case_effectively_salted_setting, cheese_setting_context).
+legal_category(case_one_day_setting, stomach_milk).
+legal_category(case_one_day_setting, in_stomach).
+legal_category(case_one_day_setting, stood_one_day_in_stomach).
+legal_category(case_one_day_setting, cheese_setting_context).
+legal_category(case_liquid_rennet_less_than_sixty, liquid_stomach_milk).
+legal_category(case_liquid_rennet_less_than_sixty, forbidden_stomach_milk).
+legal_category(case_liquid_rennet_less_than_sixty, cheese_setting_context).
+legal_category(case_liquid_rennet_less_than_sixty, less_than_sixty_ratio).
+legal_category(case_cooked_setting_agent, cooked_meat_milk_setting_agent).
+legal_category(case_cooked_setting_agent, cheese_setting_context).
+legal_category(case_upstream_stomach_skin, stomach_skin).
+legal_category(case_upstream_stomach_skin, neveilah_context).
+legal_category(case_upstream_stomach_skin, forbidden_intestine_context).
+legal_category(case_upstream_stomach_skin, cheese_setting_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_permit(symbol, symbol, symbol).
 
-expected_normative(mechaber, case_initial_left_until_cool, prohibited, claim_yd_87_10_initial_cooling_precaution).
-expected_normative(mechaber, case_salted_stomach_milk_rennet, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet).
-expected_normative(mechaber, case_one_day_stomach_milk_rennet, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet).
+expected_normative(rema, case_initial_left_until_cool, prohibited, claim_yd_87_10_initial_cooling_precaution).
+expected_normative(mechaber, case_effectively_salted_setting, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet).
+expected_normative(mechaber, case_one_day_setting, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet).
+expected_normative(rema, case_liquid_rennet_less_than_sixty, prohibited, claim_yd_87_10_liquid_rennet_requires_sixty).
+expected_normative(kaf_hachayim, case_cooked_setting_agent, prohibited, claim_yd_87_10_cooked_setting_agent_forbidden_any_amount).
+expected_normative(bavli, case_upstream_stomach_skin, prohibited, claim_yd_87_10_upstream_stomach_skin_forbidden).
+expected_normative(rambam, case_upstream_stomach_skin, prohibited, claim_yd_87_10_upstream_stomach_skin_forbidden).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -37,11 +53,7 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_permit(World, Item, Claim) :-
-  actual_normative(World, Item, permitted, Claim).
-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_permit(World, Item, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
