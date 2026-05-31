@@ -1,0 +1,99 @@
+slice_id: smicha86_u01_s87_seif_1
+generated_at: '2026-05-31T09:40:00Z'
+iteration: second_pass_commentary_expanded
+expanded_source_inputs:
+  linked_source_selection: xlog/evidence/smicha86/u01/yd_87/seif_1/linked-source-selection.yaml
+  linked_source_dir: xlog/evidence/smicha86/u01/yd_87/seif_1/sources/linked
+
+first_pass_claims:
+  - claim_id: claim_yd_87_1_torah_cooking
+    outcome: preserved
+    commentary_refs:
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Kiddushin 57b:9
+      - Exodus 23:19
+      - Exodus 34:26
+      - Deuteronomy 14:21
+    notes: "Core cooking prohibition remains unchanged; linked sources strengthen provenance."
+  - claim_id: claim_yd_87_1_torah_eating
+    outcome: refined
+    commentary_refs:
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:1:1
+      - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:1
+    notes: "Eating prohibition remains, with added unusual-eating boundary evidence."
+  - claim_id: claim_yd_87_1_torah_benefit
+    outcome: preserved
+    commentary_refs:
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Kiddushin 57b:9
+    notes: "Torah benefit prohibition remains for cooked meat-milk mixtures."
+  - claim_id: claim_yd_87_1_cooked_condition
+    outcome: refined
+    commentary_refs:
+      - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:1:1
+      - Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:1
+    notes: "Second pass adds explicit pickling and salting boundary cases."
+  - claim_id: claim_yd_87_1_rabbinic_all_forms
+    outcome: refined
+    commentary_refs:
+      - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:1:1-4
+    notes: "Second pass adds non-Torah cooking as a rabbinic prohibition while preserving benefit permission separately."
+  - claim_id: claim_yd_87_1_rema_benefit_non_torah
+    outcome: split
+    commentary_refs:
+      - Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:1
+      - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:2:1
+    notes: "Rema/Taz/Shach benefit-permission rule is preserved, and Maharshal's stricter view is encoded as a separate authority world."
+
+first_pass_rules:
+  - rule_id: rule_yd_87_1_torah_cooking
+    outcome: preserved
+    commentary_refs:
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Kiddushin 57b:9
+    notes: "Existing outcome retained with expanded upstream support."
+  - rule_id: rule_yd_87_1_torah_eating
+    outcome: refined
+    commentary_refs:
+      - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:1:1
+      - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:1
+    notes: "Existing cooked-mixture eating rule retained; unusual eating is added as a separate rule."
+  - rule_id: rule_yd_87_1_torah_benefit
+    outcome: preserved
+    commentary_refs:
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Kiddushin 57b:9
+    notes: "Existing cooked-mixture benefit rule retained."
+  - rule_id: rule_yd_87_1_cooked_condition
+    outcome: refined
+    commentary_refs:
+      - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:1:1
+      - Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:1
+    notes: "Boundary cases for pickling and salting are now represented explicitly."
+  - rule_id: rule_yd_87_1_rabbinic_all_forms
+    outcome: refined
+    commentary_refs:
+      - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:1:1-4
+    notes: "Second pass adds a non-Torah cooking prohibition scenario."
+  - rule_id: rule_yd_87_1_rema_benefit_non_torah
+    outcome: split
+    commentary_refs:
+      - Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:1
+      - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:2:1
+    notes: "Rema benefit permission remains; Maharshal strictness is represented separately."
+
+new_second_pass_rules:
+  - rule_yd_87_1_pickling_torah_boundary
+  - rule_yd_87_1_salting_torah_boundary
+  - rule_yd_87_1_taz_standard_benefit_permission
+  - rule_yd_87_1_shach_rabbinic_benefit_permission
+  - rule_yd_87_1_maharshal_benefit_stringency
+  - rule_yd_87_1_unusual_eating_prohibited
+  - rule_yd_87_1_unusual_benefit_prohibited
+  - rule_yd_87_1_non_torah_cooking_rabbinic
+
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  status: pass
