@@ -9,9 +9,6 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_transfer(symbol, symbol, symbol).
-
-expected_normative(mechaber, case_heter_salted_issur_bland, washing_required_only, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -23,6 +20,10 @@ missing_expected(World, Item, Outcome, Claim) :-
 unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
+
+private pred unexpected_transfer(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_heter_salted_issur_bland, washing_required_only, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 
 unexpected_transfer(World, Item, Claim) :-
   actual_normative(World, Item, salting_transfer_rules_apply, Claim).
