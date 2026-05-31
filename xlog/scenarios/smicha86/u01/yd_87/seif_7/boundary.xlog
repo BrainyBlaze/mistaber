@@ -1,31 +1,34 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_7.
 
-item(case_tendons_cooked_with_milk).
-item(case_bones_cooked_with_milk).
-item(case_horn_bases_eaten_with_milk).
-item(case_soft_hoof_parts_eaten_with_milk).
-legal_category(case_tendons_cooked_with_milk, tendons).
-legal_category(case_tendons_cooked_with_milk, milk).
-legal_category(case_tendons_cooked_with_milk, cooking_context).
-legal_category(case_bones_cooked_with_milk, bones).
-legal_category(case_bones_cooked_with_milk, milk).
-legal_category(case_bones_cooked_with_milk, cooking_context).
-legal_category(case_horn_bases_eaten_with_milk, horn_bases).
-legal_category(case_horn_bases_eaten_with_milk, milk).
-legal_category(case_horn_bases_eaten_with_milk, eating_context).
-legal_category(case_soft_hoof_parts_eaten_with_milk, soft_hoof_parts).
-legal_category(case_soft_hoof_parts_eaten_with_milk, milk).
-legal_category(case_soft_hoof_parts_eaten_with_milk, eating_context).
+item(case_placenta_issur_with_milk).
+item(case_skin_whey_issur).
+item(case_hard_bones_issur).
+legal_category(case_placenta_issur_with_milk, placenta).
+legal_category(case_placenta_issur_with_milk, listed_nonmeat_body_part).
+legal_category(case_placenta_issur_with_milk, milk).
+legal_category(case_placenta_issur_with_milk, issur_context).
+legal_category(case_skin_whey_issur, skin).
+legal_category(case_skin_whey_issur, listed_nonmeat_body_part).
+legal_category(case_skin_whey_issur, whey).
+legal_category(case_skin_whey_issur, nonstandard_milk).
+legal_category(case_skin_whey_issur, issur_context).
+legal_category(case_hard_bones_issur, bones).
+legal_category(case_hard_bones_issur, hard_bones).
+legal_category(case_hard_bones_issur, milk).
+legal_category(case_hard_bones_issur, issur_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_liability(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_tendons_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt).
-expected_normative(mechaber, case_bones_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt).
-expected_normative(mechaber, case_horn_bases_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt).
-expected_normative(mechaber, case_soft_hoof_parts_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt).
+expected_normative(shach, case_placenta_issur_with_milk, prohibited, claim_yd_87_7_shach_exempt_but_forbidden).
+expected_normative(baer_hetev, case_placenta_issur_with_milk, prohibited, claim_yd_87_7_baer_hetev_exempt_but_forbidden).
+expected_normative(kaf_hachayim, case_placenta_issur_with_milk, prohibited, claim_yd_87_7_kaf_exempt_but_forbidden).
+expected_normative(peri_megadim, case_placenta_issur_with_milk, prohibited, claim_yd_87_7_peri_megadim_exempt_but_forbidden).
+expected_normative(kaf_hachayim, case_skin_whey_issur, prohibited, claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden).
+expected_normative(kaf_hachayim, case_hard_bones_issur, prohibited, claim_yd_87_7_kaf_hard_bones_rabbinic).
+expected_normative(peri_megadim, case_hard_bones_issur, prohibited, claim_yd_87_7_peri_megadim_hard_bones_rabbinic).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -34,10 +37,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_liability(World, Item, liable, Claim) :-
-  actual_normative(World, Item, liable, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_liability(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

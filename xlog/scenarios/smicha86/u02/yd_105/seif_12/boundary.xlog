@@ -1,20 +1,33 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.
 
+item(case_ben_yomo_clean_rinsed_mold).
+legal_category(case_ben_yomo_clean_rinsed_mold, cheese).
+legal_category(case_ben_yomo_clean_rinsed_mold, made_in_gentile_mold).
+legal_category(case_ben_yomo_clean_rinsed_mold, salted_in_mold).
+legal_category(case_ben_yomo_clean_rinsed_mold, ben_yomo_mold).
+legal_category(case_ben_yomo_clean_rinsed_mold, rinsed_after_salting).
+legal_category(case_ben_yomo_clean_rinsed_mold, no_visible_issur_residue).
+
 item(case_bedieved_nonperforated_forbidden_vessel).
 legal_category(case_bedieved_nonperforated_forbidden_vessel, heter_food).
 legal_category(case_bedieved_nonperforated_forbidden_vessel, salted_in_forbidden_vessel).
 legal_category(case_bedieved_nonperforated_forbidden_vessel, vessel_absorbed_issur).
 legal_category(case_bedieved_nonperforated_forbidden_vessel, nonperforated_vessel).
 legal_category(case_bedieved_nonperforated_forbidden_vessel, bedieved).
+legal_category(case_bedieved_nonperforated_forbidden_vessel, no_visible_issur_residue).
 
+expected_normative(mechaber, case_ben_yomo_clean_rinsed_mold, permitted, claim_yd_105_12_cheese_in_gentile_molds_permitted).
+expected_normative(mechaber, case_ben_yomo_clean_rinsed_mold, rinse_required, claim_yd_105_12_rinsing_required_no_kelipah).
+expected_normative(mechaber, case_ben_yomo_clean_rinsed_mold, no_kelipah_required, claim_yd_105_12_rinsing_required_no_kelipah).
+expected_normative(mechaber, case_ben_yomo_clean_rinsed_mold, permitted_even_ben_yomo, claim_yd_105_12_ben_yomo_clean_mold_boundary).
+expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, vessel_bland_for_emission, claim_yd_105_12_vessel_absorption_not_extracted_by_salting).
+expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, nonperforated_vessel_permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
-expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
-expected_normative(rema, case_bedieved_nonperforated_forbidden_vessel, nonperforated_vessel_permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
