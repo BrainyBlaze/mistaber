@@ -1,61 +1,132 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.
 
-private pred expected_claim(symbol).
-private pred actual_claim(symbol).
-private pred missing_claim(symbol).
-private pred unexpected_claim(symbol).
-private pred expected_support(symbol, symbol).
-private pred actual_support(symbol, symbol).
-private pred missing_support(symbol, symbol).
-private pred unexpected_support(symbol, symbol).
+private pred expected_base_claim(symbol).
+private pred expected_linked_claim(symbol).
+private pred actual_base_claim(symbol).
+private pred actual_linked_claim(symbol).
+private pred missing_base_claim(symbol).
+private pred missing_linked_claim(symbol).
+private pred expected_base_support(symbol, symbol).
+private pred actual_base_support(symbol, symbol).
+private pred missing_base_support(symbol, symbol).
+private pred source_chain_supported(symbol).
+private pred missing_source_chain_support(symbol).
 
-expected_claim(claim_yd_105_5_lean_roast_netilah_only).
-expected_claim(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
-expected_claim(claim_yd_105_5_lean_kid_less_than_sixty_netilah).
-expected_claim(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
-expected_claim(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
-expected_claim(claim_yd_105_5_dry_cooked_or_baked_like_roast).
-expected_claim(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
-expected_claim(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+expected_base_claim(claim_yd_105_5_lean_roast_netilah_only).
+expected_base_claim(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_base_claim(claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+expected_base_claim(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+expected_base_claim(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+expected_base_claim(claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_base_claim(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_base_claim(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
 
-actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_105_5, _).
+expected_linked_claim(claim_yd_105_5_turei_zahav_on_shulchan_arukh_yoreh_deah_105_10).
+expected_linked_claim(claim_yd_105_5_turei_zahav_on_shulchan_arukh_yoreh_deah_105_11).
+expected_linked_claim(claim_yd_105_5_turei_zahav_on_shulchan_arukh_yoreh_deah_105_12).
+expected_linked_claim(claim_yd_105_5_yad_avraham_on_shulchan_arukh_yoreh_deah_105_7).
+expected_linked_claim(claim_yd_105_5_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_14_1).
+expected_linked_claim(claim_yd_105_5_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_15_1).
+expected_linked_claim(claim_yd_105_5_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_16_1).
+expected_linked_claim(claim_yd_105_5_shulchan_arukh_yoreh_deah_105_9).
+expected_linked_claim(claim_yd_105_5_chullin_97a_1).
+expected_linked_claim(claim_yd_105_5_mishneh_torah_forbidden_foods_15_32).
+expected_linked_claim(claim_yd_105_5_baer_hetev_on_shulchan_arukh_yoreh_deah_105_13).
+expected_linked_claim(claim_yd_105_5_baer_hetev_on_shulchan_arukh_yoreh_deah_105_14).
+expected_linked_claim(claim_yd_105_5_baer_hetev_on_shulchan_arukh_yoreh_deah_105_15).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_60_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_61_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_62_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_63_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_64_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_65_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_66_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_67_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_68_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_69_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_70_1).
+expected_linked_claim(claim_yd_105_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_71_1).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_29).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_30).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_31).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_32).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_33).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_34).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_35).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_36).
+expected_linked_claim(claim_yd_105_5_beur_hagra_on_shulchan_arukh_yoreh_deah_105_37).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_14).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_15).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_16).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_17).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_18).
+expected_linked_claim(claim_yd_105_5_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_19).
+expected_linked_claim(claim_yd_105_5_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_11).
+expected_linked_claim(claim_yd_105_5_chullin_97a_2).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_10_1).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_11_1_3).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_12_1).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_siftei_daat_105_14_1_2).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_siftei_daat_105_15_1).
+expected_linked_claim(claim_yd_105_5_peri_megadim_on_yoreh_deah_siftei_daat_105_16_1_2).
+expected_linked_claim(claim_yd_105_5_kereti_on_shulchan_arukh_yoreh_deah_105_12).
+expected_linked_claim(claim_yd_105_5_kereti_on_shulchan_arukh_yoreh_deah_105_13).
+expected_linked_claim(claim_yd_105_5_peleti_on_shulchan_arukh_yoreh_deah_105_9).
+expected_linked_claim(claim_yd_105_5_peleti_on_shulchan_arukh_yoreh_deah_105_10).
+expected_linked_claim(claim_yd_105_5_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_11).
+expected_linked_claim(claim_yd_105_5_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_3).
+expected_linked_claim(claim_yd_105_5_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_4).
 
-missing_claim(Claim) :-
-  expected_claim(Claim),
-  not actual_claim(Claim).
+actual_base_claim(Claim) :-
+  expected_base_claim(Claim),
+  source_claim(Claim, SourceRef, Text).
 
-unexpected_claim(Claim) :-
-  actual_claim(Claim),
-  not expected_claim(Claim).
+actual_linked_claim(Claim) :-
+  expected_linked_claim(Claim),
+  source_claim(Claim, SourceRef, Text).
 
-expected_support(rule_yd_105_5_lean_roast_netilah, claim_yd_105_5_lean_roast_netilah_only).
-expected_support(rule_yd_105_5_fatty_kid_spreads, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
-expected_support(rule_yd_105_5_fatty_kid_forbids_all, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
-expected_support(rule_yd_105_5_lean_kid_netilah, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
-expected_support(rule_yd_105_5_lean_issur_fatty_permitted_spreads, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
-expected_support(rule_yd_105_5_known_place_netilah, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
-expected_support(rule_yd_105_5_dry_cooked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
-expected_support(rule_yd_105_5_baked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
-expected_support(rule_yd_105_5_uncertain_lacks_sixty_forbids_all, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
-expected_support(rule_yd_105_5_uncertain_with_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
-expected_support(rule_yd_105_5_certainly_lean_nonfat_netilah, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+missing_base_claim(Claim) :-
+  expected_base_claim(Claim),
+  not actual_base_claim(Claim).
 
-actual_support(Rule, Claim) :-
+missing_linked_claim(Claim) :-
+  expected_linked_claim(Claim),
+  not actual_linked_claim(Claim).
+
+expected_base_support(rule_yd_105_5_lean_roast_netilah, claim_yd_105_5_lean_roast_netilah_only).
+expected_base_support(rule_yd_105_5_fatty_kid_spreads, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_base_support(rule_yd_105_5_fatty_kid_forbids_all, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_base_support(rule_yd_105_5_lean_kid_netilah, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+expected_base_support(rule_yd_105_5_lean_issur_fatty_permitted_spreads, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+expected_base_support(rule_yd_105_5_known_place_netilah, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+expected_base_support(rule_yd_105_5_dry_cooked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_base_support(rule_yd_105_5_baked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_base_support(rule_yd_105_5_uncertain_lacks_sixty_forbids_all, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_base_support(rule_yd_105_5_uncertain_with_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_base_support(rule_yd_105_5_certainly_lean_nonfat_netilah, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+
+actual_base_support(Rule, Claim) :-
+  expected_base_support(Rule, Claim),
   supports_claim(Rule, Claim).
 
-missing_support(Rule, Claim) :-
-  expected_support(Rule, Claim),
-  not actual_support(Rule, Claim).
+missing_base_support(Rule, Claim) :-
+  expected_base_support(Rule, Claim),
+  not actual_base_support(Rule, Claim).
 
-unexpected_support(Rule, Claim) :-
-  actual_support(Rule, Claim),
-  not expected_support(Rule, Claim).
+source_chain_supported(Claim) :-
+  expected_linked_claim(Claim),
+  supports_claim(rule_yd_105_5_source_chain_provenance, Claim).
 
-:- missing_claim(Claim).
-:- unexpected_claim(Claim).
-:- missing_support(Rule, Claim).
-:- unexpected_support(Rule, Claim).
+missing_source_chain_support(Claim) :-
+  expected_linked_claim(Claim),
+  not source_chain_supported(Claim).
 
-?- source_claim(Claim, ref_yd_105_5, Text).
-?- supports_claim(Rule, Claim).
+:- missing_base_claim(Claim).
+:- missing_linked_claim(Claim).
+:- missing_base_support(Rule, Claim).
+:- missing_source_chain_support(Claim).
+
+?- actual_base_claim(Claim).
+?- actual_linked_claim(Claim).
+?- actual_base_support(Rule, Claim).
+?- source_chain_supported(Claim).

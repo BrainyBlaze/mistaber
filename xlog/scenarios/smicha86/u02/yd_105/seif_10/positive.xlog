@@ -1,16 +1,19 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.
 
-item(case_issur_salted_heter_bland).
-legal_category(case_issur_salted_heter_bland, issur_salted).
-legal_category(case_issur_salted_heter_bland, heter_bland).
-legal_category(case_issur_salted_heter_bland, contact_between_issur_and_heter).
+item(case_issur_salted_heter_bland_contact).
+item(case_issur_salted_emission_without_touch).
+legal_category(case_issur_salted_heter_bland_contact, issur_salted).
+legal_category(case_issur_salted_heter_bland_contact, heter_bland).
+legal_category(case_issur_salted_heter_bland_contact, contact_between_issur_and_heter).
+legal_category(case_issur_salted_emission_without_touch, issur_salted).
+legal_category(case_issur_salted_emission_without_touch, heter_bland).
+legal_category(case_issur_salted_emission_without_touch, issur_exudate_reaches_heter).
+legal_category(case_issur_salted_emission_without_touch, no_direct_touch).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_issur_salted_heter_bland, salting_transfer_rules_apply, claim_yd_105_10_salting_rules_apply_when_issur_salted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -22,6 +25,9 @@ missing_expected(World, Item, Outcome, Claim) :-
 unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
+
+expected_normative(mechaber, case_issur_salted_heter_bland_contact, salting_transfer_rules_apply, claim_yd_105_10_salting_rules_apply_when_issur_salted).
+expected_normative(mechaber, case_issur_salted_emission_without_touch, salting_transfer_rules_apply, claim_yd_105_10_issur_salted_emission_reaches_without_touch).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).

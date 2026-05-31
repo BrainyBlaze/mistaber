@@ -1,13 +1,19 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_10.
 
 item(case_after_fact_not_salted_less_than_day).
+item(case_liquid_rennet_sixty).
 item(case_solid_rennet_less_than_sixty).
 item(case_dried_stomach_skin_filled_with_milk).
+item(case_upstream_stomach_contents).
 legal_category(case_after_fact_not_salted_less_than_day, stomach_milk).
 legal_category(case_after_fact_not_salted_less_than_day, in_stomach).
 legal_category(case_after_fact_not_salted_less_than_day, after_fact_context).
 legal_category(case_after_fact_not_salted_less_than_day, not_salted_in_stomach).
 legal_category(case_after_fact_not_salted_less_than_day, less_than_one_day_in_stomach).
+legal_category(case_liquid_rennet_sixty, liquid_stomach_milk).
+legal_category(case_liquid_rennet_sixty, forbidden_stomach_milk).
+legal_category(case_liquid_rennet_sixty, cheese_setting_context).
+legal_category(case_liquid_rennet_sixty, sixty_ratio).
 legal_category(case_solid_rennet_less_than_sixty, solid_stomach_milk).
 legal_category(case_solid_rennet_less_than_sixty, forbidden_stomach_milk).
 legal_category(case_solid_rennet_less_than_sixty, cheese_setting_context).
@@ -16,15 +22,21 @@ legal_category(case_dried_stomach_skin_filled_with_milk, dried_stomach_skin).
 legal_category(case_dried_stomach_skin_filled_with_milk, dried_like_wood).
 legal_category(case_dried_stomach_skin_filled_with_milk, filled_with_milk).
 legal_category(case_dried_stomach_skin_filled_with_milk, no_meat_moisture).
+legal_category(case_upstream_stomach_contents, stomach_contents).
+legal_category(case_upstream_stomach_contents, waste_status).
+legal_category(case_upstream_stomach_contents, cheese_setting_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_after_fact_not_salted_less_than_day, permitted, claim_yd_87_10_after_fact_no_concern_before_salt_or_day).
+expected_normative(rema, case_after_fact_not_salted_less_than_day, permitted, claim_yd_87_10_after_fact_no_concern_before_salt_or_day).
+expected_normative(rema, case_liquid_rennet_sixty, permitted, claim_yd_87_10_liquid_rennet_requires_sixty).
 expected_normative(rema, case_solid_rennet_less_than_sixty, permitted, claim_yd_87_10_solid_rennet_no_sixty_needed).
 expected_normative(rema, case_dried_stomach_skin_filled_with_milk, permitted, claim_yd_87_10_dried_stomach_skin_permitted).
+expected_normative(bavli, case_upstream_stomach_contents, permitted, claim_yd_87_10_upstream_stomach_contents_permitted).
+expected_normative(rambam, case_upstream_stomach_contents, permitted, claim_yd_87_10_upstream_stomach_contents_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

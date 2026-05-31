@@ -1,4 +1,4 @@
-use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10_sources::{source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -12,9 +12,23 @@ private pred unexpected_support(symbol, symbol).
 expected_claim(claim_yd_105_10_salting_rules_apply_when_issur_salted).
 expected_claim(claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 expected_claim(claim_yd_105_10_rema_touching_stringency_loss_leniency).
+expected_claim(claim_yd_105_10_issur_salted_emission_reaches_without_touch).
+expected_claim(claim_yd_105_10_no_touch_no_washing_required).
+expected_claim(claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14).
+expected_claim(claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15).
+expected_claim(claim_yd_105_10_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1).
+expected_claim(claim_yd_105_10_shulchan_arukh_yoreh_deah_70).
+expected_claim(claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1).
+expected_claim(claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1).
+expected_claim(claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1).
+expected_claim(claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72).
+expected_claim(claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73).
+expected_claim(claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74).
+expected_claim(claim_yd_105_10_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33).
+expected_claim(claim_yd_105_10_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_105_10, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -29,6 +43,20 @@ expected_support(rule_yd_105_10_issur_salted_heter_bland_transfer_applies, claim
 expected_support(rule_yd_105_10_heter_salted_issur_bland_washing, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
 expected_support(rule_yd_105_10_rema_some_forbid_touching, claim_yd_105_10_rema_touching_stringency_loss_leniency).
 expected_support(rule_yd_105_10_rema_loss_leniency, claim_yd_105_10_rema_touching_stringency_loss_leniency).
+expected_support(rule_yd_105_10_issur_salted_emission_transfer, claim_yd_105_10_issur_salted_emission_reaches_without_touch).
+expected_support(rule_yd_105_10_no_touch_no_washing, claim_yd_105_10_no_touch_no_washing_required).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_shulchan_arukh_yoreh_deah_70).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33).
+expected_support(rule_yd_105_10_source_chain_provenance, claim_yd_105_10_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -46,5 +74,5 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_105_10, Text).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
