@@ -1,37 +1,157 @@
 slice_id: smicha86_u01_s87_seif_2
-generated_at: '2026-05-25T15:31:00Z'
+generated_at: '2026-05-31T09:55:00Z'
+source_chain_iteration: second_pass_commentary_expanded
 
 claims:
   - id: claim_yd_87_2_included_species
     source_ref: ref_yd_87_2
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:2"
-    source_span: "Segment 2, first clause"
+    source_span: "primary seif, first clause"
     normalized_claim: "The word kid is not specific; ox, sheep, and goat are included."
     claim_role: rule
     certainty: direct
-    notes: "Encoded as included domesticated meat categories ox_meat, sheep_meat, and goat_meat."
+    second_pass_outcome: refined
+    notes: "Preserved as the primary inclusion rule and strengthened by Rambam and Chullin source-chain claims."
     encoded_by:
       - rule_yd_87_2_included_species
   - id: claim_yd_87_2_any_milk_source
     source_ref: ref_yd_87_2
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:2"
-    source_span: "Segment 2, second clause"
+    source_span: "primary seif, second clause"
     normalized_claim: "There is no distinction between the mother's milk and other animal milk."
     claim_role: rule
     certainty: direct
-    notes: "Encoded as mother_milk and other_animal_milk both satisfying the slice."
+    second_pass_outcome: refined
+    notes: "Preserved for mother_milk and other_animal_milk, with Gra/Kaf HaChayim adding source-chain and milk-source boundaries."
     encoded_by:
       - rule_yd_87_2_any_milk_source
+      - rule_yd_87_2_non_nursing_milk_included
   - id: claim_yd_87_2_common_case
     source_ref: ref_yd_87_2
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:2"
-    source_span: "Segment 2, closing rationale"
+    source_span: "primary seif, closing rationale"
     normalized_claim: "The Torah speaks in the common case when it says kid in its mother's milk."
     claim_role: condition
     certainty: direct
-    notes: "Recorded as source rationale, not a separate output conclusion."
+    second_pass_outcome: preserved
+    notes: "Confirmed by Rambam's common-case language and Be'er HaGolah's Chullin source chain."
     encoded_by:
       - rule_yd_87_2_common_case
+  - id: claim_yd_87_2_rambam_pure_domestic_scope
+    source_ref: ref_rambam_forbidden_foods_9_3
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:3"
+    source_span: "linked Rambam codification"
+    normalized_claim: "Torah-level meat with milk is limited to pure domesticated animal meat with pure domesticated animal milk."
+    claim_role: upstream_derivation
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_included_species
+      - rule_yd_87_2_any_milk_source
+      - rule_yd_87_2_common_case
+  - id: claim_yd_87_2_gra_no_milk_distinction_source
+    source_ref: ref_gra_yd_87_4
+    sefaria_ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:4"
+    source_span: "linked Gra note"
+    normalized_claim: "Gra points to the Talmudic source chain for the rule that the verse is not limited to literal mother's milk."
+    claim_role: upstream_derivation
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_any_milk_source
+  - id: claim_yd_87_2_beer_hagolah_chullin_source_chain
+    source_ref: ref_beer_hagolah_yd_87_3
+    sefaria_ref: "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:3"
+    source_span: "linked Be'er HaGolah source citation"
+    normalized_claim: "Be'er HaGolah identifies the Mishnah and Gemara in Chullin 113 as the source chain for this seif."
+    claim_role: upstream_derivation
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_common_case
+  - id: claim_yd_87_2_chullin_all_meat_fish_locust_boundary
+    source_ref: ref_chullin_103b_16
+    sefaria_ref: "Chullin 103b:16"
+    source_span: "linked Mishnah"
+    normalized_claim: "Chullin states that all meat is barred from cooking with milk except fish and locusts."
+    claim_role: upstream_derivation
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_included_species
+      - rule_yd_87_2_fish_locust_permitted
+  - id: claim_yd_87_2_chullin_gdi_includes_domestic_species
+    source_ref: ref_chullin_113b_2
+    sefaria_ref: "Chullin 113b:2"
+    source_span: "linked Gemara derivation"
+    normalized_claim: "Chullin derives that unstated kid includes offspring of cow, ewe, and goat."
+    claim_role: upstream_derivation
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_included_species
+  - id: claim_yd_87_2_non_kosher_species_not_torah
+    source_ref: ref_rambam_forbidden_foods_9_3
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:3"
+    source_span: "linked Rambam non-kosher boundary"
+    normalized_claim: "Non-kosher animal meat or milk is outside Torah-level meat-with-milk liability and is permitted for cooking or benefit."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_rule
+    encoded_by:
+      - rule_yd_87_2_non_kosher_species_boundary
+      - rule_yd_87_2_non_kosher_cooking_benefit_boundary
+  - id: claim_yd_87_2_wild_fowl_not_torah_but_rabbinic
+    source_ref: ref_rambam_forbidden_foods_9_4
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:4"
+    source_span: "linked Rambam wild/fowl boundary"
+    normalized_claim: "Wild animal and fowl with milk are not Torah-level but fowl/wild-animal eating is rabbinically prohibited."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_rule
+    encoded_by:
+      - rule_yd_87_2_wild_meat_boundary
+      - rule_yd_87_2_fowl_boundary
+      - rule_yd_87_2_wild_fowl_rabbinic_eating
+  - id: claim_yd_87_2_wild_fowl_cooking_benefit_permitted
+    source_ref: ref_rambam_forbidden_foods_9_4
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:4"
+    source_span: "linked Rambam cooking and benefit clause"
+    normalized_claim: "Cooking and benefit are permitted for wild animal or fowl with milk."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_rule
+    encoded_by:
+      - rule_yd_87_2_wild_fowl_cooking_benefit_permission
+  - id: claim_yd_87_2_fish_locust_excluded
+    source_ref: ref_rambam_forbidden_foods_9_5
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:5"
+    source_span: "linked Rambam fish/locust boundary"
+    normalized_claim: "Fish and locusts are permitted with milk."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_rule
+    encoded_by:
+      - rule_yd_87_2_fish_locust_permitted
+  - id: claim_yd_87_2_chullin_fish_locust_excluded
+    source_ref: ref_chullin_104a_7
+    sefaria_ref: "Chullin 104a:7"
+    source_span: "linked Gemara fish/locust boundary"
+    normalized_claim: "Fish and locusts are excluded from both Torah and rabbinic meat-with-milk prohibition."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_support
+    encoded_by:
+      - rule_yd_87_2_fish_locust_permitted
+  - id: claim_yd_87_2_kaf_non_nursing_milk_included
+    source_ref: ref_kaf_hachayim_yd_87_17_1
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:17:1"
+    source_span: "linked Kaf HaChayim practical boundary"
+    normalized_claim: "Milk from a goat that has not nursed or given birth is included when milk appears near birthing."
+    claim_role: boundary
+    certainty: direct
+    second_pass_outcome: new_rule
+    encoded_by:
+      - rule_yd_87_2_non_nursing_milk_included
 
 open_questions: []
-
