@@ -47,6 +47,32 @@ Exit:
 - state becomes `sourced`;
 - source evidence is sufficient for a human to inspect the exact references.
 
+## Phase 1a: Expand Commentary And Upstream Source Chain
+
+Actions:
+
+1. Parse the slice `seif-links.json`.
+2. Select major relevant linked sources without fetching every link
+   indiscriminately.
+3. Fetch selected commentary and upstream source texts through Sefaria MCP only.
+4. Classify each selected source as clarification, qualification, extension,
+   dispute, practical ruling, or upstream derivation.
+5. Record skipped major links with reasons.
+6. Update `linked-source-selection.yaml`, `source-fetch-log.yaml`, and linked
+   source text artifacts under `sources/linked/`.
+
+Rules:
+
+- Commentary is semantically load-bearing. It may introduce new worlds,
+  authority scopes, exceptions, boundary cases, and rules.
+- A Shulchan-Arukh-first encoding is only a first pass. It is not ready for
+  human semantic review until the commentary expansion pass has completed.
+
+Exit:
+
+- state becomes `source_chain_expanded`;
+- every selected linked source has fetched text or an explicit blocker.
+
 ## Phase 2: Comprehend Source
 
 Actions:
@@ -62,6 +88,29 @@ Exit:
 
 - state becomes `comprehended`;
 - each claim has a source reference and intended logical role.
+
+## Phase 2a: Second-Pass Semantic Re-Interpretation
+
+Actions:
+
+1. Re-run semantic decomposition from the expanded source chain.
+2. Compare every first-pass claim and rule against the commentary evidence.
+3. Mark each first-pass item as `preserved`, `refined`, `split`, `rejected`, or
+   `escalated`.
+4. Add new claims for semantics introduced by commentaries, including authority
+   worlds, minhag differences, exceptions, examples, and practical limits.
+5. Update the source-claim table and domain-escalation list.
+
+Rules:
+
+- This pass is mandatory for every seif, even if first-pass XLOG validation was
+  green.
+- Preserving a first-pass rule still requires an explicit second-pass outcome.
+
+Exit:
+
+- state becomes `commentary_comprehended`;
+- every first-pass claim and rule has a recorded second-pass outcome.
 
 ## Phase 3: Ground Ontology
 
@@ -91,6 +140,13 @@ Actions:
 4. Keep helper predicates `private` unless promoted through ontology review.
 5. Add validation scenarios under `scenarios/` using `?-` output queries.
 6. Update evidence manifest with changed files.
+
+Second-iteration rule:
+
+- After Phase 1a and Phase 2a, every slice must be re-encoded or explicitly
+  preserved rule-by-rule from the expanded commentary evidence. The agent must
+  reopen ontology grounding before introducing or preserving public predicates,
+  worlds, and authority-context facts.
 
 Exit:
 

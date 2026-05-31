@@ -15,6 +15,8 @@ human review, and merge automation in sync.
   forbidden for new source acquisition.
 - Every encoded law requires human semantic validation before merge.
 - Human validation must not block continued encoding work on later slices.
+- Every seif requires commentary/upstream source expansion and second-pass
+  re-encoding before it is ready for human semantic validation.
 - A high-confidence ontology match must automatically reuse the canonical
   predicate.
 - New public predicates require a recorded grounding decision and review.
@@ -32,6 +34,7 @@ human review, and merge automation in sync.
 8. [WORKFLOW.md](WORKFLOW.md) - continuous non-blocking encoding loop.
 9. [VALIDATION_CONTRACT.md](VALIDATION_CONTRACT.md) - mechanical validation gates.
 10. [HUMAN_VALIDATION.md](HUMAN_VALIDATION.md) - async human review and merge gate.
+11. [SOURCE_CHAIN_EXPANSION.md](SOURCE_CHAIN_EXPANSION.md) - linked source text expansion gate.
 
 ## Directory Map
 
@@ -47,6 +50,7 @@ xlog/
   SKILLS_ADAPTATION.md       Mapping from mistaber-skills to XLOG GDSD/GQM.
   RUNTIME_COMPATIBILITY.md   XLOG syntax, WCOJ, and epistemic boundaries.
   XLOG_DOC_VALIDATION.md     Findings from validation against XLOG docs.
+  SOURCE_CHAIN_EXPANSION.md  Linked source text expansion gate.
   goal-ledger.yaml           Current goal bundle registry.
   gqm-metrics.yaml           Machine-readable metric registry.
   review-monitor.yaml        Automated GitHub verdict monitor contract.
@@ -71,7 +75,12 @@ xlog/
 A law slice is complete only when all of these are true:
 
 - The source text was fetched through Sefaria MCP and logged.
+- Relevant commentary and upstream sources were selected, fetched through
+  Sefaria MCP, classified, and logged.
 - Source claims are traceable to exact references.
+- The slice was re-encoded in a second pass after commentary expansion, with
+  every first-pass claim and rule preserved, refined, split, rejected, or
+  escalated.
 - Every public atom is grounded to the ontology catalog.
 - The `.xlog` encoding runs under the required XLOG runtime path.
 - Validation scenarios include positive, negative, boundary, and conflict cases.
