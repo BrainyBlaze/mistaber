@@ -1,9 +1,28 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.
 
 item(case_outside_pickling_liquid).
+item(case_vessel_kavush).
+item(case_uncertain_elapsed_time).
+item(case_uncertain_which_item).
+item(case_ordinary_vinegar_short_time).
 legal_category(case_outside_pickling_liquid, kavush_like_cooked).
 legal_category(case_outside_pickling_liquid, lower_part_submerged).
 legal_category(case_outside_pickling_liquid, upper_part_outside_liquid).
+legal_category(case_outside_pickling_liquid, lean_prohibition).
+legal_category(case_vessel_kavush, vessel_absorbed_prohibition).
+legal_category(case_vessel_kavush, soaked_24h).
+legal_category(case_vessel_kavush, vessel_not_ben_yomo_at_completion).
+legal_category(case_vessel_kavush, bedieved_context).
+legal_category(case_vessel_kavush, wooden_or_earthenware_vessel).
+legal_category(case_uncertain_elapsed_time, possible_kavush).
+legal_category(case_uncertain_elapsed_time, ordinary_prohibition_context).
+legal_category(case_uncertain_elapsed_time, elapsed_time_doubt).
+legal_category(case_uncertain_elapsed_time, chazakah_of_permissibility).
+legal_category(case_uncertain_which_item, possible_kavush).
+legal_category(case_uncertain_which_item, one_item_certainly_soaked_24h).
+legal_category(case_uncertain_which_item, uncertain_which_item).
+legal_category(case_ordinary_vinegar_short_time, ordinary_vinegar).
+legal_category(case_ordinary_vinegar_short_time, less_than_24h).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -16,6 +35,13 @@ private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(rema, case_outside_pickling_liquid, outside_piece_prohibited, claim_yd_105_1_rema_outside_brine_forbidden_by_spread).
 expected_normative(yesh_mekilin, case_outside_pickling_liquid, outside_piece_permitted, claim_yd_105_1_outside_brine_lenient_view).
+expected_normative(shakh, case_outside_pickling_liquid, outside_piece_permitted, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1).
+expected_normative(taz, case_vessel_kavush, vessel_not_prohibited_bedieved, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1).
+expected_normative(issur_veheter, case_vessel_kavush, vessel_requires_sixty_against_all, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1).
+expected_normative(rema, case_uncertain_elapsed_time, prohibited, claim_yd_105_1_uncertain_kavush_forbidden).
+expected_normative(taz, case_uncertain_elapsed_time, permitted_due_to_chazakah, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3).
+expected_normative(kereti_peleti, case_uncertain_which_item, prohibited_specific_uncertain_item, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4).
+expected_normative(shakh, case_ordinary_vinegar_short_time, ordinary_vinegar_requires_24h, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -29,6 +55,10 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   not expected_normative(World, Item, Outcome, Claim).
 
 expected_conflict(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, claim_yd_105_1_outside_brine_lenient_view, outside_pickling_liquid_authority_dispute).
+expected_conflict(claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1, vessel_kavush_bedieved_dispute).
+expected_conflict(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1, outside_liquid_dispute_refined).
+expected_conflict(claim_yd_105_1_uncertain_kavush_forbidden, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3, uncertain_kavush_chazakah_dispute).
+expected_conflict(claim_yd_105_1_brine_vinegar_boiling_time_like_cooked, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2, ordinary_vinegar_threshold_dispute).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
