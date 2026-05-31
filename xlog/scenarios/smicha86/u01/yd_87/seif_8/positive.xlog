@@ -1,14 +1,24 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
 
-item(case_meat_with_nesiubei_torah_context).
-item(case_nesiubei_definition_boundary).
-legal_category(case_meat_with_nesiubei_torah_context, meat).
-legal_category(case_meat_with_nesiubei_torah_context, nesiubei_dechalba).
-legal_category(case_meat_with_nesiubei_torah_context, meat_milk_context).
-legal_category(case_meat_with_nesiubei_torah_context, torah_law_context).
-legal_category(case_nesiubei_definition_boundary, nesiubei_dechalba).
-legal_category(case_nesiubei_definition_boundary, curdled_cheese_extract).
-legal_category(case_nesiubei_definition_boundary, milk_water_definition_context).
+
+    item(case_meat_with_nesiubei_torah_context).
+    item(case_nesiubei_definition_boundary).
+    item(case_practical_nesiubei_halacha).
+    item(case_nesiubei_benefit_great_loss).
+    legal_category(case_meat_with_nesiubei_torah_context, meat).
+    legal_category(case_meat_with_nesiubei_torah_context, nesiubei_dechalba).
+    legal_category(case_meat_with_nesiubei_torah_context, meat_milk_context).
+    legal_category(case_meat_with_nesiubei_torah_context, torah_law_context).
+    legal_category(case_nesiubei_definition_boundary, nesiubei_dechalba).
+    legal_category(case_nesiubei_definition_boundary, curdled_cheese_extract).
+    legal_category(case_nesiubei_definition_boundary, milk_water_definition_context).
+    legal_category(case_practical_nesiubei_halacha, meat).
+    legal_category(case_practical_nesiubei_halacha, nesiubei_dechalba).
+    legal_category(case_practical_nesiubei_halacha, meat_milk_context).
+    legal_category(case_practical_nesiubei_halacha, practical_halacha_context).
+    legal_category(case_nesiubei_benefit_great_loss, nesiubei_dechalba).
+    legal_category(case_nesiubei_benefit_great_loss, benefit_context).
+    legal_category(case_nesiubei_benefit_great_loss, great_loss_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -17,6 +27,10 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_meat_with_nesiubei_torah_context, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
 expected_normative(mechaber, case_nesiubei_definition_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_normative(kaf_hachayim, case_practical_nesiubei_halacha, torah_prohibited, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+expected_normative(peri_megadim, case_practical_nesiubei_halacha, torah_prohibited, claim_yd_87_8_peri_megadim_mechaber_practice).
+expected_normative(kaf_hachayim, case_nesiubei_benefit_great_loss, prohibited, claim_yd_87_8_kaf_benefit_stringency).
+expected_normative(peri_megadim, case_nesiubei_benefit_great_loss, prohibited, claim_yd_87_8_peri_megadim_mechaber_practice).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
