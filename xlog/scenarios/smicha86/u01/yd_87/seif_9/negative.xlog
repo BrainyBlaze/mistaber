@@ -1,19 +1,27 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_9.
 
-item(case_rema_custom_stomach_milk_with_meat).
-legal_category(case_rema_custom_stomach_milk_with_meat, meat).
-legal_category(case_rema_custom_stomach_milk_with_meat, stomach_milk).
-legal_category(case_rema_custom_stomach_milk_with_meat, cooking_context).
-legal_category(case_rema_custom_stomach_milk_with_meat, custom_context).
-
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_rema_permit(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(rema, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_rema_custom_forbids).
-expected_normative(mechaber, case_rema_custom_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
-expected_normative(yesh_osrim, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view).
+
+    item(case_clear_stomach_milk_custom).
+    item(case_clear_stomach_milk_after_fact).
+    legal_category(case_clear_stomach_milk_custom, meat).
+    legal_category(case_clear_stomach_milk_custom, clear_stomach_milk).
+    legal_category(case_clear_stomach_milk_custom, cooking_context).
+    legal_category(case_clear_stomach_milk_custom, custom_context).
+    legal_category(case_clear_stomach_milk_after_fact, meat).
+    legal_category(case_clear_stomach_milk_after_fact, clear_stomach_milk).
+    legal_category(case_clear_stomach_milk_after_fact, after_fact_context).
+
+expected_normative(yesh_osrim, case_clear_stomach_milk_custom, prohibited, claim_yd_87_9_forbidding_view).
+expected_normative(rabbeinu_tam, case_clear_stomach_milk_custom, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+expected_normative(rema, case_clear_stomach_milk_custom, prohibited, claim_yd_87_9_rema_custom_forbids).
+expected_normative(shach, case_clear_stomach_milk_custom, prohibited, claim_yd_87_9_shach_clear_forbidden_custom).
+expected_normative(kaf_hachayim, case_clear_stomach_milk_after_fact, prohibited, claim_yd_87_9_kaf_clear_forbidden_bedieved).
+expected_normative(mechaber, case_clear_stomach_milk_custom, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -22,10 +30,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_rema_permit(rema, Item, permitted, Claim) :-
-  actual_normative(rema, Item, permitted, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_rema_permit(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

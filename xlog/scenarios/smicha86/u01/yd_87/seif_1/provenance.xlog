@@ -15,9 +15,20 @@ expected_claim(claim_yd_87_1_torah_benefit).
 expected_claim(claim_yd_87_1_cooked_condition).
 expected_claim(claim_yd_87_1_rabbinic_all_forms).
 expected_claim(claim_yd_87_1_rema_benefit_non_torah).
+expected_claim(claim_yd_87_1_rambam_cooking_eating_benefit).
+expected_claim(claim_yd_87_1_talmud_threefold_derivation).
+expected_claim(claim_yd_87_1_torah_repeated_verses).
+expected_claim(claim_yd_87_1_shach_pickling_salting_boundary).
+expected_claim(claim_yd_87_1_gra_fire_cooking_boundary).
+expected_claim(claim_yd_87_1_taz_standard_benefit_permission).
+expected_claim(claim_yd_87_1_maharshal_benefit_stringency).
+expected_claim(claim_yd_87_1_shach_rabbinic_benefit_permission).
+expected_claim(claim_yd_87_1_unusual_eating_benefit_prohibited).
+expected_claim(claim_yd_87_1_pitchei_unusual_eating_prohibited).
+expected_claim(claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_87_1, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -33,6 +44,24 @@ expected_support(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit).
 expected_support(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition).
 expected_support(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms).
 expected_support(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah).
+expected_support(rule_yd_87_1_torah_cooking, claim_yd_87_1_rambam_cooking_eating_benefit).
+expected_support(rule_yd_87_1_torah_eating, claim_yd_87_1_rambam_cooking_eating_benefit).
+expected_support(rule_yd_87_1_torah_benefit, claim_yd_87_1_rambam_cooking_eating_benefit).
+expected_support(rule_yd_87_1_torah_cooking, claim_yd_87_1_talmud_threefold_derivation).
+expected_support(rule_yd_87_1_torah_eating, claim_yd_87_1_talmud_threefold_derivation).
+expected_support(rule_yd_87_1_torah_benefit, claim_yd_87_1_talmud_threefold_derivation).
+expected_support(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_repeated_verses).
+expected_support(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_repeated_verses).
+expected_support(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_repeated_verses).
+expected_support(rule_yd_87_1_pickling_torah_boundary, claim_yd_87_1_shach_pickling_salting_boundary).
+expected_support(rule_yd_87_1_salting_torah_boundary, claim_yd_87_1_shach_pickling_salting_boundary).
+expected_support(rule_yd_87_1_pickling_torah_boundary, claim_yd_87_1_gra_fire_cooking_boundary).
+expected_support(rule_yd_87_1_taz_standard_benefit_permission, claim_yd_87_1_taz_standard_benefit_permission).
+expected_support(rule_yd_87_1_maharshal_benefit_stringency, claim_yd_87_1_maharshal_benefit_stringency).
+expected_support(rule_yd_87_1_shach_rabbinic_benefit_permission, claim_yd_87_1_shach_rabbinic_benefit_permission).
+expected_support(rule_yd_87_1_unusual_eating_prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited).
+expected_support(rule_yd_87_1_unusual_benefit_prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited).
+expected_support(rule_yd_87_1_non_torah_cooking_rabbinic, claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -50,5 +79,5 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_87_1, Text).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
