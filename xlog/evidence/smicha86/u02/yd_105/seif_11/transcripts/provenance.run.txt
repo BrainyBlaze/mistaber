@@ -1,27 +1,61 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_11/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_11/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                      | c2                                                                                                                                                               |
-+---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_105_11_lower_salted_fatty_issur_requires_sixty | When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur. |
-| claim_yd_105_11_upper_salted_issur_requires_kelipah     | When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah.                                                                   |
-| claim_yd_105_11_rema_no_position_distinction_salting    | Rema records the accepted custom that in salting there is no distinction whether the issur is above or below.                                                    |
-+---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                  | c1                                                         | c2                                                                                                                                                                                            |
++---------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_11_lower_salted_fatty_issur_requires_sixty             | ref_yd_105_11                                              | When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur.                              |
+| claim_yd_105_11_upper_salted_issur_requires_kelipah                 | ref_yd_105_11                                              | When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah.                                                                                                |
+| claim_yd_105_11_rema_no_position_distinction_salting                | ref_yd_105_11                                              | Rema records the accepted custom that in salting there is no distinction whether the issur is above or below.                                                                                 |
+| claim_yd_105_11_rema_lean_upper_kelipah_exception                   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1 | Kaf HaChayim limits the Rema-side no-position stringency: when the upper salted issur is lean and the bland heter is below, only kelipah is required, especially in loss or mitzvah settings. |
+| claim_yd_105_11_safek_triefa_loss_kelipah_leniency                  | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1 | Kaf HaChayim records that for doubtful tereifah with additional leniency factors, significant loss or a mitzvah meal may rely on the lenient position and permit with kelipah.                |
+| claim_yd_105_11_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27     | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27     | Taz 105:27 explains the Rema no-position view in salting and discusses whether fatty transfer, rather than the heter becoming hot, drives full absorption.                                    |
+| claim_yd_105_11_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16     | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16     | Yad Avraham 105:16 connects this seif to earlier salting and brine limits where the forbidden substance cannot spread beyond its own path.                                                    |
+| claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1  | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1  | Siftei Kohen 105:40 points to the Yoreh Deah 70 source chain for the lower/upper salting rule.                                                                                                |
+| claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1  | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1  | Siftei Kohen 105:41 explains the Rema view that salting does not distinguish above from below because the bland item cannot cancel the salt force.                                            |
+| claim_yd_105_11_shulchan_arukh_yoreh_deah_91_6                      | linked_shulchan_arukh_yoreh_deah_91_6                      | Shulchan Arukh Yoreh Deah 91:6 is the upstream cross-reference for fatty pieces causing full prohibition rather than kelipah only.                                                            |
+| claim_yd_105_11_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30      | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30      | Ba'er Hetev 105:30 explains that position distinctions apply to fire-heated transfer but not with salting in the same way.                                                                    |
+| claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1 | Kaf HaChayim 105:124 restates the Mechaber/Rema split and notes stringency for fatty issur even for Sephardic practice.                                                                       |
+| claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1 | Kaf HaChayim 105:125 limits the Rema-side stringency for lean upper issur: kelipah remains sufficient, especially in significant loss or mitzvah settings.                                    |
+| claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1 | Kaf HaChayim 105:126 permits reliance on the lenient position for doubtful tereifah with added leniency factors in significant loss or mitzvah settings, requiring at least kelipah.          |
+| claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75      | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75      | Beur HaGra 105:75 anchors the Mechaber position in roasting/salting analogies and earlier simanim.                                                                                            |
+| claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76      | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76      | Beur HaGra 105:76 explains the Rema no-position view from the Talmudic distinction between salting and roasting.                                                                              |
+| claim_yd_105_11_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34    | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34    | Be'er HaGolah 105:34 identifies Rashba Torat HaBayit as a source marker for the position rule.                                                                                                |
+| claim_yd_105_11_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1 | Pri Megadim Mishbezot Zahav 105:27 discusses the Taz and whether lean single-piece cases remain limited to kelipah.                                                                           |
+| claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1     | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1     | Pri Megadim Siftei Da'at 105:40 clarifies the Shakh lower-position note and absorbed-versus-intrinsic issur distinction.                                                                      |
+| claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1     | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1     | Pri Megadim Siftei Da'at 105:41 confirms the Rema ruling as accepted, especially because we are not expert in lean versus fatty status.                                                       |
++---------------------------------------------------------------------+------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+--------------------------------------------------+---------------------------------------------------------+
-| c0                                               | c1                                                      |
-+--------------------------------------------------+---------------------------------------------------------+
-| rule_yd_105_11_lower_issur_dominates             | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
-| rule_yd_105_11_lower_issur_requires_sixty        | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
-| rule_yd_105_11_lower_issur_lacks_sixty_forbidden | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
-| rule_yd_105_11_upper_issur_kelipah               | claim_yd_105_11_upper_salted_issur_requires_kelipah     |
-| rule_yd_105_11_rema_no_position_distinction      | claim_yd_105_11_rema_no_position_distinction_salting    |
-| rule_yd_105_11_rema_upper_issur_requires_sixty   | claim_yd_105_11_rema_no_position_distinction_salting    |
-+--------------------------------------------------+---------------------------------------------------------+
++---------------------------------------------------+---------------------------------------------------------------------+
+| c0                                                | c1                                                                  |
++---------------------------------------------------+---------------------------------------------------------------------+
+| rule_yd_105_11_lower_issur_dominates              | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty             |
+| rule_yd_105_11_lower_issur_requires_sixty         | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty             |
+| rule_yd_105_11_lower_issur_lacks_sixty_forbidden  | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty             |
+| rule_yd_105_11_upper_issur_kelipah                | claim_yd_105_11_upper_salted_issur_requires_kelipah                 |
+| rule_yd_105_11_rema_no_position_distinction       | claim_yd_105_11_rema_no_position_distinction_salting                |
+| rule_yd_105_11_rema_upper_issur_requires_sixty    | claim_yd_105_11_rema_no_position_distinction_salting                |
+| rule_yd_105_11_rema_lean_upper_kelipah            | claim_yd_105_11_rema_lean_upper_kelipah_exception                   |
+| rule_yd_105_11_safek_triefa_loss_kelipah_leniency | claim_yd_105_11_safek_triefa_loss_kelipah_leniency                  |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27     |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16     |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1  |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1  |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_shulchan_arukh_yoreh_deah_91_6                      |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30      |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1 |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1 |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1 |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75      |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76      |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34    |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1 |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1     |
+| rule_yd_105_11_source_chain_provenance            | claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1     |
++---------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2728,"strata":[{"stratum":0,"rules":54,"recursive":false,"iterations":1,"duration_ms":2508,"ops":[{"op":"project","calls":9,"duration_ms":1},{"op":"union","calls":54,"duration_ms":2476},{"op":"join","calls":21,"duration_ms":2},{"op":"filter","calls":30,"duration_ms":7},{"op":"scan","calls":75,"duration_ms":19}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":219,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":2},{"op":"diff","calls":4,"duration_ms":214},{"op":"project","calls":8,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":9}
-Symbols: 31 interned (1977 bytes)
+{"total_ms":2019,"strata":[{"stratum":0,"rules":90,"recursive":false,"iterations":1,"duration_ms":1952,"ops":[{"op":"scan","calls":90,"duration_ms":10},{"op":"union","calls":90,"duration_ms":1937},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":67,"ops":[{"op":"diff","calls":4,"duration_ms":64},{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":43}
+Symbols: 65 interned (6861 bytes)

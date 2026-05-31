@@ -1,28 +1,59 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_4/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
-| c0                                             | c2                                                                                                                               |
-+------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_87_4_human_milk_cooking_appearance    | It is forbidden to cook meat in human milk because of appearance.                                                                |
-| claim_yd_87_4_human_milk_fell_nullified        | If human milk fell into the cooked food it is nullified and no measure is required.                                              |
-| claim_yd_87_4_rema_impure_component_appearance | Rema infers that deliberate cooking with non-kosher milk or non-kosher meat with kosher milk is forbidden because of appearance. |
-| claim_yd_87_4_rema_domesticated_only           | Rema limits the appearance concern to domesticated animal meat.                                                                  |
-| claim_yd_87_4_rema_fowl_no_concern             | Rema says there is no concern for fowl because its meat-with-milk prohibition is rabbinic.                                       |
-+------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
++-----------------------------------------------------------+-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                        | c1                          | c2                                                                                                                                                                                                            |
++-----------------------------------------------------------+-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_4_human_milk_cooking_appearance               | ref_yd_87_4                 | It is forbidden to cook meat in human milk because of appearance.                                                                                                                                             |
+| claim_yd_87_4_human_milk_fell_nullified                   | ref_yd_87_4                 | If human milk fell into the cooked food it is nullified and no measure is required.                                                                                                                           |
+| claim_yd_87_4_rema_impure_component_appearance            | ref_yd_87_4                 | Rema infers that deliberate cooking with non-kosher milk or non-kosher meat with kosher milk is forbidden because of appearance.                                                                              |
+| claim_yd_87_4_rema_domesticated_only                      | ref_yd_87_4                 | Rema limits the appearance concern to domesticated animal meat.                                                                                                                                               |
+| claim_yd_87_4_rema_fowl_no_concern                        | ref_yd_87_4                 | Rema says there is no concern for fowl because its meat-with-milk prohibition is rabbinic.                                                                                                                    |
+| claim_yd_87_4_taz_marit_ayin_scope_and_fowl               | ref_taz_yd_87_5             | Taz grounds the human-milk restriction in appearance for independently permitted components, treats impure components as weaker for appearance, and is stricter about fowl appearance unless there is a need. |
+| claim_yd_87_4_shach_human_milk_impure_context             | ref_shach_yd_87_7_1         | Shach explains the appearance concern as context-dependent, preserves room for medical or non-eating contexts, and distinguishes impure components from ordinary meat with milk.                              |
+| claim_yd_87_4_shach_fowl_appearance_concern               | ref_shach_yd_87_8_1         | Shach disagrees with the simple Rema fowl leniency and says fowl can still raise an appearance concern.                                                                                                       |
+| claim_yd_87_4_gra_human_milk_source_chain                 | ref_gra_yd_87_9             | Gra points to the earlier human-milk appearance discussion as the source chain for the cooking and accidental-fall clauses.                                                                                   |
+| claim_yd_87_4_gra_rema_boundary_source_chain              | ref_gra_yd_87_10            | Gra ties Rema's domesticated-only limitation to the preceding meat-with-milk boundary.                                                                                                                        |
+| claim_yd_87_4_beer_hagolah_responsum_source               | ref_beer_hagolah_yd_87_7    | Be'er HaGolah identifies the responsum source behind the human-milk appearance clause.                                                                                                                        |
+| claim_yd_87_4_kaf_human_milk_cooking_scope                | ref_kaf_hachayim_yd_87_29_1 | Kaf HaChayim records that human milk is forbidden for cooking because of appearance, with additional opinions extending concern to recognizable eating.                                                       |
+| claim_yd_87_4_kaf_human_milk_fell_majority                | ref_kaf_hachayim_yd_87_30_1 | Kaf HaChayim records the accidental-fall nullification and a view that majority is needed though sixty is not required.                                                                                       |
+| claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden | ref_kaf_hachayim_yd_87_31_1 | Kaf HaChayim records that deliberately mixing human milk into a cooked dish is forbidden to the mixer and intended beneficiary.                                                                               |
+| claim_yd_87_4_kaf_impure_component_stringency             | ref_kaf_hachayim_yd_87_32_1 | Kaf HaChayim supports Rema's initial impure-component cooking stringency and notes authorities against the Taz and Shach leniency.                                                                            |
+| claim_yd_87_4_kaf_medical_need_impure_component           | ref_kaf_hachayim_yd_87_33_1 | Kaf HaChayim records that impure milk or impure meat may be cooked with the other component for medical need even without life danger.                                                                        |
+| claim_yd_87_4_kaf_sugar_milk_processing_not_concern       | ref_kaf_hachayim_yd_87_34_1 | Kaf HaChayim records that cane sugar processed with goat milk need not be avoided with meat because the milk is nullified or no longer used in practice.                                                      |
+| claim_yd_87_4_kaf_fowl_appearance_concern                 | ref_kaf_hachayim_yd_87_36_1 | Kaf HaChayim applies the stricter appearance concern to fowl as well, following the stricter view noted earlier.                                                                                              |
++-----------------------------------------------------------+-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-----------------------------------------------+------------------------------------------------+
-| c0                                            | c1                                             |
-+-----------------------------------------------+------------------------------------------------+
-| rule_yd_87_4_human_milk_cooking_appearance    | claim_yd_87_4_human_milk_cooking_appearance    |
-| rule_yd_87_4_human_milk_fell_nullified        | claim_yd_87_4_human_milk_fell_nullified        |
-| rule_yd_87_4_rema_impure_component_appearance | claim_yd_87_4_rema_impure_component_appearance |
-| rule_yd_87_4_rema_domesticated_only           | claim_yd_87_4_rema_domesticated_only           |
-| rule_yd_87_4_rema_fowl_no_concern             | claim_yd_87_4_rema_fowl_no_concern             |
-+-----------------------------------------------+------------------------------------------------+
++-------------------------------------------------------+-----------------------------------------------------------+
+| c0                                                    | c1                                                        |
++-------------------------------------------------------+-----------------------------------------------------------+
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_human_milk_cooking_appearance               |
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_taz_marit_ayin_scope_and_fowl               |
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_shach_human_milk_impure_context             |
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_gra_human_milk_source_chain                 |
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_beer_hagolah_responsum_source               |
+| rule_yd_87_4_human_milk_cooking_appearance            | claim_yd_87_4_kaf_human_milk_cooking_scope                |
+| rule_yd_87_4_human_milk_fell_nullified                | claim_yd_87_4_human_milk_fell_nullified                   |
+| rule_yd_87_4_human_milk_fell_nullified                | claim_yd_87_4_gra_human_milk_source_chain                 |
+| rule_yd_87_4_human_milk_fell_nullified                | claim_yd_87_4_kaf_human_milk_fell_majority                |
+| rule_yd_87_4_rema_impure_component_appearance         | claim_yd_87_4_rema_impure_component_appearance            |
+| rule_yd_87_4_rema_impure_component_appearance         | claim_yd_87_4_shach_human_milk_impure_context             |
+| rule_yd_87_4_rema_impure_component_appearance         | claim_yd_87_4_kaf_impure_component_stringency             |
+| rule_yd_87_4_rema_domesticated_only                   | claim_yd_87_4_rema_domesticated_only                      |
+| rule_yd_87_4_rema_domesticated_only                   | claim_yd_87_4_gra_rema_boundary_source_chain              |
+| rule_yd_87_4_rema_fowl_no_concern                     | claim_yd_87_4_rema_fowl_no_concern                        |
+| rule_yd_87_4_rema_fowl_no_concern                     | claim_yd_87_4_gra_rema_boundary_source_chain              |
+| rule_yd_87_4_deliberate_human_milk_mixture_forbidden  | claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden |
+| rule_yd_87_4_shach_fowl_appearance_concern            | claim_yd_87_4_taz_marit_ayin_scope_and_fowl               |
+| rule_yd_87_4_shach_fowl_appearance_concern            | claim_yd_87_4_shach_fowl_appearance_concern               |
+| rule_yd_87_4_shach_fowl_appearance_concern            | claim_yd_87_4_kaf_fowl_appearance_concern                 |
+| rule_yd_87_4_medical_need_impure_component_permission | claim_yd_87_4_shach_human_milk_impure_context             |
+| rule_yd_87_4_medical_need_impure_component_permission | claim_yd_87_4_kaf_medical_need_impure_component           |
+| rule_yd_87_4_sugar_milk_processing_not_concern        | claim_yd_87_4_kaf_sugar_milk_processing_not_concern       |
++-------------------------------------------------------+-----------------------------------------------------------+
 
 [stderr]
-{"total_ms":3133,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":2892,"ops":[{"op":"union","calls":51,"duration_ms":2865},{"op":"filter","calls":22,"duration_ms":4},{"op":"join","calls":13,"duration_ms":1},{"op":"project","calls":9,"duration_ms":1},{"op":"scan","calls":64,"duration_ms":18}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":241,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":232},{"op":"scan","calls":16,"duration_ms":3},{"op":"project","calls":8,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":10}
-Symbols: 44 interned (2503 bytes)
+{"total_ms":3416,"strata":[{"stratum":0,"rules":172,"recursive":false,"iterations":1,"duration_ms":3352,"ops":[{"op":"filter","calls":32,"duration_ms":0},{"op":"project","calls":12,"duration_ms":0},{"op":"union","calls":172,"duration_ms":3326},{"op":"scan","calls":193,"duration_ms":18},{"op":"join","calls":21,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":63,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":60},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":41}
+Symbols: 122 interned (8544 bytes)
