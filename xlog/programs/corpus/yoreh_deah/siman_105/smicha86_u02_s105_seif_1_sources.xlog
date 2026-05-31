@@ -1,0 +1,422 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_1, "Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_tur_yoreh_deah_105_1, "Tur, Yoreh De'ah 105:1").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:1").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:2").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:1:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:2:1-2").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:3:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:4:1").
+source_ref(linked_chullin_97b_4_6, "Chullin 97b:4-6").
+source_ref(linked_pesachim_76a_11_14, "Pesachim 76a:11-14").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:5").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:1:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:2:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:3:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:4:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:5:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:6:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:7:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:8:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:9:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:10:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:11:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:12:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:13:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:14:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:15:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:16:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:17:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:18:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:19:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:20:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:21:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:22:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:23:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:24:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:25:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:26:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:5").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:6").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:7").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:8").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:9").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:10").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:11").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:5").
+source_ref(linked_chullin_97b_4, "Chullin 97b:4").
+source_ref(linked_mishneh_torah_forbidden_foods_15_34, "Mishneh Torah, Forbidden Foods 15:34").
+source_ref(linked_mishneh_torah_heave_offerings_15_9, "Mishneh Torah, Heave Offerings 15:9").
+source_ref(linked_mishneh_torah_heave_offerings_15_10, "Mishneh Torah, Heave Offerings 15:10").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:1:1-14").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:2:1-5").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:3:1-8").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:1:1-5").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:2:1-4").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:3:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:4:1").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_1, "Kereti on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_2, "Kereti on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_3, "Kereti on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_4, "Kereti on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_5, "Kereti on Shulchan Arukh, Yoreh De'ah 105:5").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_105_6, "Kereti on Shulchan Arukh, Yoreh De'ah 105:6").
+source_ref(linked_peleti_on_shulchan_arukh_yoreh_deah_105_1, "Peleti on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_peleti_on_shulchan_arukh_yoreh_deah_105_2, "Peleti on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_peleti_on_shulchan_arukh_yoreh_deah_105_3, "Peleti on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_peleti_on_shulchan_arukh_yoreh_deah_105_4, "Peleti on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:2").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:3").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:4").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:5").
+source_ref(linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 105:1").
+source_ref(linked_arukh_hashulchan_yoreh_deah_105_11, "Arukh HaShulchan, Yoreh De'ah 105:11").
+source_ref(linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1, "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:1").
+
+source_claim(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, ref_yd_105_1, "A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden.").
+source_claim(claim_yd_105_1_less_than_24h_rinsing_sufficient, ref_yd_105_1, "If the cold soaking lasted less than twenty-four hours, rinsing is sufficient.").
+source_claim(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, ref_yd_105_1, "Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking.").
+source_claim(claim_yd_105_1_outside_brine_lenient_view, ref_yd_105_1, "Rema records that some authorities are lenient regarding the part outside the pickling liquid.").
+source_claim(claim_yd_105_1_uncertain_kavush_forbidden, ref_yd_105_1, "Rema rules that doubtful kavush is forbidden.").
+source_claim(claim_yd_105_1_meat_milk_uncertain_kavush_lenient, ref_yd_105_1, "Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking.").
+source_claim(claim_yd_105_1_brine_vinegar_boiling_time_like_cooked, ref_yd_105_1, "If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked.").
+source_claim(claim_yd_105_1_brine_vinegar_short_time_peel_only, ref_yd_105_1, "If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden.").
+source_claim(claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1, "Taz challenges treating a vessel as forbidden after twenty-four-hour cold soaking, arguing that at the time kavush status completes the absorbed taste is not ben-yomo and is permitted bedieved.").
+source_claim(claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2, "Taz records the lenient ruling for the portion outside the pickling liquid.").
+source_claim(claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3, "Taz reads doubtful kavush as a case where the item is seen soaking but the elapsed twenty-four-hour period is doubtful, and he questions the strict ruling by invoking chazakah.").
+source_claim(claim_yd_105_1_tur_yoreh_deah_105_1, linked_tur_yoreh_deah_105_1, "Tur is the upstream halakhic source for the seif's kavush/taste-transfer framework.").
+source_claim(claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1, "Yad Avraham is selected as a traditional directly linked commentary on the kavush clauses of YD 105:1.").
+source_claim(claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2, "Yad Avraham is selected as a traditional directly linked commentary on the kavush clauses of YD 105:1.").
+source_claim(claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1, "Shakh treats the lenient outside-liquid view as primary for ordinary kavush, while noting stricter boundaries for fatty prohibition and related salting cases.").
+source_claim(claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2, "Shakh disputes equating ordinary vinegar with brine and rules that vinegar follows the normal twenty-four-hour kavush threshold.").
+source_claim(claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1, "Shakh explains that below the brine threshold there is no kavush, but brine still has an immediate meliah-like heat effect for peel-level prohibition.").
+source_claim(claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1, "Shakh cross-references the salting/brine rules that bound the YD 105:1 brine clause.").
+source_claim(claim_yd_105_1_chullin_97b_4_6, linked_chullin_97b_4_6, "Chullin preserves Shmuel's formulation that salty is like hot and kavush is like cooked, grounding the seif's core analogy.").
+source_claim(claim_yd_105_1_pesachim_76a_11_14, linked_pesachim_76a_11_14, "Pesachim links cold-with-cold rinsing, salty-like-hot, and kavush-like-cooked boundaries.").
+source_claim(claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1, "Ba'er Hetev records the dispute between Issur ve-Heter's vessel stringency and Taz/Shakh's bedieved leniency for cold-soaked vessels.").
+source_claim(claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2, "Ba'er Hetev summarizes Shakh's ordinary outside-liquid leniency.").
+source_claim(claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3, "Ba'er Hetev records Taz's doubt argument and later rejection of that leniency.").
+source_claim(claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4, "Ba'er Hetev records Shakh's position that ordinary vinegar requires twenty-four hours rather than the quick brine threshold.").
+source_claim(claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5, "Ba'er Hetev records that brine is immediately meliah-like for peel-level prohibition before the full kavush threshold.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1, "Kaf HaChayim records the vessel-kavush dispute and allows reliance on lenient views only under major-loss conditions.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1, "Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1, "Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1, "Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1, "Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1, "Kaf HaChayim records that interrupted soaking does not combine into a continuous twenty-four-hour kavush period bedieved.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1, "Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1, "Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1, "Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1, "Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1, "Kaf HaChayim distinguishes ordinary kavush from cooked hot-liquid cases where the outside portion can be counted more stringently.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1, "Kaf HaChayim distinguishes ordinary kavush from cooked hot-liquid cases where the outside portion can be counted more stringently.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1, "Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1, "Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1, "Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1, "Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1, "Kaf HaChayim limits the meat-with-milk doubtful-kavush leniency when the item will later be cooked, because later cooking revives a Torah-level concern.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1, "Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1, "Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1, "Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1, "Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1, "Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1, "Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1, "Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1, "Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.").
+source_claim(claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1, "Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11, "Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.").
+source_claim(claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1, "Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2, "Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3, "Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1, "Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.").
+source_claim(claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2, "Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.").
+source_claim(claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3, "Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.").
+source_claim(claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4, "Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.").
+source_claim(claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5, "Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.").
+source_claim(claim_yd_105_1_chullin_97b_4, linked_chullin_97b_4, "Chullin preserves Shmuel's formulation that salty is like hot and kavush is like cooked, grounding the seif's core analogy.").
+source_claim(claim_yd_105_1_mishneh_torah_forbidden_foods_15_34, linked_mishneh_torah_forbidden_foods_15_34, "Rambam records that brine from forbidden salted foods transfers prohibition and that pickled non-kosher fish can prohibit unless there is sufficient nullification.").
+source_claim(claim_yd_105_1_mishneh_torah_heave_offerings_15_9, linked_mishneh_torah_heave_offerings_15_9, "Rambam records produce-pickling boundaries where some sharp species transfer prohibition through pickling and others do not.").
+source_claim(claim_yd_105_1_mishneh_torah_heave_offerings_15_10, linked_mishneh_torah_heave_offerings_15_10, "Rambam's olive-pickling rule shows that surface condition affects whether pickled items absorb from each other.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14, "Pri Megadim surveys kavush fundamentals: liquid medium, timing, interruption, vessels, Torah status, and whether kavush is literally cooked or only transfers taste.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5, "Pri Megadim comments on the outside-liquid leniency and its limits.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8, "Pri Megadim analyzes Taz's doubtful-kavush argument and the chazakah boundary.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5, "Pri Megadim on Shakh records the outside-liquid leniency and fatty-prohibition limitation.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4, "Pri Megadim on Shakh records the ordinary-vinegar versus brine threshold dispute.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1, "Pri Megadim on Shakh records the peel-level brine effect before full kavush.").
+source_claim(claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1, "Pri Megadim supplies a supercommentary cross-reference for the brine and salting boundary.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_1, linked_kereti_on_shulchan_arukh_yoreh_deah_105_1, "Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_2, linked_kereti_on_shulchan_arukh_yoreh_deah_105_2, "Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_3, linked_kereti_on_shulchan_arukh_yoreh_deah_105_3, "Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4, linked_kereti_on_shulchan_arukh_yoreh_deah_105_4, "Kereti distinguishes a strict doubt about which item was kavush for twenty-four hours from a lenient chazakah case where elapsed time itself is doubtful.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_5, linked_kereti_on_shulchan_arukh_yoreh_deah_105_5, "Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.").
+source_claim(claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_6, linked_kereti_on_shulchan_arukh_yoreh_deah_105_6, "Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.").
+source_claim(claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_1, linked_peleti_on_shulchan_arukh_yoreh_deah_105_1, "Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_2, linked_peleti_on_shulchan_arukh_yoreh_deah_105_2, "Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3, linked_peleti_on_shulchan_arukh_yoreh_deah_105_3, "Peleti narrows the strict doubtful-kavush rule to cases like two vessels or pieces where one certainly reached the threshold, while chazakah can permit pure elapsed-time doubt.").
+source_claim(claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_4, linked_peleti_on_shulchan_arukh_yoreh_deah_105_4, "Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.").
+source_claim(claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1, "R. Akiva Eiger records that twenty-four-hour kavush requires continuity in the same water; replacing the water or removing the piece interrupts the threshold.").
+source_claim(claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2, "R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.").
+source_claim(claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3, "R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.").
+source_claim(claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4, "R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.").
+source_claim(claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5, "R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.").
+source_claim(claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1, linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1, "Mateh Yehonatan explains how taste can begin before twenty-four hours but only reaches operative taam k'ikar at the full kavush threshold, addressing the vessel noten-taam-lifgam objection.").
+source_claim(claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11, linked_arukh_hashulchan_yoreh_deah_105_11, "Arukh HaShulchan restates the seif and distinguishes strong vinegar, which can follow the quick threshold, from weak vinegar, which follows ordinary liquids.").
+source_claim(claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1, linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1, "Nekudot HaKesef rejects Taz's doubt leniency by arguing that the item's chazakah has already been weakened because it is known to be soaking.").
+
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+supports_claim(rule_yd_105_1_24h_cold_soak_prohibits_all, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+supports_claim(rule_yd_105_1_less_than_24h_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+supports_claim(rule_yd_105_1_outside_brine_forbidden, claim_yd_105_1_rema_outside_brine_forbidden_by_spread).
+supports_claim(rule_yd_105_1_outside_brine_lenient, claim_yd_105_1_outside_brine_lenient_view).
+supports_claim(rule_yd_105_1_uncertain_kavush_forbidden, claim_yd_105_1_uncertain_kavush_forbidden).
+supports_claim(rule_yd_105_1_meat_milk_uncertain_kavush_lenient, claim_yd_105_1_meat_milk_uncertain_kavush_lenient).
+supports_claim(rule_yd_105_1_brine_vinegar_cooked_status, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+supports_claim(rule_yd_105_1_brine_vinegar_prohibits_all, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+supports_claim(rule_yd_105_1_brine_vinegar_short_peel, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_tur_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_tur_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_24h_cold_soak_prohibits_all, claim_yd_105_1_tur_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_fatty_or_charif_outside_piece_stringent, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_brine_vinegar_short_peel, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_chullin_97b_4_6).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_chullin_97b_4_6).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pesachim_76a_11_14).
+supports_claim(rule_yd_105_1_less_than_24h_rinsing, claim_yd_105_1_pesachim_76a_11_14).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_pesachim_76a_11_14).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1).
+supports_claim(rule_yd_105_1_continuous_same_liquid_required, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1).
+supports_claim(rule_yd_105_1_fatty_or_charif_outside_piece_stringent, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1).
+supports_claim(rule_yd_105_1_fatty_or_charif_outside_piece_stringent, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1).
+supports_claim(rule_yd_105_1_fatty_or_charif_outside_piece_stringent, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1).
+supports_claim(rule_yd_105_1_meat_milk_doubt_later_cooking_strict, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1).
+supports_claim(rule_yd_105_1_strong_vinegar_quick_threshold, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1).
+supports_claim(rule_yd_105_1_strong_vinegar_quick_threshold, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1).
+supports_claim(rule_yd_105_1_strong_vinegar_quick_threshold, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1).
+supports_claim(rule_yd_105_1_kavush_sixty_nullification, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1).
+supports_claim(rule_yd_105_1_kavush_sixty_nullification, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1).
+supports_claim(rule_yd_105_1_kavush_sixty_nullification, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1).
+supports_claim(rule_yd_105_1_kavush_sixty_nullification, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_chullin_97b_4).
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_chullin_97b_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_mishneh_torah_forbidden_foods_15_34).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_mishneh_torah_forbidden_foods_15_34).
+supports_claim(rule_yd_105_1_kavush_sixty_nullification, claim_yd_105_1_mishneh_torah_forbidden_foods_15_34).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_mishneh_torah_heave_offerings_15_9).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_mishneh_torah_heave_offerings_15_9).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_mishneh_torah_heave_offerings_15_10).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_mishneh_torah_heave_offerings_15_10).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14).
+supports_claim(rule_yd_105_1_kavush_solid_in_liquid_required, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14).
+supports_claim(rule_yd_105_1_continuous_same_liquid_required, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14).
+supports_claim(rule_yd_105_1_kavush_vessel_bedieved_lenient_taz, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5).
+supports_claim(rule_yd_105_1_outside_piece_lenient_shakh, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5).
+supports_claim(rule_yd_105_1_fatty_or_charif_outside_piece_stringent, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1).
+supports_claim(rule_yd_105_1_brine_meliah_immediate_peel, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_6).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_continuous_same_liquid_required, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_continuous_same_liquid_required, claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_kavush_vessel_stringent_issur_veheter, claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11).
+supports_claim(rule_yd_105_1_vinegar_requires_24h_shakh, claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11).
+supports_claim(rule_yd_105_1_strong_vinegar_quick_threshold, claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11).
+supports_claim(rule_yd_105_1_source_chain_provenance, claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1).
+supports_claim(rule_yd_105_1_uncertain_which_item_forbidden, claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1).

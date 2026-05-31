@@ -83,10 +83,17 @@ The encoding agent does not wait for a human reply.
 
 After opening the review artifact, it must:
 
-1. update the goal ledger to `awaiting_human`;
-2. add the artifact URL;
-3. schedule or rely on the review monitor;
-4. select the next eligible slice.
+1. verify commentary source-chain expansion and second-pass re-encoding gates
+   passed;
+2. update the goal ledger to `awaiting_human`;
+3. add the artifact URL;
+4. schedule or rely on the review monitor;
+5. select the next eligible slice.
+
+A first-pass Shulchan-Arukh-only encoding must not enter `awaiting_human`.
+Commentaries and upstream sources may add semantics, authority worlds, and
+rules, so every seif requires the second-pass re-encoding evidence before human
+review is requested.
 
 The review monitor must run:
 
@@ -136,4 +143,3 @@ Merge automation must reject the branch if:
 
 Human approval is necessary but not sufficient. Green machine validation and
 scope verification are also required.
-
