@@ -1,53 +1,21 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_10.
 
-item(case_loss_initially_liquid_solidified_less_than_sixty).
-legal_category(case_loss_initially_liquid_solidified_less_than_sixty, initially_liquid_then_solidified).
-legal_category(case_loss_initially_liquid_solidified_less_than_sixty, forbidden_stomach_milk).
-legal_category(case_loss_initially_liquid_solidified_less_than_sixty, cheese_setting_context).
-legal_category(case_loss_initially_liquid_solidified_less_than_sixty, less_than_sixty_ratio).
-legal_category(case_loss_initially_liquid_solidified_less_than_sixty, loss_context).
-
-private pred expected_normative(symbol, symbol, symbol, symbol).
-private pred actual_normative(symbol, symbol, symbol, symbol).
-private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred expected_conflict(symbol, symbol, symbol).
 private pred actual_conflict(symbol, symbol, symbol).
 private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
-expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, treated_as_liquid, claim_yd_87_10_initially_liquid_solidified_treated_liquid).
-expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, prohibited, claim_yd_87_10_initially_liquid_solidified_treated_liquid).
-expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, permitted, claim_yd_87_10_loss_leniency).
-
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
-
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
-
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
-
+expected_conflict(claim_yd_87_10_initial_cooling_precaution, claim_yd_87_10_after_fact_no_concern_before_salt_or_day, after_fact_limits_initial_precaution).
+expected_conflict(claim_yd_87_10_salted_or_day_forbidden_rennet, claim_yd_87_10_insufficient_salting_after_fact, effective_salting_threshold).
+expected_conflict(claim_yd_87_10_liquid_rennet_requires_sixty, claim_yd_87_10_solid_rennet_no_sixty_needed, liquid_solid_rennet_boundary).
 expected_conflict(claim_yd_87_10_initially_liquid_solidified_treated_liquid, claim_yd_87_10_loss_leniency, loss_leniency_limits_strict_liquid_status).
+expected_conflict(claim_yd_87_10_dried_stomach_skin_permitted, claim_yd_87_10_dried_skin_initial_stringency, dried_skin_initial_use_boundary).
+expected_conflict(claim_yd_87_10_dried_stomach_skin_permitted, claim_yd_87_10_softened_dried_skin_forbidden, softened_dried_skin_boundary).
+expected_conflict(claim_yd_87_10_upstream_stomach_contents_permitted, claim_yd_87_10_upstream_stomach_skin_forbidden, stomach_contents_vs_skin_boundary).
 
-actual_conflict(ClaimA, ClaimB, Reason) :-
-  conflict(ClaimA, ClaimB, Reason).
-
-missing_conflict(ClaimA, ClaimB, Reason) :-
-  expected_conflict(ClaimA, ClaimB, Reason),
-  not actual_conflict(ClaimA, ClaimB, Reason).
-
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  actual_conflict(ClaimA, ClaimB, Reason),
-  not expected_conflict(ClaimA, ClaimB, Reason).
-
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-:- missing_conflict(ClaimA, ClaimB, Reason).
-:- unexpected_conflict(ClaimA, ClaimB, Reason).
-
-?- normative_outcome(World, Item, Outcome, Claim).
-?- conflict(ClaimA, ClaimB, Reason).
+actual_conflict(A, B, Reason) :- conflict(A, B, Reason).
+missing_conflict(A, B, Reason) :- expected_conflict(A, B, Reason), not actual_conflict(A, B, Reason).
+unexpected_conflict(A, B, Reason) :- actual_conflict(A, B, Reason), not expected_conflict(A, B, Reason).
+:- missing_conflict(A, B, Reason).
+:- unexpected_conflict(A, B, Reason).
+?- conflict(A, B, Reason).

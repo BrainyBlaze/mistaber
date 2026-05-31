@@ -1,0 +1,126 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+source_ref(ref_shulchan_arukh_yoreh_deah_87_8, "Shulchan Arukh, Yoreh De'ah 87:8").
+source_ref(ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_23_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:23:1").
+source_ref(ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_20, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:20").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_71_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:71:1").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_72_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:72:1").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_73_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:73:1").
+source_ref(ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_19, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:19").
+source_ref(ref_peri_megadim_on_yoreh_deah_siftei_daat_87_23_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 87:23:1").
+source_ref(ref_peleti_on_shulchan_arukh_yoreh_deah_87_16, "Peleti on Shulchan Arukh, Yoreh De'ah 87:16").
+source_ref(ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_89_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 89:7:1").
+
+source_claim(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, ref_shulchan_arukh_yoreh_deah_87_8, "Nesiubei dechalba, milk extracted from curdled cheese, is not included in milk-water and is Torah-forbidden in the meat-with-milk context.").
+source_claim(claim_yd_87_8_milk_water_definition, ref_shulchan_arukh_yoreh_deah_87_8, "Milk-water is the waterlike remnant after nesiubei are cooked, foodstuff floats above, and only mere water remains.").
+source_claim(claim_yd_87_8_shach_cross_reference_boundary, ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_23_1, "Shach treats the nesiubei-not-milk-water point through his cross-reference to the related siman 81 discussion.").
+source_claim(claim_yd_87_8_baer_hetev_shach_cross_reference, ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_20, "Ba'er Hetev points to Shach's siman 81 treatment to reconcile the Shulchan Arukh's nesiubei and milk-water language.").
+source_claim(claim_yd_87_8_beer_hagolah_tur_rosh_source_chain, ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_19, "Be'er HaGolah cites Tur in the name of Rosh and a related siman 81 note as the source chain for the nesiubei and milk-water distinction.").
+source_claim(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_71_1, "Kaf HaChayim records that accepted law follows the Shulchan Arukh: nesiubei dechalba is Torah-forbidden, while true milk-water is rabbinically forbidden.").
+source_claim(claim_yd_87_8_kaf_benefit_stringency, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_71_1, "Kaf HaChayim records practical stringency to forbid benefit from nesiubei meat-with-milk even in great loss.").
+source_claim(claim_yd_87_8_kaf_filtered_medical_preparation, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_72_1, "Kaf HaChayim permits a non-danger patient to use a prepared medical process only after the chicken is roasted for blood concerns and the nesiubei liquid is cooked and filtered clear.").
+source_claim(claim_yd_87_8_kaf_distilled_no_taste_permission, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_73_1, "Kaf HaChayim permits a suffering non-danger patient to drink distilled waters from milk-water during a meat meal when they have no milk taste or smell.").
+source_claim(claim_yd_87_8_peri_megadim_mechaber_practice, ref_peri_megadim_on_yoreh_deah_siftei_daat_87_23_1, "Peri Megadim records that practical law follows the Mechaber for nesiubei dechalba, even to forbid benefit in great loss.").
+source_claim(claim_yd_87_8_peri_megadim_double_doubt_unresolved, ref_peri_megadim_on_yoreh_deah_siftei_daat_87_23_1, "Peri Megadim leaves unresolved whether another doubt can combine with the nesiubei dispute to form a double-doubt leniency.").
+source_claim(claim_yd_87_8_peleti_tosafot_rabbinic_view, ref_peleti_on_shulchan_arukh_yoreh_deah_87_16, "Peleti preserves the Tosafot-style view that kutach made from nesiubei dechalba is rabbinically, not Torah, prohibited.").
+source_claim(claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water, ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_89_7_1, "Kaf HaChayim records that a patient drinking milk-water medicinally after meat need not wait more than one hour after birkat hamazon.").
+
+supports_claim(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+supports_claim(rule_yd_87_8_milk_water_definition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+supports_claim(rule_yd_87_8_milk_water_definition, claim_yd_87_8_milk_water_definition).
+supports_claim(rule_yd_87_8_milk_water_definition, claim_yd_87_8_shach_cross_reference_boundary).
+supports_claim(rule_yd_87_8_milk_water_definition, claim_yd_87_8_baer_hetev_shach_cross_reference).
+supports_claim(rule_yd_87_8_milk_water_definition, claim_yd_87_8_beer_hagolah_tur_rosh_source_chain).
+supports_claim(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+supports_claim(rule_yd_87_8_kaf_rabbinic_milk_water_boundary, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+supports_claim(rule_yd_87_8_nesiubei_benefit_stringency, claim_yd_87_8_kaf_benefit_stringency).
+supports_claim(rule_yd_87_8_filtered_medical_preparation, claim_yd_87_8_kaf_filtered_medical_preparation).
+supports_claim(rule_yd_87_8_distilled_milk_water_medical_permission, claim_yd_87_8_kaf_distilled_no_taste_permission).
+supports_claim(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_peri_megadim_mechaber_practice).
+supports_claim(rule_yd_87_8_nesiubei_benefit_stringency, claim_yd_87_8_peri_megadim_mechaber_practice).
+supports_claim(rule_yd_87_8_double_doubt_boundary, claim_yd_87_8_peri_megadim_double_doubt_unresolved).
+supports_claim(rule_yd_87_8_peleti_rabbinic_view, claim_yd_87_8_peleti_tosafot_rabbinic_view).
+supports_claim(rule_yd_87_8_milk_water_after_meat_wait, claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water).
+
+authority(baer_hetev).
+authority(beer_hagolah).
+authority(kaf_hachayim).
+authority(mechaber).
+authority(peleti).
+authority(peri_megadim).
+authority(shach).
+authority(tosafot).
+world(baer_hetev).
+world(beer_hagolah).
+world(kaf_hachayim).
+world(mechaber).
+world(peleti).
+world(peri_megadim).
+world(shach).
+world(tosafot).
+
+holds_in(mechaber, mechaber, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+holds_in(mechaber, mechaber, claim_yd_87_8_milk_water_definition).
+holds_in(shach, shach, claim_yd_87_8_shach_cross_reference_boundary).
+holds_in(baer_hetev, baer_hetev, claim_yd_87_8_baer_hetev_shach_cross_reference).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_87_8_beer_hagolah_tur_rosh_source_chain).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_8_kaf_benefit_stringency).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_8_kaf_filtered_medical_preparation).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_8_kaf_distilled_no_taste_permission).
+holds_in(peri_megadim, peri_megadim, claim_yd_87_8_peri_megadim_mechaber_practice).
+holds_in(peri_megadim, peri_megadim, claim_yd_87_8_peri_megadim_double_doubt_unresolved).
+holds_in(peleti, peleti, claim_yd_87_8_peleti_tosafot_rabbinic_view).
+holds_in(tosafot, tosafot, claim_yd_87_8_peleti_tosafot_rabbinic_view).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water).
+
+condition(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, nesiubei_dechalba).
+condition(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, curdled_cheese_extract).
+condition(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, meat).
+condition(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, meat_milk_context).
+condition(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited, torah_law_context).
+condition(claim_yd_87_8_milk_water_definition, cooked_nesiubei_residue).
+condition(claim_yd_87_8_milk_water_definition, floating_foodstuff_removed).
+condition(claim_yd_87_8_milk_water_definition, waterlike_remnant).
+condition(claim_yd_87_8_milk_water_definition, milk_water_definition_context).
+condition(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, nesiubei_dechalba).
+condition(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, true_milk_water).
+condition(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, rabbinic_context).
+condition(claim_yd_87_8_kaf_filtered_medical_preparation, filtered_clear_nesiubei_water).
+condition(claim_yd_87_8_kaf_filtered_medical_preparation, non_danger_patient).
+condition(claim_yd_87_8_kaf_filtered_medical_preparation, medical_context).
+condition(claim_yd_87_8_kaf_distilled_no_taste_permission, distilled_milk_water).
+condition(claim_yd_87_8_kaf_distilled_no_taste_permission, no_milk_taste).
+condition(claim_yd_87_8_kaf_distilled_no_taste_permission, no_milk_smell).
+condition(claim_yd_87_8_peri_megadim_double_doubt_unresolved, double_doubt_context).
+condition(claim_yd_87_8_peleti_tosafot_rabbinic_view, nesiubei_dechalba).
+condition(claim_yd_87_8_peleti_tosafot_rabbinic_view, kutach_context).
+condition(claim_yd_87_8_peleti_tosafot_rabbinic_view, tosafot_view_context).
+exception_to(claim_yd_87_8_milk_water_definition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+exception_to(claim_yd_87_8_kaf_distilled_no_taste_permission, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+exception_to(claim_yd_87_8_kaf_filtered_medical_preparation, claim_yd_87_8_kaf_benefit_stringency).

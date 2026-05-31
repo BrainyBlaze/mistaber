@@ -1,68 +1,22 @@
-domain source_ref: symbol.
 domain source_claim: symbol.
-domain rule_id: symbol.
-domain evidence_id: symbol.
-domain authority: symbol.
 domain world: symbol.
 domain item: symbol.
 domain category: symbol.
 domain outcome: symbol.
 
-pred source_ref(source_ref, symbol).
-pred source_claim(source_claim, source_ref, symbol).
-pred supports_claim(rule_id, source_claim).
-pred evidence_artifact(evidence_id, symbol, symbol).
-pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
-pred authority(authority).
-pred world(world).
-pred holds_in(world, authority, source_claim).
 pred item(item).
 pred food(item).
 pred legal_category(item, category).
 pred food_category(item, category).
 pred contains(item, item).
-pred condition(source_claim, symbol).
-pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_87_9, "Shulchan Arukh, Yoreh De'ah 87:9").
-
-source_claim(claim_yd_87_9_stomach_milk_not_milk_permitted, ref_yd_87_9, "Milk found in the stomach is not considered milk, and meat may be cooked in it, even in its liquid part.").
-source_claim(claim_yd_87_9_forbidding_view, ref_yd_87_9, "Some authorities forbid cooking meat with milk found in the stomach.").
-source_claim(claim_yd_87_9_rema_custom_forbids, ref_yd_87_9, "Rema records that the custom follows the forbidding view for milk found in the stomach.").
-
-supports_claim(rule_yd_87_9_stomach_milk_not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted).
-supports_claim(rule_yd_87_9_stomach_milk_cooking_permit, claim_yd_87_9_stomach_milk_not_milk_permitted).
-supports_claim(rule_yd_87_9_forbidding_view, claim_yd_87_9_forbidding_view).
-supports_claim(rule_yd_87_9_rema_custom_forbids, claim_yd_87_9_rema_custom_forbids).
-
-authority(mechaber).
-authority(yesh_osrim).
-authority(rema).
-world(mechaber).
-world(yesh_osrim).
-world(rema).
-
-holds_in(mechaber, mechaber, claim_yd_87_9_stomach_milk_not_milk_permitted).
-holds_in(yesh_osrim, yesh_osrim, claim_yd_87_9_forbidding_view).
-holds_in(rema, rema, claim_yd_87_9_rema_custom_forbids).
-
-condition(claim_yd_87_9_stomach_milk_not_milk_permitted, stomach_milk).
-condition(claim_yd_87_9_stomach_milk_not_milk_permitted, clear_stomach_milk).
-condition(claim_yd_87_9_stomach_milk_not_milk_permitted, meat).
-condition(claim_yd_87_9_stomach_milk_not_milk_permitted, cooking_context).
-condition(claim_yd_87_9_forbidding_view, stomach_milk).
-condition(claim_yd_87_9_forbidding_view, meat).
-condition(claim_yd_87_9_forbidding_view, cooking_context).
-condition(claim_yd_87_9_rema_custom_forbids, stomach_milk).
-condition(claim_yd_87_9_rema_custom_forbids, custom_context).
-condition(claim_yd_87_9_rema_custom_forbids, meat).
-condition(claim_yd_87_9_rema_custom_forbids, cooking_context).
-
-exception_to(claim_yd_87_9_stomach_milk_not_milk_permitted, claim_yd_87_3_scope_pure_domesticated).
 conflict(claim_yd_87_9_stomach_milk_not_milk_permitted, claim_yd_87_9_forbidding_view, stomach_milk_authority_dispute).
 conflict(claim_yd_87_9_stomach_milk_not_milk_permitted, claim_yd_87_9_rema_custom_forbids, custom_follows_forbidding_view).
+conflict(claim_yd_87_9_rambam_stomach_milk_filth_permitted, claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden, upstream_stomach_milk_tension).
+conflict(claim_yd_87_9_taz_rt_clear_only_rashi_congealed, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law, congealed_stomach_milk_scope).
+conflict(claim_yd_87_9_arukh_halacha_like_rif_rambam, claim_yd_87_9_kaf_clear_forbidden_bedieved, clear_stomach_milk_practice_boundary).
 
 normative_outcome(mechaber, Case, not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted) :-
   legal_category(Case, stomach_milk),
@@ -78,24 +32,100 @@ normative_outcome(mechaber, Case, permitted, claim_yd_87_9_stomach_milk_not_milk
   legal_category(Case, clear_stomach_milk),
   legal_category(Case, cooking_context).
 
-normative_outcome(yesh_osrim, Case, prohibited, claim_yd_87_9_forbidding_view) :-
+normative_outcome(rambam, Case, permitted, claim_yd_87_9_rambam_stomach_milk_filth_permitted) :-
   legal_category(Case, meat),
   legal_category(Case, stomach_milk),
   legal_category(Case, cooking_context).
+
+normative_outcome(rambam, Case, not_milk, claim_yd_87_9_rambam_stomach_milk_filth_permitted) :-
+  legal_category(Case, stomach_milk),
+  legal_category(Case, changed_in_intestines_context).
+
+normative_outcome(shach, Case, not_milk, claim_yd_87_9_shach_stomach_milk_filth_not_food) :-
+  legal_category(Case, stomach_milk),
+  legal_category(Case, filth_status_context).
+
+normative_outcome(baer_hetev, Case, not_milk, claim_yd_87_9_baer_hetev_filth_reason) :-
+  legal_category(Case, stomach_milk),
+  legal_category(Case, filth_status_context).
+
+normative_outcome(kaf_hachayim, Case, not_milk, claim_yd_87_9_kaf_stomach_milk_filth_not_food) :-
+  legal_category(Case, stomach_milk),
+  legal_category(Case, filth_status_context).
+
+normative_outcome(peri_megadim, Case, not_milk, claim_yd_87_9_peri_still_filth_even_if_sets) :-
+  legal_category(Case, stomach_milk),
+  legal_category(Case, setting_agent_context).
 
 normative_outcome(yesh_osrim, Case, prohibited, claim_yd_87_9_forbidding_view) :-
   legal_category(Case, meat),
   legal_category(Case, clear_stomach_milk),
   legal_category(Case, cooking_context).
 
-normative_outcome(rema, Case, prohibited, claim_yd_87_9_rema_custom_forbids) :-
+normative_outcome(rabbeinu_tam, Case, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed) :-
   legal_category(Case, meat),
-  legal_category(Case, stomach_milk),
-  legal_category(Case, cooking_context),
-  legal_category(Case, custom_context).
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, cooking_context).
 
 normative_outcome(rema, Case, prohibited, claim_yd_87_9_rema_custom_forbids) :-
   legal_category(Case, meat),
   legal_category(Case, clear_stomach_milk),
   legal_category(Case, cooking_context),
   legal_category(Case, custom_context).
+
+normative_outcome(shach, Case, prohibited, claim_yd_87_9_shach_clear_forbidden_custom) :-
+  legal_category(Case, meat),
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, cooking_context),
+  legal_category(Case, custom_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_9_kaf_clear_forbidden_bedieved) :-
+  legal_category(Case, meat),
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, after_fact_context).
+
+normative_outcome(rashi, Case, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed) :-
+  legal_category(Case, meat),
+  legal_category(Case, congealed_stomach_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(maharshal, Case, prohibited, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law) :-
+  legal_category(Case, meat),
+  legal_category(Case, congealed_stomach_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(shach, Case, prohibited, claim_yd_87_9_shach_congealed_initial_marit_ayin) :-
+  legal_category(Case, meat),
+  legal_category(Case, congealed_stomach_milk),
+  legal_category(Case, initial_use_context),
+  legal_category(Case, marit_ayin_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_9_kaf_congealed_initial_stringency) :-
+  legal_category(Case, meat),
+  legal_category(Case, congealed_stomach_milk),
+  legal_category(Case, initial_use_context).
+
+normative_outcome(arukh_hashulchan, Case, permitted, claim_yd_87_9_arukh_halacha_like_rif_rambam) :-
+  legal_category(Case, meat),
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, cooking_context),
+  legal_category(Case, rif_rambam_context).
+
+normative_outcome(arukh_hashulchan, Case, prohibited, claim_yd_87_9_arukh_salted_soaked_boundary) :-
+  legal_category(Case, salted_or_soaked_in_stomach),
+  legal_category(Case, meat_taste_absorbed),
+  legal_category(Case, cheese_setting_context).
+
+normative_outcome(baer_hetev, Case, permitted, claim_yd_87_9_baer_hetev_cross_after_fact) :-
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, after_fact_context),
+  legal_category(Case, mixed_stomachs).
+
+normative_outcome(kaf_hachayim, Case, permitted, claim_yd_87_9_kaf_cross_after_fact) :-
+  legal_category(Case, clear_stomach_milk),
+  legal_category(Case, after_fact_context),
+  legal_category(Case, mixed_stomachs).
+
+normative_outcome(bavli, Case, prohibited, claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden) :-
+  legal_category(Case, stomach_cooked_in_own_milk),
+  legal_category(Case, cooking_context).
