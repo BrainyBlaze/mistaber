@@ -6,17 +6,37 @@ legal_category(case_lchatchila_salt_in_forbidden_vessel, salted_in_forbidden_ves
 legal_category(case_lchatchila_salt_in_forbidden_vessel, vessel_absorbed_issur).
 legal_category(case_lchatchila_salt_in_forbidden_vessel, lchatchila).
 
+item(case_unrinsed_cheese_salted_in_mold).
+legal_category(case_unrinsed_cheese_salted_in_mold, cheese).
+legal_category(case_unrinsed_cheese_salted_in_mold, made_in_gentile_mold).
+legal_category(case_unrinsed_cheese_salted_in_mold, salted_in_mold).
+legal_category(case_unrinsed_cheese_salted_in_mold, no_visible_issur_residue).
+
+private pred unexpected_bedieved_permission(symbol, symbol, symbol).
+private pred unexpected_unrinsed_permission(symbol, symbol, symbol).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_bedieved_permission(symbol, symbol, symbol).
 
 expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, vessel_bland_for_emission, claim_yd_105_12_vessel_absorption_not_extracted_by_salting).
 expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, prohibited_lchatchila, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden).
+expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, lchatchila_distance_from_ugliness, claim_yd_105_12_lchatchila_distance_from_ugliness).
+expected_normative(mechaber, case_unrinsed_cheese_salted_in_mold, rinse_required, claim_yd_105_12_rinsing_required_no_kelipah).
+expected_normative(mechaber, case_unrinsed_cheese_salted_in_mold, no_kelipah_required, claim_yd_105_12_rinsing_required_no_kelipah).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_bedieved_permission(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = permitted_bedieved.
+
+unexpected_unrinsed_permission(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Item = case_unrinsed_cheese_salted_in_mold,
+  Outcome = permitted.
 
 missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
@@ -26,12 +46,9 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_bedieved_permission(Item, Outcome, Claim) :-
-  actual_normative(rema, Item, Outcome, Claim),
-  Outcome = permitted_bedieved.
-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 :- unexpected_bedieved_permission(Item, Outcome, Claim).
+:- unexpected_unrinsed_permission(Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
