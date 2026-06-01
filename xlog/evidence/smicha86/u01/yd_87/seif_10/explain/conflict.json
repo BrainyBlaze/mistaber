@@ -1,12 +1,12 @@
 {
   "parse": {
-    "statements": 31,
+    "statements": 18,
     "cache_hits": 0,
-    "cache_misses": 31
+    "cache_misses": 18
   },
   "ast": {
-    "rules": 16,
-    "queries": 2,
+    "rules": 10,
+    "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
@@ -15,7 +15,7 @@
   },
   "rir": {
     "status": "ok",
-    "sccs": 18
+    "sccs": 8
   },
   "optimizer": {
     "status": "ok",
@@ -38,146 +38,92 @@
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:42aabc3bb95ff1bd",
-      "head": "item(case_loss_initially_liquid_solidified_less_than_sixty)",
+      "rule_id": "rule:source:0:f3e0ef268e3fa49c",
+      "head": "expected_conflict(claim_yd_87_10_initial_cooling_precaution, claim_yd_87_10_after_fact_no_concern_before_salt_or_day, after_fact_limits_initial_precaution)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "42aabc3bb95ff1bd",
+      "generation_trace_hash": "f3e0ef268e3fa49c",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:07943f8f7aff81ed",
-      "head": "legal_category(case_loss_initially_liquid_solidified_less_than_sixty, initially_liquid_then_solidified)",
+      "rule_id": "rule:source:1:d6f3e042442e5772",
+      "head": "expected_conflict(claim_yd_87_10_salted_or_day_forbidden_rennet, claim_yd_87_10_insufficient_salting_after_fact, effective_salting_threshold)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "07943f8f7aff81ed",
+      "generation_trace_hash": "d6f3e042442e5772",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:2e4255ea12ab28df",
-      "head": "legal_category(case_loss_initially_liquid_solidified_less_than_sixty, forbidden_stomach_milk)",
+      "rule_id": "rule:source:2:3e3b152fe4c03131",
+      "head": "expected_conflict(claim_yd_87_10_liquid_rennet_requires_sixty, claim_yd_87_10_solid_rennet_no_sixty_needed, liquid_solid_rennet_boundary)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "2e4255ea12ab28df",
+      "generation_trace_hash": "3e3b152fe4c03131",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:a11c834d8bc86a8c",
-      "head": "legal_category(case_loss_initially_liquid_solidified_less_than_sixty, cheese_setting_context)",
-      "source_kind": "source",
-      "source_span": "rule_index:3",
-      "generation_trace_hash": "a11c834d8bc86a8c",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:4:24f45957838334bf",
-      "head": "legal_category(case_loss_initially_liquid_solidified_less_than_sixty, less_than_sixty_ratio)",
-      "source_kind": "source",
-      "source_span": "rule_index:4",
-      "generation_trace_hash": "24f45957838334bf",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:5:8ea73af85b4a98e3",
-      "head": "legal_category(case_loss_initially_liquid_solidified_less_than_sixty, loss_context)",
-      "source_kind": "source",
-      "source_span": "rule_index:5",
-      "generation_trace_hash": "8ea73af85b4a98e3",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:6:105b677649cf951d",
-      "head": "expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, treated_as_liquid, claim_yd_87_10_initially_liquid_solidified_treated_liquid)",
-      "source_kind": "source",
-      "source_span": "rule_index:6",
-      "generation_trace_hash": "105b677649cf951d",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:7:87b4e5d0cadc9704",
-      "head": "expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, prohibited, claim_yd_87_10_initially_liquid_solidified_treated_liquid)",
-      "source_kind": "source",
-      "source_span": "rule_index:7",
-      "generation_trace_hash": "87b4e5d0cadc9704",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:8:6a59c9470042d7e5",
-      "head": "expected_normative(rema, case_loss_initially_liquid_solidified_less_than_sixty, permitted, claim_yd_87_10_loss_leniency)",
-      "source_kind": "source",
-      "source_span": "rule_index:8",
-      "generation_trace_hash": "6a59c9470042d7e5",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:9:c0397aac5ecb52aa",
-      "head": "actual_normative(World, Item, Outcome, Claim)",
-      "source_kind": "source",
-      "source_span": "rule_index:9",
-      "generation_trace_hash": "c0397aac5ecb52aa",
-      "support_relation_ids": ["normative_outcome"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:10:0c883b52d0f09f1e",
-      "head": "missing_expected(World, Item, Outcome, Claim)",
-      "source_kind": "source",
-      "source_span": "rule_index:10",
-      "generation_trace_hash": "0c883b52d0f09f1e",
-      "support_relation_ids": ["actual_normative", "expected_normative"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:11:a5fa9ffa626742dc",
-      "head": "unexpected_normative(World, Item, Outcome, Claim)",
-      "source_kind": "source",
-      "source_span": "rule_index:11",
-      "generation_trace_hash": "a5fa9ffa626742dc",
-      "support_relation_ids": ["actual_normative", "expected_normative"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:12:02b9a26cc973760c",
+      "rule_id": "rule:source:3:02b9a26cc973760c",
       "head": "expected_conflict(claim_yd_87_10_initially_liquid_solidified_treated_liquid, claim_yd_87_10_loss_leniency, loss_leniency_limits_strict_liquid_status)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:3",
       "generation_trace_hash": "02b9a26cc973760c",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:13:5107197e0f741a27",
-      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
+      "rule_id": "rule:source:4:b0f7ef0baa92e6b0",
+      "head": "expected_conflict(claim_yd_87_10_dried_stomach_skin_permitted, claim_yd_87_10_dried_skin_initial_stringency, dried_skin_initial_use_boundary)",
       "source_kind": "source",
-      "source_span": "rule_index:13",
-      "generation_trace_hash": "5107197e0f741a27",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "b0f7ef0baa92e6b0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:306217bc5c34114f",
+      "head": "expected_conflict(claim_yd_87_10_dried_stomach_skin_permitted, claim_yd_87_10_softened_dried_skin_forbidden, softened_dried_skin_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "306217bc5c34114f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:7303906b1315fde2",
+      "head": "expected_conflict(claim_yd_87_10_upstream_stomach_contents_permitted, claim_yd_87_10_upstream_stomach_skin_forbidden, stomach_contents_vs_skin_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "7303906b1315fde2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:d51fe4cf86b0c7b3",
+      "head": "actual_conflict(A, B, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "d51fe4cf86b0c7b3",
       "support_relation_ids": ["conflict"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:14:6487b60544d59608",
-      "head": "missing_conflict(ClaimA, ClaimB, Reason)",
+      "rule_id": "rule:source:8:fee91215afc48452",
+      "head": "missing_conflict(A, B, Reason)",
       "source_kind": "source",
-      "source_span": "rule_index:14",
-      "generation_trace_hash": "6487b60544d59608",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "fee91215afc48452",
       "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:15:10c13330c2b06413",
-      "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
+      "rule_id": "rule:source:9:d438db32df888cc1",
+      "head": "unexpected_conflict(A, B, Reason)",
       "source_kind": "source",
-      "source_span": "rule_index:15",
-      "generation_trace_hash": "10c13330c2b06413",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "d438db32df888cc1",
       "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     }
@@ -185,17 +131,9 @@
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
-      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "query_id": "query:source:0:conflict(A, B, Reason)",
+      "query": "conflict(A, B, Reason)",
       "answer_relation": "__xlog_query_0",
-      "rule_ids": [],
-      "source_facts": [],
-      "rejected_alternatives": []
-    },
-    {
-      "query_id": "query:source:1:conflict(ClaimA, ClaimB, Reason)",
-      "query": "conflict(ClaimA, ClaimB, Reason)",
-      "answer_relation": "__xlog_query_1",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []

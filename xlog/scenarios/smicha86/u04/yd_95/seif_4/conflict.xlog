@@ -15,10 +15,15 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred expected_exception(symbol, symbol).
 private pred actual_exception(symbol, symbol).
 private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_ashes_exception_to_attached_fat_sixty_requirement, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
 expected_exception(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+expected_conflict(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_source_chain_taz_shakh_objection_boundary, ash_permission_questioned_by_taz_shakh_and_later_commentary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -38,12 +43,26 @@ missing_exception(ClaimA, ClaimB) :-
   expected_exception(ClaimA, ClaimB),
   not actual_exception(ClaimA, ClaimB).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 :- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

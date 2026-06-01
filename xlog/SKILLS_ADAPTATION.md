@@ -65,7 +65,9 @@ XLOG adaptation:
 - outputs source fetch logs and source claim tables under `xlog/evidence/`;
 - no direct HTTP fallback;
 - derivation chains become provenance inputs for XLOG rules;
-- interpretive decisions become human-visible source claims and review items.
+- interpretive decisions become human-visible source claims and review items;
+- commentary and upstream source expansion is mandatory before human review,
+  because those sources may add semantics, worlds, exceptions, and rules.
 
 GDSD mapping:
 
@@ -92,7 +94,10 @@ XLOG adaptation:
 - every public predicate must pass ontology grounding before use;
 - modal/world encoding is implemented in XLOG idioms and validated through XLOG
   execution paths;
-- provenance facts replace directive-only source attribution.
+- provenance facts replace directive-only source attribution;
+- every seif receives a mandatory second-pass XLOG re-encoding after commentary
+  expansion, with each first-pass claim and rule preserved, refined, split,
+  rejected, or escalated.
 
 GDSD mapping:
 
@@ -124,7 +129,9 @@ XLOG adaptation:
 - keeps QA separation between natural-language questions and executable
   scenario setup;
 - records evidence manifests and validation reports for each slice;
-- treats explain/provenance evidence as load-bearing.
+- treats explain/provenance evidence as load-bearing;
+- fails human-review readiness when commentary source-chain expansion or
+  second-pass re-encoding evidence is missing.
 
 GDSD mapping:
 
@@ -243,4 +250,3 @@ It removes the throughput bottleneck:
 | HLL validation report | `xlog/evidence/<slice>/validation-report.md` |
 | review package | PR or discussion generated from `xlog/templates/` |
 | commit checkpoint metadata | `goal-ledger.yaml`, evidence manifest, GitHub PR state |
-

@@ -1,76 +1,386 @@
 slice_id: smicha86_u01_s87_seif_3
-generated_at: '2026-05-25T15:56:00Z'
-
+generated_at: '2026-05-31T10:16:12Z'
+source_chain_iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_3_scope_pure_domesticated
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Segment 3, opening clause"
-    normalized_claim: "The meat-with-milk law applies only to kosher domesticated animal meat with kosher animal milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as the scope case for kosher domesticated meat and kosher animal milk."
-    encoded_by:
-      - rule_yd_87_3_scope_pure_domesticated
-  - id: claim_yd_87_3_impure_component_cook_benefit
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Segment 3, impure component clause"
-    normalized_claim: "Kosher meat with non-kosher milk, or non-kosher meat with kosher milk, is permitted for cooking and benefit."
-    claim_role: exception
-    certainty: direct
-    notes: "No eating permission is encoded because the source clause permits only cooking and benefit."
-    encoded_by:
-      - rule_yd_87_3_impure_component_cook_benefit
-  - id: claim_yd_87_3_wild_fowl_cook_benefit
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Segment 3, wild animal and fowl cooking/benefit clause"
-    normalized_claim: "Wild animal meat and fowl with kosher milk are permitted for cooking and benefit."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded for wild_kosher_meat and fowl_meat categories."
-    encoded_by:
-      - rule_yd_87_3_wild_fowl_cook_benefit
-  - id: claim_yd_87_3_wild_fowl_eating_rabbinic
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Segment 3, wild animal and fowl eating clause"
-    normalized_claim: "Wild animal meat and fowl with kosher milk are prohibited to eat only rabbinically."
-    claim_role: rule
-    certainty: direct
-    notes: "Rabbinic level is recorded as a condition on the source claim."
-    encoded_by:
-      - rule_yd_87_3_wild_fowl_eating_rabbinic
-  - id: claim_yd_87_3_fish_locust_no_rabbinic
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Segment 3, fish and locust clause"
-    normalized_claim: "Fish and locusts with milk have no prohibition even rabbinically."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as permitted eating outcomes for fish and locust milk cases."
-    encoded_by:
-      - rule_yd_87_3_fish_locust_no_rabbinic
-  - id: claim_yd_87_3_rema_poultry_almond_milk
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Rema gloss, poultry almond milk clause"
-    normalized_claim: "Rema records the custom to place poultry in almond milk because poultry with milk is only rabbinic."
-    claim_role: authority
-    certainty: direct
-    notes: "Encoded under the rema world only."
-    encoded_by:
-      - rule_yd_87_3_rema_poultry_almond_milk
-  - id: claim_yd_87_3_rema_domesticated_almond_marker
-    source_ref: ref_yd_87_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-    source_span: "Rema gloss, domesticated meat almond marker clause"
-    normalized_claim: "Rema requires almonds near almond milk served with domesticated meat because of appearance."
-    claim_role: condition
-    certainty: direct
-    notes: "Encoded as an obligated marker outcome for domesticated meat with almond milk."
-    encoded_by:
-      - rule_yd_87_3_rema_domesticated_almond_marker
-
+- id: claim_yd_87_3_scope_pure_domesticated
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: primary seif, opening scope clause
+  normalized_claim: The meat-with-milk law applies only to kosher domesticated animal
+    meat with kosher animal milk.
+  claim_role: rule
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as the core Torah-level scope and strengthened by Rambam, Chullin,
+    and Be'er HaGolah.
+  encoded_by:
+  - rule_yd_87_3_scope_pure_domesticated
+- id: claim_yd_87_3_impure_component_cook_benefit
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: primary seif, impure-component clause
+  normalized_claim: Kosher meat with non-kosher milk, or non-kosher meat with kosher
+    milk, is permitted for cooking and benefit.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved and refined by Rambam, Chullin, Taz, Shach, Be'er HaGolah, and
+    Kaf HaChayim; no eating permission is encoded.
+  encoded_by:
+  - rule_yd_87_3_impure_component_cook_benefit
+- id: claim_yd_87_3_wild_fowl_cook_benefit
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: primary seif, wild animal and fowl cooking/benefit clause
+  normalized_claim: Wild animal meat and fowl with kosher milk are permitted for cooking
+    and benefit.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved and tied to the upstream rabbinic/Torah boundary source chain.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_cook_benefit
+- id: claim_yd_87_3_wild_fowl_eating_rabbinic
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: primary seif, wild animal and fowl eating clause
+  normalized_claim: Wild animal meat and fowl with kosher milk are prohibited to eat
+    only rabbinically.
+  claim_role: rule
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as a rabbinic eating prohibition and supported by Rambam, Chullin,
+    Shach, Gra, and Be'er HaGolah.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_fish_locust_no_rabbinic
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: primary seif, fish and locust clause
+  normalized_claim: Fish and locusts with milk have no prohibition even rabbinically.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as no meat-with-milk prohibition; Kaf HaChayim's safety caution
+    is recorded separately as a source-chain refinement.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_rema_poultry_almond_milk
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: Rema gloss, poultry almond milk clause
+  normalized_claim: Rema records the custom to place poultry in almond milk because
+    poultry with milk is only rabbinic.
+  claim_role: authority
+  certainty: direct
+  second_pass_outcome: split
+  notes: Poultry-in-almond-milk permission is preserved, while commentary adds a separate
+    public-marker boundary.
+  encoded_by:
+  - rule_yd_87_3_rema_poultry_almond_milk
+- id: claim_yd_87_3_rema_domesticated_almond_marker
+  source_ref: ref_yd_87_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: Rema gloss, domesticated meat almond marker clause
+  normalized_claim: Rema requires almonds near almond milk served with domesticated
+    meat because of appearance.
+  claim_role: condition
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Domesticated meat marker rule is preserved and strengthened by Taz/Shach
+    appearance-analysis support.
+  encoded_by:
+  - rule_yd_87_3_rema_domesticated_almond_marker
+- id: claim_yd_87_3_rambam_pure_impure_scope
+  source_ref: ref_rambam_forbidden_foods_9_3
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:3
+  source_span: linked Rambam pure/impure boundary
+  normalized_claim: Rambam limits Torah-level meat with milk to pure domesticated
+    animal meat with pure domesticated animal milk, and permits cooking and benefit
+    when one component is impure.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_scope_pure_domesticated
+  - rule_yd_87_3_impure_component_cook_benefit
+- id: claim_yd_87_3_rambam_wild_fowl_rabbinic
+  source_ref: ref_rambam_forbidden_foods_9_4
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:4
+  source_span: linked Rambam wild/fowl boundary
+  normalized_claim: Rambam classifies wild animal and fowl with milk as not Torah-level,
+    permits cooking and benefit, and prohibits eating rabbinically.
+  claim_role: boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_cook_benefit
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_rambam_fish_locust_permitted
+  source_ref: ref_rambam_forbidden_foods_9_5
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:5
+  source_span: linked Rambam fish/locust boundary
+  normalized_claim: Rambam permits fish and locusts to be eaten with milk.
+  claim_role: boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_chullin_all_meat_except_fish_locust
+  source_ref: ref_chullin_103b_16
+  sefaria_ref: Chullin 103b:16
+  source_span: linked Mishnah in Chullin
+  normalized_claim: Chullin states that all meat is barred from cooking with milk
+    except fish and locusts.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_chullin_torah_rabbinic_fish_locust
+  source_ref: ref_chullin_104a_7
+  sefaria_ref: Chullin 104a:7
+  source_span: linked Gemara in Chullin
+  normalized_claim: Chullin distinguishes Torah-level and rabbinic meat-with-milk
+    cases and excludes fish and locusts from both.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_chullin_mishnah_pure_impure_rakiva
+  source_ref: ref_chullin_113a_18
+  sefaria_ref: Chullin 113a:18
+  source_span: linked Mishnah in Chullin
+  normalized_claim: Chullin states the pure-animal prohibition, the impure-component
+    cooking and benefit permission, and Rabbi Akiva's exclusion of wild animal, fowl,
+    and impure animal from Torah law.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_scope_pure_domesticated
+  - rule_yd_87_3_impure_component_cook_benefit
+  - rule_yd_87_3_wild_fowl_cook_benefit
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_taz_impure_component_no_bbc_status
+  source_ref: ref_taz_yd_87_2
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:2
+  source_span: linked Taz impure-component discussion
+  normalized_claim: Taz rejects giving an impure-component mixture rabbinic meat-with-milk
+    status for meat-with-milk consequences.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_impure_component_cook_benefit
+- id: claim_yd_87_3_taz_fish_milk_typo_no_danger
+  source_ref: ref_taz_yd_87_3
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:3
+  source_span: linked Taz fish/milk discussion
+  normalized_claim: Taz treats the fish-with-milk danger wording as an error and preserves
+    the fish-with-milk permission.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_taz_fowl_almond_marker_preferred
+  source_ref: ref_taz_yd_87_4
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: linked Taz almond-milk marker discussion
+  normalized_claim: Taz says almonds should ideally be placed even with fowl in almond
+    milk, but absence of the marker does not forbid the eating.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_rema_poultry_almond_milk
+  - rule_yd_87_3_rema_domesticated_almond_marker
+  - rule_yd_87_3_rema_fowl_almond_public_marker
+- id: claim_yd_87_3_shach_impure_component_no_bbc_status
+  source_ref: ref_shach_yd_87_3_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:3:1
+  source_span: linked Shach impure-component discussion
+  normalized_claim: Shach explains that impure meat or impure milk has no meat-with-milk
+    prohibition even rabbinically, though the impure component remains independently
+    forbidden for eating.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_impure_component_cook_benefit
+- id: claim_yd_87_3_shach_wild_fowl_rabbinic_consensus
+  source_ref: ref_shach_yd_87_4_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:4:1
+  source_span: linked Shach wild/fowl discussion
+  normalized_claim: Shach defends the position that wild animal and fowl with milk
+    are rabbinic for eating and permitted for cooking and benefit.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_cook_benefit
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_shach_fish_milk_no_danger
+  source_ref: ref_shach_yd_87_5_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:5:1
+  source_span: linked Shach fish/milk discussion
+  normalized_claim: Shach rejects a fish-with-milk danger prohibition and reports
+    regular practice to cook and eat fish with milk.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_shach_almond_marker_even_fowl
+  source_ref: ref_shach_yd_87_6_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:6:1
+  source_span: linked Shach almond-milk marker discussion
+  normalized_claim: Shach records the almond-milk marker rule and concludes that appearance
+    concerns can apply even to rabbinic fowl cases.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_rema_poultry_almond_milk
+  - rule_yd_87_3_rema_domesticated_almond_marker
+  - rule_yd_87_3_rema_fowl_almond_public_marker
+- id: claim_yd_87_3_gra_wild_fowl_source_chain
+  source_ref: ref_gra_yd_87_5
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: linked Gra source-chain note
+  normalized_claim: Gra points to the Chullin source chain for Rabbi Akiva's exclusion
+    of wild animal and fowl from Torah-level meat with milk.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_gra_cooking_language_eating_boundary
+  source_ref: ref_gra_yd_87_6
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:6
+  source_span: linked Gra cooking/eating boundary note
+  normalized_claim: Gra discusses the rabbinic language around cooking and eating
+    and supports the cooking-benefit permission with the eating boundary.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_cook_benefit
+- id: claim_yd_87_3_gra_rabbinic_classification
+  source_ref: ref_gra_yd_87_7
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: linked Gra rabbinic classification note
+  normalized_claim: Gra identifies the wild animal and fowl eating prohibition as
+    rabbinic.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_gra_almond_practice_sources
+  source_ref: ref_gra_yd_87_8
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:8
+  source_span: linked Gra almond-practice note
+  normalized_claim: Gra directs the almond-milk practice to the Shach and Pri Chadash
+    discussion.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_rema_poultry_almond_milk
+- id: claim_yd_87_3_beer_hagolah_mishnah_source
+  source_ref: ref_beer_hagolah_yd_87_4
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: linked Be'er HaGolah source citation
+  normalized_claim: Be'er HaGolah identifies the Mishnah as the source for the pure-animal
+    scope clause.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_scope_pure_domesticated
+- id: claim_yd_87_3_beer_hagolah_rambam_rakiva_source
+  source_ref: ref_beer_hagolah_yd_87_5
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: linked Be'er HaGolah authority citation
+  normalized_claim: Be'er HaGolah cites the Rif, Rosh, Rambam, Tur, and other authorities
+    following Rabbi Akiva for the impure, wild, and fowl boundary.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_impure_component_cook_benefit
+  - rule_yd_87_3_wild_fowl_cook_benefit
+  - rule_yd_87_3_wild_fowl_eating_rabbinic
+- id: claim_yd_87_3_beer_hagolah_rav_ashi_source
+  source_ref: ref_beer_hagolah_yd_87_6
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:6
+  source_span: linked Be'er HaGolah Rav Ashi citation
+  normalized_claim: Be'er HaGolah cites Rav Ashi in Chullin 104a as the source for
+    the fish and locust exclusion.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_kaf_impure_component_practical_boundary
+  source_ref: ref_kaf_hachayim_yd_87_18_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:18:1
+  source_span: linked Kaf HaChayim practical boundary
+  normalized_claim: Kaf HaChayim preserves the impure-component cooking and benefit
+    permission while distinguishing eating concerns from the impure taste itself.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_impure_component_cook_benefit
+- id: claim_yd_87_3_kaf_fish_milk_safety_caution
+  source_ref: ref_kaf_hachayim_yd_87_24_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:24:1
+  source_span: linked Kaf HaChayim fish/milk caution
+  normalized_claim: Kaf HaChayim records that fish with milk is not a meat-with-milk
+    prohibition, while later authorities treat actual milk with fish as a safety concern.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_fish_locust_no_rabbinic
+- id: claim_yd_87_3_kaf_fowl_almond_public_marker
+  source_ref: ref_kaf_hachayim_yd_87_28_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:28:1
+  source_span: linked Kaf HaChayim public marker boundary
+  normalized_claim: Kaf HaChayim limits the fowl almond-milk marker requirement to
+    public or observer-facing settings and permits it at home.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the commentary/upstream second pass and tied to supports_claim provenance.
+  encoded_by:
+  - rule_yd_87_3_rema_poultry_almond_milk
+  - rule_yd_87_3_rema_fowl_almond_public_marker
 open_questions: []

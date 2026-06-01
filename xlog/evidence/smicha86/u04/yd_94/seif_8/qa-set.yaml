@@ -1,45 +1,62 @@
 slice_id: smicha86_u04_s94_seif_8
-generated_at: '2026-05-26T11:31:05Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T14:05:59+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_8/positive.xlog
-    purpose: "Moist cheese falling on meat pastry in an oven emits only the klipah-forbidden outcome."
-    source_claims:
-      - claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_moist_cheese_on_meat_pastry_in_oven, only_klipah_forbidden_for_cheese_on_meat_pastry, claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_8/negative.xlog
-    purpose: "Cold cheese in a non-meat bowl does not emit a klipah-only hot meat-bowl outcome."
-    source_claims:
-      - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
-    expected_outputs:
-      - "no normative_outcome rows for the cold non-meat bowl case"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_8/boundary.xlog
-    purpose: "Hot cheese in a ben-yomo meat bowl emits only the klipah-forbidden outcome."
-    source_claims:
-      - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_hot_cheese_in_ben_yomo_meat_bowl, only_klipah_forbidden_for_hot_cheese_in_ben_yomo_meat_bowl, claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_8/conflict.xlog
-    purpose: "YD 94:8's two klipah-only applications are not modeled as authority conflicts; any conflict row fails the scenario."
-    source_claims:
-      - claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
-      - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
-    expected_outputs:
-      - "no conflict rows"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_8/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
-      - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_94_8, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_8/positive.xlog
+  purpose: Moist cheese on meat pastry in the oven emits only klipah.
+  source_claims:
+  - claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
+  expected_outputs:
+  - one Mechaber klipah normative_outcome row
+- id: negative
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_8/negative.xlog
+  purpose: Cold cheese in a non-meat bowl does not emit the hot ben-yomo bowl klipah
+    outcome.
+  source_claims:
+  - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
+  expected_outputs:
+  - no normative_outcome rows
+- id: boundary
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_8/boundary.xlog
+  purpose: Hot cheese bowl and five source-chain boundary cases are represented as
+    XLOG outcomes.
+  source_claims:
+  - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
+  - claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary
+  - claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary
+  - claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary
+  - claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary
+  - claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary
+  expected_outputs:
+  - one direct hot-bowl klipah row
+  - five source_chain boundary rows
+- id: conflict
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_8/conflict.xlog
+  purpose: No encoded authority conflict rows are introduced by the second-pass boundaries.
+  source_claims:
+  - claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary
+  - claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary
+  - claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary
+  - claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary
+  - claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary
+  expected_outputs:
+  - no conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_8/provenance.xlog
+  purpose: Source refs, source claims, and rule-support facts are queryable from the
+    dedicated source module.
+  source_claims:
+  - claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
+  - claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
+  - claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary
+  - claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary
+  - claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary
+  - claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary
+  - claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary
+  expected_outputs:
+  - source_ref(<ref>, <display>) for all fetched direct/linked/upstream refs
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

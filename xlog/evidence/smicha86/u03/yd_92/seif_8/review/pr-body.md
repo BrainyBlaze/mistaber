@@ -3,62 +3,75 @@
 - Branch: `encode/smicha86/u03/yd-92/seif-8`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_92/seif_8/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:8`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the expanded second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:8` together with the selected seif-linked commentaries and upstream source-chain sources.
+All source text used for claims was fetched through Sefaria MCP; direct HTTP and manual transcription remain disabled.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 92:8` | `xlog/evidence/smicha86/u03/yd_92/seif_8/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_92_8_dairy_steam_forbids_meat_pot`, `claim_yd_92_8_rema_requires_sixty_against_milk_in_pan`, `claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions`, `claim_yd_92_8_cool_steam_and_drying_meat_permitted`, `claim_yd_92_8_covered_pan_permitted_like_touching_pots`, `claim_yd_92_8_lechatchila_avoid_steam_arrangement` |
-| `Shulchan Arukh, Yoreh De'ah 92:8` | `xlog/evidence/smicha86/u03/yd_92/seif_8/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 92:8` | `xlog/evidence/smicha86/u03/yd_92/seif_8/sources/seif-links.json` | Commentary and link inventory | same |
+## Source-Chain Expansion
+- Parsed `sources/seif-links.json`: 31 linked refs.
+- Selected linked refs fetched through Sefaria MCP: 26.
+- Added upstream Rambam source fetched through Sefaria MCP: `Mishneh Torah, Defilement of Foods 7:4`, cited by Pitchei Teshuva for the food/melted-fat boundary.
+- Skipped linked refs: 5, each with an explicit skip reason in `linked-source-selection.yaml`.
+- Added source module: `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8_sources.xlog`.
+- Moved direct `source_ref`, `source_claim`, and `supports_claim` facts out of the main law module and into the source module.
+- Added five second-pass source-chain claims covering liquid-steam status, lower-pan content/measure, yad-soledet and hot-upper-pot boundaries, covered/touching/clean-surface boundaries, and drying-meat washing concerns.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_92_8_dairy_steam_forbids_meat_pot` | `YD 92:8` | A dairy pan below a meat pot forbids the meat pot because steam rises and is absorbed in it. | steam_transfer_rule | no |
-| `claim_yd_92_8_rema_requires_sixty_against_milk_in_pan` | `YD 92:8` | Rema requires sixty in the upper pot against milk in the lower pan. | gloss_measure | no |
-| `claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions` | `YD 92:8` | The steam rule applies only for uncovered, direct food steam that is yad soledet at the upper pot. | gloss_condition | no |
-| `claim_yd_92_8_cool_steam_and_drying_meat_permitted` | `YD 92:8` | If steam is not yad soledet, everything is permitted, including hanging meat to dry above dairy pots. | gloss_exception | no |
-| `claim_yd_92_8_covered_pan_permitted_like_touching_pots` | `YD 92:8` | A covered lower pan permits everything, like two touching pots that do not forbid one another. | gloss_exception | no |
-| `claim_yd_92_8_lechatchila_avoid_steam_arrangement` | `YD 92:8` | Initially one should avoid these arrangements. | gloss_caution | no |
+## Evidence Files
+| Artifact | Path |
+| --- | --- |
+| Source fetch log | `xlog/evidence/smicha86/u03/yd_92/seif_8/source-fetch-log.yaml` |
+| Linked source selection | `xlog/evidence/smicha86/u03/yd_92/seif_8/linked-source-selection.yaml` |
+| Source claims | `xlog/evidence/smicha86/u03/yd_92/seif_8/source-claims.yaml` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u03/yd_92/seif_8/second-pass-outcomes.yaml` |
+| Ontology grounding ledger | `xlog/evidence/smicha86/u03/yd_92/seif_8/grounding-ledger.yaml` |
+| QA set | `xlog/evidence/smicha86/u03/yd_92/seif_8/qa-set.yaml` |
+| QA run | `xlog/evidence/smicha86/u03/yd_92/seif_8/qa-run.yaml` |
+| Validation report | `xlog/evidence/smicha86/u03/yd_92/seif_8/validation-report.md` |
+
+## Second-Pass Claim Summary
+| Claim group | Count | Evidence |
+| --- | ---: | --- |
+| Direct YD 92:8 claims preserved/refined | 6 | `source-claims.yaml`, `second-pass-outcomes.yaml` |
+| Source-chain claims added | 5 | `source-claims.yaml`, `linked-source-selection.yaml` |
+| Rule-to-claim support facts | 14 | source module and provenance scenario |
+| Source refs queryable in provenance | 28 | source module and provenance transcript |
+
+Every first-pass claim and rule is marked `preserved` or `refined` in `second-pass-outcomes.yaml`; none are silently reused.
+No new public predicates were introduced. The grounding ledger reruns canonical reuse for the added source-chain semantics and records zero public predicate proposals.
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8_sources.xlog`
 - `xlog/scenarios/smicha86/u03/yd_92/seif_8/*.xlog`
 - `xlog/evidence/smicha86/u03/yd_92/seif_8/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The scenario files encode expected behavior with XLOG constraints; no transcript/string-substring oracle is used in place of real scenario constraints.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Uncovered direct yad-soledet dairy steam forbids and requires sixty. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Cool steam and meat-drying custom are permitted and reject the forbidden outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Covered-pan permission and lechatchila avoidance. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Confirms no unsupported conflict rows are emitted. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Output rows | Run evidence |
+| --- | --- | ---: | --- |
+| positive | Uncovered direct yad-soledet dairy steam forbids and requires sixty. | 3 | `transcripts/positive.run.txt` |
+| negative | Cool steam and meat-drying custom are permitted and reject the forbidden outcome. | 2 | `transcripts/negative.run.txt` |
+| boundary | Covered-pan, lechatchila, and source-chain commentary boundaries. | 8 | `transcripts/boundary.run.txt` |
+| conflict | Confirms no unsupported conflict rows are emitted. | 0 | `transcripts/conflict.run.txt` |
+| provenance | Source refs, source claims, and support facts are queryable from the source module. | 53 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_8/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u03/yd_92/seif_8/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u03/yd_92/seif_8/explain/*.json`
-- Regression evidence: 40 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_8/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u03/yd_92/seif_8/evidence-manifest.yaml`
+- `xlog run` and `xlog explain --format json` exited 0 for all five slice scenarios.
+- Official validator: `xlog/tools/run_xlog_slice_validation.py`.
+- Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_8/validation-report.md`.
+- Regression evidence: 40 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_8/regression/`.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Selected source-chain refs are sufficient and came through Sefaria MCP.
+- [ ] Direct and source-chain claims match the cited source artifacts.
+- [ ] Second-pass preserved/refined outcomes are acceptable.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority worlds, source-chain review world, and boundary cases are faithful.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.

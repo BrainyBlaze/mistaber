@@ -1,107 +1,110 @@
 slice_id: smicha86_u02_s91_seif_4
-generated_at: '2026-05-25T23:56:53Z'
-catalog_version: 1
-drift_policy_version: 1
-search_surfaces:
-  predicate_catalog: xlog/ontology/catalog.yaml
-  aliases: xlog/ontology/aliases.yaml
-  atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.xlog
-  rule_subgraph:
-    - xlog/evidence/smicha86/u02/yd_91/seif_3/explain/*.json
-  explanations:
-    - xlog/evidence/smicha86/u02/yd_91/seif_3/explain/*.json
-predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the exact Sefaria source reference and normalized source claims for this slice."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_4/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent the Mechaber and Rema legal voices in the existing reasoning-world model."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify meat-milk contact by both-hot, lower-hot, hot-upper/cold-lower, both-cold, peeling, and cooked-unpeeled status."
-    proposed_name: case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.94
-    runner_up_delta: 0.10
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_4/*.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit full prohibition, peeling, remaining-permitted, milk-permitted, bedieved, rinsing, and both-cold permission outcomes with source support."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.23
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_4/*.xlog
-    review_required: false
-  - intent_id: intent_source_conditions
-    intent: "Record hot/cold contact, lower-prevails, peeling, bedieved, and rinsing source conditions without introducing a new public predicate."
-    proposed_name: law_condition
-    proposed_arity: 2
-    selected_canonical: condition
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-    review_required: false
-new_public_predicate_proposals: []
-private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
-summary:
-  public_predicate_grounding_coverage: "13/13"
-  high_confidence_auto_reuse_complete: true
-  unreviewed_public_predicates: []
+generated_at: '2026-05-31T23:10:39+00:00'
+status: rerun_after_source_chain_expansion
+public_predicates_reused:
+- source_ref
+- source_claim
+- supports_claim
+- evidence_artifact
+- human_verdict
+- authority
+- world
+- holds_in
+- item
+- food
+- legal_category
+- food_category
+- contains
+- condition
+- exception_to
+- normative_outcome
+- conflict
+new_public_predicates: []
+rejected_drift_candidates:
+- permitted/4 and prohibited/4 as predicates; represented as normative_outcome outcome
+  symbols
+- kelipah/2 as new predicate; represented as legal_category and normative_outcome
+  symbols
+- sixty/2 as new predicate; represented as caveat outcome pending human validation
+second_pass_grounding:
+  semantic_decomposition_rerun: true
+  ontology_grounding_rerun: true
+  canonical_reuse_confidence: high
+  source_chain_claims:
+  - claim_yd_91_4_tataah_gavar_origin
+  - claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder
+  - claim_yd_91_4_rambam_hot_cold_codification
+  - claim_yd_91_4_kli_rishon_heat_threshold
+  - claim_yd_91_4_dry_or_absorbed_scope_caveat
+  - claim_yd_91_4_hot_upper_kelipah_absorption
+  - claim_yd_91_4_irui_hot_upper_kelipah_boundary
+  - claim_yd_91_4_kelipah_bedieved_sixty_dispute
+  - claim_yd_91_4_both_cold_rinse_not_kelipah
+  - claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat
+  - claim_yd_91_4_kelipah_measure_definition
+  provenance_claims:
+  - claim_yd_91_4_turei_zahav_on_shulchan_arukh_yoreh_deah_91_4
+  - claim_yd_91_4_turei_zahav_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_turei_zahav_on_shulchan_arukh_yoreh_deah_91_6
+  - claim_yd_91_4_turei_zahav_on_shulchan_arukh_yoreh_deah_91_7
+  - claim_yd_91_4_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_yad_avraham_on_shulchan_arukh_yoreh_deah_91_2
+  - claim_yd_91_4_yad_avraham_on_shulchan_arukh_yoreh_deah_91_3
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_5_1
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_6_1
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_7_1
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_8_1
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_9_1
+  - claim_yd_91_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_10_1
+  - claim_yd_91_4_pesachim_76a_1
+  - claim_yd_91_4_shulchan_arukh_yoreh_deah_105_3
+  - claim_yd_91_4_mishneh_torah_forbidden_foods_9_17
+  - claim_yd_91_4_pesachim_76a_8_9
+  - claim_yd_91_4_chullin_107b_15_16
+  - claim_yd_91_4_baer_hetev_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_baer_hetev_on_shulchan_arukh_yoreh_deah_91_6
+  - claim_yd_91_4_baer_hetev_on_shulchan_arukh_yoreh_deah_91_7
+  - claim_yd_91_4_baer_hetev_on_shulchan_arukh_yoreh_deah_91_8
+  - claim_yd_91_4_sefer_mitzvot_gadol_negative_commandments_143
+  - claim_yd_91_4_nazir_37a_15
+  - claim_yd_91_4_sefer_mitzvot_gadol_negative_commandments_141
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_18_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_19_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_20_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_21_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_22_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_23_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_24_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_25_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_26_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_27_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_28_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_29_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_30_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_31_1
+  - claim_yd_91_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_32_1
+  - claim_yd_91_4_beur_hagra_on_shulchan_arukh_yoreh_deah_91_4
+  - claim_yd_91_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_4
+  - claim_yd_91_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_6
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_4_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_5_1_4
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_6_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_7_1_2
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_5_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_6_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_7_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_8_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_9_1
+  - claim_yd_91_4_peri_megadim_on_yoreh_deah_siftei_daat_91_10_1
+  - claim_yd_91_4_kereti_on_shulchan_arukh_yoreh_deah_91_4
+  - claim_yd_91_4_kereti_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_kereti_on_shulchan_arukh_yoreh_deah_91_6
+  - claim_yd_91_4_kereti_on_shulchan_arukh_yoreh_deah_91_7
+  - claim_yd_91_4_peleti_on_shulchan_arukh_yoreh_deah_91_2
+  - claim_yd_91_4_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_5
+  - claim_yd_91_4_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_6
+  - claim_yd_91_4_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_7
+  - claim_yd_91_4_arukh_hashulchan_yoreh_deah_91_16
+  - claim_yd_91_4_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_3

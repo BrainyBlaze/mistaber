@@ -1,9 +1,25 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4.
 
 item(case_non_ben_yomo_spoon_reused_after_fact).
+item(case_source_chain_review).
 legal_category(case_non_ben_yomo_spoon_reused_after_fact, non_ben_yomo_spoon).
 legal_category(case_non_ben_yomo_spoon_reused_after_fact, spoon_absorbed_meat_and_milk).
 legal_category(case_non_ben_yomo_spoon_reused_after_fact, spoon_reinserted_into_meat_or_milk).
+
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, source_chain_noten_taam_lifgam).
+legal_category(case_source_chain_review, source_chain_non_ben_yomo_utensil).
+legal_category(case_source_chain_review, source_chain_neveilah_unfit_for_ger).
+legal_category(case_source_chain_review, source_chain_pot_absorbed_impaired_taste).
+legal_category(case_source_chain_review, source_chain_spoon_absorbed_while_taste_beneficial).
+legal_category(case_source_chain_review, source_chain_spoon_initially_forbidden).
+legal_category(case_source_chain_review, source_chain_reuse_same_type_as_first_insertion).
+legal_category(case_source_chain_review, source_chain_original_absorbed_type_within_twenty_four_hours_forbids).
+legal_category(case_source_chain_review, source_chain_other_foods_bedieved_permitted).
+legal_category(case_source_chain_review, source_chain_other_foods_permitted_by_law).
+legal_category(case_source_chain_review, source_chain_non_ben_yomo_custom_extends_stringency).
+legal_category(case_source_chain_review, source_chain_known_absorbed_milk_amount).
+legal_category(case_source_chain_review, source_chain_measure_against_milk_not_spoon).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -13,6 +29,11 @@ private pred forbidden_outcome(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_non_ben_yomo_spoon_reused_after_fact, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
 expected_normative(mechaber, case_non_ben_yomo_spoon_reused_after_fact, non_ben_yomo_spoon_does_not_forbid_after_the_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+expected_normative(source_chain, case_source_chain_review, noten_taam_lifgam_boundary_confirmed, claim_yd_94_4_source_chain_noten_taam_lifgam_boundary).
+expected_normative(source_chain, case_source_chain_review, spoon_vs_pot_initial_boundary_confirmed, claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary).
+expected_normative(source_chain, case_source_chain_review, after_fact_reuse_boundary_confirmed, claim_yd_94_4_source_chain_after_fact_reuse_boundary).
+expected_normative(source_chain, case_source_chain_review, other_foods_custom_boundary_confirmed, claim_yd_94_4_source_chain_other_foods_custom_boundary).
+expected_normative(source_chain, case_source_chain_review, known_milk_measure_boundary_confirmed, claim_yd_94_4_source_chain_known_milk_measure_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

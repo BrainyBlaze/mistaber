@@ -1,89 +1,180 @@
 slice_id: smicha86_u03_s92_seif_2
-generated_at: '2026-05-26T02:31:33Z'
+generated_at: '2026-06-01T07:08:00+00:00'
 claims:
-  - id: claim_yd_92_2_no_milk_taste_all_permitted
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Segment 2, affected-piece no-milk-taste clause"
-    normalized_claim: "When milk falls into a meat pot and the piece on which the milk fell has no milk taste, everything is permitted."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world as all-permitted when the affected piece has no milk taste."
-    rules:
-      - rule_yd_92_2_no_milk_taste_all_permitted
-  - id: claim_yd_92_2_milk_taste_piece_forbidden
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Segment 2, affected-piece milk-taste clause"
-    normalized_claim: "If the affected piece has milk taste, that piece is forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world as the affected piece being forbidden."
-    rules:
-      - rule_yd_92_2_milk_taste_piece_forbidden
-  - id: claim_yd_92_2_rema_piece_sixty_or_all_forbidden
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Rema gloss, no reliance on gentile taste for the affected piece"
-    normalized_claim: "Rema rules that because we do not rely on a gentile taster, the affected piece requires sixty against the milk; if it lacks sixty, everything is forbidden."
-    claim_role: authority_boundary
-    certainty: direct
-    notes: "Encoded in the Rema world as a sixty-in-piece requirement and no-sixty all-forbidden outcome."
-    rules:
-      - rule_yd_92_2_rema_piece_sixty_required
-      - rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden
-  - id: claim_yd_92_2_pot_sixty_against_piece_rest_permitted
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Segment 2, pot measured against affected piece"
-    normalized_claim: "If the pot contents have sixty against the affected piece, the affected piece is forbidden and the rest is permitted."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded for the case where the pot was not stirred at the beginning, only later, and was not covered."
-    rules:
-      - rule_yd_92_2_pot_sixty_against_piece_rest_permitted
-  - id: claim_yd_92_2_stirred_or_covered_all_joins
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Segment 2, stirring or covering from the time of falling"
-    normalized_claim: "If the pot was stirred from beginning to end, or was covered from the time the milk fell until the end, all contents join to nullify the milk taste."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as whole-pot joining for stirring throughout or covering throughout."
-    rules:
-      - rule_yd_92_2_stirred_begin_end_all_joins
-      - rule_yd_92_2_covered_fall_to_end_all_joins
-  - id: claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Rema gloss, no stirring or immediate stirring/covering clauses"
-    normalized_claim: "Rema rules that if there was no stirring or covering, sixty in the pot against the milk drop forbids only the affected piece and permits the rest; immediate stirring or covering also lets the whole pot join."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as Rema-world no-stir and immediate-stir/cover boundaries."
-    rules:
-      - rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted
-      - rule_yd_92_2_rema_immediate_stir_or_cover_all_joins
-  - id: claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Segment 2, milk into soup or unknown piece"
-    normalized_claim: "If milk fell into soup or onto an unknown piece, the pot is stirred until mixed; if the pot has milk taste it is forbidden, if not it is permitted, and if no taster is available one measures by sixty."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world as mixing followed by taste, with a sixty fallback."
-    rules:
-      - rule_yd_92_2_unknown_mix_milk_taste_forbidden
-      - rule_yd_92_2_unknown_mix_no_milk_taste_permitted
-      - rule_yd_92_2_unknown_no_taster_measure_sixty
-  - id: claim_yd_92_2_rema_stir_effective_only_immediate
-    source_ref: ref_yd_92_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:2"
-    source_span: "Rema final gloss, custom follows immediate-stir requirement"
-    normalized_claim: "Rema records that some disagree and hold stirring helps only if done immediately after the prohibited matter fell, and that this is the custom."
-    claim_role: dispute
-    certainty: direct
-    notes: "Encoded as Rema-world custom and an explicit conflict with later stirring reliance."
-    rules:
-      - rule_yd_92_2_rema_late_stir_not_effective
+- id: claim_yd_92_2_no_milk_taste_all_permitted
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, affected-piece no-milk-taste clause
+  normalized_claim: When milk falls into a meat pot and the affected piece has no milk
+    taste, everything is permitted.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass.
+  rules:
+  - rule_yd_92_2_no_milk_taste_all_permitted
+  outcome: preserved
+- id: claim_yd_92_2_milk_taste_piece_forbidden
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, affected-piece milk-taste clause
+  normalized_claim: If the affected piece has milk taste, that piece is forbidden.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved and connected to the Taz/Shakh discussion of the affected piece.
+  rules:
+  - rule_yd_92_2_milk_taste_piece_forbidden
+  outcome: preserved
+- id: claim_yd_92_2_rema_piece_sixty_or_all_forbidden
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Rema gloss, no reliance on gentile taste for the affected piece
+  normalized_claim: Rema rules that present practice does not rely on gentile tasting;
+    the affected piece needs sixty against the milk or everything is forbidden.
+  claim_role: authority_boundary
+  certainty: direct
+  notes: Preserved and reinforced by Shakh, Ba'er Hetev, and Kaf HaChayim.
+  rules:
+  - rule_yd_92_2_rema_piece_sixty_required
+  - rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden
+  outcome: preserved
+- id: claim_yd_92_2_pot_sixty_against_piece_rest_permitted
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, pot measured against affected piece
+  normalized_claim: When the pot was not stirred at the beginning and not covered,
+    if the pot has sixty against the affected piece, that piece is forbidden and
+    the rest is permitted.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved and tied to the whole-piece measure discussed by Taz and Shakh.
+  rules:
+  - rule_yd_92_2_pot_sixty_against_piece_rest_permitted
+  outcome: refined
+- id: claim_yd_92_2_stirred_or_covered_all_joins
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, stirring or covering from the time of falling
+  normalized_claim: If the pot was stirred from beginning to end or covered from
+    the fall until the end, all contents join to nullify the milk taste.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved and refined by Rema's immediate-stir/cover boundary.
+  rules:
+  - rule_yd_92_2_stirred_begin_end_all_joins
+  - rule_yd_92_2_covered_fall_to_end_all_joins
+  outcome: refined
+- id: claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Rema gloss, no stirring or immediate stirring/covering clauses
+  normalized_claim: Rema rules that when there was no stirring or covering, sixty
+    in the pot against the milk drop forbids only the affected piece and permits
+    the rest; immediate stirring or covering also makes the whole pot join.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved and grounded in Raavad, Maggid Mishneh, Rambam, Tur, and Beit Yosef.
+  rules:
+  - rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted
+  - rule_yd_92_2_rema_immediate_stir_or_cover_all_joins
+  outcome: refined
+- id: claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, milk into soup or unknown piece
+  normalized_claim: If milk fell into soup or onto an unknown piece, the pot is
+    stirred and assessed by taste or, without a taster, by sixty.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved and connected to the Rambam language copied in the seif.
+  rules:
+  - rule_yd_92_2_unknown_mix_milk_taste_forbidden
+  - rule_yd_92_2_unknown_mix_no_milk_taste_permitted
+  - rule_yd_92_2_unknown_no_taster_measure_sixty
+  outcome: refined
+- id: claim_yd_92_2_rema_stir_effective_only_immediate
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Rema final gloss, custom follows immediate-stir requirement
+  normalized_claim: Rema records the custom that stirring is effective only if done
+    immediately after the prohibited matter fell.
+  claim_role: dispute
+  certainty: direct
+  notes: Preserved and expanded with an explicit late-stir boundary conflict.
+  rules:
+  - rule_yd_92_2_rema_late_stir_not_effective
+  outcome: refined
+- id: claim_yd_92_2_drop_on_piece_outside_liquid_context
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Taz 92:2, framing of the affected-piece case
+  normalized_claim: Taz frames the affected-piece case as a milk drop falling on
+    a piece outside the liquid; if it fell into the sauce, the whole pot joins to
+    nullify the drop.
+  claim_role: boundary
+  certainty: commentary
+  notes: Adds the outside-liquid context missing from the first pass.
+  rules:
+  - rule_yd_92_2_drop_outside_liquid_context
+  outcome: added
+- id: claim_yd_92_2_partial_piece_in_liquid_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Taz 92:2 with Nekudot HaKesef marker
+  normalized_claim: Taz and Nekudot HaKesef preserve the Rashi stringency that even
+    a piece partly in the liquid can become forbidden and then prohibit the pot unless
+    sixty measures against the piece.
+  claim_role: boundary
+  certainty: commentary
+  notes: Records the Rashi/Ri boundary that affects the whole-piece measure.
+  rules:
+  - rule_yd_92_2_partial_piece_in_liquid_boundary
+  outcome: added
+- id: claim_yd_92_2_current_practice_sixty_not_taste
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_5_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:5:1
+  source_span: Kaf HaChayim/Shakh/Rema current-practice boundary
+  normalized_claim: Shakh, Kaf HaChayim, and the Rema gloss ground current practice
+    in sixty rather than reliance on gentile tasting.
+  claim_role: authority_boundary
+  certainty: commentary
+  notes: Connects the Rema rule to the later current-practice commentaries.
+  rules:
+  - rule_yd_92_2_current_practice_sixty_not_taste
+  outcome: added
+- id: claim_yd_92_2_immediate_stir_cover_boundary
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_13
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:13
+  source_span: Gra 92:13, Shakh, Tur, Beit Yosef, Rema
+  normalized_claim: Tur, Beit Yosef, Gra, Shakh, and Rema delimit joining by whether
+    stirring or covering happened immediately, not only later.
+  claim_role: dispute
+  certainty: commentary
+  notes: Refines the first-pass late-stir dispute into an explicit boundary.
+  rules:
+  - rule_yd_92_2_immediate_stir_cover_boundary
+  outcome: added
+- id: claim_yd_92_2_unknown_or_soup_mixing_boundary
+  source_ref: ref_yd_92_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Segment 2, soup or unknown piece clause
+  normalized_claim: The soup or unknown-piece clause requires mixing the whole pot
+    before taste or sixty assessment.
+  claim_role: boundary
+  certainty: direct
+  notes: Split out so scenarios can test the assessment precondition.
+  rules:
+  - rule_yd_92_2_unknown_or_soup_mixing_boundary
+  outcome: added
+- id: claim_yd_92_2_chullin_rambam_tur_source_chain
+  source_ref: linked_chullin_108b_11
+  sefaria_ref: Chullin 108b:11
+  source_span: Chullin/Rambam/Semag/Tur source chain
+  normalized_claim: Chullin, Rambam, Semag, Tur, Raavad, and Maggid Mishneh supply
+    the upstream source chain for milk-drop transfer, stirring, and whole-pot joining.
+  claim_role: source_chain
+  certainty: source_chain
+  notes: Adds the Talmud/Rambam/Tur grounding behind the seif's Rema citations.
+  rules:
+  - rule_yd_92_2_chullin_rambam_tur_source_chain
+  outcome: added
 open_questions: []

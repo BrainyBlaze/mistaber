@@ -26,33 +26,13 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_95_3, "Shulchan Arukh, Yoreh De'ah 95:3").
-
-source_claim(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, ref_yd_95_3, "Meat dishes washed in a dairy boiler with hand-scalding hot water are permitted, even when both vessels are ben yomo, because the taste transfer is permitted nat bar nat, provided there is certainly no attached fat.").
-source_claim(claim_yd_95_3_attached_fat_requires_sixty_in_water, ref_yd_95_3, "If fat was attached to the dishes, the water must have sixty against the actual fat on the dish.").
-source_claim(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, ref_yd_95_3, "According to the stricter custom, when one of the vessels is not ben yomo from first-vessel absorption, all vessels are permitted, while the water is treated as forbidden ab initio.").
-source_claim(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, ref_yd_95_3, "The custom is that if both meat and dairy vessels are ben yomo and were washed together in a first vessel, everything is forbidden.").
-source_claim(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, ref_yd_95_3, "If the meat and dairy vessels were washed one after another, or together in a second vessel, everything is permitted.").
-source_claim(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo, ref_yd_95_3, "Pouring from a meat first vessel onto a dairy vessel is treated like a first vessel and forbids the dairy vessel if it is ben yomo.").
-source_claim(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, ref_yd_95_3, "If neutral boiling water is poured on meat and dairy vessels together, all are permitted even with attached fat, because pouring is not like an actual first vessel to make the vessels absorb from one another.").
-source_claim(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern, ref_yd_95_3, "When a dairy dish is found among meat dishes, one is not concerned that they were washed together in a forbidden manner.").
-
-supports_claim(rule_yd_95_3_clean_meat_dishes_dairy_boiler_permitted, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
-supports_claim(rule_yd_95_3_attached_fat_requires_sixty, claim_yd_95_3_attached_fat_requires_sixty_in_water).
-supports_claim(rule_yd_95_3_attached_fat_with_sixty_permitted, claim_yd_95_3_attached_fat_requires_sixty_in_water).
-supports_claim(rule_yd_95_3_one_not_ben_yomo_vessels_permitted, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
-supports_claim(rule_yd_95_3_one_not_ben_yomo_water_forbidden_lchatchila, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
-supports_claim(rule_yd_95_3_both_ben_yomo_together_kli_rishon_forbidden, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
-supports_claim(rule_yd_95_3_sequential_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
-supports_claim(rule_yd_95_3_kli_sheni_together_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
-supports_claim(rule_yd_95_3_meat_kli_rishon_irui_forbids_dairy_ben_yomo, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
-supports_claim(rule_yd_95_3_neutral_irui_on_meat_and_dairy_vessels_permitted, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
-supports_claim(rule_yd_95_3_found_dairy_dish_no_forbidden_washing_concern, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
 
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
 holds_in(mechaber, mechaber, claim_yd_95_3_attached_fat_requires_sixty_in_water).
@@ -62,6 +42,14 @@ holds_in(rema, rema, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitte
 holds_in(rema, rema, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
 holds_in(rema, rema, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
 holds_in(rema, rema, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_sequential_kli_sheni_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_irui_status_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_found_dish_safek_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline).
 
 condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, meat_dishes).
 condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, dairy_boiler).
@@ -84,6 +72,38 @@ condition(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_
 condition(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, neutral_boiling_water_irui).
 condition(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, poured_together).
 condition(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern, dairy_dish_found_among_meat_dishes).
+condition(claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary, source_chain_clean_vessels).
+condition(claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary, source_chain_nat_bar_nat_deheteira).
+condition(claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary, source_chain_bedieved_not_lchatchila).
+condition(claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary, source_chain_attached_fat).
+condition(claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary, source_chain_actual_substance).
+condition(claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary, source_chain_sixty_required).
+condition(claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom, source_chain_review).
+condition(claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom, source_chain_rema_custom).
+condition(claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom, source_chain_mixed_plita).
+condition(claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom, source_chain_kli_rishon_forbidden).
+condition(claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary, source_chain_one_not_ben_yomo).
+condition(claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary, source_chain_vessels_permitted).
+condition(claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary, source_chain_water_lchatchila_forbidden).
+condition(claim_yd_95_3_source_chain_sequential_kli_sheni_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_sequential_kli_sheni_boundary, source_chain_sequential_washing).
+condition(claim_yd_95_3_source_chain_sequential_kli_sheni_boundary, source_chain_kli_sheni).
+condition(claim_yd_95_3_source_chain_sequential_kli_sheni_boundary, source_chain_residue_boundary).
+condition(claim_yd_95_3_source_chain_irui_status_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_irui_status_boundary, source_chain_irui).
+condition(claim_yd_95_3_source_chain_irui_status_boundary, source_chain_meat_irui_forbids_ben_yomo).
+condition(claim_yd_95_3_source_chain_irui_status_boundary, source_chain_neutral_irui_boundary).
+condition(claim_yd_95_3_source_chain_found_dish_safek_boundary, source_chain_review).
+condition(claim_yd_95_3_source_chain_found_dish_safek_boundary, source_chain_found_dish).
+condition(claim_yd_95_3_source_chain_found_dish_safek_boundary, source_chain_safek_safeka).
+condition(claim_yd_95_3_source_chain_found_dish_safek_boundary, source_chain_no_forbidden_washing_presumption).
+condition(claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline, source_chain_review).
+condition(claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline, source_chain_upstream_nat_bar_nat).
+condition(claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline, source_chain_actual_meat_milk_baseline).
+condition(claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline, source_chain_before_actual_issur).
 
 exception_to(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
 exception_to(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
@@ -143,3 +163,51 @@ normative_outcome(rema, Case, all_permitted_for_neutral_irui_on_meat_and_dairy_v
 
 normative_outcome(rema, Case, no_concern_for_forbidden_washing_when_dairy_dish_found_among_meat_dishes, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern) :-
   legal_category(Case, dairy_dish_found_among_meat_dishes).
+
+normative_outcome(source_chain, Case, clean_dishes_nat_bar_nat_bedieved_boundary_confirmed, claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_clean_vessels),
+  legal_category(Case, source_chain_nat_bar_nat_deheteira),
+  legal_category(Case, source_chain_bedieved_not_lchatchila).
+
+normative_outcome(source_chain, Case, attached_fat_mamash_sixty_boundary_confirmed, claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_attached_fat),
+  legal_category(Case, source_chain_actual_substance),
+  legal_category(Case, source_chain_sixty_required).
+
+normative_outcome(source_chain, Case, rema_mixed_plita_kli_rishon_custom_confirmed, claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_rema_custom),
+  legal_category(Case, source_chain_mixed_plita),
+  legal_category(Case, source_chain_kli_rishon_forbidden).
+
+normative_outcome(source_chain, Case, one_not_ben_yomo_water_boundary_confirmed, claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_one_not_ben_yomo),
+  legal_category(Case, source_chain_vessels_permitted),
+  legal_category(Case, source_chain_water_lchatchila_forbidden).
+
+normative_outcome(source_chain, Case, sequential_kli_sheni_boundary_confirmed, claim_yd_95_3_source_chain_sequential_kli_sheni_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_sequential_washing),
+  legal_category(Case, source_chain_kli_sheni),
+  legal_category(Case, source_chain_residue_boundary).
+
+normative_outcome(source_chain, Case, irui_status_boundary_confirmed, claim_yd_95_3_source_chain_irui_status_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_irui),
+  legal_category(Case, source_chain_meat_irui_forbids_ben_yomo),
+  legal_category(Case, source_chain_neutral_irui_boundary).
+
+normative_outcome(source_chain, Case, found_dish_safek_boundary_confirmed, claim_yd_95_3_source_chain_found_dish_safek_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_found_dish),
+  legal_category(Case, source_chain_safek_safeka),
+  legal_category(Case, source_chain_no_forbidden_washing_presumption).
+
+normative_outcome(source_chain, Case, upstream_nat_bar_nat_baseline_confirmed, claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_upstream_nat_bar_nat),
+  legal_category(Case, source_chain_actual_meat_milk_baseline),
+  legal_category(Case, source_chain_before_actual_issur).

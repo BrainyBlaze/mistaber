@@ -1,9 +1,11 @@
-use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6::{normative_outcome, conflict}.
 
 item(case_gentile_pot_stoking).
 item(case_mixed_dishwash_water_benefit).
 item(case_head_washing_vessel_use).
-item(case_winter_oven_pot_use).
+item(case_head_washing_nonfood).
+item(case_modern_oven_no_cooking).
+item(case_tripod_hot_bread).
 item(case_stringency_after_fact).
 item(case_stringency_lenient_initial).
 legal_category(case_gentile_pot_stoking, gentile_pot).
@@ -11,13 +13,18 @@ legal_category(case_gentile_pot_stoking, alternating_milk_meat_use).
 legal_category(case_gentile_pot_stoking, stoke_fire_action).
 legal_category(case_mixed_dishwash_water_benefit, meat_dishwash_water).
 legal_category(case_mixed_dishwash_water_benefit, dairy_dishwash_water).
+legal_category(case_mixed_dishwash_water_benefit, hot_dishwash_water).
 legal_category(case_mixed_dishwash_water_benefit, animal_benefit_context).
 legal_category(case_head_washing_vessel_use, head_washing_vessel).
 legal_category(case_head_washing_vessel_use, meat_milk_residue_risk).
 legal_category(case_head_washing_vessel_use, use_context).
-legal_category(case_winter_oven_pot_use, winter_oven_pot).
-legal_category(case_winter_oven_pot_use, meat_milk_residue_risk).
-legal_category(case_winter_oven_pot_use, use_context).
+legal_category(case_head_washing_nonfood, head_washing_vessel).
+legal_category(case_head_washing_nonfood, nonfood_washing_context).
+legal_category(case_modern_oven_no_cooking, modern_oven).
+legal_category(case_modern_oven_no_cooking, no_cooking_use_context).
+legal_category(case_tripod_hot_bread, tripod_stand).
+legal_category(case_tripod_hot_bread, hot_bread).
+legal_category(case_tripod_hot_bread, meat_milk_residue_risk).
 legal_category(case_stringency_after_fact, stringency_case).
 legal_category(case_stringency_after_fact, after_fact_context).
 legal_category(case_stringency_lenient_initial, stringency_case).
@@ -27,14 +34,22 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(rema, case_gentile_pot_stoking, prohibited, claim_yd_87_6_gentile_pot_stoking_stringency).
 expected_normative(rema, case_mixed_dishwash_water_benefit, prohibited, claim_yd_87_6_mixed_dishwash_benefit_forbidden).
 expected_normative(rema, case_head_washing_vessel_use, prohibited, claim_yd_87_6_ash_oven_vessel_stringency).
-expected_normative(rema, case_winter_oven_pot_use, prohibited, claim_yd_87_6_ash_oven_vessel_stringency).
+expected_normative(shach, case_head_washing_nonfood, permitted, claim_yd_87_6_shach_headwashing_not_benefit).
+expected_normative(kaf_hachayim, case_modern_oven_no_cooking, permitted, claim_yd_87_6_kaf_metal_and_modern_oven_leniency).
+expected_normative(kaf_hachayim, case_tripod_hot_bread, prohibited, claim_yd_87_6_kaf_tripod_bread_stringency).
 expected_normative(rema, case_stringency_after_fact, permitted, claim_yd_87_6_after_fact_leniency).
 expected_normative(rema, case_stringency_lenient_initial, permitted, claim_yd_87_6_after_fact_leniency).
+expected_conflict(claim_yd_87_6_shach_male_milk_scope, claim_yd_87_6_male_milk_not_milk, male_milk_scope_boundary).
+expected_conflict(claim_yd_87_6_kaf_male_milk_scope, claim_yd_87_6_male_milk_not_milk, male_milk_scope_boundary).
+expected_conflict(claim_yd_87_6_kaf_ash_common_leniency, claim_yd_87_6_ash_oven_vessel_stringency, ash_vessel_practice_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -47,11 +62,20 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
+actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
