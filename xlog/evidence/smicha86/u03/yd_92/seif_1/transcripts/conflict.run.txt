@@ -1,23 +1,38 @@
-$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_1/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+------------------------------------+---------------------------------------+----------------------------------------------------+
-| computed_0 | c0                                 | computed_2                            | computed_3                                         |
-+------------+------------------------------------+---------------------------------------+----------------------------------------------------+
-| mechaber   | case_rema_no_taste_less_than_sixty | milk_permitted_without_sixty_no_taste | claim_yd_92_1_no_taste_before_release_permits_milk |
-| mechaber   | case_rema_no_taste_less_than_sixty | fallen_meat_piece_forbidden           | claim_yd_92_1_fallen_piece_forbidden               |
-| rema       | case_rema_no_taste_less_than_sixty | requires_sixty_in_all_cases           | claim_yd_92_1_rema_requires_sixty_not_tasting      |
-| rema       | case_rema_no_taste_less_than_sixty | milk_forbidden_without_sixty_rema     | claim_yd_92_1_rema_requires_sixty_not_tasting      |
-+------------+------------------------------------+---------------------------------------+----------------------------------------------------+
++--------------+-----------------------------+---------------------------------------+----------------------------------------------------+
+| computed_0   | c0                          | computed_2                            | computed_3                                         |
++--------------+-----------------------------+---------------------------------------+----------------------------------------------------+
+| mechaber     | case_rema_vs_mechaber_taste | milk_permitted_without_sixty_no_taste | claim_yd_92_1_no_taste_before_release_permits_milk |
+| mechaber     | case_rema_vs_mechaber_taste | fallen_meat_piece_forbidden           | claim_yd_92_1_fallen_piece_forbidden               |
+| rema         | case_rema_vs_mechaber_taste | requires_sixty_in_all_cases           | claim_yd_92_1_rema_requires_sixty_not_tasting      |
+| rema         | case_rema_vs_mechaber_taste | milk_forbidden_without_sixty_rema     | claim_yd_92_1_rema_requires_sixty_not_tasting      |
+| source_chain | case_rema_vs_mechaber_taste | absorb_before_release_no_reemergence  | claim_yd_92_1_rambam_tur_chullin_core_case         |
+| source_chain | case_rema_vs_mechaber_taste | piece_forbidden_despite_pot_permitted | claim_yd_92_1_weak_taste_piece_forbidden           |
+| source_chain | case_same_kind_release      | same_kind_sixty_dispute_boundary      | claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute |
++--------------+-----------------------------+---------------------------------------+----------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------------+-----------------------------------------------+--------------------------------------+
-| c0                                                 | c1                                            | c2                                   |
-+----------------------------------------------------+-----------------------------------------------+--------------------------------------+
-| claim_yd_92_1_no_taste_before_release_permits_milk | claim_yd_92_1_rema_requires_sixty_not_tasting | no_gentile_tasting_reliance_practice |
-+----------------------------------------------------+-----------------------------------------------+--------------------------------------+
++----------------------------------------------------+----------------------------------------------------+
+| c0                                                 | c1                                                 |
++----------------------------------------------------+----------------------------------------------------+
+| claim_yd_92_1_no_taste_before_release_permits_milk | claim_yd_92_1_meat_taste_forbids_milk              |
+| claim_yd_92_1_rema_requires_sixty_not_tasting      | claim_yd_92_1_no_taste_before_release_permits_milk |
+| claim_yd_92_1_late_release_needs_sixty             | claim_yd_92_1_no_taste_before_release_permits_milk |
+| claim_yd_92_1_current_practice_sixty_all_cases     | claim_yd_92_1_no_taste_before_release_permits_milk |
+| claim_yd_92_1_vessel_absorption_boundary           | claim_yd_92_1_late_release_whole_piece_measure     |
++----------------------------------------------------+----------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------+-----------------------------------------------+----------------------------------------+
+| c0                                                 | c1                                            | c2                                     |
++----------------------------------------------------+-----------------------------------------------+----------------------------------------+
+| claim_yd_92_1_no_taste_before_release_permits_milk | claim_yd_92_1_fallen_piece_forbidden          | pot_permitted_piece_forbidden_boundary |
+| claim_yd_92_1_no_taste_before_release_permits_milk | claim_yd_92_1_rema_requires_sixty_not_tasting | no_gentile_tasting_reliance_practice   |
+| claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute | claim_yd_92_1_late_release_needs_sixty        | same_kind_amount_boundary              |
++----------------------------------------------------+-----------------------------------------------+----------------------------------------+
 
 [stderr]
-{"total_ms":4632,"strata":[{"stratum":0,"rules":65,"recursive":false,"iterations":1,"duration_ms":4562,"ops":[{"op":"union","calls":65,"duration_ms":4496},{"op":"project","calls":7,"duration_ms":3},{"op":"filter","calls":25,"duration_ms":21},{"op":"scan","calls":83,"duration_ms":29},{"op":"join","calls":18,"duration_ms":9}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":69,"ops":[{"op":"union","calls":6,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":66},{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":1},{"op":"join","calls":3,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 41 interned (2789 bytes)
+{"total_ms":2605,"strata":[{"stratum":0,"rules":98,"recursive":false,"iterations":1,"duration_ms":2334,"ops":[{"op":"scan","calls":118,"duration_ms":13},{"op":"project","calls":18,"duration_ms":3},{"op":"union","calls":98,"duration_ms":2299},{"op":"filter","calls":38,"duration_ms":11},{"op":"join","calls":20,"duration_ms":3}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":270,"ops":[{"op":"diff","calls":6,"duration_ms":264},{"op":"project","calls":12,"duration_ms":1},{"op":"scan","calls":24,"duration_ms":3},{"op":"join","calls":6,"duration_ms":0},{"op":"union","calls":12,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":15}
+Symbols: 60 interned (3422 bytes)
