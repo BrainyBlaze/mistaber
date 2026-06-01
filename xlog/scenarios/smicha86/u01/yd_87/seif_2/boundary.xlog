@@ -2,26 +2,109 @@ use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.
 
 item(case_goat_mother_milk).
 item(case_sheep_other_milk).
+item(case_non_nursing_goat_milk).
+item(case_non_kosher_milk_eating).
+item(case_non_kosher_milk_cooking).
+item(case_fowl_milk_eating).
+item(case_wild_milk_cooking).
+item(case_fowl_milk_benefit).
+item(case_fish_milk).
+item(case_locust_milk).
 item(goat_meat_piece).
 item(sheep_meat_piece).
+item(non_nursing_goat_piece).
+item(ox_non_kosher_milk_piece).
+item(ox_cooking_piece).
+item(fowl_piece).
+item(wild_animal_piece).
+item(fowl_benefit_piece).
+item(fish_piece).
+item(locust_piece).
 item(goat_mother_milk).
 item(other_animal_milk_bowl).
+item(non_nursing_goat_milk).
+item(non_kosher_milk_bowl).
+item(other_animal_milk_for_cooking).
+item(fowl_milk_bowl).
+item(wild_milk_bowl).
+item(fowl_benefit_milk).
+item(fish_milk_bowl).
+item(locust_milk_bowl).
 food(goat_meat_piece).
 food(sheep_meat_piece).
+food(non_nursing_goat_piece).
+food(ox_non_kosher_milk_piece).
+food(ox_cooking_piece).
+food(fowl_piece).
+food(wild_animal_piece).
+food(fowl_benefit_piece).
+food(fish_piece).
+food(locust_piece).
 food(goat_mother_milk).
 food(other_animal_milk_bowl).
+food(non_nursing_goat_milk).
+food(non_kosher_milk_bowl).
+food(other_animal_milk_for_cooking).
+food(fowl_milk_bowl).
+food(wild_milk_bowl).
+food(fowl_benefit_milk).
+food(fish_milk_bowl).
+food(locust_milk_bowl).
 contains(case_goat_mother_milk, goat_meat_piece).
 contains(case_goat_mother_milk, goat_mother_milk).
 contains(case_sheep_other_milk, sheep_meat_piece).
 contains(case_sheep_other_milk, other_animal_milk_bowl).
+contains(case_non_nursing_goat_milk, non_nursing_goat_piece).
+contains(case_non_nursing_goat_milk, non_nursing_goat_milk).
+contains(case_non_kosher_milk_eating, ox_non_kosher_milk_piece).
+contains(case_non_kosher_milk_eating, non_kosher_milk_bowl).
+contains(case_non_kosher_milk_cooking, ox_cooking_piece).
+contains(case_non_kosher_milk_cooking, non_kosher_milk_bowl).
+contains(case_fowl_milk_eating, fowl_piece).
+contains(case_fowl_milk_eating, fowl_milk_bowl).
+contains(case_wild_milk_cooking, wild_animal_piece).
+contains(case_wild_milk_cooking, wild_milk_bowl).
+contains(case_fowl_milk_benefit, fowl_benefit_piece).
+contains(case_fowl_milk_benefit, fowl_benefit_milk).
+contains(case_fish_milk, fish_piece).
+contains(case_fish_milk, fish_milk_bowl).
+contains(case_locust_milk, locust_piece).
+contains(case_locust_milk, locust_milk_bowl).
 food_category(goat_meat_piece, goat_meat).
 food_category(sheep_meat_piece, sheep_meat).
+food_category(non_nursing_goat_piece, goat_meat).
+food_category(ox_non_kosher_milk_piece, ox_meat).
+food_category(ox_cooking_piece, ox_meat).
+food_category(fowl_piece, fowl_meat).
+food_category(wild_animal_piece, wild_animal_meat).
+food_category(fowl_benefit_piece, fowl_meat).
+food_category(fish_piece, fish_meat).
+food_category(locust_piece, locust_meat).
 food_category(goat_mother_milk, mother_milk).
 food_category(other_animal_milk_bowl, other_animal_milk).
+food_category(non_nursing_goat_milk, non_nursing_mother_milk).
+food_category(non_kosher_milk_bowl, non_kosher_milk).
+food_category(other_animal_milk_for_cooking, other_animal_milk).
+food_category(fowl_milk_bowl, other_animal_milk).
+food_category(wild_milk_bowl, other_animal_milk).
+food_category(fowl_benefit_milk, other_animal_milk).
+food_category(fish_milk_bowl, other_animal_milk).
+food_category(locust_milk_bowl, other_animal_milk).
 legal_category(case_goat_mother_milk, cooked_meat_milk_mixture).
 legal_category(case_goat_mother_milk, eating_context).
 legal_category(case_sheep_other_milk, cooked_meat_milk_mixture).
 legal_category(case_sheep_other_milk, eating_context).
+legal_category(case_non_nursing_goat_milk, cooked_meat_milk_mixture).
+legal_category(case_non_nursing_goat_milk, eating_context).
+legal_category(case_non_kosher_milk_eating, cooked_meat_milk_mixture).
+legal_category(case_non_kosher_milk_eating, eating_context).
+legal_category(case_non_kosher_milk_cooking, cooking_context).
+legal_category(case_fowl_milk_eating, cooked_meat_milk_mixture).
+legal_category(case_fowl_milk_eating, eating_context).
+legal_category(case_wild_milk_cooking, cooking_context).
+legal_category(case_fowl_milk_benefit, benefit_context).
+legal_category(case_fish_milk, eating_context).
+legal_category(case_locust_milk, eating_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -32,6 +115,15 @@ expected_normative(mechaber, case_goat_mother_milk, prohibited, claim_yd_87_2_in
 expected_normative(mechaber, case_goat_mother_milk, prohibited, claim_yd_87_2_any_milk_source).
 expected_normative(mechaber, case_sheep_other_milk, prohibited, claim_yd_87_2_included_species).
 expected_normative(mechaber, case_sheep_other_milk, prohibited, claim_yd_87_2_any_milk_source).
+expected_normative(mechaber, case_non_nursing_goat_milk, prohibited, claim_yd_87_2_kaf_non_nursing_milk_included).
+expected_normative(mechaber, case_non_kosher_milk_eating, not_torah_prohibited, claim_yd_87_2_non_kosher_species_not_torah).
+expected_normative(mechaber, case_non_kosher_milk_cooking, permitted, claim_yd_87_2_non_kosher_species_not_torah).
+expected_normative(mechaber, case_fowl_milk_eating, not_torah_prohibited, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+expected_normative(mechaber, case_fowl_milk_eating, prohibited, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+expected_normative(mechaber, case_wild_milk_cooking, permitted, claim_yd_87_2_wild_fowl_cooking_benefit_permitted).
+expected_normative(mechaber, case_fowl_milk_benefit, permitted, claim_yd_87_2_wild_fowl_cooking_benefit_permitted).
+expected_normative(mechaber, case_fish_milk, permitted, claim_yd_87_2_fish_locust_excluded).
+expected_normative(mechaber, case_locust_milk, permitted, claim_yd_87_2_chullin_fish_locust_excluded).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 29,
+    "statements": 42,
     "cache_hits": 0,
-    "cache_misses": 29
+    "cache_misses": 42
   },
   "ast": {
-    "rules": 14,
-    "queries": 2,
+    "rules": 22,
+    "queries": 4,
     "prob_queries": 0
   },
   "stratification": {
@@ -18,11 +18,11 @@ exit_code: 0
     "strata": 2
   },
   "rir": {
-    "status": "ok",
-    "sccs": 16
+    "status": "error: Compilation error: Symbol literal rule_yd_105_6_source_chain_provenance not valid for U64",
+    "sccs": 0
   },
   "optimizer": {
-    "status": "ok",
+    "status": "not_available",
     "est_memory_peak": 0
   },
   "wcoj": {
@@ -42,148 +42,236 @@ exit_code: 0
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:246ecab1360b18f1",
-      "head": "expected_claim(claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
+      "rule_id": "rule:source:0:c1f0d424e1cd1173",
+      "head": "expected_base_claim(claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "246ecab1360b18f1",
+      "generation_trace_hash": "c1f0d424e1cd1173",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:63b815e4ddcf6095",
-      "head": "expected_claim(claim_yd_105_6_hot_on_cold_requires_kelipah_only)",
+      "rule_id": "rule:source:1:e31e6819b3f2deb3",
+      "head": "expected_base_claim(claim_yd_105_6_hot_on_cold_requires_kelipah_only)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "63b815e4ddcf6095",
+      "generation_trace_hash": "e31e6819b3f2deb3",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:959fcffd94cc3830",
-      "head": "expected_claim(claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
+      "rule_id": "rule:source:2:f633ccd97895e3f6",
+      "head": "expected_base_claim(claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "959fcffd94cc3830",
+      "generation_trace_hash": "f633ccd97895e3f6",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:09edef180576dfcb",
-      "head": "actual_claim(Claim)",
+      "rule_id": "rule:source:3:450b5a515e839240",
+      "head": "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "09edef180576dfcb",
-      "support_relation_ids": ["source_claim"],
+      "generation_trace_hash": "450b5a515e839240",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:501319082174c573",
-      "head": "missing_claim(Claim)",
+      "rule_id": "rule:source:4:17b7664afbfec0a5",
+      "head": "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "501319082174c573",
-      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "generation_trace_hash": "17b7664afbfec0a5",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:4f6e3cf4b82ca288",
-      "head": "unexpected_claim(Claim)",
+      "rule_id": "rule:source:5:72f19188ba6a115f",
+      "head": "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_38)",
       "source_kind": "source",
       "source_span": "rule_index:5",
-      "generation_trace_hash": "4f6e3cf4b82ca288",
-      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "generation_trace_hash": "72f19188ba6a115f",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:18181104d43a4d4a",
-      "head": "expected_support(rule_yd_105_6_lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
+      "rule_id": "rule:source:6:72f4b588ba6c8462",
+      "head": "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_39)",
       "source_kind": "source",
       "source_span": "rule_index:6",
-      "generation_trace_hash": "18181104d43a4d4a",
+      "generation_trace_hash": "72f4b588ba6c8462",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:a7b62131dc0e996d",
-      "head": "expected_support(rule_yd_105_6_lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
+      "rule_id": "rule:source:7:d72340a45a0607fd",
+      "head": "expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20)",
       "source_kind": "source",
       "source_span": "rule_index:7",
-      "generation_trace_hash": "a7b62131dc0e996d",
+      "generation_trace_hash": "d72340a45a0607fd",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:2c1ac6acba9faf90",
-      "head": "expected_support(rule_yd_105_6_hot_on_cold_kelipah, claim_yd_105_6_hot_on_cold_requires_kelipah_only)",
+      "rule_id": "rule:source:8:d726d4a45a093950",
+      "head": "expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21)",
       "source_kind": "source",
       "source_span": "rule_index:8",
-      "generation_trace_hash": "2c1ac6acba9faf90",
+      "generation_trace_hash": "d726d4a45a093950",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:e465c3109a791b2a",
-      "head": "expected_support(rule_yd_105_6_cold_on_hot_forbids_all, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
+      "rule_id": "rule:source:9:5cfc70e09bf375aa",
+      "head": "actual_base_claim(Claim)",
       "source_kind": "source",
       "source_span": "rule_index:9",
-      "generation_trace_hash": "e465c3109a791b2a",
-      "support_relation_ids": [],
+      "generation_trace_hash": "5cfc70e09bf375aa",
+      "support_relation_ids": ["expected_base_claim", "source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:a8d86c0e7ea13614",
-      "head": "expected_support(rule_yd_105_6_cold_on_hot_sixty_nullifies, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
+      "rule_id": "rule:source:10:b27d454e450bae8e",
+      "head": "actual_linked_claim(Claim)",
       "source_kind": "source",
       "source_span": "rule_index:10",
-      "generation_trace_hash": "a8d86c0e7ea13614",
+      "generation_trace_hash": "b27d454e450bae8e",
+      "support_relation_ids": ["expected_linked_claim", "source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a8a1ded4d9e581d3",
+      "head": "missing_base_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a8a1ded4d9e581d3",
+      "support_relation_ids": ["actual_base_claim", "expected_base_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:b59e3539d28050f3",
+      "head": "missing_linked_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "b59e3539d28050f3",
+      "support_relation_ids": ["actual_linked_claim", "expected_linked_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:00b35fcc39b9efdc",
+      "head": "expected_base_support(rule_yd_105_6_lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "00b35fcc39b9efdc",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:c5aae15398d1fdd1",
-      "head": "actual_support(Rule, Claim)",
+      "rule_id": "rule:source:14:f63551ecbba24a27",
+      "head": "expected_base_support(rule_yd_105_6_lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
-      "generation_trace_hash": "c5aae15398d1fdd1",
-      "support_relation_ids": ["supports_claim"],
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "f63551ecbba24a27",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:763a75bfaaf0df2e",
-      "head": "missing_support(Rule, Claim)",
+      "rule_id": "rule:source:15:2870c7258ebbf386",
+      "head": "expected_base_support(rule_yd_105_6_hot_on_cold_kelipah, claim_yd_105_6_hot_on_cold_requires_kelipah_only)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
-      "generation_trace_hash": "763a75bfaaf0df2e",
-      "support_relation_ids": ["actual_support", "expected_support"],
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "2870c7258ebbf386",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:13:6c6a74236ade7bb1",
-      "head": "unexpected_support(Rule, Claim)",
+      "rule_id": "rule:source:16:4a1a66f4fa215fc4",
+      "head": "expected_base_support(rule_yd_105_6_cold_on_hot_forbids_all, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
       "source_kind": "source",
-      "source_span": "rule_index:13",
-      "generation_trace_hash": "6c6a74236ade7bb1",
-      "support_relation_ids": ["actual_support", "expected_support"],
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "4a1a66f4fa215fc4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:6bdbc36c6d2e009a",
+      "head": "expected_base_support(rule_yd_105_6_cold_on_hot_sixty_nullifies, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "6bdbc36c6d2e009a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:9f5cac6eca1e6f4c",
+      "head": "actual_base_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "9f5cac6eca1e6f4c",
+      "support_relation_ids": ["expected_base_support", "supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:3549b6d104bb14e8",
+      "head": "missing_base_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "3549b6d104bb14e8",
+      "support_relation_ids": ["actual_base_support", "expected_base_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:b81b31167ad670b3",
+      "head": "source_chain_supported(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "b81b31167ad670b3",
+      "support_relation_ids": ["expected_linked_claim", "supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:a82a7a5996608b85",
+      "head": "missing_source_chain_support(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "a82a7a5996608b85",
+      "support_relation_ids": ["expected_linked_claim", "source_chain_supported"],
       "counterexample_relation_ids": []
     }
   ]
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:source_claim(Claim, ref_yd_105_6, Text)",
-      "query": "source_claim(Claim, ref_yd_105_6, Text)",
+      "query_id": "query:source:0:actual_base_claim(Claim)",
+      "query": "actual_base_claim(Claim)",
       "answer_relation": "__xlog_query_0",
-      "rule_ids": [],
-      "source_facts": [],
+      "rule_ids": ["rule:source:9:5cfc70e09bf375aa"],
+      "source_facts": ["expected_base_claim(claim_yd_105_6_cold_on_hot_no_sixty_forbids_all).", "expected_base_claim(claim_yd_105_6_hot_on_cold_requires_kelipah_only).", "expected_base_claim(claim_yd_105_6_lower_item_dominates_hot_cold_roast)."],
       "rejected_alternatives": []
     },
     {
-      "query_id": "query:source:1:supports_claim(Rule, Claim)",
-      "query": "supports_claim(Rule, Claim)",
+      "query_id": "query:source:1:actual_linked_claim(Claim)",
+      "query": "actual_linked_claim(Claim)",
       "answer_relation": "__xlog_query_1",
-      "rule_ids": [],
-      "source_facts": [],
+      "rule_ids": ["rule:source:10:b27d454e450bae8e"],
+      "source_facts": ["expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20).", "expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21).", "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_38).", "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_39).", "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1).", "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1)."],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:actual_base_support(Rule, Claim)",
+      "query": "actual_base_support(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": ["rule:source:18:9f5cac6eca1e6f4c"],
+      "source_facts": ["expected_base_support(rule_yd_105_6_cold_on_hot_forbids_all, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all).", "expected_base_support(rule_yd_105_6_cold_on_hot_sixty_nullifies, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all).", "expected_base_support(rule_yd_105_6_hot_on_cold_kelipah, claim_yd_105_6_hot_on_cold_requires_kelipah_only).", "expected_base_support(rule_yd_105_6_lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast).", "expected_base_support(rule_yd_105_6_lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)."],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:source_chain_supported(Claim)",
+      "query": "source_chain_supported(Claim)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": ["rule:source:20:b81b31167ad670b3"],
+      "source_facts": ["expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20).", "expected_linked_claim(claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21).", "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_38).", "expected_linked_claim(claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_39).", "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1).", "expected_linked_claim(claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1)."],
       "rejected_alternatives": []
     }
   ]

@@ -26,26 +26,20 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_105_14, "Shulchan Arukh, Yoreh De'ah 105:14").
-
-source_claim(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, ref_yd_105_14, "Salt that absorbed blood, such as salt used for salting meat, permits the pot contents when there is sixty against the salt.").
-source_claim(claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty, ref_yd_105_14, "Salted meat placed in a pot without rinsing is permitted when there is sixty against the salt.").
-source_claim(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, ref_yd_105_14, "Rema permits even when the salt gives taste because the salt is not forbidden in itself but due to absorbed blood, and a derivative prohibition does not prohibit beyond the original forbidding substance.").
-
-supports_claim(rule_yd_105_14_blood_absorbed_salt_sixty_permission, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
-supports_claim(rule_yd_105_14_unwashed_salted_meat_sixty_permission, claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty).
-supports_claim(rule_yd_105_14_rema_permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
-supports_claim(rule_yd_105_14_rema_salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
-supports_claim(rule_yd_105_14_rema_derivative_limited_by_original_blood, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
 holds_in(mechaber, mechaber, claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty).
 holds_in(rema, rema, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+holds_in(source_chain, source_chain, claim_yd_105_14_requires_sixty_against_whole_salt).
+holds_in(source_chain, source_chain, claim_yd_105_14_taste_producing_salt_boundary).
+holds_in(source_chain, source_chain, claim_yd_105_14_intrinsic_forbidden_salt_boundary).
+holds_in(source_chain, source_chain, claim_yd_105_14_blood_set_salt_boundary).
 
 condition(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, blood_absorbed_salt).
 condition(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, salt_from_meat_salting).
@@ -56,9 +50,20 @@ condition(claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty, placed_in_p
 condition(claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty, has_sixty_against_salt).
 condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, blood_absorbed_salt).
 condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, salt_imparts_taste).
-condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, forbidden_due_to_blood).
+condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, derivative_blood_absorption).
 condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, salt_not_forbidden_in_itself).
 condition(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, original_blood_cannot_travel).
+condition(claim_yd_105_14_requires_sixty_against_whole_salt, unknown_absorbed_blood_quantity).
+condition(claim_yd_105_14_requires_sixty_against_whole_salt, measure_against_whole_salt).
+condition(claim_yd_105_14_taste_producing_salt_boundary, salt_imparts_taste).
+condition(claim_yd_105_14_taste_producing_salt_boundary, taste_producing_salt).
+condition(claim_yd_105_14_intrinsic_forbidden_salt_boundary, intrinsic_forbidden_salt).
+condition(claim_yd_105_14_intrinsic_forbidden_salt_boundary, salt_imparts_taste).
+condition(claim_yd_105_14_blood_set_salt_boundary, blood_set_salt).
+condition(claim_yd_105_14_blood_set_salt_boundary, maamid_boundary).
+
+exception_to(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, claim_yd_105_14_intrinsic_forbidden_salt_boundary).
+exception_to(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, claim_yd_105_14_blood_set_salt_boundary).
 
 normative_outcome(mechaber, Case, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty) :-
   legal_category(Case, blood_absorbed_salt),
@@ -70,18 +75,33 @@ normative_outcome(mechaber, Case, permitted_with_sixty_against_salt, claim_yd_10
   legal_category(Case, placed_in_pot),
   legal_category(Case, has_sixty_against_salt).
 
+normative_outcome(source_chain, Case, requires_sixty_against_whole_salt, claim_yd_105_14_requires_sixty_against_whole_salt) :-
+  legal_category(Case, blood_absorbed_salt),
+  legal_category(Case, unknown_absorbed_blood_quantity).
+
 normative_outcome(rema, Case, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden) :-
   legal_category(Case, blood_absorbed_salt),
   legal_category(Case, placed_in_pot),
   legal_category(Case, has_sixty_against_salt),
   legal_category(Case, salt_imparts_taste),
-  legal_category(Case, forbidden_due_to_blood).
+  legal_category(Case, derivative_blood_absorption).
 
 normative_outcome(rema, Case, salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden) :-
   legal_category(Case, blood_absorbed_salt),
-  legal_category(Case, forbidden_due_to_blood).
+  legal_category(Case, derivative_blood_absorption).
 
 normative_outcome(rema, Case, derivative_does_not_extend_prohibition, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden) :-
   legal_category(Case, blood_absorbed_salt),
-  legal_category(Case, forbidden_due_to_blood),
+  legal_category(Case, derivative_blood_absorption),
   legal_category(Case, original_blood_cannot_travel).
+
+normative_outcome(source_chain, Case, taste_producing_salt_boundary, claim_yd_105_14_taste_producing_salt_boundary) :-
+  legal_category(Case, taste_producing_salt),
+  legal_category(Case, salt_imparts_taste).
+
+normative_outcome(source_chain, Case, intrinsic_forbidden_salt_not_covered_by_derivative_permission, claim_yd_105_14_intrinsic_forbidden_salt_boundary) :-
+  legal_category(Case, intrinsic_forbidden_salt),
+  legal_category(Case, salt_imparts_taste).
+
+normative_outcome(source_chain, Case, blood_set_salt_boundary_review_required, claim_yd_105_14_blood_set_salt_boundary) :-
+  legal_category(Case, blood_set_salt).

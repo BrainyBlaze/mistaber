@@ -1,53 +1,19 @@
 slice_id: smicha86_u02_s91_seif_4
-generated_at: '2026-05-25T23:56:53Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+generated_at: '2026-05-31T23:10:39+00:00'
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_4/positive.xlog
-    purpose: "Both-hot meat-milk contact and cold-upper into hot-lower contact are entirely forbidden."
-    source_claims:
-      - claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden
-    expected_outputs:
-      - "normative_outcome(mechaber, case_both_hot_meat_milk_mixed, all_forbidden_both_hot, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden)"
-      - "normative_outcome(mechaber, case_cold_meat_into_hot_milk, all_forbidden_due_to_hot_lower, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_4/negative.xlog
-    purpose: "Both-cold contact is rinsed and permitted, not treated as a hot full-prohibition case."
-    source_claims:
-      - claim_yd_91_4_both_cold_requires_rinsing_then_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_both_cold_meat_milk_contact, rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted)"
-      - "normative_outcome(mechaber, case_both_cold_meat_milk_contact, permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_4/boundary.xlog
-    purpose: "Hot upper on cold lower requires peeling; the remaining meat and all milk are permitted."
-    source_claims:
-      - claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling
-    expected_outputs:
-      - "normative_outcome(mechaber, case_hot_milk_on_cold_meat_peeled, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling)"
-      - "normative_outcome(mechaber, case_hot_milk_on_cold_meat_peeled, remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling)"
-      - "normative_outcome(mechaber, case_hot_milk_on_cold_meat_peeled, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_4/conflict.xlog
-    purpose: "Where peeling was required but the meat was cooked unpeeled, Rema permits after the fact."
-    source_claims:
-      - claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling
-      - claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved
-    expected_outputs:
-      - "normative_outcome(mechaber, case_required_peeling_cooked_unpeeled, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling)"
-      - "normative_outcome(mechaber, case_required_peeling_cooked_unpeeled, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling)"
-      - "normative_outcome(rema, case_required_peeling_cooked_unpeeled, bedieved_permitted_if_cooked_without_peeling, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_4/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden
-      - claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling
-      - claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved
-      - claim_yd_91_4_both_cold_requires_rinsing_then_permitted
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_91_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- name: positive
+  purpose: both-hot and cold-into-hot cases include Talmud/Rambam/kli-rishon/liquid
+    scope grounding
+- name: negative
+  purpose: both-cold contact remains rinse-and-permit, with Chullin/Rambam no-kelipah
+    grounding
+- name: boundary
+  purpose: hot-upper kelipah, iruy, kli-sheni, dry-solid, and kelipah-measure boundaries
+    are queryable
+- name: conflict
+  purpose: Rema bedieved leniency is exposed alongside sixty/recognizable-kelipah
+    and unrinsed-cold caveats
+- name: provenance
+  purpose: selected source-chain claims and support facts are isolated in the source
+    module
+expected_machine_status: pass

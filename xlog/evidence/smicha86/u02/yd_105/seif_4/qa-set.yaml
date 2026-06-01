@@ -1,63 +1,109 @@
 slice_id: smicha86_u02_s105_seif_4
 generated_at: '2026-05-25T19:01:10Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_4/positive.xlog
-    purpose: "Cooked liquid/gravy spreads forbidden taste through the dish, and Rashi's fully-in-gravy threshold forbids the whole."
-    source_claims:
-      - claim_yd_105_4_gravy_spreads_forbids_whole_stew
-      - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
-    expected_outputs:
-      - "normative_outcome(mechaber, case_forbidden_into_liquid_stew, taste_spreads_through_liquid, claim_yd_105_4_gravy_spreads_forbids_whole_stew)"
-      - "normative_outcome(mechaber, case_forbidden_into_liquid_stew, prohibited_entirely, claim_yd_105_4_gravy_spreads_forbids_whole_stew)"
-      - "normative_outcome(rashi, case_full_piece_in_gravy, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_4/negative.xlog
-    purpose: "Dry roast contact and outside-gravy/no-agitation cases require netilah rather than whole prohibition."
-    source_claims:
-      - claim_yd_105_4_roast_contact_requires_netilah
-      - claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
-    expected_outputs:
-      - "normative_outcome(mechaber, case_roast_contact, netilah_required, claim_yd_105_4_roast_contact_requires_netilah)"
-      - "normative_outcome(mechaber, case_outside_gravy_no_agitation, netilah_required, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_4/boundary.xlog
-    purpose: "Roasted sinew, roasted piece contact, and stirred/covered outside-gravy boundaries produce distinct removal or whole-prohibition outcomes."
-    source_claims:
-      - claim_yd_105_4_roasted_thigh_with_gid_netilah
-      - claim_yd_105_4_roasted_forbidden_with_permitted_netilah
-      - claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
-    expected_outputs:
-      - "normative_outcome(mechaber, case_thigh_roasted_with_gid, remove_around_sinew, claim_yd_105_4_roasted_thigh_with_gid_netilah)"
-      - "normative_outcome(mechaber, case_roasted_pieces_touching, remove_contact_area, claim_yd_105_4_roasted_forbidden_with_permitted_netilah)"
-      - "normative_outcome(mechaber, case_outside_gravy_stirred_or_covered, taste_spreads_through_liquid, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole)"
-      - "normative_outcome(mechaber, case_outside_gravy_stirred_or_covered, prohibited_entirely, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_4/conflict.xlog
-    purpose: "Rashi and Ri gravy-threshold positions are represented as authority divergence."
-    source_claims:
-      - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
-      - claim_yd_105_4_ri_partial_in_gravy_forbids_whole
-    expected_outputs:
-      - "normative_outcome(rashi, case_full_piece_in_gravy, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole)"
-      - "normative_outcome(ri, case_partial_piece_in_gravy, prohibited_entirely, claim_yd_105_4_ri_partial_in_gravy_forbids_whole)"
-      - "conflict(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, claim_yd_105_4_ri_partial_in_gravy_forbids_whole, gravy_submersion_threshold)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_4/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_105_4_gravy_spreads_forbids_whole_stew
-      - claim_yd_105_4_roast_contact_requires_netilah
-      - claim_yd_105_4_roasted_thigh_with_gid_netilah
-      - claim_yd_105_4_roasted_forbidden_with_permitted_netilah
-      - claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
-      - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
-      - claim_yd_105_4_ri_partial_in_gravy_forbids_whole
-      - claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_105_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_4/positive.xlog
+  purpose: Cooked liquid/gravy spreads forbidden taste through the dish, and Rashi's
+    fully-in-gravy threshold forbids the whole.
+  source_claims:
+  - claim_yd_105_4_gravy_spreads_forbids_whole_stew
+  - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
+  expected_outputs:
+  - normative_outcome(mechaber, case_forbidden_into_liquid_stew, taste_spreads_through_liquid,
+    claim_yd_105_4_gravy_spreads_forbids_whole_stew)
+  - normative_outcome(mechaber, case_forbidden_into_liquid_stew, prohibited_entirely,
+    claim_yd_105_4_gravy_spreads_forbids_whole_stew)
+  - normative_outcome(rashi, case_full_piece_in_gravy, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole)
+- id: negative
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_4/negative.xlog
+  purpose: Dry roast contact and outside-gravy/no-agitation cases require netilah
+    rather than whole prohibition.
+  source_claims:
+  - claim_yd_105_4_roast_contact_requires_netilah
+  - claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
+  expected_outputs:
+  - normative_outcome(mechaber, case_roast_contact, netilah_required, claim_yd_105_4_roast_contact_requires_netilah)
+  - normative_outcome(mechaber, case_outside_gravy_no_agitation, netilah_required,
+    claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah)
+- id: boundary
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_4/boundary.xlog
+  purpose: Roasted sinew, roasted piece contact, and stirred/covered outside-gravy
+    boundaries produce distinct removal or whole-prohibition outcomes.
+  source_claims:
+  - claim_yd_105_4_roasted_thigh_with_gid_netilah
+  - claim_yd_105_4_roasted_forbidden_with_permitted_netilah
+  - claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
+  expected_outputs:
+  - normative_outcome(mechaber, case_thigh_roasted_with_gid, remove_around_sinew,
+    claim_yd_105_4_roasted_thigh_with_gid_netilah)
+  - normative_outcome(mechaber, case_roasted_pieces_touching, remove_contact_area,
+    claim_yd_105_4_roasted_forbidden_with_permitted_netilah)
+  - normative_outcome(mechaber, case_outside_gravy_stirred_or_covered, taste_spreads_through_liquid,
+    claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole)
+  - normative_outcome(mechaber, case_outside_gravy_stirred_or_covered, prohibited_entirely,
+    claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole)
+- id: conflict
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_4/conflict.xlog
+  purpose: Rashi and Ri gravy-threshold positions are represented as authority divergence.
+  source_claims:
+  - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
+  - claim_yd_105_4_ri_partial_in_gravy_forbids_whole
+  expected_outputs:
+  - normative_outcome(rashi, case_full_piece_in_gravy, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole)
+  - normative_outcome(ri, case_partial_piece_in_gravy, prohibited_entirely, claim_yd_105_4_ri_partial_in_gravy_forbids_whole)
+  - conflict(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, claim_yd_105_4_ri_partial_in_gravy_forbids_whole,
+    gravy_submersion_threshold)
+- id: provenance
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_4/provenance.xlog
+  purpose: Expanded source-chain claims and support facts are queryable after second-pass
+    re-encoding.
+  source_claims:
+  - claim_yd_105_4_gravy_spreads_forbids_whole_stew
+  - claim_yd_105_4_roast_contact_requires_netilah
+  - claim_yd_105_4_roasted_thigh_with_gid_netilah
+  - claim_yd_105_4_roasted_forbidden_with_permitted_netilah
+  - claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
+  - claim_yd_105_4_rashi_full_in_gravy_forbids_whole
+  - claim_yd_105_4_ri_partial_in_gravy_forbids_whole
+  - claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
+  - claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_7
+  - claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_8
+  - claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_9
+  - claim_yd_105_4_yad_avraham_on_shulchan_arukh_yoreh_deah_105_6
+  - claim_yd_105_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_12_1
+  - claim_yd_105_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_13_1
+  - claim_yd_105_4_chullin_96b_9
+  - claim_yd_105_4_mishneh_torah_forbidden_foods_15_32
+  - claim_yd_105_4_baer_hetev_on_shulchan_arukh_yoreh_deah_105_12
+  - claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_56_1
+  - claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_57_1
+  - claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_58_1
+  - claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_59_1
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_22
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_23
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_24
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_25
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_26
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_27
+  - claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_28
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_8
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_9
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_10
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_11
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_12
+  - claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_13
+  - claim_yd_105_4_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_10
+  - claim_yd_105_4_sefer_mitzvot_gadol_negative_commandments_139
+  - claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_7_1_5
+  - claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_8_1
+  - claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_9_1
+  - claim_yd_105_4_peri_megadim_on_yoreh_deah_siftei_daat_105_12_1
+  - claim_yd_105_4_peri_megadim_on_yoreh_deah_siftei_daat_105_13_1
+  - claim_yd_105_4_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_10
+  - claim_yd_105_4_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_2
+  expected_outputs:
+  - source_claim(<claim>, <source_ref>, _)
+  - supports_claim(<rule>, <claim>)
