@@ -1,35 +1,391 @@
 slice_id: smicha86_u02_s105_seif_13
-generated_at: '2026-05-25T21:54:22Z'
+generated_at: '2026-05-31T21:37:13+00:00'
 claims:
-  - id: claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
-    source_ref: ref_yd_105_13
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:13"
-    source_span: "Segment 13, salt or spices in a meat bowl"
-    normalized_claim: "Salt or spices that are in a meat bowl may be placed into milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for dry salt/spice in a meat vessel used with dairy."
-    rules:
-      - rule_yd_105_13_meat_bowl_salt_spice_to_milk_permitted
-  - id: claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
-    source_ref: ref_yd_105_13
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:13"
-    source_span: "Segment 13, Rema clean forbidden vessel extension"
-    normalized_claim: "The same applies to dry permitted food in a clean forbidden vessel, because dry food does not absorb from the vessel and no forbidden substance is attached."
-    claim_role: extension
-    certainty: direct
-    notes: "Encoded for clean vessel and dry-food no-absorption conditions."
-    rules:
-      - rule_yd_105_13_dry_food_clean_issur_vessel_permitted
-      - rule_yd_105_13_dry_food_does_not_absorb_from_vessel
-  - id: claim_yd_105_13_lchatchila_stringency_praiseworthy
-    source_ref: ref_yd_105_13
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:13"
-    source_span: "Segment 13, Rema praiseworthy stringency"
-    normalized_claim: "One who is stringent initially in this dry-vessel case is praiseworthy."
-    claim_role: authority_custom
-    certainty: direct
-    notes: "Encoded as a lchatchila stringency outcome, not as a prohibition."
-    rules:
-      - rule_yd_105_13_lchatchila_stringency_praiseworthy
+- id: claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
+  source_ref: ref_yd_105_13
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Segment 13, salt or spices in a meat bowl
+  normalized_claim: Salt or spices in a clean meat bowl may be placed into milk when no attached
+    meat residue is present; the linked commentaries refine the reason as vessel non-extraction
+    rather than ordinary nat-bar-nat.
+  claim_role: rule
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass preserves the permission and adds clean/no-attached-issur and sharp-spice
+    rationale boundaries from Shakh, Ba'er Hetev, Gra, and YD 95.
+  rules:
+  - rule_yd_105_13_meat_bowl_salt_spice_to_milk_permitted
+- id: claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
+  source_ref: ref_yd_105_13
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Segment 13, Rema clean forbidden vessel extension
+  normalized_claim: Dry permitted food in a clean forbidden vessel, with no attached issur,
+    is permitted because dry food does not absorb from the vessel.
+  claim_role: extension
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass preserves the dry/clean/no-attached-issur conditions and separates dry
+    non-absorption from salting non-extraction.
+  rules:
+  - rule_yd_105_13_dry_food_clean_issur_vessel_permitted
+  - rule_yd_105_13_dry_food_does_not_absorb_from_vessel
+- id: claim_yd_105_13_lchatchila_stringency_praiseworthy
+  source_ref: ref_yd_105_13
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Segment 13, Rema praiseworthy stringency
+  normalized_claim: One who is stringent initially in this dry-vessel context is praiseworthy,
+    but the stringency is not encoded as a prohibition.
+  claim_role: authority_custom
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass refines the first-pass lchatchila stringency so it can coexist with the
+    linked-source lchatchila permission for dry foods.
+  rules:
+  - rule_yd_105_13_lchatchila_stringency_praiseworthy
+- id: claim_yd_105_13_salting_does_not_extract_vessel_absorption
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:43:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: The salt/spice permission is grounded in the principle that salting does
+    not extract absorbed taste from vessels.
+  claim_role: rationale
+  certainty: linked_source
+  notes: Shakh, Ba'er Hetev, Gra, Pitchei Teshuva, and Rabbi Akiva Eiger all frame the rule
+    around vessel non-extraction rather than a generic permission to ignore residue.
+  rules:
+  - rule_yd_105_13_salting_does_not_extract_vessel_absorption
+- id: claim_yd_105_13_sharp_spice_not_nat_bar_nat
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:43:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Sharp salt or spices are not treated as a simple nat-bar-nat case; their
+    sharpness is treated like substance present, so the permission needs the no-extraction/clean-vessel
+    rationale.
+  claim_role: rationale
+  certainty: linked_source
+  notes: Second pass adds the YD 95 cross-reference and rejects a generic nat-bar-nat encoding
+    for this sharp-spice case.
+  rules:
+  - rule_yd_105_13_sharp_spice_not_nat_bar_nat
+- id: claim_yd_105_13_dry_issur_vessel_lchatchila_permitted
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:18
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Completely dry food may initially be placed in a clean forbidden vessel
+    because it does not require rinsing and does not absorb from the vessel.
+  claim_role: lchatchila_refinement
+  certainty: linked_source
+  notes: Yad Avraham, Shakh, Ba'er Hetev, Gra, and Kaf HaChayim clarify that this dry case
+    is not the moist-food lchatchila concern from the prior seif.
+  rules:
+  - rule_yd_105_13_dry_food_issur_vessel_lchatchila_permitted
+- id: claim_yd_105_13_clean_vessel_presumption
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:45:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: The clean-vessel condition is load-bearing, and an ordinary unspecified
+    vessel is presumed clean absent evidence of attached issur.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Second pass adds an explicit presumed-clean boundary from Shakh, Kaf HaChayim, and
+    Pri Megadim.
+  rules:
+  - rule_yd_105_13_clean_vessel_presumption
+- id: claim_yd_105_13_attached_issur_boundary
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:83
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: The dry-vessel permission is bounded by absence of attached issur; where
+    the forbidden substance is present in substance, the clean-vessel permission is not triggered.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Gra 105:83 and the Rema's clean-vessel wording are encoded as a boundary case rather
+    than as a transcript-only negative test.
+  rules:
+  - rule_yd_105_13_attached_issur_boundary
+- id: claim_yd_105_13_moist_liquid_boundary_review
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Moist or liquid contact is a separate boundary in the linked commentary;
+    it is not covered by the dry-food lchatchila permission.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Pitchei Teshuva and Rabbi Akiva Eiger raise limits around moist/liquid or cooked-absorption
+    cases; the second pass flags that boundary without inventing a new public predicate.
+  rules:
+  - rule_yd_105_13_moist_liquid_boundary_review
+- id: claim_yd_105_13_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:29
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Taz 105:29 points the praiseworthy lchatchila stringency back to the YD
+    95 discussion.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:18
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham 105:18 states that completely dry spices may be placed in
+    a forbidden vessel lchatchila because no rinsing is needed, unlike moist food.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:43:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shakh 105:43 permits salt or spices from a meat bowl into milk through
+    the no-salting-to-vessels rationale, while rejecting a generic nat-bar-nat basis for sharp
+    salt and spices.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:44:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shakh 105:44 explains that dry foods may initially be put in a forbidden
+    vessel, while even a moist case is permitted post facto because salting does not extract
+    from vessels.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:45:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shakh 105:45 makes cleanliness load-bearing and records the default presumption
+    that the vessel was clean.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_shulchan_arukh_yoreh_deah_95
+  source_ref: linked_shulchan_arukh_yoreh_deah_95
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shulchan Arukh YD 95 supplies the nat-bar-nat background and clean-vessel
+    contrast for the sharp-spice cross-reference.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:32
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev 105:32 repeats Shakh's no-salting-to-vessels rationale and
+    says sharp salt/spices are not permitted merely as nat-bar-nat.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:33
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev 105:33 records lchatchila permission for dry foods in forbidden
+    vessels and the ordinary presumption of vessel cleanliness.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:131:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:131 identifies the salt/spice milk rule as parallel to
+    the YD 95 discussion.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:132:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:132 collects Shakh and later authorities on dry-food
+    lchatchila permission, moist bedieved permission, and a dry/salted-food lchatchila caution.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:133:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:133 records that the vessel must be clean and is ordinarily
+    presumed clean.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:134:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:134 treats dry cheese pieces found in salt as a source
+    and known-kashrut boundary, not as a blanket expansion of the vessel rule.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:80
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:80 anchors the salt/spice rule in the prior Tosafot-based
+    rationale.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:81
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:81 rejects a simple nat-bar-nat rationale for sharp spices
+    and explains the rule through lack of vessel emission without pressure.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:82
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:82 explains that the dry-food rule permits even lchatchila
+    placement in a forbidden vessel.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:83
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:83 distinguishes this case from direct attached issur,
+    where washing is needed because forbidden substance is present in substance.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:84
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:84 links the praiseworthy lchatchila stringency to the
+    same Tosafot source chain.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:36
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah 105:36 marks the source location for the Rema clause.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pitchei Teshuva 105:15 discusses moist/liquid boundaries while preserving
+    the no-salting-to-vessels rationale in the dry case.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:29:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Mishbezot Zahav 105:29 cross-references the Taz's lchatchila
+    stringency discussion.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:43:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:43 points back to Shakh and YD 95 on the
+    salt/spice rationale.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:44:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:44 notes dry cheese with salt as permitted
+    post facto while recommending lchatchila caution in salted dry-food cases.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:45:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:45 cross-references the default-clean presumption
+    for vessels.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:20
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Rabbi Akiva Eiger 105:20 cross-references the dry-food clause to later
+    forbidden-vessel handling.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
+- id: claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:21
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Rabbi Akiva Eiger 105:21 records a boundary discussion about whether salting
+    extracts cooked absorption and whether vessel material matters.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_13_source_chain_provenance
 open_questions: []

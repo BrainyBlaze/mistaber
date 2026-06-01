@@ -3,103 +3,70 @@
 - Slice id: `smicha86_u01_s87_seif_1`
 - Branch: `codex/xlog-goal-bundle`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u01/yd_87/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
 
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 87:1`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 87:1` after commentary and upstream source-chain expansion.
+All source material was fetched through Sefaria MCP. Merge still requires human approval and final merge validation.
 
-## Sources From Sefaria MCP
+## Source-Chain Expansion
 
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 87:1` | `xlog/evidence/smicha86/u01/yd_87/seif_1/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_87_1_torah_cooking`, `claim_yd_87_1_torah_eating`, `claim_yd_87_1_torah_benefit`, `claim_yd_87_1_cooked_condition`, `claim_yd_87_1_rabbinic_all_forms`, `claim_yd_87_1_rema_benefit_non_torah` |
-| `Shulchan Arukh, Yoreh De'ah 87:1` | `xlog/evidence/smicha86/u01/yd_87/seif_1/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 87:1` | `xlog/evidence/smicha86/u01/yd_87/seif_1/sources/seif-links.json` | Commentary/link inventory | same |
+| Evidence | Path |
+| --- | --- |
+| Linked-source selection | `xlog/evidence/smicha86/u01/yd_87/seif_1/linked-source-selection.yaml` |
+| Fetch log | `xlog/evidence/smicha86/u01/yd_87/seif_1/source-fetch-log.yaml` |
+| Source claims | `xlog/evidence/smicha86/u01/yd_87/seif_1/source-claims.yaml` |
+| Linked text artifacts | `xlog/evidence/smicha86/u01/yd_87/seif_1/sources/linked/*.json` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u01/yd_87/seif_1/second-pass-outcomes.yaml` |
+| Validation report | `xlog/evidence/smicha86/u01/yd_87/seif_1/validation-report.md` |
 
-## Legal Claim Table
+Selected linked source families: Taz, Shach/Siftei Kohen, Beur HaGra, Kaf HaChayim, Pitchei Teshuva, Pri Megadim, Tur, Rambam/Mishneh Torah, Talmud, and Torah verses.
 
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_87_1_torah_cooking` | `YD 87:1` | Torah source assigns meat-with-milk prohibition to cooking. | rule | no |
-| `claim_yd_87_1_torah_eating` | `YD 87:1` | Torah source assigns meat-with-milk prohibition to eating. | rule | no |
-| `claim_yd_87_1_torah_benefit` | `YD 87:1` | Torah source assigns meat-with-milk prohibition to benefit. | rule | no |
-| `claim_yd_87_1_cooked_condition` | `YD 87:1` | Torah-level prohibition applies only through cooking. | condition | no |
-| `claim_yd_87_1_rabbinic_all_forms` | `YD 87:1` | Rabbinic law prohibits meat-with-milk mixtures beyond Torah cooking form. | rule | no |
-| `claim_yd_87_1_rema_benefit_non_torah` | `YD 87:1` | Rema permits benefit from mixtures not prohibited at Torah level. | exception | no |
+## Second-Pass Changes
 
-## XLOG Encoding Summary
+| Area | Result |
+| --- | --- |
+| Torah cooking and benefit prohibitions | Preserved with expanded Torah/Talmud/Rambam provenance |
+| Torah eating prohibition | Refined with unusual eating/benefit boundary evidence |
+| Cooking condition | Refined to distinguish pickling and salting from Torah-level cooking |
+| Rabbinic non-Torah forms | Refined with non-Torah cooking and rabbinic benefit handling |
+| Rema benefit permission | Split from Maharshal's stricter view; both are authority-scoped |
 
-Changed files:
+No new public predicates were introduced. The ontology grounding ledger was rerun after commentary expansion and still reuses canonical predicates.
 
-- `xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog`
-- `xlog/scenarios/smicha86/u01/yd_87/seif_1/*.xlog`
-- `xlog/evidence/smicha86/u01/yd_87/seif_1/**`
+## XLOG Artifacts
 
-Public predicates used:
+- Program: `xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog`
+- Scenarios:
+  - `xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog`
+  - `xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog`
+  - `xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog`
+  - `xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog`
+  - `xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog`
 
-| Predicate | Arity | Canonical catalog entry | Grounding decision | Evidence |
-| --- | ---: | --- | --- | --- |
-| `source_ref` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `source_claim` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `supports_claim` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `authority` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `world` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `holds_in` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `item` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `food` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `legal_category` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `condition` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `normative_outcome` | 4 | yes | auto_reuse | `grounding-ledger.yaml` |
+## Machine Validation
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator does not check text strings in output.
+| Scenario | Output rows | Status |
+| --- | ---: | --- |
+| positive | 3 | pass |
+| negative | 0 | pass |
+| boundary | 11 | pass |
+| conflict | 4 | pass |
+| provenance | 41 | pass |
 
-## Ontology Grounding
+Both `xlog run` and `xlog explain --format json` passed for every scenario. Full transcripts and explain JSON are under `xlog/evidence/smicha86/u01/yd_87/seif_1/`.
 
-Grounding ledger:
+## Human Validation Checklist
 
-- `xlog/evidence/smicha86/u01/yd_87/seif_1/grounding-ledger.yaml`
+- [ ] The threefold Torah derivation is faithful to the primary text and linked Torah/Talmud/Rambam sources.
+- [ ] The pickling/salting boundary correctly reflects Shach and Gra.
+- [ ] The unusual eating/benefit boundary correctly reflects Kaf HaChayim and Pitchei Teshuva.
+- [ ] The Rema/Taz/Shach benefit permission and Maharshal stringency are correctly authority-scoped.
+- [ ] The second-pass outcome ledger accurately classifies every first-pass claim and rule.
 
-New public ontology deltas:
-
-- None.
-
-## Validation Scenarios
-
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Cooked meat-with-milk produces cooking, eating, and benefit prohibitions. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Meat without milk produces no meat-with-milk outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Non-cooked benefit uses Rema benefit permission. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Non-cooked eating prohibition and non-cooked benefit permission remain authority-sensitive. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
-
-- Validation report: `xlog/evidence/smicha86/u01/yd_87/seif_1/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u01/yd_87/seif_1/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json`
-- Regression evidence: first XLOG corpus slice; no unrelated prior XLOG scenario changed
-- Final artifact manifest: `xlog/evidence/smicha86/u01/yd_87/seif_1/evidence-manifest.yaml`
-
-## Reviewer Checklist
-
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
-
-## Required Verdict
-
-Paste one verdict block in a PR comment:
+## Verdict Schema
 
 ```yaml
 human_verdict:
@@ -112,5 +79,6 @@ human_verdict:
 
 Allowed verdicts:
 
+- `approved`
 - `changes_requested`
 - `domain_escalation_required`

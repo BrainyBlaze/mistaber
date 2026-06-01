@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2.
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -18,6 +19,25 @@ expected_claim(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
 expected_claim(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
 expected_claim(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
 expected_claim(claim_yd_95_2_minor_spice_not_sharp_food).
+expected_claim(claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary).
+expected_claim(claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis).
+expected_claim(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom).
+expected_claim(claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary).
+expected_claim(claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission).
+expected_claim(claim_yd_95_2_source_chain_charif_absorbed_taste_exception).
+expected_claim(claim_yd_95_2_source_chain_minor_spice_charif_boundary).
+expected_claim(claim_yd_95_2_source_chain_actual_meat_milk_baseline).
+
+actual_claim(Claim) :-
+  source_claim(Claim, _, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
 
 expected_support(rule_yd_95_2_dairy_pot_egg_permitted_in_chicken, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
 expected_support(rule_yd_95_2_meat_pot_egg_forbidden_with_kutach, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
@@ -29,17 +49,14 @@ expected_support(rule_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, 
 expected_support(rule_yd_95_2_sharp_food_forbidden_with_milk_until_sixty, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
 expected_support(rule_yd_95_2_sharp_food_with_sixty_permitted, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
 expected_support(rule_yd_95_2_minor_spice_not_sharp_food_boundary, claim_yd_95_2_minor_spice_not_sharp_food).
-
-actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_95_2, _).
-
-missing_claim(Claim) :-
-  expected_claim(Claim),
-  not actual_claim(Claim).
-
-unexpected_claim(Claim) :-
-  actual_claim(Claim),
-  not expected_claim(Claim).
+expected_support(rule_yd_95_2_source_chain_egg_shell_clean_pot_boundary, claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary).
+expected_support(rule_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis, claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis).
+expected_support(rule_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom).
+expected_support(rule_yd_95_2_source_chain_opposite_vessel_iruy_boundary, claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary).
+expected_support(rule_yd_95_2_source_chain_not_ben_yomo_pagam_permission, claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission).
+expected_support(rule_yd_95_2_source_chain_charif_absorbed_taste_exception, claim_yd_95_2_source_chain_charif_absorbed_taste_exception).
+expected_support(rule_yd_95_2_source_chain_minor_spice_charif_boundary, claim_yd_95_2_source_chain_minor_spice_charif_boundary).
+expected_support(rule_yd_95_2_source_chain_actual_meat_milk_baseline, claim_yd_95_2_source_chain_actual_meat_milk_baseline).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -57,5 +74,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
+?- source_ref(Ref, Display).
 ?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

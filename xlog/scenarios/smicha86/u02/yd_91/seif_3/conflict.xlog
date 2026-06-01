@@ -1,23 +1,24 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.
 
-item(case_bread_touched_by_meat_and_cheese).
-legal_category(case_bread_touched_by_meat_and_cheese, bread).
-legal_category(case_bread_touched_by_meat_and_cheese, meat_contact_risk).
-legal_category(case_bread_touched_by_meat_and_cheese, touched_by_meat).
-legal_category(case_bread_touched_by_meat_and_cheese, intended_with_cheese).
-legal_category(case_bread_touched_by_meat_and_cheese, cheese_contact_risk).
-legal_category(case_bread_touched_by_meat_and_cheese, touched_by_cheese).
-legal_category(case_bread_touched_by_meat_and_cheese, intended_with_meat).
+item(case_soft_roast_bread).
+legal_category(case_soft_roast_bread, bread).
+legal_category(case_soft_roast_bread, soft_bread_or_roast_gravy).
 
+item(case_raw_meat_blood_bread).
+legal_category(case_raw_meat_blood_bread, bread).
+legal_category(case_raw_meat_blood_bread, raw_meat_blood_contact).
+
+item(case_cold_contact_origin).
+legal_category(case_cold_contact_origin, cold_contact).
+legal_category(case_cold_contact_origin, washing_without_kelipah).
+
+expected_normative(source_chain, case_soft_roast_bread, soft_or_roast_absorption_stricter_than_washing, claim_yd_91_3_soft_or_roast_absorption_stricter).
+expected_normative(source_chain, case_raw_meat_blood_bread, raw_meat_blood_contact_requires_scraping, claim_yd_91_3_raw_meat_blood_contact_requires_scraping).
+expected_normative(source_chain, case_cold_contact_origin, washing_without_kelipah_origin, claim_yd_91_3_talmud_washing_no_kelipah_origin).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_bread_touched_by_meat_and_cheese, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
-expected_normative(mechaber, case_bread_touched_by_meat_and_cheese, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
-expected_normative(mechaber, case_bread_touched_by_meat_and_cheese, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
-expected_normative(mechaber, case_bread_touched_by_meat_and_cheese, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,4 +34,29 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_exception(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, claim_yd_91_3_wet_contact_condition).
+expected_exception(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, claim_yd_91_3_wet_contact_condition).
+expected_exception(claim_yd_91_3_bread_contact_requires_washing_or_scraping, claim_yd_91_3_soft_or_roast_absorption_stricter).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).

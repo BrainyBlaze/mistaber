@@ -1,5 +1,5 @@
 slice_id: smicha86_u03_s92_seif_8
-generated_at: '2026-05-26T05:41:42Z'
+generated_at: '2026-06-01T09:30:00Z'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -16,7 +16,7 @@ search_surfaces:
     - xlog/evidence/smicha86/u03/yd_92/seif_6/explain/*.json
 predicate_decisions:
   - intent_id: intent_source_provenance
-    intent: "Identify the exact Sefaria source reference and normalized source claims for this slice."
+    intent: "Identify the exact Sefaria source references and normalized direct plus source-chain claims for this slice."
     proposed_name: source_provenance
     proposed_arity: mixed
     selected_canonical: source_ref, source_claim, supports_claim
@@ -28,9 +28,10 @@ predicate_decisions:
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog
       - xlog/scenarios/smicha86/u03/yd_92/seif_8/provenance.xlog
+      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8_sources.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent Mechaber and Rema legal voices in the existing reasoning-world model."
+    intent: "Represent Mechaber, Rema, and source-chain review voices in the existing reasoning-world model."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
@@ -43,7 +44,7 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify dairy pan, meat pot, steam heat, covering, drying meat, and deliberate arrangement cases using existing category facts."
+    intent: "Classify dairy pan, meat pot, steam heat, covering, drying meat, deliberate arrangement, and source-chain review cases using existing category facts."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -57,7 +58,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u03/yd_92/seif_8/*.xlog
     review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit steam-forbidden, sixty-required, all-permitted, drying-custom, touching-pots, and lechatchila-avoidance outcomes."
+    intent: "Emit steam-forbidden, sixty-required, all-permitted, drying-custom, touching-pots, lechatchila-avoidance, and source-chain review outcomes."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -71,7 +72,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u03/yd_92/seif_8/*.xlog
     review_required: false
   - intent_id: intent_source_conditions
-    intent: "Record lower-pan milk, uncovered/direct steam, yad soledet, cool steam, covered pan, and lechatchila conditions without adding public predicates."
+    intent: "Record lower-pan milk, uncovered/direct steam, yad soledet, cool steam, covered pan, lechatchila, and expanded source-chain conditions without adding public predicates."
     proposed_name: law_condition
     proposed_arity: 2
     selected_canonical: condition
@@ -116,3 +117,5 @@ summary:
   public_predicate_grounding_coverage: "12/12"
   high_confidence_auto_reuse_complete: true
   unreviewed_public_predicates: []
+  source_chain_grounding_rerun: true
+  new_public_predicates_added: 0

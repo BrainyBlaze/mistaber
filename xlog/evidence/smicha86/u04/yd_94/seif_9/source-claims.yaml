@@ -1,24 +1,87 @@
 slice_id: smicha86_u04_s94_seif_9
-generated_at: '2026-05-26T11:48:00Z'
+generated_at: '2026-06-01T14:25:23+00:00'
 claims:
-  - id: claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
-    source_ref: ref_yd_94_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:9"
-    source_span: "Segment 9, honey cooked in a same-day meat pan and poured hot into a same-day dairy vessel"
-    normalized_claim: "Honey cooked in a same-day meat pan and poured hot into a same-day dairy vessel is permitted."
-    claim_role: hot_honey_nat_bar_nat_permission
-    certainty: direct
-    notes: "Encoded as the case's permitted outcome."
-    rules:
-      - rule_yd_94_9_hot_honey_nat_bar_nat_permitted
-  - id: claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
-    source_ref: ref_yd_94_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:9"
-    source_span: "Segment 9, because it is noten taam bar noten taam of permitted taste"
-    normalized_claim: "The permission is because the absorbed taste is secondary transfer of permitted taste."
-    claim_role: nat_bar_nat_deheteira_rationale
-    certainty: direct
-    notes: "Encoded as the rule's nat_bar_nat_deheteira_context condition and provenance support."
-    rules:
-      - rule_yd_94_9_hot_honey_nat_bar_nat_permitted
+- id: claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+  source_ref: ref_yd_94_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:9
+  source_span: Segment 9, honey cooked in a same-day meat pan and poured hot into
+    a same-day dairy vessel
+  normalized_claim: Honey cooked in a same-day meat pan and poured hot into a same-day
+    dairy vessel is permitted.
+  claim_role: hot_honey_nat_bar_nat_permission
+  certainty: direct
+  notes: Encoded as the Mechaber permitted outcome for the honey case only.
+  rules:
+  - rule_yd_94_9_hot_honey_nat_bar_nat_permitted
+- id: claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+  source_ref: ref_yd_94_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:9
+  source_span: Segment 9, because it is noten taam bar noten taam of permitted taste
+  normalized_claim: The permission is because the absorbed taste is secondary transfer
+    of permitted taste.
+  claim_role: nat_bar_nat_deheteira_rationale
+  certainty: direct
+  notes: Encoded as the rule condition that distinguishes honey/parve secondary taste
+    from direct meat-gravy transfer.
+  rules:
+  - rule_yd_94_9_hot_honey_nat_bar_nat_permitted
+- id: claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary
+  source_ref: upstream_mishneh_torah_forbidden_foods_9_1
+  sefaria_ref: Exodus 23:19, Exodus 34:26, Deuteronomy 14:21; Mishnah Chullin 8:1;
+    Mishneh Torah Forbidden Foods 9:1
+  source_span: Torah, Mishnah, and Rambam meat-milk prohibition baseline
+  normalized_claim: The Torah verses, Mishnah Chullin, and Rambam establish the actual
+    meat-milk prohibition baseline; YD 94:9 remains a honey or mead case and does
+    not permit meat gravy or actual meat and dairy substance transferred to a dairy
+    vessel.
+  claim_role: source_chain_actual_meat_milk_baseline_boundary
+  certainty: source_chain
+  notes: 'This boundary preserves the negative scenario: actual meat gravy lacks the
+    honey/nat-bar-nat context and must not inherit the seif permission.'
+  rules:
+  - rule_yd_94_9_source_chain_actual_meat_milk_baseline_boundary
+- id: claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+  source_ref: upstream_shulchan_arukh_yoreh_deah_95_1
+  sefaria_ref: Chullin 111b; Mishneh Torah Forbidden Foods 9:23; Shulchan Arukh YD
+    95:1; Beit Yosef YD 94; YD 94:9 commentaries
+  source_span: Nat-bar-nat upstream chain and YD 94:9 commentary rationale
+  normalized_claim: Chullin 111b, Rambam, YD 95, Beit Yosef, Shakh, Taz, Kereti, Kaf
+    HaChayim, and Arukh HaShulchan ground the Mechaber's rationale as nat-bar-nat
+    deheteira when the relevant taste is secondary permitted taste rather than adhered
+    meat substance.
+  claim_role: source_chain_nat_bar_nat_clean_vessel_boundary
+  certainty: source_chain
+  notes: This records the clean-vessel/no-adhered-substance boundary around the direct
+    Mechaber rule.
+  rules:
+  - rule_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+- id: claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_94_17
+  sefaria_ref: Taz 94:17; Shakh 94:34; Kaf HaChayim 94:81-82; Nekudot HaKesef 94:4;
+    Peri Megadim; Shulchan Arukh YD 103:4
+  source_span: Mordechai/Taz noten-taam-lifgam honey rationale and YD 103 boundary
+  normalized_claim: Taz, Shakh, Kaf HaChayim, Nekudot HaKesef, Peri Megadim, and YD
+    103 preserve the Mordechai noten-taam-lifgam rationale for meat or fat in honey
+    or mead, while recording Rema/Ashkenazi stringency where honey is not treated
+    as certainly impaired absent major loss.
+  claim_role: source_chain_noten_taam_lifgam_honey_boundary
+  certainty: source_chain
+  notes: This is modeled as an alternate source-chain boundary, not as a replacement
+    for the Mechaber nat-bar-nat rationale.
+  rules:
+  - rule_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary
+- id: claim_yd_94_9_source_chain_iruy_vessel_status_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_94_34_1
+  sefaria_ref: Shakh 94:34; Peri Megadim Siftei Da'at 94:34; Ba'er Hetev 94:26; Kaf
+    HaChayim 94:80; Arukh HaShulchan 94:35
+  source_span: Hot-iruy and dairy-vessel-status discussion around the honey permission
+  normalized_claim: Shakh, Peri Megadim, Ba'er Hetev, Kaf HaChayim, and Arukh HaShulchan
+    distinguish the hot continuous-pour case and the honey's permission from the separate
+    status of the dairy vessel under YD 95-style vessel rules.
+  claim_role: source_chain_iruy_vessel_status_boundary
+  certainty: source_chain
+  notes: This prevents the encoded honey permission from becoming an unqualified claim
+    that every receiving vessel status is permitted across all customs.
+  rules:
+  - rule_yd_94_9_source_chain_iruy_vessel_status_boundary
 open_questions: []

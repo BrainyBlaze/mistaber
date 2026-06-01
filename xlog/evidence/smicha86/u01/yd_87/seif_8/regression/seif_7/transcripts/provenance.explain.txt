@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 28,
+    "statements": 79,
     "cache_hits": 0,
-    "cache_misses": 28
+    "cache_misses": 79
   },
   "ast": {
-    "rules": 13,
+    "rules": 64,
     "queries": 2,
     "prob_queries": 0
   },
@@ -69,91 +69,550 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:622cc74b01e26de5",
-      "head": "actual_claim(Claim)",
+      "rule_id": "rule:source:3:830a3f5da691bdd5",
+      "head": "expected_claim(claim_yd_87_7_shach_exempt_but_forbidden)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "622cc74b01e26de5",
-      "support_relation_ids": ["source_claim"],
+      "generation_trace_hash": "830a3f5da691bdd5",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:501319082174c573",
-      "head": "missing_claim(Claim)",
+      "rule_id": "rule:source:4:eabe04f48005e801",
+      "head": "expected_claim(claim_yd_87_7_baer_hetev_exempt_but_forbidden)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "501319082174c573",
-      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "generation_trace_hash": "eabe04f48005e801",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:4f6e3cf4b82ca288",
-      "head": "unexpected_claim(Claim)",
+      "rule_id": "rule:source:5:11f1493cb34644ae",
+      "head": "expected_claim(claim_yd_87_7_kaf_exempt_but_forbidden)",
       "source_kind": "source",
       "source_span": "rule_index:5",
-      "generation_trace_hash": "4f6e3cf4b82ca288",
-      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "generation_trace_hash": "11f1493cb34644ae",
+      "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:0c149d6c7974ec0d",
-      "head": "expected_support(rule_yd_87_7_fetus_cooking_liability, claim_yd_87_7_fetus_cooking_eating_liable)",
+      "rule_id": "rule:source:6:a8bee1a6ad5067ea",
+      "head": "expected_claim(claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden)",
       "source_kind": "source",
       "source_span": "rule_index:6",
+      "generation_trace_hash": "a8bee1a6ad5067ea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:6422bf3a2ed6e4e2",
+      "head": "expected_claim(claim_yd_87_7_kaf_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "6422bf3a2ed6e4e2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:4e57092d37b53f01",
+      "head": "expected_claim(claim_yd_87_7_kaf_hard_bones_rabbinic)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "4e57092d37b53f01",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:803d5856109cd9ef",
+      "head": "expected_claim(claim_yd_87_7_kaf_bone_marrow_practical_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "803d5856109cd9ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:754c5c03826dbbbf",
+      "head": "expected_claim(claim_yd_87_7_gra_skin_placenta_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "754c5c03826dbbbf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:066f3e74cc4062c6",
+      "head": "expected_claim(claim_yd_87_7_gra_sinews_bones_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "066f3e74cc4062c6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:6ca90a7d9fb67523",
+      "head": "expected_claim(claim_yd_87_7_beer_hagolah_fetus_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "6ca90a7d9fb67523",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:2b4208a3dc95d6f4",
+      "head": "expected_claim(claim_yd_87_7_beer_hagolah_nonmeat_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "2b4208a3dc95d6f4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:fe065319d8576499",
+      "head": "expected_claim(claim_yd_87_7_pitchei_bone_marrow_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "fe065319d8576499",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:d42e73e581919654",
+      "head": "expected_claim(claim_yd_87_7_pitchei_bone_marrow_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "d42e73e581919654",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:9db323f1f7769a54",
+      "head": "expected_claim(claim_yd_87_7_pitchei_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "9db323f1f7769a54",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:d73c614397f42152",
+      "head": "expected_claim(claim_yd_87_7_chullin_fetus_inclusion)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "d73c614397f42152",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:adc9be3e30cc72ef",
+      "head": "expected_claim(claim_yd_87_7_chullin_placenta_exclusion)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "adc9be3e30cc72ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:8276929181bf9a83",
+      "head": "expected_claim(claim_yd_87_7_chullin_milk_exclusions)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "8276929181bf9a83",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:7c1999ed00037ade",
+      "head": "expected_claim(claim_yd_87_7_rambam_nonstandard_milk_exemptions)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "7c1999ed00037ade",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:cb43c2bfbd95d5ce",
+      "head": "expected_claim(claim_yd_87_7_rambam_fetus_and_nonmeat_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "cb43c2bfbd95d5ce",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:48a5011b3ce0290b",
+      "head": "expected_claim(claim_yd_87_7_peri_megadim_exempt_but_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "48a5011b3ce0290b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:09470aad9e009f4e",
+      "head": "expected_claim(claim_yd_87_7_peri_megadim_hard_bones_rabbinic)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "09470aad9e009f4e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:a78219362f066021",
+      "head": "expected_claim(claim_yd_87_7_peri_megadim_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "a78219362f066021",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:0c149d6c7974ec0d",
+      "head": "expected_support(rule_yd_87_7_fetus_cooking_liability, claim_yd_87_7_fetus_cooking_eating_liable)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
       "generation_trace_hash": "0c149d6c7974ec0d",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:00ee502fab5ff5fb",
+      "rule_id": "rule:source:26:5c4c6a0fb98d9b85",
+      "head": "expected_support(rule_yd_87_7_fetus_cooking_liability, claim_yd_87_7_beer_hagolah_fetus_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "5c4c6a0fb98d9b85",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:6208ea26d40003f0",
+      "head": "expected_support(rule_yd_87_7_fetus_cooking_liability, claim_yd_87_7_chullin_fetus_inclusion)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "6208ea26d40003f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:ea61d58ce0784e50",
+      "head": "expected_support(rule_yd_87_7_fetus_cooking_liability, claim_yd_87_7_rambam_fetus_and_nonmeat_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "ea61d58ce0784e50",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:00ee502fab5ff5fb",
       "head": "expected_support(rule_yd_87_7_fetus_eating_liability, claim_yd_87_7_fetus_cooking_eating_liable)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:29",
       "generation_trace_hash": "00ee502fab5ff5fb",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:da04484d7389fe0a",
+      "rule_id": "rule:source:30:e3e4f44c29d2451b",
+      "head": "expected_support(rule_yd_87_7_fetus_eating_liability, claim_yd_87_7_beer_hagolah_fetus_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "e3e4f44c29d2451b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:85350be760c3ed9a",
+      "head": "expected_support(rule_yd_87_7_fetus_eating_liability, claim_yd_87_7_chullin_fetus_inclusion)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "85350be760c3ed9a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:921431e9c5362826",
+      "head": "expected_support(rule_yd_87_7_fetus_eating_liability, claim_yd_87_7_rambam_fetus_and_nonmeat_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "921431e9c5362826",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:da04484d7389fe0a",
       "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:33",
       "generation_trace_hash": "da04484d7389fe0a",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:2879ef4401dd6330",
+      "rule_id": "rule:source:34:6f2b35eea3a98a7e",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_beer_hagolah_nonmeat_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "6f2b35eea3a98a7e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:3bf8df75937a49b5",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_gra_skin_placenta_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "3bf8df75937a49b5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:e6fe3b517b600864",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_gra_sinews_bones_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "e6fe3b517b600864",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:d6a037ebf0284789",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_chullin_placenta_exclusion)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "d6a037ebf0284789",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:6f681a1e4de663fc",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_cooking_exempt, claim_yd_87_7_rambam_fetus_and_nonmeat_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "6f681a1e4de663fc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:2879ef4401dd6330",
       "head": "expected_support(rule_yd_87_7_nonmeat_parts_eating_exempt, claim_yd_87_7_nonmeat_parts_eating_exempt)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:39",
       "generation_trace_hash": "2879ef4401dd6330",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:c5aae15398d1fdd1",
+      "rule_id": "rule:source:40:5fe4d6ae9fd856fc",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_eating_exempt, claim_yd_87_7_beer_hagolah_nonmeat_source_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "5fe4d6ae9fd856fc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:9e78dccb79800656",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_eating_exempt, claim_yd_87_7_rambam_fetus_and_nonmeat_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "9e78dccb79800656",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:91bf2a41047c55db",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_prohibited_without_lashes, claim_yd_87_7_shach_exempt_but_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "91bf2a41047c55db",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:64304eab1d3c76bb",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_prohibited_without_lashes, claim_yd_87_7_baer_hetev_exempt_but_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "64304eab1d3c76bb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:5ebd015f1333335c",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_prohibited_without_lashes, claim_yd_87_7_kaf_exempt_but_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "5ebd015f1333335c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:92dfcd2d7c39c289",
+      "head": "expected_support(rule_yd_87_7_nonmeat_parts_prohibited_without_lashes, claim_yd_87_7_peri_megadim_exempt_but_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "92dfcd2d7c39c289",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:fcef4e4238fb62db",
+      "head": "expected_support(rule_yd_87_7_nonstandard_milk_nonmeat_forbidden, claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "fcef4e4238fb62db",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:c891addc5f160d80",
+      "head": "expected_support(rule_yd_87_7_nonstandard_milk_nonmeat_forbidden, claim_yd_87_7_chullin_milk_exclusions)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "c891addc5f160d80",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:71c05f7b820ee1ef",
+      "head": "expected_support(rule_yd_87_7_nonstandard_milk_nonmeat_forbidden, claim_yd_87_7_rambam_nonstandard_milk_exemptions)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "71c05f7b820ee1ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:4ecaa3a1924c0f6f",
+      "head": "expected_support(rule_yd_87_7_meatlike_skin_stringency, claim_yd_87_7_kaf_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "4ecaa3a1924c0f6f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:56fc812abec41ba5",
+      "head": "expected_support(rule_yd_87_7_meatlike_skin_stringency, claim_yd_87_7_pitchei_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "56fc812abec41ba5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:51:4642d70c63e5bf06",
+      "head": "expected_support(rule_yd_87_7_meatlike_skin_stringency, claim_yd_87_7_peri_megadim_meatlike_skin_doubt)",
+      "source_kind": "source",
+      "source_span": "rule_index:51",
+      "generation_trace_hash": "4642d70c63e5bf06",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:52:87340820539f7493",
+      "head": "expected_support(rule_yd_87_7_hard_bones_rabbinic_prohibition, claim_yd_87_7_kaf_hard_bones_rabbinic)",
+      "source_kind": "source",
+      "source_span": "rule_index:52",
+      "generation_trace_hash": "87340820539f7493",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:53:95152d86970d9ab0",
+      "head": "expected_support(rule_yd_87_7_hard_bones_rabbinic_prohibition, claim_yd_87_7_peri_megadim_hard_bones_rabbinic)",
+      "source_kind": "source",
+      "source_span": "rule_index:53",
+      "generation_trace_hash": "95152d86970d9ab0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:54:8e4456c796c85313",
+      "head": "expected_support(rule_yd_87_7_bone_marrow_stringency, claim_yd_87_7_kaf_bone_marrow_practical_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:54",
+      "generation_trace_hash": "8e4456c796c85313",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:55:82e16adfaeaaa1d5",
+      "head": "expected_support(rule_yd_87_7_bone_marrow_stringency, claim_yd_87_7_pitchei_bone_marrow_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:55",
+      "generation_trace_hash": "82e16adfaeaaa1d5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:56:ca99da95b63a93fd",
+      "head": "expected_support(rule_yd_87_7_bone_marrow_leniency, claim_yd_87_7_pitchei_bone_marrow_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:56",
+      "generation_trace_hash": "ca99da95b63a93fd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:57:9003ab3e1300ed6b",
+      "head": "expected_support(rule_yd_87_7_old_dry_bone_leniency, claim_yd_87_7_kaf_bone_marrow_practical_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:57",
+      "generation_trace_hash": "9003ab3e1300ed6b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:58:8a8d5c31167d8b1b",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:58",
+      "generation_trace_hash": "8a8d5c31167d8b1b",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:59:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:59",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:60:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:60",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:61:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:61",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:763a75bfaaf0df2e",
+      "rule_id": "rule:source:62:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
+      "source_span": "rule_index:62",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:6c6a74236ade7bb1",
+      "rule_id": "rule:source:63:6c6a74236ade7bb1",
       "head": "unexpected_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:63",
       "generation_trace_hash": "6c6a74236ade7bb1",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
@@ -162,8 +621,8 @@ exit_code: 0
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:source_claim(Claim, ref_yd_87_7, Text)",
-      "query": "source_claim(Claim, ref_yd_87_7, Text)",
+      "query_id": "query:source:0:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],

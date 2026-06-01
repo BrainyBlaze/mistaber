@@ -1,47 +1,68 @@
 slice_id: smicha86_u03_s92_seif_9
-generated_at: '2026-05-26T06:40:23Z'
+generated_at: '2026-06-01T09:58:00Z'
 validation_model: "real_xlog_scenarios_only"
 machine_validation_implemented_in: "scenario-local XLOG constraints"
 expected_outputs_are_review_evidence_only: true
 
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_9/positive.xlog
-    purpose: "A tallow candle made like a wax candle drips on a vessel and requires scraping only."
-    source_claims:
-      - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_tallow_candle_drip_on_vessel, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_9/negative.xlog
-    purpose: "A hot molten tallow drop on a vessel requires hagalah and does not receive the scraping-only outcome."
-    source_claims:
-      - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
-    expected_outputs:
-      - "normative_outcome(mechaber, case_hot_molten_tallow_drip_on_vessel, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_9/boundary.xlog
-    purpose: "Wax-like candle form and hot molten heat are separate remediation boundaries."
-    source_claims:
-      - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
-      - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
-    expected_outputs:
-      - "normative_outcome(mechaber, case_wax_like_candle_form_boundary, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only)"
-      - "normative_outcome(mechaber, case_hot_molten_heat_boundary, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_9/conflict.xlog
-    purpose: "No unsupported authority conflict is emitted for this vessel-remediation seif."
-    source_claims:
-      - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
-      - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
-    expected_outputs:
-      - "no conflict rows"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_9/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
-      - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_92_9, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_9/positive.xlog
+  purpose: "A tallow candle made like a wax candle drips on a vessel and requires scraping only."
+  source_claims:
+  - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
+  expected_outputs:
+  - "normative_outcome(mechaber, case_tallow_candle_drip_on_vessel, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only)"
+- id: negative
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_9/negative.xlog
+  purpose: "A hot molten tallow drop on a vessel requires hagalah and does not receive the scraping-only outcome."
+  source_claims:
+  - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
+  expected_outputs:
+  - "normative_outcome(mechaber, case_hot_molten_tallow_drip_on_vessel, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah)"
+- id: boundary
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_9/boundary.xlog
+  purpose: "Wax-like candle form, hot molten heat, commentary source-chain, upstream heat/remediation, single-drop, material, and stale-tallow boundaries are separated."
+  source_claims:
+  - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
+  - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
+  - claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary
+  - claim_yd_92_9_source_chain_interrupted_drip_irui_boundary
+  - claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary
+  - claim_yd_92_9_source_chain_utensil_material_remediation_boundary
+  - claim_yd_92_9_source_chain_stale_tallow_practical_boundary
+  expected_outputs:
+  - "normative_outcome(mechaber, case_wax_like_candle_form_boundary, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only)"
+  - "normative_outcome(mechaber, case_hot_molten_heat_boundary, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah)"
+  - "normative_outcome(source_chain, case_source_chain_tallow_boundaries, candle_heat_source_boundary_confirmed, claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary)"
+  - "normative_outcome(source_chain, case_source_chain_tallow_boundaries, interrupted_drip_irui_boundary_confirmed, claim_yd_92_9_source_chain_interrupted_drip_irui_boundary)"
+  - "normative_outcome(source_chain, case_source_chain_tallow_boundaries, single_drop_lower_prevails_boundary_confirmed, claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary)"
+  - "normative_outcome(source_chain, case_source_chain_tallow_boundaries, utensil_material_remediation_boundary_confirmed, claim_yd_92_9_source_chain_utensil_material_remediation_boundary)"
+  - "normative_outcome(source_chain, case_source_chain_tallow_boundaries, stale_tallow_practical_boundary_confirmed, claim_yd_92_9_source_chain_stale_tallow_practical_boundary)"
+- id: conflict
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_9/conflict.xlog
+  purpose: "No unsupported authority conflict is emitted for this vessel-remediation seif."
+  source_claims:
+  - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
+  - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
+  - claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary
+  - claim_yd_92_9_source_chain_interrupted_drip_irui_boundary
+  - claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary
+  - claim_yd_92_9_source_chain_utensil_material_remediation_boundary
+  - claim_yd_92_9_source_chain_stale_tallow_practical_boundary
+  expected_outputs:
+  - "no conflict rows"
+- id: provenance
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_9/provenance.xlog
+  purpose: "Source refs, source claims, and rule-support facts are queryable from the source module."
+  source_claims:
+  - claim_yd_92_9_tallow_candle_drip_requires_scraping_only
+  - claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah
+  - claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary
+  - claim_yd_92_9_source_chain_interrupted_drip_irui_boundary
+  - claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary
+  - claim_yd_92_9_source_chain_utensil_material_remediation_boundary
+  - claim_yd_92_9_source_chain_stale_tallow_practical_boundary
+  expected_outputs:
+  - "source_ref(<ref>, <display>)"
+  - "source_claim(<claim>, <ref>, _)"
+  - "supports_claim(<rule>, <claim>)"

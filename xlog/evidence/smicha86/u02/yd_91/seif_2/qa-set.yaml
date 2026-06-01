@@ -1,50 +1,17 @@
 slice_id: smicha86_u02_s91_seif_2
-generated_at: '2026-05-25T23:12:45Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+generated_at: '2026-05-31T22:27:46+00:00'
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_2/positive.xlog
-    purpose: "Cooked slightly moist food in a cold forbidden vessel is forbidden initially because it creates a rinsing risk."
-    source_claims:
-      - claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
-    expected_outputs:
-      - "normative_outcome(mechaber, case_cooked_moist_food_in_cold_forbidden_vessel, prohibited_lchatchila, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing)"
-      - "normative_outcome(mechaber, case_cooked_moist_food_in_cold_forbidden_vessel, washing_required_before_eating, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_2/negative.xlog
-    purpose: "A not-normally-rinsed cooked moist food does not receive the raw-food or dry-food permissions."
-    source_claims:
-      - claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
-    expected_outputs:
-      - "normative_outcome(mechaber, case_cooked_moist_food_unrinsed_not_regular, prohibited_lchatchila, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing)"
-      - "normative_outcome(mechaber, case_cooked_moist_food_unrinsed_not_regular, washing_required_before_eating, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing)"
-      - "no permitted_lchatchila_due_to_regular_washing outcome"
-      - "no dry_food_permitted_in_cold_forbidden_vessel outcome"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_2/boundary.xlog
-    purpose: "Raw food that is normally rinsed may initially be placed in the cold forbidden vessel case."
-    source_claims:
-      - claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila
-    expected_outputs:
-      - "normative_outcome(mechaber, case_raw_meat_regularly_rinsed_in_cold_forbidden_vessel, permitted_lchatchila_due_to_regular_washing, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_2/conflict.xlog
-    purpose: "Rema permits completely dry food in a cold-only absorbed forbidden vessel without rinsing."
-    source_claims:
-      - claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing
-    expected_outputs:
-      - "normative_outcome(rema, case_dry_food_in_cold_absorbed_forbidden_vessel, dry_food_permitted_in_cold_forbidden_vessel, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing)"
-      - "normative_outcome(rema, case_dry_food_in_cold_absorbed_forbidden_vessel, no_rinsing_required, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_2/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
-      - claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila
-      - claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_91_2, _)"
-      - "supports_claim(<rule>, <claim>)"
+- name: positive
+  purpose: cooked slightly moist food in a cold forbidden vessel remains prohibited
+    lchatchila and requires washing
+- name: negative
+  purpose: dry cold-absorbed vessel case receives the Rema/no-rinsing boundary, not
+    the moist-food prohibition
+- name: boundary
+  purpose: raw normally washed meat and the roasting custom boundary are represented
+- name: conflict
+  purpose: commentary exceptions and stricter boundaries are queryable
+- name: provenance
+  purpose: selected source-chain claims and support facts are isolated in the sources
+    module
+expected_machine_status: pass

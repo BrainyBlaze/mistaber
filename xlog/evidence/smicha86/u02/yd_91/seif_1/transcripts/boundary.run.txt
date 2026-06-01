@@ -1,15 +1,15 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_1/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------------------+-------------------------------+----------------------------------------------------------------+
-| computed_0 | c0                                           | computed_2                    | computed_3                                                     |
-+------------+----------------------------------------------+-------------------------------+----------------------------------------------------------------+
-| mechaber   | case_meat_cheese_same_towel_possible_contact | same_towel_wrapping_permitted | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern |
-| mechaber   | case_meat_cheese_same_towel_possible_contact | no_fear_of_possible_contact   | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern |
-+------------+----------------------------------------------+-------------------------------+----------------------------------------------------------------+
++--------------+--------------------------------+---------------------------+----------------------------------------------------+
+| computed_0   | c0                             | computed_2                | computed_3                                         |
++--------------+--------------------------------+---------------------------+----------------------------------------------------+
+| source_chain | case_ordinary_both_dry_contact | no_washing_required       | claim_yd_91_1_both_dry_no_washing                  |
+| source_chain | case_salted_sharp_dry_contact  | washing_required_even_dry | claim_yd_91_1_salted_or_sharp_dry_requires_washing |
++--------------+--------------------------------+---------------------------+----------------------------------------------------+
 
 [stderr]
-{"total_ms":2742,"strata":[{"stratum":0,"rules":33,"recursive":false,"iterations":1,"duration_ms":2441,"ops":[{"op":"filter","calls":16,"duration_ms":13},{"op":"join","calls":12,"duration_ms":4},{"op":"union","calls":33,"duration_ms":2402},{"op":"project","calls":4,"duration_ms":1},{"op":"scan","calls":45,"duration_ms":16}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":301,"ops":[{"op":"project","calls":4,"duration_ms":2},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":2},{"op":"diff","calls":2,"duration_ms":295},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 23 interned (1420 bytes)
+{"total_ms":1138,"strata":[{"stratum":0,"rules":63,"recursive":false,"iterations":1,"duration_ms":1060,"ops":[{"op":"scan","calls":87,"duration_ms":8},{"op":"join","calls":24,"duration_ms":2},{"op":"union","calls":63,"duration_ms":1036},{"op":"project","calls":11,"duration_ms":1},{"op":"filter","calls":35,"duration_ms":9}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":77,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":75},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":2}
+Symbols: 43 interned (2288 bytes)
