@@ -1,0 +1,89 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_11, "Shulchan Arukh, Yoreh De'ah 105:11").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:27").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:16").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:40:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:41:1").
+source_ref(linked_shulchan_arukh_yoreh_deah_91_6, "Shulchan Arukh, Yoreh De'ah 91:6").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:30").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:124:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:125:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:126:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:75").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:76").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:34").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:27:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:40:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:41:1").
+
+source_claim(claim_yd_105_11_lower_salted_fatty_issur_requires_sixty, ref_yd_105_11, "When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur.").
+source_claim(claim_yd_105_11_upper_salted_issur_requires_kelipah, ref_yd_105_11, "When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah.").
+source_claim(claim_yd_105_11_rema_no_position_distinction_salting, ref_yd_105_11, "Rema records the accepted custom that in salting there is no distinction whether the issur is above or below.").
+source_claim(claim_yd_105_11_rema_lean_upper_kelipah_exception, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1, "Kaf HaChayim limits the Rema-side no-position stringency: when the upper salted issur is lean and the bland heter is below, only kelipah is required, especially in loss or mitzvah settings.").
+source_claim(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1, "Kaf HaChayim records that for doubtful tereifah with additional leniency factors, significant loss or a mitzvah meal may rely on the lenient position and permit with kelipah.").
+source_claim(claim_yd_105_11_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27, "Taz 105:27 explains the Rema no-position view in salting and discusses whether fatty transfer, rather than the heter becoming hot, drives full absorption.").
+source_claim(claim_yd_105_11_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16, "Yad Avraham 105:16 connects this seif to earlier salting and brine limits where the forbidden substance cannot spread beyond its own path.").
+source_claim(claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1, "Siftei Kohen 105:40 points to the Yoreh Deah 70 source chain for the lower/upper salting rule.").
+source_claim(claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1, "Siftei Kohen 105:41 explains the Rema view that salting does not distinguish above from below because the bland item cannot cancel the salt force.").
+source_claim(claim_yd_105_11_shulchan_arukh_yoreh_deah_91_6, linked_shulchan_arukh_yoreh_deah_91_6, "Shulchan Arukh Yoreh Deah 91:6 is the upstream cross-reference for fatty pieces causing full prohibition rather than kelipah only.").
+source_claim(claim_yd_105_11_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30, "Ba'er Hetev 105:30 explains that position distinctions apply to fire-heated transfer but not with salting in the same way.").
+source_claim(claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1, "Kaf HaChayim 105:124 restates the Mechaber/Rema split and notes stringency for fatty issur even for Sephardic practice.").
+source_claim(claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1, "Kaf HaChayim 105:125 limits the Rema-side stringency for lean upper issur: kelipah remains sufficient, especially in significant loss or mitzvah settings.").
+source_claim(claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1, "Kaf HaChayim 105:126 permits reliance on the lenient position for doubtful tereifah with added leniency factors in significant loss or mitzvah settings, requiring at least kelipah.").
+source_claim(claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75, "Beur HaGra 105:75 anchors the Mechaber position in roasting/salting analogies and earlier simanim.").
+source_claim(claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76, "Beur HaGra 105:76 explains the Rema no-position view from the Talmudic distinction between salting and roasting.").
+source_claim(claim_yd_105_11_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34, "Be'er HaGolah 105:34 identifies Rashba Torat HaBayit as a source marker for the position rule.").
+source_claim(claim_yd_105_11_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1, "Pri Megadim Mishbezot Zahav 105:27 discusses the Taz and whether lean single-piece cases remain limited to kelipah.").
+source_claim(claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1, "Pri Megadim Siftei Da'at 105:40 clarifies the Shakh lower-position note and absorbed-versus-intrinsic issur distinction.").
+source_claim(claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1, "Pri Megadim Siftei Da'at 105:41 confirms the Rema ruling as accepted, especially because we are not expert in lean versus fatty status.").
+
+supports_claim(rule_yd_105_11_lower_issur_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+supports_claim(rule_yd_105_11_lower_issur_requires_sixty, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+supports_claim(rule_yd_105_11_lower_issur_lacks_sixty_forbidden, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+supports_claim(rule_yd_105_11_upper_issur_kelipah, claim_yd_105_11_upper_salted_issur_requires_kelipah).
+supports_claim(rule_yd_105_11_rema_no_position_distinction, claim_yd_105_11_rema_no_position_distinction_salting).
+supports_claim(rule_yd_105_11_rema_upper_issur_requires_sixty, claim_yd_105_11_rema_no_position_distinction_salting).
+supports_claim(rule_yd_105_11_rema_lean_upper_kelipah, claim_yd_105_11_rema_lean_upper_kelipah_exception).
+supports_claim(rule_yd_105_11_safek_triefa_loss_kelipah_leniency, claim_yd_105_11_safek_triefa_loss_kelipah_leniency).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_turei_zahav_on_shulchan_arukh_yoreh_deah_105_27).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_yad_avraham_on_shulchan_arukh_yoreh_deah_105_16).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_40_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_41_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_shulchan_arukh_yoreh_deah_91_6).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_baer_hetev_on_shulchan_arukh_yoreh_deah_105_30).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_124_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_125_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_126_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_75).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_beur_hagra_on_shulchan_arukh_yoreh_deah_105_76).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_34).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_27_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_40_1).
+supports_claim(rule_yd_105_11_source_chain_provenance, claim_yd_105_11_peri_megadim_on_yoreh_deah_siftei_daat_105_41_1).

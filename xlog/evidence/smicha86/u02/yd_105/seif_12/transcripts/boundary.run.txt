@@ -1,4 +1,4 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_12/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_12/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
@@ -6,11 +6,16 @@ __xlog_query_0
 +------------+----------------------------------------------+--------------------------------------------+-----------------------------------------------------------------+
 | computed_0 | c0                                           | computed_2                                 | computed_3                                                      |
 +------------+----------------------------------------------+--------------------------------------------+-----------------------------------------------------------------+
+| mechaber   | case_ben_yomo_clean_rinsed_mold              | permitted                                  | claim_yd_105_12_cheese_in_gentile_molds_permitted               |
+| mechaber   | case_ben_yomo_clean_rinsed_mold              | rinse_required                             | claim_yd_105_12_rinsing_required_no_kelipah                     |
+| mechaber   | case_ben_yomo_clean_rinsed_mold              | no_kelipah_required                        | claim_yd_105_12_rinsing_required_no_kelipah                     |
+| mechaber   | case_ben_yomo_clean_rinsed_mold              | permitted_even_ben_yomo                    | claim_yd_105_12_ben_yomo_clean_mold_boundary                    |
 | rema       | case_bedieved_nonperforated_forbidden_vessel | permitted_bedieved                         | claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted |
 | rema       | case_bedieved_nonperforated_forbidden_vessel | salting_does_not_extract_vessel_absorption | claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted |
+| rema       | case_bedieved_nonperforated_forbidden_vessel | vessel_bland_for_emission                  | claim_yd_105_12_vessel_absorption_not_extracted_by_salting      |
 | rema       | case_bedieved_nonperforated_forbidden_vessel | nonperforated_vessel_permitted_bedieved    | claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted |
 +------------+----------------------------------------------+--------------------------------------------+-----------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2772,"strata":[{"stratum":0,"rules":43,"recursive":false,"iterations":1,"duration_ms":2573,"ops":[{"op":"join","calls":13,"duration_ms":5},{"op":"union","calls":43,"duration_ms":2544},{"op":"scan","calls":56,"duration_ms":11},{"op":"filter","calls":18,"duration_ms":8},{"op":"project","calls":5,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":198,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":195},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 29 interned (1907 bytes)
+{"total_ms":1650,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":1555,"ops":[{"op":"filter","calls":41,"duration_ms":14},{"op":"union","calls":69,"duration_ms":1518},{"op":"join","calls":31,"duration_ms":6},{"op":"scan","calls":100,"duration_ms":12},{"op":"project","calls":10,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":94,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":91},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":8}
+Symbols: 36 interned (1944 bytes)

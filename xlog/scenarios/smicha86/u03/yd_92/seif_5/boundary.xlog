@@ -2,6 +2,10 @@ use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.
 
 item(case_old_pot_empty_wall_cools).
 item(case_new_pot_empty_wall_sixty).
+item(case_source_chain_outer_drop).
+item(case_source_chain_food_vs_pot).
+item(case_source_chain_empty_wall).
+item(case_source_chain_new_pot).
 legal_category(case_old_pot_empty_wall_cools, milk_drop_on_outer_meat_pot).
 legal_category(case_old_pot_empty_wall_cools, near_fire).
 legal_category(case_old_pot_empty_wall_cools, old_pot).
@@ -15,6 +19,14 @@ legal_category(case_new_pot_empty_wall_sixty, near_fire).
 legal_category(case_new_pot_empty_wall_sixty, new_pot).
 legal_category(case_new_pot_empty_wall_sixty, empty_wall_area).
 legal_category(case_new_pot_empty_wall_sixty, pot_contents_sixty_against_drop).
+legal_category(case_source_chain_outer_drop, source_chain_review).
+legal_category(case_source_chain_outer_drop, vessel_wall_spread_uncertainty).
+legal_category(case_source_chain_food_vs_pot, source_chain_review).
+legal_category(case_source_chain_food_vs_pot, food_permission_distinct_from_pot_wall_status).
+legal_category(case_source_chain_empty_wall, source_chain_review).
+legal_category(case_source_chain_empty_wall, old_pot_empty_wall_spread_concern).
+legal_category(case_source_chain_new_pot, source_chain_review).
+legal_category(case_source_chain_new_pot, new_pot_cross_reference_to_spoon_case).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -25,6 +37,10 @@ expected_normative(mechaber, case_old_pot_empty_wall_cools, pot_wall_spot_forbid
 expected_normative(mechaber, case_old_pot_empty_wall_cools, leave_pot_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
 expected_normative(mechaber, case_old_pot_empty_wall_cools, do_not_touch_until_cool, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
 expected_normative(rema, case_new_pot_empty_wall_sixty, new_pot_only_requires_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+expected_normative(source_chain, case_source_chain_outer_drop, outer_drop_spread_uncertainty_chain_confirmed, claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain).
+expected_normative(source_chain, case_source_chain_food_vs_pot, food_permission_not_unbounded_pot_permission, claim_yd_92_5_taz_food_vs_pot_boundary_chain).
+expected_normative(source_chain, case_source_chain_empty_wall, old_pot_empty_wall_boundary_confirmed_by_commentaries, claim_yd_92_5_commentaries_empty_wall_old_pot_boundary).
+expected_normative(source_chain, case_source_chain_new_pot, new_pot_cross_reference_exception_confirmed, claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -1,29 +1,24 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.
 
 item(case_lower_fatty_issur_salted_has_sixty).
-item(case_upper_issur_salted_without_fatty_status).
+item(case_safek_triefa_upper_loss).
 legal_category(case_lower_fatty_issur_salted_has_sixty, issur_salted).
 legal_category(case_lower_fatty_issur_salted_has_sixty, fatty_issur).
 legal_category(case_lower_fatty_issur_salted_has_sixty, heter_bland).
 legal_category(case_lower_fatty_issur_salted_has_sixty, issur_lower).
 legal_category(case_lower_fatty_issur_salted_has_sixty, heter_upper).
-legal_category(case_upper_issur_salted_without_fatty_status, issur_salted).
-legal_category(case_upper_issur_salted_without_fatty_status, heter_bland).
-legal_category(case_upper_issur_salted_without_fatty_status, issur_upper).
-legal_category(case_upper_issur_salted_without_fatty_status, heter_lower).
+legal_category(case_safek_triefa_upper_loss, issur_salted).
+legal_category(case_safek_triefa_upper_loss, safek_triefa).
+legal_category(case_safek_triefa_upper_loss, heter_bland).
+legal_category(case_safek_triefa_upper_loss, issur_upper).
+legal_category(case_safek_triefa_upper_loss, heter_lower).
+legal_category(case_safek_triefa_upper_loss, additional_leniency_sides).
+legal_category(case_safek_triefa_upper_loss, significant_loss).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_lower_fatty_issur_salted_has_sixty, lower_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
-expected_normative(mechaber, case_lower_fatty_issur_salted_has_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
-expected_normative(rema, case_lower_fatty_issur_salted_has_sixty, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_normative(rema, case_lower_fatty_issur_salted_has_sixty, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_normative(mechaber, case_upper_issur_salted_without_fatty_status, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah).
-expected_normative(rema, case_upper_issur_salted_without_fatty_status, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
-expected_normative(rema, case_upper_issur_salted_without_fatty_status, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -35,6 +30,15 @@ missing_expected(World, Item, Outcome, Claim) :-
 unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
+
+expected_normative(mechaber, case_lower_fatty_issur_salted_has_sixty, lower_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_normative(mechaber, case_lower_fatty_issur_salted_has_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_normative(rema, case_lower_fatty_issur_salted_has_sixty, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_lower_fatty_issur_salted_has_sixty, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(mechaber, case_safek_triefa_upper_loss, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah).
+expected_normative(rema, case_safek_triefa_upper_loss, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_safek_triefa_upper_loss, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_safek_triefa_upper_loss, loss_case_may_rely_on_kelipah, claim_yd_105_11_safek_triefa_loss_kelipah_leniency).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).

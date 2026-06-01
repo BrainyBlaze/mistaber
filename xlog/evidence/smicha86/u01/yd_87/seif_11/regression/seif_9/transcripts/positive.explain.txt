@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 21,
+    "statements": 34,
     "cache_hits": 0,
-    "cache_misses": 21
+    "cache_misses": 34
   },
   "ast": {
-    "rules": 13,
+    "rules": 26,
     "queries": 1,
     "prob_queries": 0
   },
@@ -42,118 +42,235 @@ exit_code: 0
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:0b87af720f5862d2",
-      "head": "item(case_mechaber_stomach_milk_with_meat)",
-      "source_kind": "source",
-      "source_span": "rule_index:0",
-      "generation_trace_hash": "0b87af720f5862d2",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:1:4a7c92b5d7407e14",
+      "rule_id": "rule:source:0:4a7c92b5d7407e14",
       "head": "item(case_stomach_milk_status)",
       "source_kind": "source",
-      "source_span": "rule_index:1",
+      "source_span": "rule_index:0",
       "generation_trace_hash": "4a7c92b5d7407e14",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:163d90c0e16a55fa",
-      "head": "legal_category(case_mechaber_stomach_milk_with_meat, meat)",
+      "rule_id": "rule:source:1:6285f97bde72fefa",
+      "head": "item(case_meat_with_stomach_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "6285f97bde72fefa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:84590274cb6741ac",
+      "head": "item(case_meat_with_clear_stomach_milk)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "163d90c0e16a55fa",
+      "generation_trace_hash": "84590274cb6741ac",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:f7f740f778722d7c",
-      "head": "legal_category(case_mechaber_stomach_milk_with_meat, stomach_milk)",
+      "rule_id": "rule:source:3:5e62d1827184e280",
+      "head": "item(case_rambam_stomach_milk)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "f7f740f778722d7c",
+      "generation_trace_hash": "5e62d1827184e280",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:0902b99adae673cf",
-      "head": "legal_category(case_mechaber_stomach_milk_with_meat, cooking_context)",
-      "source_kind": "source",
-      "source_span": "rule_index:4",
-      "generation_trace_hash": "0902b99adae673cf",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:5:7b9d834826fd50ea",
+      "rule_id": "rule:source:4:7b9d834826fd50ea",
       "head": "legal_category(case_stomach_milk_status, stomach_milk)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
+      "source_span": "rule_index:4",
       "generation_trace_hash": "7b9d834826fd50ea",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:19a54bbdfbd8c44d",
+      "rule_id": "rule:source:5:19a54bbdfbd8c44d",
       "head": "legal_category(case_stomach_milk_status, stomach_milk_status_context)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:5",
       "generation_trace_hash": "19a54bbdfbd8c44d",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:43e1c18610c67daf",
-      "head": "expected_normative(mechaber, case_mechaber_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)",
+      "rule_id": "rule:source:6:a139b850b0efb8dc",
+      "head": "legal_category(case_meat_with_stomach_milk, meat)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
-      "generation_trace_hash": "43e1c18610c67daf",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "a139b850b0efb8dc",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:8b1b974f62d2b93a",
-      "head": "expected_normative(mechaber, case_stomach_milk_status, not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted)",
+      "rule_id": "rule:source:7:890eb0d65fa2cd8a",
+      "head": "legal_category(case_meat_with_stomach_milk, stomach_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "890eb0d65fa2cd8a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:62437e9ef944d8c5",
+      "head": "legal_category(case_meat_with_stomach_milk, cooking_context)",
       "source_kind": "source",
       "source_span": "rule_index:8",
+      "generation_trace_hash": "62437e9ef944d8c5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:4b98ff4c05b425da",
+      "head": "legal_category(case_meat_with_clear_stomach_milk, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "4b98ff4c05b425da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:9acd8230a070aa12",
+      "head": "legal_category(case_meat_with_clear_stomach_milk, clear_stomach_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "9acd8230a070aa12",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a50ae73725680b6f",
+      "head": "legal_category(case_meat_with_clear_stomach_milk, cooking_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a50ae73725680b6f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:a125930c10721a91",
+      "head": "legal_category(case_meat_with_clear_stomach_milk, rif_rambam_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "a125930c10721a91",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:47ab930c33bc4982",
+      "head": "legal_category(case_rambam_stomach_milk, stomach_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "47ab930c33bc4982",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a8551071b74c7218",
+      "head": "legal_category(case_rambam_stomach_milk, changed_in_intestines_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a8551071b74c7218",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:8b1b974f62d2b93a",
+      "head": "expected_normative(mechaber, case_stomach_milk_status, not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
       "generation_trace_hash": "8b1b974f62d2b93a",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:706a8660f764c734",
-      "head": "expected_normative(yesh_osrim, case_mechaber_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view)",
+      "rule_id": "rule:source:16:ea3c628059c1870f",
+      "head": "expected_normative(mechaber, case_meat_with_stomach_milk, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
-      "generation_trace_hash": "706a8660f764c734",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "ea3c628059c1870f",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:c0397aac5ecb52aa",
+      "rule_id": "rule:source:17:6c6816349c5193cd",
+      "head": "expected_normative(mechaber, case_meat_with_clear_stomach_milk, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "6c6816349c5193cd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:3160119eaa9f7dbb",
+      "head": "expected_normative(rambam, case_meat_with_stomach_milk, permitted, claim_yd_87_9_rambam_stomach_milk_filth_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "3160119eaa9f7dbb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:5a5edeb598d61906",
+      "head": "expected_normative(rambam, case_rambam_stomach_milk, not_milk, claim_yd_87_9_rambam_stomach_milk_filth_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "5a5edeb598d61906",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:7d32e16ba99bff7c",
+      "head": "expected_normative(arukh_hashulchan, case_meat_with_clear_stomach_milk, permitted, claim_yd_87_9_arukh_halacha_like_rif_rambam)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "7d32e16ba99bff7c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:fe20c12d47d9a934",
+      "head": "expected_normative(yesh_osrim, case_meat_with_clear_stomach_milk, prohibited, claim_yd_87_9_forbidding_view)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "fe20c12d47d9a934",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:ba9c74f83008c23d",
+      "head": "expected_normative(rabbeinu_tam, case_meat_with_clear_stomach_milk, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "ba9c74f83008c23d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:c0397aac5ecb52aa",
       "head": "actual_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:23",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:0c883b52d0f09f1e",
+      "rule_id": "rule:source:24:0c883b52d0f09f1e",
       "head": "missing_expected(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
+      "source_span": "rule_index:24",
       "generation_trace_hash": "0c883b52d0f09f1e",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:a5fa9ffa626742dc",
+      "rule_id": "rule:source:25:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:25",
       "generation_trace_hash": "a5fa9ffa626742dc",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
