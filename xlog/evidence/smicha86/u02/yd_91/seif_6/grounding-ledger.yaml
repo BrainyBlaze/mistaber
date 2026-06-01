@@ -1,132 +1,33 @@
 slice_id: smicha86_u02_s91_seif_6
-generated_at: '2026-05-26T00:43:25Z'
-catalog_version: 1
-drift_policy_version: 1
-search_surfaces:
-  predicate_catalog: xlog/ontology/catalog.yaml
-  aliases: xlog/ontology/aliases.yaml
-  atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_5.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.xlog
-  rule_subgraph:
-    - xlog/evidence/smicha86/u02/yd_91/seif_4/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_91/seif_5/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
-  explanations:
-    - xlog/evidence/smicha86/u02/yd_91/seif_4/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_91/seif_5/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
-predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the exact Sefaria source reference and normalized source claims for this slice."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_6/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent the Mechaber legal voice in the existing reasoning-world model."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify contact pieces by fatty status and fat-diffusion boundary."
-    proposed_name: contact_case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.11
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_6/*.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit kelipah-only, entirely-forbidden, and neighbor-forbidden outcomes with source support."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.96
-    runner_up_delta: 0.24
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_6/*.xlog
-    review_required: false
-  - intent_id: intent_source_conditions
-    intent: "Record fatty-status and diffusion source conditions without introducing a new public predicate."
-    proposed_name: law_condition
-    proposed_arity: 2
-    selected_canonical: condition
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-    review_required: false
-  - intent_id: intent_source_exception
-    intent: "Record that fatty contact limits the kelipah-only boundary."
-    proposed_name: boundary_exception
-    proposed_arity: 2
-    selected_canonical: exception_to
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.90
-    runner_up_delta: 0.10
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog
-      - xlog/scenarios/smicha86/u02/yd_91/seif_6/conflict.xlog
-    review_required: false
-new_public_predicate_proposals: []
-private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_kelipah
-    arity: 3
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
-  - name: expected_exception
-    arity: 2
-    scope: scenario_local
-summary:
-  public_predicate_grounding_coverage: "14/14"
-  high_confidence_auto_reuse_complete: true
-  unreviewed_public_predicates: []
+generated_at: '2026-05-31T23:47:15+00:00'
+ontology_reuse:
+  auto_reused_predicates:
+  - source_ref
+  - source_claim
+  - supports_claim
+  - evidence_artifact
+  - human_verdict
+  - authority
+  - world
+  - holds_in
+  - item
+  - food
+  - legal_category
+  - food_category
+  - contains
+  - condition
+  - exception_to
+  - normative_outcome
+  - conflict
+  new_public_predicates: []
+  review_required_predicates: []
+  rejected_drift_candidates:
+  - permitted/4 and prohibited/4 as predicates; represented as normative_outcome outcome
+    symbols
+source_chain_expansion:
+  selected_linked_sources: 12
+  extra_upstream_sources: 4
+  skipped_links: 2
+  semantic_decomposition_rerun: true
+  xlog_second_pass_reencoded: true
+  source_facts_isolated: true

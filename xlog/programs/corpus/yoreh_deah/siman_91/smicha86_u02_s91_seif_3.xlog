@@ -26,21 +26,18 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_3, "Shulchan Arukh, Yoreh De'ah 91:3").
-
-source_claim(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, ref_yd_91_3, "Care must be taken that meat not touch bread; if meat touches the bread, the bread is forbidden to eat with cheese.").
-source_claim(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, ref_yd_91_3, "Care must be taken that cheese not touch bread; if cheese touches the bread, the bread is forbidden to eat with meat.").
-
-supports_claim(rule_yd_91_3_avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
-supports_claim(rule_yd_91_3_meat_touched_bread_forbidden_with_cheese, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
-supports_claim(rule_yd_91_3_avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
-supports_claim(rule_yd_91_3_cheese_touched_bread_forbidden_with_meat, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
 holds_in(mechaber, mechaber, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+holds_in(source_chain, source_chain, claim_yd_91_3_talmud_washing_no_kelipah_origin).
+holds_in(source_chain, source_chain, claim_yd_91_3_wet_contact_condition).
+holds_in(source_chain, source_chain, claim_yd_91_3_bread_contact_requires_washing_or_scraping).
+holds_in(source_chain, source_chain, claim_yd_91_3_soft_or_roast_absorption_stricter).
+holds_in(source_chain, source_chain, claim_yd_91_3_raw_meat_blood_contact_requires_scraping).
 
 condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, bread).
 condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, meat_contact_risk).
@@ -50,6 +47,17 @@ condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, bread).
 condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, cheese_contact_risk).
 condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, touched_by_cheese).
 condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, intended_with_meat).
+condition(claim_yd_91_3_talmud_washing_no_kelipah_origin, cold_contact).
+condition(claim_yd_91_3_talmud_washing_no_kelipah_origin, washing_without_kelipah).
+condition(claim_yd_91_3_wet_contact_condition, at_least_one_moist).
+condition(claim_yd_91_3_wet_contact_condition, both_dry_boundary).
+condition(claim_yd_91_3_bread_contact_requires_washing_or_scraping, hard_outer_bread_surface).
+condition(claim_yd_91_3_soft_or_roast_absorption_stricter, soft_bread_or_roast_gravy).
+condition(claim_yd_91_3_raw_meat_blood_contact_requires_scraping, raw_meat_blood_contact).
+
+exception_to(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, claim_yd_91_3_wet_contact_condition).
+exception_to(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, claim_yd_91_3_wet_contact_condition).
+exception_to(claim_yd_91_3_bread_contact_requires_washing_or_scraping, claim_yd_91_3_soft_or_roast_absorption_stricter).
 
 normative_outcome(mechaber, Case, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese) :-
   legal_category(Case, bread),
@@ -68,3 +76,29 @@ normative_outcome(mechaber, Case, forbidden_with_meat_after_cheese_contact, clai
   legal_category(Case, bread),
   legal_category(Case, touched_by_cheese),
   legal_category(Case, intended_with_meat).
+
+normative_outcome(source_chain, Case, washing_without_kelipah_origin, claim_yd_91_3_talmud_washing_no_kelipah_origin) :-
+  legal_category(Case, cold_contact),
+  legal_category(Case, washing_without_kelipah).
+
+normative_outcome(source_chain, Case, contact_restriction_applies_when_moist, claim_yd_91_3_wet_contact_condition) :-
+  legal_category(Case, bread),
+  legal_category(Case, at_least_one_moist),
+  legal_category(Case, meat_or_cheese_contact_risk).
+
+normative_outcome(source_chain, Case, dry_contact_no_cross_pairing_restriction, claim_yd_91_3_wet_contact_condition) :-
+  legal_category(Case, bread),
+  legal_category(Case, both_dry).
+
+normative_outcome(source_chain, Case, washing_or_scraping_required_before_opposite_pairing, claim_yd_91_3_bread_contact_requires_washing_or_scraping) :-
+  legal_category(Case, bread),
+  legal_category(Case, hard_outer_bread_surface),
+  legal_category(Case, touched_by_meat_or_cheese).
+
+normative_outcome(source_chain, Case, soft_or_roast_absorption_stricter_than_washing, claim_yd_91_3_soft_or_roast_absorption_stricter) :-
+  legal_category(Case, bread),
+  legal_category(Case, soft_bread_or_roast_gravy).
+
+normative_outcome(source_chain, Case, raw_meat_blood_contact_requires_scraping, claim_yd_91_3_raw_meat_blood_contact_requires_scraping) :-
+  legal_category(Case, bread),
+  legal_category(Case, raw_meat_blood_contact).
