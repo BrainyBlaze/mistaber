@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_9.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_9_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -11,9 +12,13 @@ private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
 expected_claim(claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
+expected_claim(claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary).
+expected_claim(claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary).
+expected_claim(claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary).
+expected_claim(claim_yd_94_9_source_chain_iruy_vessel_status_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_9, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -25,6 +30,10 @@ unexpected_claim(Claim) :-
 
 expected_support(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
 expected_support(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
+expected_support(rule_yd_94_9_source_chain_actual_meat_milk_baseline_boundary, claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary).
+expected_support(rule_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary, claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary).
+expected_support(rule_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary, claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary).
+expected_support(rule_yd_94_9_source_chain_iruy_vessel_status_boundary, claim_yd_94_9_source_chain_iruy_vessel_status_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -42,5 +51,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_9, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
