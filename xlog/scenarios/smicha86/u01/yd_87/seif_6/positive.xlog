@@ -1,13 +1,21 @@
-use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6::{normative_outcome}.
 
 item(case_dead_milk_fell_into_meat_pot).
 item(case_whey_initial_cooking_with_meat).
+item(case_animal_male_milk_fell_into_meat_pot).
+item(case_ben_pekuah_milk_with_meat).
 legal_category(case_dead_milk_fell_into_meat_pot, meat_food).
 legal_category(case_dead_milk_fell_into_meat_pot, dead_animal_milk_fell_in).
 legal_category(case_dead_milk_fell_into_meat_pot, mixture_context).
 legal_category(case_whey_initial_cooking_with_meat, meat).
 legal_category(case_whey_initial_cooking_with_meat, whey).
 legal_category(case_whey_initial_cooking_with_meat, initial_cooking_context).
+legal_category(case_animal_male_milk_fell_into_meat_pot, meat_food).
+legal_category(case_animal_male_milk_fell_into_meat_pot, animal_male_milk_fell_in).
+legal_category(case_animal_male_milk_fell_into_meat_pot, mixture_context).
+legal_category(case_ben_pekuah_milk_with_meat, meat).
+legal_category(case_ben_pekuah_milk_with_meat, ben_pekuah_milk).
+legal_category(case_ben_pekuah_milk_with_meat, initial_cooking_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -16,6 +24,9 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_dead_milk_fell_into_meat_pot, prohibited, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
 expected_normative(rema, case_whey_initial_cooking_with_meat, prohibited, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
+expected_normative(shach, case_animal_male_milk_fell_into_meat_pot, prohibited, claim_yd_87_6_shach_male_milk_scope).
+expected_normative(kaf_hachayim, case_animal_male_milk_fell_into_meat_pot, prohibited, claim_yd_87_6_kaf_male_milk_scope).
+expected_normative(kaf_hachayim, case_ben_pekuah_milk_with_meat, prohibited, claim_yd_87_6_kaf_ben_pekuah_milk_stringency).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

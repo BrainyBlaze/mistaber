@@ -7,59 +7,87 @@
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_96/seif_4/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 96:4`.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 96:4` after linked-commentary and upstream source-chain expansion.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
 
 ## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 96` | `xlog/evidence/smicha86/u04/yd_96/seif_4/sources/siman-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888; fetched through Sefaria MCP | all `claim_yd_96_4_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 96:4` | `xlog/evidence/smicha86/u04/yd_96/seif_4/sources/seif-text.json` | Hebrew source fetched through Sefaria MCP | same |
-| `Shulchan Arukh, Yoreh De'ah 96:4` | `xlog/evidence/smicha86/u04/yd_96/seif_4/sources/seif-translations.json` | English translations fetched through Sefaria MCP | claim comprehension aid |
+Primary text:
+- `Shulchan Arukh, Yoreh De'ah 96` and `96:4`: `sources/siman-text.json`, `sources/seif-text.json`, `sources/seif-translations.json`
+
+Major linked commentaries and later sources:
+- Taz `96:11-13`
+- Shakh `96:20`
+- Ba'er Hetev `96:14-15`, plus cross-link `YD 114:13`
+- Kaf HaChayim `96:53-57`
+- Beur HaGra `96:14`
+- Be'er HaGolah `96:7`
+- Peri Megadim, Mishbezot Zahav `96:11-13` and Siftei Da'at `96:20`
+- Peleti `96:6`
+- Mateh Yehonatan `96:3`
+- Arukh HaShulchan `YD 95:15`
+
+Upstream sources fetched through Sefaria MCP:
+- Torah: `Numbers 31:23`, `Deuteronomy 7:3`, `Deuteronomy 14:3`
+- Mishnah: `Mishnah Avodah Zarah 2:6`
+- Talmud: `Chullin 111b:18`, `Avodah Zarah 39a:12`
+- Rambam: `Mishneh Torah, Forbidden Foods 9:24`, `17:9`
+- `Tur, Yoreh De'ah 96`, `Beit Yosef, Yoreh De'ah 96`, `Shulchan Arukh, Yoreh De'ah 103:6`
+
+No direct HTTP source text or copied external source text was used. `Mishneh Torah, Forbidden Foods 17:27` was fetched during upstream exploration but left out of claims after inspection because it is not a precise support for this seif.
 
 ## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted` | `YD 96:4` | Lemon juice brought by gentiles is permitted. | gentile_lemon_juice_permission | no |
-| `claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted` | `YD 96:4` | Cut salted-fish pieces brought by gentiles in barrels are permitted. | gentile_salted_fish_barrel_permission | no |
-| `claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all` | `YD 96:4` | Rema permits a large batch where initial knife-tainted pieces are nullified and later pieces do not absorb remaining knife taste. | large_batch_knife_taste_nullification_permission | no |
-| `claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast` | `YD 96:4` | Rema records places with a lenient custom to eat cut cabbage called kompast. | lenient_cut_cabbage_custom | no |
-| `claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom` | `YD 96:4` | Rema records strict places for cut cabbage, and the local strict practice should not be changed. | strict_cut_cabbage_custom_preservation | no |
-| `claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons` | `YD 96:4` | Rema permits non-sharp foods such as apples or dried turnips like lemons. | non_sharp_food_like_lemons_permission | no |
+| Claim id | Source basis | Claim summary | Encoding role |
+| --- | --- | --- | --- |
+| `claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted` | `YD 96:4` | Lemon juice brought by gentiles is permitted. | direct permission |
+| `claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted` | `YD 96:4` | Cut salted-fish pieces brought by gentiles in barrels are permitted. | direct permission |
+| `claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all` | `YD 96:4` | Rema permits a large batch where initial knife-tainted pieces are nullified and later pieces do not absorb remaining knife taste. | direct Rema batch rule |
+| `claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast` | `YD 96:4` | Rema records places with a lenient custom to eat cut cabbage called kompast. | local custom leniency |
+| `claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom` | `YD 96:4` | Rema records strict places for cut cabbage, and the strict practice should not be changed. | local custom stringency |
+| `claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons` | `YD 96:4` | Rema permits non-sharp foods such as apples or dried turnips like lemons. | non-sharp boundary |
+| `claim_yd_96_4_source_chain_lemon_batch_less_sharp_custom_leniency` | Shakh/Taz/Ba'er Hetev/Kaf HaChayim/Peleti/Arukh HaShulchan | Lemon-like foods are treated as less sharp than radish or chiltit, and batch/custom/special-knife considerations support leniency. | source-chain leniency |
+| `claim_yd_96_4_source_chain_strict_lemon_and_sharp_preserve_view` | Gra/Taz/Ba'er Hetev | A stricter branch records lemon-juice and sharp-preserve stringency. | commentary conflict branch |
+| `claim_yd_96_4_source_chain_cabbage_after_souring_boundary` | Taz/Be'er HaGolah/Ba'er Hetev/Kaf HaChayim | Cabbage concern applies when cut after souring; cut before souring is a boundary. | cabbage sharpness boundary |
+| `claim_yd_96_4_source_chain_non_sharp_not_very_sour_boundary` | Taz/Ba'er Hetev/Peri Megadim/Kaf HaChayim | Rema's final leniency applies to foods not very sour or sharp. | non-sharp commentary boundary |
+| `claim_yd_96_4_source_chain_hnn_two_actions_objection_boundary` | Peri Megadim/Peleti/Mateh Yehonatan | The HNN/reabsorption objection is answered by the two-actions and nullification analysis. | batch objection boundary |
+| `claim_yd_96_4_source_chain_upstream_gentile_sharp_knife_baseline` | Torah/Mishnah/Talmud/Rambam/Tur/Beit Yosef/YD 103 | Upstream sources establish the gentile/sharp-knife concern narrowed by this seif. | upstream baseline |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_4.xlog`
 - `xlog/scenarios/smicha86/u04/yd_96/seif_4/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_96/seif_4/**`
-- `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_4.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+Second-pass changes:
+- Added `source_chain` authority/world facts using existing canonical predicates.
+- Added six source-chain claims, conditions, supports, and outcomes.
+- Added conflict coverage for local cabbage custom variance and lemon batch leniency versus strict sharpness view.
+- Added boundary coverage for cabbage cut before souring, not-very-sour/non-sharp foods, HNN/two-actions analysis, and upstream gentile sharp-knife baselines.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
+| Scenario | Purpose | Rows | Run evidence |
 | --- | --- | --- | --- |
-| positive | Gentile lemon juice, salted-fish barrels, and large-batch knife-taste nullification are permitted. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | A sharp cut food without batch nullification or local custom is not permitted by this seif. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Non-sharp apples are permitted like lemons. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Cut cabbage follows local lenient or strict custom. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| positive | Direct permissions plus source-chain lemon/batch and HNN-objection outcomes. | 5 | `transcripts/positive.run.txt` |
+| negative | A single sharp cut food without batch/custom markers receives no outcome. | 0 | `transcripts/negative.run.txt` |
+| boundary | Non-sharp/not-very-sour, before-souring cabbage, and upstream baseline boundaries. | 4 | `transcripts/boundary.run.txt` |
+| conflict | Cabbage custom variance and lemon leniency versus strict sharpness branch. | 6 | `transcripts/conflict.run.txt` |
+| provenance | All 12 claims and 12 support facts are queryable. | 24 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u04/yd_96/seif_4/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_96/seif_4/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_96/seif_4/explain/*.json`
-- Regression evidence: 62 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_96/seif_4/regression/`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_96/seif_4/explain/*.json`
+- Source-chain selection: `xlog/evidence/smicha86/u04/yd_96/seif_4/linked-source-selection.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_96/seif_4/evidence-manifest.yaml`
 
+Machine status: `pass`.
+
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Selected linked and upstream sources are sufficient.
+- [ ] New source-chain claims match the fetched commentary/upstream sources.
+- [ ] XLOG rules encode claims without unsupported assumptions.
+- [ ] Authority, conflict, and boundary handling are faithful.
 - [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
+- [ ] Validation scenarios cover meaningful cases.
 - [ ] Evidence links are complete.
 
 ## Required Verdict

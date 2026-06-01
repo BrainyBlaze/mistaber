@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 18,
+    "statements": 34,
     "cache_hits": 0,
-    "cache_misses": 18
+    "cache_misses": 34
   },
   "ast": {
-    "rules": 9,
+    "rules": 19,
     "queries": 2,
     "prob_queries": 0
   },
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 12
+    "sccs": 18
   },
   "optimizer": {
     "status": "ok",
@@ -87,39 +87,129 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:263bf84109c8f0d5",
-      "head": "expected_normative(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted)",
+      "rule_id": "rule:source:5:b376eda2ee928c26",
+      "head": "legal_category(case_yolk_only_egg_eaten_before_milk, later_stringent_authorities)",
       "source_kind": "source",
       "source_span": "rule_index:5",
+      "generation_trace_hash": "b376eda2ee928c26",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:263bf84109c8f0d5",
+      "head": "expected_normative(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
       "generation_trace_hash": "263bf84109c8f0d5",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:c0397aac5ecb52aa",
+      "rule_id": "rule:source:7:5b9521e69e0133a6",
+      "head": "expected_normative(shach, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "5b9521e69e0133a6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:fdfe4476169f6172",
+      "head": "expected_normative(kaf_hachayim, case_yolk_only_egg_eaten_before_milk, prohibited, claim_yd_87_5_kaf_after_yolk_later_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "fdfe4476169f6172",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:f996c5ecfd62db9b",
+      "head": "expected_conflict(claim_yd_87_5_yerushalmi_attached_egg_boundary, claim_yd_87_5_complete_egg_with_milk, attached_sinews_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "f996c5ecfd62db9b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:62466eadf5155286",
+      "head": "expected_conflict(claim_yd_87_5_kaf_custom_complete_egg_no_milk, claim_yd_87_5_complete_egg_with_milk, customary_stringency_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "62466eadf5155286",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:3de4830044aacbcc",
+      "head": "expected_conflict(claim_yd_87_5_shach_attached_soft_bedieved_prohibited, claim_yd_87_5_complete_egg_with_milk, soft_shell_attached_bedieved_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "3de4830044aacbcc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c1d2e3b182447ebe",
+      "head": "expected_conflict(claim_yd_87_5_kaf_after_yolk_later_stringency, claim_yd_87_5_yolk_only_afterward_milk_permitted, later_stringency_after_eating_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c1d2e3b182447ebe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:c0397aac5ecb52aa",
       "head": "actual_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:13",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:0c883b52d0f09f1e",
+      "rule_id": "rule:source:14:5107197e0f741a27",
+      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "5107197e0f741a27",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:0c883b52d0f09f1e",
       "head": "missing_expected(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:15",
       "generation_trace_hash": "0c883b52d0f09f1e",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:3360c0409da0db08",
+      "rule_id": "rule:source:16:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:6487b60544d59608",
+      "head": "missing_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "6487b60544d59608",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:10c13330c2b06413",
       "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
-      "generation_trace_hash": "3360c0409da0db08",
-      "support_relation_ids": ["conflict"],
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "10c13330c2b06413",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     }
   ]

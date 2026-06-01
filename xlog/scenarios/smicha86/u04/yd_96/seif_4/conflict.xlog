@@ -10,6 +10,12 @@ food(case_cut_cabbage_strict_place).
 legal_category(case_cut_cabbage_strict_place, cut_cabbage_kompast).
 legal_category(case_cut_cabbage_strict_place, strict_local_custom).
 
+item(case_lemon_juice_strict_authority_view).
+food(case_lemon_juice_strict_authority_view).
+legal_category(case_lemon_juice_strict_authority_view, lemon_juice).
+legal_category(case_lemon_juice_strict_authority_view, brought_by_gentiles).
+legal_category(case_lemon_juice_strict_authority_view, strict_authority_view).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -20,7 +26,10 @@ private pred missing_conflict(symbol, symbol, symbol).
 
 expected_normative(rema, case_cut_cabbage_lenient_place, permitted_cut_cabbage_by_lenient_local_custom, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast).
 expected_normative(rema, case_cut_cabbage_strict_place, strict_cabbage_custom_must_not_change, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom).
+expected_normative(mechaber, case_lemon_juice_strict_authority_view, permitted_gentile_lemon_juice, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted).
+expected_normative(source_chain, case_lemon_juice_strict_authority_view, strict_lemon_juice_view_recorded, claim_yd_96_4_source_chain_strict_lemon_and_sharp_preserve_view).
 expected_conflict(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, local_cabbage_custom_variance).
+expected_conflict(claim_yd_96_4_source_chain_lemon_batch_less_sharp_custom_leniency, claim_yd_96_4_source_chain_strict_lemon_and_sharp_preserve_view, lemon_batch_leniency_vs_strict_sharpness_view).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

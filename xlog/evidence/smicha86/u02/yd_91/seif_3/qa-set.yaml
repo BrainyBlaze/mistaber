@@ -1,51 +1,16 @@
 slice_id: smicha86_u02_s91_seif_3
-generated_at: '2026-05-25T23:34:20Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+generated_at: '2026-05-31T22:38:39+00:00'
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_3/positive.xlog
-    purpose: "Bread touched by meat is forbidden to eat with cheese, and meat-bread contact must be avoided."
-    source_claims:
-      - claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
-    expected_outputs:
-      - "normative_outcome(mechaber, case_meat_touched_bread_for_cheese, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)"
-      - "normative_outcome(mechaber, case_meat_touched_bread_for_cheese, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_3/negative.xlog
-    purpose: "Bread near meat without actual meat contact receives only the contact-avoidance outcome, not the post-contact cheese prohibition."
-    source_claims:
-      - claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
-    expected_outputs:
-      - "normative_outcome(mechaber, case_meat_near_bread_without_contact, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)"
-      - "no forbidden_with_cheese_after_meat_contact outcome"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_3/boundary.xlog
-    purpose: "Bread touched by cheese is forbidden to eat with meat, and cheese-bread contact must be avoided."
-    source_claims:
-      - claim_yd_91_3_cheese_touched_bread_forbidden_with_meat
-    expected_outputs:
-      - "normative_outcome(mechaber, case_cheese_touched_bread_for_meat, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat)"
-      - "normative_outcome(mechaber, case_cheese_touched_bread_for_meat, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_3/conflict.xlog
-    purpose: "Bread touched by both meat and cheese carries both cross-pairing prohibitions."
-    source_claims:
-      - claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
-      - claim_yd_91_3_cheese_touched_bread_forbidden_with_meat
-    expected_outputs:
-      - "normative_outcome(mechaber, case_bread_touched_by_meat_and_cheese, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)"
-      - "normative_outcome(mechaber, case_bread_touched_by_meat_and_cheese, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)"
-      - "normative_outcome(mechaber, case_bread_touched_by_meat_and_cheese, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat)"
-      - "normative_outcome(mechaber, case_bread_touched_by_meat_and_cheese, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_3/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
-      - claim_yd_91_3_cheese_touched_bread_forbidden_with_meat
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_91_3, _)"
-      - "supports_claim(<rule>, <claim>)"
+- name: positive
+  purpose: moist meat-bread contact produces avoidance and cheese-pairing prohibition
+- name: negative
+  purpose: both-dry bread contact receives the dry boundary
+- name: boundary
+  purpose: hard-surface cheese-bread contact supports washing/scraping remediation
+- name: conflict
+  purpose: soft/roast absorption, raw-meat blood contact, and Talmudic washing source
+    are queryable
+- name: provenance
+  purpose: selected source-chain claims and support facts are isolated in the source
+    module
+expected_machine_status: pass

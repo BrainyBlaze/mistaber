@@ -1,28 +1,20 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_7.
 
-item(case_hot_roast_into_edible_salted_food).
-legal_category(case_hot_roast_into_edible_salted_food, hot_roasted).
-legal_category(case_hot_roast_into_edible_salted_food, fell_into_salted_food).
-legal_category(case_hot_roast_into_edible_salted_food, edible_due_to_salt).
-
-item(case_hot_roast_cracked).
-legal_category(case_hot_roast_cracked, hot_roasted).
-legal_category(case_hot_roast_cracked, fell_into_salted_food).
-legal_category(case_hot_roast_cracked, cracked).
-
-item(case_hot_roast_spiced).
-legal_category(case_hot_roast_spiced, hot_roasted).
-legal_category(case_hot_roast_spiced, fell_into_salted_food).
-legal_category(case_hot_roast_spiced, spiced).
+item(case_hot_roast_edible_salt).
+legal_category(case_hot_roast_edible_salt, hot_roasted).
+legal_category(case_hot_roast_edible_salt, fell_into_salted_food).
+legal_category(case_hot_roast_edible_salt, edible_due_to_salt).
+legal_category(case_hot_roast_edible_salt, cold_liquid).
+legal_category(case_hot_roast_edible_salt, roast_kutach_source).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_hot_roast_into_edible_salted_food, kelipah_required_even_edible_salt, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
-expected_normative(mechaber, case_hot_roast_cracked, entirely_forbidden_due_to_cracks, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
-expected_normative(mechaber, case_hot_roast_spiced, entirely_forbidden_due_to_spices, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+expected_normative(mechaber, case_hot_roast_edible_salt, kelipah_required_even_edible_salt, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
+expected_normative(source_chain, case_hot_roast_edible_salt, hot_into_cold_kelipah_mechanics, claim_yd_91_7_hot_into_cold_kelipah_mechanics).
+expected_normative(source_chain, case_hot_roast_edible_salt, talmud_rambam_roast_kutach_origin, claim_yd_91_7_talmud_rambam_roast_kutach_origin).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

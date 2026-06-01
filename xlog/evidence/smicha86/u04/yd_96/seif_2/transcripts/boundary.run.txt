@@ -1,16 +1,27 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_2/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
-| computed_0 | c0                                           | computed_2                                                  | computed_3                                                                 |
-+------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
-| mechaber   | case_sour_fruit_cut_with_meat_knife          | follows_radish_knife_cut_rule                               | claim_yd_96_2_sour_fruits_follow_radish_cut_rule                           |
-| mechaber   | case_salted_fish_cut_with_meat_knife         | follows_radish_knife_cut_rule                               | claim_yd_96_2_salted_fish_follow_radish_cut_rule                           |
-| rema       | case_gentile_ginger_preserve_plucked_by_hand | permitted_gentile_sharp_preserve_when_plucked_without_knife | claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife |
-+------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
++--------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
+| computed_0   | c0                                           | computed_2                                                  | computed_3                                                                 |
++--------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
+| mechaber     | case_sour_fruit_cut_with_meat_knife          | follows_radish_knife_cut_rule                               | claim_yd_96_2_sour_fruits_follow_radish_cut_rule                           |
+| mechaber     | case_salted_fish_cut_with_meat_knife         | follows_radish_knife_cut_rule                               | claim_yd_96_2_salted_fish_follow_radish_cut_rule                           |
+| mechaber     | case_sour_apple_loss_case                    | follows_radish_knife_cut_rule                               | claim_yd_96_2_sour_fruits_follow_radish_cut_rule                           |
+| mechaber     | case_heavily_salted_fish_cut_after_salt      | follows_radish_knife_cut_rule                               | claim_yd_96_2_salted_fish_follow_radish_cut_rule                           |
+| mechaber     | case_fish_cut_before_salted                  | follows_radish_knife_cut_rule                               | claim_yd_96_2_salted_fish_follow_radish_cut_rule                           |
+| rema         | case_gentile_ginger_preserve_plucked_by_hand | permitted_gentile_sharp_preserve_when_plucked_without_knife | claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife |
+| source_chain | case_small_onion_non_ben_yomo_loss           | small_onion_non_ben_yomo_loss_leniency_confirmed            | claim_yd_96_2_source_chain_named_sharp_foods_scope_boundary                |
+| source_chain | case_very_sour_borscht                       | very_sour_food_sharp_status_confirmed                       | claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary           |
+| source_chain | case_sour_apple_loss_case                    | sour_apple_loss_dispute_boundary_confirmed                  | claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary           |
+| source_chain | case_heavily_salted_fish_cut_after_salt      | heavily_salted_fish_radish_rule_confirmed                   | claim_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary          |
+| source_chain | case_fish_cut_before_salted                  | fish_cut_before_salt_rinsing_boundary_confirmed             | claim_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary          |
+| source_chain | case_ginger_known_gentile_knife              | known_gentile_knife_ginger_stringency_confirmed             | claim_yd_96_2_source_chain_gentile_ginger_known_knife_boundary             |
+| source_chain | case_sharp_food_cut_with_cold_meat_knife     | cold_meat_knife_requires_only_rinsing_lchatchila            | claim_yd_96_2_source_chain_hot_vs_cold_meat_knife_boundary                 |
+| source_chain | case_source_chain_upstream_baseline          | upstream_sharp_food_knife_baseline_confirmed                | claim_yd_96_2_source_chain_upstream_radish_chiltit_baseline                |
++--------------+----------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1571,"strata":[{"stratum":0,"rules":70,"recursive":false,"iterations":1,"duration_ms":1490,"ops":[{"op":"union","calls":70,"duration_ms":1471},{"op":"scan","calls":79,"duration_ms":9},{"op":"join","calls":9,"duration_ms":0},{"op":"project","calls":9,"duration_ms":0},{"op":"filter","calls":18,"duration_ms":5}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":80,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":78},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 43 interned (3029 bytes)
+{"total_ms":4387,"strata":[{"stratum":0,"rules":192,"recursive":false,"iterations":1,"duration_ms":4306,"ops":[{"op":"scan","calls":212,"duration_ms":24},{"op":"join","calls":20,"duration_ms":4},{"op":"project","calls":19,"duration_ms":3},{"op":"union","calls":192,"duration_ms":4255},{"op":"filter","calls":39,"duration_ms":12}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":81,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":79},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":14}
+Symbols: 142 interned (11191 bytes)

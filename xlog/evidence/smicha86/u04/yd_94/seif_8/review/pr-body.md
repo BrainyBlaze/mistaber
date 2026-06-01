@@ -7,52 +7,57 @@
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_8/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:8`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:8` together with the cited commentary and upstream source chain.
+All source material was fetched through Sefaria MCP. Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
 
 ## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 94:8` | `xlog/evidence/smicha86/u04/yd_94/seif_8/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | all `claim_yd_94_8_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 94:8` | `xlog/evidence/smicha86/u04/yd_94/seif_8/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 94:8` | `xlog/evidence/smicha86/u04/yd_94/seif_8/sources/seif-links.json` | Commentary and link inventory | same |
+| Source set | MCP evidence file | Count | Used for claim ids |
+| --- | --- | ---: | --- |
+| Direct Shulchan Arukh text/translations/links | `sources/seif-text.json`, `sources/seif-translations.json`, `sources/seif-links.json` | 3 base artifacts | direct `claim_yd_94_8_*` ids |
+| Selected linked commentaries/super-commentaries | `sources/linked/*.json`; see `linked-source-selection.yaml` | 21 selected linked refs | direct and source-chain claims |
+| Upstream/cross-source texts | `tur_yoreh_deah_94.json`, `beit_yosef_yoreh_deah_94.json`, `chullin_111b.json`, `tosafot_on_chullin_111b.json`, `rosh_on_chullin_8_30.json`, `pesachim_76a.json`, `shulchan_arukh_yoreh_deah_69_16.json`, `shulchan_arukh_yoreh_deah_105_5.json`, `shulchan_arukh_yoreh_deah_105_7.json` | 9 upstream refs | source-chain claims |
+| Skipped links | `linked-source-selection.yaml` | 0 skipped refs | all direct linked refs selected |
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
 | --- | --- | --- | --- | --- |
-| `claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only` | `YD 94:8` | If cheese falls on a meat pastry in an oven, even moist cheese forbids only a thin outer layer. | meat_pastry_cheese_klipah_only | no |
-| `claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only` | `YD 94:8` | Hot cheese in a same-day meat bowl forbids only a thin outer layer. | ben_yomo_meat_bowl_hot_cheese_klipah_only | no |
+| `claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only` | `YD 94:8` | Moist cheese on meat pastry in the oven forbids only klipah. | moist_cheese_on_meat_pastry_klipah_only | no |
+| `claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only` | `YD 94:8` | Hot cheese in a ben-yomo meat bowl forbids only klipah. | hot_cheese_in_ben_yomo_meat_bowl_klipah_only | no |
+| `claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary` | Beit Yosef/Taz/PM/AH | No knife pressure and no hidden knife fat distinguish this seif from YD 94:7. | source_chain_no_duchka_no_knife_fat_boundary | no |
+| `claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary` | Shakh/Kaf/AH | Cheese normally penetrates little, but the cheese side/fatty cases may need more than pastry klipah. | source_chain_cheese_penetration_netilah_boundary | no |
+| `claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary` | Shakh/Gra/Kaf/RAE/YD69/YD105 | Dry hot bowl contact is klipah; moisture can require netilah or sixty. | source_chain_dry_bowl_wet_bowl_boundary | no |
+| `claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary` | Tosafot/Rosh Chullin/Pesachim | Bowl-contact source chain supplies the hot dry contact klipah boundary. | source_chain_nat_bar_nat_hot_contact_boundary | no |
+| `claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary` | Kaf/PM/YD105 | Rema/Ashkenazi or fatty/YD105-style cases may be stricter; great loss can preserve the SA ruling. | source_chain_ashkenazi_yd105_stringency_boundary | no |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_8.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_8_sources.xlog`
 - `xlog/scenarios/smicha86/u04/yd_94/seif_8/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_94/seif_8/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_8.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The source facts are isolated in `_sources.xlog`. The main program contains the law and source-chain boundary rules. Scenario files encode expectations with XLOG constraints; there is no separate script oracle for legal correctness.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Moist cheese on meat pastry in an oven emits only a klipah-forbidden outcome. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Cold cheese in a non-meat bowl emits no klipah-only hot meat-bowl outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Hot cheese in a ben-yomo meat bowl emits only a klipah-forbidden outcome. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | The two klipah-only applications are not modeled as authority conflicts; any conflict row fails the scenario. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Validation model | Rows | Run evidence |
+| --- | --- | --- | ---: | --- |
+| positive | Moist cheese on meat pastry in the oven emits klipah-only. | XLOG constraints in scenario | 1 | `transcripts/positive.run.txt` |
+| negative | Cold cheese in a non-meat bowl emits no hot ben-yomo bowl outcome. | XLOG constraints in scenario | 0 | `transcripts/negative.run.txt` |
+| boundary | Hot cheese bowl plus five source-chain boundaries are represented. | XLOG constraints in scenario | 6 | `transcripts/boundary.run.txt` |
+| conflict | Second-pass boundaries introduce no conflict rows. | XLOG constraints in scenario | 0 | `transcripts/conflict.run.txt` |
+| provenance | Source refs, claims, and support facts are queryable from the source module. | XLOG constraints in scenario | 45 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_8/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_8/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_8/explain/*.json`
-- Regression evidence: 50 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_94/seif_8/regression/`
+- Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_94/seif_8/second-pass-outcomes.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_8/evidence-manifest.yaml`
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Direct and source-chain claims match the cited source.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
 - [ ] Authority, dispute, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.

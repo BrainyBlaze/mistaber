@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s95_seif_5
-generated_at: '2026-05-26T13:46:48Z'
+generated_at: '2026-06-01T15:45:30+00:00'
 claims:
   - id: claim_yd_95_5_kutach_not_placed_next_to_salt
     source_ref: ref_yd_95_5
@@ -8,7 +8,8 @@ claims:
     normalized_claim: "One may not place a vessel containing kutach next to a vessel containing salt."
     claim_role: kutach_salt_lchatchila_separation
     certainty: direct
-    notes: "Encoded as an initial placement prohibition for uncovered adjacent vessels containing kutach and salt."
+    notes: "Second pass preserved the direct initial-placement prohibition for uncovered kutach/salt vessels."
+    second_pass_outcome: refined
     rules:
       - rule_yd_95_5_kutach_not_placed_next_to_salt
   - id: claim_yd_95_5_kutach_may_be_placed_next_to_vinegar
@@ -18,7 +19,8 @@ claims:
     normalized_claim: "It is permitted to place a vessel containing kutach next to a vessel containing vinegar."
     claim_role: kutach_vinegar_placement_permission
     certainty: direct
-    notes: "Encoded as a placement permission for adjacent kutach and vinegar vessels."
+    notes: "Second pass preserved the vinegar permission and added source-chain rationale that vinegar does not preserve visible issur substance."
+    second_pass_outcome: preserved
     rules:
       - rule_yd_95_5_kutach_may_be_placed_next_to_vinegar
   - id: claim_yd_95_5_rema_uncovered_vessels_boundary
@@ -28,7 +30,8 @@ claims:
     normalized_claim: "The kutach-next-to-salt concern applies specifically when the vessels are uncovered."
     claim_role: uncovered_vessels_boundary
     certainty: direct
-    notes: "Encoded as a covered-vessel boundary that does not trigger the initial salt concern."
+    notes: "Second pass split/refined this boundary because Kaf HaChayim, Peri Megadim, and Ben Ish Hai preserve a Rambam-based stricter covered-and-close concern."
+    second_pass_outcome: split
     rules:
       - rule_yd_95_5_rema_covered_vessels_no_salt_concern
   - id: claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
@@ -38,7 +41,87 @@ claims:
     normalized_claim: "If one transgressed and placed the kutach and salt vessels together, the result is permitted because we do not suspect that kutach fell into the salt."
     claim_role: after_fact_no_fall_concern
     certainty: direct
-    notes: "Encoded as an after-fact permission and exception to the initial placement restriction."
+    notes: "Second pass refined after-fact permission with Kaf HaChayim's Rambam-based lchatchila-use boundary."
+    second_pass_outcome: refined
     rules:
       - rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
-open_questions: []
+  - id: claim_yd_95_5_source_chain_salt_vinegar_reason
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_22_1
+    sefaria_ref: "Taz 95:16; Shakh 95:22; Ba'er Hetev 95:19; Kaf HaChayim 95:60; Be'er HaGolah 95:8; Chullin 112a"
+    source_span: "Commentary rationale for salt versus vinegar"
+    normalized_claim: "Kutach falling onto salt remains visible and is not nullified, creating concern that the salt will be used with meat, while kutach falling into vinegar is not present as visible substance and is nullified."
+    claim_role: source_chain_salt_vinegar_reason
+    certainty: source_chain
+    notes: "Second-pass source-chain claim explains why salt and vinegar receive different rulings."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_salt_vinegar_reason
+  - id: claim_yd_95_5_source_chain_talmud_rambam_case_source
+    source_ref: linked_chullin_112a_3
+    sefaria_ref: "Chullin 112a:3; Mishneh Torah, Forbidden Foods 9:25; Semag Negative Commandments 141"
+    source_span: "Upstream case source for kutach, salt, and vinegar"
+    normalized_claim: "Chullin 112a records the kutach/salt/vinegar case, and Rambam codifies it as salt drawing from kutach while vinegar does not."
+    claim_role: source_chain_talmud_rambam_case_source
+    certainty: source_chain
+    notes: "Second-pass source-chain claim anchors the direct seif in Gemara and Rambam rather than treating it as standalone."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_talmud_rambam_case_source
+  - id: claim_yd_95_5_source_chain_rambam_covered_distance_boundary
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_61_1
+    sefaria_ref: "Kaf HaChayim 95:61; Peri Megadim MZ 95:16; Ben Ish Hai Beha'alotcha 18; Mishneh Torah, Forbidden Foods 9:25"
+    source_span: "Rambam-based covered-vessel and distance boundary"
+    normalized_claim: "Covered vessels alone are not always enough under the Rambam-based concern when kutach and salt are close or fixed together; covered and distanced vessels are permitted according to all views."
+    claim_role: source_chain_rambam_covered_distance_boundary
+    certainty: source_chain
+    notes: "Second-pass source-chain claim splits the first-pass Rema uncovered-vessels boundary."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_rambam_covered_distance_boundary
+  - id: claim_yd_95_5_source_chain_fixed_temporary_boundary
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_62_1
+    sefaria_ref: "Kaf HaChayim 95:62; Ben Ish Hai Beha'alotcha 18; Peri Megadim MZ 95:16"
+    source_span: "Fixed placement versus temporary immediate-removal boundary"
+    normalized_claim: "Fixed placement is stricter than temporary immediate removal, but the temporary case is disputed and remains a human-review boundary."
+    claim_role: source_chain_fixed_temporary_boundary
+    certainty: source_chain
+    notes: "Second-pass source-chain claim prevents overgeneralizing the salt concern to every momentary adjacency case."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_fixed_temporary_boundary
+  - id: claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_64_1
+    sefaria_ref: "Gra 95:25; Kaf HaChayim 95:63-65; Ben Ish Hai Beha'alotcha 18"
+    source_span: "After-fact permission and lchatchila use of salt after placement"
+    normalized_claim: "After-fact placement is permitted because we do not establish that kutach fell, but the Rambam-based source chain restricts using that salt with meat lchatchila after placement while permitting meat already salted after the fact."
+    claim_role: source_chain_after_fact_lchatchila_use_boundary
+    certainty: source_chain
+    notes: "Second-pass source-chain claim refines the Rema after-fact permission."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_after_fact_lchatchila_use_boundary
+  - id: claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline
+    source_ref: upstream_mishnah_chullin_8_1
+    sefaria_ref: "Exodus 23:19, Exodus 34:26, Deuteronomy 14:21; Mishnah Chullin 8:1; Chullin 112a; Mishneh Torah Forbidden Foods 9:1, 9:23, 9:25; Tur and Beit Yosef YD 95"
+    source_span: "Meat-milk and YD 95 taste-transfer baseline"
+    normalized_claim: "The Torah verses, Mishnah Chullin, Chullin, Rambam, Tur, and Beit Yosef establish the meat-milk and taste-transfer baseline around which the kutach-salt placement rule operates."
+    claim_role: source_chain_basar_bechalav_baseline
+    certainty: source_chain
+    notes: "Second-pass upstream claim connects YD 95:5 to the broader YD 95 source chain."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_5_source_chain_basar_bechalav_upstream_baseline
+second_pass:
+  source_chain_expanded: true
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_5/linked-source-selection.yaml
+  commentary_changed_encoding: true
+  scenario_count_expected:
+    positive: 1
+    negative: 1
+    boundary: 8
+    conflict: 6
+    provenance: 47
+open_questions:
+  - id: oq_yd_95_5_temporary_immediate_removal
+    question: "Whether temporary immediate placement may be permitted in practice is disputed by later authorities and should be reviewed by a human posek."
+    status: human_review_boundary

@@ -1,24 +1,64 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_1/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+----------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
-| c0                                                             | c2                                                                                               |
-+----------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
-| claim_yd_91_1_meat_cheese_contact_requires_washing             | Meat and cheese that touched each other are permitted, but the place of contact must be washed.  |
-| claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern | It is permitted to wrap meat and cheese in one towel, and possible future contact is not feared. |
-+----------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
++-------------------------------------------------------------------+------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                | c1                                                         | c2                                                                                                                                                                                                             |
++-------------------------------------------------------------------+------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_91_1_meat_cheese_contact_requires_washing                | ref_yd_91_1                                                | Cold meat and cheese that actually touched remain permitted, but the place of contact requires washing.                                                                                                        |
+| claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern    | ref_yd_91_1                                                | It is permitted to wrap meat and cheese in one towel when they do not touch; possible future contact is not feared.                                                                                            |
+| claim_yd_91_1_no_kelipah_for_cold_contact                         | linked_chullin_107b_15_16                                  | The cold-contact case requires washing but does not require kelipah.                                                                                                                                           |
+| claim_yd_91_1_both_dry_no_washing                                 | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1    | Where both meat and cheese are ordinary dry items, even washing is not required.                                                                                                                               |
+| claim_yd_91_1_salted_or_sharp_dry_requires_washing                | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1    | Dry contact still requires washing where the items are salted or sharp.                                                                                                                                        |
+| claim_yd_91_1_grease_pressure_requires_scrubbing                  | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1    | Simple rinsing suffices for ordinary cold contact, but fatty residue with knife pressure, melted fat, or soft items may require scrubbing or scraping.                                                         |
+| claim_yd_91_1_normally_washed_raw_food_lchatchila                 | linked_tur_yoreh_deah_91_1                                 | The lchatchila concern for contact that requires washing is relaxed for raw items normally washed before use.                                                                                                  |
+| claim_yd_91_1_bread_contact_boundary                              | linked_tur_yoreh_deah_91_1                                 | Bread that contacted meat should not be eaten with cheese, and bread that contacted cheese should not be eaten with meat.                                                                                      |
+| claim_yd_91_1_tur_yoreh_deah_91_1                                 | linked_tur_yoreh_deah_91_1                                 | Tur 91:1 records washing for meat-cheese contact, no concern for wrapping without contact, the Baal HaItur lchatchila distinction for normally washed foods, bread-contact limits, and hot/cold continuations. |
+| claim_yd_91_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1    | Shakh 91:1 states that washing is required only when one item is moist; if both are dry, even washing is unnecessary.                                                                                          |
+| claim_yd_91_1_chullin_107b_15_16                                  | linked_chullin_107b_15_16                                  | Chullin 107b permits wrapping meat and cheese in one cloth if they do not touch, and Abaye explains that actual cold contact requires washing but not kelipah.                                                 |
+| claim_yd_91_1_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1        | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1        | Ba'er Hetev 91:1 repeats the Bach/Shakh dry-contact boundary: one moist item requires washing, both dry do not.                                                                                                |
+| claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1    | Kaf HaChayim 91:1 collects the dry-contact no-washing boundary and adds that salted or sharp dry items still require washing.                                                                                  |
+| claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1    | Kaf HaChayim 91:2 adds fatty meat and cheese-crumb adhesion as washing/scrubbing concerns.                                                                                                                     |
+| claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1    | Kaf HaChayim 91:3 distinguishes ordinary rinsing from scrubbing where knife pressure and grease are present.                                                                                                   |
+| claim_yd_91_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1      | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1      | Be'er HaGolah 91:1 identifies Mishnah Chullin 107 and Rashba/Abaye as source markers.                                                                                                                          |
+| claim_yd_91_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1   | Pitchei Teshuva 91:1 adds sharp dry food, fatty/soft-contact, scrubbing, scraping, and impossible-to-wash boundaries.                                                                                          |
+| claim_yd_91_1_mishneh_torah_forbidden_foods_9_17                  | linked_mishneh_torah_forbidden_foods_9_17                  | Rambam Forbidden Foods 9:17 distinguishes hot/cooked cases from cold/cold contact, which requires washing and permits the item.                                                                                |
+| claim_yd_91_1_sefer_mitzvot_gadol_negative_commandments_141       | linked_sefer_mitzvot_gadol_negative_commandments_141       | Semag Negative Commandments 141 supplies the broader meat-with-milk prohibition background.                                                                                                                    |
+| claim_yd_91_1_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1       | Pri Megadim Siftei Da'at 91:1 discusses the dry-contact boundary and notes salted cases where washing remains required.                                                                                        |
+| claim_yd_91_1_kereti_on_shulchan_arukh_yoreh_deah_91_1            | linked_kereti_on_shulchan_arukh_yoreh_deah_91_1            | Kereti 91:1 repeats that washing is required only when one item is moist, while both dry require no washing.                                                                                                   |
+| claim_yd_91_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1 | Rabbi Akiva Eiger 91:1 repeats the one-moist boundary and notes salted items require washing later in the siman.                                                                                               |
++-------------------------------------------------------------------+------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------+----------------------------------------------------------------+
-| c0                                           | c1                                                             |
-+----------------------------------------------+----------------------------------------------------------------+
-| rule_yd_91_1_contact_wash_required           | claim_yd_91_1_meat_cheese_contact_requires_washing             |
-| rule_yd_91_1_contact_permitted_after_washing | claim_yd_91_1_meat_cheese_contact_requires_washing             |
-| rule_yd_91_1_same_towel_wrapping_permitted   | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern |
-| rule_yd_91_1_no_fear_possible_contact        | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern |
-+----------------------------------------------+----------------------------------------------------------------+
++---------------------------------------------------+-------------------------------------------------------------------+
+| c0                                                | c1                                                                |
++---------------------------------------------------+-------------------------------------------------------------------+
+| rule_yd_91_1_contact_wash_required                | claim_yd_91_1_meat_cheese_contact_requires_washing                |
+| rule_yd_91_1_contact_permitted_after_washing      | claim_yd_91_1_meat_cheese_contact_requires_washing                |
+| rule_yd_91_1_same_towel_wrapping_permitted        | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern    |
+| rule_yd_91_1_no_fear_possible_contact             | claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern    |
+| rule_yd_91_1_no_kelipah_for_cold_contact          | claim_yd_91_1_no_kelipah_for_cold_contact                         |
+| rule_yd_91_1_both_dry_no_washing                  | claim_yd_91_1_both_dry_no_washing                                 |
+| rule_yd_91_1_salted_or_sharp_dry_requires_washing | claim_yd_91_1_salted_or_sharp_dry_requires_washing                |
+| rule_yd_91_1_grease_pressure_requires_scrubbing   | claim_yd_91_1_grease_pressure_requires_scrubbing                  |
+| rule_yd_91_1_normally_washed_raw_food_lchatchila  | claim_yd_91_1_normally_washed_raw_food_lchatchila                 |
+| rule_yd_91_1_bread_contact_boundary               | claim_yd_91_1_bread_contact_boundary                              |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_tur_yoreh_deah_91_1                                 |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1    |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_chullin_107b_15_16                                  |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1        |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1    |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1    |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1    |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1      |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1   |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_mishneh_torah_forbidden_foods_9_17                  |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_sefer_mitzvot_gadol_negative_commandments_141       |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1       |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_kereti_on_shulchan_arukh_yoreh_deah_91_1            |
+| rule_yd_91_1_source_chain_provenance              | claim_yd_91_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1 |
++---------------------------------------------------+-------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2145,"strata":[{"stratum":0,"rules":34,"recursive":false,"iterations":1,"duration_ms":1933,"ops":[{"op":"project","calls":6,"duration_ms":1},{"op":"join","calls":12,"duration_ms":1},{"op":"scan","calls":46,"duration_ms":13},{"op":"union","calls":34,"duration_ms":1912},{"op":"filter","calls":18,"duration_ms":3}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":212,"ops":[{"op":"diff","calls":4,"duration_ms":204},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":2},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 22 interned (1348 bytes)
+{"total_ms":1550,"strata":[{"stratum":0,"rules":96,"recursive":false,"iterations":1,"duration_ms":1496,"ops":[{"op":"scan","calls":96,"duration_ms":8},{"op":"union","calls":96,"duration_ms":1486},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":54,"ops":[{"op":"diff","calls":4,"duration_ms":52},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":46}
+Symbols: 70 interned (6735 bytes)

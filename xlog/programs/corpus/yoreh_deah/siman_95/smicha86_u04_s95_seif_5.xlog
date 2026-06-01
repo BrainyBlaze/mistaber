@@ -26,27 +26,23 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_95_5, "Shulchan Arukh, Yoreh De'ah 95:5").
-
-source_claim(claim_yd_95_5_kutach_not_placed_next_to_salt, ref_yd_95_5, "One may not place a vessel containing kutach next to a vessel containing salt.").
-source_claim(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar, ref_yd_95_5, "It is permitted to place a vessel containing kutach next to a vessel containing vinegar.").
-source_claim(claim_yd_95_5_rema_uncovered_vessels_boundary, ref_yd_95_5, "The kutach-next-to-salt concern applies specifically when the vessels are uncovered.").
-source_claim(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, ref_yd_95_5, "If one transgressed and placed the kutach and salt vessels together, the result is permitted because we do not suspect that kutach fell into the salt.").
-
-supports_claim(rule_yd_95_5_kutach_not_placed_next_to_salt, claim_yd_95_5_kutach_not_placed_next_to_salt).
-supports_claim(rule_yd_95_5_kutach_may_be_placed_next_to_vinegar, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
-supports_claim(rule_yd_95_5_rema_covered_vessels_no_salt_concern, claim_yd_95_5_rema_uncovered_vessels_boundary).
-supports_claim(rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_95_5_kutach_not_placed_next_to_salt).
 holds_in(mechaber, mechaber, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
 holds_in(rema, rema, claim_yd_95_5_rema_uncovered_vessels_boundary).
 holds_in(rema, rema, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_salt_vinegar_reason).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_talmud_rambam_case_source).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_rambam_covered_distance_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_fixed_temporary_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline).
 
 condition(claim_yd_95_5_kutach_not_placed_next_to_salt, adjacent_vessels).
 condition(claim_yd_95_5_kutach_not_placed_next_to_salt, contains_kutach).
@@ -61,8 +57,31 @@ condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, adjace
 condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, contains_kutach).
 condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, contains_salt).
 condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, after_fact_context).
+condition(claim_yd_95_5_source_chain_salt_vinegar_reason, source_chain_review).
+condition(claim_yd_95_5_source_chain_salt_vinegar_reason, source_chain_salt_kutach_visible_not_batel).
+condition(claim_yd_95_5_source_chain_salt_vinegar_reason, source_chain_vinegar_kutach_batel).
+condition(claim_yd_95_5_source_chain_talmud_rambam_case_source, source_chain_review).
+condition(claim_yd_95_5_source_chain_talmud_rambam_case_source, source_chain_chullin_112a_case).
+condition(claim_yd_95_5_source_chain_talmud_rambam_case_source, source_chain_rambam_9_25_case).
+condition(claim_yd_95_5_source_chain_rambam_covered_distance_boundary, source_chain_review).
+condition(claim_yd_95_5_source_chain_rambam_covered_distance_boundary, source_chain_rambam_absorption_concern).
+condition(claim_yd_95_5_source_chain_rambam_covered_distance_boundary, covered_vessels).
+condition(claim_yd_95_5_source_chain_rambam_covered_distance_boundary, distanced_vessels).
+condition(claim_yd_95_5_source_chain_fixed_temporary_boundary, source_chain_review).
+condition(claim_yd_95_5_source_chain_fixed_temporary_boundary, fixed_storage_context).
+condition(claim_yd_95_5_source_chain_fixed_temporary_boundary, temporary_immediate_removal_context).
+condition(claim_yd_95_5_source_chain_fixed_temporary_boundary, source_chain_temporary_placement_dispute).
+condition(claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, source_chain_review).
+condition(claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, after_fact_context).
+condition(claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, lchatchila_use_salt_for_meat_after_placement).
+condition(claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, salted_meat_already_done_bedieved).
+condition(claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline, source_chain_review).
+condition(claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline, source_chain_basar_bechalav_baseline).
+condition(claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline, source_chain_yd95_context).
 
 exception_to(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_kutach_not_placed_next_to_salt).
+conflict(claim_yd_95_5_rema_uncovered_vessels_boundary, claim_yd_95_5_source_chain_rambam_covered_distance_boundary, rema_uncovered_boundary_refined_by_rambam_and_later_commentary).
+conflict(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, after_fact_permission_refined_for_lchatchila_salt_use).
 
 normative_outcome(mechaber, Case, may_not_place_kutach_next_to_salt_lchatchila, claim_yd_95_5_kutach_not_placed_next_to_salt) :-
   legal_category(Case, adjacent_vessels),
@@ -89,3 +108,45 @@ normative_outcome(rema, Case, permitted_after_fact_kutach_salt_placement_no_fall
   legal_category(Case, contains_kutach),
   legal_category(Case, contains_salt),
   legal_category(Case, after_fact_context).
+
+normative_outcome(source_chain, Case, salt_vinegar_reason_confirmed, claim_yd_95_5_source_chain_salt_vinegar_reason) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_salt_kutach_visible_not_batel),
+  legal_category(Case, source_chain_vinegar_kutach_batel).
+
+normative_outcome(source_chain, Case, talmud_rambam_case_source_confirmed, claim_yd_95_5_source_chain_talmud_rambam_case_source) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_chullin_112a_case),
+  legal_category(Case, source_chain_rambam_9_25_case).
+
+normative_outcome(source_chain, Case, do_not_rely_on_covered_only_when_kutach_salt_adjacent_fixed, claim_yd_95_5_source_chain_rambam_covered_distance_boundary) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_salt),
+  legal_category(Case, covered_vessels),
+  legal_category(Case, fixed_storage_context),
+  legal_category(Case, source_chain_rambam_absorption_concern).
+
+normative_outcome(source_chain, Case, covered_and_distant_kutach_salt_permitted_all_views, claim_yd_95_5_source_chain_rambam_covered_distance_boundary) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_salt),
+  legal_category(Case, covered_vessels),
+  legal_category(Case, distanced_vessels),
+  legal_category(Case, lchatchila_context).
+
+normative_outcome(source_chain, Case, temporary_placement_dispute_boundary_confirmed, claim_yd_95_5_source_chain_fixed_temporary_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, temporary_immediate_removal_context),
+  legal_category(Case, source_chain_temporary_placement_dispute).
+
+normative_outcome(source_chain, Case, after_fact_lchatchila_use_boundary_confirmed, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, after_fact_context),
+  legal_category(Case, lchatchila_use_salt_for_meat_after_placement),
+  legal_category(Case, salted_meat_already_done_bedieved).
+
+normative_outcome(source_chain, Case, basar_bechalav_upstream_baseline_confirmed, claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_basar_bechalav_baseline),
+  legal_category(Case, source_chain_yd95_context).

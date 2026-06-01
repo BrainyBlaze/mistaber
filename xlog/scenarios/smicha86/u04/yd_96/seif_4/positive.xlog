@@ -4,6 +4,8 @@ item(case_gentile_lemon_juice).
 food(case_gentile_lemon_juice).
 legal_category(case_gentile_lemon_juice, lemon_juice).
 legal_category(case_gentile_lemon_juice, brought_by_gentiles).
+legal_category(case_gentile_lemon_juice, many_brought_together).
+legal_category(case_gentile_lemon_juice, accepted_lenient_custom).
 
 item(case_gentile_salted_fish_pieces_in_barrel).
 food(case_gentile_salted_fish_pieces_in_barrel).
@@ -16,6 +18,7 @@ food(case_large_batch_gentile_knife_taste_nullified).
 legal_category(case_large_batch_gentile_knife_taste_nullified, large_batch).
 legal_category(case_large_batch_gentile_knife_taste_nullified, early_items_cut_with_gentile_knife).
 legal_category(case_large_batch_gentile_knife_taste_nullified, later_items_cut_after_knife_taste_nullified).
+legal_category(case_large_batch_gentile_knife_taste_nullified, hnn_reabsorption_objection).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -25,6 +28,8 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_gentile_lemon_juice, permitted_gentile_lemon_juice, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted).
 expected_normative(mechaber, case_gentile_salted_fish_pieces_in_barrel, permitted_gentile_salted_fish_pieces_in_barrel, claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted).
 expected_normative(rema, case_large_batch_gentile_knife_taste_nullified, permitted_by_large_batch_knife_taste_nullification, claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all).
+expected_normative(source_chain, case_gentile_lemon_juice, source_chain_lemon_batch_leniency_confirmed, claim_yd_96_4_source_chain_lemon_batch_less_sharp_custom_leniency).
+expected_normative(source_chain, case_large_batch_gentile_knife_taste_nullified, hnn_reabsorption_objection_answered, claim_yd_96_4_source_chain_hnn_two_actions_objection_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

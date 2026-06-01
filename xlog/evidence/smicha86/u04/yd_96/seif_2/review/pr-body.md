@@ -3,64 +3,62 @@
 - Branch: `encode/smicha86/u04/yd-96/seif-2`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_96/seif_2/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 96:2`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 96:2` after commentary and upstream source-chain expansion.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 96` | `xlog/evidence/smicha86/u04/yd_96/seif_2/sources/siman-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888; fetched through Sefaria MCP | all `claim_yd_96_2_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 96:2` | `xlog/evidence/smicha86/u04/yd_96/seif_2/sources/seif-text.json` | Hebrew source fetched through Sefaria MCP | same |
-| `Shulchan Arukh, Yoreh De'ah 96:2` | `xlog/evidence/smicha86/u04/yd_96/seif_2/sources/seif-translations.json` | English translations fetched through Sefaria MCP | claim comprehension aid |
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires final machine validation after approval.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule` | `YD 96:2` | Garlic, onions, leeks, and horseradish cut with the relevant knife follow the radish knife-cut rule. | named_sharp_foods_follow_radish_rule | no |
-| `claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule` | `YD 96:2` | Similar sharp foods cut with the relevant knife follow the radish knife-cut rule. | similar_sharp_foods_follow_radish_rule | no |
-| `claim_yd_96_2_sour_fruits_follow_radish_cut_rule` | `YD 96:2` | Sour fruits cut with the relevant knife follow the radish knife-cut rule. | sour_fruits_follow_radish_rule | no |
-| `claim_yd_96_2_salted_fish_follow_radish_cut_rule` | `YD 96:2` | Salted fish cut with the relevant knife follow the radish knife-cut rule. | salted_fish_follow_radish_rule | no |
-| `claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils` | `YD 96:2` | Rema permits gentile sharp preserves such as ginger when prepared with designated utensils. | rema_gentile_sharp_preserve_special_utensil_permission | no |
-| `claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife` | `YD 96:2` | Rema permits gentile sharp preserves when the item is plucked or detached rather than cut by a problematic knife. | rema_gentile_sharp_preserve_plucked_permission | no |
+## Second-Pass Source Chain
+- Direct linked commentary fetched through Sefaria MCP: Taz 96:9, Shakh 96:16-17, Baer Hetev 96:10-11, Yad Ephraim 96:1, Kaf HaChayim YD 96:39-48, Gra 96:10-11, Be'er HaGolah 96:5, Pitchei Teshuva 96:3-4, Peri Megadim MZ/SD, Peleti 96:4, Kaf HaChayim OC 447 links, and Arukh HaShulchan YD 114:19.
+- Upstream sources fetched through Sefaria MCP: Avodah Zarah 39a:12, Chullin 111b:18, Tur YD 96, Beit Yosef YD 96, Rambam Forbidden Foods 9:1, 9:23, 9:24, Shulchan Arukh YD 103:6, Semag, Issur VeHeter HaArokh 35, Torah meat-milk verses, and Mishnah Chullin 8:1.
+- Linked-source triage and skipped-source reasons: `xlog/evidence/smicha86/u04/yd_96/seif_2/linked-source-selection.yaml`
+- First-pass claim/rule outcomes: `xlog/evidence/smicha86/u04/yd_96/seif_2/second-pass-outcomes.yaml`
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.xlog`
-- `xlog/scenarios/smicha86/u04/yd_96/seif_2/*.xlog`
-- `xlog/evidence/smicha86/u04/yd_96/seif_2/**`
-- `xlog/goal-ledger.yaml`
+## What Changed In The Second Pass
+- Preserved the base rule that garlic, onions, leeks, horseradish, similar sharp foods, sour fruits, and salted fish can follow the radish knife-cut rule.
+- Refined onions by maturity and loss boundaries for small unripe onions cut with a non-ben-yomo knife.
+- Refined sour foods by intensity: very sour borscht-like foods, sour apples, loss cases, softened mixtures, and local assessment are now explicit boundary material.
+- Split salted fish into heavily salted post-salting cuts, slight salt, pre-salting cuts, rinsing/scraping, and nat-bar-nat boundaries.
+- Refined Rema's gentile ginger preserve permission: special utensils and plucking remain permissions, but known gentile-knife cutting is a distinct stringency boundary.
+- Added dry-sharp and hot/cold knife boundaries from Peri Megadim, Peleti, and Kaf HaChayim.
+- Added upstream radish/chiltit baselines from Chullin, Avodah Zarah, Rambam, Tur/Beit Yosef, and related source-chain texts.
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+## Evidence Files
+| Evidence | Path |
+| --- | --- |
+| Manifest | `xlog/evidence/smicha86/u04/yd_96/seif_2/evidence-manifest.yaml` |
+| Source fetch log | `xlog/evidence/smicha86/u04/yd_96/seif_2/source-fetch-log.yaml` |
+| Linked-source selection | `xlog/evidence/smicha86/u04/yd_96/seif_2/linked-source-selection.yaml` |
+| Source claims | `xlog/evidence/smicha86/u04/yd_96/seif_2/source-claims.yaml` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u04/yd_96/seif_2/second-pass-outcomes.yaml` |
+| Grounding ledger | `xlog/evidence/smicha86/u04/yd_96/seif_2/grounding-ledger.yaml` |
+| Validation report | `xlog/evidence/smicha86/u04/yd_96/seif_2/validation-report.md` |
+| QA run | `xlog/evidence/smicha86/u04/yd_96/seif_2/qa-run.yaml` |
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Garlic cut with a meat knife follows the radish knife-cut rule. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Gentile ginger preserve with special utensils is permitted. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Sour fruit, salted fish, and plucked gentile ginger preserve edge cases. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Rema special-utensil permission is an exception to the similar-sharp-food concern. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Validation model |
+| --- | --- | --- |
+| positive | Garlic cut with the relevant meat knife follows the radish knife-cut rule. | XLOG constraints |
+| negative | Gentile ginger preserve with special utensils is permitted. | XLOG constraints |
+| boundary | Source-chain boundary cases for sour intensity, salted-fish degree/timing, known gentile knives, cold meat knives, and upstream baselines. | XLOG constraints |
+| conflict | Rema permissions, sour-fruit intensity, and known-gentile-knife refinements are visible as conflicts or review tensions. | XLOG constraints |
+| provenance | First-pass and second-pass source claims and rule-support facts are queryable. | XLOG constraints |
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u04/yd_96/seif_2/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_96/seif_2/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_96/seif_2/explain/*.json`
-- Regression evidence: 60 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_96/seif_2/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u04/yd_96/seif_2/evidence-manifest.yaml`
+- `xlog run` and `xlog explain --format json` were run for all five checked-in scenarios with `--module-path xlog/programs --memory-mb 128`.
+- Machine status: `pass`
+- Scenario output rows: positive 1, negative 1, boundary 14, conflict 10, provenance 26.
+- Human semantic verdict remains pending.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Selected linked and upstream sources are sufficient.
+- [ ] First-pass claims marked `preserved`, `refined`, `split`, `rejected`, or `escalated` are classified correctly.
+- [ ] New source-chain claims match the fetched commentary/upstream sources.
+- [ ] XLOG rules encode the claims without unsupported assumptions.
+- [ ] Authority worlds, exceptions, conflicts, and boundary cases are faithful.
 - [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
 
 ## Required Verdict
 Paste one verdict block in a PR comment:

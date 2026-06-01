@@ -26,20 +26,21 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_6, "Shulchan Arukh, Yoreh De'ah 91:6").
-
-source_claim(claim_yd_91_6_nonfat_contact_peeling_suffices, ref_yd_91_6, "The rule that contact forbids only to the extent of peeling applies where neither piece is fatty.").
-source_claim(claim_yd_91_6_fatty_piece_forbids_both_entirely, ref_yd_91_6, "If one of the contacted pieces is fatty, that piece is entirely forbidden and the neighboring piece is entirely forbidden because fat spreads through the thickness.").
-
-supports_claim(rule_yd_91_6_nonfat_contact_kelipah_sufficient, claim_yd_91_6_nonfat_contact_peeling_suffices).
-supports_claim(rule_yd_91_6_fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely).
-supports_claim(rule_yd_91_6_neighbor_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely).
-
 authority(mechaber).
+authority(rema).
+authority(source_chain).
 world(mechaber).
+world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_6_nonfat_contact_peeling_suffices).
 holds_in(mechaber, mechaber, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+holds_in(source_chain, source_chain, claim_yd_91_6_fat_spread_commentary).
+holds_in(source_chain, source_chain, claim_yd_91_6_salted_like_roasted_origin).
+holds_in(source_chain, source_chain, claim_yd_91_6_talmud_fat_diffusion_origin).
+holds_in(source_chain, source_chain, claim_yd_91_6_lower_upper_salting_boundary).
+holds_in(rema, rema, claim_yd_91_6_current_practice_sixty_caveat).
+holds_in(source_chain, source_chain, claim_yd_91_6_rabbinic_no_fat_leniency).
 
 condition(claim_yd_91_6_nonfat_contact_peeling_suffices, contact_pieces).
 condition(claim_yd_91_6_nonfat_contact_peeling_suffices, neither_piece_fatty).
@@ -48,8 +49,20 @@ condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, contact_pieces).
 condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, at_least_one_piece_fatty).
 condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, fat_diffuses).
 condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, neighboring_piece).
+condition(claim_yd_91_6_fat_spread_commentary, at_least_one_piece_fatty).
+condition(claim_yd_91_6_salted_like_roasted_origin, salted_contact).
+condition(claim_yd_91_6_talmud_fat_diffusion_origin, fatty_item).
+condition(claim_yd_91_6_lower_upper_salting_boundary, salted_forbidden_item_below).
+condition(claim_yd_91_6_lower_upper_salting_boundary, salted_forbidden_item_above).
+condition(claim_yd_91_6_current_practice_sixty_caveat, current_practice).
+condition(claim_yd_91_6_current_practice_sixty_caveat, salted_contact).
+condition(claim_yd_91_6_rabbinic_no_fat_leniency, rabbinic_issur).
+condition(claim_yd_91_6_rabbinic_no_fat_leniency, no_fat_substance).
 
 exception_to(claim_yd_91_6_fatty_piece_forbids_both_entirely, claim_yd_91_6_nonfat_contact_peeling_suffices).
+exception_to(claim_yd_91_6_current_practice_sixty_caveat, claim_yd_91_6_nonfat_contact_peeling_suffices).
+conflict(claim_yd_91_6_nonfat_contact_peeling_suffices, claim_yd_91_6_fatty_piece_forbids_both_entirely, fat_diffusion_displaces_kelipah).
+conflict(claim_yd_91_6_nonfat_contact_peeling_suffices, claim_yd_91_6_current_practice_sixty_caveat, current_practice_sixty_displaces_kelipah).
 
 normative_outcome(mechaber, Case, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices) :-
   legal_category(Case, contact_pieces),
@@ -62,3 +75,28 @@ normative_outcome(mechaber, Case, fatty_piece_entirely_forbidden, claim_yd_91_6_
 normative_outcome(mechaber, Case, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely) :-
   legal_category(Case, contact_pieces),
   legal_category(Case, at_least_one_piece_fatty).
+
+normative_outcome(source_chain, Case, commentary_fat_spreads_between_pieces, claim_yd_91_6_fat_spread_commentary) :-
+  legal_category(Case, contact_pieces),
+  legal_category(Case, at_least_one_piece_fatty).
+
+normative_outcome(source_chain, Case, salted_like_roasted_origin, claim_yd_91_6_salted_like_roasted_origin) :-
+  legal_category(Case, salted_contact).
+
+normative_outcome(source_chain, Case, talmud_fat_diffusion_origin, claim_yd_91_6_talmud_fat_diffusion_origin) :-
+  legal_category(Case, fatty_item).
+
+normative_outcome(source_chain, Case, lower_salty_fatty_requires_sixty, claim_yd_91_6_lower_upper_salting_boundary) :-
+  legal_category(Case, salted_forbidden_item_below),
+  legal_category(Case, fatty_item).
+
+normative_outcome(source_chain, Case, upper_salty_kelipah_boundary, claim_yd_91_6_lower_upper_salting_boundary) :-
+  legal_category(Case, salted_forbidden_item_above).
+
+normative_outcome(rema, Case, current_practice_all_salting_measured_sixty, claim_yd_91_6_current_practice_sixty_caveat) :-
+  legal_category(Case, salted_contact),
+  legal_category(Case, current_practice).
+
+normative_outcome(source_chain, Case, rabbinic_no_fat_leniency, claim_yd_91_6_rabbinic_no_fat_leniency) :-
+  legal_category(Case, rabbinic_issur),
+  legal_category(Case, no_fat_substance).
