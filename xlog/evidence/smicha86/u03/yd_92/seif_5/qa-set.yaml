@@ -1,56 +1,86 @@
 slice_id: smicha86_u03_s92_seif_5
-generated_at: '2026-05-26T04:22:32Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T08:07:33Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_5/positive.xlog
-    purpose: "Milk falling on the outside of a meat pot opposite the food is treated as spreading inward and needs sixty against the drop."
-    source_claims:
-      - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
-    expected_outputs:
-      - "normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, milk_drop_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)"
-      - "normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, treated_as_drop_fell_into_food, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)"
-      - "normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, requires_sixty_against_milk_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_5/negative.xlog
-    purpose: "An old-pot empty-wall hot-pour case forbids the wall spot and food poured through it, not a simple opposite-food sixty outcome."
-    source_claims:
-      - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
-    expected_outputs:
-      - "normative_outcome(mechaber, case_old_pot_empty_wall_hot_pour, pot_wall_spot_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)"
-      - "normative_outcome(mechaber, case_old_pot_empty_wall_hot_pour, food_forbidden_if_poured_through_forbidden_wall, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_5/boundary.xlog
-    purpose: "Old-pot cooling remedy and Rema new-pot exception are encoded as distinct boundary outcomes."
-    source_claims:
-      - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
-      - claim_yd_92_5_empty_wall_old_pot_cooling_remedy
-      - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
-    expected_outputs:
-      - "normative_outcome(mechaber, case_old_pot_empty_wall_cools, pot_wall_spot_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)"
-      - "normative_outcome(mechaber, case_old_pot_empty_wall_cools, leave_pot_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy)"
-      - "normative_outcome(mechaber, case_old_pot_empty_wall_cools, do_not_touch_until_cool, claim_yd_92_5_empty_wall_old_pot_cooling_remedy)"
-      - "normative_outcome(rema, case_new_pot_empty_wall_sixty, new_pot_only_requires_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_5/conflict.xlog
-    purpose: "No unsupported authority conflict is emitted for this boundary and exception seif."
-    source_claims:
-      - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
-      - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
-      - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
-    expected_outputs:
-      - "no conflict rows"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_5/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
-      - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
-      - claim_yd_92_5_empty_wall_old_pot_cooling_remedy
-      - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_92_5, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_5/positive.xlog
+  purpose: Milk falling on the outside of a meat pot opposite the food is treated
+    as spreading inward and needs sixty against the drop.
+  source_claims:
+  - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
+  expected_outputs:
+  - normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, milk_drop_spreads_inward,
+    claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)
+  - normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, treated_as_drop_fell_into_food,
+    claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)
+  - normative_outcome(mechaber, case_drop_outside_opposite_food_sixty, requires_sixty_against_milk_drop,
+    claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop)
+- id: negative
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_5/negative.xlog
+  purpose: An old-pot empty-wall hot-pour case forbids the wall spot and food poured
+    through it, not a simple opposite-food sixty outcome.
+  source_claims:
+  - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
+  expected_outputs:
+  - normative_outcome(mechaber, case_old_pot_empty_wall_hot_pour, pot_wall_spot_forbidden,
+    claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)
+  - normative_outcome(mechaber, case_old_pot_empty_wall_hot_pour, food_forbidden_if_poured_through_forbidden_wall,
+    claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)
+- id: boundary
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_5/boundary.xlog
+  purpose: Old-pot cooling remedy, Rema new-pot exception, and commentary source-chain
+    boundaries are encoded as distinct outcomes.
+  source_claims:
+  - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
+  - claim_yd_92_5_empty_wall_old_pot_cooling_remedy
+  - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
+  - claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain
+  - claim_yd_92_5_taz_food_vs_pot_boundary_chain
+  - claim_yd_92_5_commentaries_empty_wall_old_pot_boundary
+  - claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary
+  expected_outputs:
+  - normative_outcome(mechaber, case_old_pot_empty_wall_cools, pot_wall_spot_forbidden,
+    claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured)
+  - normative_outcome(mechaber, case_old_pot_empty_wall_cools, leave_pot_until_cool_remedy,
+    claim_yd_92_5_empty_wall_old_pot_cooling_remedy)
+  - normative_outcome(mechaber, case_old_pot_empty_wall_cools, do_not_touch_until_cool,
+    claim_yd_92_5_empty_wall_old_pot_cooling_remedy)
+  - normative_outcome(rema, case_new_pot_empty_wall_sixty, new_pot_only_requires_sixty_against_drop,
+    claim_yd_92_5_rema_new_pot_only_sixty_against_drop)
+  - normative_outcome(source_chain, case_source_chain_outer_drop, outer_drop_spread_uncertainty_chain_confirmed,
+    claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain)
+  - normative_outcome(source_chain, case_source_chain_food_vs_pot, food_permission_not_unbounded_pot_permission,
+    claim_yd_92_5_taz_food_vs_pot_boundary_chain)
+  - normative_outcome(source_chain, case_source_chain_empty_wall, old_pot_empty_wall_boundary_confirmed_by_commentaries,
+    claim_yd_92_5_commentaries_empty_wall_old_pot_boundary)
+  - normative_outcome(source_chain, case_source_chain_new_pot, new_pot_cross_reference_exception_confirmed,
+    claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary)
+- id: conflict
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_5/conflict.xlog
+  purpose: No unsupported authority conflict is emitted for this boundary and exception
+    seif.
+  source_claims:
+  - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
+  - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
+  - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
+  expected_outputs:
+  - no conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_5/provenance.xlog
+  purpose: Source refs, source claims, and rule-support facts are queryable from the
+    source module.
+  source_claims:
+  - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
+  - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
+  - claim_yd_92_5_empty_wall_old_pot_cooling_remedy
+  - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
+  - claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain
+  - claim_yd_92_5_taz_food_vs_pot_boundary_chain
+  - claim_yd_92_5_commentaries_empty_wall_old_pot_boundary
+  - claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary
+  expected_outputs:
+  - source_ref(<ref>, <display>)
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

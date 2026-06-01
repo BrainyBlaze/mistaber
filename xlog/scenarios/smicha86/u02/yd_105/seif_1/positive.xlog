@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.
 
 item(case_cold_soaked_24h).
 item(case_short_cold_soak).
+item(case_sixty_kavush).
 legal_category(case_cold_soaked_24h, forbidden_food).
 legal_category(case_cold_soaked_24h, permitted_food).
 legal_category(case_cold_soaked_24h, cold_liquid).
@@ -10,6 +11,8 @@ legal_category(case_short_cold_soak, forbidden_food).
 legal_category(case_short_cold_soak, permitted_food).
 legal_category(case_short_cold_soak, cold_liquid).
 legal_category(case_short_cold_soak, less_than_24h).
+legal_category(case_sixty_kavush, kavush_like_cooked).
+legal_category(case_sixty_kavush, has_sixty_against_prohibition).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -20,6 +23,7 @@ expected_normative(mechaber, case_cold_soaked_24h, treated_as_cooked, claim_yd_1
 expected_normative(mechaber, case_cold_soaked_24h, prohibited_entirely, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
 expected_normative(mechaber, case_short_cold_soak, rinsing_sufficient, claim_yd_105_1_less_than_24h_rinsing_sufficient).
 expected_normative(mechaber, case_short_cold_soak, permitted_after_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+expected_normative(kaf_hachayim, case_sixty_kavush, nullified_by_sixty, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -5,11 +5,32 @@ legal_category(case_dry_food_in_dirty_forbidden_vessel, dry_food).
 legal_category(case_dry_food_in_dirty_forbidden_vessel, in_forbidden_vessel).
 legal_category(case_dry_food_in_dirty_forbidden_vessel, attached_issur).
 
-private pred actual_normative(symbol, symbol, symbol, symbol).
+item(case_liquid_in_forbidden_vessel).
+legal_category(case_liquid_in_forbidden_vessel, in_forbidden_vessel).
+legal_category(case_liquid_in_forbidden_vessel, moist_or_liquid).
+
 private pred unexpected_permission(symbol, symbol, symbol).
+expected_normative(rema, case_dry_food_in_dirty_forbidden_vessel, attached_issur_boundary_blocks_clean_vessel_permission, claim_yd_105_13_attached_issur_boundary).
+expected_normative(source_chain, case_liquid_in_forbidden_vessel, moist_liquid_boundary_review_required, claim_yd_105_13_moist_liquid_boundary_review).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 unexpected_permission(Item, Outcome, Claim) :-
   actual_normative(rema, Item, Outcome, Claim),
@@ -18,6 +39,10 @@ unexpected_permission(Item, Outcome, Claim) :-
 unexpected_permission(Item, Outcome, Claim) :-
   actual_normative(rema, Item, Outcome, Claim),
   Outcome = dry_food_does_not_absorb_from_vessel.
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = lchatchila_permitted.
 
 :- unexpected_permission(Item, Outcome, Claim).
 
