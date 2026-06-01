@@ -26,54 +26,59 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_1, "Shulchan Arukh, Yoreh De'ah 92:1").
-
-source_claim(claim_yd_92_1_meat_taste_forbids_milk, ref_yd_92_1, "If an olive-sized piece of meat falls into boiling milk and a gentile taster says it has meat taste, the milk is forbidden.").
-source_claim(claim_yd_92_1_no_taste_before_release_permits_milk, ref_yd_92_1, "If the piece was removed before releasing absorbed milk and the gentile taster says there is no meat taste, the milk is permitted even with less than sixty.").
-source_claim(claim_yd_92_1_fallen_piece_forbidden, ref_yd_92_1, "The fallen meat piece is forbidden.").
-source_claim(claim_yd_92_1_late_release_needs_sixty, ref_yd_92_1, "If the piece was not removed before it could release the milk it absorbed, the milk is forbidden unless there is sixty, even when the gentile taster detects no taste.").
-source_claim(claim_yd_92_1_rema_requires_sixty_not_tasting, ref_yd_92_1, "Rema rules that the practice is not to rely on a gentile's tasting and to require sixty in every case.").
-
-supports_claim(rule_yd_92_1_meat_taste_forbids_milk, claim_yd_92_1_meat_taste_forbids_milk).
-supports_claim(rule_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_no_taste_before_release_permits_milk).
-supports_claim(rule_yd_92_1_fallen_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
-supports_claim(rule_yd_92_1_late_release_without_sixty_forbidden, claim_yd_92_1_late_release_needs_sixty).
-supports_claim(rule_yd_92_1_late_release_with_sixty_permitted, claim_yd_92_1_late_release_needs_sixty).
-supports_claim(rule_yd_92_1_rema_sixty_required, claim_yd_92_1_rema_requires_sixty_not_tasting).
-supports_claim(rule_yd_92_1_rema_no_sixty_forbidden, claim_yd_92_1_rema_requires_sixty_not_tasting).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_1_meat_taste_forbids_milk).
 holds_in(mechaber, mechaber, claim_yd_92_1_no_taste_before_release_permits_milk).
 holds_in(mechaber, mechaber, claim_yd_92_1_fallen_piece_forbidden).
 holds_in(mechaber, mechaber, claim_yd_92_1_late_release_needs_sixty).
 holds_in(rema, rema, claim_yd_92_1_rema_requires_sixty_not_tasting).
+holds_in(source_chain, source_chain, claim_yd_92_1_rambam_tur_chullin_core_case).
+holds_in(source_chain, source_chain, claim_yd_92_1_taste_kafila_sixty_ladder).
+holds_in(source_chain, source_chain, claim_yd_92_1_current_practice_sixty_all_cases).
+holds_in(source_chain, source_chain, claim_yd_92_1_late_release_whole_piece_measure).
+holds_in(source_chain, source_chain, claim_yd_92_1_olive_size_not_exclusive).
+holds_in(source_chain, source_chain, claim_yd_92_1_weak_taste_piece_forbidden).
+holds_in(source_chain, source_chain, claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute).
+holds_in(source_chain, source_chain, claim_yd_92_1_vessel_absorption_boundary).
 
 condition(claim_yd_92_1_meat_taste_forbids_milk, olive_size_meat_piece).
 condition(claim_yd_92_1_meat_taste_forbids_milk, boiling_milk_pot).
 condition(claim_yd_92_1_meat_taste_forbids_milk, gentile_tastes_meat).
-condition(claim_yd_92_1_no_taste_before_release_permits_milk, olive_size_meat_piece).
-condition(claim_yd_92_1_no_taste_before_release_permits_milk, boiling_milk_pot).
-condition(claim_yd_92_1_no_taste_before_release_permits_milk, gentile_no_meat_taste).
 condition(claim_yd_92_1_no_taste_before_release_permits_milk, early_removed_before_release).
-condition(claim_yd_92_1_no_taste_before_release_permits_milk, less_than_sixty).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, gentile_no_meat_taste).
 condition(claim_yd_92_1_fallen_piece_forbidden, olive_size_meat_piece).
 condition(claim_yd_92_1_fallen_piece_forbidden, boiling_milk_pot).
-condition(claim_yd_92_1_late_release_needs_sixty, olive_size_meat_piece).
-condition(claim_yd_92_1_late_release_needs_sixty, boiling_milk_pot).
 condition(claim_yd_92_1_late_release_needs_sixty, late_removed_after_release).
-condition(claim_yd_92_1_late_release_needs_sixty, less_than_sixty).
 condition(claim_yd_92_1_late_release_needs_sixty, has_sixty).
+condition(claim_yd_92_1_late_release_needs_sixty, less_than_sixty).
 condition(claim_yd_92_1_rema_requires_sixty_not_tasting, no_reliance_on_gentile_taste).
 condition(claim_yd_92_1_rema_requires_sixty_not_tasting, requires_sixty).
+condition(claim_yd_92_1_rambam_tur_chullin_core_case, absorb_before_release).
+condition(claim_yd_92_1_rambam_tur_chullin_core_case, release_after_resting).
+condition(claim_yd_92_1_taste_kafila_sixty_ladder, gentile_taste_reliance).
+condition(claim_yd_92_1_taste_kafila_sixty_ladder, no_gentile_taster).
+condition(claim_yd_92_1_taste_kafila_sixty_ladder, same_kind_no_taste_detection).
+condition(claim_yd_92_1_current_practice_sixty_all_cases, current_practice).
+condition(claim_yd_92_1_late_release_whole_piece_measure, whole_piece_measure).
+condition(claim_yd_92_1_olive_size_not_exclusive, less_than_olive_size_piece).
+condition(claim_yd_92_1_weak_taste_piece_forbidden, weak_or_residual_taste).
+condition(claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute, same_kind_milk_release).
+condition(claim_yd_92_1_vessel_absorption_boundary, absorbed_in_vessel).
 
 exception_to(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_meat_taste_forbids_milk).
 exception_to(claim_yd_92_1_late_release_needs_sixty, claim_yd_92_1_no_taste_before_release_permits_milk).
+exception_to(claim_yd_92_1_rema_requires_sixty_not_tasting, claim_yd_92_1_no_taste_before_release_permits_milk).
+exception_to(claim_yd_92_1_current_practice_sixty_all_cases, claim_yd_92_1_no_taste_before_release_permits_milk).
+exception_to(claim_yd_92_1_vessel_absorption_boundary, claim_yd_92_1_late_release_whole_piece_measure).
 conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_rema_requires_sixty_not_tasting, no_gentile_tasting_reliance_practice).
+conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_fallen_piece_forbidden, pot_permitted_piece_forbidden_boundary).
+conflict(claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute, claim_yd_92_1_late_release_needs_sixty, same_kind_amount_boundary).
 
 normative_outcome(mechaber, Case, milk_forbidden_due_to_meat_taste, claim_yd_92_1_meat_taste_forbids_milk) :-
   legal_category(Case, olive_size_meat_piece),
@@ -113,3 +118,38 @@ normative_outcome(rema, Case, milk_forbidden_without_sixty_rema, claim_yd_92_1_r
   legal_category(Case, boiling_milk_pot),
   legal_category(Case, rema_custom),
   legal_category(Case, less_than_sixty).
+
+normative_outcome(source_chain, Case, absorb_before_release_no_reemergence, claim_yd_92_1_rambam_tur_chullin_core_case) :-
+  legal_category(Case, early_removed_before_release).
+
+normative_outcome(source_chain, Case, absorbed_milk_reemerges_after_release, claim_yd_92_1_late_release_whole_piece_measure) :-
+  legal_category(Case, late_removed_after_release).
+
+normative_outcome(source_chain, Case, sixty_against_whole_piece_required, claim_yd_92_1_late_release_whole_piece_measure) :-
+  legal_category(Case, late_removed_after_release).
+
+normative_outcome(source_chain, Case, taste_reliance_ladder_applies, claim_yd_92_1_taste_kafila_sixty_ladder) :-
+  legal_category(Case, gentile_taste_reliance).
+
+normative_outcome(source_chain, Case, sixty_required_when_no_taster_or_same_kind, claim_yd_92_1_taste_kafila_sixty_ladder) :-
+  legal_category(Case, no_gentile_taster).
+
+normative_outcome(source_chain, Case, sixty_required_when_no_taster_or_same_kind, claim_yd_92_1_taste_kafila_sixty_ladder) :-
+  legal_category(Case, same_kind_no_taste_detection).
+
+normative_outcome(source_chain, Case, current_practice_requires_sixty, claim_yd_92_1_current_practice_sixty_all_cases) :-
+  legal_category(Case, current_practice).
+
+normative_outcome(source_chain, Case, less_than_olive_size_same_law, claim_yd_92_1_olive_size_not_exclusive) :-
+  legal_category(Case, less_than_olive_size_piece),
+  legal_category(Case, boiling_milk_pot).
+
+normative_outcome(source_chain, Case, piece_forbidden_despite_pot_permitted, claim_yd_92_1_weak_taste_piece_forbidden) :-
+  legal_category(Case, early_removed_before_release),
+  legal_category(Case, gentile_no_meat_taste).
+
+normative_outcome(source_chain, Case, same_kind_sixty_dispute_boundary, claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute) :-
+  legal_category(Case, same_kind_milk_release).
+
+normative_outcome(source_chain, Case, vessel_absorption_not_food_piece_chanan, claim_yd_92_1_vessel_absorption_boundary) :-
+  legal_category(Case, absorbed_in_vessel).

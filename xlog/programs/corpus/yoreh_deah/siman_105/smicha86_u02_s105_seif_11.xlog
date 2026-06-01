@@ -26,27 +26,18 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_105_11, "Shulchan Arukh, Yoreh De'ah 105:11").
-
-source_claim(claim_yd_105_11_lower_salted_fatty_issur_requires_sixty, ref_yd_105_11, "When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur.").
-source_claim(claim_yd_105_11_upper_salted_issur_requires_kelipah, ref_yd_105_11, "When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah.").
-source_claim(claim_yd_105_11_rema_no_position_distinction_salting, ref_yd_105_11, "Rema records the accepted custom that in salting there is no distinction whether the issur is above or below.").
-
-supports_claim(rule_yd_105_11_lower_issur_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
-supports_claim(rule_yd_105_11_lower_issur_requires_sixty, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
-supports_claim(rule_yd_105_11_lower_issur_lacks_sixty_forbidden, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
-supports_claim(rule_yd_105_11_upper_issur_kelipah, claim_yd_105_11_upper_salted_issur_requires_kelipah).
-supports_claim(rule_yd_105_11_rema_no_position_distinction, claim_yd_105_11_rema_no_position_distinction_salting).
-supports_claim(rule_yd_105_11_rema_upper_issur_requires_sixty, claim_yd_105_11_rema_no_position_distinction_salting).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
 holds_in(mechaber, mechaber, claim_yd_105_11_upper_salted_issur_requires_kelipah).
 holds_in(rema, rema, claim_yd_105_11_rema_no_position_distinction_salting).
+holds_in(rema, rema, claim_yd_105_11_rema_lean_upper_kelipah_exception).
+holds_in(rema, rema, claim_yd_105_11_safek_triefa_loss_kelipah_leniency).
 
 condition(claim_yd_105_11_lower_salted_fatty_issur_requires_sixty, issur_salted).
 condition(claim_yd_105_11_lower_salted_fatty_issur_requires_sixty, fatty_issur).
@@ -62,8 +53,17 @@ condition(claim_yd_105_11_rema_no_position_distinction_salting, issur_salted).
 condition(claim_yd_105_11_rema_no_position_distinction_salting, heter_bland).
 condition(claim_yd_105_11_rema_no_position_distinction_salting, no_position_distinction_in_salting).
 condition(claim_yd_105_11_rema_no_position_distinction_salting, accepted_custom).
+condition(claim_yd_105_11_rema_lean_upper_kelipah_exception, lean_issur).
+condition(claim_yd_105_11_rema_lean_upper_kelipah_exception, issur_upper).
+condition(claim_yd_105_11_rema_lean_upper_kelipah_exception, heter_lower).
+condition(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, safek_triefa).
+condition(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, additional_leniency_sides).
+condition(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, significant_loss).
+condition(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, seudat_mitzvah).
 
 exception_to(claim_yd_105_11_upper_salted_issur_requires_kelipah, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+exception_to(claim_yd_105_11_rema_lean_upper_kelipah_exception, claim_yd_105_11_rema_no_position_distinction_salting).
+exception_to(claim_yd_105_11_safek_triefa_loss_kelipah_leniency, claim_yd_105_11_rema_no_position_distinction_salting).
 exception_to(claim_yd_105_11_rema_no_position_distinction_salting, claim_yd_105_11_upper_salted_issur_requires_kelipah).
 conflict(claim_yd_105_11_upper_salted_issur_requires_kelipah, claim_yd_105_11_rema_no_position_distinction_salting, salting_position_distinction_custom).
 
@@ -108,3 +108,28 @@ normative_outcome(rema, Case, requires_sixty_against_fatty_issur, claim_yd_105_1
 normative_outcome(rema, Case, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting) :-
   legal_category(Case, issur_salted),
   legal_category(Case, heter_bland).
+
+normative_outcome(rema, Case, kelipah_required, claim_yd_105_11_rema_lean_upper_kelipah_exception) :-
+  legal_category(Case, issur_salted),
+  legal_category(Case, lean_issur),
+  legal_category(Case, heter_bland),
+  legal_category(Case, issur_upper),
+  legal_category(Case, heter_lower).
+
+normative_outcome(rema, Case, loss_case_may_rely_on_kelipah, claim_yd_105_11_safek_triefa_loss_kelipah_leniency) :-
+  legal_category(Case, issur_salted),
+  legal_category(Case, safek_triefa),
+  legal_category(Case, heter_bland),
+  legal_category(Case, issur_upper),
+  legal_category(Case, heter_lower),
+  legal_category(Case, additional_leniency_sides),
+  legal_category(Case, significant_loss).
+
+normative_outcome(rema, Case, loss_case_may_rely_on_kelipah, claim_yd_105_11_safek_triefa_loss_kelipah_leniency) :-
+  legal_category(Case, issur_salted),
+  legal_category(Case, safek_triefa),
+  legal_category(Case, heter_bland),
+  legal_category(Case, issur_upper),
+  legal_category(Case, heter_lower),
+  legal_category(Case, additional_leniency_sides),
+  legal_category(Case, seudat_mitzvah).

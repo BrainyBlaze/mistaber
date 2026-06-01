@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1.
 
 item(case_metal_spoon_whole_spoon_view).
 item(case_custom_metal_spoon_inserted_part).
+item(case_source_chain_review).
 
 legal_category(case_metal_spoon_whole_spoon_view, meat_spoon_inserted_in_dairy_pot).
 legal_category(case_metal_spoon_whole_spoon_view, spoon_inserted_in_opposite_pot).
@@ -19,6 +20,23 @@ legal_category(case_custom_metal_spoon_inserted_part, used_in_first_utensil_with
 legal_category(case_custom_metal_spoon_inserted_part, first_opinion_context).
 legal_category(case_custom_metal_spoon_inserted_part, accepted_custom_context).
 
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, inserted_part_known).
+legal_category(case_source_chain_review, inserted_extent_in_pot_or_food_assessed).
+legal_category(case_source_chain_review, uncertain_extent_defaults_to_spoon_head).
+legal_category(case_source_chain_review, used_in_first_utensil_within_24h).
+legal_category(case_source_chain_review, dairy_or_meat_use_sets_ben_yomo_clock).
+legal_category(case_source_chain_review, water_use_does_not_reset_meat_milk_clock).
+legal_category(case_source_chain_review, metal_spoon).
+legal_category(case_source_chain_review, hot_part_heats_whole_metal_spoon).
+legal_category(case_source_chain_review, heat_does_not_always_carry_absorbed_taste_throughout).
+legal_category(case_source_chain_review, source_chain_first_opinion_context).
+legal_category(case_source_chain_review, source_chain_accepted_custom_context).
+legal_category(case_source_chain_review, loss_or_need_context_keeps_inserted_part_measure).
+legal_category(case_source_chain_review, taste_or_sixty_measurement_framework).
+legal_category(case_source_chain_review, known_absorbed_amount_measured_directly).
+legal_category(case_source_chain_review, unknown_emitted_amount_requires_inserted_source_measure).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -32,6 +50,11 @@ expected_normative(mechaber, case_custom_metal_spoon_inserted_part, measure_agai
 expected_normative(mechaber, case_custom_metal_spoon_inserted_part, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
 expected_normative(rema, case_custom_metal_spoon_inserted_part, first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom).
 expected_normative(rema, case_custom_metal_spoon_inserted_part, custom_follows_inserted_part_measure, claim_yd_94_1_first_opinion_primary_custom).
+expected_normative(source_chain, case_source_chain_review, inserted_part_extent_boundary_confirmed, claim_yd_94_1_source_chain_inserted_part_extent_boundary).
+expected_normative(source_chain, case_source_chain_review, ben_yomo_kli_rishon_boundary_confirmed, claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary).
+expected_normative(source_chain, case_source_chain_review, metal_heat_dispute_boundary_confirmed, claim_yd_94_1_source_chain_metal_heat_dispute_boundary).
+expected_normative(source_chain, case_source_chain_review, first_opinion_custom_boundary_confirmed, claim_yd_94_1_source_chain_first_opinion_custom_boundary).
+expected_normative(source_chain, case_source_chain_review, known_absorption_measure_boundary_confirmed, claim_yd_94_1_source_chain_known_absorption_measure_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

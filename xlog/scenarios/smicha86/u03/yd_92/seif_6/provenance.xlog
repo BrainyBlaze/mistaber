@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -14,9 +15,13 @@ expected_claim(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
 expected_claim(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
 expected_claim(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 expected_claim(claim_yd_92_6_rema_second_cooking_same_law).
+expected_claim(claim_yd_92_6_taz_shakh_gra_custom_scope_chain).
+expected_claim(claim_yd_92_6_taz_pm_fire_side_current_fire_boundary).
+expected_claim(claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale).
+expected_claim(claim_yd_92_6_shakh_gra_rae_second_cooking_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_6, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -33,6 +38,10 @@ expected_support(rule_yd_92_6_large_amount_requires_opposite_sauce_sixty, claim_
 expected_support(rule_yd_92_6_rema_pot_forbidden_despite_food_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 expected_support(rule_yd_92_6_rema_immediate_pour_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 expected_support(rule_yd_92_6_rema_second_cooking_same_law, claim_yd_92_6_rema_second_cooking_same_law).
+expected_support(rule_yd_92_6_source_chain_custom_scope_and_cooling, claim_yd_92_6_taz_shakh_gra_custom_scope_chain).
+expected_support(rule_yd_92_6_source_chain_fire_side_current_fire, claim_yd_92_6_taz_pm_fire_side_current_fire_boundary).
+expected_support(rule_yd_92_6_source_chain_pot_forbidden_immediate_pour_rationale, claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale).
+expected_support(rule_yd_92_6_source_chain_second_cooking_same_law_boundary, claim_yd_92_6_shakh_gra_rae_second_cooking_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -50,5 +59,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_6, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

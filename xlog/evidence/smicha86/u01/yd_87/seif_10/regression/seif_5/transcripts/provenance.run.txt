@@ -1,24 +1,73 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_5/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
-| c0                                               | c2                                                                                                                            |
-+--------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_87_5_complete_egg_with_milk             | Eggs found in poultry that are complete, meaning they have white and yolk, may be eaten with milk even if attached by sinews. |
-| claim_yd_87_5_yolk_only_no_cooking_with_milk     | If such eggs have only yolk, it is forbidden to cook them with milk.                                                          |
-| claim_yd_87_5_yolk_only_afterward_milk_permitted | If yolk-only eggs were eaten by themselves, cheese or milk may be eaten afterward.                                            |
-+--------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
++-------------------------------------------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                          | c1                             | c2                                                                                                                                                                                |
++-------------------------------------------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_5_complete_egg_with_milk                        | ref_yd_87_5                    | Eggs found in poultry that are complete, meaning they have white and yolk, may be eaten with milk even if attached by sinews.                                                     |
+| claim_yd_87_5_yolk_only_no_cooking_with_milk                | ref_yd_87_5                    | If such eggs have only yolk, it is forbidden to cook them with milk.                                                                                                              |
+| claim_yd_87_5_yolk_only_afterward_milk_permitted            | ref_yd_87_5                    | If yolk-only eggs were eaten by themselves, cheese or milk may be eaten afterward.                                                                                                |
+| claim_yd_87_5_bavli_complete_eggs_with_milk                 | ref_bavli_beitzah_6b_8         | The Bavli cites the baraita that complete eggs found in a slaughtered hen may be eaten with milk.                                                                                 |
+| claim_yd_87_5_yerushalmi_attached_egg_boundary              | ref_yerushalmi_beitzah_1_1_2   | The Yerushalmi preserves a source-chain boundary: eggs attached to sinews are forbidden with milk, while unattached eggs are permitted.                                           |
+| claim_yd_87_5_rambam_complete_eggs_with_milk                | ref_rambam_forbidden_foods_9_5 | Rambam codifies that complete eggs found in a slaughtered fowl may be eaten with milk.                                                                                            |
+| claim_yd_87_5_taz_attached_egg_meatlike_boundary            | ref_taz_yd_87_6                | Taz records the difficulty from attached eggs being treated as meat-like for other prohibitions, and preserves an attachment boundary for eggs that remain connected by sinews.   |
+| claim_yd_87_5_taz_hard_shell_bedieved_not_meat              | ref_taz_yd_87_6                | Taz records that after the egg has reached a completed shell state, after-the-fact dairy mixture need not be treated as meat.                                                     |
+| claim_yd_87_5_shach_complete_attached_rabbinic_leniency     | ref_shach_yd_87_9_1            | Shach explains the Mechaber's attached-egg leniency through the rabbinic status of fowl with milk and through the independent permissibility of each component.                   |
+| claim_yd_87_5_shach_soft_complete_lchatchila_stringency     | ref_shach_yd_87_10_1           | Shach rules that complete eggs with white and yolk but a soft shell should not be eaten with milk initially even when not attached.                                               |
+| claim_yd_87_5_shach_soft_unattached_bedieved_permitted      | ref_shach_yd_87_10_1           | Shach permits a soft-shell complete egg after the fact when it was cooked with milk and was not attached by sinews.                                                               |
+| claim_yd_87_5_shach_attached_soft_bedieved_prohibited       | ref_shach_yd_87_10_1           | Shach prohibits even after the fact when a soft-shell complete egg remains attached by sinews.                                                                                    |
+| claim_yd_87_5_shach_yolk_only_language_means_eating         | ref_shach_yd_87_11_1           | Shach explains that the seif's cooking language is imprecise because even fowl may be cooked with milk; the practical prohibition means eating the yolk-only egg with milk.       |
+| claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached | ref_shach_yd_87_12_1           | Shach permits milk or cheese after eating yolk-only eggs by themselves, even when the eggs were still attached in the cluster.                                                    |
+| claim_yd_87_5_kaf_custom_complete_egg_no_milk               | ref_kaf_hachayim_yd_87_37_1    | Kaf HaChayim records a custom to salt complete eggs found in poultry and not eat them with milk, even when the outer shell is hard.                                               |
+| claim_yd_87_5_kaf_bedieved_milk_mixture_permitted           | ref_kaf_hachayim_yd_87_38_1    | Kaf HaChayim records that after the fact, if such an egg mixed into a dairy dish, the dish is not forbidden and one may rely on the Shulchan Arukh.                               |
+| claim_yd_87_5_kaf_natural_laid_soft_egg_permitted           | ref_kaf_hachayim_yd_87_39_1    | Kaf HaChayim records that the custom applies only to eggs found inside the hen after slaughter; a naturally laid soft-shell egg is permitted with milk initially if not attached. |
+| claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai        | ref_kaf_hachayim_yd_87_39_1    | Kaf HaChayim records that an attached egg may be forbidden even by itself because of the living-limb prohibition.                                                                 |
+| claim_yd_87_5_kaf_yolk_only_meatlike_with_milk              | ref_kaf_hachayim_yd_87_41_1    | Kaf HaChayim records that a yolk-only egg is meat-like even if unattached and is forbidden with milk, with the mixture requiring nullification.                                   |
+| claim_yd_87_5_kaf_after_yolk_later_stringency               | ref_kaf_hachayim_yd_87_42_1    | Kaf HaChayim records that although the Shulchan Arukh and Shach permit milk after eating yolk-only eggs, later authorities are stringent and treat them like fowl meat.           |
+| claim_yd_87_5_gra_complete_egg_tanna_kamma_source           | ref_gra_yd_87_11               | Gra identifies the complete-egg permission with the Tanna Kamma source chain.                                                                                                     |
+| claim_yd_87_5_gra_after_yolk_rabbinic_fowl_leniency         | ref_gra_yd_87_12               | Gra explains the after-eating leniency by the rabbinic status of fowl with milk and by the poultry-then-cheese discussion.                                                        |
+| claim_yd_87_5_beer_hagolah_complete_egg_braita_source       | ref_beer_hagolah_yd_87_8       | Be'er HaGolah cites the Beitzah baraita and Tanna Kamma as the source for the complete-egg permission.                                                                            |
+| claim_yd_87_5_beer_hagolah_yolk_only_poskim_source          | ref_beer_hagolah_yd_87_9       | Be'er HaGolah cites Rashba, Torat HaBayit, Rabbeinu Yerucham, and other decisors for the yolk-only boundary.                                                                      |
+| claim_yd_87_5_beer_hagolah_after_yolk_source                | ref_beer_hagolah_yd_87_10      | Be'er HaGolah cites Orach Chaim in the name of R. Yonatan for the permission to eat milk afterward.                                                                               |
+| claim_yd_87_5_pitchei_attached_egg_bj_boundary              | ref_pitchei_teshuva_yd_87_11   | Pitchei Teshuva points to the Shach challenge and Shaar HaMelekh's defense of Beit Yosef on the attached-egg boundary.                                                            |
+| claim_yd_87_5_pitchei_natural_laid_soft_egg                 | ref_pitchei_teshuva_yd_87_12   | Pitchei Teshuva cites She'elat Yaavetz that the custom is limited to eggs found after slaughter; naturally laid soft-shell eggs are permitted with milk initially.                |
++-------------------------------------------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-------------------------------------------------+--------------------------------------------------+
-| c0                                              | c1                                               |
-+-------------------------------------------------+--------------------------------------------------+
-| rule_yd_87_5_complete_egg_with_milk             | claim_yd_87_5_complete_egg_with_milk             |
-| rule_yd_87_5_yolk_only_no_cooking_with_milk     | claim_yd_87_5_yolk_only_no_cooking_with_milk     |
-| rule_yd_87_5_yolk_only_afterward_milk_permitted | claim_yd_87_5_yolk_only_afterward_milk_permitted |
-+-------------------------------------------------+--------------------------------------------------+
++--------------------------------------------------------+-------------------------------------------------------------+
+| c0                                                     | c1                                                          |
++--------------------------------------------------------+-------------------------------------------------------------+
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_complete_egg_with_milk                        |
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_bavli_complete_eggs_with_milk                 |
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_rambam_complete_eggs_with_milk                |
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_shach_complete_attached_rabbinic_leniency     |
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_gra_complete_egg_tanna_kamma_source           |
+| rule_yd_87_5_complete_egg_with_milk                    | claim_yd_87_5_beer_hagolah_complete_egg_braita_source       |
+| rule_yd_87_5_yolk_only_no_cooking_with_milk            | claim_yd_87_5_yolk_only_no_cooking_with_milk                |
+| rule_yd_87_5_yolk_only_no_cooking_with_milk            | claim_yd_87_5_shach_yolk_only_language_means_eating         |
+| rule_yd_87_5_yolk_only_no_cooking_with_milk            | claim_yd_87_5_beer_hagolah_yolk_only_poskim_source          |
+| rule_yd_87_5_yolk_only_afterward_milk_permitted        | claim_yd_87_5_yolk_only_afterward_milk_permitted            |
+| rule_yd_87_5_yolk_only_afterward_milk_permitted        | claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached |
+| rule_yd_87_5_yolk_only_afterward_milk_permitted        | claim_yd_87_5_gra_after_yolk_rabbinic_fowl_leniency         |
+| rule_yd_87_5_yolk_only_afterward_milk_permitted        | claim_yd_87_5_beer_hagolah_after_yolk_source                |
+| rule_yd_87_5_yerushalmi_attached_sinews_prohibition    | claim_yd_87_5_yerushalmi_attached_egg_boundary              |
+| rule_yd_87_5_taz_hard_shell_bedieved_permission        | claim_yd_87_5_taz_attached_egg_meatlike_boundary            |
+| rule_yd_87_5_taz_hard_shell_bedieved_permission        | claim_yd_87_5_taz_hard_shell_bedieved_not_meat              |
+| rule_yd_87_5_shach_soft_complete_lchatchila_stringency | claim_yd_87_5_shach_soft_complete_lchatchila_stringency     |
+| rule_yd_87_5_shach_soft_unattached_bedieved_permission | claim_yd_87_5_shach_soft_unattached_bedieved_permitted      |
+| rule_yd_87_5_shach_attached_soft_bedieved_prohibition  | claim_yd_87_5_shach_attached_soft_bedieved_prohibited       |
+| rule_yd_87_5_kaf_custom_complete_egg_stringency        | claim_yd_87_5_kaf_custom_complete_egg_no_milk               |
+| rule_yd_87_5_kaf_bedieved_complete_egg_permission      | claim_yd_87_5_kaf_bedieved_milk_mixture_permitted           |
+| rule_yd_87_5_kaf_natural_laid_soft_egg_permission      | claim_yd_87_5_kaf_natural_laid_soft_egg_permitted           |
+| rule_yd_87_5_kaf_natural_laid_soft_egg_permission      | claim_yd_87_5_pitchei_natural_laid_soft_egg                 |
+| rule_yd_87_5_kaf_attached_egg_alone_prohibition        | claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai        |
+| rule_yd_87_5_kaf_yolk_only_milk_prohibition            | claim_yd_87_5_kaf_yolk_only_meatlike_with_milk              |
+| rule_yd_87_5_kaf_after_yolk_milk_stringency            | claim_yd_87_5_kaf_after_yolk_later_stringency               |
+| rule_yd_87_5_attached_egg_source_chain_boundary        | claim_yd_87_5_taz_attached_egg_meatlike_boundary            |
+| rule_yd_87_5_attached_egg_source_chain_boundary        | claim_yd_87_5_pitchei_attached_egg_bj_boundary              |
++--------------------------------------------------------+-------------------------------------------------------------+
 
 [stderr]
-{"total_ms":643,"strata":[{"stratum":0,"rules":38,"recursive":false,"iterations":1,"duration_ms":585,"ops":[{"op":"filter","calls":13,"duration_ms":0},{"op":"union","calls":38,"duration_ms":580},{"op":"project","calls":5,"duration_ms":0},{"op":"scan","calls":46,"duration_ms":3},{"op":"join","calls":8,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":57,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":55},{"op":"scan","calls":16,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 23 interned (1380 bytes)
+{"total_ms":4467,"strata":[{"stratum":0,"rules":253,"recursive":false,"iterations":1,"duration_ms":4410,"ops":[{"op":"project","calls":17,"duration_ms":0},{"op":"filter","calls":71,"duration_ms":1},{"op":"join","calls":55,"duration_ms":1},{"op":"scan","calls":308,"duration_ms":24},{"op":"union","calls":253,"duration_ms":4376}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":57,"ops":[{"op":"scan","calls":16,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":55},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":55}
+Symbols: 159 interned (12147 bytes)

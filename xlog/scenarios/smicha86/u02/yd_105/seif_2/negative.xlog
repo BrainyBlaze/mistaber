@@ -1,48 +1,32 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_2.
 
-item(case_kli_sheni_bedieved).
-legal_category(case_kli_sheni_bedieved, second_utensil).
-legal_category(case_kli_sheni_bedieved, absorption_dispute_context).
-legal_category(case_kli_sheni_bedieved, bedieved).
+
+item(case_kli_sheni_bedieved_major_loss).
+legal_category(case_kli_sheni_bedieved_major_loss, second_utensil).
+legal_category(case_kli_sheni_bedieved_major_loss, absorption_dispute_context).
+legal_category(case_kli_sheni_bedieved_major_loss, bedieved).
+legal_category(case_kli_sheni_bedieved_major_loss, major_loss_context).
+legal_category(case_kli_sheni_bedieved_major_loss, important_item_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_entire_prohibition(symbol, symbol, symbol).
-private pred unexpected_cooked_status(symbol, symbol, symbol).
-private pred unexpected_peel_requirement(symbol, symbol, symbol).
 
-expected_normative(mechaber, case_kli_sheni_bedieved, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
-expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_bedieved, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
-expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_bedieved, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
-expected_normative(practical_ruling, case_kli_sheni_bedieved, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient).
-expected_normative(practical_ruling, case_kli_sheni_bedieved, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+expected_normative(mechaber, case_kli_sheni_bedieved_major_loss, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_bedieved_major_loss, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_bedieved_major_loss, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(practical_ruling, case_kli_sheni_bedieved_major_loss, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient).
+expected_normative(practical_ruling, case_kli_sheni_bedieved_major_loss, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient).
+expected_normative(taz, case_kli_sheni_bedieved_major_loss, rely_on_lenient_view, claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4).
+expected_normative(shakh, case_kli_sheni_bedieved_major_loss, no_whole_prohibition, claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1).
+expected_normative(kaf_hachayim, case_kli_sheni_bedieved_major_loss, rinsing_sufficient, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
-
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
-
-unexpected_entire_prohibition(World, Item, Claim) :-
-  actual_normative(World, Item, prohibited_entirely, Claim).
-
-unexpected_cooked_status(World, Item, Claim) :-
-  actual_normative(World, Item, treated_as_cooked, Claim).
-
-unexpected_peel_requirement(World, Item, Claim) :-
-  actual_normative(World, Item, peel_layer_required, Claim).
-
+actual_normative(World, Item, Outcome, Claim) :- normative_outcome(World, Item, Outcome, Claim).
+missing_expected(World, Item, Outcome, Claim) :- expected_normative(World, Item, Outcome, Claim), not actual_normative(World, Item, Outcome, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :- actual_normative(World, Item, Outcome, Claim), not expected_normative(World, Item, Outcome, Claim).
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_entire_prohibition(World, Item, Claim).
-:- unexpected_cooked_status(World, Item, Claim).
-:- unexpected_peel_requirement(World, Item, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
