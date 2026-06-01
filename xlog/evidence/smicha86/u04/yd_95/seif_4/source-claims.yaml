@@ -1,24 +1,132 @@
 slice_id: smicha86_u04_s95_seif_4
-generated_at: '2026-05-26T13:17:30Z'
+generated_at: '2026-06-01T15:31:40+00:00'
 claims:
-  - id: claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
-    source_ref: ref_yd_95_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:4"
-    source_span: "Segment 4, ashes placed in the hot water before the pots are put in"
-    normalized_claim: "If ashes were put into the hot water in the boiler before the pots or dishes were placed into it, the vessels are permitted even when fat is attached to them."
-    claim_role: ashes_before_immersion_permission
-    certainty: direct
-    notes: "Encoded as Mechaber's ash-before-immersion permission."
-    rules:
-      - rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat
-  - id: claim_yd_95_4_ashes_make_taste_impaired
-    source_ref: ref_yd_95_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:4"
-    source_span: "Segment 4, because through the ashes it is noten taam lifgam"
-    normalized_claim: "The reason for the permission is that the ashes make the taste impaired."
-    claim_role: ashes_taam_lifgam_rationale
-    certainty: direct
-    notes: "Encoded as the taam_lifgam_by_ashes condition and provenance support."
-    rules:
-      - rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat
-open_questions: []
+- id: claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+  source_ref: ref_yd_95_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:4
+  source_span: Segment 4, ashes placed before dishes in hot boiler water
+  normalized_claim: If ashes were put into the hot water in the boiler before the
+    pots or dishes were placed into it, the vessels are permitted even when fat is
+    attached to them.
+  claim_role: direct_ash_permission_with_attached_fat
+  certainty: direct
+  notes: Preserved direct Mechaber claim.
+  rules:
+  - rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+- id: claim_yd_95_4_ashes_make_taste_impaired
+  source_ref: ref_yd_95_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:4
+  source_span: Segment 4, ash impairs taste rationale
+  normalized_claim: The reason for the permission is that the ashes make the taste
+    impaired.
+  claim_role: direct_ash_taam_lifgam_rationale
+  certainty: direct
+  notes: Preserved direct Mechaber rationale.
+  rules:
+  - rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+- id: claim_yd_95_4_source_chain_taz_shakh_objection_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_21_1
+  sefaria_ref: Shakh 95:21; Taz 95:15; Gra 95:24; Ba'er Hetev 95:18; Peri Megadim
+    SD 95:21
+  source_span: Commentary objection to broad ash heter
+  normalized_claim: 'Taz, Shakh, Gra, Baer Hetev, and Peri Megadim record that the
+    ash heter is contested: Shakh says it is not found in prior decisors and seems
+    contradicted by hagalah sources, while Taz questions extending it to soap or actual
+    milk-fat substances.'
+  claim_role: source_chain_commentary_objection_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim; this makes the controversy explicit instead
+    of flattening the seif.
+  rules:
+  - rule_yd_95_4_source_chain_taz_shakh_objection_boundary
+- id: claim_yd_95_4_source_chain_accepted_practice_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_56_1
+  sefaria_ref: Kaf HaChayim 95:56; Arukh HaShulchan 95:24; Ben Ish Hai Behar-Bechukotai
+    12
+  source_span: Acceptance of Mechaber ash/taam-lifgam ruling in practice
+  normalized_claim: Kaf HaChayim and Arukh HaShulchan cite authorities and practice
+    that rely on Mechaber that ashes can render taste pagum, while Ben Ish Hai records
+    a related egg-boiling practice but urges care in extending it.
+  claim_role: source_chain_accepted_practice_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim; balances objections with later accepted practice.
+  rules:
+  - rule_yd_95_4_source_chain_accepted_practice_boundary
+- id: claim_yd_95_4_source_chain_ash_timing_amount_boundary
+  source_ref: linked_ben_ish_hai_halachot_2nd_year_behar_bechukotai_12_1
+  sefaria_ref: Ben Ish Hai Behar-Bechukotai 12; Kaf HaChayim 95:56-57
+  source_span: Ash timing and amount requirements
+  normalized_claim: Ben Ish Hai and Kaf HaChayim preserve the boundary that ash must
+    be placed into the water before the items are inserted and in enough quantity
+    for its taste to be recognizable; ash added only afterward does not trigger the
+    encoded YD 95:4 permission.
+  claim_role: source_chain_ash_timing_amount_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim; supports the negative scenario.
+  rules:
+  - rule_yd_95_4_source_chain_ash_timing_amount_boundary
+- id: claim_yd_95_4_source_chain_actual_substance_boundary
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_95_18
+  sefaria_ref: Ba'er Hetev 95:18; Peri Megadim MZ 95:15; Nekudot HaKesef 95:2
+  source_span: Stuck fat versus actual milk/soap substance
+  normalized_claim: Baer Hetev and Peri Megadim distinguish the Mechaber case of a
+    little attached fat made pagum by ash from broader actual-substance cases such
+    as milk-derived soap or milk under a pot, so the source chain does not encode
+    a blanket permit for all actual issur.
+  claim_role: source_chain_actual_substance_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim; prevents overgeneralizing the ash rule.
+  rules:
+  - rule_yd_95_4_source_chain_actual_substance_boundary
+- id: claim_yd_95_4_source_chain_absorbed_taste_wall_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_59_1
+  sefaria_ref: Kaf HaChayim 95:59; Peleti 95:4; Peri Megadim SD 95:21
+  source_span: Whether ash impairs absorbed taste in vessel walls
+  normalized_claim: Kaf HaChayim, Peleti, and Peri Megadim record a boundary over
+    whether ash only impairs visible/stuck fat or also the taste absorbed in vessel
+    walls, so later reuse of the vessel remains a separate review boundary.
+  claim_role: source_chain_absorbed_taste_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim; separates immediate dish permission from
+    later vessel-use inferences.
+  rules:
+  - rule_yd_95_4_source_chain_absorbed_taste_wall_boundary
+- id: claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline
+  source_ref: upstream_avodah_zarah_67b
+  sefaria_ref: Avodah Zarah 67b; Mishneh Torah, Forbidden Foods 15:28; Shulchan Arukh
+    YD 103:1; Tur/Beit Yosef YD 103
+  source_span: General taam-lifgam baseline
+  normalized_claim: 'Avodah Zarah, Rambam, Shulchan Arukh YD 103, Tur, and Beit Yosef
+    frame the baseline: a forbidden taste that impairs the mixture is permitted only
+    when the impairment is present from beginning to end, not when the taste first
+    improves or will later improve.'
+  claim_role: source_chain_taam_lifgam_baseline
+  certainty: source_chain
+  notes: Second-pass upstream claim for ash as taam-lifgam.
+  rules:
+  - rule_yd_95_4_source_chain_taam_lifgam_upstream_baseline
+- id: claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline
+  source_ref: upstream_chullin_111b_18
+  sefaria_ref: Exodus 23:19, Exodus 34:26, Deuteronomy 14:21; Mishnah Chullin 8:1;
+    Chullin 111b; Mishneh Torah Forbidden Foods 9:1, 9:23; Tur and Beit Yosef YD 95
+  source_span: Meat-milk baseline for YD 95 vessel-washing context
+  normalized_claim: The Torah verses, Mishnah Chullin, Chullin, Rambam, Tur, and Beit
+    Yosef establish the meat-milk baseline around which YD 95 operates; YD 95:4 is
+    encoded as an ash/taam-lifgam exception within that context, not as an independent
+    non-meat-milk rule.
+  claim_role: source_chain_basar_bechalav_baseline
+  certainty: source_chain
+  notes: Second-pass upstream claim connecting the seif to the broader YD 95 source
+    chain.
+  rules:
+  - rule_yd_95_4_source_chain_basar_bechalav_upstream_baseline
+second_pass:
+  source_chain_expanded: true
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_4/linked-source-selection.yaml
+  commentary_changed_encoding: true
+  scenario_count_expected:
+    positive: 1
+    negative: 0
+    boundary: 8
+    conflict: 5
+    provenance: 55
