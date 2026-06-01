@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s97_seif_1
-generated_at: '2026-05-26T18:13:42Z'
+generated_at: '2026-06-01T22:40:09+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -28,7 +28,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_97/seif_1/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent Mechaber and Rema authority contexts."
+    intent: "Represent Mechaber, Rema, and expanded source-chain authority contexts."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
@@ -41,7 +41,7 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify bread, milk dough, one-meal amount, distinct shape, tail-fat oven, Shavuot/Shabbat customs, meat pastries, and fat-leak cases."
+    intent: "Classify bread, milk dough, one-meal amount, distinct shape, tail-fat oven, Shavuot/Shabbat customs, meat pastries, fat-leak cases, visible-fat markers, pan lchatchila context, and upstream source-chain baselines."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -55,7 +55,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_97/seif_1/*.xlog
     review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit prohibition, permission, and special-custom outcomes for YD 97:1 bread and pastry cases."
+    intent: "Emit prohibition, permission, special-custom, and source-chain refinement outcomes for YD 97:1 bread and pastry cases."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -69,7 +69,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_97/seif_1/*.xlog
     review_required: false
   - intent_id: intent_exception_and_boundary
-    intent: "Represent one-meal and distinct-shape exceptions plus Rema's adjacent-fat-leak boundary without adding new public predicates."
+    intent: "Represent one-meal and distinct-shape exceptions, Rema's adjacent-fat-leak boundary, source-chain remote-leak dispute, and visible-marker refinements without adding new public predicates."
     proposed_name: bread_exception_boundary
     proposed_arity: mixed
     selected_canonical: condition, exception_to, conflict
@@ -116,3 +116,5 @@ private_helpers:
     scope: scenario_local
 notes:
   - "No public predicate was introduced; legal results are represented as normative_outcome outcome symbols."
+  - "Second-pass source-chain expansion reused authority/world/holds_in for source_chain and reused conflict for the remote-leak dispute."
+  - "High-confidence canonical reuse remained 100%; no ontology catalog delta was required."

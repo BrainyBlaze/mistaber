@@ -12,6 +12,12 @@ legal_category(case_distinct_shape_milk_bread, bread).
 legal_category(case_distinct_shape_milk_bread, dough_kneaded_with_milk).
 legal_category(case_distinct_shape_milk_bread, distinct_shape).
 
+item(case_visible_surface_fat_bread).
+food(case_visible_surface_fat_bread).
+legal_category(case_visible_surface_fat_bread, bread).
+legal_category(case_visible_surface_fat_bread, fat_visible_on_surface).
+legal_category(case_visible_surface_fat_bread, recognizable_fat_marker).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -19,6 +25,9 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_one_meal_milk_bread, permitted_milk_bread_one_meal_amount, claim_yd_97_1_small_one_meal_milk_bread_permitted).
 expected_normative(mechaber, case_distinct_shape_milk_bread, permitted_milk_bread_distinct_shape, claim_yd_97_1_distinct_shape_milk_bread_permitted).
+expected_normative(source_chain, case_one_meal_milk_bread, source_chain_one_meal_exception_narrowed, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries).
+expected_normative(source_chain, case_distinct_shape_milk_bread, source_chain_distinct_shape_exception_requires_recognition, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries).
+expected_normative(source_chain, case_visible_surface_fat_bread, source_chain_visible_fat_marker_permitted, claim_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
