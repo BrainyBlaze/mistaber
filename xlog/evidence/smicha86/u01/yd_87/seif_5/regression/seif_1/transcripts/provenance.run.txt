@@ -1,30 +1,59 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------+----------------------------------------------------------------------------------+
-| c0                                   | c2                                                                               |
-+--------------------------------------+----------------------------------------------------------------------------------+
-| claim_yd_87_1_torah_cooking          | Torah source assigns a meat-with-milk prohibition to cooking.                    |
-| claim_yd_87_1_torah_eating           | Torah source assigns a meat-with-milk prohibition to eating.                     |
-| claim_yd_87_1_torah_benefit          | Torah source assigns a meat-with-milk prohibition to deriving benefit.           |
-| claim_yd_87_1_cooked_condition       | Torah-level meat-with-milk prohibition applies only through cooking.             |
-| claim_yd_87_1_rabbinic_all_forms     | Rabbinic law prohibits meat-with-milk mixtures beyond Torah cooking form.        |
-| claim_yd_87_1_rema_benefit_non_torah | Rema permits benefit from meat-with-milk mixtures not prohibited at Torah level. |
-+--------------------------------------+----------------------------------------------------------------------------------+
++------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------+
+| c0                                                   | c1                             | c2                                                                                                                |
++------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_1_torah_cooking                          | ref_yd_87_1                    | Torah source assigns a meat-with-milk prohibition to cooking.                                                     |
+| claim_yd_87_1_torah_eating                           | ref_yd_87_1                    | Torah source assigns a meat-with-milk prohibition to eating.                                                      |
+| claim_yd_87_1_torah_benefit                          | ref_yd_87_1                    | Torah source assigns a meat-with-milk prohibition to deriving benefit.                                            |
+| claim_yd_87_1_cooked_condition                       | ref_yd_87_1                    | Torah-level meat-with-milk prohibition applies only through cooking.                                              |
+| claim_yd_87_1_rabbinic_all_forms                     | ref_yd_87_1                    | Rabbinic law prohibits meat-with-milk mixtures beyond Torah cooking form.                                         |
+| claim_yd_87_1_rema_benefit_non_torah                 | ref_yd_87_1                    | Rema permits benefit from meat-with-milk mixtures not prohibited at Torah level.                                  |
+| claim_yd_87_1_rambam_cooking_eating_benefit          | ref_rambam_forbidden_foods_9_1 | Rambam codifies cooking, eating, and benefit prohibitions for meat and milk cooked together.                      |
+| claim_yd_87_1_talmud_threefold_derivation            | ref_kiddushin_57b_9            | The Talmud derives eating, benefit, and cooking prohibitions from the three repeated verses.                      |
+| claim_yd_87_1_torah_repeated_verses                  | ref_torah_deuteronomy_14_21    | The Torah repeats the kid-in-mother's-milk verse as the textual basis for the threefold derivation.               |
+| claim_yd_87_1_shach_pickling_salting_boundary        | ref_shach_yd_87_1_1            | Shach clarifies that Torah-level cooking excludes pickling and salting because they are not the way of cooking.   |
+| claim_yd_87_1_gra_fire_cooking_boundary              | ref_gra_yd_87_1                | Gra grounds the cooking boundary in preparation through fire and excludes pickling from Torah cooking.            |
+| claim_yd_87_1_taz_standard_benefit_permission        | ref_taz_yd_87_1                | Taz affirms the standard position that non-Torah meat-milk mixtures are permitted in benefit.                     |
+| claim_yd_87_1_maharshal_benefit_stringency           | ref_taz_yd_87_1                | Taz reports Maharshal's stricter view prohibiting benefit from non-Torah meat-milk mixtures.                      |
+| claim_yd_87_1_shach_rabbinic_benefit_permission      | ref_shach_yd_87_2_1            | Shach supports benefit permission for rabbinic meat-milk mixtures such as fowl in milk.                           |
+| claim_yd_87_1_unusual_eating_benefit_prohibited      | ref_kaf_hachayim_yd_87_1_1     | Kaf HaChayim records that meat with milk remains prohibited even outside ordinary enjoyment.                      |
+| claim_yd_87_1_pitchei_unusual_eating_prohibited      | ref_pitchei_teshuva_yd_87_1    | Pitchei Teshuva records liability even when eating or benefit is not in the usual manner.                         |
+| claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic | ref_pri_megadim_mz_yd_87_1     | Pri Megadim preserves benefit permission for non-Torah mixtures while maintaining a rabbinic cooking prohibition. |
++------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-------------------------------------+--------------------------------------+
-| c0                                  | c1                                   |
-+-------------------------------------+--------------------------------------+
-| rule_yd_87_1_torah_cooking          | claim_yd_87_1_torah_cooking          |
-| rule_yd_87_1_torah_eating           | claim_yd_87_1_torah_eating           |
-| rule_yd_87_1_torah_benefit          | claim_yd_87_1_torah_benefit          |
-| rule_yd_87_1_cooked_condition       | claim_yd_87_1_cooked_condition       |
-| rule_yd_87_1_rabbinic_all_forms     | claim_yd_87_1_rabbinic_all_forms     |
-| rule_yd_87_1_rema_benefit_non_torah | claim_yd_87_1_rema_benefit_non_torah |
-+-------------------------------------+--------------------------------------+
++------------------------------------------------+------------------------------------------------------+
+| c0                                             | c1                                                   |
++------------------------------------------------+------------------------------------------------------+
+| rule_yd_87_1_torah_cooking                     | claim_yd_87_1_torah_cooking                          |
+| rule_yd_87_1_torah_cooking                     | claim_yd_87_1_rambam_cooking_eating_benefit          |
+| rule_yd_87_1_torah_cooking                     | claim_yd_87_1_talmud_threefold_derivation            |
+| rule_yd_87_1_torah_cooking                     | claim_yd_87_1_torah_repeated_verses                  |
+| rule_yd_87_1_torah_eating                      | claim_yd_87_1_torah_eating                           |
+| rule_yd_87_1_torah_eating                      | claim_yd_87_1_rambam_cooking_eating_benefit          |
+| rule_yd_87_1_torah_eating                      | claim_yd_87_1_talmud_threefold_derivation            |
+| rule_yd_87_1_torah_eating                      | claim_yd_87_1_torah_repeated_verses                  |
+| rule_yd_87_1_torah_benefit                     | claim_yd_87_1_torah_benefit                          |
+| rule_yd_87_1_torah_benefit                     | claim_yd_87_1_rambam_cooking_eating_benefit          |
+| rule_yd_87_1_torah_benefit                     | claim_yd_87_1_talmud_threefold_derivation            |
+| rule_yd_87_1_torah_benefit                     | claim_yd_87_1_torah_repeated_verses                  |
+| rule_yd_87_1_cooked_condition                  | claim_yd_87_1_cooked_condition                       |
+| rule_yd_87_1_rabbinic_all_forms                | claim_yd_87_1_rabbinic_all_forms                     |
+| rule_yd_87_1_rema_benefit_non_torah            | claim_yd_87_1_rema_benefit_non_torah                 |
+| rule_yd_87_1_pickling_torah_boundary           | claim_yd_87_1_shach_pickling_salting_boundary        |
+| rule_yd_87_1_pickling_torah_boundary           | claim_yd_87_1_gra_fire_cooking_boundary              |
+| rule_yd_87_1_salting_torah_boundary            | claim_yd_87_1_shach_pickling_salting_boundary        |
+| rule_yd_87_1_taz_standard_benefit_permission   | claim_yd_87_1_taz_standard_benefit_permission        |
+| rule_yd_87_1_maharshal_benefit_stringency      | claim_yd_87_1_maharshal_benefit_stringency           |
+| rule_yd_87_1_shach_rabbinic_benefit_permission | claim_yd_87_1_shach_rabbinic_benefit_permission      |
+| rule_yd_87_1_unusual_eating_prohibited         | claim_yd_87_1_pitchei_unusual_eating_prohibited      |
+| rule_yd_87_1_unusual_benefit_prohibited        | claim_yd_87_1_unusual_eating_benefit_prohibited      |
+| rule_yd_87_1_non_torah_cooking_rabbinic        | claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic |
++------------------------------------------------+------------------------------------------------------+
 
 [stderr]
-{"total_ms":1036,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":946,"ops":[{"op":"filter","calls":14,"duration_ms":1},{"op":"scan","calls":58,"duration_ms":5},{"op":"union","calls":51,"duration_ms":936},{"op":"join","calls":7,"duration_ms":0},{"op":"project","calls":7,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":90,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":87}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
-Symbols: 32 interned (1878 bytes)
+{"total_ms":2789,"strata":[{"stratum":0,"rules":159,"recursive":false,"iterations":1,"duration_ms":2727,"ops":[{"op":"project","calls":14,"duration_ms":0},{"op":"scan","calls":178,"duration_ms":16},{"op":"filter","calls":32,"duration_ms":0},{"op":"union","calls":159,"duration_ms":2703},{"op":"join","calls":19,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":62,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":59},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":41}
+Symbols: 100 interned (6636 bytes)

@@ -1,25 +1,270 @@
 slice_id: smicha86_u02_s91_seif_6
-generated_at: '2026-05-26T00:43:25Z'
+generated_at: '2026-05-31T23:47:15+00:00'
 claims:
-  - id: claim_yd_91_6_nonfat_contact_peeling_suffices
-    source_ref: ref_yd_91_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:6"
-    source_span: "Segment 6, only forbidden up to peeling where none of the pieces is fatty"
-    normalized_claim: "The rule that contact forbids only to the extent of peeling applies where neither piece is fatty."
-    claim_role: boundary
-    certainty: direct
-    notes: "The source frames this as the condition for the prior kelipah-only outcome."
-    rules:
-      - rule_yd_91_6_nonfat_contact_kelipah_sufficient
-  - id: claim_yd_91_6_fatty_piece_forbids_both_entirely
-    source_ref: ref_yd_91_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:6"
-    source_span: "Segment 6, if one piece is fatty the whole piece and its counterpart are forbidden because fat spreads"
-    normalized_claim: "If one of the contacted pieces is fatty, that piece is entirely forbidden and the neighboring piece is entirely forbidden because fat spreads through the thickness."
-    claim_role: rule
-    certainty: direct
-    notes: "The source includes a YD 105 cross-reference; this slice encodes only the direct YD 91:6 contact rule."
-    rules:
-      - rule_yd_91_6_fatty_piece_entirely_forbidden
-      - rule_yd_91_6_neighbor_entirely_forbidden_by_fat_diffusion
+- id: claim_yd_91_6_nonfat_contact_peeling_suffices
+  source_ref: ref_yd_91_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:6
+  source_span: Segment 6, kelipah-only condition where neither piece is fatty
+  normalized_claim: The rule that salted contact forbids only to the extent of peeling
+    applies where neither contacted piece is fatty.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved from the first pass and held as the limited nonfat baseline.
+  rules:
+  - rule_yd_91_6_nonfat_contact_kelipah_sufficient
+- id: claim_yd_91_6_fatty_piece_forbids_both_entirely
+  source_ref: ref_yd_91_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:6
+  source_span: Segment 6, one piece fatty makes both pieces forbidden
+  normalized_claim: If either the meat or cheese is fatty, the fatty piece is entirely
+    forbidden and the neighboring piece is entirely forbidden because fat spreads.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass and refined by Shakh, Ba'er Hetev, Kaf HaChayim,
+    and Beur HaGra.
+  rules:
+  - rule_yd_91_6_fatty_piece_entirely_forbidden
+  - rule_yd_91_6_neighbor_entirely_forbidden_by_fat_diffusion
+- id: claim_yd_91_6_fat_spread_commentary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_19_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:19:1
+  source_span: Shakh 19 and parallel commentaries on fat making both items fatty
+  normalized_claim: Major commentaries explain that if either contacted item is fatty,
+    the fat enriches the other item and the case is treated as if all of it is fatty.
+  claim_role: commentary_grounding
+  certainty: direct
+  notes: Also reflected in Ba'er Hetev 16 and Kaf HaChayim 58.
+  rules:
+  - rule_yd_91_6_commentary_fat_spreads_between_pieces
+- id: claim_yd_91_6_salted_like_roasted_origin
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_12
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:12
+  source_span: Be'er HaGolah and Chullin 97b, salted is like roasted-hot
+  normalized_claim: Because salted food is treated like roasted-hot rather than cooked-hot,
+    the fatty-contact rules are compared to roasting rules.
+  claim_role: upstream_source
+  certainty: direct
+  notes: Grounded by Be'er HaGolah, Beur HaGra, and Chullin 97b.
+  rules:
+  - rule_yd_91_6_salted_like_roasted_origin
+- id: claim_yd_91_6_talmud_fat_diffusion_origin
+  source_ref: linked_chullin_97a
+  sefaria_ref: Chullin 97a; Pesachim 76b
+  source_span: Chullin 97a and Pesachim 76b on chelev/fat diffusion
+  normalized_claim: The upstream sugyot distinguish lean cases from fatty cases because
+    fat diffuses and can make the neighboring food forbidden.
+  claim_role: upstream_source
+  certainty: direct
+  notes: Beur HaGra cites these sugyot as the background for the fatty-piece clause.
+  rules:
+  - rule_yd_91_6_talmud_fat_diffusion_origin
+- id: claim_yd_91_6_lower_upper_salting_boundary
+  source_ref: linked_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: YD 105:11 and Kaf HaChayim 59, lower-vs-upper salted fatty contact
+  normalized_claim: The stricter fatty salting transfer applies most directly when
+    the salted forbidden item is below and the bland permitted item is above; when
+    the salted item is above, the boundary can remain kelipah-only.
+  claim_role: boundary
+  certainty: direct
+  notes: Kaf HaChayim 59 brings this lower/upper caveat for the seif.
+  rules:
+  - rule_yd_91_6_lower_salty_fatty_requires_sixty
+  - rule_yd_91_6_upper_salty_kelipah_boundary
+- id: claim_yd_91_6_current_practice_sixty_caveat
+  source_ref: linked_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: YD 105:9 Rema and YD 91:6 commentaries, all salting measured with sixty
+  normalized_claim: Current practice does not distinguish lean from fatty salting
+    with confidence, so salting cases are measured with sixty like cooking.
+  claim_role: scope_caveat
+  certainty: direct
+  notes: Stated by Shakh 20, Ba'er Hetev 17, Kaf HaChayim 60, and Pri Megadim 20.
+  rules:
+  - rule_yd_91_6_current_practice_all_salting_sixty
+- id: claim_yd_91_6_rabbinic_no_fat_leniency
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_20_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:20:1
+  source_span: Pri Megadim 91:20, rabbinic or no-fat cases
+  normalized_claim: Where the prohibition is rabbinic and no fatty substance is relevant,
+    Pri Megadim records room to be lenient rather than applying the ordinary fatty-sixty
+    stringency.
+  claim_role: caveat
+  certainty: direct
+  notes: ''
+  rules:
+  - rule_yd_91_6_rabbinic_no_fat_leniency
+- id: claim_yd_91_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_20_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_20_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:20:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Siftei Kohen on Shulchan
+    Arukh, Yoreh De''ah 91:20:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_20_1
+- id: claim_yd_91_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_19_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_19_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:19:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Siftei Kohen on Shulchan
+    Arukh, Yoreh De''ah 91:19:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_19_1
+- id: claim_yd_91_6_baer_hetev_on_shulchan_arukh_yoreh_deah_91_16
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_16
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:16
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Ba''er Hetev on Shulchan
+    Arukh, Yoreh De''ah 91:16.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_91_16
+- id: claim_yd_91_6_baer_hetev_on_shulchan_arukh_yoreh_deah_91_17
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_17
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:17
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Ba''er Hetev on Shulchan
+    Arukh, Yoreh De''ah 91:17.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_91_17
+- id: claim_yd_91_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_58_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_58_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:58:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Kaf HaChayim on Shulchan
+    Arukh, Yoreh De''ah 91:58:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_58_1
+- id: claim_yd_91_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_59_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_59_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:59:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Kaf HaChayim on Shulchan
+    Arukh, Yoreh De''ah 91:59:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_59_1
+- id: claim_yd_91_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_60_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_60_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:60:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Kaf HaChayim on Shulchan
+    Arukh, Yoreh De''ah 91:60:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_60_1
+- id: claim_yd_91_6_beur_hagra_on_shulchan_arukh_yoreh_deah_91_16
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_16
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:16
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Beur HaGra on Shulchan
+    Arukh, Yoreh De''ah 91:16.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_91_16
+- id: claim_yd_91_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_12
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_12
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:12
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Be''er HaGolah on Shulchan
+    Arukh, Yoreh De''ah 91:12.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_12
+- id: claim_yd_91_6_peri_megadim_on_yoreh_deah_siftei_daat_91_19_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_19_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:19:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Peri Megadim on Yoreh
+    De''ah, Siftei Da''at 91:19:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_91_19_1
+- id: claim_yd_91_6_peri_megadim_on_yoreh_deah_siftei_daat_91_20_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_20_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:20:1
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Peri Megadim on Yoreh
+    De''ah, Siftei Da''at 91:20:1.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_91_20_1
+- id: claim_yd_91_6_shulchan_arukh_yoreh_deah_105_11
+  source_ref: linked_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Shulchan Arukh, Yoreh
+    De''ah 105:11.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_shulchan_arukh_yoreh_deah_105_11
+- id: claim_yd_91_6_chullin_97a
+  source_ref: linked_chullin_97a
+  sefaria_ref: Chullin 97a
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Chullin 97a.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_chullin_97a
+- id: claim_yd_91_6_chullin_97b
+  source_ref: linked_chullin_97b
+  sefaria_ref: Chullin 97b
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Chullin 97b.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_chullin_97b
+- id: claim_yd_91_6_pesachim_76b
+  source_ref: linked_pesachim_76b
+  sefaria_ref: Pesachim 76b
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Pesachim 76b.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_pesachim_76b
+- id: claim_yd_91_6_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: Selected linked or upstream source text
+  normalized_claim: 'Selected source-chain text for YD 91:6: Shulchan Arukh, Yoreh
+    De''ah 105:9.'
+  claim_role: source_link
+  certainty: direct
+  notes: Included to keep source-chain provenance queryable.
+  rules:
+  - rule_yd_91_6_source_chain_shulchan_arukh_yoreh_deah_105_9
 open_questions: []

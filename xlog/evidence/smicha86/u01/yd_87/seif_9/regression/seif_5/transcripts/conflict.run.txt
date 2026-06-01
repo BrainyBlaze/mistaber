@@ -1,19 +1,25 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_5/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_5/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+--------------------------------------+------------+--------------------------------------------------+
-| computed_0 | c0                                   | computed_2 | computed_3                                       |
-+------------+--------------------------------------+------------+--------------------------------------------------+
-| mechaber   | case_yolk_only_egg_eaten_before_milk | permitted  | claim_yd_87_5_yolk_only_afterward_milk_permitted |
-+------------+--------------------------------------+------------+--------------------------------------------------+
++--------------+--------------------------------------+------------+-------------------------------------------------------------+
+| computed_0   | c0                                   | computed_2 | computed_3                                                  |
++--------------+--------------------------------------+------------+-------------------------------------------------------------+
+| mechaber     | case_yolk_only_egg_eaten_before_milk | permitted  | claim_yd_87_5_yolk_only_afterward_milk_permitted            |
+| shach        | case_yolk_only_egg_eaten_before_milk | permitted  | claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached |
+| kaf_hachayim | case_yolk_only_egg_eaten_before_milk | prohibited | claim_yd_87_5_kaf_after_yolk_later_stringency               |
++--------------+--------------------------------------+------------+-------------------------------------------------------------+
 __xlog_query_1
-+----+----+----+
-| c0 | c1 | c2 |
-+----+----+----+
-+----+----+----+
++-------------------------------------------------------+--------------------------------------------------+----------------------------------------+
+| c0                                                    | c1                                               | c2                                     |
++-------------------------------------------------------+--------------------------------------------------+----------------------------------------+
+| claim_yd_87_5_kaf_after_yolk_later_stringency         | claim_yd_87_5_yolk_only_afterward_milk_permitted | later_stringency_after_eating_boundary |
+| claim_yd_87_5_yerushalmi_attached_egg_boundary        | claim_yd_87_5_complete_egg_with_milk             | attached_sinews_boundary               |
+| claim_yd_87_5_kaf_custom_complete_egg_no_milk         | claim_yd_87_5_complete_egg_with_milk             | customary_stringency_boundary          |
+| claim_yd_87_5_shach_attached_soft_bedieved_prohibited | claim_yd_87_5_complete_egg_with_milk             | soft_shell_attached_bedieved_boundary  |
++-------------------------------------------------------+--------------------------------------------------+----------------------------------------+
 
 [stderr]
-{"total_ms":1485,"strata":[{"stratum":0,"rules":39,"recursive":false,"iterations":1,"duration_ms":1483,"ops":[{"op":"filter","calls":11,"duration_ms":13},{"op":"scan","calls":47,"duration_ms":11},{"op":"join","calls":8,"duration_ms":11},{"op":"union","calls":39,"duration_ms":1442},{"op":"project","calls":4,"duration_ms":1}]},{"stratum":1,"rules":2,"recursive":false,"iterations":1,"duration_ms":1,"ops":[{"op":"project","calls":2,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 24 interned (1444 bytes)
+{"total_ms":4316,"strata":[{"stratum":0,"rules":211,"recursive":false,"iterations":1,"duration_ms":4191,"ops":[{"op":"project","calls":16,"duration_ms":1},{"op":"union","calls":211,"duration_ms":4131},{"op":"scan","calls":266,"duration_ms":26},{"op":"filter","calls":71,"duration_ms":21},{"op":"join","calls":55,"duration_ms":4}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":124,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":121},{"op":"project","calls":8,"duration_ms":1},{"op":"scan","calls":16,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":7}
+Symbols: 160 interned (12211 bytes)

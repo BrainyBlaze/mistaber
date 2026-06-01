@@ -3,53 +3,41 @@
 - Branch: `encode/smicha86/u02/yd-105/seif-12`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_12/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:12`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
+Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:12` after commentary/upstream source-chain expansion and mandatory second-pass re-encoding.
 All source material was fetched through Sefaria MCP.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 105:12` | `xlog/evidence/smicha86/u02/yd_105/seif_12/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_12_cheese_in_gentile_molds_permitted`, `claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted`, `claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden` |
-| `Shulchan Arukh, Yoreh De'ah 105:12` | `xlog/evidence/smicha86/u02/yd_105/seif_12/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 105:12` | `xlog/evidence/smicha86/u02/yd_105/seif_12/sources/seif-links.json` | Commentary and link inventory | same |
+## Second-Pass Source Chain
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_12/linked-source-selection.yaml`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_12/second-pass-outcomes.yaml`
+- Selected linked sources: 14; skipped linked sources: 6
+- Selected families include Taz, Yad Avraham, Shakh/Siftei Kohen, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, and Pri Megadim.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_105_12_cheese_in_gentile_molds_permitted` | `YD 105:12` | Cheese made in gentile molds is permitted even when salted in them. | rule | no |
-| `claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted` | `YD 105:12` | Post-facto heter salted in a forbidden vessel is permitted, even nonperforated, because salting does not extract absorbed issur. | exception | no |
-| `claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden` | `YD 105:12` | Initially salting permitted food in a forbidden vessel is prohibited. | boundary | no |
+## What Changed In The Second Pass
+- Refined the cheese-mold permission with rinsing, no-visible-residue, and no-kelipah boundaries.
+- Preserved the bedieved forbidden-vessel permission but clarified the source-chain rationale as no emission of absorbed vessel taste by salting.
+- Added ben-yomo clean/rinsed mold and nonperforated bedieved vessel boundary scenarios.
+- Preserved the lchatchila prohibition and separated its distancing/stringency rationale from the bedieved no-extraction rule.
+- Isolated linked source/provenance facts in `smicha86_u02_s105_seif_12_sources.xlog`.
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog`
-- `xlog/scenarios/smicha86/u02/yd_105/seif_12/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_105/seif_12/**`
-- `xlog/goal-ledger.yaml`
-
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+## Evidence Files
+- Source fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_12/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_12/source-claims.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_105/seif_12/grounding-ledger.yaml`
+- Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_12/validation-report.md`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12_sources.xlog`
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Cheese salted in gentile molds is permitted. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Initial salting in a forbidden vessel is prohibited and does not receive the bedieved permission. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Post-facto salting in a nonperforated forbidden vessel is permitted because salting does not extract absorbed issur. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | The bedieved permission is represented as an exception to the initial-use prohibition. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_12/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_12/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_12/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_87_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_12/regression/yd_105_seif_11/qa-run.yaml`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_12/evidence-manifest.yaml`
+| Scenario | Purpose | Run evidence |
+| --- | --- | --- |
+| positive | Clean/rinsed cheese mold and bedieved clean forbidden-vessel permissions. | `transcripts/positive.run.txt` |
+| negative | Lchatchila remains prohibited and unrinsed cheese does not receive the permission outcome. | `transcripts/negative.run.txt` |
+| boundary | Ben-yomo clean/rinsed mold and nonperforated bedieved vessel boundaries. | `transcripts/boundary.run.txt` |
+| conflict | Bedieved and clean/rinsed permissions are exceptions to the lchatchila boundary. | `transcripts/conflict.run.txt` |
+| provenance | Source claims and support facts are queryable from the source-chain module. | `transcripts/provenance.run.txt` |
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -61,8 +49,6 @@ The scenario files encode expected behavior with XLOG constraints; the validator
 - [ ] Evidence links are complete.
 
 ## Required Verdict
-Paste one verdict block in a PR comment:
-
 ```yaml
 human_verdict:
   slice_id: "smicha86_u02_s105_seif_12"
@@ -72,8 +58,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.

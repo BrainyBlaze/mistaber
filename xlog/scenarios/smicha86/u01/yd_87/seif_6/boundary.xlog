@@ -1,29 +1,57 @@
-use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6::{normative_outcome}.
 
 item(case_smoked_meat_milk_lashes).
+item(case_smoked_meat_milk_issur).
 item(case_hot_spring_meat_milk_lashes).
+item(case_hot_spring_meat_milk_issur).
 item(case_meat_with_whey_lashes).
 item(case_blood_with_milk_eating_lashes).
+item(case_blood_with_milk_rabbinic).
+item(case_fowl_with_whey_issur).
+item(case_shlil_with_milk_lashes).
+item(case_bones_with_milk_lashes).
 legal_category(case_smoked_meat_milk_lashes, smoked_mixture).
 legal_category(case_smoked_meat_milk_lashes, lashes_liability_context).
+legal_category(case_smoked_meat_milk_issur, smoked_mixture).
+legal_category(case_smoked_meat_milk_issur, issur_context).
 legal_category(case_hot_spring_meat_milk_lashes, tiberias_hot_spring_cooking).
 legal_category(case_hot_spring_meat_milk_lashes, lashes_liability_context).
+legal_category(case_hot_spring_meat_milk_issur, tiberias_hot_spring_cooking).
+legal_category(case_hot_spring_meat_milk_issur, issur_context).
 legal_category(case_meat_with_whey_lashes, meat).
 legal_category(case_meat_with_whey_lashes, whey).
 legal_category(case_meat_with_whey_lashes, lashes_liability_context).
 legal_category(case_blood_with_milk_eating_lashes, blood).
 legal_category(case_blood_with_milk_eating_lashes, milk).
 legal_category(case_blood_with_milk_eating_lashes, eating_lashes_context).
+legal_category(case_blood_with_milk_rabbinic, blood).
+legal_category(case_blood_with_milk_rabbinic, milk).
+legal_category(case_blood_with_milk_rabbinic, rabbinic_blood_context).
+legal_category(case_fowl_with_whey_issur, fowl_meat).
+legal_category(case_fowl_with_whey_issur, whey).
+legal_category(case_fowl_with_whey_issur, issur_context).
+legal_category(case_shlil_with_milk_lashes, shlil).
+legal_category(case_shlil_with_milk_lashes, milk).
+legal_category(case_shlil_with_milk_lashes, cooking_lashes_context).
+legal_category(case_bones_with_milk_lashes, bones_sinews_horns_hooves).
+legal_category(case_bones_with_milk_lashes, milk).
+legal_category(case_bones_with_milk_lashes, cooking_lashes_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_prohibition(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_smoked_meat_milk_lashes, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes).
+expected_normative(shach, case_smoked_meat_milk_issur, prohibited, claim_yd_87_6_shach_no_lashes_but_forbidden).
 expected_normative(mechaber, case_hot_spring_meat_milk_lashes, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes).
+expected_normative(kaf_hachayim, case_hot_spring_meat_milk_issur, prohibited, claim_yd_87_6_kaf_no_lashes_but_forbidden).
 expected_normative(mechaber, case_meat_with_whey_lashes, exempt, claim_yd_87_6_nonstandard_ingredients_exempt).
 expected_normative(mechaber, case_blood_with_milk_eating_lashes, exempt, claim_yd_87_6_nonstandard_ingredients_exempt).
+expected_normative(shach, case_blood_with_milk_rabbinic, prohibited, claim_yd_87_6_shach_blood_no_meat_milk_lashes).
+expected_normative(kaf_hachayim, case_fowl_with_whey_issur, prohibited, claim_yd_87_6_kaf_fowl_and_wild_included).
+expected_normative(rambam, case_shlil_with_milk_lashes, liable, claim_yd_87_6_rambam_fetus_and_bones_boundary).
+expected_normative(rambam, case_bones_with_milk_lashes, exempt, claim_yd_87_6_rambam_fetus_and_bones_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -32,10 +60,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_prohibition(World, Item, prohibited, Claim) :-
-  actual_normative(World, Item, prohibited, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_prohibition(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
