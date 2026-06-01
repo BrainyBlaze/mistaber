@@ -1,0 +1,70 @@
+slice_id: smicha86_u04_s96_seif_2
+generated_at: '2026-06-01T18:02:38+00:00'
+policy:
+  mandatory_second_pass_reencoding: true
+  first_pass_claims_without_outcome_allowed: false
+  first_pass_rules_without_outcome_allowed: false
+first_pass_claim_outcomes:
+- id: claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule
+  outcome: refined
+  reason: Small/onion maturity and non-ben-yomo loss boundaries were added from Pitchei
+    Teshuva and Kaf HaChayim.
+- id: claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule
+  outcome: refined
+  reason: Similar sharp foods are preserved but scoped by upstream radish/chiltit
+    and commentary intensity boundaries.
+- id: claim_yd_96_2_sour_fruits_follow_radish_cut_rule
+  outcome: refined
+  reason: Sour fruits were split by intensity, drinkability, loss, and local assessment.
+- id: claim_yd_96_2_salted_fish_follow_radish_cut_rule
+  outcome: split
+  reason: Salted fish was split into heavily salted post-salting cuts, slight salt,
+    pre-salting cuts, and nat-bar-nat boundaries.
+- id: claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils
+  outcome: refined
+  reason: Special utensils remain a permission, but known gentile knife use creates
+    a distinct stringency boundary.
+- id: claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife
+  outcome: preserved
+  reason: Plucking or hand-detaching remains a permission because no problematic knife
+    cut is present.
+first_pass_rule_outcomes:
+- id: rule_yd_96_2_named_sharp_foods_follow_radish_cut_rule
+  outcome: refined
+  reason: Added small-onion and non-ben-yomo loss boundary.
+- id: rule_yd_96_2_similar_sharp_foods_follow_radish_cut_rule
+  outcome: refined
+  reason: Added upstream and similar-sharp scoping evidence.
+- id: rule_yd_96_2_sour_fruits_follow_radish_cut_rule
+  outcome: refined
+  reason: Added sour-food intensity and loss dispute outputs.
+- id: rule_yd_96_2_salted_fish_follow_radish_cut_rule
+  outcome: split
+  reason: Added heavily salted, slight salt, and cut-before-salting boundaries.
+- id: rule_yd_96_2_rema_gentile_sharp_preserves_special_utensils_permitted
+  outcome: refined
+  reason: Added known gentile-knife override boundary.
+- id: rule_yd_96_2_rema_gentile_sharp_preserves_plucked_without_knife_permitted
+  outcome: preserved
+  reason: No-knife plucking permission remains unchanged.
+new_second_pass_claims:
+- claim_yd_96_2_source_chain_named_sharp_foods_scope_boundary
+- claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary
+- claim_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary
+- claim_yd_96_2_source_chain_gentile_ginger_known_knife_boundary
+- claim_yd_96_2_source_chain_dry_sharp_and_nat_bar_nat_boundary
+- claim_yd_96_2_source_chain_hot_vs_cold_meat_knife_boundary
+- claim_yd_96_2_source_chain_upstream_radish_chiltit_baseline
+new_second_pass_rules:
+- rule_yd_96_2_source_chain_named_sharp_foods_scope_boundary
+- rule_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary
+- rule_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary
+- rule_yd_96_2_source_chain_gentile_ginger_known_knife_boundary
+- rule_yd_96_2_source_chain_dry_sharp_and_nat_bar_nat_boundary
+- rule_yd_96_2_source_chain_hot_vs_cold_meat_knife_boundary
+- rule_yd_96_2_source_chain_upstream_radish_chiltit_baseline
+gate:
+  source_chain_claims_encoded: true
+  ontology_grounding_rerun: true
+  scenarios_refreshed: true
+  status: ready_for_validation

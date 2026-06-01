@@ -1,24 +1,95 @@
 slice_id: smicha86_u04_s94_seif_8
-generated_at: '2026-05-26T11:00:35Z'
+generated_at: '2026-06-01T14:05:59+00:00'
 claims:
-  - id: claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
-    source_ref: ref_yd_94_8
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:8"
-    source_span: "Segment 8, cheese falls on meat pastry in the oven"
-    normalized_claim: "If cheese falls on a meat pastry in the oven, even if the cheese is moist, only a thin outer layer is forbidden."
-    claim_role: meat_pastry_cheese_klipah_only
-    certainty: direct
-    notes: "Encoded as the pastry case's klipah-only outcome."
-    rules:
-      - rule_yd_94_8_moist_cheese_on_meat_pastry_klipah_only
-  - id: claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
-    source_ref: ref_yd_94_8
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:8"
-    source_span: "Segment 8, hot cheese in a same-day meat bowl"
-    normalized_claim: "Hot cheese in a same-day meat bowl forbids only a thin outer layer."
-    claim_role: ben_yomo_meat_bowl_hot_cheese_klipah_only
-    certainty: direct
-    notes: "Encoded as the ben-yomo meat-bowl case's klipah-only outcome."
-    rules:
-      - rule_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_klipah_only
+- id: claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only
+  source_ref: ref_yd_94_8
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:8
+  source_span: Segment 8, cheese fell on meat pastry in oven
+  normalized_claim: If cheese falls on a meat pastry in the oven, even if the cheese
+    is moist, only a thin outer layer is forbidden.
+  claim_role: moist_cheese_on_meat_pastry_klipah_only
+  certainty: direct
+  notes: Preserved as Mechaber klipah-only outcome for the meat pastry/fanadash case.
+  rules:
+  - rule_yd_94_8_moist_cheese_on_meat_pastry_klipah_only
+- id: claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only
+  source_ref: ref_yd_94_8
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:8
+  source_span: Segment 8, hot cheese in ben-yomo meat bowl
+  normalized_claim: Hot cheese in a same-day meat bowl forbids only a thin outer layer.
+  claim_role: hot_cheese_in_ben_yomo_meat_bowl_klipah_only
+  certainty: direct
+  notes: Preserved as Mechaber klipah-only outcome for hot cheese in a ben-yomo meat
+    bowl.
+  rules:
+  - rule_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_klipah_only
+- id: claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary
+  source_ref: linked_beit_yosef_yoreh_deah_94
+  sefaria_ref: Beit Yosef YD 94; Turei Zahav 94:16; Be'er HaGolah 94:12; Peri Megadim
+    MZ 94:15; Arukh HaShulchan 94:33
+  source_span: No knife-pressure or hidden knife-fat distinction
+  normalized_claim: 'Beit Yosef, Taz, Beer HaGolah, Peri Megadim, and Arukh HaShulchan
+    distinguish YD 94:8 from hot meat cut with a dairy knife: here there is no knife
+    pressure and no hidden congealed knife fat, so dry bowl or pastry contact is limited
+    to klipah.'
+  claim_role: source_chain_no_duchka_no_knife_fat_boundary
+  certainty: source_chain
+  notes: Explains why seif 8 stays narrower than the seif 7 dairy-knife case.
+  rules:
+  - rule_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary
+- id: claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_94_32_1
+  sefaria_ref: Shakh 94:32; Kaf HaChayim 94:77-78; Arukh HaShulchan 94:33
+  source_span: Cheese penetration, counterfood netilah, and fatty case boundary
+  normalized_claim: Shakh, Kaf HaChayim, and Arukh HaShulchan explain that cheese
+    does not normally penetrate deeply, so the meat pastry needs klipah, while the
+    cheese side may require netilah and fatty pastry can spread the prohibition further.
+  claim_role: source_chain_cheese_penetration_netilah_boundary
+  certainty: source_chain
+  notes: Adds the reviewer-facing boundary that klipah for the pastry is not a blanket
+    ruling for the cheese side or fatty cases.
+  rules:
+  - rule_yd_94_8_source_chain_cheese_penetration_netilah_boundary
+- id: claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_94_33_1
+  sefaria_ref: Shakh 94:33; Beur HaGra 94:30; Kaf HaChayim 94:79; Rabbi Akiva Eiger
+    94:11; Shulchan Arukh YD 69:16; Shulchan Arukh YD 105:5,7
+  source_span: Dry bowl contact versus wet/liquid contact boundary
+  normalized_claim: 'Shakh, Gra, Kaf HaChayim, Rabbi Akiva Eiger, and YD 69/105 sources
+    limit the hot cheese in a ben-yomo meat bowl leniency to dry contact: slight moisture
+    requires netilah and fully wet/liquid contact can require sixty against the bowl.'
+  claim_role: source_chain_dry_bowl_wet_bowl_boundary
+  certainty: source_chain
+  notes: Refines the second direct claim so it does not over-apply to wet or liquid
+    cases.
+  rules:
+  - rule_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary
+- id: claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary
+  source_ref: linked_tosafot_on_chullin_111b
+  sefaria_ref: Tosafot on Chullin 111b; Rosh on Chullin 8:30; Pesachim 76a; Peleti
+    94:11
+  source_span: Nat-bar-nat and hot-contact source chain
+  normalized_claim: 'Tosafot and Rosh on Chullin, together with Pesachim upper/lower
+    heat rule, supply the bowl-contact source chain: hot dry contact with absorbed
+    vessel taste can require klipah while not becoming an unrestricted whole-food
+    prohibition.'
+  claim_role: source_chain_nat_bar_nat_hot_contact_boundary
+  certainty: source_chain
+  notes: Adds the upstream bowl-contact/nat-bar-nat basis cited by the commentaries.
+  rules:
+  - rule_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary
+- id: claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_94_77_1
+  sefaria_ref: Kaf HaChayim 94:77-79; Peri Megadim 94:15,33; Shulchan Arukh YD 105:5,7
+  source_span: Ashkenazi/YD105 stringency boundary
+  normalized_claim: Kaf HaChayim, Peri Megadim, and YD 105 record that Rema/Ashkenazi
+    practice may treat fatty or YD105-style cases more strictly, while great loss
+    can preserve the Shulchan Arukh klipah ruling; the encoding therefore records
+    a Mechaber outcome plus source-chain boundary, not universal unconditional permission.
+  claim_role: source_chain_ashkenazi_yd105_stringency_boundary
+  certainty: source_chain
+  notes: Captures the major practice/stringency boundary without replacing the direct
+    Mechaber outcome.
+  rules:
+  - rule_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary
 open_questions: []

@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s95_seif_6
-generated_at: '2026-05-26T14:06:41Z'
+generated_at: '2026-06-01T16:21:00+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -7,14 +7,15 @@ search_surfaces:
   aliases: xlog/ontology/aliases.yaml
   atom_examples:
     - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5.xlog
-    - xlog/scenarios/smicha86/u04/yd_95/seif_5/*.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_6.xlog
+    - xlog/scenarios/smicha86/u04/yd_95/seif_6/*.xlog
   rule_subgraph:
-    - xlog/evidence/smicha86/u04/yd_95/seif_5/explain/*.json
+    - xlog/evidence/smicha86/u04/yd_95/seif_6/explain/*.json
   explanations:
-    - xlog/evidence/smicha86/u04/yd_95/seif_5/explain/*.json
+    - xlog/evidence/smicha86/u04/yd_95/seif_6/explain/*.json
 predicate_decisions:
   - intent_id: intent_source_provenance
-    intent: "Identify the Sefaria source reference and normalized source claims for YD 95:6."
+    intent: "Identify Sefaria source references and normalized source claims for primary, linked, and upstream YD 95:6 sources."
     proposed_name: source_provenance
     proposed_arity: mixed
     selected_canonical: source_ref, source_claim, supports_claim
@@ -28,7 +29,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_95/seif_6/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent Mechaber permission and Rema initial-caution authority contexts."
+    intent: "Represent Mechaber, Rema, and expanded commentary/upstream source-chain authority contexts."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
@@ -41,7 +42,7 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_6.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify box storage, meat jug, milk jug, adjacent placement, lchatchila, necessary, and unnecessary cases."
+    intent: "Classify box storage, meat jug, milk jug, adjacent placement, uncovered/covered vessels, lchatchila, necessary, unnecessary, and source-chain review cases."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -55,7 +56,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_95/seif_6/*.xlog
     review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit box-placement permission, Rema initial caution, and necessary-case boundary outcomes."
+    intent: "Emit Mechaber permission, Rema uncovered-vessel caution, necessary-case boundary, and source-chain outcome rows."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -69,10 +70,10 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_95/seif_6/*.xlog
     review_required: false
   - intent_id: intent_condition_conflict
-    intent: "Represent Rema's initial caution as a lchatchila stringency alongside Mechaber permission."
+    intent: "Represent Rema's initial caution and commentary refinements as source-supported conflicts/refinements."
     proposed_name: law_condition
     proposed_arity: mixed
-    selected_canonical: condition, conflict
+    selected_canonical: condition, exception_to, conflict
     selected_arity: mixed
     decision: auto_reuse
     score: 0.91
@@ -115,4 +116,5 @@ private_helpers:
     arity: 2
     scope: scenario_local
 notes:
-  - "No public predicate was introduced; legal results are represented as normative_outcome outcome symbols."
+  - "No public predicate was introduced; high-confidence canonical predicates were reused for 100% of public grounding decisions."
+  - "New semantic distinctions are encoded as outcome/category symbols under canonical predicates rather than as invented public predicates."

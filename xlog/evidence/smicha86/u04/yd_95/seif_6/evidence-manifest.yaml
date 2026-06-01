@@ -1,15 +1,40 @@
 slice_id: smicha86_u04_s95_seif_6
 branch: encode/smicha86/u04/yd-95/seif-6
 commit: latest_branch_revision
-generated_at: '2026-05-26T14:22:19Z'
+generated_at: '2026-06-01T16:21:00+00:00'
 
 source:
   fetch_log: xlog/evidence/smicha86/u04/yd_95/seif_6/source-fetch-log.yaml
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_6/linked-source-selection.yaml
   source_claims: xlog/evidence/smicha86/u04/yd_95/seif_6/source-claims.yaml
+  second_pass_outcomes: xlog/evidence/smicha86/u04/yd_95/seif_6/second-pass-outcomes.yaml
   source_artifacts:
-    - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/siman-text.json
-    - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/seif-text.json
-  source_basis_note: "Seif 6 source text was derived from a siman-level Sefaria MCP get_text artifact already fetched for YD 95:4 because Sefaria MCP tools were not exposed in this session."
+    primary:
+      - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/ref-clarify.json
+      - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/siman-text.json
+      - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/seif-text.json
+      - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/seif-translations.json
+      - xlog/evidence/smicha86/u04/yd_95/seif_6/sources/seif-links.json
+    linked_root: xlog/evidence/smicha86/u04/yd_95/seif_6/sources/linked/
+    upstream_root: xlog/evidence/smicha86/u04/yd_95/seif_6/sources/upstream/
+  selected_linked_sources:
+    count: 16
+    skipped_with_reasons: 2
+  selected_upstream_sources:
+    count: 11
+    includes:
+      - Avodah Zarah 12a
+      - Tosafot on Avodah Zarah 12a
+      - Rosh on Avodah Zarah 1:9
+      - Tur, Yoreh De'ah 95
+      - Beit Yosef, Yoreh De'ah 95
+      - Exodus 23:19
+      - Exodus 34:26
+      - Deuteronomy 14:21
+      - Mishnah Chullin 8:1
+      - Mishneh Torah, Forbidden Foods 9:1
+      - Mishneh Torah, Forbidden Foods 9:23
+  source_basis_note: "Seif 6 was refreshed through Sefaria MCP, then selected direct commentary and upstream source-chain texts were fetched and logged. No direct HTTP or copied source text was used."
 
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u04/yd_95/seif_6/grounding-ledger.yaml
@@ -18,6 +43,8 @@ ontology:
     - xlog/ontology/aliases.yaml
     - xlog/ontology/drift-policy.yaml
   ontology_deltas: []
+  public_predicate_grounding_coverage: 100%
+  high_confidence_canonical_reuse: 100%
 
 xlog:
   programs:
@@ -32,6 +59,12 @@ xlog:
     review_only: true
     qa_set: xlog/evidence/smicha86/u04/yd_95/seif_6/qa-set.yaml
   machine_oracle: scenario-local XLOG constraints
+  second_pass_summary:
+    first_pass_claims_without_outcome: 0
+    first_pass_rules_without_outcome: 0
+    added_source_chain_claims: 5
+    rule_to_source_complete: true
+    rule_to_provenance_complete: true
 
 validation:
   validation_model: real_xlog_scenarios_only
@@ -50,6 +83,13 @@ validation:
     - xlog/evidence/smicha86/u04/yd_95/seif_6/explain/boundary.json
     - xlog/evidence/smicha86/u04/yd_95/seif_6/explain/conflict.json
     - xlog/evidence/smicha86/u04/yd_95/seif_6/explain/provenance.json
+  scenario_results:
+    positive: pass
+    negative: pass
+    boundary: pass
+    conflict: pass
+    provenance: pass
+  scenario_pass_rate: 100%
   regression_output_root: xlog/evidence/smicha86/u04/yd_95/seif_6/regression/
   regression_qa_count: 57
   wcoj_runtime_evidence:

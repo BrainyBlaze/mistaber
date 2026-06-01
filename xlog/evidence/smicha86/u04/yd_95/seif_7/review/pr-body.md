@@ -3,25 +3,46 @@
 - Branch: `encode/smicha86/u04/yd-95/seif-7`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_7/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 95:7`.
+Please validate whether the second-pass XLOG encoding faithfully represents `Shulchan Arukh, Yoreh De'ah 95:7` after commentary and upstream source-chain expansion.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
 
+## What Changed In Second Pass
+- Preserved Mechaber's permission: salt from a meat bowl may be put into milk.
+- Refined Rema's praiseworthy stringency as a lchatchila practice, not an after-fact prohibition.
+- Added source-chain claims for Shakh/Taz/Gra, Kaf HaChayim, Peri Megadim, Pitchei Teshuva/Radbaz, Nekudot HaKesef, Chullin/Tosafot/Rosh/Tur/SA 105, Semag, Issur VeHeter, Torah, Mishnah, and Rambam.
+- Re-encoded boundaries for dry clean salt, forbidden bowls, moist salt after the fact, dirty-hands separate salt vessels, and earthenware-specific stringency.
+- Refreshed all checked-in XLOG scenarios and provenance constraints; no transcript/string oracle is used.
+
 ## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 95` | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/siman-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888; fetched through Sefaria MCP for the siman | all `claim_yd_95_7_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 95:7` | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/seif-text.json` | Segment 7 derived from the siman-level Sefaria MCP artifact; no new MCP tool was exposed in this session | same |
+| Source group | MCP evidence | Used for claim ids |
+| --- | --- | --- |
+| Primary seif | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/seif-text.json` | first-pass direct claims |
+| Direct linked commentaries | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/linked/*.json` | source-chain commentary claims |
+| Upstream Talmud/Rishonim/cross-siman | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/upstream/*.json` | Tosafot/Rosh/Tur/SA 105 source-chain claims |
+| Torah/Mishnah/Rambam/Semag baseline | `xlog/evidence/smicha86/u04/yd_95/seif_7/sources/upstream/*.json` | basar-bechalav upstream baseline |
+
+Full fetch ledger: `xlog/evidence/smicha86/u04/yd_95/seif_7/source-fetch-log.yaml`.
+Selection ledger: `xlog/evidence/smicha86/u04/yd_95/seif_7/linked-source-selection.yaml`.
 
 ## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted` | `YD 95:7` | Salt that was in a meat bowl may be put into milk. | salt_from_meat_bowl_milk_permission | no |
-| `claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy` | `YD 95:7` | One who is stringent about this salt case is praiseworthy. | rema_praiseworthy_stringency | no |
-| `claim_yd_95_7_rema_stringency_is_lchatchila` | `YD 95:7` | The stringent view is an initial-practice stringency. | rema_lchatchila_stringency_boundary | no |
+| Claim id | Source basis | Second-pass outcome | Needs escalation |
+| --- | --- | --- | --- |
+| `claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted` | SA YD 95:7 | preserved | no |
+| `claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy` | SA/Rema YD 95:7 plus Nekudot/Kaf/PM | refined | no |
+| `claim_yd_95_7_rema_stringency_is_lchatchila` | SA/Rema YD 95:7 | preserved | no |
+| `claim_yd_95_7_source_chain_no_vessel_extraction_rationale` | Shakh/Taz/Gra/Tosafot/Rosh/Tur/SA 105 | added | no |
+| `claim_yd_95_7_source_chain_forbidden_bowl_extension` | Shakh/Baer/Kaf/PM/SA 105 | added | no |
+| `claim_yd_95_7_source_chain_moist_salt_boundary` | Kaf HaChayim and Peri Megadim | added | no |
+| `claim_yd_95_7_source_chain_separate_salt_vessels_practice` | Maharshal via Taz, Baer Hetev, Kaf, PM | added | no |
+| `claim_yd_95_7_source_chain_earthenware_boundary` | Pitchei Teshuva citing Radbaz | added | no |
+| `claim_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline` | Chullin/Tosafot/Rosh/Tur/SA 105 | added | no |
+| `claim_yd_95_7_source_chain_basar_bechalav_upstream_baseline` | Torah/Mishnah/Rambam/Semag | added | no |
+
+Full claim ledger: `xlog/evidence/smicha86/u04/yd_95/seif_7/source-claims.yaml`.
+Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_95/seif_7/second-pass-outcomes.yaml`.
 
 ## XLOG Encoding Summary
 Changed files:
@@ -30,37 +51,36 @@ Changed files:
 - `xlog/evidence/smicha86/u04/yd_95/seif_7/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_7.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The program uses existing canonical predicates: `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `legal_category`, `condition`, `exception_to`, `conflict`, and `normative_outcome`. No new public predicate proposal was introduced.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Salt from a meat bowl may be put into milk. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Salt not from a meat bowl produces no YD 95:7 meat-bowl conclusion. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | After-fact context keeps Mechaber permission without Rema lchatchila stringency. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Mechaber permission and Rema initial stringency are represented as a lchatchila stringency. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Run rows | Status |
+| --- | --- | ---: | --- |
+| positive | Mechaber permission plus dry-salt source-chain rationale | 2 | pass |
+| negative | Salt not from a meat bowl produces no YD 95:7 conclusion | 0 | pass |
+| boundary | Forbidden-bowl, moist-salt, dirty-hands, earthenware, and upstream boundaries | 7 | pass |
+| conflict | Mechaber/Rema conflict plus source-chain refinements | 9 | pass |
+| provenance | All source claims and rule-support facts are queryable | 20 | pass |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_7/validation-report.md`
+- QA run: `xlog/evidence/smicha86/u04/yd_95/seif_7/qa-run.yaml`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_7/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_7/explain/*.json`
-- Regression evidence: 58 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_95/seif_7/regression/`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_7/explain/*.json`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_95/seif_7/evidence-manifest.yaml`
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP or an explicitly logged derivative of a Sefaria MCP artifact.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
+- [ ] Source references are sufficient and came through Sefaria MCP.
+- [ ] Commentary/upstream expansion changes are semantically faithful.
+- [ ] Every first-pass claim/rule has a preserved/refined/split/rejected/escalated outcome.
+- [ ] XLOG rules encode the claims without unsupported assumptions.
+- [ ] Authority, dispute, exception, and lchatchila/after-fact boundaries are faithful.
+- [ ] Ontology reuse is acceptable; no canonical predicate was bypassed.
+- [ ] Validation scenarios cover meaningful positive, negative, boundary, conflict, and provenance cases.
 - [ ] Evidence links are complete.
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
-
 ```yaml
 human_verdict:
   slice_id: "smicha86_u04_s95_seif_7"
@@ -69,9 +89,7 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`

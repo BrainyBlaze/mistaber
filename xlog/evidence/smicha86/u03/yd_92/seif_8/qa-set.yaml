@@ -1,5 +1,5 @@
 slice_id: smicha86_u03_s92_seif_8
-generated_at: '2026-05-26T06:07:29Z'
+generated_at: '2026-06-01T09:30:00Z'
 validation_model: "real_xlog_scenarios_only"
 machine_validation_implemented_in: "scenario-local XLOG constraints"
 expected_outputs_are_review_evidence_only: true
@@ -26,14 +26,24 @@ scenarios:
       - "normative_outcome(rema, case_meat_drying_above_dairy_pots_cool_steam, drying_meat_over_dairy_pots_custom_permitted, claim_yd_92_8_cool_steam_and_drying_meat_permitted)"
   - id: boundary
     file: xlog/scenarios/smicha86/u03/yd_92/seif_8/boundary.xlog
-    purpose: "Covered-pan permission and lechatchila avoidance are separated from the uncovered yad-soledet steam rule."
+    purpose: "Covered-pan permission, lechatchila avoidance, and commentary source-chain boundaries are separated from the uncovered yad-soledet steam rule."
     source_claims:
       - claim_yd_92_8_covered_pan_permitted_like_touching_pots
       - claim_yd_92_8_lechatchila_avoid_steam_arrangement
+      - claim_yd_92_8_source_chain_liquid_steam_substance_boundary
+      - claim_yd_92_8_source_chain_lower_pan_contents_measure
+      - claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary
+      - claim_yd_92_8_source_chain_covered_touching_clean_surface
+      - claim_yd_92_8_source_chain_drying_meat_washing_boundary
     expected_outputs:
       - "normative_outcome(rema, case_covered_dairy_pan_under_meat_pot, all_permitted_when_lower_pan_covered, claim_yd_92_8_covered_pan_permitted_like_touching_pots)"
       - "normative_outcome(rema, case_covered_dairy_pan_under_meat_pot, covered_pan_like_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots)"
       - "normative_outcome(rema, case_deliberate_steam_arrangement, lechatchila_avoid_steam_arrangement, claim_yd_92_8_lechatchila_avoid_steam_arrangement)"
+      - "normative_outcome(source_chain, case_source_chain_steam_boundaries, liquid_steam_source_status_confirmed, claim_yd_92_8_source_chain_liquid_steam_substance_boundary)"
+      - "normative_outcome(source_chain, case_source_chain_steam_boundaries, lower_pan_contents_measure_confirmed, claim_yd_92_8_source_chain_lower_pan_contents_measure)"
+      - "normative_outcome(source_chain, case_source_chain_steam_boundaries, yad_soledet_upper_heat_boundary_confirmed, claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary)"
+      - "normative_outcome(source_chain, case_source_chain_steam_boundaries, covered_touching_clean_surface_boundary_confirmed, claim_yd_92_8_source_chain_covered_touching_clean_surface)"
+      - "normative_outcome(source_chain, case_source_chain_steam_boundaries, drying_meat_washing_boundary_confirmed, claim_yd_92_8_source_chain_drying_meat_washing_boundary)"
   - id: conflict
     file: xlog/scenarios/smicha86/u03/yd_92/seif_8/conflict.xlog
     purpose: "No unsupported authority conflict is emitted for this steam-transfer seif."
@@ -53,6 +63,12 @@ scenarios:
       - claim_yd_92_8_cool_steam_and_drying_meat_permitted
       - claim_yd_92_8_covered_pan_permitted_like_touching_pots
       - claim_yd_92_8_lechatchila_avoid_steam_arrangement
+      - claim_yd_92_8_source_chain_liquid_steam_substance_boundary
+      - claim_yd_92_8_source_chain_lower_pan_contents_measure
+      - claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary
+      - claim_yd_92_8_source_chain_covered_touching_clean_surface
+      - claim_yd_92_8_source_chain_drying_meat_washing_boundary
     expected_outputs:
-      - "source_claim(<claim>, ref_yd_92_8, _)"
+      - "source_ref(<ref>, <display>)"
+      - "source_claim(<claim>, <ref>, _)"
       - "supports_claim(<rule>, <claim>)"

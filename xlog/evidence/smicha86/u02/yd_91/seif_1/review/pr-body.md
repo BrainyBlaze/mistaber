@@ -7,57 +7,44 @@
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:1`.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:1` after commentary/upstream source-chain expansion.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+All source material was fetched through Sefaria MCP; direct HTTP and copied source text were not used.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 91:1` | `xlog/evidence/smicha86/u02/yd_91/seif_1/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_91_1_meat_cheese_contact_requires_washing`, `claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern` |
-| `Shulchan Arukh, Yoreh De'ah 91:1` | `xlog/evidence/smicha86/u02/yd_91/seif_1/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 91:1` | `xlog/evidence/smicha86/u02/yd_91/seif_1/sources/seif-links.json` | Commentary and link inventory | same |
+## Second-Pass Source Chain
+- Selected linked sources: 14
+- Skipped linked sources: 5 (duplicate Chullin singletons, two Peninei Halakhah modern secondary links, and off-seif Ba'er Hetev 91:4)
+- Selection ledger: `xlog/evidence/smicha86/u02/yd_91/seif_1/linked-source-selection.yaml`
+- Fetch ledger: `xlog/evidence/smicha86/u02/yd_91/seif_1/source-fetch-log.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_1/second-pass-outcomes.yaml`
+
+The expanded chain includes Tur, Chullin, Rambam/Mishneh Torah, Semag, Shakh, Ba'er Hetev, Kaf HaChayim, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti, and Rabbi Akiva Eiger.
+
+## What Changed In The Second Pass
+- Refined actual cold meat-cheese contact to require washing, not kelipah, and to permit after rinsing.
+- Refined same-towel wrapping so no actual contact is load-bearing.
+- Added dry-contact boundaries: ordinary both-dry contact needs no washing, but salted or sharp dry contact still needs washing.
+- Added scrubbing/scraping boundaries for grease, knife pressure, soft foods, and adhesive residue.
+- Added Tur-derived lchatchila raw-food and bread-contact boundaries without inventing public predicates.
+- Kept linked source-chain provenance in `smicha86_u02_s91_seif_1_sources.xlog` so normative runtime scenarios stay bounded.
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
 | --- | --- | --- | --- | --- |
-| `claim_yd_91_1_meat_cheese_contact_requires_washing` | `YD 91:1` | Meat and cheese that touched each other are permitted, but the place of contact must be washed. | rule | no |
-| `claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern` | `YD 91:1` | It is permitted to wrap meat and cheese in one towel, and possible future contact is not feared. | boundary | no |
-
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_1.xlog`
-- `xlog/scenarios/smicha86/u02/yd_91/seif_1/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_91/seif_1/**`
-- `xlog/goal-ledger.yaml`
-
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_1.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
-
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Cold meat and cheese that touched are permitted after washing the contact place. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Actual meat-cheese contact that has not been washed requires washing and does not receive the after-washing permission. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Meat and cheese may be wrapped in one towel because possible future contact is not feared. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Same-towel wrapping remains permitted; if actual contact happens, washing the contact place is the required response. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| `claim_yd_91_1_meat_cheese_contact_requires_washing` | `YD 91:1` | Cold meat-cheese contact requires washing and permits after rinsing. | rule | no |
+| `claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern` | `YD 91:1` | Same-towel wrapping is permitted where meat and cheese do not touch. | boundary | no |
+| `claim_yd_91_1_no_kelipah_for_cold_contact` | linked Chullin/Rambam | Cold contact requires washing but no kelipah. | rationale | no |
+| `claim_yd_91_1_both_dry_no_washing` | linked Shakh/Ba'er Hetev/Kereti/Kaf HaChayim | Ordinary both-dry contact needs no washing. | boundary | no |
+| `claim_yd_91_1_salted_or_sharp_dry_requires_washing` | linked Kaf HaChayim/Pitchei Teshuva/Pri Megadim/R. Akiva Eiger | Salted or sharp dry contact still requires washing. | boundary | no |
+| `claim_yd_91_1_grease_pressure_requires_scrubbing` | linked Kaf HaChayim/Pitchei Teshuva | Grease, knife pressure, or soft/adhesive residue may require scrubbing or scraping. | boundary | no |
+| `claim_yd_91_1_normally_washed_raw_food_lchatchila` | linked Tur | Raw food normally washed before use may be treated differently for lchatchila contact. | lchatchila_boundary | no |
+| `claim_yd_91_1_bread_contact_boundary` | linked Tur | Bread touched by meat/cheese should not be eaten with the opposite food. | boundary | no |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_1/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_1/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_1/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_87_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_12/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_13/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_91/seif_1/regression/yd_105_seif_14/qa-run.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_1/evidence-manifest.yaml`
-
-## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
@@ -71,8 +58,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`

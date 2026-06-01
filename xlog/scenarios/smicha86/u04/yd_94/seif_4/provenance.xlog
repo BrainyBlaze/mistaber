@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -12,9 +13,14 @@ private pred unexpected_support(symbol, symbol).
 expected_claim(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
 expected_claim(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
 expected_claim(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+expected_claim(claim_yd_94_4_source_chain_noten_taam_lifgam_boundary).
+expected_claim(claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary).
+expected_claim(claim_yd_94_4_source_chain_after_fact_reuse_boundary).
+expected_claim(claim_yd_94_4_source_chain_other_foods_custom_boundary).
+expected_claim(claim_yd_94_4_source_chain_known_milk_measure_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_4, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -28,6 +34,11 @@ expected_support(rule_yd_94_4_pot_permitted_non_ben_yomo, claim_yd_94_4_non_ben_
 expected_support(rule_yd_94_4_food_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
 expected_support(rule_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
 expected_support(rule_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+expected_support(rule_yd_94_4_source_chain_noten_taam_lifgam_boundary, claim_yd_94_4_source_chain_noten_taam_lifgam_boundary).
+expected_support(rule_yd_94_4_source_chain_spoon_vs_pot_initial_boundary, claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary).
+expected_support(rule_yd_94_4_source_chain_after_fact_reuse_boundary, claim_yd_94_4_source_chain_after_fact_reuse_boundary).
+expected_support(rule_yd_94_4_source_chain_other_foods_custom_boundary, claim_yd_94_4_source_chain_other_foods_custom_boundary).
+expected_support(rule_yd_94_4_source_chain_known_milk_measure_boundary, claim_yd_94_4_source_chain_known_milk_measure_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -45,5 +56,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_4, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

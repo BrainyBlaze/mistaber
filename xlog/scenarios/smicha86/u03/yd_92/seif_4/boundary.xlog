@@ -6,6 +6,12 @@ item(case_rema_partial_sauce_other_issur).
 item(case_liquid_loss_other_issur).
 item(case_dry_dry_any_issur).
 item(case_vessel_absorbed_issur).
+item(case_source_chain_meat_milk_distinction).
+item(case_source_chain_original_measure).
+item(case_source_chain_rema_scope).
+item(case_source_chain_liquid_exception).
+item(case_source_chain_dry_vessel).
+item(case_source_chain_authority_boundary).
 
 legal_category(case_rema_attached_other_issur, rema_custom).
 legal_category(case_rema_attached_other_issur, other_prohibition).
@@ -25,6 +31,18 @@ legal_category(case_liquid_loss_other_issur, later_mixed_with_other_heter).
 legal_category(case_liquid_loss_other_issur, significant_loss).
 legal_category(case_dry_dry_any_issur, dry_issur_mixed_with_dry_heter).
 legal_category(case_vessel_absorbed_issur, vessel_absorbed_issur).
+legal_category(case_source_chain_meat_milk_distinction, source_chain_review).
+legal_category(case_source_chain_meat_milk_distinction, meat_milk_distinction_source_chain).
+legal_category(case_source_chain_original_measure, source_chain_review).
+legal_category(case_source_chain_original_measure, upstream_meduma_and_chullin_chain).
+legal_category(case_source_chain_rema_scope, source_chain_review).
+legal_category(case_source_chain_rema_scope, rema_custom_commentary_chain).
+legal_category(case_source_chain_liquid_exception, source_chain_review).
+legal_category(case_source_chain_liquid_exception, liquid_loss_dry_dry_and_vessel_exceptions).
+legal_category(case_source_chain_dry_vessel, source_chain_review).
+legal_category(case_source_chain_dry_vessel, liquid_loss_dry_dry_and_vessel_exceptions).
+legal_category(case_source_chain_authority_boundary, source_chain_review).
+legal_category(case_source_chain_authority_boundary, extended_scope_dispute).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -46,6 +64,12 @@ expected_normative(rema, case_liquid_loss_other_issur, requires_sixty_against_or
 expected_normative(rema, case_dry_dry_any_issur, no_chann_dry_in_dry_any_prohibition, claim_yd_92_4_dry_dry_no_chann_any_issur).
 expected_normative(rema, case_vessel_absorbed_issur, vessel_absorption_no_chann, claim_yd_92_4_vessel_absorption_no_chann).
 expected_normative(rema, case_vessel_absorbed_issur, requires_sixty_against_absorbed_issur, claim_yd_92_4_vessel_absorption_no_chann).
+expected_normative(source_chain, case_source_chain_meat_milk_distinction, meat_milk_only_chann_reason_confirmed_by_commentaries, claim_yd_92_4_taz_shakh_reason_meat_milk_only).
+expected_normative(source_chain, case_source_chain_original_measure, other_issur_original_measure_supported_by_upstream_sources, claim_yd_92_4_gra_temurah_rambam_original_measure_chain).
+expected_normative(source_chain, case_source_chain_rema_scope, rema_custom_scope_boundaries_confirmed_by_commentaries, claim_yd_92_4_rema_commentaries_scope_boundaries).
+expected_normative(source_chain, case_source_chain_liquid_exception, liquid_loss_dry_dry_vessel_exceptions_confirmed, claim_yd_92_4_liquid_dry_vessel_exception_chain).
+expected_normative(source_chain, case_source_chain_dry_vessel, liquid_loss_dry_dry_vessel_exceptions_confirmed, claim_yd_92_4_liquid_dry_vessel_exception_chain).
+expected_normative(source_chain, case_source_chain_authority_boundary, authority_dispute_preserved_for_human_review, claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

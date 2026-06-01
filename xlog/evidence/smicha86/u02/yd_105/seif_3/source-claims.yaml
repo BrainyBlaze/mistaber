@@ -1,107 +1,1088 @@
 slice_id: smicha86_u02_s105_seif_3
-generated_at: '2026-05-25T18:42:59Z'
+generated_at: '2026-05-31T18:31:44+00:00'
 claims:
-  - id: claim_yd_105_3_hot_lower_permitted_forbids_all
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, forbidden item into hot permitted food"
-    normalized_claim: "A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as lower-dominates and entirely-prohibited outcomes."
-    rules:
-      - rule_yd_105_3_hot_lower_permitted_lower_dominates
-      - rule_yd_105_3_hot_lower_permitted_forbids_all
-  - id: claim_yd_105_3_hot_lower_forbidden_forbids_all
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, cold permitted food into hot forbidden food"
-    normalized_claim: "Cold permitted food falling into hot forbidden food is certainly entirely forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as lower-dominates and entirely-prohibited outcomes."
-    rules:
-      - rule_yd_105_3_hot_lower_forbidden_lower_dominates
-      - rule_yd_105_3_hot_lower_forbidden_forbids_all
-  - id: claim_yd_105_3_upper_hot_lower_cold_peel_only
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, upper hot and lower cold boundary"
-    normalized_claim: "When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as peel-layer-required rather than entire prohibition."
-    rules:
-      - rule_yd_105_3_upper_hot_lower_cold_peel
-  - id: claim_yd_105_3_rema_kli_rishon_scope
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema first-utensil scope"
-    normalized_claim: "Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire."
-    claim_role: condition
-    certainty: direct
-    notes: "Encoded as first-utensil scope applying only to immediate first-utensil heat."
-    rules:
-      - rule_yd_105_3_kli_rishon_scope
-  - id: claim_yd_105_3_rema_kli_sheni_no_prohibition
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema second-utensil exception"
-    normalized_claim: "If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as does-not-prohibit and permitted outcomes, and as an exception to the first-utensil scope."
-    rules:
-      - rule_yd_105_3_kli_sheni_no_prohibition
-      - rule_yd_105_3_kli_sheni_permitted
-  - id: claim_yd_105_3_rema_adjacent_both_hot_all_forbidden
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema adjacent both-hot case"
-    normalized_claim: "When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as an entirely-prohibited adjacent-contact outcome."
-    rules:
-      - rule_yd_105_3_adjacent_both_hot_forbids_all
-  - id: claim_yd_105_3_rema_adjacent_one_cold_peel_contact
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema adjacent one-cold case"
-    normalized_claim: "When one adjacent food is cold, the permitted food requires peeling at the place of contact."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a contact peel requirement."
-    rules:
-      - rule_yd_105_3_adjacent_one_cold_peel
-  - id: claim_yd_105_3_rema_food_in_vessel_tataah_gavar
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema food placed in opposite-status vessel"
-    normalized_claim: "When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a lower-dominates outcome for vessel contact."
-    rules:
-      - rule_yd_105_3_food_in_vessel_tataah
-  - id: claim_yd_105_3_rema_lamp_pouring_forbidden
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema lamp pouring lchatchila"
-    normalized_claim: "It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat."
-    claim_role: lchatchila_guidance
-    certainty: direct
-    notes: "Encoded as a forbidden-to-pour outcome."
-    rules:
-      - rule_yd_105_3_lamp_pouring_forbidden
-  - id: claim_yd_105_3_rema_lamp_bedieved_no_concern
-    source_ref: ref_yd_105_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
-    source_span: "Segment 3, Rema lamp pouring bedieved"
-    normalized_claim: "Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a bedieved exception to the lchatchila pouring prohibition."
-    rules:
-      - rule_yd_105_3_lamp_bedieved_no_concern
+- id: claim_yd_105_3_hot_lower_permitted_forbids_all
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, forbidden item into hot permitted food
+  normalized_claim: A hot or cold forbidden item that falls into hot permitted food
+    in a first-utensil heat context forbids everything because the lower item dominates
+    and heats the upper item.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+- id: claim_yd_105_3_hot_lower_forbidden_forbids_all
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, cold permitted food into hot forbidden food
+  normalized_claim: Cold permitted food falling into hot forbidden food is certainly
+    entirely forbidden.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+- id: claim_yd_105_3_upper_hot_lower_cold_peel_only
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, upper hot and lower cold boundary
+  normalized_claim: When the upper item is hot and the lower item is cold, only a
+    peel thickness is forbidden, even if the hot upper item is forbidden.
+  claim_role: boundary
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_rema_kli_rishon_scope
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema first-utensil scope
+  normalized_claim: Rema limits the preceding heat-transfer rules to first-utensil
+    heat, such as immediately after removal from the fire.
+  claim_role: condition
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_kli_rishon_scope
+- id: claim_yd_105_3_rema_kli_sheni_no_prohibition
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema second-utensil exception
+  normalized_claim: If the forbidden item was already in a second utensil and permitted
+    food was then placed next to or on it, it does not prohibit at all because a second
+    utensil does not prohibit.
+  claim_role: exception
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+- id: claim_yd_105_3_rema_adjacent_both_hot_all_forbidden
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema adjacent both-hot case
+  normalized_claim: When two foods are placed next to each other and both are hot
+    with first-utensil heat, everything is forbidden.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+- id: claim_yd_105_3_rema_adjacent_one_cold_peel_contact
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema adjacent one-cold case
+  normalized_claim: When one adjacent food is cold, the permitted food requires peeling
+    at the place of contact.
+  claim_role: boundary
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_adjacent_one_cold_peel
+- id: claim_yd_105_3_rema_food_in_vessel_tataah_gavar
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema food placed in opposite-status vessel
+  normalized_claim: When forbidden food is placed in a permitted vessel or the reverse,
+    the lower-dominates rule also applies as with two pieces.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+- id: claim_yd_105_3_rema_lamp_pouring_forbidden
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema lamp pouring lchatchila
+  normalized_claim: It is forbidden initially to pour from a vessel containing permitted
+    fat into a burning lamp containing forbidden fat.
+  claim_role: lchatchila_guidance
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_lamp_pouring_forbidden
+- id: claim_yd_105_3_rema_lamp_bedieved_no_concern
+  source_ref: ref_yd_105_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:3
+  source_span: Segment 3, Rema lamp pouring bedieved
+  normalized_claim: Post facto, there is no concern for the permitted-fat-into-forbidden-fat
+    lamp case.
+  claim_role: exception
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+- id: claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4
+  source_ref: linked_shulchan_arukh_yoreh_deah_91_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:4
+  source_span: cross-siman lower-dominates source context linked to YD 105:3
+  normalized_claim: Shulchan Arukh, Yoreh De'ah 91:4 is selected as linked commentary
+    or upstream source-chain evidence for YD 105:3; cross-siman lower-dominates source
+    context linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:5
+  source_span: major Taz commentary directly tagged on adjacent-contact peel boundary
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:5 is selected as
+    Taz commentary evidence for YD 105:3; major Taz commentary directly tagged on
+    adjacent-contact peel boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: major Taz commentary directly tagged on lamp-pouring clause
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:6 is selected as
+    Taz commentary evidence for YD 105:3; major Taz commentary directly tagged on
+    lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_3
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_3
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:3
+  source_span: commentary directly tagged on YD 105:3 heat-transfer clause
+  normalized_claim: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:3 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; commentary directly
+    tagged on YD 105:3 heat-transfer clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:4
+  source_span: commentary directly tagged on YD 105:3 adjacent/contact clause
+  normalized_claim: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:4 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; commentary directly
+    tagged on YD 105:3 adjacent/contact clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:5
+  source_span: commentary directly tagged on YD 105:3 lamp clause
+  normalized_claim: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:5 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; commentary directly
+    tagged on YD 105:3 lamp clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:6:1
+  source_span: major Shakh commentary directly tagged on lower-dominates hot-lower
+    clause
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:6:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on lower-dominates hot-lower clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:7:1
+  source_span: major Shakh commentary directly tagged on second-utensil exception
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:7:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on second-utensil exception.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:8:1
+  source_span: major Shakh commentary directly tagged on adjacent both-hot clause
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:8:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on adjacent both-hot clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:9:1
+  source_span: major Shakh commentary directly tagged on adjacent one-cold peel clause
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:9:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on adjacent one-cold peel clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:10:1
+  source_span: major Shakh commentary directly tagged on food-in-vessel tataah clause
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:10:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on food-in-vessel tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:11:1
+  source_span: major Shakh commentary directly tagged on lamp-pouring clause
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:11:1 is selected
+    as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged
+    on lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_shulchan_arukh_yoreh_deah_94
+  source_ref: linked_shulchan_arukh_yoreh_deah_94
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94
+  source_span: cross-siman knife/vessel-contact reference in Rema
+  normalized_claim: Shulchan Arukh, Yoreh De'ah 94 is selected as linked commentary
+    or upstream source-chain evidence for YD 105:3; cross-siman knife/vessel-contact
+    reference in Rema.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_pesachim_76a_1
+  source_ref: linked_pesachim_76a_1
+  sefaria_ref: Pesachim 76a:1
+  source_span: upstream Bavli source-chain anchor for tataah gavar
+  normalized_claim: Pesachim 76a:1 is selected as upstream Bavli source-chain evidence
+    for YD 105:3; upstream Bavli source-chain anchor for tataah gavar.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_mishneh_torah_forbidden_foods_9_17
+  source_ref: linked_mishneh_torah_forbidden_foods_9_17
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:17
+  source_span: Rambam upstream source for hot forbidden/permitted transfer rule
+  normalized_claim: Mishneh Torah, Forbidden Foods 9:17 is selected as Rambam source-chain
+    evidence for YD 105:3 hot/cold transfer law; Rambam upstream source for hot forbidden/permitted
+    transfer rule.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_pesachim_76a_8_9
+  source_ref: linked_pesachim_76a_8_9
+  sefaria_ref: Pesachim 76a:8-9
+  source_span: upstream Bavli source-chain anchor for hot/cold upper-lower transfer
+  normalized_claim: Pesachim 76a:8-9 is selected as upstream Bavli source-chain evidence
+    for YD 105:3; upstream Bavli source-chain anchor for hot/cold upper-lower transfer.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: digest commentary directly tagged on second-utensil exception
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:7 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; digest commentary
+    directly tagged on second-utensil exception.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: digest commentary directly tagged on adjacent both-hot clause
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:8 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; digest commentary
+    directly tagged on adjacent both-hot clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: digest commentary directly tagged on adjacent one-cold peel clause
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:9 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; digest commentary
+    directly tagged on adjacent one-cold peel clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: digest commentary directly tagged on food-in-vessel tataah clause
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:10 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary
+    directly tagged on food-in-vessel tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: digest commentary directly tagged on lamp-pouring clause
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:11 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary
+    directly tagged on lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_sefer_mitzvot_gadol_negative_commandments_143
+  source_ref: linked_sefer_mitzvot_gadol_negative_commandments_143
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 143
+  source_span: upstream halakhic source linked through Ein Mishpat
+  normalized_claim: Sefer Mitzvot Gadol, Negative Commandments 143 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:3; upstream halakhic
+    source linked through Ein Mishpat.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_39_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_39_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:39:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:39:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_40_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_40_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:40:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:40:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_41_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_41_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:41:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:41:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_42_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_42_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:42:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:42:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_43_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_43_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:43:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:43:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_44_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_44_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:44:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:44:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_45_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_45_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:45:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:45:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_46_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_46_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:46:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:46:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_47_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_47_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:47:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:47:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_48_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_48_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:48:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:48:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_49_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_49_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:49:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:49:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_50_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_50_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:50:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:50:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_51_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_51_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:51:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:51:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_52_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_52_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:52:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:52:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_53_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_53_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:53:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:53:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_54_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_54_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:54:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:54:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_55_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_55_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:55:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:3
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:55:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary
+    directly linked to YD 105:3.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:16
+  source_span: Beur HaGra source-chain note for lower-dominates hot-lower clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:16 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for lower-dominates
+    hot-lower clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:17
+  source_span: Beur HaGra source-chain note for first-utensil scope
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:17 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for first-utensil
+    scope.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_rishon_scope
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:18
+  source_span: Beur HaGra source-chain note for second-utensil exception
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:18 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for second-utensil
+    exception.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:19
+  source_span: Beur HaGra source-chain note for adjacent both-hot and one-cold clauses
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:19 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for adjacent
+    both-hot and one-cold clauses.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:20
+  source_span: Beur HaGra source-chain note for food-in-vessel tataah clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:20 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for food-in-vessel
+    tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:21
+  source_span: Beur HaGra source-chain note for lamp-pouring clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:21 is selected as
+    Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for lamp-pouring
+    clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Be'er HaGolah source marker for Rema YD 105:3 clauses
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:7 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; Be'er HaGolah
+    source marker for Rema YD 105:3 clauses.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Pitchei Teshuva commentary directly tagged on the seif opening heat-transfer
+    clause
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:8 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; Pitchei Teshuva
+    commentary directly tagged on the seif opening heat-transfer clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: Pitchei Teshuva commentary directly tagged on adjacent both-hot clause
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:9 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; Pitchei Teshuva
+    commentary directly tagged on adjacent both-hot clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:5:1-3
+  source_span: Pri Megadim supercommentary on Taz for YD 105:3 adjacent-contact boundary
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:5:1-3 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim supercommentary
+    on Taz for YD 105:3 adjacent-contact boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:6:1-3
+  source_span: Pri Megadim supercommentary on Taz for YD 105:3 lamp-pouring boundary
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:6:1-3 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim supercommentary
+    on Taz for YD 105:3 lamp-pouring boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:6:1
+  source_span: Pri Megadim on Shakh for lower-dominates hot-lower clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:6:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    lower-dominates hot-lower clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:7:1
+  source_span: Pri Megadim on Shakh for second-utensil exception
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:7:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    second-utensil exception.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:8:1
+  source_span: Pri Megadim on Shakh for adjacent both-hot clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:8:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    adjacent both-hot clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:9:1
+  source_span: Pri Megadim on Shakh for adjacent one-cold peel clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:9:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    adjacent one-cold peel clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:10:1
+  source_span: Pri Megadim on Shakh for food-in-vessel tataah clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:10:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    food-in-vessel tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:11:1
+  source_span: Pri Megadim on Shakh for lamp-pouring clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:11:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for
+    lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Kereti commentary directly tagged on upper-hot/lower-cold boundary
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly
+    tagged on upper-hot/lower-cold boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: Kereti commentary directly tagged on second-utensil exception
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:9 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly
+    tagged on second-utensil exception.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_10
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Kereti commentary directly tagged on food-in-vessel tataah clause
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:10 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly
+    tagged on food-in-vessel tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_11
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: Kereti commentary directly tagged on lamp-pouring clause
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:11 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly
+    tagged on lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 105:6
+  source_span: Peleti commentary directly tagged on adjacent both-hot clause
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 105:6 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly
+    tagged on adjacent both-hot clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Peleti commentary directly tagged on food-in-vessel tataah clause
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 105:7 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly
+    tagged on food-in-vessel tataah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_food_in_vessel_tataah
+  - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+  - rule_yd_105_3_hot_lower_permitted_lower_dominates
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Peleti commentary directly tagged on lamp-pouring clause
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly
+    tagged on lamp-pouring clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+- id: claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: R. Akiva Eiger commentary directly tagged on adjacent one-cold/lamp
+    source chain
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:9 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:3; R. Akiva
+    Eiger commentary directly tagged on adjacent one-cold/lamp source chain.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - rule_yd_105_3_adjacent_one_cold_peel
+  - rule_yd_105_3_lamp_bedieved_no_concern
+  - rule_yd_105_3_lamp_pouring_forbidden
+  - rule_yd_105_3_source_chain_provenance
+  - rule_yd_105_3_upper_hot_lower_cold_peel
+- id: claim_yd_105_3_ran_on_chullin_41b
+  source_ref: linked_ran_on_chullin_41b
+  sefaria_ref: Ran on Chullin 41b
+  source_span: Ran source-chain context cited by Rema for second-utensil boundary
+  normalized_claim: Ran on Chullin 41b is selected as linked commentary or upstream
+    source-chain evidence for YD 105:3; Ran source-chain context cited by Rema for
+    second-utensil boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_3_kli_sheni_no_prohibition
+  - rule_yd_105_3_kli_sheni_permitted
+  - rule_yd_105_3_source_chain_provenance
 open_questions: []

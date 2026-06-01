@@ -1,45 +1,113 @@
 slice_id: smicha86_u04_s95_seif_1
-generated_at: '2026-05-26T12:03:00Z'
+generated_at: '2026-06-01T14:38:34+00:00'
 claims:
-  - id: claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach
-    source_ref: ref_yd_95_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
-    source_span: "Segment 1, fish cooked in a well-washed meat pot"
-    normalized_claim: "Fish cooked in a well-washed meat pot with no fat attached may be eaten with kutach."
-    claim_role: clean_meat_pot_cooked_fish_kutach_permission
-    certainty: direct
-    notes: "Encoded as a clean meat-pot cooked-fish permission."
-    rules:
-      - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
-  - id: claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach
-    source_ref: ref_yd_95_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
-    source_span: "Segment 1, fish roasted in a well-washed meat pot"
-    normalized_claim: "Fish roasted in a well-washed meat pot with no fat attached may be eaten with kutach."
-    claim_role: clean_meat_pot_roasted_fish_kutach_permission
-    certainty: direct
-    notes: "Encoded as the roasted-fish boundary of the same clean-pot permission."
-    rules:
-      - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
-  - id: claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
-    source_ref: ref_yd_95_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
-    source_span: "Segment 1, because it is noten taam bar noten taam of permitted taste"
-    normalized_claim: "The clean-pot permission is because the absorbed meat taste is secondary transfer of permitted taste."
-    claim_role: nat_bar_nat_deheteira_rationale
-    certainty: direct
-    notes: "Encoded as the clean-pot rules' nat_bar_nat_deheteira_context condition and provenance support."
-    rules:
-      - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
-      - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
-  - id: claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
-    source_ref: ref_yd_95_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
-    source_span: "Segment 1, unwashed pot residue greater than one-sixtieth of the fish"
-    normalized_claim: "If the meat pot was not well washed and attached substance on the pot is more than one-sixtieth against the fish, the fish may not be eaten with kutach."
-    claim_role: unclean_meat_pot_residue_over_sixty_kutach_prohibition
-    certainty: direct
-    notes: "Encoded as a forbidden-with-kutach outcome for the residue-over-sixty case."
-    rules:
-      - rule_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+- id: claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach
+  source_ref: ref_yd_95_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:1
+  source_span: Segment 1, cooked fish in a clean meat pot
+  normalized_claim: Fish cooked in a well-washed meat pot with no fat attached may
+    be eaten with kutach.
+  claim_role: cooked_fish_clean_pot_permission
+  certainty: direct
+  notes: Preserved direct first-pass claim.
+  rules:
+  - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
+- id: claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach
+  source_ref: ref_yd_95_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:1
+  source_span: Segment 1, roasted fish in a clean meat pot
+  normalized_claim: Fish roasted in a well-washed meat pot with no fat attached may
+    be eaten with kutach.
+  claim_role: roasted_fish_clean_pot_permission
+  certainty: direct
+  notes: Preserved direct first-pass claim.
+  rules:
+  - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
+- id: claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
+  source_ref: ref_yd_95_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:1
+  source_span: Segment 1, nat bar nat deheteira rationale
+  normalized_claim: The clean-pot permission is because the absorbed meat taste is
+    secondary transfer of permitted taste.
+  claim_role: nat_bar_nat_deheteira_rationale
+  certainty: direct
+  notes: Preserved direct first-pass claim.
+  rules:
+  - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
+  - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
+- id: claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+  source_ref: ref_yd_95_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:1
+  source_span: Segment 1, unwashed pot residue more than one-sixtieth
+  normalized_claim: If the meat pot was not well washed and attached substance on
+    the pot is more than one-sixtieth against the fish, the fish may not be eaten
+    with kutach.
+  claim_role: unclean_pot_residue_forbidden_boundary
+  certainty: direct
+  notes: Preserved direct first-pass claim.
+  rules:
+  - rule_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+- id: claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+  source_ref: linked_chullin_111b_18
+  sefaria_ref: Chullin 111b:18; Mishneh Torah Forbidden Foods 9:23; Semag; Taz; Gra
+  source_span: Talmud/Rambam nat-bar-nat basis
+  normalized_claim: 'Chullin, Rambam, Semag, Taz, Gra, and the direct seif ground
+    the permission in nat-bar-nat deheteira: meat taste passes through a vessel into
+    fish while both tastes are still permitted.'
+  claim_role: source_chain_talmud_rambam_nat_bar_nat_basis
+  certainty: source_chain
+  notes: Second-pass source-chain claim.
+  rules:
+  - rule_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+- id: claim_yd_95_1_source_chain_lchatchila_bedieved_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_1_1
+  sefaria_ref: Kaf HaChayim 95:1; Kereti 95:1; Ben Ish Hai Korach 13; Rema-facing
+    commentaries
+  source_span: Initial cooking versus after-the-fact eating boundary
+  normalized_claim: Kaf HaChayim, Kereti, and Ben Ish Hai distinguish after-the-fact
+    fish already cooked in a clean meat pot from intentionally cooking in a meat pot
+    in order to eat with dairy; Ashkenazi practice is stricter at the eating stage.
+  claim_role: source_chain_lchatchila_bedieved_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim.
+  rules:
+  - rule_yd_95_1_source_chain_lchatchila_bedieved_boundary
+- id: claim_yd_95_1_source_chain_roasting_dispute_boundary
+  source_ref: linked_tur_yoreh_deah_95_1
+  sefaria_ref: Tur YD 95:1; Gra 95:1; Peri Megadim; Kereti
+  source_span: Cooked-versus-roasted dispute boundary
+  normalized_claim: Tur, Gra, Peri Megadim, Kereti, and the Mechaber record the cooked-versus-roasted
+    dispute, while this seif follows the Mechaber outcome that both cooked and roasted
+    fish in a clean meat pot may be eaten with kutach.
+  claim_role: source_chain_roasting_dispute_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim.
+  rules:
+  - rule_yd_95_1_source_chain_roasting_dispute_boundary
+- id: claim_yd_95_1_source_chain_clean_pot_stam_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_1_1
+  sefaria_ref: Shakh 95:1; Baer Hetev 95:1; Kereti 95:2; Peri Megadim SD; Kaf HaChayim
+    95:15
+  source_span: Clean-pot/stam-pot and washing-water boundary
+  normalized_claim: Shakh, Baer Hetev, Kereti, Peri Megadim, and Kaf HaChayim explain
+    that a normal cooking pot is not presumed to have attached fat unless known unwashed;
+    known residue or washing-water cases remain a separate stricter boundary.
+  claim_role: source_chain_clean_pot_stam_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim.
+  rules:
+  - rule_yd_95_1_source_chain_clean_pot_stam_boundary
+- id: claim_yd_95_1_source_chain_deheteira_not_issura_charif_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_95_1
+  sefaria_ref: Taz 95:1; Ben Ish Hai Korach 16; Gra; Peri Megadim; Torah/Mishnah/Rambam
+    baseline
+  source_span: Nat-bar-nat applies to permitted taste, not issur or charif cases
+  normalized_claim: Taz, Ben Ish Hai, Gra, Peri Megadim, and the Torah/Mishnah/Rambam
+    baseline limit nat-bar-nat to permitted meat-milk taste; actual forbidden substance
+    and sharp-food cases do not inherit the leniency.
+  claim_role: source_chain_deheteira_not_issura_charif_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim.
+  rules:
+  - rule_yd_95_1_source_chain_deheteira_not_issura_charif_boundary
 open_questions: []

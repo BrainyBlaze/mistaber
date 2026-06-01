@@ -1,36 +1,318 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_1/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                    | c2                                                                                                                                                                         |
-+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  | A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden.             |
-| claim_yd_105_1_less_than_24h_rinsing_sufficient       | If the cold soaking lasted less than twenty-four hours, rinsing is sufficient.                                                                                             |
-| claim_yd_105_1_rema_outside_brine_forbidden_by_spread | Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking. |
-| claim_yd_105_1_outside_brine_lenient_view             | Rema records that some authorities are lenient regarding the part outside the pickling liquid.                                                                             |
-| claim_yd_105_1_uncertain_kavush_forbidden             | Rema rules that doubtful kavush is forbidden.                                                                                                                              |
-| claim_yd_105_1_meat_milk_uncertain_kavush_lenient     | Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking.                                       |
-| claim_yd_105_1_brine_vinegar_boiling_time_like_cooked | If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked.                                        |
-| claim_yd_105_1_brine_vinegar_short_time_peel_only     | If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden.                                                                   |
-+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c1                                                           | c2                                                                                                                                                                                                |
++----------------------------------------------------------------------+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all                 | ref_yd_105_1                                                 | A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden.                                    |
+| claim_yd_105_1_less_than_24h_rinsing_sufficient                      | ref_yd_105_1                                                 | If the cold soaking lasted less than twenty-four hours, rinsing is sufficient.                                                                                                                    |
+| claim_yd_105_1_rema_outside_brine_forbidden_by_spread                | ref_yd_105_1                                                 | Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking.                        |
+| claim_yd_105_1_outside_brine_lenient_view                            | ref_yd_105_1                                                 | Rema records that some authorities are lenient regarding the part outside the pickling liquid.                                                                                                    |
+| claim_yd_105_1_uncertain_kavush_forbidden                            | ref_yd_105_1                                                 | Rema rules that doubtful kavush is forbidden.                                                                                                                                                     |
+| claim_yd_105_1_meat_milk_uncertain_kavush_lenient                    | ref_yd_105_1                                                 | Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking.                                                              |
+| claim_yd_105_1_brine_vinegar_boiling_time_like_cooked                | ref_yd_105_1                                                 | If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked.                                                               |
+| claim_yd_105_1_brine_vinegar_short_time_peel_only                    | ref_yd_105_1                                                 | If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden.                                                                                          |
+| claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1        | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1        | Taz challenges treating a vessel as forbidden after twenty-four-hour cold soaking, arguing that at the time kavush status completes the absorbed taste is not ben-yomo and is permitted bedieved. |
+| claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2        | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2        | Taz records the lenient ruling for the portion outside the pickling liquid.                                                                                                                       |
+| claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3        | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3        | Taz reads doubtful kavush as a case where the item is seen soaking but the elapsed twenty-four-hour period is doubtful, and he questions the strict ruling by invoking chazakah.                  |
+| claim_yd_105_1_tur_yoreh_deah_105_1                                  | linked_tur_yoreh_deah_105_1                                  | Tur is the upstream halakhic source for the seif's kavush/taste-transfer framework.                                                                                                               |
+| claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1        | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1        | Yad Avraham is selected as a traditional directly linked commentary on the kavush clauses of YD 105:1.                                                                                            |
+| claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2        | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2        | Yad Avraham is selected as a traditional directly linked commentary on the kavush clauses of YD 105:1.                                                                                            |
+| claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1     | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1     | Shakh treats the lenient outside-liquid view as primary for ordinary kavush, while noting stricter boundaries for fatty prohibition and related salting cases.                                    |
+| claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2   | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2   | Shakh disputes equating ordinary vinegar with brine and rules that vinegar follows the normal twenty-four-hour kavush threshold.                                                                  |
+| claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1     | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1     | Shakh explains that below the brine threshold there is no kavush, but brine still has an immediate meliah-like heat effect for peel-level prohibition.                                            |
+| claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1     | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1     | Shakh cross-references the salting/brine rules that bound the YD 105:1 brine clause.                                                                                                              |
+| claim_yd_105_1_chullin_97b_4_6                                       | linked_chullin_97b_4_6                                       | Chullin preserves Shmuel's formulation that salty is like hot and kavush is like cooked, grounding the seif's core analogy.                                                                       |
+| claim_yd_105_1_pesachim_76a_11_14                                    | linked_pesachim_76a_11_14                                    | Pesachim links cold-with-cold rinsing, salty-like-hot, and kavush-like-cooked boundaries.                                                                                                         |
+| claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1         | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1         | Ba'er Hetev records the dispute between Issur ve-Heter's vessel stringency and Taz/Shakh's bedieved leniency for cold-soaked vessels.                                                             |
+| claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2         | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2         | Ba'er Hetev summarizes Shakh's ordinary outside-liquid leniency.                                                                                                                                  |
+| claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3         | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3         | Ba'er Hetev records Taz's doubt argument and later rejection of that leniency.                                                                                                                    |
+| claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4         | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4         | Ba'er Hetev records Shakh's position that ordinary vinegar requires twenty-four hours rather than the quick brine threshold.                                                                      |
+| claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5         | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5         | Ba'er Hetev records that brine is immediately meliah-like for peel-level prohibition before the full kavush threshold.                                                                            |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1     | Kaf HaChayim records the vessel-kavush dispute and allows reliance on lenient views only under major-loss conditions.                                                                             |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1     | Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.                                               |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1     | Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.                                               |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1     | Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.                                               |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1     | Kaf HaChayim continues the vessel-kavush discussion, including material distinctions and remediation of vessels that absorbed through cold soaking.                                               |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1     | Kaf HaChayim records that interrupted soaking does not combine into a continuous twenty-four-hour kavush period bedieved.                                                                         |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1     | Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.                 |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1     | Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.                                                         |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1     | Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.                                                         |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1    | Kaf HaChayim records the outside-liquid dispute, with leniency for ordinary kavush and stringency for fatty or sharp brine/vinegar cases.                                                         |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1    | Kaf HaChayim distinguishes ordinary kavush from cooked hot-liquid cases where the outside portion can be counted more stringently.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1    | Kaf HaChayim distinguishes ordinary kavush from cooked hot-liquid cases where the outside portion can be counted more stringently.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1    | Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1    | Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1    | Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1    | Kaf HaChayim refines doubtful kavush: elapsed-time doubt is generally strict, but some location and chazakah cases remain lenient.                                                                |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1    | Kaf HaChayim limits the meat-with-milk doubtful-kavush leniency when the item will later be cooked, because later cooking revives a Torah-level concern.                                          |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1    | Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.                        |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1    | Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.                        |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1    | Kaf HaChayim records the dispute over vinegar: the Mechaber's quick threshold applies to strong vinegar, while ordinary or doubtful vinegar can require twenty-four hours.                        |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1    | Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.                 |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1    | Kaf HaChayim records that kavush requires a solid in a liquid medium; two solids, two liquids, hard frozen media, and some oils do not automatically fit the seif's kavush model.                 |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1    | Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.                    |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1    | Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.                    |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1    | Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.                    |
+| claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1    | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1    | Kaf HaChayim records brine-specific limits: brine must be sufficiently salty, below-threshold brine creates peel-level prohibition, and full kavush can be nullified by sixty.                    |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9         | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9         | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10        | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10        | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11        | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11        | Beur HaGra anchors the seif's kavush and brine/vinegar clauses in Bavli and Rishonim source chains.                                                                                               |
+| claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1       | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1       | Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.                                                                            |
+| claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2       | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2       | Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.                                                                            |
+| claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3       | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3       | Be'er HaGolah supplies source-chain citations for the seif's kavush, outside-liquid, doubt, and brine/vinegar clauses.                                                                            |
+| claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1    | Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.                                                                                                 |
+| claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2    | Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.                                                                                                 |
+| claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3    | Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.                                                                                                 |
+| claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4    | Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.                                                                                                 |
+| claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5    | Pitchei Teshuva points to later responsa and cross-references on the kavush and doubt boundaries.                                                                                                 |
+| claim_yd_105_1_chullin_97b_4                                         | linked_chullin_97b_4                                         | Chullin preserves Shmuel's formulation that salty is like hot and kavush is like cooked, grounding the seif's core analogy.                                                                       |
+| claim_yd_105_1_mishneh_torah_forbidden_foods_15_34                   | linked_mishneh_torah_forbidden_foods_15_34                   | Rambam records that brine from forbidden salted foods transfers prohibition and that pickled non-kosher fish can prohibit unless there is sufficient nullification.                               |
+| claim_yd_105_1_mishneh_torah_heave_offerings_15_9                    | linked_mishneh_torah_heave_offerings_15_9                    | Rambam records produce-pickling boundaries where some sharp species transfer prohibition through pickling and others do not.                                                                      |
+| claim_yd_105_1_mishneh_torah_heave_offerings_15_10                   | linked_mishneh_torah_heave_offerings_15_10                   | Rambam's olive-pickling rule shows that surface condition affects whether pickled items absorb from each other.                                                                                   |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 | Pri Megadim surveys kavush fundamentals: liquid medium, timing, interruption, vessels, Torah status, and whether kavush is literally cooked or only transfers taste.                              |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5  | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5  | Pri Megadim comments on the outside-liquid leniency and its limits.                                                                                                                               |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8  | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8  | Pri Megadim analyzes Taz's doubtful-kavush argument and the chazakah boundary.                                                                                                                    |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5      | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5      | Pri Megadim on Shakh records the outside-liquid leniency and fatty-prohibition limitation.                                                                                                        |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4      | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4      | Pri Megadim on Shakh records the ordinary-vinegar versus brine threshold dispute.                                                                                                                 |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1        | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1        | Pri Megadim on Shakh records the peel-level brine effect before full kavush.                                                                                                                      |
+| claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1        | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1        | Pri Megadim supplies a supercommentary cross-reference for the brine and salting boundary.                                                                                                        |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_1             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_1             | Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.                                                                                                      |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_2             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_2             | Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.                                                                                                      |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_3             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_3             | Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.                                                                                                      |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_4             | Kereti distinguishes a strict doubt about which item was kavush for twenty-four hours from a lenient chazakah case where elapsed time itself is doubtful.                                         |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_5             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_5             | Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.                                                                                                      |
+| claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_6             | linked_kereti_on_shulchan_arukh_yoreh_deah_105_6             | Kereti comments on the direct YD 105:1 kavush, outside-liquid, and brine/vinegar boundaries.                                                                                                      |
+| claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_1             | linked_peleti_on_shulchan_arukh_yoreh_deah_105_1             | Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.                                                                                                       |
+| claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_2             | linked_peleti_on_shulchan_arukh_yoreh_deah_105_2             | Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.                                                                                                       |
+| claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3             | linked_peleti_on_shulchan_arukh_yoreh_deah_105_3             | Peleti narrows the strict doubtful-kavush rule to cases like two vessels or pieces where one certainly reached the threshold, while chazakah can permit pure elapsed-time doubt.                  |
+| claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_4             | linked_peleti_on_shulchan_arukh_yoreh_deah_105_4             | Peleti supplies direct commentary for the outside-liquid, doubt, and brine/vinegar clauses.                                                                                                       |
+| claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1  | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1  | R. Akiva Eiger records that twenty-four-hour kavush requires continuity in the same water; replacing the water or removing the piece interrupts the threshold.                                    |
+| claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2  | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2  | R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.                                                                                                                       |
+| claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3  | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3  | R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.                                                                                                                       |
+| claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4  | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4  | R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.                                                                                                                       |
+| claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5  | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5  | R. Akiva Eiger supplies direct notes on the YD 105:1 source-chain boundary.                                                                                                                       |
+| claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1    | linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1    | Mateh Yehonatan explains how taste can begin before twenty-four hours but only reaches operative taam k'ikar at the full kavush threshold, addressing the vessel noten-taam-lifgam objection.     |
+| claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11                    | linked_arukh_hashulchan_yoreh_deah_105_11                    | Arukh HaShulchan restates the seif and distinguishes strong vinegar, which can follow the quick threshold, from weak vinegar, which follows ordinary liquids.                                     |
+| claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1    | linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1    | Nekudot HaKesef rejects Taz's doubt leniency by arguing that the item's chazakah has already been weakened because it is known to be soaking.                                                     |
++----------------------------------------------------------------------+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+--------------------------------------------------+-------------------------------------------------------+
-| c0                                               | c1                                                    |
-+--------------------------------------------------+-------------------------------------------------------+
-| rule_yd_105_1_24h_cold_soak_cooked_status        | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  |
-| rule_yd_105_1_24h_cold_soak_prohibits_all        | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  |
-| rule_yd_105_1_less_than_24h_rinsing              | claim_yd_105_1_less_than_24h_rinsing_sufficient       |
-| rule_yd_105_1_outside_brine_forbidden            | claim_yd_105_1_rema_outside_brine_forbidden_by_spread |
-| rule_yd_105_1_outside_brine_lenient              | claim_yd_105_1_outside_brine_lenient_view             |
-| rule_yd_105_1_uncertain_kavush_forbidden         | claim_yd_105_1_uncertain_kavush_forbidden             |
-| rule_yd_105_1_meat_milk_uncertain_kavush_lenient | claim_yd_105_1_meat_milk_uncertain_kavush_lenient     |
-| rule_yd_105_1_brine_vinegar_cooked_status        | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
-| rule_yd_105_1_brine_vinegar_prohibits_all        | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
-| rule_yd_105_1_brine_vinegar_short_peel           | claim_yd_105_1_brine_vinegar_short_time_peel_only     |
-+--------------------------------------------------+-------------------------------------------------------+
++-------------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                    | c1                                                                   |
++-------------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all                 |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_tur_yoreh_deah_105_1                                  |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1        |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2        |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_chullin_97b_4_6                                       |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_pesachim_76a_11_14                                    |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9         |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10        |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11        |
+| rule_yd_105_1_24h_cold_soak_cooked_status             | claim_yd_105_1_chullin_97b_4                                         |
+| rule_yd_105_1_24h_cold_soak_prohibits_all             | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all                 |
+| rule_yd_105_1_24h_cold_soak_prohibits_all             | claim_yd_105_1_tur_yoreh_deah_105_1                                  |
+| rule_yd_105_1_less_than_24h_rinsing                   | claim_yd_105_1_less_than_24h_rinsing_sufficient                      |
+| rule_yd_105_1_less_than_24h_rinsing                   | claim_yd_105_1_pesachim_76a_11_14                                    |
+| rule_yd_105_1_outside_brine_forbidden                 | claim_yd_105_1_rema_outside_brine_forbidden_by_spread                |
+| rule_yd_105_1_outside_brine_lenient                   | claim_yd_105_1_outside_brine_lenient_view                            |
+| rule_yd_105_1_uncertain_kavush_forbidden              | claim_yd_105_1_uncertain_kavush_forbidden                            |
+| rule_yd_105_1_meat_milk_uncertain_kavush_lenient      | claim_yd_105_1_meat_milk_uncertain_kavush_lenient                    |
+| rule_yd_105_1_brine_vinegar_cooked_status             | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked                |
+| rule_yd_105_1_brine_vinegar_prohibits_all             | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked                |
+| rule_yd_105_1_brine_vinegar_short_peel                | claim_yd_105_1_brine_vinegar_short_time_peel_only                    |
+| rule_yd_105_1_brine_vinegar_short_peel                | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_tur_yoreh_deah_105_1                                  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_1        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_yad_avraham_on_shulchan_arukh_yoreh_deah_105_2        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2   |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_4_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_chullin_97b_4_6                                       |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pesachim_76a_11_14                                    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1     |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_11_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_12_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_1         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_2         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_3         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_4         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_5         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_6         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_7         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_8         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_9         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_10        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beur_hagra_on_shulchan_arukh_yoreh_deah_105_11        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_1       |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_2       |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_3       |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_2    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_3    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_4    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_5    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_chullin_97b_4                                         |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_mishneh_torah_forbidden_foods_15_34                   |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_mishneh_torah_heave_offerings_15_9                    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_mishneh_torah_heave_offerings_15_10                   |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5      |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4      |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_4_1        |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_1             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_2             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_3             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_5             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_6             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_1             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_2             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_4             |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_2  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_3  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_4  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_5  |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11                    |
+| rule_yd_105_1_source_chain_provenance                 | claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_1        |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1         |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1     |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1     |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1     |
+| rule_yd_105_1_kavush_vessel_bedieved_lenient_taz      | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_2        |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_2         |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1     |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1     |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1    |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_2_1_5  |
+| rule_yd_105_1_outside_piece_lenient_shakh             | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5      |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_turei_zahav_on_shulchan_arukh_yoreh_deah_105_3        |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3         |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1    |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1    |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1    |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1    |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_3_1_8  |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4             |
+| rule_yd_105_1_uncertain_elapsed_time_lenient_chazakah | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3             |
+| rule_yd_105_1_fatty_or_charif_outside_piece_stringent | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_fatty_or_charif_outside_piece_stringent | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_8_1     |
+| rule_yd_105_1_fatty_or_charif_outside_piece_stringent | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_9_1     |
+| rule_yd_105_1_fatty_or_charif_outside_piece_stringent | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_10_1    |
+| rule_yd_105_1_fatty_or_charif_outside_piece_stringent | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_1_1_5      |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2   |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_4         |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1    |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1    |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1    |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_2_1_4      |
+| rule_yd_105_1_vinegar_requires_24h_shakh              | claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11                    |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_5         |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1    |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1    |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1    |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1    |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_mishneh_torah_forbidden_foods_15_34                   |
+| rule_yd_105_1_brine_meliah_immediate_peel             | claim_yd_105_1_peri_megadim_on_yoreh_deah_siftei_daat_105_3_1        |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_1         |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_1_1     |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_2_1     |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_3_1     |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_4_1     |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_5_1     |
+| rule_yd_105_1_kavush_vessel_stringent_issur_veheter   | claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_baer_hetev_on_shulchan_arukh_yoreh_deah_105_3         |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_13_1    |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_14_1    |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_15_1    |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_16_1    |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_kereti_on_shulchan_arukh_yoreh_deah_105_4             |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_peleti_on_shulchan_arukh_yoreh_deah_105_3             |
+| rule_yd_105_1_uncertain_which_item_forbidden          | claim_yd_105_1_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_continuous_same_liquid_required         | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_6_1     |
+| rule_yd_105_1_continuous_same_liquid_required         | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 |
+| rule_yd_105_1_continuous_same_liquid_required         | claim_yd_105_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_1  |
+| rule_yd_105_1_continuous_same_liquid_required         | claim_yd_105_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_1    |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_7_1     |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_21_1    |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_22_1    |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_mishneh_torah_heave_offerings_15_9                    |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_mishneh_torah_heave_offerings_15_10                   |
+| rule_yd_105_1_kavush_solid_in_liquid_required         | claim_yd_105_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_1_1_14 |
+| rule_yd_105_1_meat_milk_doubt_later_cooking_strict    | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1    |
+| rule_yd_105_1_strong_vinegar_quick_threshold          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_18_1    |
+| rule_yd_105_1_strong_vinegar_quick_threshold          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_19_1    |
+| rule_yd_105_1_strong_vinegar_quick_threshold          | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_20_1    |
+| rule_yd_105_1_strong_vinegar_quick_threshold          | claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11                    |
+| rule_yd_105_1_kavush_sixty_nullification              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_23_1    |
+| rule_yd_105_1_kavush_sixty_nullification              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_24_1    |
+| rule_yd_105_1_kavush_sixty_nullification              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_25_1    |
+| rule_yd_105_1_kavush_sixty_nullification              | claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_26_1    |
+| rule_yd_105_1_kavush_sixty_nullification              | claim_yd_105_1_mishneh_torah_forbidden_foods_15_34                   |
++-------------------------------------------------------+----------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":5892,"strata":[{"stratum":0,"rules":92,"recursive":false,"iterations":1,"duration_ms":5655,"ops":[{"op":"scan","calls":118,"duration_ms":33},{"op":"project","calls":13,"duration_ms":2},{"op":"filter","calls":39,"duration_ms":6},{"op":"join","calls":26,"duration_ms":2},{"op":"union","calls":92,"duration_ms":5603}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":237,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":3},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":229},{"op":"project","calls":8,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":18}
-Symbols: 56 interned (3808 bytes)
+{"total_ms":85469,"strata":[{"stratum":0,"rules":604,"recursive":false,"iterations":1,"duration_ms":85408,"ops":[{"op":"project","calls":1,"duration_ms":0},{"op":"scan","calls":604,"duration_ms":368},{"op":"union","calls":604,"duration_ms":85018}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":60,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":57}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":300}
+Symbols: 271 interned (26153 bytes)
