@@ -1,22 +1,146 @@
 slice_id: smicha86_u04_s96_seif_3
-generated_at: '2026-05-26T16:52:48Z'
+generated_at: '2026-06-01T18:39:28+00:00'
 claims:
-  - id: claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
-    source_ref: ref_yd_96_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 96:3"
-    source_span: "Spices pounded in a meat mortar that is ben-yomo are forbidden to eat with dairy."
-    normalized_claim: "Spices pounded in a same-day meat mortar may not be eaten with dairy."
-    claim_role: ben_yomo_meat_mortar_spice_dairy_restriction
-    certainty: direct
-    rules:
-      - rule_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
-  - id: claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
-    source_ref: ref_yd_96_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 96:3"
-    source_span: "Rema: Some say even when it is not ben-yomo."
-    normalized_claim: "Rema records an opinion forbidding those spices with dairy even when the meat mortar was not ben-yomo."
-    claim_role: rema_non_ben_yomo_meat_mortar_extension
-    certainty: direct
-    rules:
-      - rule_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+- id: claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
+  source_ref: ref_yd_96_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 96:3
+  source_span: Spices pounded in a meat mortar that is ben-yomo are forbidden to
+    eat with dairy.
+  normalized_claim: Spices pounded in a same-day meat mortar may not be eaten with
+    dairy.
+  claim_role: ben_yomo_meat_mortar_spice_dairy_restriction
+  certainty: direct
+  rules:
+  - rule_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
+- id: claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+  source_ref: ref_yd_96_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 96:3
+  source_span: 'Rema: Some say even when it is not ben-yomo.'
+  normalized_claim: Rema records an opinion forbidding those spices with dairy even
+    when the meat mortar was not ben-yomo.
+  claim_role: rema_non_ben_yomo_meat_mortar_extension
+  certainty: direct
+  rules:
+  - rule_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+- id: claim_yd_96_3_source_chain_pounding_not_placement_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_96_18_1
+  sefaria_ref: Shakh 96:18; Ba'er Hetev 96:12; Kaf HaChayim YD 96:49
+  source_span: Shakh includes salt and all other sharp foods, but only when they
+    were pounded, not merely placed in a meat mortar.
+  normalized_claim: Salt and other sharp items are included in the pounded-spice
+    mortar rule, while mere placement in a meat mortar is a boundary that does not
+    create the pounded-spice result.
+  claim_role: source_chain_pounding_not_placement_boundary
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_pounding_not_placement_boundary
+  source_family:
+  - shach_siftei_kohen
+  - baer_hetev
+  - kaf_hachayim
+- id: claim_yd_96_3_source_chain_non_ben_yomo_sharpness_stringency
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_96_19_1
+  sefaria_ref: Shakh 96:19; Taz 96:10; Gra 96:13; Peri Megadim SD 96:19; Kereti
+    96:10; Ba'er Hetev 96:13; Kaf HaChayim YD 96:50; Shulchan Arukh YD 103:6;
+    Avodah Zarah 39a:12
+  source_span: The stricter branch compares spices to radish and chiltit, where sharpness
+    can improve stale absorbed taste, so even a non-ben-yomo meat mortar can forbid
+    the spices with dairy according to Rema and later practice.
+  normalized_claim: The non-ben-yomo stringency is grounded in the sharp-food rule
+    that sharpness can turn stale absorbed taste into beneficial taste.
+  claim_role: source_chain_non_ben_yomo_sharpness_stringency
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_non_ben_yomo_sharpness_stringency
+  source_family:
+  - shach_siftei_kohen
+  - taz
+  - beur_hagra
+  - peri_megadim
+  - kereti
+  - baer_hetev
+  - kaf_hachayim
+  - talmud
+  - shulchan_arukh
+- id: claim_yd_96_3_source_chain_mechaber_leniency_basis
+  source_ref: linked_arukh_hashulchan_yoreh_deah_96_15
+  sefaria_ref: Arukh HaShulchan YD 96:15; Peleti 96:5; Rabbi Akiva Eiger 96:9;
+    Beur HaGra 96:12-13
+  source_span: The Mechaber's ben-yomo wording is defended as a combined heter
+    nat-bar-nat and non-ben-yomo leniency, unlike an issur vessel in YD 103.
+  normalized_claim: The Mechaber's ben-yomo limitation has a commentary-supported
+    leniency basis, creating a source-chain tension with the Rema stringency.
+  claim_role: source_chain_mechaber_leniency_basis
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_mechaber_leniency_basis
+  source_family:
+  - arukh_hashulchan
+  - peleti
+  - rabbi_akiva_eiger
+  - beur_hagra
+- id: claim_yd_96_3_source_chain_modern_mortar_cleaned_cold_use_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_96_51_1
+  sefaria_ref: Kaf HaChayim YD 96:51
+  source_span: Mortars used only with cold meat do not absorb in the same way if
+    cleaned, but uncleaned salt placed into dairy requires sixty against the salt.
+  normalized_claim: A cleaned cold-use meat mortar is a leniency boundary, while
+    an uncleaned mortar with salt entering dairy remains a sixty-against-the-salt
+    concern.
+  claim_role: source_chain_modern_mortar_cleaned_cold_use_boundary
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_modern_mortar_cleaned_cold_use_boundary
+  source_family:
+  - kaf_hachayim
+- id: claim_yd_96_3_source_chain_strong_salt_and_loss_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_96_52_1
+  sefaria_ref: Kaf HaChayim YD 96:50, 96:52
+  source_span: A large salting amount is sharp; with a ben-yomo mortar sixty is
+    required, and with a non-ben-yomo mortar leniency is limited to major loss or
+    pressing need.
+  normalized_claim: Strong salt keeps the sharp-food concern; non-ben-yomo leniency
+    is limited to loss or pressing-need cases.
+  claim_role: source_chain_strong_salt_and_loss_boundary
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_strong_salt_and_loss_boundary
+  source_family:
+  - kaf_hachayim
+- id: claim_yd_96_3_source_chain_pounding_pressure_and_mortar_sharpness
+  source_ref: linked_arukh_hashulchan_yoreh_deah_96_15
+  sefaria_ref: Arukh HaShulchan YD 96:15; Kereti 96:9
+  source_span: Pounding is stronger than knife pressure, and a frequently used mortar
+    can have the sharpness of both the spice and the mortar use.
+  normalized_claim: Pounding in a meat mortar has an independent pressure and mortar-use
+    sharpness factor beyond ordinary knife pressure.
+  claim_role: source_chain_pounding_pressure_and_mortar_sharpness
+  certainty: commentary_refinement
+  rules:
+  - rule_yd_96_3_source_chain_pounding_pressure_and_mortar_sharpness
+  source_family:
+  - arukh_hashulchan
+  - kereti
+- id: claim_yd_96_3_source_chain_upstream_meat_milk_sharp_food_baseline
+  source_ref: upstream_chullin_111b_18
+  sefaria_ref: Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1;
+    Rambam Forbidden Foods 9:1, 9:24; Chullin 111b:18; Avodah Zarah 39a:12; Tur
+    YD 96; Beit Yosef YD 96; Shulchan Arukh YD 103:6
+  source_span: Torah, Mishnah, Rambam, Chullin, Avodah Zarah, Tur, and Beit Yosef
+    provide the upstream chain for meat-milk prohibition, sharp-food transfer, and
+    chiltit improving stale taste.
+  normalized_claim: The upstream source chain confirms the meat-milk baseline and
+    the sharp-food mechanism used by the mortar-spice rule.
+  claim_role: source_chain_upstream_meat_milk_sharp_food_baseline
+  certainty: upstream_source_chain
+  rules:
+  - rule_yd_96_3_source_chain_upstream_meat_milk_sharp_food_baseline
+  source_family:
+  - torah
+  - mishnah
+  - rambam
+  - talmud
+  - tur
+  - beit_yosef
+  - shulchan_arukh
 open_questions: []
