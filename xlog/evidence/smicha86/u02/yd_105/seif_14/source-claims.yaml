@@ -1,36 +1,222 @@
 slice_id: smicha86_u02_s105_seif_14
-generated_at: '2026-05-25T22:41:29Z'
+generated_at: '2026-05-31T21:55:53+00:00'
 claims:
-  - id: claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
-    source_ref: ref_yd_105_14
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
-    source_span: "Segment 14, blood-absorbed salt placed in a pot"
-    normalized_claim: "Salt that absorbed blood, such as salt used for salting meat, permits the pot contents when there is sixty against the salt."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for blood-absorbed salt placed in a pot with sixty-times nullification against the salt."
-    rules:
-      - rule_yd_105_14_blood_absorbed_salt_sixty_permission
-  - id: claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
-    source_ref: ref_yd_105_14
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
-    source_span: "Segment 14, salted meat placed in a pot without rinsing"
-    normalized_claim: "Salted meat placed in a pot without rinsing is permitted when there is sixty against the salt."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a distinct case sharing the same sixty-against-salt permission."
-    rules:
-      - rule_yd_105_14_unwashed_salted_meat_sixty_permission
-  - id: claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
-    source_ref: ref_yd_105_14
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
-    source_span: "Segment 14, Rema rationale for absorbed-prohibition salt"
-    normalized_claim: "Rema permits even when the salt gives taste because the salt is not forbidden in itself but due to absorbed blood, and a derivative prohibition does not prohibit beyond the original forbidding substance."
-    claim_role: rationale
-    certainty: direct
-    notes: "Encoded as rationale outcomes limiting spread from absorbed blood."
-    rules:
-      - rule_yd_105_14_rema_permitted_despite_salt_taste
-      - rule_yd_105_14_rema_salt_not_forbidden_in_itself
-      - rule_yd_105_14_rema_derivative_limited_by_original_blood
+- id: claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
+  source_ref: ref_yd_105_14
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Segment 14, blood-absorbed salt placed in a pot
+  normalized_claim: Salt that absorbed blood, such as salt used for salting meat, permits
+    the pot contents when there is sixty against the whole salt.
+  claim_role: rule
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass preserves the permission and adds the Shakh/Ba'er Hetev/Kaf HaChayim
+    requirement to measure against the whole salt, not a guessed quantity of absorbed blood.
+  rules:
+  - rule_yd_105_14_blood_absorbed_salt_sixty_permission
+- id: claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
+  source_ref: ref_yd_105_14
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Segment 14, salted meat placed in a pot without rinsing
+  normalized_claim: Salted meat placed in a pot without rinsing is permitted when there is
+    sixty against the salt attached to it.
+  claim_role: boundary
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass preserves the distinct unwashed-meat case while using the same sixty-against-salt
+    measurement boundary.
+  rules:
+  - rule_yd_105_14_unwashed_salted_meat_sixty_permission
+- id: claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
+  source_ref: ref_yd_105_14
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Segment 14, Rema rationale for absorbed-prohibition salt
+  normalized_claim: Rema permits even when the salt gives taste because this salt is not forbidden
+    in itself but only through absorbed blood, and a derivative prohibition does not spread
+    farther than the original forbidding blood.
+  claim_role: rationale
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass narrows this rationale to derivative blood absorption and keeps intrinsically
+    forbidden or maamid salt as separate boundaries.
+  rules:
+  - rule_yd_105_14_rema_permitted_despite_salt_taste
+  - rule_yd_105_14_rema_salt_not_forbidden_in_itself
+  - rule_yd_105_14_rema_derivative_limited_by_original_blood
+- id: claim_yd_105_14_requires_sixty_against_whole_salt
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:46:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Sixty against the absorbed blood alone is insufficient because the absorbed
+    blood quantity is unknown; the measure must be sixty against the whole salt.
+  claim_role: measurement_refinement
+  certainty: linked_source
+  notes: Shakh, Ba'er Hetev, and Kaf HaChayim make this measurement explicit.
+  rules:
+  - rule_yd_105_14_requires_sixty_against_whole_salt
+- id: claim_yd_105_14_taste_producing_salt_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:30
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ordinary taste-producing salt or spices are not automatically nullified
+    while their taste is perceptible; the derivative-blood-salt permission is not a blanket
+    rule for intrinsically forbidden taste-producing salt.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Taz, Gra, and Pri Megadim tie this boundary to YD 98 and the general davar de-avid
+    letaama rule.
+  rules:
+  - rule_yd_105_14_taste_producing_salt_boundary
+- id: claim_yd_105_14_intrinsic_forbidden_salt_boundary
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:30:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Salt that is intrinsically forbidden, such as idolatry-related forbidden
+    salt, is not covered by the derivative-blood-salt permission while its taste is felt.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Pri Megadim distinguishes the Mechaber's absorbed-blood salt case from intrinsically
+    forbidden salt.
+  rules:
+  - rule_yd_105_14_intrinsic_forbidden_salt_boundary
+- id: claim_yd_105_14_blood_set_salt_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:136:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Salt set or produced with forbidden blood is a separate boundary from
+    salt that merely absorbed blood during meat salting.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Kaf HaChayim and Pri Megadim Siftei Da'at flag this as a separate source-chain issue,
+    especially where maamid/in-substance salt is present.
+  rules:
+  - rule_yd_105_14_blood_set_salt_boundary
+- id: claim_yd_105_14_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:30
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Taz 105:30 cross-references YD 98 and says taste-producing salt is not
+    nullified while its taste is perceptible, setting a boundary around the Rema's derivative-blood-salt
+    permission.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:46:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shakh 105:46 requires sixty against the whole salt, not just the absorbed
+    blood, because the amount of blood absorbed by the salt is unknown.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:34
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev 105:34 repeats Shakh's requirement to measure against the
+    whole salt and cross-references YD 98.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:135:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:135 restates the seif and the Shakh/PrCh/Chavot Daat
+    requirement of sixty against the whole salt.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:136:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:136 redirects blood-set salt to a separate YD 66 treatment.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:85
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:85 anchors the blood-absorbed salt case in Tosafot.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:86
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:86 frames the Rema clause against the general rule that
+    taste-producing spices are not normally nullified by sixty.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:87
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:87 clarifies that the taste-producing boundary persists
+    as long as taste is perceptible.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:88
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:88 adds a Tosafot source marker for the derivative spread
+    principle.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:37
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah 105:37 identifies the Tur, Sefer HaTerumot, and consensus
+    of poskim as source markers for the rule.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:30:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Mishbezot Zahav 105:30 distinguishes the Mechaber's absorbed
+    blood salt from intrinsically forbidden salt, where perceptible taste is not nullified.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
+- id: claim_yd_105_14_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:46:1-3
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:46 discusses Shakh's measurement, the Rema's
+    derivative-salt rationale, and blood-used-to-set-salt as a separate boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_14_source_chain_provenance
 open_questions: []

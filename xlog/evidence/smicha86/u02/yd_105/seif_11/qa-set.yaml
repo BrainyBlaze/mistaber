@@ -1,67 +1,13 @@
 slice_id: smicha86_u02_s105_seif_11
-generated_at: '2026-05-25T21:17:30Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+iteration: second_pass_commentary_expanded
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_11/positive.xlog
-    purpose: "Fatty salted issur below bland heter triggers lower dominance, sixty, and forbidden-without-sixty outcomes."
-    source_claims:
-      - claim_yd_105_11_lower_salted_fatty_issur_requires_sixty
-      - claim_yd_105_11_rema_no_position_distinction_salting
-    expected_outputs:
-      - "normative_outcome(mechaber, case_lower_fatty_issur_salted_lacks_sixty, lower_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty)"
-      - "normative_outcome(mechaber, case_lower_fatty_issur_salted_lacks_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty)"
-      - "normative_outcome(mechaber, case_lower_fatty_issur_salted_lacks_sixty, forbidden_without_sixty, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty)"
-      - "normative_outcome(rema, case_lower_fatty_issur_salted_lacks_sixty, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_lower_fatty_issur_salted_lacks_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_lower_fatty_issur_salted_lacks_sixty, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_11/negative.xlog
-    purpose: "For Mechaber, salted issur above bland heter requires kelipah only and no Mechaber sixty outcome."
-    source_claims:
-      - claim_yd_105_11_upper_salted_issur_requires_kelipah
-      - claim_yd_105_11_rema_no_position_distinction_salting
-    expected_outputs:
-      - "normative_outcome(mechaber, case_upper_fatty_issur_salted_lacks_sixty, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah)"
-      - "no Mechaber requires_sixty_against_fatty_issur outcome for this upper-position case"
-      - "normative_outcome(rema, case_upper_fatty_issur_salted_lacks_sixty, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_upper_fatty_issur_salted_lacks_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_upper_fatty_issur_salted_lacks_sixty, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_11/boundary.xlog
-    purpose: "Sixty-present lower case omits forbidden-without-sixty, while upper case without fatty status omits Rema sixty."
-    source_claims:
-      - claim_yd_105_11_lower_salted_fatty_issur_requires_sixty
-      - claim_yd_105_11_upper_salted_issur_requires_kelipah
-      - claim_yd_105_11_rema_no_position_distinction_salting
-    expected_outputs:
-      - "normative_outcome(mechaber, case_lower_fatty_issur_salted_has_sixty, lower_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty)"
-      - "normative_outcome(mechaber, case_lower_fatty_issur_salted_has_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty)"
-      - "normative_outcome(mechaber, case_upper_issur_salted_without_fatty_status, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah)"
-      - "normative_outcome(rema, <case>, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, <case>, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_11/conflict.xlog
-    purpose: "Mechaber upper-position kelipah and Rema no-position-distinction custom are represented as a salting-position conflict."
-    source_claims:
-      - claim_yd_105_11_upper_salted_issur_requires_kelipah
-      - claim_yd_105_11_rema_no_position_distinction_salting
-    expected_outputs:
-      - "normative_outcome(mechaber, case_position_custom_conflict, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah)"
-      - "normative_outcome(rema, case_position_custom_conflict, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_position_custom_conflict, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "normative_outcome(rema, case_position_custom_conflict, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting)"
-      - "conflict(claim_yd_105_11_upper_salted_issur_requires_kelipah, claim_yd_105_11_rema_no_position_distinction_salting, salting_position_distinction_custom)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_11/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_105_11_lower_salted_fatty_issur_requires_sixty
-      - claim_yd_105_11_upper_salted_issur_requires_kelipah
-      - claim_yd_105_11_rema_no_position_distinction_salting
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_105_11, _)"
-      - "supports_claim(<rule>, <claim>)"
+- name: positive
+  purpose: Lower fatty salted issur requires sixty and is forbidden without it.
+- name: negative
+  purpose: Lean upper issur remains kelipah-only and does not trigger Rema sixty.
+- name: boundary
+  purpose: Lower fatty has-sixty boundary and safek/loss kelipah leniency.
+- name: conflict
+  purpose: Mechaber upper kelipah and Rema no-position custom conflict.
+- name: provenance
+  purpose: Base and linked source claims plus support edges are queryable.

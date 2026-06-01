@@ -1,36 +1,213 @@
 slice_id: smicha86_u02_s105_seif_10
-generated_at: '2026-05-25T20:53:17Z'
+generated_at: '2026-05-31T20:43:49+00:00'
+source_chain_iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_105_10_salting_rules_apply_when_issur_salted
-    source_ref: ref_yd_105_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
-    source_span: "Segment 10, salting transfer applies when issur is salted"
-    normalized_claim: "The salting transfer rules apply when the issur and heter are both salted, and even when the issur is salted while the heter is bland."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for both-salted and issur-salted/heter-bland contact cases."
-    rules:
-      - rule_yd_105_10_both_salted_transfer_applies
-      - rule_yd_105_10_issur_salted_heter_bland_transfer_applies
-  - id: claim_yd_105_10_heter_salted_issur_bland_requires_washing
-    source_ref: ref_yd_105_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
-    source_span: "Segment 10, heter salted and issur bland"
-    normalized_claim: "If the heter is salted and the issur is bland, only washing is required."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as washing-only and as an exception to the salting-transfer cases."
-    rules:
-      - rule_yd_105_10_heter_salted_issur_bland_washing
-  - id: claim_yd_105_10_rema_touching_stringency_loss_leniency
-    source_ref: ref_yd_105_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
-    source_span: "Segment 10, Rema touching stringency and loss leniency"
-    normalized_claim: "Rema records that some forbid when the heter-salted and issur-bland items touch, but one may be lenient in a case of loss."
-    claim_role: authority_custom
-    certainty: direct
-    notes: "Encoded as a Rema conflict with the Mechaber washing-only exception plus a loss-case leniency."
-    rules:
-      - rule_yd_105_10_rema_some_forbid_touching
-      - rule_yd_105_10_rema_loss_leniency
+- id: claim_yd_105_10_salting_rules_apply_when_issur_salted
+  source_ref: ref_yd_105_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Segment 10, salting transfer applies when issur is salted
+  normalized_claim: The salting transfer rules apply when both the issur and heter
+    are salted, and also when the issur alone is salted while the heter is bland.
+  claim_role: rule
+  certainty: direct
+  notes: Second pass preserved the two first-pass transfer branches and split the
+    no-touch emission refinement into its own claim.
+  rules:
+  - rule_yd_105_10_both_salted_transfer_applies
+  - rule_yd_105_10_issur_salted_heter_bland_transfer_applies
+- id: claim_yd_105_10_heter_salted_issur_bland_requires_washing
+  source_ref: ref_yd_105_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Segment 10, heter salted and issur bland
+  normalized_claim: If the heter is salted and the issur is bland, only washing is
+    required when the pieces touch.
+  claim_role: exception
+  certainty: direct
+  notes: Second pass refined the first-pass washing rule to the touching case made
+    explicit by Yad Avraham.
+  rules:
+  - rule_yd_105_10_heter_salted_issur_bland_washing
+- id: claim_yd_105_10_rema_touching_stringency_loss_leniency
+  source_ref: ref_yd_105_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Segment 10, Rema touching stringency and loss leniency
+  normalized_claim: Rema records that some forbid when the heter-salted and issur-bland
+    items touch, but one may be lenient in a case of loss.
+  claim_role: authority_custom
+  certainty: direct
+  notes: Second pass preserved the Rema conflict and loss-leniency branches after
+    checking linked commentaries.
+  rules:
+  - rule_yd_105_10_rema_some_forbid_touching
+  - rule_yd_105_10_rema_loss_leniency
+- id: claim_yd_105_10_issur_salted_emission_reaches_without_touch
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:14
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham explains that the issur-salted branch applies even
+    without direct touch when the forbidden emission reaches the permitted item.
+  claim_role: commentary_refinement
+  certainty: linked_source
+  notes: Second-pass semantic decomposition split this no-touch emission case out
+    of the first-pass contact-only transfer encoding.
+  rules:
+  - rule_yd_105_10_issur_salted_emission_transfer
+- id: claim_yd_105_10_no_touch_no_washing_required
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham explains that the heter-salted and issur-bland washing
+    rule is limited to direct contact; without contact even washing is not required.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Second-pass semantic decomposition added this boundary case and scenario
+    coverage.
+  rules:
+  - rule_yd_105_10_no_touch_no_washing
+- id: claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:14
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham 105:14 supports the issur-salted transfer branch and
+    refines it to include forbidden emission reaching the heter even without direct
+    touch.
+  claim_role: commentary_yad_avraham
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham 105:15 supports the heter-salted and issur-bland washing
+    rule, limits it to touching cases, and explains the Rema touching formulation.
+  claim_role: commentary_yad_avraham
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:39:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen 105:39:1 links the Rema some-forbid rule to the parallel
+    salting dispute in Yoreh Deah 70.
+  claim_role: commentary_shakh
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_shulchan_arukh_yoreh_deah_70
+  source_ref: linked_shulchan_arukh_yoreh_deah_70
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 70
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Shulchan Arukh Yoreh Deah 70 is selected as the upstream salting
+    cross-reference for the heter-salted and issur-bland dispute cited by the YD 105:10
+    commentaries.
+  claim_role: upstream_halakhah
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:121:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:121 restates the issur/heter salted branch and
+    the heter-salted/issur-bland washing branch with a YD 70:3 cross-reference.
+  claim_role: commentary_kaf_hachayim
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:122:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:122 records the Rema some-forbid view but notes
+    the primary rule follows the first lenient view in Yoreh Deah 70.
+  claim_role: commentary_kaf_hachayim
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:123:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:123 supports the Rema loss leniency and notes
+    later authorities treat the first lenient view as primary.
+  claim_role: commentary_kaf_hachayim
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:72
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:72 anchors the issur-salted branch in the Chullin
+    source chain.
+  claim_role: commentary_beur_hagra
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:73
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:73 anchors the washing-only branch in the Pesachim
+    and Chullin source chain.
+  claim_role: commentary_beur_hagra
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:74
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:74 explains the Rema stringent view through Ran
+    while noting the lenient conclusion in Shulchan Arukh and related simanim.
+  claim_role: commentary_beur_hagra
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:33
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah 105:33 marks the Yoreh Deah 70:3 cross-reference
+    for the heter-salted and issur-bland rule.
+  claim_role: source_marker
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
+- id: claim_yd_105_10_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:39:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:39:1 tracks the Rema some-forbid
+    rule through Shakh on YD 70 and states the first view remains primary.
+  claim_role: commentary_pri_megadim
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support and,
+    where semantically specific, as support for refined normative rules.
+  rules:
+  - rule_yd_105_10_source_chain_provenance
 open_questions: []

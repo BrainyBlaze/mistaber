@@ -26,19 +26,18 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_9, "Shulchan Arukh, Yoreh De'ah 92:9").
-
-source_claim(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, ref_yd_92_9, "When a drop from a tallow candle made like a wax candle falls on a vessel, scraping the vessel is sufficient.").
-source_claim(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, ref_yd_92_9, "If a hot molten tallow drop falls on a vessel, the vessel requires hagalah.").
-
-supports_claim(rule_yd_92_9_tallow_candle_drip_scraping_only, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
-supports_claim(rule_yd_92_9_hot_molten_tallow_requires_hagalah, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
 holds_in(mechaber, mechaber, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+holds_in(source_chain, source_chain, claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_9_source_chain_interrupted_drip_irui_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_9_source_chain_utensil_material_remediation_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_9_source_chain_stale_tallow_practical_boundary).
 
 condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, tallow_candle_like_wax_candle).
 condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, tallow_drop_falls_on_vessel).
@@ -46,6 +45,19 @@ condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, vessel_contac
 condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, hot_molten_tallow).
 condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, tallow_drop_falls_on_vessel).
 condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, vessel_contact).
+condition(claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary, wax_like_congealed_tallow_lower_heat).
+condition(claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary, wick_mouth_fire_heated_molten_tallow).
+condition(claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary, side_drip_from_lamp_container_not_fire_heated).
+condition(claim_yd_92_9_source_chain_interrupted_drip_irui_boundary, interrupted_drop_not_continuous_irui).
+condition(claim_yd_92_9_source_chain_interrupted_drip_irui_boundary, scraping_or_kelipah_for_stopped_drop).
+condition(claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary, hot_single_drop_on_cold_target_cools).
+condition(claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary, large_hot_pour_stricter_than_single_drop).
+condition(claim_yd_92_9_source_chain_utensil_material_remediation_boundary, knife_handle_scraping_only).
+condition(claim_yd_92_9_source_chain_utensil_material_remediation_boundary, knife_blade_ten_stabbings).
+condition(claim_yd_92_9_source_chain_utensil_material_remediation_boundary, candle_remnant_on_metal_requires_libun).
+condition(claim_yd_92_9_source_chain_utensil_material_remediation_boundary, wood_tool_no_remedy_after_stayed_candle).
+condition(claim_yd_92_9_source_chain_stale_tallow_practical_boundary, stale_tallow_candle_nat_lifgam_bedieved).
+condition(claim_yd_92_9_source_chain_stale_tallow_practical_boundary, tallow_pipe_lighting_lechatchila_disputed).
 
 normative_outcome(mechaber, Case, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only) :-
   legal_category(Case, tallow_candle_like_wax_candle),
@@ -56,3 +68,31 @@ normative_outcome(mechaber, Case, hagalah_required_for_vessel, claim_yd_92_9_hot
   legal_category(Case, hot_molten_tallow),
   legal_category(Case, tallow_drop_falls_on_vessel),
   legal_category(Case, vessel_contact).
+
+normative_outcome(source_chain, Case, candle_heat_source_boundary_confirmed, claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, wax_like_congealed_tallow_lower_heat),
+  legal_category(Case, wick_mouth_fire_heated_molten_tallow),
+  legal_category(Case, side_drip_from_lamp_container_not_fire_heated).
+
+normative_outcome(source_chain, Case, interrupted_drip_irui_boundary_confirmed, claim_yd_92_9_source_chain_interrupted_drip_irui_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, interrupted_drop_not_continuous_irui),
+  legal_category(Case, scraping_or_kelipah_for_stopped_drop).
+
+normative_outcome(source_chain, Case, single_drop_lower_prevails_boundary_confirmed, claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, hot_single_drop_on_cold_target_cools),
+  legal_category(Case, large_hot_pour_stricter_than_single_drop).
+
+normative_outcome(source_chain, Case, utensil_material_remediation_boundary_confirmed, claim_yd_92_9_source_chain_utensil_material_remediation_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, knife_handle_scraping_only),
+  legal_category(Case, knife_blade_ten_stabbings),
+  legal_category(Case, candle_remnant_on_metal_requires_libun),
+  legal_category(Case, wood_tool_no_remedy_after_stayed_candle).
+
+normative_outcome(source_chain, Case, stale_tallow_practical_boundary_confirmed, claim_yd_92_9_source_chain_stale_tallow_practical_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, stale_tallow_candle_nat_lifgam_bedieved),
+  legal_category(Case, tallow_pipe_lighting_lechatchila_disputed).
