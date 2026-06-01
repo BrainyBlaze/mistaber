@@ -26,29 +26,21 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_5, "Shulchan Arukh, Yoreh De'ah 92:5").
-
-source_claim(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, ref_yd_92_5, "When a milk drop falls on the outside of a meat pot near the fire opposite the food, the pot needs only sixty against the drop because the drop spreads inward and is treated as if it fell into the food.").
-source_claim(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, ref_yd_92_5, "When the drop falls on an empty wall area of an old pot and spreads in the pot wall near the food without sixty against it, that pot-wall place becomes forbidden, and food poured or stirred through that forbidden place becomes forbidden.").
-source_claim(claim_yd_92_5_empty_wall_old_pot_cooling_remedy, ref_yd_92_5, "The remedy for the old-pot empty-wall case is to leave the pot in place and not touch it until it cools.").
-source_claim(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, ref_yd_92_5, "Rema limits the stringent empty-wall rule to an old pot; if the pot is new, in every case one needs only sixty against the milk drop.").
-
-supports_claim(rule_yd_92_5_opposite_food_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
-supports_claim(rule_yd_92_5_opposite_food_sixty_against_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
-supports_claim(rule_yd_92_5_empty_wall_old_pot_wall_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
-supports_claim(rule_yd_92_5_hot_pouring_through_forbidden_wall_forbids_food, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
-supports_claim(rule_yd_92_5_leave_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
-supports_claim(rule_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
 holds_in(mechaber, mechaber, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
 holds_in(mechaber, mechaber, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
 holds_in(rema, rema, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+holds_in(source_chain, source_chain, claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain).
+holds_in(source_chain, source_chain, claim_yd_92_5_taz_food_vs_pot_boundary_chain).
+holds_in(source_chain, source_chain, claim_yd_92_5_commentaries_empty_wall_old_pot_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary).
 
 condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, milk_drop_on_outer_meat_pot).
 condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, near_fire).
@@ -66,6 +58,14 @@ condition(claim_yd_92_5_empty_wall_old_pot_cooling_remedy, not_touched_until_coo
 condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, milk_drop_on_outer_meat_pot).
 condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, near_fire).
 condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, new_pot).
+condition(claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain, vessel_wall_spread_uncertainty).
+condition(claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain, opposite_food_sixty_mimah_nafsach).
+condition(claim_yd_92_5_taz_food_vs_pot_boundary_chain, food_permission_distinct_from_pot_wall_status).
+condition(claim_yd_92_5_taz_food_vs_pot_boundary_chain, immediate_pouring_boundary).
+condition(claim_yd_92_5_commentaries_empty_wall_old_pot_boundary, old_pot_empty_wall_spread_concern).
+condition(claim_yd_92_5_commentaries_empty_wall_old_pot_boundary, cooling_without_touching_remedy).
+condition(claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary, new_pot_cross_reference_to_spoon_case).
+condition(claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary, only_sixty_against_drop_in_new_pot).
 
 exception_to(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
 
@@ -123,3 +123,19 @@ normative_outcome(rema, Case, new_pot_only_requires_sixty_against_drop, claim_yd
   legal_category(Case, milk_drop_on_outer_meat_pot),
   legal_category(Case, near_fire),
   legal_category(Case, new_pot).
+
+normative_outcome(source_chain, Case, outer_drop_spread_uncertainty_chain_confirmed, claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, vessel_wall_spread_uncertainty).
+
+normative_outcome(source_chain, Case, food_permission_not_unbounded_pot_permission, claim_yd_92_5_taz_food_vs_pot_boundary_chain) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, food_permission_distinct_from_pot_wall_status).
+
+normative_outcome(source_chain, Case, old_pot_empty_wall_boundary_confirmed_by_commentaries, claim_yd_92_5_commentaries_empty_wall_old_pot_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, old_pot_empty_wall_spread_concern).
+
+normative_outcome(source_chain, Case, new_pot_cross_reference_exception_confirmed, claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, new_pot_cross_reference_to_spoon_case).

@@ -1,16 +1,19 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_8/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_8/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-------------------------------+--------------------------+--------------------------------------------------------+
-| computed_0 | c0                            | computed_2               | computed_3                                             |
-+------------+-------------------------------+--------------------------+--------------------------------------------------------+
-| mechaber   | case_before_secondary_cooking | torah_prohibited         | claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited |
-| mechaber   | case_before_secondary_cooking | not_milk_water           | claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited |
-| mechaber   | case_after_secondary_cooking  | classified_as_milk_water | claim_yd_87_8_milk_water_definition                    |
-+------------+-------------------------------+--------------------------+--------------------------------------------------------+
++--------------+--------------------------------------+--------------------------+---------------------------------------------------------+
+| computed_0   | c0                                   | computed_2               | computed_3                                              |
++--------------+--------------------------------------+--------------------------+---------------------------------------------------------+
+| mechaber     | case_before_secondary_cooking        | torah_prohibited         | claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited  |
+| mechaber     | case_before_secondary_cooking        | not_milk_water           | claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited  |
+| mechaber     | case_after_secondary_cooking         | classified_as_milk_water | claim_yd_87_8_milk_water_definition                     |
+| kaf_hachayim | case_filtered_medical_preparation    | permitted                | claim_yd_87_8_kaf_filtered_medical_preparation          |
+| kaf_hachayim | case_distilled_no_taste_meat_meal    | permitted                | claim_yd_87_8_kaf_distilled_no_taste_permission         |
+| kaf_hachayim | case_medicinal_milk_water_after_meat | permitted                | claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water |
++--------------+--------------------------------------+--------------------------+---------------------------------------------------------+
 
 [stderr]
-{"total_ms":1152,"strata":[{"stratum":0,"rules":41,"recursive":false,"iterations":1,"duration_ms":1044,"ops":[{"op":"union","calls":41,"duration_ms":1029},{"op":"filter","calls":11,"duration_ms":3},{"op":"project","calls":3,"duration_ms":0},{"op":"scan","calls":49,"duration_ms":6},{"op":"join","calls":8,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":107,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":104},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 23 interned (1393 bytes)
+{"total_ms":1169,"strata":[{"stratum":0,"rules":53,"recursive":false,"iterations":1,"duration_ms":1104,"ops":[{"op":"join","calls":35,"duration_ms":6},{"op":"project","calls":13,"duration_ms":2},{"op":"filter","calls":48,"duration_ms":16},{"op":"scan","calls":88,"duration_ms":9},{"op":"union","calls":53,"duration_ms":1067}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":65,"ops":[{"op":"diff","calls":2,"duration_ms":64},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":6}
+Symbols: 58 interned (2995 bytes)

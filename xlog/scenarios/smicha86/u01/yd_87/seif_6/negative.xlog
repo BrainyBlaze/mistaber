@@ -1,16 +1,32 @@
-use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6::{normative_outcome}.
 
 item(case_male_milk_fell_into_meat_pot).
+item(case_human_male_milk_fell_into_meat_pot).
+item(case_cold_dishwash_water_benefit).
+item(case_metal_pot_residue_use).
 legal_category(case_male_milk_fell_into_meat_pot, meat_food).
 legal_category(case_male_milk_fell_into_meat_pot, male_milk_fell_in).
 legal_category(case_male_milk_fell_into_meat_pot, mixture_context).
+legal_category(case_human_male_milk_fell_into_meat_pot, meat_food).
+legal_category(case_human_male_milk_fell_into_meat_pot, human_male_milk_fell_in).
+legal_category(case_human_male_milk_fell_into_meat_pot, mixture_context).
+legal_category(case_cold_dishwash_water_benefit, meat_dishwash_water).
+legal_category(case_cold_dishwash_water_benefit, dairy_dishwash_water).
+legal_category(case_cold_dishwash_water_benefit, cold_dishwash_water).
+legal_category(case_cold_dishwash_water_benefit, animal_benefit_context).
+legal_category(case_metal_pot_residue_use, metal_pot).
+legal_category(case_metal_pot_residue_use, meat_milk_residue_risk).
+legal_category(case_metal_pot_residue_use, use_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_prohibition(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_male_milk_fell_into_meat_pot, permitted, claim_yd_87_6_male_milk_not_milk).
+expected_normative(rema, case_human_male_milk_fell_into_meat_pot, permitted, claim_yd_87_6_male_milk_not_milk).
+expected_normative(shach, case_cold_dishwash_water_benefit, permitted, claim_yd_87_6_shach_dishwash_hot_only).
+expected_normative(shach, case_metal_pot_residue_use, permitted, claim_yd_87_6_shach_metal_pot_leniency).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -19,10 +35,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_prohibition(World, Item, prohibited, Claim) :-
-  actual_normative(World, Item, prohibited, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_prohibition(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

@@ -26,21 +26,21 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_8, "Shulchan Arukh, Yoreh De'ah 91:8").
-
-source_claim(claim_yd_91_8_salted_meat_milk_eating_only, ref_yd_91_8, "Meat with milk that becomes forbidden through salting is forbidden for eating but not forbidden for benefit.").
-source_claim(claim_yd_91_8_soaked_meat_milk_eating_only, ref_yd_91_8, "Meat with milk that becomes forbidden through soaking or pickling is forbidden for eating but not forbidden for benefit.").
-
-supports_claim(rule_yd_91_8_salted_meat_milk_eating_forbidden, claim_yd_91_8_salted_meat_milk_eating_only).
-supports_claim(rule_yd_91_8_salted_meat_milk_benefit_permitted, claim_yd_91_8_salted_meat_milk_eating_only).
-supports_claim(rule_yd_91_8_soaked_meat_milk_eating_forbidden, claim_yd_91_8_soaked_meat_milk_eating_only).
-supports_claim(rule_yd_91_8_soaked_meat_milk_benefit_permitted, claim_yd_91_8_soaked_meat_milk_eating_only).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_8_salted_meat_milk_eating_only).
 holds_in(mechaber, mechaber, claim_yd_91_8_soaked_meat_milk_eating_only).
+holds_in(source_chain, source_chain, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+holds_in(source_chain, source_chain, claim_yd_91_8_non_cooking_derabbanan_benefit_permitted).
+holds_in(source_chain, source_chain, claim_yd_91_8_doubtful_pickling_lenient).
+holds_in(source_chain, source_chain, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted).
+holds_in(source_chain, source_chain, claim_yd_91_8_heat_changed_benefit_forbidden).
+holds_in(source_chain, source_chain, claim_yd_91_8_post_facto_not_lchatchilah).
+holds_in(source_chain, source_chain, claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit).
+holds_in(source_chain, source_chain, claim_yd_91_8_wild_animal_bird_benefit_permitted).
 
 condition(claim_yd_91_8_salted_meat_milk_eating_only, meat_milk_mixture).
 condition(claim_yd_91_8_salted_meat_milk_eating_only, salted_transfer).
@@ -48,8 +48,29 @@ condition(claim_yd_91_8_salted_meat_milk_eating_only, eating_forbidden).
 condition(claim_yd_91_8_salted_meat_milk_eating_only, benefit_permitted).
 condition(claim_yd_91_8_soaked_meat_milk_eating_only, meat_milk_mixture).
 condition(claim_yd_91_8_soaked_meat_milk_eating_only, soaked_transfer).
+condition(claim_yd_91_8_soaked_meat_milk_eating_only, pickled_transfer).
 condition(claim_yd_91_8_soaked_meat_milk_eating_only, eating_forbidden).
 condition(claim_yd_91_8_soaked_meat_milk_eating_only, benefit_permitted).
+condition(claim_yd_91_8_cooked_meat_milk_torah_baseline, cooked_transfer).
+condition(claim_yd_91_8_non_cooking_derabbanan_benefit_permitted, non_cooking_transfer).
+condition(claim_yd_91_8_doubtful_pickling_lenient, doubtful_pickling).
+condition(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, hot_milk_removed_from_fire).
+condition(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, no_heat_change).
+condition(claim_yd_91_8_heat_changed_benefit_forbidden, heat_changed_by_milk).
+condition(claim_yd_91_8_post_facto_not_lchatchilah, lchatchilah_intent).
+condition(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, cooked_after_salted_or_pickled).
+condition(claim_yd_91_8_wild_animal_bird_benefit_permitted, wild_animal_milk).
+condition(claim_yd_91_8_wild_animal_bird_benefit_permitted, bird_milk).
+
+exception_to(claim_yd_91_8_salted_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+exception_to(claim_yd_91_8_soaked_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+exception_to(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_salted_meat_milk_eating_only).
+exception_to(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_soaked_meat_milk_eating_only).
+exception_to(claim_yd_91_8_heat_changed_benefit_forbidden, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted).
+conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_salted_meat_milk_eating_only, cooking_vs_salting_benefit_boundary).
+conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_soaked_meat_milk_eating_only, cooking_vs_pickling_benefit_boundary).
+conflict(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, claim_yd_91_8_heat_changed_benefit_forbidden, removed_from_fire_heat_effect_boundary).
+conflict(claim_yd_91_8_non_cooking_derabbanan_benefit_permitted, claim_yd_91_8_post_facto_not_lchatchilah, post_facto_not_lchatchilah_boundary).
 
 normative_outcome(mechaber, Case, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only) :-
   legal_category(Case, meat_milk_mixture),
@@ -66,3 +87,38 @@ normative_outcome(mechaber, Case, eating_forbidden_soaked_meat_milk, claim_yd_91
 normative_outcome(mechaber, Case, benefit_permitted_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only) :-
   legal_category(Case, meat_milk_mixture),
   legal_category(Case, soaked_transfer).
+
+normative_outcome(source_chain, Case, eating_forbidden_cooked_meat_milk, claim_yd_91_8_cooked_meat_milk_torah_baseline) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooked_transfer).
+
+normative_outcome(source_chain, Case, benefit_forbidden_cooked_meat_milk, claim_yd_91_8_cooked_meat_milk_torah_baseline) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooked_transfer).
+
+normative_outcome(source_chain, Case, lenient_doubtful_pickling_meat_milk, claim_yd_91_8_doubtful_pickling_lenient) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, doubtful_pickling).
+
+normative_outcome(source_chain, Case, benefit_permitted_removed_from_fire_no_change, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, hot_milk_removed_from_fire),
+  legal_category(Case, no_heat_change).
+
+normative_outcome(source_chain, Case, benefit_forbidden_heat_changed_by_milk, claim_yd_91_8_heat_changed_benefit_forbidden) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, heat_changed_by_milk).
+
+normative_outcome(source_chain, Case, lchatchilah_salt_or_pickle_not_permitted, claim_yd_91_8_post_facto_not_lchatchilah) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, lchatchilah_salt_or_pickle).
+
+normative_outcome(source_chain, Case, benefit_forbidden_after_cooking_salted_or_pickled, claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooked_after_salted_or_pickled).
+
+normative_outcome(source_chain, Case, benefit_permitted_non_torah_species, claim_yd_91_8_wild_animal_bird_benefit_permitted) :-
+  legal_category(Case, wild_animal_milk).
+
+normative_outcome(source_chain, Case, benefit_permitted_non_torah_species, claim_yd_91_8_wild_animal_bird_benefit_permitted) :-
+  legal_category(Case, bird_milk).

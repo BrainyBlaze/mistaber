@@ -1,56 +1,85 @@
 slice_id: smicha86_u03_s92_seif_6
-generated_at: '2026-05-26T04:59:14Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T08:12:23Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_6/positive.xlog
-    purpose: "Custom forbids a small milk drop on the outer wall above the sauce level when the wall side is away from the fire."
-    source_claims:
-      - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
-    expected_outputs:
-      - "normative_outcome(mechaber, case_small_drop_above_sauce_non_fire_side, custom_forbids_drop_above_sauce_non_fire_side, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_6/negative.xlog
-    purpose: "The fire-side small-drop case is permitted and does not receive the non-fire-side custom-forbidden outcome."
-    source_claims:
-      - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
-    expected_outputs:
-      - "normative_outcome(mechaber, case_small_drop_fire_side, small_drop_fire_side_permitted, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot)"
-      - "normative_outcome(mechaber, case_small_drop_fire_side, pot_permitted_fire_side_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_6/boundary.xlog
-    purpose: "Large-amount boundary, Rema pot-forbidden gloss, immediate pouring instruction, and later-cooking recurrence are separated."
-    source_claims:
-      - claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
-      - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
-      - claim_yd_92_6_rema_second_cooking_same_law
-    expected_outputs:
-      - "normative_outcome(mechaber, case_large_amount_fire_side_without_sauce_sixty, large_amount_not_permitted_without_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty)"
-      - "normative_outcome(mechaber, case_large_amount_opposite_sauce_with_sixty, large_amount_permitted_with_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty)"
-      - "normative_outcome(rema, case_large_amount_opposite_sauce_with_sixty, pot_forbidden_even_when_food_has_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour)"
-      - "normative_outcome(rema, case_large_amount_opposite_sauce_with_sixty, pour_food_immediately_from_side_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour)"
-      - "normative_outcome(rema, case_second_cooking_same_pot, second_cooking_same_as_first, claim_yd_92_6_rema_second_cooking_same_law)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_6/conflict.xlog
-    purpose: "No unsupported authority conflict is emitted for this custom, exception, and gloss seif."
-    source_claims:
-      - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
-      - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
-      - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
-    expected_outputs:
-      - "no conflict rows"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_6/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
-      - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
-      - claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
-      - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
-      - claim_yd_92_6_rema_second_cooking_same_law
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_92_6, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_6/positive.xlog
+  purpose: Custom forbids a small milk drop on the outer wall above the sauce level
+    when the wall side is away from the fire.
+  source_claims:
+  - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  expected_outputs:
+  - normative_outcome(mechaber, case_small_drop_above_sauce_non_fire_side, custom_forbids_drop_above_sauce_non_fire_side,
+    claim_yd_92_6_custom_forbids_above_sauce_non_fire_side)
+- id: negative
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_6/negative.xlog
+  purpose: The fire-side small-drop case is permitted and does not receive the non-fire-side
+    custom-forbidden outcome.
+  source_claims:
+  - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  expected_outputs:
+  - normative_outcome(mechaber, case_small_drop_fire_side, small_drop_fire_side_permitted,
+    claim_yd_92_6_small_drop_fire_side_permits_food_and_pot)
+  - normative_outcome(mechaber, case_small_drop_fire_side, pot_permitted_fire_side_small_drop,
+    claim_yd_92_6_small_drop_fire_side_permits_food_and_pot)
+- id: boundary
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_6/boundary.xlog
+  purpose: Large-amount boundary, Rema pot-forbidden gloss, immediate pouring instruction,
+    later-cooking recurrence, and source-chain boundaries are separated.
+  source_claims:
+  - claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+  - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  - claim_yd_92_6_rema_second_cooking_same_law
+  - claim_yd_92_6_taz_shakh_gra_custom_scope_chain
+  - claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
+  - claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
+  - claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
+  expected_outputs:
+  - normative_outcome(mechaber, case_large_amount_fire_side_without_sauce_sixty, large_amount_not_permitted_without_opposite_sauce_and_sixty,
+    claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty)
+  - normative_outcome(mechaber, case_large_amount_opposite_sauce_with_sixty, large_amount_permitted_with_opposite_sauce_and_sixty,
+    claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty)
+  - normative_outcome(rema, case_large_amount_opposite_sauce_with_sixty, pot_forbidden_even_when_food_has_sixty,
+    claim_yd_92_6_rema_pot_forbidden_and_immediate_pour)
+  - normative_outcome(rema, case_large_amount_opposite_sauce_with_sixty, pour_food_immediately_from_side_away_from_drop,
+    claim_yd_92_6_rema_pot_forbidden_and_immediate_pour)
+  - normative_outcome(rema, case_second_cooking_same_pot, second_cooking_same_as_first,
+    claim_yd_92_6_rema_second_cooking_same_law)
+  - normative_outcome(source_chain, case_source_chain_custom_scope, custom_scope_and_cooling_boundary_confirmed,
+    claim_yd_92_6_taz_shakh_gra_custom_scope_chain)
+  - normative_outcome(source_chain, case_source_chain_fire_side_current_fire, fire_side_exception_requires_current_fire,
+    claim_yd_92_6_taz_pm_fire_side_current_fire_boundary)
+  - normative_outcome(source_chain, case_source_chain_pot_immediate_pour, pot_forbidden_immediate_pour_rationale_confirmed,
+    claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale)
+  - normative_outcome(source_chain, case_source_chain_second_cooking, second_cooking_same_law_absorption_boundary_confirmed,
+    claim_yd_92_6_shakh_gra_rae_second_cooking_boundary)
+- id: conflict
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_6/conflict.xlog
+  purpose: No unsupported authority conflict is emitted for this custom, exception,
+    and gloss seif.
+  source_claims:
+  - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  expected_outputs:
+  - no conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_6/provenance.xlog
+  purpose: Source refs, source claims, and rule-support facts are queryable from the
+    source module.
+  source_claims:
+  - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  - claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+  - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  - claim_yd_92_6_rema_second_cooking_same_law
+  - claim_yd_92_6_taz_shakh_gra_custom_scope_chain
+  - claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
+  - claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
+  - claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
+  expected_outputs:
+  - source_ref(<ref>, <display>)
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)
