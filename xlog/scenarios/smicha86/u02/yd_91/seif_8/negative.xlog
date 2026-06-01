@@ -8,7 +8,6 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_benefit_forbidden(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_salted_meat_milk_benefit_question, benefit_permitted_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only).
 expected_normative(mechaber, case_salted_meat_milk_benefit_question, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only).
@@ -24,12 +23,13 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+private pred unexpected_benefit_forbidden(symbol, symbol, symbol).
 unexpected_benefit_forbidden(Item, Outcome, Claim) :-
   actual_normative(mechaber, Item, Outcome, Claim),
   Outcome = benefit_forbidden.
+:- unexpected_benefit_forbidden(Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_benefit_forbidden(Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
