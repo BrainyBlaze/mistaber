@@ -1,26 +1,52 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_7.
 
-item(case_baked_into_salted_food).
-legal_category(case_baked_into_salted_food, baked).
-legal_category(case_baked_into_salted_food, fell_into_salted_food).
+item(case_cracked_hot_roast).
+legal_category(case_cracked_hot_roast, hot_roasted).
+legal_category(case_cracked_hot_roast, fell_into_salted_food).
+legal_category(case_cracked_hot_roast, cracked).
+legal_category(case_cracked_hot_roast, cracked_or_spiced).
 
-item(case_cooked_into_salted_food).
-legal_category(case_cooked_into_salted_food, cooked).
-legal_category(case_cooked_into_salted_food, fell_into_salted_food).
+item(case_spiced_hot_roast).
+legal_category(case_spiced_hot_roast, hot_roasted).
+legal_category(case_spiced_hot_roast, fell_into_salted_food).
+legal_category(case_spiced_hot_roast, spiced).
+legal_category(case_spiced_hot_roast, cracked_or_spiced).
 
-item(case_cold_salted_no_great_loss).
-legal_category(case_cold_salted_no_great_loss, cold).
-legal_category(case_cold_salted_no_great_loss, fell_into_salted_food).
-legal_category(case_cold_salted_no_great_loss, no_great_loss).
+item(case_baked_cooked_soft).
+legal_category(case_baked_cooked_soft, baked).
+legal_category(case_baked_cooked_soft, cooked).
+legal_category(case_baked_cooked_soft, fell_into_salted_food).
+legal_category(case_baked_cooked_soft, softened_by_roasting_baking_or_cooking).
+
+item(case_cold_no_loss).
+legal_category(case_cold_no_loss, cold).
+legal_category(case_cold_no_loss, fell_into_salted_food).
+legal_category(case_cold_no_loss, no_great_loss).
+legal_category(case_cold_no_loss, cold_milk_unsalted).
+
+item(case_hot_milk).
+legal_category(case_hot_milk, hot_roasted).
+legal_category(case_hot_milk, hot_milk).
+
+item(case_pickled_question).
+legal_category(case_pickled_question, pickled_twenty_four_hours).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(rema, case_baked_into_salted_food, baked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
-expected_normative(rema, case_cooked_into_salted_food, cooked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
-expected_normative(rema, case_cold_salted_no_great_loss, cold_kelipah_stringency_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+expected_normative(mechaber, case_cracked_hot_roast, entirely_forbidden_due_to_cracks, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+expected_normative(source_chain, case_cracked_hot_roast, cracks_spices_no_sixty_caveat, claim_yd_91_7_cracks_spices_no_sixty_caveat).
+expected_normative(mechaber, case_spiced_hot_roast, entirely_forbidden_due_to_spices, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+expected_normative(source_chain, case_spiced_hot_roast, cracks_spices_no_sixty_caveat, claim_yd_91_7_cracks_spices_no_sixty_caveat).
+expected_normative(rema, case_baked_cooked_soft, baked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
+expected_normative(rema, case_baked_cooked_soft, cooked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
+expected_normative(source_chain, case_baked_cooked_soft, baked_cooked_softness_absorption_boundary, claim_yd_91_7_baked_cooked_softness_boundary).
+expected_normative(rema, case_cold_no_loss, cold_kelipah_stringency_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+expected_normative(source_chain, case_cold_no_loss, milk_target_remains_permitted_if_unsalted, claim_yd_91_7_milk_target_remains_permitted_boundary).
+expected_normative(source_chain, case_hot_milk, hot_milk_lower_gavar_stricter, claim_yd_91_7_hot_milk_lower_gavar_boundary).
+expected_normative(source_chain, case_pickled_question, pickled_as_cooked_open_question, claim_yd_91_7_pickled_as_cooked_question).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -1,50 +1,53 @@
 slice_id: smicha86_u02_s105_seif_14
-generated_at: '2026-05-25T22:41:29Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T21:55:53+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_14/positive.xlog
-    purpose: "Blood-absorbed salt placed in a pot is permitted when there is sixty against the salt."
-    source_claims:
-      - claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
-    expected_outputs:
-      - "normative_outcome(mechaber, case_blood_absorbed_salt_in_pot_has_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_14/negative.xlog
-    purpose: "Blood-absorbed salt without sixty against the salt does not receive the sixty-based permission."
-    source_claims:
-      - claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
-    expected_outputs:
-      - "no normative_outcome(mechaber, case_blood_absorbed_salt_in_pot_lacks_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty)"
-      - "no normative_outcome(rema, case_blood_absorbed_salt_in_pot_lacks_sixty, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_14/boundary.xlog
-    purpose: "Unwashed salted meat placed in a pot is permitted when there is sixty against the salt."
-    source_claims:
-      - claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
-    expected_outputs:
-      - "normative_outcome(mechaber, case_unwashed_salted_meat_in_pot_has_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_14/conflict.xlog
-    purpose: "Rema permits despite salt taste because absorbed-prohibition salt is not forbidden in itself and does not extend beyond the original blood prohibition."
-    source_claims:
-      - claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
-      - claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
-    expected_outputs:
-      - "normative_outcome(mechaber, case_salt_taste_absorbed_blood_limited_spread, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty)"
-      - "normative_outcome(rema, case_salt_taste_absorbed_blood_limited_spread, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden)"
-      - "normative_outcome(rema, case_salt_taste_absorbed_blood_limited_spread, salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden)"
-      - "normative_outcome(rema, case_salt_taste_absorbed_blood_limited_spread, derivative_does_not_extend_prohibition, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_14/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
-      - claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
-      - claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_105_14, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_14/positive.xlog
+  purpose: Blood-absorbed salt in a pot is permitted with sixty against the whole salt.
+  source_claims:
+  - claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
+  - claim_yd_105_14_requires_sixty_against_whole_salt
+  expected_outputs:
+  - permission with sixty against salt
+  - requires_sixty_against_whole_salt rationale
+- id: negative
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_14/negative.xlog
+  purpose: Lacking sixty blocks permission, and intrinsically forbidden taste-producing salt
+    receives only boundary outcomes.
+  source_claims:
+  - claim_yd_105_14_taste_producing_salt_boundary
+  - claim_yd_105_14_intrinsic_forbidden_salt_boundary
+  expected_outputs:
+  - no permission for case lacking sixty
+  - intrinsic forbidden salt boundary present
+- id: boundary
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_14/boundary.xlog
+  purpose: Unwashed salted meat shares the sixty-against-salt rule; blood-set salt is separate.
+  source_claims:
+  - claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
+  - claim_yd_105_14_blood_set_salt_boundary
+  expected_outputs:
+  - unwashed salted meat permission
+  - blood_set_salt_boundary_review_required
+- id: conflict
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_14/conflict.xlog
+  purpose: Derivative blood-salt taste permission coexists with exception boundaries.
+  source_claims:
+  - claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
+  - claim_yd_105_14_intrinsic_forbidden_salt_boundary
+  expected_outputs:
+  - permitted_despite_salt_taste
+  - salt_not_forbidden_in_itself
+  - exception_to facts
+- id: provenance
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_14/provenance.xlog
+  purpose: Base, second-pass, and linked source-chain claims/supports are queryable.
+  source_claims:
+  - base and second-pass claims
+  - selected linked source-chain claims
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

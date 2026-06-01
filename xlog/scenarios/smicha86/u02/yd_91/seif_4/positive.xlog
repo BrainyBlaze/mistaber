@@ -8,6 +8,9 @@ item(case_cold_meat_into_hot_milk).
 legal_category(case_cold_meat_into_hot_milk, meat_milk_mixture).
 legal_category(case_cold_meat_into_hot_milk, upper_item_cold).
 legal_category(case_cold_meat_into_hot_milk, lower_item_hot).
+legal_category(case_cold_meat_into_hot_milk, kli_rishon).
+legal_category(case_cold_meat_into_hot_milk, liquid_or_pot).
+legal_category(case_cold_meat_into_hot_milk, heat_transfer_ladder_case).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -16,6 +19,11 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_both_hot_meat_milk_mixed, all_forbidden_both_hot, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
 expected_normative(mechaber, case_cold_meat_into_hot_milk, all_forbidden_due_to_hot_lower, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+expected_normative(source_chain, case_cold_meat_into_hot_milk, lower_item_prevails_talmudic_source, claim_yd_91_4_tataah_gavar_origin).
+expected_normative(source_chain, case_cold_meat_into_hot_milk, talmud_hot_cold_kelipah_rinse_ladder, claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder).
+expected_normative(source_chain, case_cold_meat_into_hot_milk, rambam_hot_lower_codification, claim_yd_91_4_rambam_hot_cold_codification).
+expected_normative(source_chain, case_cold_meat_into_hot_milk, kli_rishon_heat_threshold_applies, claim_yd_91_4_kli_rishon_heat_threshold).
+expected_normative(source_chain, case_cold_meat_into_hot_milk, liquid_or_pot_full_prohibition_scope, claim_yd_91_4_dry_or_absorbed_scope_caveat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
