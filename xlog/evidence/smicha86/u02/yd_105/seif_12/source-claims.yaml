@@ -1,35 +1,251 @@
 slice_id: smicha86_u02_s105_seif_12
-generated_at: '2026-05-25T21:35:45Z'
+generated_at: '2026-05-31T21:17:46+00:00'
 claims:
-  - id: claim_yd_105_12_cheese_in_gentile_molds_permitted
-    source_ref: ref_yd_105_12
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
-    source_span: "Segment 12, cheeses made in gentile molds"
-    normalized_claim: "Cheeses made in gentile molds are permitted even though they were salted in them."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for salted cheese made in a gentile mold."
-    rules:
-      - rule_yd_105_12_cheese_gentile_mold_permitted
-  - id: claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
-    source_ref: ref_yd_105_12
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
-    source_span: "Segment 12, Rema forbidden-vessel salting post-facto"
-    normalized_claim: "Post facto, permitted food salted in another forbidden vessel is permitted, even if the vessel is not perforated, because salting is not hot enough to extract absorbed issur from the vessel."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded for bedieved forbidden-vessel salting and the no-vessel-extraction rationale."
-    rules:
-      - rule_yd_105_12_bedieved_forbidden_vessel_salting_permitted
-      - rule_yd_105_12_salting_does_not_extract_vessel_absorption
-  - id: claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
-    source_ref: ref_yd_105_12
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
-    source_span: "Segment 12, Rema initial-use limitation"
-    normalized_claim: "Initially, one may not salt permitted food in a forbidden vessel."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as the lchatchila boundary against the bedieved permission."
-    rules:
-      - rule_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
+- id: claim_yd_105_12_cheese_in_gentile_molds_permitted
+  source_ref: ref_yd_105_12
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Segment 12, cheeses made in gentile molds
+  normalized_claim: Cheeses made in gentile molds are permitted after rinsing and
+    absence of visible forbidden residue, and they do not require kelipah.
+  claim_role: rule
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass refined the first-pass permission with the Yad Avraham and Kaf
+    HaChayim rinsing/no-residue boundary.
+  rules:
+  - rule_yd_105_12_cheese_gentile_mold_permitted
+- id: claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
+  source_ref: ref_yd_105_12
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Segment 12, Rema forbidden-vessel salting post-facto
+  normalized_claim: Post facto, permitted food salted in a forbidden vessel is permitted,
+    even if the vessel is not perforated, when no visible issur remains, because salting
+    does not extract absorbed issur from the vessel.
+  claim_role: exception
+  certainty: direct_refined_by_linked_sources
+  notes: Second pass preserved the bedieved permission and refined the rationale as
+    non-emission of absorbed vessel taste.
+  rules:
+  - rule_yd_105_12_bedieved_forbidden_vessel_salting_permitted
+  - rule_yd_105_12_salting_does_not_extract_vessel_absorption
+- id: claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
+  source_ref: ref_yd_105_12
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Segment 12, Rema initial-use limitation
+  normalized_claim: Initially, one may not salt permitted food in a forbidden vessel.
+  claim_role: boundary
+  certainty: direct
+  notes: Second pass preserved this lchatchila boundary and linked it to the commentary
+    concern for distancing from improper practice.
+  rules:
+  - rule_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
+- id: claim_yd_105_12_rinsing_required_no_kelipah
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_17
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:17
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham reads the cheese-mold permission as no kelipah required
+    but rinsing still required, like cold contact cases.
+  claim_role: refinement
+  certainty: linked_source
+  notes: Second-pass semantic decomposition split no-kelipah permission from a rinsing
+    requirement.
+  rules:
+  - rule_yd_105_12_cheese_mold_requires_rinsing
+  - rule_yd_105_12_cheese_mold_no_kelipah
+- id: claim_yd_105_12_vessel_absorption_not_extracted_by_salting
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_78
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:78
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: The source-chain rationale is that salting does not make a vessel
+    emit absorbed taste; the vessel is treated as bland for emission even if it previously
+    absorbed issur.
+  claim_role: rationale
+  certainty: linked_source
+  notes: Second pass clarified the rule as non-emission from a vessel rather than
+    an invented extraction predicate.
+  rules:
+  - rule_yd_105_12_vessel_bland_for_emission
+- id: claim_yd_105_12_ben_yomo_clean_mold_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_128_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:128:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim records that even same-day gentile molds are permitted
+    after proper rinsing when no visible issur remains, while lchatchila kashering
+    remains preferred.
+  claim_role: boundary
+  certainty: linked_source
+  notes: Second pass added a ben-yomo clean/rinsed boundary case without adding public
+    predicates.
+  rules:
+  - rule_yd_105_12_ben_yomo_clean_mold_permitted
+- id: claim_yd_105_12_lchatchila_distance_from_ugliness
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_130_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:130:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim explains the lchatchila prohibition as a distancing
+    concern, not as proof that salting extracts absorbed issur from the vessel.
+  claim_role: lchatchila_boundary
+  certainty: linked_source
+  notes: Second pass separated the lchatchila boundary from the bedieved no-extraction
+    rationale.
+  rules:
+  - rule_yd_105_12_lchatchila_distance_from_ugliness
+- id: claim_yd_105_12_turei_zahav_on_shulchan_arukh_yoreh_deah_105_28
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_28
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:28
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Taz 105:28 cites Rashba that salting meat in vessels used for
+    gentile wine is permitted because salting does not extract absorbed issur from
+    vessels, and records Rashal's broader no-salting-to-vessels formulation.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_yad_avraham_on_shulchan_arukh_yoreh_deah_105_17
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_17
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:17
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: 'Yad Avraham 105:17 refines the cheese-mold permission: no kelipah
+    is required, but rinsing is required; lchatchila concern applies especially where
+    the food is not normally rinsed.'
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_42_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_42_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:42:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen 105:42 grounds the rule in the model of permitted
+    salted food with forbidden bland matter and cross-references Yoreh Deah 69.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_baer_hetev_on_shulchan_arukh_yoreh_deah_105_31
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_31
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:31
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev 105:31 repeats the Taz/Rashba rationale that salting
+    does not extract vessel absorption, even for Torah-level absorbed issur according
+    to Rashal.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_127_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_127_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:127:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:127 restates the cheese-mold permission as permitted
+    salted food against forbidden bland matter.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_128_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_128_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:128:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:128 permits even same-day molds if rinsed well
+    and no visible issur remains, while noting lchatchila practice to kasher them.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_129_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_129_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:129:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:129 extends the no-vessel-extraction rule to
+    other forbidden vessels, including vessels with Torah-level absorbed issur.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_130_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_130_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:130:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim 105:130 explains that lchatchila use is forbidden
+    as distancing from improper practice, while the core permission remains bedieved.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_beur_hagra_on_shulchan_arukh_yoreh_deah_105_77
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_77
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:77
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:77 anchors the cheese-mold permission in the permitted-salted/forbidden-bland
+    model.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_beur_hagra_on_shulchan_arukh_yoreh_deah_105_78
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_78
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:78
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:78 explains that the reason is not simply that
+    vessels never absorb, but that salting does not make the vessel emit absorbed
+    taste.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_beur_hagra_on_shulchan_arukh_yoreh_deah_105_79
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_79
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:79
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra 105:79 anchors the lchatchila stringency in the Raaviah/Rosh/Tosafot
+    caution while preserving the bedieved ruling.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_35
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_35
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:35
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah 105:35 identifies Tosafot and Rosh as source markers
+    for the cheese-mold rule.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_28_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_28_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:28:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Mishbezot Zahav 105:28 confirms the Taz conclusion
+    that salting does not extract from vessels, while noting salting may cause absorption
+    to kelipah level elsewhere.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
+- id: claim_yd_105_12_peri_megadim_on_yoreh_deah_siftei_daat_105_42_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_42_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:42:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pri Megadim Siftei Da'at 105:42 clarifies that salt's nature is
+    not to extract from vessels, unlike its effect on meat.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Selected linked source for second-pass commentary/upstream source-chain expansion.
+  rules:
+  - rule_yd_105_12_source_chain_provenance
 open_questions: []

@@ -2,12 +2,19 @@ use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.
 
 item(case_uncertain_ordinary_kavush).
 item(case_uncertain_meat_milk_kavush).
+item(case_meat_milk_later_cooking).
 item(case_brine_vinegar_boiling_time).
 item(case_brine_vinegar_short_time).
+item(case_ordinary_vinegar_short_time).
+item(case_strong_vinegar_boiling_time).
+item(case_short_salty_brine).
 legal_category(case_uncertain_ordinary_kavush, possible_kavush).
 legal_category(case_uncertain_ordinary_kavush, ordinary_prohibition_context).
 legal_category(case_uncertain_meat_milk_kavush, possible_kavush).
 legal_category(case_uncertain_meat_milk_kavush, meat_with_milk_context).
+legal_category(case_meat_milk_later_cooking, possible_kavush).
+legal_category(case_meat_milk_later_cooking, meat_with_milk_context).
+legal_category(case_meat_milk_later_cooking, intended_later_cooking).
 legal_category(case_brine_vinegar_boiling_time, forbidden_food).
 legal_category(case_brine_vinegar_boiling_time, permitted_food).
 legal_category(case_brine_vinegar_boiling_time, brine_or_vinegar).
@@ -16,6 +23,13 @@ legal_category(case_brine_vinegar_short_time, forbidden_food).
 legal_category(case_brine_vinegar_short_time, permitted_food).
 legal_category(case_brine_vinegar_short_time, brine_or_vinegar).
 legal_category(case_brine_vinegar_short_time, less_than_boiling_time).
+legal_category(case_ordinary_vinegar_short_time, ordinary_vinegar).
+legal_category(case_ordinary_vinegar_short_time, less_than_24h).
+legal_category(case_strong_vinegar_boiling_time, strong_vinegar).
+legal_category(case_strong_vinegar_boiling_time, enough_time_to_boil).
+legal_category(case_short_salty_brine, brine).
+legal_category(case_short_salty_brine, less_than_boiling_time).
+legal_category(case_short_salty_brine, not_eaten_due_to_salt).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -24,9 +38,14 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_uncertain_ordinary_kavush, prohibited, claim_yd_105_1_uncertain_kavush_forbidden).
 expected_normative(rema, case_uncertain_meat_milk_kavush, permitted_due_to_doubt, claim_yd_105_1_meat_milk_uncertain_kavush_lenient).
+expected_normative(rema, case_meat_milk_later_cooking, permitted_due_to_doubt, claim_yd_105_1_meat_milk_uncertain_kavush_lenient).
+expected_normative(kaf_hachayim, case_meat_milk_later_cooking, meat_milk_doubt_strict_if_later_cooked, claim_yd_105_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_17_1).
 expected_normative(mechaber, case_brine_vinegar_boiling_time, treated_as_cooked, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
 expected_normative(mechaber, case_brine_vinegar_boiling_time, prohibited_entirely, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
 expected_normative(mechaber, case_brine_vinegar_short_time, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+expected_normative(shakh, case_ordinary_vinegar_short_time, ordinary_vinegar_requires_24h, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_2_1_2).
+expected_normative(arukh_hashulchan, case_strong_vinegar_boiling_time, strong_vinegar_quick_threshold, claim_yd_105_1_arukh_hashulchan_yoreh_deah_105_11).
+expected_normative(shakh, case_short_salty_brine, peel_layer_required, claim_yd_105_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_3_1).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

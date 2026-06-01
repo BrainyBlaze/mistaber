@@ -1,33 +1,159 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_2/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+---------------------------------------------------------+----------------------------------------------------------------------------------------------------+
-| c0                                                      | c2                                                                                                 |
-+---------------------------------------------------------+----------------------------------------------------------------------------------------------------+
-| claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all | Heat of a first utensil at yad-soledet temperature cooks and forbids the whole mixture.            |
-| claim_yd_105_2_kli_sheni_does_not_cook                  | Heat of a second utensil does not cook.                                                            |
-| claim_yd_105_2_kli_sheni_no_emit_absorb_view            | Some authorities say a second utensil also does not emit or absorb flavor.                         |
-| claim_yd_105_2_kli_sheni_emit_absorb_peel_view          | Some authorities say a second utensil nevertheless emits and absorbs, forbidding a peel thickness. |
-| claim_yd_105_2_lchatchila_caution_for_kli_sheni         | It is proper to be concerned for the stricter second-utensil view initially.                       |
-| claim_yd_105_2_bedieved_rinse_sufficient                | Post facto, the second-utensil case is permitted without peeling, and mere rinsing is sufficient.  |
-+---------------------------------------------------------+----------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                  | c1                                                          | c2                                                                                                                                                              |
++---------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all             | ref_yd_105_2                                                | Heat of a first utensil at yad-soledet temperature cooks and forbids the whole mixture.                                                                         |
+| claim_yd_105_2_kli_sheni_does_not_cook                              | ref_yd_105_2                                                | Heat of a second utensil does not cook, even when the liquid remains hot.                                                                                       |
+| claim_yd_105_2_kli_sheni_no_emit_absorb_view                        | ref_yd_105_2                                                | One recorded view says a second utensil also does not emit or absorb flavor.                                                                                    |
+| claim_yd_105_2_kli_sheni_emit_absorb_peel_view                      | ref_yd_105_2                                                | A stricter view says a second utensil emits and absorbs enough to require a peel thickness.                                                                     |
+| claim_yd_105_2_lchatchila_caution_for_kli_sheni                     | ref_yd_105_2                                                | Initially, it is proper to be concerned for the stricter second-utensil absorption view.                                                                        |
+| claim_yd_105_2_bedieved_rinse_sufficient                            | ref_yd_105_2                                                | Post facto, the second-utensil case is permitted without peeling, and rinsing is sufficient.                                                                    |
+| claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       | Taz records Maharshal's strict yad-soledet second-vessel view, but allows reliance on leniency for major loss or an important item.                             |
+| claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    | Shakh distinguishes irui from a second utensil: irui can require peel, while second-vessel cases are not whole-mixture prohibition; lchatchila caution remains. |
+| claim_yd_105_2_shulchan_arukh_yoreh_deah_68_13                      | linked_shulchan_arukh_yoreh_deah_68_13                      | YD 68:13 supports the practical leniency that chickens scalded together in a second utensil are not prohibited by one trefah chicken.                           |
+| claim_yd_105_2_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6        | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6        | Ba'er Hetev summarizes the Taz/Shakh dispute: Shakh does not prohibit the whole second-vessel case, while Taz is stricter absent major loss.                    |
+| claim_yd_105_2_shabbat_40b_8                                        | linked_shabbat_40b_8                                        | Shabbat 40b is the Bavli source-chain anchor that a second utensil does not cook.                                                                               |
+| claim_yd_105_2_mishneh_torah_sabbath_22_5                           | linked_mishneh_torah_sabbath_22_5                           | Rambam treats the bath or first-vessel setting as heat that cooks or heats strongly.                                                                            |
+| claim_yd_105_2_mishneh_torah_sabbath_22_6                           | linked_mishneh_torah_sabbath_22_6                           | Rambam states that an off-fire pot remains a first-vessel concern while hot, while food poured into a bowl is a second vessel that does not cook.               |
+| claim_yd_105_2_shulchan_arukh_orach_chayim_318_13                   | linked_shulchan_arukh_orach_chayim_318_13                   | OC 318:13 contrasts first-vessel prohibition with second-vessel permission for placing liquids into hot water.                                                  |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1   | Kaf HaChayim records that even a first utensil below yad-soledet heat generally does not prohibit, though rinsing is still required.                            |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1   | Kaf HaChayim records that a first utensil remains governed as a first utensil after removal from the fire while yad soledet bo.                                 |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1   | Kaf HaChayim says a second utensil does not cook even at yad-soledet heat and frames the stricter view as a peel-level lchatchila concern.                      |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1   | Kaf HaChayim gives the yad-soledet threshold and records practical uncertainty in assessing it.                                                                 |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1   | Kaf HaChayim records that irui from a first utensil prohibits only a peel thickness.                                                                            |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1   | Kaf HaChayim distinguishes food and vessel cases for irui whose stream has stopped.                                                                             |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1   | Kaf HaChayim records that if a peel was required but not removed before cooking, the food can remain permitted bedieved.                                        |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1   | Kaf HaChayim states that repeated irui from a first utensil still does not prohibit beyond peel thickness.                                                      |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1   | Kaf HaChayim records a vessel-use boundary when there is sixty against the peel-level absorption.                                                               |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1   | Kaf HaChayim records a doubt whether pouring from a spoon is first- or second-vessel irui and permits leniency for major loss.                                  |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1   | Kaf HaChayim repeats the lchatchila caution even for an item normally washed afterward.                                                                         |
+| claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1   | Kaf HaChayim rules that without major loss one should be stringent, while with major loss one may rely on rinse/no-peel leniency.                               |
+| claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12       | Beur HaGra anchors the first-vessel heat clause in Shabbat sources.                                                                                             |
+| claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13       | Beur HaGra anchors second-vessel non-cooking even when the second vessel remains hot.                                                                           |
+| claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14       | Beur HaGra supplies sources for the view that a non-cooking second utensil can nevertheless absorb.                                                             |
+| claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15       | Beur HaGra records the peel-thickness limit for the stricter absorption view.                                                                                   |
+| claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4      | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4      | Be'er HaGolah marks Shabbat 40b as source-chain anchor for the first/second-vessel heat distinction.                                                            |
+| claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5      | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5      | Be'er HaGolah marks Tur/Rashba as source chain for the stricter second-vessel absorption view.                                                                  |
+| claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6      | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6      | Be'er HaGolah marks Rashba and heat-of-slaughter analogies for peel-level heat transfer.                                                                        |
+| claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6   | Pitchei Teshuva records the first-vessel below-yad-soledet dispute and distinguishes still-on-fire cases from ordinary off-fire cases.                          |
+| claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7   | Pitchei Teshuva warns that yad-soledet assessment is uncertain and requires investigation or stringency.                                                        |
+| claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   | Pitchei Teshuva points to responsa on lchatchila caution and adjacent hot-issur timing boundaries.                                                              |
+| claim_yd_105_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4 | Pri Megadim analyzes Taz/Maharshal and hot-solid/gush cases, distinguishing ordinary second-vessel transfer from already-hot solids.                            |
+| claim_yd_105_2_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1       | Pri Megadim on Shakh records irui and second-vessel limits, including no peel for a second utensil below yad-soledet heat.                                      |
+| claim_yd_105_2_kereti_on_shulchan_arukh_yoreh_deah_105_7            | linked_kereti_on_shulchan_arukh_yoreh_deah_105_7            | Kereti repeats the lchatchila caution even for an item whose ordinary practice is later rinsing.                                                                |
+| claim_yd_105_2_peleti_on_shulchan_arukh_yoreh_deah_105_5            | linked_peleti_on_shulchan_arukh_yoreh_deah_105_5            | Peleti analyzes whether stopped irui has peel-level effect and treats the boundary as limited rather than whole-mixture prohibition.                            |
+| claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6 | R. Akiva Eiger records that utensils used hot in a second utensil require lchatchila kashering when repairable.                                                 |
+| claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7 | R. Akiva Eiger records that a first utensil not at yad-soledet heat and not on the fire does not prohibit.                                                      |
+| claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_8 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_8 | R. Akiva Eiger 105:8 is an adjacent lower/upper heat-transfer note retained as source-chain context; it adds no YD 105:2 public predicate.                      |
+| claim_yd_105_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2   | linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2   | Nekudot HaKesef rejects broad whole-item absorption in a second utensil and argues that even irui is generally limited to peel.                                 |
++---------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-----------------------------------------+---------------------------------------------------------+
-| c0                                      | c1                                                      |
-+-----------------------------------------+---------------------------------------------------------+
-| rule_yd_105_2_kli_rishon_cooks          | claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all |
-| rule_yd_105_2_kli_rishon_forbids_all    | claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all |
-| rule_yd_105_2_kli_sheni_not_cooking     | claim_yd_105_2_kli_sheni_does_not_cook                  |
-| rule_yd_105_2_kli_sheni_no_emit_absorb  | claim_yd_105_2_kli_sheni_no_emit_absorb_view            |
-| rule_yd_105_2_kli_sheni_emits_absorbs   | claim_yd_105_2_kli_sheni_emit_absorb_peel_view          |
-| rule_yd_105_2_kli_sheni_peel_lchatchila | claim_yd_105_2_kli_sheni_emit_absorb_peel_view          |
-| rule_yd_105_2_lchatchila_caution        | claim_yd_105_2_lchatchila_caution_for_kli_sheni         |
-| rule_yd_105_2_bedieved_without_peeling  | claim_yd_105_2_bedieved_rinse_sufficient                |
-| rule_yd_105_2_bedieved_rinsing          | claim_yd_105_2_bedieved_rinse_sufficient                |
-+-----------------------------------------+---------------------------------------------------------+
++----------------------------------------------------------+---------------------------------------------------------------------+
+| c0                                                       | c1                                                                  |
++----------------------------------------------------------+---------------------------------------------------------------------+
+| rule_yd_105_2_bedieved_major_loss_rinse                  | claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_2_bedieved_major_loss_rinse                  | claim_yd_105_2_shulchan_arukh_yoreh_deah_68_13                      |
+| rule_yd_105_2_bedieved_major_loss_rinse                  | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1   |
+| rule_yd_105_2_bedieved_peel_not_removed_permitted        | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1   |
+| rule_yd_105_2_bedieved_rinsing                           | claim_yd_105_2_bedieved_rinse_sufficient                            |
+| rule_yd_105_2_bedieved_without_peeling                   | claim_yd_105_2_bedieved_rinse_sufficient                            |
+| rule_yd_105_2_first_vessel_below_yad_soledet_rinse       | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1   |
+| rule_yd_105_2_first_vessel_below_yad_soledet_rinse       | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6   |
+| rule_yd_105_2_first_vessel_below_yad_soledet_rinse       | claim_yd_105_2_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1       |
+| rule_yd_105_2_first_vessel_below_yad_soledet_rinse       | claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7 |
+| rule_yd_105_2_hot_solid_gush_first_utensil               | claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_2_hot_solid_gush_first_utensil               | claim_yd_105_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4 |
+| rule_yd_105_2_irui_from_first_peel_only                  | claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    |
+| rule_yd_105_2_irui_from_first_peel_only                  | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1   |
+| rule_yd_105_2_irui_from_first_peel_only                  | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15       |
+| rule_yd_105_2_irui_from_first_peel_only                  | claim_yd_105_2_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1       |
+| rule_yd_105_2_irui_from_first_peel_only                  | claim_yd_105_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2   |
+| rule_yd_105_2_kli_rishon_cooks                           | claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all             |
+| rule_yd_105_2_kli_rishon_cooks                           | claim_yd_105_2_mishneh_torah_sabbath_22_5                           |
+| rule_yd_105_2_kli_rishon_cooks                           | claim_yd_105_2_shulchan_arukh_orach_chayim_318_13                   |
+| rule_yd_105_2_kli_rishon_cooks                           | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12       |
+| rule_yd_105_2_kli_rishon_forbids_all                     | claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all             |
+| rule_yd_105_2_kli_rishon_off_fire_still_first            | claim_yd_105_2_mishneh_torah_sabbath_22_6                           |
+| rule_yd_105_2_kli_rishon_off_fire_still_first            | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1   |
+| rule_yd_105_2_kli_sheni_emits_absorbs                    | claim_yd_105_2_kli_sheni_emit_absorb_peel_view                      |
+| rule_yd_105_2_kli_sheni_emits_absorbs                    | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14       |
+| rule_yd_105_2_kli_sheni_emits_absorbs                    | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5      |
+| rule_yd_105_2_kli_sheni_no_emit_absorb                   | claim_yd_105_2_kli_sheni_no_emit_absorb_view                        |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_kli_sheni_does_not_cook                              |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_shabbat_40b_8                                        |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_mishneh_torah_sabbath_22_6                           |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_shulchan_arukh_orach_chayim_318_13                   |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1   |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13       |
+| rule_yd_105_2_kli_sheni_not_cooking                      | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4      |
+| rule_yd_105_2_kli_sheni_peel_lchatchila                  | claim_yd_105_2_kli_sheni_emit_absorb_peel_view                      |
+| rule_yd_105_2_kli_sheni_peel_lchatchila                  | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1   |
+| rule_yd_105_2_kli_sheni_peel_lchatchila                  | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15       |
+| rule_yd_105_2_kli_sheni_peel_lchatchila                  | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6      |
+| rule_yd_105_2_lchatchila_caution                         | claim_yd_105_2_lchatchila_caution_for_kli_sheni                     |
+| rule_yd_105_2_lchatchila_caution                         | claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    |
+| rule_yd_105_2_lchatchila_caution                         | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1   |
+| rule_yd_105_2_lchatchila_caution                         | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   |
+| rule_yd_105_2_lchatchila_caution                         | claim_yd_105_2_kereti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_2_no_loss_second_vessel_stringency           | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1   |
+| rule_yd_105_2_repeated_irui_peel_only                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1   |
+| rule_yd_105_2_second_vessel_utensil_lchatchila_kashering | claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6 |
+| rule_yd_105_2_shakh_no_whole_kli_sheni                   | claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    |
+| rule_yd_105_2_shakh_no_whole_kli_sheni                   | claim_yd_105_2_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6        |
+| rule_yd_105_2_shakh_no_whole_kli_sheni                   | claim_yd_105_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1    |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_shulchan_arukh_yoreh_deah_68_13                      |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6        |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_shabbat_40b_8                                        |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_mishneh_torah_sabbath_22_5                           |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_mishneh_torah_sabbath_22_6                           |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_shulchan_arukh_orach_chayim_318_13                   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_28_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_29_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_33_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_37_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_12       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_13       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_14       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beur_hagra_on_shulchan_arukh_yoreh_deah_105_15       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_4      |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_5      |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_6      |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_6   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4 |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_peri_megadim_on_yoreh_deah_siftei_daat_105_5_1       |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_kereti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_peleti_on_shulchan_arukh_yoreh_deah_105_5            |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_6 |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7 |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_8 |
+| rule_yd_105_2_source_chain_provenance                    | claim_yd_105_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_2   |
+| rule_yd_105_2_spoon_pour_major_loss_lenient              | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1   |
+| rule_yd_105_2_stopped_irui_peel_boundary                 | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_32_1   |
+| rule_yd_105_2_stopped_irui_peel_boundary                 | claim_yd_105_2_peleti_on_shulchan_arukh_yoreh_deah_105_5            |
+| rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole       | claim_yd_105_2_turei_zahav_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole       | claim_yd_105_2_baer_hetev_on_shulchan_arukh_yoreh_deah_105_6        |
+| rule_yd_105_2_taz_maharshal_kli_sheni_strict_whole       | claim_yd_105_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_4_1_4 |
+| rule_yd_105_2_vessel_sixty_against_peel                  | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_35_1   |
+| rule_yd_105_2_yad_soledet_uncertainty_caution            | claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_30_1   |
+| rule_yd_105_2_yad_soledet_uncertainty_caution            | claim_yd_105_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_7   |
++----------------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1280,"strata":[{"stratum":0,"rules":75,"recursive":false,"iterations":1,"duration_ms":1226,"ops":[{"op":"filter","calls":23,"duration_ms":1},{"op":"scan","calls":87,"duration_ms":7},{"op":"project","calls":11,"duration_ms":0},{"op":"union","calls":75,"duration_ms":1213},{"op":"join","calls":12,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":54,"ops":[{"op":"scan","calls":16,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":52}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
-Symbols: 45 interned (2742 bytes)
+{"total_ms":5039,"strata":[{"stratum":0,"rules":286,"recursive":false,"iterations":1,"duration_ms":4989,"ops":[{"op":"scan","calls":286,"duration_ms":26},{"op":"union","calls":286,"duration_ms":4958},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":49,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":47},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":141}
+Symbols: 152 interned (14570 bytes)

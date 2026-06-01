@@ -1,52 +1,96 @@
 slice_id: smicha86_u01_s87_seif_8
-generated_at: '2026-05-25T17:05:21Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T14:41:15+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/positive.xlog
-    purpose: "Nesiubei dechalba is Torah-prohibited in the meat-with-milk context and is not classified as milk-water."
-    source_claims:
-      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
-    expected_outputs:
-      - "normative_outcome(mechaber, case_meat_with_nesiubei_torah_context, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-      - "normative_outcome(mechaber, case_nesiubei_definition_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/negative.xlog
-    purpose: "The waterlike remnant after secondary cooking is classified as milk-water and does not trigger the nesiubei Torah prohibition."
-    source_claims:
-      - claim_yd_87_8_milk_water_definition
-      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
-    expected_outputs:
-      - "normative_outcome(mechaber, case_true_milk_water_residue, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/boundary.xlog
-    purpose: "Before secondary cooking it remains nesiubei; after secondary cooking and removal of floating foodstuff it is milk-water."
-    source_claims:
-      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
-      - claim_yd_87_8_milk_water_definition
-    expected_outputs:
-      - "normative_outcome(mechaber, case_before_secondary_cooking, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-      - "normative_outcome(mechaber, case_before_secondary_cooking, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-      - "normative_outcome(mechaber, case_after_secondary_cooking, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/conflict.xlog
-    purpose: "The nesiubei rule and milk-water definition are distinct boundaries and introduce no conflict fact."
-    source_claims:
-      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
-      - claim_yd_87_8_milk_water_definition
-    expected_outputs:
-      - "normative_outcome(mechaber, case_nesiubei_boundary, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-      - "normative_outcome(mechaber, case_nesiubei_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
-      - "normative_outcome(mechaber, case_milk_water_boundary, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
-      - claim_yd_87_8_milk_water_definition
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_8, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_8/positive.xlog
+  purpose: Nesiubei dechalba is Torah-prohibited and not milk-water; Kaf HaChayim
+    and Peri Megadim preserve practical stringency including benefit in great loss.
+  source_claims:
+  - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+  - claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic
+  - claim_yd_87_8_kaf_benefit_stringency
+  - claim_yd_87_8_peri_megadim_mechaber_practice
+  expected_outputs:
+  - normative_outcome(mechaber, case_meat_with_nesiubei_torah_context, torah_prohibited,
+    claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)
+  - normative_outcome(mechaber, case_nesiubei_definition_boundary, not_milk_water,
+    claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)
+  - normative_outcome(kaf_hachayim, case_practical_nesiubei_halacha, torah_prohibited,
+    claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic)
+  - normative_outcome(peri_megadim, case_practical_nesiubei_halacha, torah_prohibited,
+    claim_yd_87_8_peri_megadim_mechaber_practice)
+  - normative_outcome(kaf_hachayim, case_nesiubei_benefit_great_loss, prohibited,
+    claim_yd_87_8_kaf_benefit_stringency)
+  - normative_outcome(peri_megadim, case_nesiubei_benefit_great_loss, prohibited,
+    claim_yd_87_8_peri_megadim_mechaber_practice)
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_8/negative.xlog
+  purpose: True milk-water is classified separately and remains rabbinic/prohibited
+    without triggering a Torah-prohibited nesiubei output.
+  source_claims:
+  - claim_yd_87_8_milk_water_definition
+  - claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic
+  expected_outputs:
+  - normative_outcome(mechaber, case_true_milk_water_residue, classified_as_milk_water,
+    claim_yd_87_8_milk_water_definition)
+  - normative_outcome(kaf_hachayim, case_true_milk_water_residue, prohibited, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic)
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_8/boundary.xlog
+  purpose: Before secondary cooking nesiubei stays Torah-level; after secondary cooking
+    and removal it is milk-water, with filtered/distilled medical exceptions.
+  source_claims:
+  - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+  - claim_yd_87_8_milk_water_definition
+  - claim_yd_87_8_kaf_filtered_medical_preparation
+  - claim_yd_87_8_kaf_distilled_no_taste_permission
+  - claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water
+  expected_outputs:
+  - normative_outcome(mechaber, case_before_secondary_cooking, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)
+  - normative_outcome(mechaber, case_before_secondary_cooking, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)
+  - normative_outcome(mechaber, case_after_secondary_cooking, classified_as_milk_water,
+    claim_yd_87_8_milk_water_definition)
+  - normative_outcome(kaf_hachayim, case_filtered_medical_preparation, permitted,
+    claim_yd_87_8_kaf_filtered_medical_preparation)
+  - normative_outcome(kaf_hachayim, case_distilled_no_taste_meat_meal, permitted,
+    claim_yd_87_8_kaf_distilled_no_taste_permission)
+  - normative_outcome(kaf_hachayim, case_medicinal_milk_water_after_meat, permitted,
+    claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water)
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_8/conflict.xlog
+  purpose: Peleti preserves a rabbinic-only dispute branch and Peri Megadim leaves
+    the double-doubt boundary unresolved.
+  source_claims:
+  - claim_yd_87_8_peleti_tosafot_rabbinic_view
+  - claim_yd_87_8_peri_megadim_double_doubt_unresolved
+  - claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic
+  - claim_yd_87_8_kaf_benefit_stringency
+  expected_outputs:
+  - normative_outcome(peleti, case_peleti_kutach_nesiubei, not_torah_prohibited, claim_yd_87_8_peleti_tosafot_rabbinic_view)
+  - normative_outcome(peri_megadim, case_peri_megadim_double_doubt, unresolved, claim_yd_87_8_peri_megadim_double_doubt_unresolved)
+  - conflict(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, claim_yd_87_8_peleti_tosafot_rabbinic_view,
+    nesiubei_torah_scope_dispute)
+  - conflict(claim_yd_87_8_peri_megadim_double_doubt_unresolved, claim_yd_87_8_kaf_benefit_stringency,
+    double_doubt_benefit_boundary)
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_8/provenance.xlog
+  purpose: Expanded source claims and rule-support facts are queryable.
+  source_claims:
+  - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+  - claim_yd_87_8_milk_water_definition
+  - claim_yd_87_8_shach_cross_reference_boundary
+  - claim_yd_87_8_baer_hetev_shach_cross_reference
+  - claim_yd_87_8_beer_hagolah_tur_rosh_source_chain
+  - claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic
+  - claim_yd_87_8_kaf_benefit_stringency
+  - claim_yd_87_8_kaf_filtered_medical_preparation
+  - claim_yd_87_8_kaf_distilled_no_taste_permission
+  - claim_yd_87_8_peri_megadim_mechaber_practice
+  - claim_yd_87_8_peri_megadim_double_doubt_unresolved
+  - claim_yd_87_8_peleti_tosafot_rabbinic_view
+  - claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

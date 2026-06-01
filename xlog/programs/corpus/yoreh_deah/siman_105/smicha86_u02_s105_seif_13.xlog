@@ -26,48 +26,88 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_105_13, "Shulchan Arukh, Yoreh De'ah 105:13").
-
-source_claim(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, ref_yd_105_13, "Salt or spices that are in a meat bowl may be placed into milk.").
-source_claim(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, ref_yd_105_13, "The same applies to dry permitted food in a clean forbidden vessel, because dry food does not absorb from the vessel and no forbidden substance is attached.").
-source_claim(claim_yd_105_13_lchatchila_stringency_praiseworthy, ref_yd_105_13, "One who is stringent initially in this dry-vessel case is praiseworthy.").
-
-supports_claim(rule_yd_105_13_meat_bowl_salt_spice_to_milk_permitted, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
-supports_claim(rule_yd_105_13_dry_food_clean_issur_vessel_permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
-supports_claim(rule_yd_105_13_dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
-supports_claim(rule_yd_105_13_lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
 holds_in(rema, rema, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
 holds_in(rema, rema, claim_yd_105_13_lchatchila_stringency_praiseworthy).
+holds_in(rema, rema, claim_yd_105_13_dry_issur_vessel_lchatchila_permitted).
+holds_in(rema, rema, claim_yd_105_13_clean_vessel_presumption).
+holds_in(rema, rema, claim_yd_105_13_attached_issur_boundary).
+holds_in(rema, rema, claim_yd_105_13_moist_liquid_boundary_review).
+holds_in(source_chain, source_chain, claim_yd_105_13_salting_does_not_extract_vessel_absorption).
+holds_in(source_chain, source_chain, claim_yd_105_13_sharp_spice_not_nat_bar_nat).
 
 condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, salt_or_spice).
 condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, dry_food).
+condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, sharp_food).
 condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, in_meat_bowl).
 condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, used_with_milk).
+condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, clean_vessel).
+condition(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, no_attached_issur).
 condition(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, dry_food).
 condition(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, in_forbidden_vessel).
-condition(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, clean_vessel).
+condition(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, clean_or_presumed_clean_vessel).
 condition(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, no_attached_issur).
 condition(claim_yd_105_13_lchatchila_stringency_praiseworthy, lchatchila).
 condition(claim_yd_105_13_lchatchila_stringency_praiseworthy, dry_food).
-condition(claim_yd_105_13_lchatchila_stringency_praiseworthy, in_forbidden_vessel).
+condition(claim_yd_105_13_lchatchila_stringency_praiseworthy, optional_stringency).
+condition(claim_yd_105_13_salting_does_not_extract_vessel_absorption, salt_or_spice).
+condition(claim_yd_105_13_salting_does_not_extract_vessel_absorption, vessel_contact).
+condition(claim_yd_105_13_salting_does_not_extract_vessel_absorption, no_attached_issur).
+condition(claim_yd_105_13_sharp_spice_not_nat_bar_nat, salt_or_spice).
+condition(claim_yd_105_13_sharp_spice_not_nat_bar_nat, sharp_food).
+condition(claim_yd_105_13_sharp_spice_not_nat_bar_nat, not_generic_nat_bar_nat).
+condition(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, dry_food).
+condition(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, in_forbidden_vessel).
+condition(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, clean_or_presumed_clean_vessel).
+condition(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, no_attached_issur).
+condition(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, lchatchila).
+condition(claim_yd_105_13_clean_vessel_presumption, in_forbidden_vessel).
+condition(claim_yd_105_13_clean_vessel_presumption, presumed_clean_vessel).
+condition(claim_yd_105_13_clean_vessel_presumption, no_attached_issur).
+condition(claim_yd_105_13_attached_issur_boundary, in_forbidden_vessel).
+condition(claim_yd_105_13_attached_issur_boundary, attached_issur).
+condition(claim_yd_105_13_moist_liquid_boundary_review, in_forbidden_vessel).
+condition(claim_yd_105_13_moist_liquid_boundary_review, moist_or_liquid).
+
+exception_to(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, claim_yd_105_13_attached_issur_boundary).
+exception_to(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, claim_yd_105_13_moist_liquid_boundary_review).
 
 normative_outcome(mechaber, Case, permitted_with_milk, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted) :-
   legal_category(Case, salt_or_spice),
   legal_category(Case, dry_food),
+  legal_category(Case, sharp_food),
   legal_category(Case, in_meat_bowl),
-  legal_category(Case, used_with_milk).
+  legal_category(Case, used_with_milk),
+  legal_category(Case, clean_vessel),
+  legal_category(Case, no_attached_issur).
+
+normative_outcome(source_chain, Case, salting_does_not_extract_vessel_absorption, claim_yd_105_13_salting_does_not_extract_vessel_absorption) :-
+  legal_category(Case, salt_or_spice),
+  legal_category(Case, vessel_contact),
+  legal_category(Case, no_attached_issur).
+
+normative_outcome(source_chain, Case, sharp_spice_not_nat_bar_nat_basis, claim_yd_105_13_sharp_spice_not_nat_bar_nat) :-
+  legal_category(Case, salt_or_spice),
+  legal_category(Case, sharp_food),
+  legal_category(Case, vessel_contact).
 
 normative_outcome(rema, Case, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption) :-
   legal_category(Case, dry_food),
   legal_category(Case, in_forbidden_vessel),
   legal_category(Case, clean_vessel),
+  legal_category(Case, no_attached_issur).
+
+normative_outcome(rema, Case, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption) :-
+  legal_category(Case, dry_food),
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, presumed_clean_vessel),
   legal_category(Case, no_attached_issur).
 
 normative_outcome(rema, Case, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption) :-
@@ -76,7 +116,40 @@ normative_outcome(rema, Case, dry_food_does_not_absorb_from_vessel, claim_yd_105
   legal_category(Case, clean_vessel),
   legal_category(Case, no_attached_issur).
 
-normative_outcome(rema, Case, lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy) :-
+normative_outcome(rema, Case, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption) :-
   legal_category(Case, dry_food),
   legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, presumed_clean_vessel),
+  legal_category(Case, no_attached_issur).
+
+normative_outcome(rema, Case, lchatchila_permitted, claim_yd_105_13_dry_issur_vessel_lchatchila_permitted) :-
+  legal_category(Case, dry_food),
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, clean_vessel),
+  legal_category(Case, no_attached_issur),
   legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, lchatchila_permitted, claim_yd_105_13_dry_issur_vessel_lchatchila_permitted) :-
+  legal_category(Case, dry_food),
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, presumed_clean_vessel),
+  legal_category(Case, no_attached_issur),
+  legal_category(Case, lchatchila).
+
+normative_outcome(source_chain, Case, clean_vessel_presumed, claim_yd_105_13_clean_vessel_presumption) :-
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, presumed_clean_vessel),
+  legal_category(Case, no_attached_issur).
+
+normative_outcome(rema, Case, lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy) :-
+  legal_category(Case, dry_food),
+  legal_category(Case, lchatchila),
+  legal_category(Case, optional_stringency).
+
+normative_outcome(rema, Case, attached_issur_boundary_blocks_clean_vessel_permission, claim_yd_105_13_attached_issur_boundary) :-
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, attached_issur).
+
+normative_outcome(source_chain, Case, moist_liquid_boundary_review_required, claim_yd_105_13_moist_liquid_boundary_review) :-
+  legal_category(Case, in_forbidden_vessel),
+  legal_category(Case, moist_or_liquid).
