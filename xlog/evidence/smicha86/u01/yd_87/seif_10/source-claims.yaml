@@ -1,88 +1,1001 @@
 slice_id: smicha86_u01_s87_seif_10
-generated_at: '2026-05-25T17:32:13Z'
-
+generated_at: '2026-05-31T16:17:47+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_10_initial_cooling_precaution
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, initial cooling precaution"
-    normalized_claim: "Initially, stomach milk should not be left in the stomach until the milk cools there."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a Mechaber-world initial-context prohibition."
-    encoded_by:
-      - rule_yd_87_10_initial_cooling_precaution
-  - id: claim_yd_87_10_after_fact_no_concern_before_salt_or_day
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, after-the-fact boundary before salting or one full day"
-    normalized_claim: "After the fact there is no concern unless the stomach milk was salted in the stomach or remained there one day."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a Mechaber-world after-fact permission when neither salting nor a full day occurred."
-    encoded_by:
-      - rule_yd_87_10_after_fact_no_concern
-  - id: claim_yd_87_10_salted_or_day_forbidden_rennet
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, salted or one-day stomach milk rennet prohibition"
-    normalized_claim: "If stomach milk was salted in the stomach or remained there one day, it is forbidden to use it to set milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as separate salted and one-day Mechaber-world prohibitions in cheese-setting cases."
-    encoded_by:
-      - rule_yd_87_10_salted_forbidden_rennet
-      - rule_yd_87_10_day_forbidden_rennet
-  - id: claim_yd_87_10_liquid_rennet_requires_sixty
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, Rema liquid stomach milk rennet ratio rule"
-    normalized_claim: "Rema rules that liquid forbidden stomach milk used to set cheese forbids all cheeses unless the permitted milk has sixty times the forbidden stomach milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as Rema-world less-than-sixty prohibition and sixty-ratio permission."
-    encoded_by:
-      - rule_yd_87_10_liquid_rennet_less_than_sixty
-      - rule_yd_87_10_liquid_rennet_sixty
-  - id: claim_yd_87_10_solid_rennet_no_sixty_needed
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, Rema solid stomach milk rennet boundary"
-    normalized_claim: "Rema rules that congealed stomach milk does not forbid the cheese even without sixty times against it."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a Rema-world permission for solid stomach milk even below sixty."
-    encoded_by:
-      - rule_yd_87_10_solid_rennet_no_sixty
-  - id: claim_yd_87_10_initially_liquid_solidified_treated_liquid
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, Rema initially liquid then solidified classification"
-    normalized_claim: "Rema rules that stomach milk that was initially liquid and then congealed has the law of liquid stomach milk."
-    claim_role: classification
-    certainty: direct
-    notes: "Encoded as a Rema-world liquid-law classification plus liquid-rule outcomes."
-    encoded_by:
-      - rule_yd_87_10_initially_liquid_solidified_liquid_law
-  - id: claim_yd_87_10_loss_leniency
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, lenient view and case-of-loss clause"
-    normalized_claim: "Rema records a lenient view for initially liquid stomach milk that congealed and allows relying on it in a case of loss."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a Rema-world loss-context permission that conflicts with the strict liquid-status outcome."
-    encoded_by:
-      - rule_yd_87_10_loss_leniency
-  - id: claim_yd_87_10_dried_stomach_skin_permitted
-    source_ref: ref_yd_87_10
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:10"
-    source_span: "Segment 10, dried stomach skin with milk"
-    normalized_claim: "Rema permits milk placed in stomach skin that was salted, dried like wood, and lacks meat moisture."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a Rema-world permission for dried-like-wood stomach skin with no meat moisture."
-    encoded_by:
-      - rule_yd_87_10_dried_stomach_skin_permitted
-
+- id: claim_yd_87_10_initial_cooling_precaution
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, Rema initial cooling clause
+  normalized_claim: Initially, stomach milk should not be left in the stomach until
+    the milk cools there.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_after_fact_no_concern_before_salt_or_day
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, Rema after-fact boundary
+  normalized_claim: After the fact there is no concern before the stomach milk was
+    salted in the stomach or remained there a full day.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_after_fact_no_concern
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_salted_or_day_forbidden_rennet
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, salted or day-long stomach milk
+  normalized_claim: If stomach milk was salted in the stomach or remained there one
+    day, it is forbidden to use it to set milk.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_liquid_rennet_requires_sixty
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, Rema liquid stomach-milk rennet
+  normalized_claim: Rema rules that liquid forbidden stomach milk used to set cheese
+    forbids the cheese unless the permitted milk has sixty times the forbidden stomach
+    milk.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_solid_rennet_no_sixty_needed
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, Rema congealed stomach-milk rennet
+  normalized_claim: Rema rules that congealed stomach milk does not forbid the cheese
+    even without sixty times against it.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_initially_liquid_solidified_treated_liquid
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, initially liquid then congealed
+  normalized_claim: Rema rules that stomach milk that was initially liquid and then
+    congealed has the law of liquid stomach milk.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initially_liquid_solidified_liquid_law
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_loss_leniency
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, loss-context leniency
+  normalized_claim: Rema records a lenient view for initially liquid stomach milk
+    that congealed and allows relying on it in a case of loss.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_loss_leniency
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_dried_stomach_skin_permitted
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Segment 10, dried stomach skin with milk
+  normalized_claim: Rema permits milk placed in stomach skin that was salted, dried
+    like wood, and lacks meat moisture.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_dried_stomach_skin_permitted
+  notes: First-pass claim rechecked against expanded second-pass source chain.
+- id: claim_yd_87_10_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_8
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_8
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:8
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:8
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_9
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_9
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:9
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_10
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_10
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:10
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_11
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_11
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:11
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_26_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_26_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:26:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:26:1
+  normalized_claim: 'Shach and Peri Megadim explain the initial cooling precaution:
+    stomach milk is sharp and acidic enough to extract and absorb taste, but after
+    the fact it forbids only through salting or a full-day soak.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_27_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_27_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:27:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:27:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_28_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_28_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:28:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:28:1
+  normalized_claim: This source defines the one-day stay as a full twenty-four-hour
+    kavush boundary that makes the stomach milk forbidden for setting.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_29_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_29_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:29:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:29:1
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_30_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_30_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:30:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:30:1
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_31_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_31_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:31:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:31:1
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_32_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_32_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:32:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:32:1
+  normalized_claim: This source treats stomach milk that was initially liquid and
+    later congealed as liquid in principle, but records a loss-context leniency or
+    doubt-based leniency.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initially_liquid_solidified_liquid_law
+  - rule_yd_87_10_loss_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_33_1
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_33_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:33:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:33:1
+  normalized_claim: 'This source expands the dried-stomach-skin boundary: dried like
+    wood with no meat moisture is permitted, but initial use and later softening through
+    cooking or soaking remain disputed or restricted.'
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_dried_stomach_skin_permitted
+  - rule_yd_87_10_dried_skin_initial_stringency
+  - rule_yd_87_10_softened_dried_skin_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_23
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_23
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:23
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:23
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_24
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_24
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:24
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:24
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_25
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_25
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:25
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:25
+  normalized_claim: This source defines the one-day stay as a full twenty-four-hour
+    kavush boundary that makes the stomach milk forbidden for setting.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_26
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_26
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:26
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:26
+  normalized_claim: This source treats stomach milk that was initially liquid and
+    later congealed as liquid in principle, but records a loss-context leniency or
+    doubt-based leniency.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initially_liquid_solidified_liquid_law
+  - rule_yd_87_10_loss_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_27
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_27
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:27
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:27
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_76_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_76_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:76:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:76:1
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_77_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_77_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:77:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:77:1
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_78_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_78_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:78:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:78:1
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_79_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_79_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:79:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:79:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_80_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_80_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:80:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:80:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_81_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_81_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:81:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:81:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_82_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_82_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:82:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:82:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_83_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_83_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:83:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:83:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_84_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_84_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:84:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:84:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_85_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_85_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:85:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:85:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_86_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_86_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:86:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:86:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_87_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_87_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:87:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:87:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_88_1
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_88_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:88:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:88:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_22
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_22
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:22
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:22
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_23
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_23
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:23
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:23
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_24
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_24
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:24
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:24
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_25
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_25
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:25
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:25
+  normalized_claim: This source defines the one-day stay as a full twenty-four-hour
+    kavush boundary that makes the stomach milk forbidden for setting.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_26
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_26
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:26
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:26
+  normalized_claim: This source treats stomach milk that was initially liquid and
+    later congealed as liquid in principle, but records a loss-context leniency or
+    doubt-based leniency.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initially_liquid_solidified_liquid_law
+  - rule_yd_87_10_loss_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_27
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_27
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:27
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:27
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_28
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_28
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:28
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:28
+  normalized_claim: This source defines the one-day stay as a full twenty-four-hour
+    kavush boundary that makes the stomach milk forbidden for setting.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_29
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_29
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:29
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:29
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_20
+  source_ref: ref_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_20
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:20
+  source_span: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:20
+  normalized_claim: Be'er HaGolah records that even permissive views treat absorbed
+    meat taste in stomach milk as a meat-with-milk concern when used for setting.
+  claim_role: source_marker
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_16
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_16
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:16
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:16
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_17
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_17
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:17
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:17
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_18
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_18
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:18
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:18
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_19
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_19
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:19
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:19
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_20
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_20
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:20
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:20
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_21
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_87_21
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:21
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_chullin_116b_16
+  source_ref: ref_chullin_116b_16
+  sefaria_ref: Chullin 116b:16
+  source_span: Chullin 116b:16
+  normalized_claim: Chullin states that one may set cheese with stomach contents but
+    not with the skin of a neveilah stomach, because the contents are mere waste.
+  claim_role: upstream_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_upstream_stomach_contents_permitted
+  - rule_yd_87_10_upstream_stomach_skin_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_mishneh_torah_forbidden_foods_4_19
+  source_ref: ref_mishneh_torah_forbidden_foods_4_19
+  sefaria_ref: Mishneh Torah, Forbidden Foods 4:19
+  source_span: Mishneh Torah, Forbidden Foods 4:19
+  normalized_claim: Rambam codifies that stomach contents of neveilah or non-kosher
+    animals are waste and may set cheese, while stomach skin remains forbidden like
+    other intestines.
+  claim_role: upstream_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_upstream_stomach_contents_permitted
+  - rule_yd_87_10_upstream_stomach_skin_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_8_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_8_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:8:1
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:8:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_9_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_9_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:9:1
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:9:1
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_10_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_10_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:10:1
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:10:1
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_11_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_11_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:11:1
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:11:1
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_26_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_26_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:26:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:26:1
+  normalized_claim: 'Shach and Peri Megadim explain the initial cooling precaution:
+    stomach milk is sharp and acidic enough to extract and absorb taste, but after
+    the fact it forbids only through salting or a full-day soak.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_27_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_27_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:27:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:27:1
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_28_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_28_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:28:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:28:1
+  normalized_claim: This source defines the one-day stay as a full twenty-four-hour
+    kavush boundary that makes the stomach milk forbidden for setting.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_day_long_stomach_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_29_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_29_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:29:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:29:1
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_30_1_2
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_30_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:30:1-2
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:30:1-2
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_31_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_31_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:31:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:31:1
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_32_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_32_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:32:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:32:1
+  normalized_claim: This source treats stomach milk that was initially liquid and
+    later congealed as liquid in principle, but records a loss-context leniency or
+    doubt-based leniency.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initially_liquid_solidified_liquid_law
+  - rule_yd_87_10_loss_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_33_1
+  source_ref: ref_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_33_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:33:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:33:1
+  normalized_claim: 'This source expands the dried-stomach-skin boundary: dried like
+    wood with no meat moisture is permitted, but initial use and later softening through
+    cooking or soaking remain disputed or restricted.'
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_dried_stomach_skin_permitted
+  - rule_yd_87_10_dried_skin_initial_stringency
+  - rule_yd_87_10_softened_dried_skin_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kereti_on_shulchan_arukh_yoreh_de_ah_87_19
+  source_ref: ref_kereti_on_shulchan_arukh_yoreh_de_ah_87_19
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:19
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:19
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kereti_on_shulchan_arukh_yoreh_de_ah_87_20
+  source_ref: ref_kereti_on_shulchan_arukh_yoreh_de_ah_87_20
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:20
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:20
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kereti_on_shulchan_arukh_yoreh_de_ah_87_21
+  source_ref: ref_kereti_on_shulchan_arukh_yoreh_de_ah_87_21
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:21
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_kereti_on_shulchan_arukh_yoreh_de_ah_87_22
+  source_ref: ref_kereti_on_shulchan_arukh_yoreh_de_ah_87_22
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:22
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:22
+  normalized_claim: 'This commentary records the initial cooling stringency and after-fact
+    boundary: the concern is sharp stomach milk, but post-facto cases are not forbidden
+    before salting or a full-day stay.'
+  claim_role: rationale
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_initial_cooling_precaution
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peleti_on_shulchan_arukh_yoreh_de_ah_87_17
+  source_ref: ref_peleti_on_shulchan_arukh_yoreh_de_ah_87_17
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 87:17
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 87:17
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peleti_on_shulchan_arukh_yoreh_de_ah_87_18
+  source_ref: ref_peleti_on_shulchan_arukh_yoreh_de_ah_87_18
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 87:18
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 87:18
+  normalized_claim: This source explains that congealed stomach milk is treated as
+    waste and does not forbid cheese even without sixty, while preserving debates
+    about absorbed taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_solid_rennet_no_sixty
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peleti_on_shulchan_arukh_yoreh_de_ah_87_19
+  source_ref: ref_peleti_on_shulchan_arukh_yoreh_de_ah_87_19
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 87:19
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 87:19
+  normalized_claim: This source explains that salted or day-long stomach milk may
+    not be placed into milk to make cheese because it absorbed meat taste from the
+    stomach.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_setting_with_absorbed_meat_taste_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_arukh_hashulchan_yoreh_de_ah_87_43
+  source_ref: ref_arukh_hashulchan_yoreh_de_ah_87_43
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 87:43
+  source_span: Arukh HaShulchan, Yoreh De'ah 87:43
+  normalized_claim: 'This source expands the dried-stomach-skin boundary: dried like
+    wood with no meat moisture is permitted, but initial use and later softening through
+    cooking or soaking remain disputed or restricted.'
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_dried_stomach_skin_permitted
+  - rule_yd_87_10_dried_skin_initial_stringency
+  - rule_yd_87_10_softened_dried_skin_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_nekudot_hakesef_on_shulchan_arukh_yoreh_de_ah_87_6
+  source_ref: ref_nekudot_hakesef_on_shulchan_arukh_yoreh_de_ah_87_6
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 87:6
+  source_span: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 87:6
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_81_13
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_81_13
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 81:13
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 81:13
+  normalized_claim: Ba'er Hetev cross-references the after-fact and mixed-stomachs
+    permission for stomach milk classification.
+  claim_role: cross_reference
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_after_fact_no_concern
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_105_18
+  source_ref: ref_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_105_18
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:18
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:18
+  normalized_claim: This source defines effective salting for stomach milk in the
+    stomach and preserves after-fact leniency where the salting was not strong or
+    long enough.
+  claim_role: condition
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_effective_salting_forbidden
+  - rule_yd_87_10_insufficient_salting_after_fact
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_10_peleti_on_shulchan_arukh_yoreh_de_ah_101_3
+  source_ref: ref_peleti_on_shulchan_arukh_yoreh_de_ah_101_3
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 101:3
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: This source explains the sixty-ratio boundary for liquid forbidden
+    stomach milk and distinguishes rabbinic salting/soaking from a stronger cooked
+    meat-with-milk setting agent.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_10_liquid_rennet_less_than_sixty
+  - rule_yd_87_10_liquid_rennet_sixty
+  - rule_yd_87_10_cooked_setting_agent_forbidden_any_amount
+  notes: Second-pass source-chain claim extracted from selected fetched text.
 open_questions: []

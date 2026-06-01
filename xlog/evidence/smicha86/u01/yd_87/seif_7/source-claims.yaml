@@ -1,37 +1,295 @@
 slice_id: smicha86_u01_s87_seif_7
-generated_at: '2026-05-25T16:49:20Z'
-
+generated_at: '2026-05-31T14:16:08+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_7_fetus_cooking_eating_liable
-    source_ref: ref_yd_87_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:7"
-    source_span: "Segment 7, fetus clause"
-    normalized_claim: "Cooking a fetus with milk is liable, and eating that mixture is liable."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as liable outcomes for both cooking-context and eating-context fetus-with-milk cases."
-    encoded_by:
-      - rule_yd_87_7_fetus_cooking_liability
-      - rule_yd_87_7_fetus_eating_liability
-  - id: claim_yd_87_7_nonmeat_parts_cooking_exempt
-    source_ref: ref_yd_87_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:7"
-    source_span: "Segment 7, cooking exemption clause"
-    normalized_claim: "Cooking placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as exempt cooking-context outcomes for each listed nonmeat body-part category."
-    encoded_by:
-      - rule_yd_87_7_nonmeat_parts_cooking_exempt
-  - id: claim_yd_87_7_nonmeat_parts_eating_exempt
-    source_ref: ref_yd_87_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:7"
-    source_span: "Segment 7, eating exemption clause"
-    normalized_claim: "Eating placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as exempt eating-context outcomes for each listed nonmeat body-part category."
-    encoded_by:
-      - rule_yd_87_7_nonmeat_parts_eating_exempt
-
-open_questions: []
+- id: claim_yd_87_7_fetus_cooking_eating_liable
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: Segment 7, fetus clause
+  normalized_claim: Cooking a fetus with milk is liable, and eating that mixture is
+    liable.
+  claim_role: primary_rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_fetus_cooking_liability
+  - rule_yd_87_7_fetus_eating_liability
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_nonmeat_parts_cooking_exempt
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: Segment 7, cooking exemption clause
+  normalized_claim: Cooking placenta, skin, tendons, bones, horn bases, or soft hoof
+    parts with milk is exempt from lashes.
+  claim_role: primary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_nonmeat_parts_eating_exempt
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: Segment 7, eating exemption clause
+  normalized_claim: Eating placenta, skin, tendons, bones, horn bases, or soft hoof
+    parts with milk is exempt from lashes.
+  claim_role: primary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_eating_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_shach_exempt_but_forbidden
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_22_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:22:1
+  source_span: Siftei Kohen 87:22:1
+  normalized_claim: Shach says the exempt listed body-part cases are nevertheless
+    prohibited.
+  claim_role: commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_prohibited_without_lashes
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_baer_hetev_exempt_but_forbidden
+  source_ref: ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_19
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:19
+  source_span: Ba'er Hetev 87:19
+  normalized_claim: Ba'er Hetev records that both cooking and eating in the exempt
+    cases remain prohibited.
+  claim_role: commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_prohibited_without_lashes
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_kaf_exempt_but_forbidden
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_66_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:66:1
+  source_span: Kaf HaChayim 87:66:1
+  normalized_claim: Kaf HaChayim records that the listed no-lashes cases are still
+    prohibited for both eating and cooking.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_prohibited_without_lashes
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_67_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:67:1
+  source_span: Kaf HaChayim 87:67:1
+  normalized_claim: Kaf HaChayim records that cooking the listed skin, sinew, and
+    related parts with whey, slaughtered milk, or male milk is forbidden to eat.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonstandard_milk_nonmeat_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_kaf_meatlike_skin_doubt
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_68_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:68:1
+  source_span: Kaf HaChayim 87:68:1
+  normalized_claim: Kaf HaChayim records a doubt whether skins that are Torah-level
+    meat, such as fetus skin, are forbidden in eating and benefit for meat with milk.
+  claim_role: practical_doubt
+  certainty: reported_doubt
+  encoded_by:
+  - rule_yd_87_7_meatlike_skin_stringency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_kaf_hard_bones_rabbinic
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_69_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:69:1
+  source_span: Kaf HaChayim 87:69:1
+  normalized_claim: Kaf HaChayim records that even hard bones prohibit meat with milk
+    rabbinically.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_hard_bones_rabbinic_prohibition
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_kaf_bone_marrow_practical_boundary
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_70_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:70:1
+  source_span: Kaf HaChayim 87:70:1
+  normalized_claim: Kaf HaChayim is stringent when a hollow bone that commonly contains
+    marrow may release marrow into a milk dish without sixty, but old dry bones are
+    not a concern.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_bone_marrow_stringency
+  - rule_yd_87_7_old_dry_bone_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_gra_skin_placenta_source_chain
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_deah_87_20
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:20
+  source_span: Beur HaGra 87:20
+  normalized_claim: Gra links placenta and skin exemptions to the Chullin source chain
+    excluding placenta and related nonmeat parts.
+  claim_role: source_chain
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_gra_sinews_bones_source_chain
+  source_ref: ref_beur_hagra_on_shulchan_arukh_yoreh_deah_87_21
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Beur HaGra 87:21
+  normalized_claim: Gra links sinews, bones, horn bases, and hoof-part boundaries
+    to the Chullin source chain.
+  claim_role: source_chain
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_beer_hagolah_fetus_source_chain
+  source_ref: ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_17
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:17
+  source_span: Be'er HaGolah 87:17
+  normalized_claim: Be'er HaGolah cites Shmuel's teaching as the source for fetus
+    liability.
+  claim_role: source_chain
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_fetus_cooking_liability
+  - rule_yd_87_7_fetus_eating_liability
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_beer_hagolah_nonmeat_source_chain
+  source_ref: ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_18
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:18
+  source_span: Be'er HaGolah 87:18
+  normalized_claim: Be'er HaGolah cites the baraita as the source for the listed nonmeat-part
+    exemptions.
+  claim_role: source_chain
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  - rule_yd_87_7_nonmeat_parts_eating_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_pitchei_bone_marrow_stringency
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:15
+  source_span: Pitchei Teshuva 87:15
+  normalized_claim: Pitchei Teshuva records Minchat Yaakov's stringency for a hollow
+    bone in a milk dish where marrow may have melted without sixty.
+  claim_role: commentary_dispute
+  certainty: reported_view
+  encoded_by:
+  - rule_yd_87_7_bone_marrow_stringency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_pitchei_bone_marrow_leniency
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:15
+  source_span: Pitchei Teshuva 87:15
+  normalized_claim: Pitchei Teshuva records Beit Lechem Yehuda's leniency not to presume
+    that marrow was present in the hollow bone.
+  claim_role: commentary_dispute
+  certainty: reported_view
+  encoded_by:
+  - rule_yd_87_7_bone_marrow_leniency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_pitchei_meatlike_skin_doubt
+  source_ref: ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:15
+  source_span: Pitchei Teshuva 87:15
+  normalized_claim: Pitchei Teshuva records Peri Megadim's doubt whether skins classified
+    as meat by Rambam are also meat for meat-with-milk eating and benefit.
+  claim_role: commentary_doubt
+  certainty: reported_doubt
+  encoded_by:
+  - rule_yd_87_7_meatlike_skin_stringency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_chullin_fetus_inclusion
+  source_ref: ref_chullin_113b_5
+  sefaria_ref: Chullin 113b:5
+  source_span: Chullin 113b:5
+  normalized_claim: Chullin derives inclusion of fetus in the meat-with-milk prohibition.
+  claim_role: upstream_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_fetus_cooking_liability
+  - rule_yd_87_7_fetus_eating_liability
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_chullin_placenta_exclusion
+  source_ref: ref_chullin_113b_6
+  sefaria_ref: Chullin 113b:6
+  source_span: Chullin 113b:6
+  normalized_claim: Chullin derives exclusion of placenta from meat-with-milk liability.
+  claim_role: upstream_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_chullin_milk_exclusions
+  source_ref: ref_chullin_113b_7
+  sefaria_ref: Chullin 113b:7
+  source_span: Chullin 113b:7
+  normalized_claim: Chullin derives exclusion of male milk, slaughtered milk, and
+    impure milk from the Torah meat-with-milk liability.
+  claim_role: upstream_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonstandard_milk_nonmeat_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_rambam_nonstandard_milk_exemptions
+  source_ref: ref_mishneh_torah_forbidden_foods_9_6
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:6
+  source_span: Mishneh Torah, Forbidden Foods 9:6
+  normalized_claim: Rambam codifies exemptions from meat-with-milk lashes for whey,
+    milk from a dead animal, male milk, and blood with milk.
+  claim_role: upstream_codification
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonstandard_milk_nonmeat_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_rambam_fetus_and_nonmeat_boundary
+  source_ref: ref_mishneh_torah_forbidden_foods_9_7
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:7
+  source_span: Mishneh Torah, Forbidden Foods 9:7
+  normalized_claim: Rambam codifies liability for cooking and eating fetus with milk
+    and exemption for placenta, skin, sinews, bones, horn bases, and soft hooves.
+  claim_role: upstream_codification
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_fetus_cooking_liability
+  - rule_yd_87_7_fetus_eating_liability
+  - rule_yd_87_7_nonmeat_parts_cooking_exempt
+  - rule_yd_87_7_nonmeat_parts_eating_exempt
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_peri_megadim_exempt_but_forbidden
+  source_ref: ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:22:1-3
+  source_span: Peri Megadim, Siftei Da'at 87:22:1-3
+  normalized_claim: Peri Megadim records that the exempt listed cases are at least
+    rabbinically prohibited to eat.
+  claim_role: super_commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_nonmeat_parts_prohibited_without_lashes
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_peri_megadim_hard_bones_rabbinic
+  source_ref: ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:22:1-3
+  source_span: Peri Megadim, Siftei Da'at 87:22:1-3
+  normalized_claim: Peri Megadim indicates that hard bones also prohibit meat with
+    milk rabbinically.
+  claim_role: super_commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_7_hard_bones_rabbinic_prohibition
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_7_peri_megadim_meatlike_skin_doubt
+  source_ref: ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:22:1-3
+  source_span: Peri Megadim, Siftei Da'at 87:22:1-3
+  normalized_claim: Peri Megadim raises a doubt whether skins that are Torah-level
+    meat are also forbidden in eating and benefit for meat with milk.
+  claim_role: super_commentary_doubt
+  certainty: reported_doubt
+  encoded_by:
+  - rule_yd_87_7_meatlike_skin_stringency
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+open_questions:
+- id: open_yd_87_7_meatlike_skin_status
+  summary: Kaf HaChayim, Pitchei Teshuva, and Peri Megadim record a doubt/stringency
+    for skins classified as meat; human review should confirm whether the encoding
+    should treat that as practical prohibition, unresolved doubt, or escalation.
+  source_claims:
+  - claim_yd_87_7_kaf_meatlike_skin_doubt
+  - claim_yd_87_7_pitchei_meatlike_skin_doubt
+  - claim_yd_87_7_peri_megadim_meatlike_skin_doubt

@@ -26,23 +26,19 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_4, "Shulchan Arukh, Yoreh De'ah 94:4").
-
-source_claim(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, ref_yd_94_4, "If the spoon is not ben-yomo, the pot and the cooked food are permitted.").
-source_claim(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, ref_yd_94_4, "The spoon is initially prohibited for use with both meat and milk.").
-source_claim(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, ref_yd_94_4, "After the fact, the spoon does not forbid the food into which it was inserted because it was not ben-yomo.").
-
-supports_claim(rule_yd_94_4_pot_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
-supports_claim(rule_yd_94_4_food_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
-supports_claim(rule_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
-supports_claim(rule_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
 holds_in(mechaber, mechaber, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
 holds_in(mechaber, mechaber, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+holds_in(source_chain, source_chain, claim_yd_94_4_source_chain_noten_taam_lifgam_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_4_source_chain_after_fact_reuse_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_4_source_chain_other_foods_custom_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_4_source_chain_known_milk_measure_boundary).
 
 condition(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, spoon_in_pot_case).
 condition(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, non_ben_yomo_spoon).
@@ -50,6 +46,19 @@ condition(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, non_ben_yomo
 condition(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, spoon_absorbed_meat_and_milk).
 condition(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, non_ben_yomo_spoon).
 condition(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, spoon_reinserted_into_meat_or_milk).
+condition(claim_yd_94_4_source_chain_noten_taam_lifgam_boundary, source_chain_noten_taam_lifgam).
+condition(claim_yd_94_4_source_chain_noten_taam_lifgam_boundary, source_chain_non_ben_yomo_utensil).
+condition(claim_yd_94_4_source_chain_noten_taam_lifgam_boundary, source_chain_neveilah_unfit_for_ger).
+condition(claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary, source_chain_pot_absorbed_impaired_taste).
+condition(claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary, source_chain_spoon_absorbed_while_taste_beneficial).
+condition(claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary, source_chain_spoon_initially_forbidden).
+condition(claim_yd_94_4_source_chain_after_fact_reuse_boundary, source_chain_reuse_same_type_as_first_insertion).
+condition(claim_yd_94_4_source_chain_after_fact_reuse_boundary, source_chain_original_absorbed_type_within_twenty_four_hours_forbids).
+condition(claim_yd_94_4_source_chain_after_fact_reuse_boundary, source_chain_other_foods_bedieved_permitted).
+condition(claim_yd_94_4_source_chain_other_foods_custom_boundary, source_chain_other_foods_permitted_by_law).
+condition(claim_yd_94_4_source_chain_other_foods_custom_boundary, source_chain_non_ben_yomo_custom_extends_stringency).
+condition(claim_yd_94_4_source_chain_known_milk_measure_boundary, source_chain_known_absorbed_milk_amount).
+condition(claim_yd_94_4_source_chain_known_milk_measure_boundary, source_chain_measure_against_milk_not_spoon).
 
 normative_outcome(mechaber, Case, pot_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted) :-
   legal_category(Case, spoon_in_pot_case),
@@ -66,3 +75,31 @@ normative_outcome(mechaber, Case, spoon_initially_forbidden_for_meat_or_milk, cl
 normative_outcome(mechaber, Case, non_ben_yomo_spoon_does_not_forbid_after_the_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact) :-
   legal_category(Case, non_ben_yomo_spoon),
   legal_category(Case, spoon_reinserted_into_meat_or_milk).
+
+normative_outcome(source_chain, Case, noten_taam_lifgam_boundary_confirmed, claim_yd_94_4_source_chain_noten_taam_lifgam_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_noten_taam_lifgam),
+  legal_category(Case, source_chain_non_ben_yomo_utensil),
+  legal_category(Case, source_chain_neveilah_unfit_for_ger).
+
+normative_outcome(source_chain, Case, spoon_vs_pot_initial_boundary_confirmed, claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_pot_absorbed_impaired_taste),
+  legal_category(Case, source_chain_spoon_absorbed_while_taste_beneficial),
+  legal_category(Case, source_chain_spoon_initially_forbidden).
+
+normative_outcome(source_chain, Case, after_fact_reuse_boundary_confirmed, claim_yd_94_4_source_chain_after_fact_reuse_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_reuse_same_type_as_first_insertion),
+  legal_category(Case, source_chain_original_absorbed_type_within_twenty_four_hours_forbids),
+  legal_category(Case, source_chain_other_foods_bedieved_permitted).
+
+normative_outcome(source_chain, Case, other_foods_custom_boundary_confirmed, claim_yd_94_4_source_chain_other_foods_custom_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_other_foods_permitted_by_law),
+  legal_category(Case, source_chain_non_ben_yomo_custom_extends_stringency).
+
+normative_outcome(source_chain, Case, known_milk_measure_boundary_confirmed, claim_yd_94_4_source_chain_known_milk_measure_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_known_absorbed_milk_amount),
+  legal_category(Case, source_chain_measure_against_milk_not_spoon).

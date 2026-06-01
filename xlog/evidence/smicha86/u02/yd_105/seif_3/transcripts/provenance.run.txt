@@ -1,41 +1,294 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_3/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                  | c2                                                                                                                                                                                 |
-+-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_105_3_hot_lower_permitted_forbids_all      | A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item.      |
-| claim_yd_105_3_hot_lower_forbidden_forbids_all      | Cold permitted food falling into hot forbidden food is certainly entirely forbidden.                                                                                               |
-| claim_yd_105_3_upper_hot_lower_cold_peel_only       | When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden.                                                |
-| claim_yd_105_3_rema_kli_rishon_scope                | Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire.                                                              |
-| claim_yd_105_3_rema_kli_sheni_no_prohibition        | If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit. |
-| claim_yd_105_3_rema_adjacent_both_hot_all_forbidden | When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden.                                                                    |
-| claim_yd_105_3_rema_adjacent_one_cold_peel_contact  | When one adjacent food is cold, the permitted food requires peeling at the place of contact.                                                                                       |
-| claim_yd_105_3_rema_food_in_vessel_tataah_gavar     | When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces.                                                      |
-| claim_yd_105_3_rema_lamp_pouring_forbidden          | It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat.                                                             |
-| claim_yd_105_3_rema_lamp_bedieved_no_concern        | Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case.                                                                                                |
-+-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                  | c1                                                          | c2                                                                                                                                                                                                                         |
++---------------------------------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_3_hot_lower_permitted_forbids_all                      | ref_yd_105_3                                                | A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item.                                              |
+| claim_yd_105_3_hot_lower_forbidden_forbids_all                      | ref_yd_105_3                                                | Cold permitted food falling into hot forbidden food is certainly entirely forbidden.                                                                                                                                       |
+| claim_yd_105_3_upper_hot_lower_cold_peel_only                       | ref_yd_105_3                                                | When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden.                                                                                        |
+| claim_yd_105_3_rema_kli_rishon_scope                                | ref_yd_105_3                                                | Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire.                                                                                                      |
+| claim_yd_105_3_rema_kli_sheni_no_prohibition                        | ref_yd_105_3                                                | If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit.                                         |
+| claim_yd_105_3_rema_adjacent_both_hot_all_forbidden                 | ref_yd_105_3                                                | When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden.                                                                                                            |
+| claim_yd_105_3_rema_adjacent_one_cold_peel_contact                  | ref_yd_105_3                                                | When one adjacent food is cold, the permitted food requires peeling at the place of contact.                                                                                                                               |
+| claim_yd_105_3_rema_food_in_vessel_tataah_gavar                     | ref_yd_105_3                                                | When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces.                                                                                              |
+| claim_yd_105_3_rema_lamp_pouring_forbidden                          | ref_yd_105_3                                                | It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat.                                                                                                     |
+| claim_yd_105_3_rema_lamp_bedieved_no_concern                        | ref_yd_105_3                                                | Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case.                                                                                                                                        |
+| claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       | linked_shulchan_arukh_yoreh_deah_91_4                       | Shulchan Arukh, Yoreh De'ah 91:4 is selected as linked commentary or upstream source-chain evidence for YD 105:3; cross-siman lower-dominates source context linked to YD 105:3.                                           |
+| claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:5 is selected as Taz commentary evidence for YD 105:3; major Taz commentary directly tagged on adjacent-contact peel boundary.                                              |
+| claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6       | linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:6 is selected as Taz commentary evidence for YD 105:3; major Taz commentary directly tagged on lamp-pouring clause.                                                         |
+| claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_3       | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_3       | Yad Avraham on Shulchan Arukh, Yoreh Deah 105:3 is selected as linked commentary or upstream source-chain evidence for YD 105:3; commentary directly tagged on YD 105:3 heat-transfer clause.                              |
+| claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4       | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4       | Yad Avraham on Shulchan Arukh, Yoreh Deah 105:4 is selected as linked commentary or upstream source-chain evidence for YD 105:3; commentary directly tagged on YD 105:3 adjacent/contact clause.                           |
+| claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5       | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5       | Yad Avraham on Shulchan Arukh, Yoreh Deah 105:5 is selected as linked commentary or upstream source-chain evidence for YD 105:3; commentary directly tagged on YD 105:3 lamp clause.                                       |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:6:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on lower-dominates hot-lower clause.                                     |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:7:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on second-utensil exception.                                             |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:8:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on adjacent both-hot clause.                                             |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:9:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on adjacent one-cold peel clause.                                        |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:10:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on food-in-vessel tataah clause.                                        |
+| claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1   | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1   | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:11:1 is selected as Shakh commentary evidence for YD 105:3; major Shakh commentary directly tagged on lamp-pouring clause.                                                 |
+| claim_yd_105_3_shulchan_arukh_yoreh_deah_94                         | linked_shulchan_arukh_yoreh_deah_94                         | Shulchan Arukh, Yoreh De'ah 94 is selected as linked commentary or upstream source-chain evidence for YD 105:3; cross-siman knife/vessel-contact reference in Rema.                                                        |
+| claim_yd_105_3_pesachim_76a_1                                       | linked_pesachim_76a_1                                       | Pesachim 76a:1 is selected as upstream Bavli source-chain evidence for YD 105:3; upstream Bavli source-chain anchor for tataah gavar.                                                                                      |
+| claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   | linked_mishneh_torah_forbidden_foods_9_17                   | Mishneh Torah, Forbidden Foods 9:17 is selected as Rambam source-chain evidence for YD 105:3 hot/cold transfer law; Rambam upstream source for hot forbidden/permitted transfer rule.                                      |
+| claim_yd_105_3_pesachim_76a_8_9                                     | linked_pesachim_76a_8_9                                     | Pesachim 76a:8-9 is selected as upstream Bavli source-chain evidence for YD 105:3; upstream Bavli source-chain anchor for hot/cold upper-lower transfer.                                                                   |
+| claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7        | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:7 is selected as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary directly tagged on second-utensil exception.                           |
+| claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8        | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary directly tagged on adjacent both-hot clause.                           |
+| claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:9 is selected as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary directly tagged on adjacent one-cold peel clause.                      |
+| claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:10 is selected as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary directly tagged on food-in-vessel tataah clause.                      |
+| claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11       | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11       | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:11 is selected as linked commentary or upstream source-chain evidence for YD 105:3; digest commentary directly tagged on lamp-pouring clause.                               |
+| claim_yd_105_3_sefer_mitzvot_gadol_negative_commandments_143        | linked_sefer_mitzvot_gadol_negative_commandments_143        | Sefer Mitzvot Gadol, Negative Commandments 143 is selected as linked commentary or upstream source-chain evidence for YD 105:3; upstream halakhic source linked through Ein Mishpat.                                       |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_39_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_39_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:39:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_40_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_40_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:40:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_41_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_41_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:41:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_42_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_42_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:42:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_43_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_43_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:43:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_44_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_44_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:44:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_45_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_45_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:45:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_46_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_46_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:46:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_47_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_47_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:47:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_48_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_48_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:48:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_49_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_49_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:49:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_50_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_50_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:50:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_51_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_51_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:51:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_52_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_52_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:52:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_53_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_53_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:53:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_54_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_54_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:54:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_55_1   | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_55_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:55:1 is selected as Kaf HaChayim practical-commentary evidence for YD 105:3; Kaf HaChayim commentary directly linked to YD 105:3.                                          |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:16 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for lower-dominates hot-lower clause.                                                 |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:17 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for first-utensil scope.                                                              |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:18 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for second-utensil exception.                                                         |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:19 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for adjacent both-hot and one-cold clauses.                                           |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:20 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for food-in-vessel tataah clause.                                                     |
+| claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21       | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:21 is selected as Gra source-chain evidence for YD 105:3; Beur HaGra source-chain note for lamp-pouring clause.                                                              |
+| claim_yd_105_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_7      | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_7      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:7 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Be'er HaGolah source marker for Rema YD 105:3 clauses.                                 |
+| claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   | Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Pitchei Teshuva commentary directly tagged on the seif opening heat-transfer clause. |
+| claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9   | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9   | Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:9 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Pitchei Teshuva commentary directly tagged on adjacent both-hot clause.              |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3 | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:5:1-3 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim supercommentary on Taz for YD 105:3 adjacent-contact boundary.                        |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3 | linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3 | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:6:1-3 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim supercommentary on Taz for YD 105:3 lamp-pouring boundary.                            |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:6:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for lower-dominates hot-lower clause.                                             |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:7:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for second-utensil exception.                                                     |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:8:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for adjacent both-hot clause.                                                     |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:9:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for adjacent one-cold peel clause.                                                |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:10:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for food-in-vessel tataah clause.                                                |
+| claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1      | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1      | Peri Megadim on Yoreh De'ah, Siftei Da'at 105:11:1 is selected as Pri Megadim supercommentary evidence for YD 105:3; Pri Megadim on Shakh for lamp-pouring clause.                                                         |
+| claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            | linked_kereti_on_shulchan_arukh_yoreh_deah_105_8            | Kereti on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly tagged on upper-hot/lower-cold boundary.                           |
+| claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_9            | linked_kereti_on_shulchan_arukh_yoreh_deah_105_9            | Kereti on Shulchan Arukh, Yoreh De'ah 105:9 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly tagged on second-utensil exception.                                |
+| claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10           | linked_kereti_on_shulchan_arukh_yoreh_deah_105_10           | Kereti on Shulchan Arukh, Yoreh De'ah 105:10 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly tagged on food-in-vessel tataah clause.                           |
+| claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_11           | linked_kereti_on_shulchan_arukh_yoreh_deah_105_11           | Kereti on Shulchan Arukh, Yoreh De'ah 105:11 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Kereti commentary directly tagged on lamp-pouring clause.                                    |
+| claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_6            | linked_peleti_on_shulchan_arukh_yoreh_deah_105_6            | Peleti on Shulchan Arukh, Yoreh De'ah 105:6 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly tagged on adjacent both-hot clause.                                |
+| claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7            | linked_peleti_on_shulchan_arukh_yoreh_deah_105_7            | Peleti on Shulchan Arukh, Yoreh De'ah 105:7 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly tagged on food-in-vessel tataah clause.                            |
+| claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_8            | linked_peleti_on_shulchan_arukh_yoreh_deah_105_8            | Peleti on Shulchan Arukh, Yoreh De'ah 105:8 is selected as linked commentary or upstream source-chain evidence for YD 105:3; Peleti commentary directly tagged on lamp-pouring clause.                                     |
+| claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 | linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:9 is selected as linked commentary or upstream source-chain evidence for YD 105:3; R. Akiva Eiger commentary directly tagged on adjacent one-cold/lamp source chain.  |
+| claim_yd_105_3_ran_on_chullin_41b                                   | linked_ran_on_chullin_41b                                   | Ran on Chullin 41b is selected as linked commentary or upstream source-chain evidence for YD 105:3; Ran source-chain context cited by Rema for second-utensil boundary.                                                    |
++---------------------------------------------------------------------+-------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+---------------------------------------------------+-----------------------------------------------------+
-| c0                                                | c1                                                  |
-+---------------------------------------------------+-----------------------------------------------------+
-| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_hot_lower_permitted_forbids_all      |
-| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_hot_lower_permitted_forbids_all      |
-| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_hot_lower_forbidden_forbids_all      |
-| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_hot_lower_forbidden_forbids_all      |
-| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_upper_hot_lower_cold_peel_only       |
-| rule_yd_105_3_kli_rishon_scope                    | claim_yd_105_3_rema_kli_rishon_scope                |
-| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_rema_kli_sheni_no_prohibition        |
-| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_rema_kli_sheni_no_prohibition        |
-| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_rema_adjacent_both_hot_all_forbidden |
-| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_rema_adjacent_one_cold_peel_contact  |
-| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_rema_food_in_vessel_tataah_gavar     |
-| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_rema_lamp_pouring_forbidden          |
-| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_rema_lamp_bedieved_no_concern        |
-+---------------------------------------------------+-----------------------------------------------------+
++---------------------------------------------------+---------------------------------------------------------------------+
+| c0                                                | c1                                                                  |
++---------------------------------------------------+---------------------------------------------------------------------+
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_hot_lower_permitted_forbids_all                      |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_pesachim_76a_1                                       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_sefer_mitzvot_gadol_negative_commandments_143        |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10           |
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_hot_lower_permitted_forbids_all                      |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_hot_lower_forbidden_forbids_all                      |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_pesachim_76a_1                                       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_sefer_mitzvot_gadol_negative_commandments_143        |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10           |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_hot_lower_forbidden_forbids_all                      |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_upper_hot_lower_cold_peel_only                       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_kli_rishon_scope                    | claim_yd_105_3_rema_kli_rishon_scope                                |
+| rule_yd_105_3_kli_rishon_scope                    | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17       |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_rema_kli_sheni_no_prohibition                        |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1    |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7        |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18       |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1       |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_9            |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_ran_on_chullin_41b                                   |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_rema_kli_sheni_no_prohibition                        |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1    |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7        |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18       |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1       |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_9            |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_ran_on_chullin_41b                                   |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_rema_adjacent_both_hot_all_forbidden                 |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1    |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8        |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9   |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3 |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1       |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_6            |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_rema_adjacent_one_cold_peel_contact                  |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1    |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8        |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9   |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3 |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1       |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_6            |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_rema_food_in_vessel_tataah_gavar                     |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_shulchan_arukh_yoreh_deah_94                         |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_pesachim_76a_1                                       |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10           |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_rema_lamp_pouring_forbidden                          |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6       |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1   |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11       |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21       |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3 |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1      |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_11           |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_rema_lamp_bedieved_no_concern                        |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6       |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1   |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11       |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21       |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3 |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1      |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_11           |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_shulchan_arukh_yoreh_deah_91_4                       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_turei_zahav_on_shulchan_arukh_yoreh_deah_105_6       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_3       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_4       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_yad_avraham_on_shulchan_arukh_yoreh_deah_105_5       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_6_1    |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_7_1    |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_8_1    |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_9_1    |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_10_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_11_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_shulchan_arukh_yoreh_deah_94                         |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_pesachim_76a_1                                       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_mishneh_torah_forbidden_foods_9_17                   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_pesachim_76a_8_9                                     |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_7        |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_8        |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_9        |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_10       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_baer_hetev_on_shulchan_arukh_yoreh_deah_105_11       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_sefer_mitzvot_gadol_negative_commandments_143        |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_39_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_40_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_41_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_42_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_43_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_44_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_45_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_46_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_47_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_48_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_49_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_50_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_51_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_52_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_53_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_54_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_55_1   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_16       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_17       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_18       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_19       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_20       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beur_hagra_on_shulchan_arukh_yoreh_deah_105_21       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_7      |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_8   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_9   |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_5_1_3 |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_6_1_3 |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_6_1       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_7_1       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_8_1       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_9_1       |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_10_1      |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peri_megadim_on_yoreh_deah_siftei_daat_105_11_1      |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_9            |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_10           |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_kereti_on_shulchan_arukh_yoreh_deah_105_11           |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_6            |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_7            |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_peleti_on_shulchan_arukh_yoreh_deah_105_8            |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_9 |
+| rule_yd_105_3_source_chain_provenance             | claim_yd_105_3_ran_on_chullin_41b                                   |
++---------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":6698,"strata":[{"stratum":0,"rules":106,"recursive":false,"iterations":1,"duration_ms":6461,"ops":[{"op":"union","calls":106,"duration_ms":6404},{"op":"project","calls":15,"duration_ms":2},{"op":"scan","calls":130,"duration_ms":39},{"op":"filter","calls":39,"duration_ms":5},{"op":"join","calls":24,"duration_ms":2}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":237,"ops":[{"op":"project","calls":8,"duration_ms":2},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":3},{"op":"diff","calls":4,"duration_ms":229}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":23}
-Symbols: 64 interned (4481 bytes)
+{"total_ms":11470,"strata":[{"stratum":0,"rules":657,"recursive":false,"iterations":1,"duration_ms":11398,"ops":[{"op":"union","calls":657,"duration_ms":11324},{"op":"filter","calls":37,"duration_ms":2},{"op":"project","calls":14,"duration_ms":0},{"op":"scan","calls":681,"duration_ms":56},{"op":"join","calls":24,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":71,"ops":[{"op":"diff","calls":4,"duration_ms":68},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":276}
+Symbols: 326 interned (33834 bytes)

@@ -1,5 +1,5 @@
 slice_id: smicha86_u03_s92_seif_4
-generated_at: '2026-05-26T03:28:13Z'
+generated_at: '2026-06-01T07:38:00Z'
 claims:
   - id: claim_yd_92_4_mechaber_chann_only_meat_milk
     source_ref: ref_yd_92_4
@@ -96,4 +96,55 @@ claims:
     rules:
       - rule_yd_92_4_rema_vessel_no_chann
       - rule_yd_92_4_rema_vessel_original_sixty
+  - id: claim_yd_92_4_taz_shakh_reason_meat_milk_only
+    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_9
+    sefaria_ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:9; Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:10:1"
+    source_span: "Taz 92:9 and Shakh 92:10, rationale for meat-milk distinction"
+    normalized_claim: "Taz and Shakh explain that meat-milk is different because each component is permitted separately and prohibition is created by the mixture, while other prohibitions have an already independent issur and do not transform the whole permitted piece into neveilah under the Mechaber."
+    claim_role: source_chain
+    certainty: commentary_corrobated
+    notes: "Second-pass claim preserving the reason for the Mechaber-world limitation."
+    rules:
+      - rule_yd_92_4_source_chain_meat_milk_distinction
+  - id: claim_yd_92_4_gra_temurah_rambam_original_measure_chain
+    source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_15
+    sefaria_ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:15; Temurah 12a:5; Chullin 100a:6; Mishneh Torah, Heave Offerings 13:3"
+    source_span: "Gra 92:15 and linked upstream meduma/Chullin sources"
+    normalized_claim: "Gra links the Mechaber-side rule to upstream meduma and Chullin source chains where later mixtures are measured by the original prohibited proportion rather than treating the whole first mixture as a new neveilah."
+    claim_role: source_chain
+    certainty: commentary_corrobated
+    notes: "Second-pass claim tying original-issur measurement to upstream sources."
+    rules:
+      - rule_yd_92_4_source_chain_original_measure_sources
+  - id: claim_yd_92_4_rema_commentaries_scope_boundaries
+    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_11
+    sefaria_ref: "Turei Zahav, Siftei Kohen, Beur HaGra, Ba'er Hetev, Kaf HaChayim, Kereti, Peleti, Peri Megadim, and Rabbi Akiva Eiger on YD 92:4"
+    source_span: "Direct commentaries on the Rema gloss, especially Taz 92:11-14 and Shakh 92:12-14"
+    normalized_claim: "The direct commentaries preserve the Rema-world custom that CHANN applies broadly while also preserving the attached, outside-sauce, and partial-sauce boundaries."
+    claim_role: source_chain
+    certainty: commentary_corrobated
+    notes: "Second-pass claim for the commentary-backed scope of the Rema custom."
+    rules:
+      - rule_yd_92_4_source_chain_rema_scope_boundaries
+  - id: claim_yd_92_4_liquid_dry_vessel_exception_chain
+    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_15
+    sefaria_ref: "Turei Zahav 92:15-16; Siftei Kohen 92:15-17; Beur HaGra 92:23-25; Kereti 92:16-18"
+    source_span: "Direct commentaries on the liquid, dry-in-dry, and vessel clauses"
+    normalized_claim: "The direct commentaries maintain the liquid-mixture great-loss leniency for other prohibitions, exclude meat-milk from that leniency, and keep the dry-in-dry and absorbed-vessel exclusions."
+    claim_role: source_chain
+    certainty: commentary_corrobated
+    notes: "Second-pass claim for exception boundaries added by the Rema gloss."
+    rules:
+      - rule_yd_92_4_source_chain_liquid_loss_and_meat_milk_exception
+      - rule_yd_92_4_source_chain_dry_vessel_exceptions
+  - id: claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved
+    source_ref: linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_4
+    sefaria_ref: "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 92:4"
+    source_span: "Nekudot HaKesef 92:4 extended scope discussion"
+    normalized_claim: "Nekudot HaKesef shows that the CHANN scope question remains a contested application field across later cases, so the encoding must preserve authority worlds and route semantic approval to human review."
+    claim_role: authority_boundary
+    certainty: commentary_corrobated
+    notes: "Second-pass claim preventing collapse of the Mechaber/Rema dispute into one undifferentiated result."
+    rules:
+      - rule_yd_92_4_source_chain_authority_dispute_preserved
 open_questions: []

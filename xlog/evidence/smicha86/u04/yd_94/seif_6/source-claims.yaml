@@ -1,44 +1,128 @@
 slice_id: smicha86_u04_s94_seif_6
-generated_at: '2026-05-26T10:25:23Z'
+generated_at: '2026-06-01T13:20:22+00:00'
 claims:
-  - id: claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
-    source_ref: ref_yd_94_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
-    source_span: "Segment 6, onions or vegetables absorbed meat and were cooked in a dairy pot"
-    normalized_claim: "When onions or vegetables absorbed meat and were cooked in a dairy pot, if the amount of absorbed meat is known, sixty is required only against the absorbed meat."
-    claim_role: absorbed_meat_measurement_limit
-    certainty: direct
-    notes: "Encoded as Mechaber's known-quantity measurement rule for absorbed meat in otherwise permitted onions or vegetables."
-    rules:
-      - rule_yd_94_6_absorbed_meat_measurement_only
-  - id: claim_yd_94_6_no_chanan_extension_because_all_permitted
-    source_ref: ref_yd_94_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
-    source_span: "Rema gloss, law of extension does not apply because everything remains permitted"
-    normalized_claim: "The law of treating the whole piece as forbidden does not apply here because everything is still permitted, so measurement is only against what was absorbed."
-    claim_role: no_chanan_permitted_absorption_boundary
-    certainty: direct
-    notes: "Encoded as Rema's boundary reason, not as a separate prohibition."
-    rules:
-      - rule_yd_94_6_no_chanan_extension
-  - id: claim_yd_94_6_water_between_cookings_not_measured
-    source_ref: ref_yd_94_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
-    source_span: "Rema gloss, dairy pot in which water was cooked within twenty-four hours before meat"
-    normalized_claim: "If water was cooked in a dairy pot within twenty-four hours and then meat was cooked in it, sixty is not required against all the water."
-    claim_role: water_intermediate_not_measure_target
-    certainty: direct
-    notes: "Encoded as the Rema's exclusion of the boiled water from the sixty calculation."
-    rules:
-      - rule_yd_94_6_water_not_measure_target
-  - id: claim_yd_94_6_measure_only_against_milk_absorbed_by_pot
-    source_ref: ref_yd_94_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
-    source_span: "Rema gloss, measure against the milk absorbed by the pot"
-    normalized_claim: "In the water-between-cookings case, sixty is required only against the milk absorbed by the pot."
-    claim_role: absorbed_milk_measurement_limit
-    certainty: direct
-    notes: "Encoded as the affirmative measurement target for the dairy-pot water case."
-    rules:
-      - rule_yd_94_6_absorbed_milk_measurement_only
+- id: claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
+  source_ref: ref_yd_94_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:6
+  source_span: Segment 6, onions or vegetables absorbed meat and were cooked in a
+    dairy pot
+  normalized_claim: When onions or vegetables absorbed meat and were cooked in a dairy
+    pot, if the amount of absorbed meat is known, sixty is required only against the
+    absorbed meat.
+  claim_role: absorbed_meat_measurement_limit
+  certainty: direct
+  notes: Encoded as Mechaber's known-quantity measurement rule for absorbed meat in
+    otherwise permitted onions or vegetables.
+  rules:
+  - rule_yd_94_6_absorbed_meat_measurement_only
+- id: claim_yd_94_6_no_chanan_extension_because_all_permitted
+  source_ref: ref_yd_94_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:6
+  source_span: Rema gloss, law of extension does not apply because everything remains
+    permitted
+  normalized_claim: The law of treating the whole piece as forbidden does not apply
+    here because everything is still permitted, so measurement is only against what
+    was absorbed.
+  claim_role: no_chanan_permitted_absorption_boundary
+  certainty: direct
+  notes: Encoded as Rema's boundary reason, not as a separate prohibition.
+  rules:
+  - rule_yd_94_6_no_chanan_extension
+- id: claim_yd_94_6_water_between_cookings_not_measured
+  source_ref: ref_yd_94_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:6
+  source_span: Rema gloss, dairy pot in which water was cooked within twenty-four
+    hours before meat
+  normalized_claim: If water was cooked in a dairy pot within twenty-four hours and
+    then meat was cooked in it, sixty is not required against all the water.
+  claim_role: water_intermediate_not_measure_target
+  certainty: direct
+  notes: Encoded as the Rema's exclusion of the boiled water from the sixty calculation.
+  rules:
+  - rule_yd_94_6_water_not_measure_target
+- id: claim_yd_94_6_measure_only_against_milk_absorbed_by_pot
+  source_ref: ref_yd_94_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:6
+  source_span: Rema gloss, measure against the milk absorbed by the pot
+  normalized_claim: In the water-between-cookings case, sixty is required only against
+    the milk absorbed by the pot.
+  claim_role: absorbed_milk_measurement_limit
+  certainty: direct
+  notes: Encoded as the affirmative measurement target for the dairy-pot water case.
+  rules:
+  - rule_yd_94_6_absorbed_milk_measurement_only
+- id: claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary
+  source_ref: linked_tur_yoreh_deah_94
+  sefaria_ref: Tur YD 94; Beit Yosef YD 94; Sefer HaTerumah; Taz, Shakh, Peri Megadim,
+    Kaf HaChayim on YD 94:6
+  source_span: Tur and commentary chain on known absorbed meat amount
+  normalized_claim: 'Tur, Beit Yosef, Sefer HaTerumah, Taz, Shakh, Peri Megadim, and
+    Kaf HaChayim frame the onions-or-vegetables case as a known absorbed-taste measurement
+    rule: when the meat taste amount is known, the sixty calculation targets that
+    absorbed meat taste, not the whole vegetable.'
+  claim_role: source_chain_absorbed_taste_measurement_boundary
+  certainty: source_chain
+  notes: Preserves the first-pass Mechaber outcome while making explicit that the
+    measure is known absorbed taste only.
+  rules:
+  - rule_yd_94_6_source_chain_absorbed_taste_measurement_boundary
+- id: claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary
+  source_ref: linked_tosafot_on_avodah_zarah_76a
+  sefaria_ref: Tosafot Avodah Zarah 76a; Tur YD 94; Shakh 94:22-24; Beur HaGra 94:20-21;
+    Peri Megadim on YD 94:6
+  source_span: No-chanan permitted-taste source chain
+  normalized_claim: 'The no-chanan rationale rests on a permitted-taste chain: Tosafot,
+    Tur, Shakh, Beur HaGra, and Peri Megadim distinguish heter absorption and nat-bar-nat
+    from forbidden absorption, so the whole onion or vegetable is not treated as newly
+    forbidden while the components remain permitted.'
+  claim_role: source_chain_no_chanan_heter_absorption_boundary
+  certainty: source_chain
+  notes: Refines the Rema gloss into a heter-absorption boundary rather than a general
+    exemption from chanan.
+  rules:
+  - rule_yd_94_6_source_chain_no_chanan_heter_absorption_boundary
+- id: claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_94_11
+  sefaria_ref: Tur YD 94; Tosafot Avodah Zarah 76a; Taz 94:11; Shakh 94:24; Beur HaGra
+    94:21; Peri Megadim; Kaf HaChayim 94:61-63
+  source_span: Water-between-cookings nat-bar-nat source chain
+  normalized_claim: For a dairy pot in which water was boiled within twenty-four hours
+    before meat, Tur, Tosafot, Taz, Shakh, Gra, Peri Megadim, and Kaf HaChayim treat
+    the water as an intermediate permitted taste, so the water is not the measure
+    target and only the milk absorbed by the pot remains relevant.
+  claim_role: source_chain_water_nat_bar_nat_measurement_boundary
+  certainty: source_chain
+  notes: Refines the Rema water case as a nat-bar-nat measurement rule, not a rule
+    measuring the water itself.
+  rules:
+  - rule_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary
+- id: claim_yd_94_6_source_chain_forbidden_absorption_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_94_23_1
+  sefaria_ref: Shakh 94:23; Peri Megadim Siftei Daat 94:23; Kereti and Peleti 94:16-18;
+    Kaf HaChayim 94:58-60
+  source_span: Forbidden absorption and whole-food boundary
+  normalized_claim: Shakh, Peri Megadim, Kereti, Peleti, and Kaf HaChayim limit the
+    leniency to meat taste absorbed in an otherwise permitted context; if the onions
+    or vegetables absorbed meat-and-milk together or other forbidden taste, the whole
+    food can become the measure target.
+  claim_role: source_chain_forbidden_absorption_boundary
+  certainty: source_chain
+  notes: Prevents overgeneralizing the first-pass absorbed-meat rule to actual forbidden
+    absorption.
+  rules:
+  - rule_yd_94_6_source_chain_forbidden_absorption_boundary
+- id: claim_yd_94_6_source_chain_onion_food_status_boundary
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_94_6
+  sefaria_ref: Rabbi Akiva Eiger 94:6-7; Kereti 94:17; Peleti 94:8; Kaf HaChayim 94:60
+  source_span: Absorbed-food item status boundary
+  normalized_claim: Rabbi Akiva Eiger, Kereti, Peleti, and Kaf HaChayim warn that
+    the seif does not automatically permit the onion or vegetable itself in every
+    case; the encoding therefore records a measurement target, not an unconditional
+    permission for the absorbed-food item.
+  claim_role: source_chain_onion_food_status_boundary
+  certainty: source_chain
+  notes: Adds the reviewer-facing boundary that the XLOG outcome is about the measure
+    target, not blanket permission of the food item.
+  rules:
+  - rule_yd_94_6_source_chain_onion_food_status_boundary
 open_questions: []

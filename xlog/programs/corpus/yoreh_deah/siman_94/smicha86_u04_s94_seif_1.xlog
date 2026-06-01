@@ -26,31 +26,24 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_1, "Shulchan Arukh, Yoreh De'ah 94:1").
-
-source_claim(claim_yd_94_1_spoon_inserted_measure_inserted_part, ref_yd_94_1, "If a dairy spoon is inserted into a meat pot, or the reverse, the measure is against the part of the spoon inserted into the pot.").
-source_claim(claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use, ref_yd_94_1, "The spoon condition is ben-yomo, meaning it was used in a first utensil within twenty-four hours.").
-source_claim(claim_yd_94_1_metal_spoon_whole_spoon_view, ref_yd_94_1, "Some say that when the spoon is metal, the entire spoon is measured because heating part of it heats the whole spoon.").
-source_claim(claim_yd_94_1_first_opinion_primary_custom, ref_yd_94_1, "The first opinion is primary, and the custom follows it.").
-
-supports_claim(rule_yd_94_1_measure_inserted_part, claim_yd_94_1_spoon_inserted_measure_inserted_part).
-supports_claim(rule_yd_94_1_ben_yomo_condition, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
-supports_claim(rule_yd_94_1_metal_spoon_whole_view, claim_yd_94_1_metal_spoon_whole_spoon_view).
-supports_claim(rule_yd_94_1_metal_hot_part_heats_whole, claim_yd_94_1_metal_spoon_whole_spoon_view).
-supports_claim(rule_yd_94_1_first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom).
-supports_claim(rule_yd_94_1_custom_follows_inserted_part, claim_yd_94_1_first_opinion_primary_custom).
-
 authority(mechaber).
 authority(rema).
 authority(yesh_omrim).
+authority(source_chain).
 world(mechaber).
 world(rema).
 world(yesh_omrim).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_1_spoon_inserted_measure_inserted_part).
 holds_in(mechaber, mechaber, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
 holds_in(yesh_omrim, yesh_omrim, claim_yd_94_1_metal_spoon_whole_spoon_view).
 holds_in(rema, rema, claim_yd_94_1_first_opinion_primary_custom).
+holds_in(source_chain, source_chain, claim_yd_94_1_source_chain_inserted_part_extent_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_1_source_chain_metal_heat_dispute_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_1_source_chain_first_opinion_custom_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_1_source_chain_known_absorption_measure_boundary).
 
 condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, dairy_spoon_inserted_in_meat_pot).
 condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, meat_spoon_inserted_in_dairy_pot).
@@ -63,6 +56,21 @@ condition(claim_yd_94_1_metal_spoon_whole_spoon_view, some_authorities_context).
 condition(claim_yd_94_1_metal_spoon_whole_spoon_view, hot_part_heats_whole_metal_spoon).
 condition(claim_yd_94_1_first_opinion_primary_custom, first_opinion_context).
 condition(claim_yd_94_1_first_opinion_primary_custom, accepted_custom_context).
+condition(claim_yd_94_1_source_chain_inserted_part_extent_boundary, inserted_part_known).
+condition(claim_yd_94_1_source_chain_inserted_part_extent_boundary, inserted_extent_in_pot_or_food_assessed).
+condition(claim_yd_94_1_source_chain_inserted_part_extent_boundary, uncertain_extent_defaults_to_spoon_head).
+condition(claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary, used_in_first_utensil_within_24h).
+condition(claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary, dairy_or_meat_use_sets_ben_yomo_clock).
+condition(claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary, water_use_does_not_reset_meat_milk_clock).
+condition(claim_yd_94_1_source_chain_metal_heat_dispute_boundary, metal_spoon).
+condition(claim_yd_94_1_source_chain_metal_heat_dispute_boundary, hot_part_heats_whole_metal_spoon).
+condition(claim_yd_94_1_source_chain_metal_heat_dispute_boundary, heat_does_not_always_carry_absorbed_taste_throughout).
+condition(claim_yd_94_1_source_chain_first_opinion_custom_boundary, source_chain_first_opinion_context).
+condition(claim_yd_94_1_source_chain_first_opinion_custom_boundary, source_chain_accepted_custom_context).
+condition(claim_yd_94_1_source_chain_first_opinion_custom_boundary, loss_or_need_context_keeps_inserted_part_measure).
+condition(claim_yd_94_1_source_chain_known_absorption_measure_boundary, taste_or_sixty_measurement_framework).
+condition(claim_yd_94_1_source_chain_known_absorption_measure_boundary, known_absorbed_amount_measured_directly).
+condition(claim_yd_94_1_source_chain_known_absorption_measure_boundary, unknown_emitted_amount_requires_inserted_source_measure).
 
 conflict(claim_yd_94_1_metal_spoon_whole_spoon_view, claim_yd_94_1_first_opinion_primary_custom, metal_spoon_measure_authority_dispute).
 
@@ -97,3 +105,33 @@ normative_outcome(rema, Case, custom_follows_inserted_part_measure, claim_yd_94_
   legal_category(Case, inserted_part_known),
   legal_category(Case, ben_yomo_spoon),
   legal_category(Case, used_in_first_utensil_within_24h).
+
+normative_outcome(source_chain, Case, inserted_part_extent_boundary_confirmed, claim_yd_94_1_source_chain_inserted_part_extent_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, inserted_part_known),
+  legal_category(Case, inserted_extent_in_pot_or_food_assessed),
+  legal_category(Case, uncertain_extent_defaults_to_spoon_head).
+
+normative_outcome(source_chain, Case, ben_yomo_kli_rishon_boundary_confirmed, claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, used_in_first_utensil_within_24h),
+  legal_category(Case, dairy_or_meat_use_sets_ben_yomo_clock),
+  legal_category(Case, water_use_does_not_reset_meat_milk_clock).
+
+normative_outcome(source_chain, Case, metal_heat_dispute_boundary_confirmed, claim_yd_94_1_source_chain_metal_heat_dispute_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, metal_spoon),
+  legal_category(Case, hot_part_heats_whole_metal_spoon),
+  legal_category(Case, heat_does_not_always_carry_absorbed_taste_throughout).
+
+normative_outcome(source_chain, Case, first_opinion_custom_boundary_confirmed, claim_yd_94_1_source_chain_first_opinion_custom_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_first_opinion_context),
+  legal_category(Case, source_chain_accepted_custom_context),
+  legal_category(Case, loss_or_need_context_keeps_inserted_part_measure).
+
+normative_outcome(source_chain, Case, known_absorption_measure_boundary_confirmed, claim_yd_94_1_source_chain_known_absorption_measure_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, taste_or_sixty_measurement_framework),
+  legal_category(Case, known_absorbed_amount_measured_directly),
+  legal_category(Case, unknown_emitted_amount_requires_inserted_source_measure).
