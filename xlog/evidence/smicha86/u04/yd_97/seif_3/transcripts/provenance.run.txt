@@ -1,17 +1,26 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_3/provenance.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+---------------------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------+
-| c0                                                                  | c1          | c2                                                                                             |
-+---------------------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------+
-| claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven | ref_yd_97_3 | Bread baked together with roast meat in a small oven is forbidden with milk.                   |
-| claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven | ref_yd_97_3 | Fish roasted together with meat in a small oven is forbidden with milk.                        |
-| claim_yd_97_3_large_open_oven_permits_with_milk                     | ref_yd_97_3 | A large open oven permits the bread or fish to be eaten with milk.                             |
-| claim_yd_97_3_covered_roast_permits_even_narrow_oven                | ref_yd_97_3 | Covered roast permits the co-baked bread or fish with milk even in a narrow oven.              |
-| claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven      | ref_yd_97_3 | A meat pastry with its opening covered permits co-baked bread with milk even in a narrow oven. |
-+---------------------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                  | c1                                                       | c2                                                                                                                                                                                |
++---------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven | ref_yd_97_3                                              | Bread baked together with roast meat in a small oven is forbidden with milk.                                                                                                      |
+| claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven | ref_yd_97_3                                              | Fish roasted together with meat in a small oven is forbidden with milk.                                                                                                           |
+| claim_yd_97_3_large_open_oven_permits_with_milk                     | ref_yd_97_3                                              | A large open oven permits the bread or fish to be eaten with milk.                                                                                                                |
+| claim_yd_97_3_covered_roast_permits_even_narrow_oven                | ref_yd_97_3                                              | Covered roast permits the co-baked bread or fish with milk even in a narrow oven.                                                                                                 |
+| claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven      | ref_yd_97_3                                              | A meat pastry with its opening covered permits co-baked bread with milk even in a narrow oven.                                                                                    |
+| claim_yd_97_3_source_chain_reicha_lchatchila_small_oven_stringency  | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_97_4_1  | Shakh and Arukh HaShulchan explain that although YD 108 treats reicha leniently bedieved, eating this bread or fish with milk is lchatchila because it can be eaten without milk. |
+| claim_yd_97_3_source_chain_yd108_bedieved_reicha_not_milta          | linked_shulchan_arukh_yoreh_deah_108                     | YD 108 is the broader reicha context where kosher and forbidden meat roasted together can be permitted bedieved, creating the contrast used by Shakh.                             |
+| claim_yd_97_3_source_chain_fish_issur_not_sakanah                   | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_97_3_1  | Shakh, Kaf HaChayim, and Arukh HaShulchan state that fish roasted with meat here is discussed as issur with milk, not the separate fish-meat danger topic.                        |
+| claim_yd_97_3_source_chain_no_reicha_without_oven_enclosure         | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_97_37_1 | Kaf HaChayim records that reicha applies specifically in an oven enclosure; when foods are roasted near one another outside an oven, the odor disperses.                          |
+| claim_yd_97_3_source_chain_large_open_oven_reicha_boundary          | linked_baer_hetev_on_shulchan_arukh_yoreh_deah_97_6      | The source chain confirms that a large oven holding twelve esronim with its mouth open is the permissive reicha boundary.                                                         |
+| claim_yd_97_3_source_chain_large_oven_floor_measure_required        | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_7 | Pitchei Teshuva and Peri Megadim record the stricter view that twelve esronim must be measured by oven floor capacity.                                                            |
+| claim_yd_97_3_source_chain_large_oven_cavity_measure_leniency       | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_7 | Pitchei Teshuva records Yad Eliyahu's lenient view that the oven's total cavity capacity can satisfy the twelve-esronim measure.                                                  |
+| claim_yd_97_3_source_chain_covered_items_block_reicha               | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_97_8    | The source chain preserves the covered roast and covered pastida opening exceptions because covering blocks the relevant reicha even in a narrow oven.                            |
+| claim_yd_97_3_source_chain_upstream_meat_milk_baseline              | upstream_exodus_23_19                                    | Torah, Mishnah Chullin, Rambam, Tur, Beit Yosef, and Semag anchor the meat-milk baseline protected by the YD 97:3 reicha rule.                                                    |
++---------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
 +--------------------------------------------------------------------+---------------------------------------------------------------------+
 | c0                                                                 | c1                                                                  |
@@ -21,8 +30,17 @@ __xlog_query_1
 | rule_yd_97_3_large_open_oven_permits_with_milk                     | claim_yd_97_3_large_open_oven_permits_with_milk                     |
 | rule_yd_97_3_covered_roast_permits_even_narrow_oven                | claim_yd_97_3_covered_roast_permits_even_narrow_oven                |
 | rule_yd_97_3_covered_pastida_opening_permits_even_narrow_oven      | claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven      |
+| rule_yd_97_3_source_chain_reicha_lchatchila_small_oven_stringency  | claim_yd_97_3_source_chain_reicha_lchatchila_small_oven_stringency  |
+| rule_yd_97_3_source_chain_yd108_bedieved_reicha_not_milta          | claim_yd_97_3_source_chain_yd108_bedieved_reicha_not_milta          |
+| rule_yd_97_3_source_chain_fish_issur_not_sakanah                   | claim_yd_97_3_source_chain_fish_issur_not_sakanah                   |
+| rule_yd_97_3_source_chain_no_reicha_without_oven_enclosure         | claim_yd_97_3_source_chain_no_reicha_without_oven_enclosure         |
+| rule_yd_97_3_source_chain_large_open_oven_reicha_boundary          | claim_yd_97_3_source_chain_large_open_oven_reicha_boundary          |
+| rule_yd_97_3_source_chain_large_oven_floor_measure_required        | claim_yd_97_3_source_chain_large_oven_floor_measure_required        |
+| rule_yd_97_3_source_chain_large_oven_cavity_measure_leniency       | claim_yd_97_3_source_chain_large_oven_cavity_measure_leniency       |
+| rule_yd_97_3_source_chain_covered_items_block_reicha               | claim_yd_97_3_source_chain_covered_items_block_reicha               |
+| rule_yd_97_3_source_chain_upstream_meat_milk_baseline              | claim_yd_97_3_source_chain_upstream_meat_milk_baseline              |
 +--------------------------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1173,"strata":[{"stratum":0,"rules":58,"recursive":false,"iterations":1,"duration_ms":1130,"ops":[{"op":"join","calls":13,"duration_ms":0},{"op":"union","calls":58,"duration_ms":1118},{"op":"filter","calls":20,"duration_ms":0},{"op":"project","calls":7,"duration_ms":0},{"op":"scan","calls":71,"duration_ms":8}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":42,"ops":[{"op":"union","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":40},{"op":"join","calls":3,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":10}
-Symbols: 37 interned (2659 bytes)
+{"total_ms":13400,"strata":[{"stratum":0,"rules":169,"recursive":false,"iterations":1,"duration_ms":13157,"ops":[{"op":"union","calls":169,"duration_ms":13059},{"op":"scan","calls":201,"duration_ms":73},{"op":"filter","calls":47,"duration_ms":9},{"op":"join","calls":32,"duration_ms":6},{"op":"project","calls":16,"duration_ms":3}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":242,"ops":[{"op":"union","calls":6,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":232},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":6,"duration_ms":3},{"op":"scan","calls":12,"duration_ms":4}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":28}
+Symbols: 159 interned (12147 bytes)

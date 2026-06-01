@@ -1,49 +1,121 @@
 slice_id: smicha86_u04_s97_seif_3
-generated_at: '2026-05-26T19:08:00Z'
+generated_at: '2026-06-01T23:38:00Z'
 claims:
   - id: claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
     source_ref: ref_yd_97_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:3"
-    source_span: "Bread baked with roast meat is forbidden to eat with milk in a small oven."
     normalized_claim: "Bread baked together with roast meat in a small oven is forbidden with milk."
-    claim_role: bread_baked_with_roast_forbidden_with_milk_small_oven
+    claim_role: roast_bread_small_oven_reicha_prohibition
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
   - id: claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
     source_ref: ref_yd_97_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:3"
-    source_span: "Fish roasted in one oven with meat is forbidden to eat with milk in a small oven."
     normalized_claim: "Fish roasted together with meat in a small oven is forbidden with milk."
-    claim_role: fish_roasted_with_meat_forbidden_with_milk_small_oven
+    claim_role: fish_meat_small_oven_reicha_prohibition
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
   - id: claim_yd_97_3_large_open_oven_permits_with_milk
     source_ref: ref_yd_97_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:3"
-    source_span: "In a large oven holding twelve esronim with its mouth open, it is permitted."
-    normalized_claim: "A large open oven permits the bread or fish to be eaten with milk."
-    claim_role: large_open_oven_exception
+    normalized_claim: "A large oven holding twelve esronim with its mouth open permits the bread or fish with milk."
+    claim_role: large_open_oven_reicha_exception
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_97_3_large_open_oven_permits_with_milk
   - id: claim_yd_97_3_covered_roast_permits_even_narrow_oven
     source_ref: ref_yd_97_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:3"
-    source_span: "If the roast is covered, it is permitted even in a narrow oven."
     normalized_claim: "Covered roast permits the co-baked bread or fish with milk even in a narrow oven."
-    claim_role: covered_roast_exception
+    claim_role: covered_roast_reicha_exception
     certainty: direct
+    second_pass_outcome: preserved
     rules:
       - rule_yd_97_3_covered_roast_permits_even_narrow_oven
   - id: claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
     source_ref: ref_yd_97_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:3"
-    source_span: "A pastida whose opening is covered is permitted even in a narrow oven."
     normalized_claim: "A meat pastry with its opening covered permits co-baked bread with milk even in a narrow oven."
-    claim_role: covered_pastida_opening_exception
+    claim_role: covered_pastida_reicha_exception
     certainty: direct
+    second_pass_outcome: preserved
     rules:
       - rule_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+  - id: claim_yd_97_3_source_chain_reicha_lchatchila_small_oven_stringency
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_97_4_1
+    sefaria_ref: "Siftei Kohen 97:4:1; Arukh HaShulchan 97:13; Shulchan Arukh, Yoreh De'ah 108"
+    normalized_claim: "YD 97:3 is stricter than YD 108's bedieved reicha rule because eating the bread or fish with milk is an avoidable lchatchila use."
+    claim_role: source_chain_lchatchila_reicha_stringency
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_reicha_lchatchila_small_oven_stringency
+  - id: claim_yd_97_3_source_chain_yd108_bedieved_reicha_not_milta
+    source_ref: linked_shulchan_arukh_yoreh_deah_108
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108; Beit Yosef, Yoreh De'ah 108; Tur, Yoreh De'ah 108"
+    normalized_claim: "YD 108 supplies the broader bedieved context where reicha can be treated as not milta."
+    claim_role: source_chain_yd108_bedieved_reicha_context
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_yd108_bedieved_reicha_not_milta
+  - id: claim_yd_97_3_source_chain_fish_issur_not_sakanah
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_97_3_1
+    sefaria_ref: "Siftei Kohen 97:3:1; Kaf HaChayim 97:38:1; Arukh HaShulchan 97:13"
+    normalized_claim: "Fish roasted with meat in this seif is handled as an issur-with-milk issue, not the separate fish-meat danger topic."
+    claim_role: source_chain_fish_issur_not_danger
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_fish_issur_not_sakanah
+  - id: claim_yd_97_3_source_chain_no_reicha_without_oven_enclosure
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_97_37_1
+    sefaria_ref: "Kaf HaChayim 97:37:1"
+    normalized_claim: "Reicha applies in an oven enclosure; without an oven the odor disperses."
+    claim_role: source_chain_no_reicha_without_oven
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_no_reicha_without_oven_enclosure
+  - id: claim_yd_97_3_source_chain_large_open_oven_reicha_boundary
+    source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_97_6
+    sefaria_ref: "Ba'er Hetev 97:6; Beur HaGra 97:5; Be'er HaGolah 97:7; Kaf HaChayim 97:39:1-42:1"
+    normalized_claim: "A large oven holding twelve esronim with its mouth open is the permissive reicha boundary."
+    claim_role: source_chain_large_open_oven_boundary
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_large_open_oven_reicha_boundary
+  - id: claim_yd_97_3_source_chain_large_oven_floor_measure_required
+    source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_7
+    sefaria_ref: "Pitchei Teshuva 97:7; Peri Megadim, Siftei Da'at 97:5:1-2"
+    normalized_claim: "The stricter view requires the twelve-esronim large-oven measure to be the oven floor capacity."
+    claim_role: source_chain_large_oven_floor_measure
+    certainty: source_chain_dispute
+    rules:
+      - rule_yd_97_3_source_chain_large_oven_floor_measure_required
+  - id: claim_yd_97_3_source_chain_large_oven_cavity_measure_leniency
+    source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_7
+    sefaria_ref: "Pitchei Teshuva 97:7 citing Yad Eliyahu"
+    normalized_claim: "The lenient view counts the whole oven cavity toward the twelve-esronim measure."
+    claim_role: source_chain_large_oven_cavity_measure
+    certainty: source_chain_dispute
+    rules:
+      - rule_yd_97_3_source_chain_large_oven_cavity_measure_leniency
+  - id: claim_yd_97_3_source_chain_covered_items_block_reicha
+    source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_97_8
+    sefaria_ref: "Be'er HaGolah 97:8; Beur HaGra 97:6; Kaf HaChayim 97:41:1-42:1"
+    normalized_claim: "Covering the roast or covering the pastida opening blocks the reicha concern even in a narrow oven."
+    claim_role: source_chain_covered_items_block_reicha
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_covered_items_block_reicha
+  - id: claim_yd_97_3_source_chain_upstream_meat_milk_baseline
+    source_ref: upstream_exodus_23_19
+    sefaria_ref: "Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1; Mishneh Torah, Forbidden Foods 9:1; Semag Negative Commandments 141"
+    normalized_claim: "YD 97:3's reicha restriction protects the broader meat-milk prohibition baseline."
+    claim_role: source_chain_upstream_baseline
+    certainty: source_chain
+    rules:
+      - rule_yd_97_3_source_chain_upstream_meat_milk_baseline
 open_questions: []
