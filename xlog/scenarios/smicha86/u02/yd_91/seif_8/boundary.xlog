@@ -3,6 +3,28 @@ use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_8.
 item(case_soaked_meat_milk).
 legal_category(case_soaked_meat_milk, meat_milk_mixture).
 legal_category(case_soaked_meat_milk, soaked_transfer).
+item(case_cooked_meat_milk).
+legal_category(case_cooked_meat_milk, meat_milk_mixture).
+legal_category(case_cooked_meat_milk, cooked_transfer).
+item(case_doubtful_pickling).
+legal_category(case_doubtful_pickling, meat_milk_mixture).
+legal_category(case_doubtful_pickling, doubtful_pickling).
+item(case_removed_from_fire_unchanged).
+legal_category(case_removed_from_fire_unchanged, meat_milk_mixture).
+legal_category(case_removed_from_fire_unchanged, hot_milk_removed_from_fire).
+legal_category(case_removed_from_fire_unchanged, no_heat_change).
+item(case_removed_from_fire_changed).
+legal_category(case_removed_from_fire_changed, meat_milk_mixture).
+legal_category(case_removed_from_fire_changed, hot_milk_removed_from_fire).
+legal_category(case_removed_from_fire_changed, heat_changed_by_milk).
+item(case_lchatchilah_pickle).
+legal_category(case_lchatchilah_pickle, meat_milk_mixture).
+legal_category(case_lchatchilah_pickle, lchatchilah_salt_or_pickle).
+item(case_cooked_after_salted).
+legal_category(case_cooked_after_salted, meat_milk_mixture).
+legal_category(case_cooked_after_salted, cooked_after_salted_or_pickled).
+item(case_bird_milk).
+legal_category(case_bird_milk, bird_milk).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -11,6 +33,14 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_soaked_meat_milk, eating_forbidden_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only).
 expected_normative(mechaber, case_soaked_meat_milk, benefit_permitted_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only).
+expected_normative(source_chain, case_cooked_meat_milk, eating_forbidden_cooked_meat_milk, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+expected_normative(source_chain, case_cooked_meat_milk, benefit_forbidden_cooked_meat_milk, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+expected_normative(source_chain, case_doubtful_pickling, lenient_doubtful_pickling_meat_milk, claim_yd_91_8_doubtful_pickling_lenient).
+expected_normative(source_chain, case_removed_from_fire_unchanged, benefit_permitted_removed_from_fire_no_change, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted).
+expected_normative(source_chain, case_removed_from_fire_changed, benefit_forbidden_heat_changed_by_milk, claim_yd_91_8_heat_changed_benefit_forbidden).
+expected_normative(source_chain, case_lchatchilah_pickle, lchatchilah_salt_or_pickle_not_permitted, claim_yd_91_8_post_facto_not_lchatchilah).
+expected_normative(source_chain, case_cooked_after_salted, benefit_forbidden_after_cooking_salted_or_pickled, claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit).
+expected_normative(source_chain, case_bird_milk, benefit_permitted_non_torah_species, claim_yd_91_8_wild_animal_bird_benefit_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

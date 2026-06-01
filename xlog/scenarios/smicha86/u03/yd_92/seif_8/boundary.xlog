@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
 
 item(case_covered_dairy_pan_under_meat_pot).
 item(case_deliberate_steam_arrangement).
+item(case_source_chain_steam_boundaries).
 
 legal_category(case_covered_dairy_pan_under_meat_pot, dairy_pan_below_meat_pot).
 legal_category(case_covered_dairy_pan_under_meat_pot, meat_pot_above_dairy_pan).
@@ -11,6 +12,21 @@ legal_category(case_deliberate_steam_arrangement, dairy_pan_below_meat_pot).
 legal_category(case_deliberate_steam_arrangement, meat_pot_above_dairy_pan).
 legal_category(case_deliberate_steam_arrangement, deliberately_arranged).
 
+legal_category(case_source_chain_steam_boundaries, source_chain_review).
+legal_category(case_source_chain_steam_boundaries, liquid_steam_carries_source_status).
+legal_category(case_source_chain_steam_boundaries, food_or_fat_steam_boundary_debated).
+legal_category(case_source_chain_steam_boundaries, actual_milk_in_lower_pan_required).
+legal_category(case_source_chain_steam_boundaries, upper_food_sixty_against_lower_milk).
+legal_category(case_source_chain_steam_boundaries, upper_pot_remains_forbidden_after_sixty).
+legal_category(case_source_chain_steam_boundaries, cold_upper_requires_yad_soledet_steam).
+legal_category(case_source_chain_steam_boundaries, hot_upper_pot_stricter_even_cooler_steam).
+legal_category(case_source_chain_steam_boundaries, yad_soledet_doubt_lenient_unless_enclosed).
+legal_category(case_source_chain_steam_boundaries, covered_lower_pan_blocks_steam_transfer).
+legal_category(case_source_chain_steam_boundaries, touching_pots_do_not_transmit_wall_to_wall).
+legal_category(case_source_chain_steam_boundaries, cleaned_dry_dairy_surface_like_touching_pots).
+legal_category(case_source_chain_steam_boundaries, drying_meat_far_from_yad_soledet_steam).
+legal_category(case_source_chain_steam_boundaries, drying_meat_should_be_washed).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -19,6 +35,11 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(rema, case_covered_dairy_pan_under_meat_pot, all_permitted_when_lower_pan_covered, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 expected_normative(rema, case_covered_dairy_pan_under_meat_pot, covered_pan_like_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 expected_normative(rema, case_deliberate_steam_arrangement, lechatchila_avoid_steam_arrangement, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+expected_normative(source_chain, case_source_chain_steam_boundaries, liquid_steam_source_status_confirmed, claim_yd_92_8_source_chain_liquid_steam_substance_boundary).
+expected_normative(source_chain, case_source_chain_steam_boundaries, lower_pan_contents_measure_confirmed, claim_yd_92_8_source_chain_lower_pan_contents_measure).
+expected_normative(source_chain, case_source_chain_steam_boundaries, yad_soledet_upper_heat_boundary_confirmed, claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary).
+expected_normative(source_chain, case_source_chain_steam_boundaries, covered_touching_clean_surface_boundary_confirmed, claim_yd_92_8_source_chain_covered_touching_clean_surface).
+expected_normative(source_chain, case_source_chain_steam_boundaries, drying_meat_washing_boundary_confirmed, claim_yd_92_8_source_chain_drying_meat_washing_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

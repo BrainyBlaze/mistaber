@@ -1,60 +1,17 @@
 slice_id: smicha86_u01_s87_seif_11
-generated_at: '2026-05-25T17:46:57Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+generated_at: '2026-05-31T16:43:33+00:00'
+iteration: second_pass_commentary_expanded
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_11/positive.xlog
-    purpose: "Kosher stomach skin without meat taste is permitted, and mixed forbidden plus permitted coagulants are permitted with sixty."
-    source_claims:
-      - claim_yd_87_11_kosher_stomach_skin_no_taste_permits
-      - claim_yd_87_11_mixed_rennet_sixty_condition
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kosher_skin_no_taste, permitted, claim_yd_87_11_kosher_stomach_skin_no_taste_permits)"
-      - "normative_outcome(rema, case_mixed_rennet_sixty, permitted, claim_yd_87_11_mixed_rennet_sixty_condition)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_11/negative.xlog
-    purpose: "Kosher stomach skin with meat taste and forbidden stomach skin in any amount are prohibited with no scenario-local permission."
-    source_claims:
-      - claim_yd_87_11_kosher_stomach_skin_taste_forbids
-      - claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kosher_skin_meat_taste, prohibited, claim_yd_87_11_kosher_stomach_skin_taste_forbids)"
-      - "normative_outcome(mechaber, case_forbidden_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_11/boundary.xlog
-    purpose: "The named forbidden stomach skins forbid at any amount; sole intrinsic forbidden rennet is not nullified even in one thousand; mixed coagulants below sixty are prohibited."
-    source_claims:
-      - claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
-      - claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
-      - claim_yd_87_11_mixed_rennet_sixty_condition
-    expected_outputs:
-      - "normative_outcome(mechaber, case_neveilah_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)"
-      - "normative_outcome(mechaber, case_tereifah_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)"
-      - "normative_outcome(mechaber, case_non_kosher_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)"
-      - "normative_outcome(rema, case_intrinsic_forbidden_rennet_thousand, not_nullified, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)"
-      - "normative_outcome(rema, case_intrinsic_forbidden_rennet_thousand, prohibited, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)"
-      - "normative_outcome(rema, case_mixed_rennet_less_than_sixty, prohibited, claim_yd_87_11_mixed_rennet_sixty_condition)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_11/conflict.xlog
-    purpose: "The Rema permitted-coagulant and sixty-ratio clause is represented as an exception to the sole forbidden rennet rule, without fabricating a dispute."
-    source_claims:
-      - claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
-      - claim_yd_87_11_mixed_rennet_sixty_condition
-    expected_outputs:
-      - "normative_outcome(rema, case_exception_mixed_rennet_sixty, permitted, claim_yd_87_11_mixed_rennet_sixty_condition)"
-      - "exception_to(claim_yd_87_11_mixed_rennet_sixty_condition, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_11/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_11_kosher_stomach_skin_taste_forbids
-      - claim_yd_87_11_kosher_stomach_skin_no_taste_permits
-      - claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
-      - claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
-      - claim_yd_87_11_mixed_rennet_sixty_condition
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_11, _)"
-      - "supports_claim(<rule>, <claim>)"
+- scenario: positive
+  purpose: Permissive no-taste, sixty, mixed-coagulant, stomach-content, and Karaite-content
+    outcomes.
+- scenario: negative
+  purpose: Taste, less-than-sixty, intrinsic-forbidden skin, sole forbidden rennet,
+    and practical cross-siman prohibitions.
+- scenario: boundary
+  purpose: Taste/sixty, intrinsic/kosher, zeh-vezeh-gorem, dissent, and stomach-content
+    versus skin boundaries.
+- scenario: conflict
+  purpose: Expected conflict/exception lattice after commentary expansion.
+- scenario: provenance
+  purpose: All source claims and source-to-rule support edges are present.

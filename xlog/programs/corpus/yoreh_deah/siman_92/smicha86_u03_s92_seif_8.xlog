@@ -26,29 +26,12 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_8, "Shulchan Arukh, Yoreh De'ah 92:8").
-
-source_claim(claim_yd_92_8_dairy_steam_forbids_meat_pot, ref_yd_92_8, "A dairy pan placed on the stove below a meat pot forbids the meat pot because the steam rises and is absorbed in it.").
-source_claim(claim_yd_92_8_rema_requires_sixty_against_milk_in_pan, ref_yd_92_8, "If there is milk in the pan, Rema requires sixty in the cooked food in the upper pot against the milk in the pan.").
-source_claim(claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions, ref_yd_92_8, "The steam rule applies when the pan is uncovered, the steam rises from the food itself to the upper pot, and the pots are close enough that the steam is yad soledet where it touches the upper pot.").
-source_claim(claim_yd_92_8_cool_steam_and_drying_meat_permitted, ref_yd_92_8, "If the steam is not yad soledet, everything is permitted; therefore meat may be hung to dry over dairy pots without concern for the rising steam.").
-source_claim(claim_yd_92_8_covered_pan_permitted_like_touching_pots, ref_yd_92_8, "If the lower pan is covered, everything is permitted, comparable to two pots touching, which do not forbid each other.").
-source_claim(claim_yd_92_8_lechatchila_avoid_steam_arrangement, ref_yd_92_8, "Nevertheless, one should initially avoid these arrangements.").
-
-supports_claim(rule_yd_92_8_dairy_steam_forbids_meat_pot, claim_yd_92_8_dairy_steam_forbids_meat_pot).
-supports_claim(rule_yd_92_8_rema_sixty_against_milk, claim_yd_92_8_rema_requires_sixty_against_milk_in_pan).
-supports_claim(rule_yd_92_8_uncovered_direct_steam, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
-supports_claim(rule_yd_92_8_yad_soledet_at_upper_pot, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
-supports_claim(rule_yd_92_8_cool_steam_permits_all, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
-supports_claim(rule_yd_92_8_drying_meat_over_dairy_pots_permitted, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
-supports_claim(rule_yd_92_8_covered_pan_permits_all, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
-supports_claim(rule_yd_92_8_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
-supports_claim(rule_yd_92_8_lechatchila_avoid, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_8_dairy_steam_forbids_meat_pot).
 holds_in(rema, rema, claim_yd_92_8_rema_requires_sixty_against_milk_in_pan).
@@ -56,6 +39,11 @@ holds_in(rema, rema, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions
 holds_in(rema, rema, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
 holds_in(rema, rema, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 holds_in(rema, rema, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+holds_in(source_chain, source_chain, claim_yd_92_8_source_chain_liquid_steam_substance_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_8_source_chain_lower_pan_contents_measure).
+holds_in(source_chain, source_chain, claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_8_source_chain_covered_touching_clean_surface).
+holds_in(source_chain, source_chain, claim_yd_92_8_source_chain_drying_meat_washing_boundary).
 
 condition(claim_yd_92_8_dairy_steam_forbids_meat_pot, dairy_pan_below_meat_pot).
 condition(claim_yd_92_8_dairy_steam_forbids_meat_pot, meat_pot_above_dairy_pan).
@@ -73,6 +61,22 @@ condition(claim_yd_92_8_cool_steam_and_drying_meat_permitted, hanging_meat_to_dr
 condition(claim_yd_92_8_covered_pan_permitted_like_touching_pots, dairy_pan_covered).
 condition(claim_yd_92_8_covered_pan_permitted_like_touching_pots, touching_pots_do_not_forbid).
 condition(claim_yd_92_8_lechatchila_avoid_steam_arrangement, deliberately_arranged).
+condition(claim_yd_92_8_source_chain_liquid_steam_substance_boundary, liquid_steam_carries_source_status).
+condition(claim_yd_92_8_source_chain_liquid_steam_substance_boundary, food_or_fat_steam_boundary_debated).
+condition(claim_yd_92_8_source_chain_liquid_steam_substance_boundary, rambam_food_melted_fat_boundary_recorded).
+condition(claim_yd_92_8_source_chain_lower_pan_contents_measure, actual_milk_in_lower_pan_required).
+condition(claim_yd_92_8_source_chain_lower_pan_contents_measure, empty_ben_yomo_lower_pan_does_not_forbid).
+condition(claim_yd_92_8_source_chain_lower_pan_contents_measure, lower_water_nat_bar_nat_permitted).
+condition(claim_yd_92_8_source_chain_lower_pan_contents_measure, upper_food_sixty_against_lower_milk).
+condition(claim_yd_92_8_source_chain_lower_pan_contents_measure, upper_pot_remains_forbidden_after_sixty).
+condition(claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary, cold_upper_requires_yad_soledet_steam).
+condition(claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary, hot_upper_pot_stricter_even_cooler_steam).
+condition(claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary, yad_soledet_doubt_lenient_unless_enclosed).
+condition(claim_yd_92_8_source_chain_covered_touching_clean_surface, covered_lower_pan_blocks_steam_transfer).
+condition(claim_yd_92_8_source_chain_covered_touching_clean_surface, touching_pots_do_not_transmit_wall_to_wall).
+condition(claim_yd_92_8_source_chain_covered_touching_clean_surface, cleaned_dry_dairy_surface_like_touching_pots).
+condition(claim_yd_92_8_source_chain_drying_meat_washing_boundary, drying_meat_far_from_yad_soledet_steam).
+condition(claim_yd_92_8_source_chain_drying_meat_washing_boundary, drying_meat_should_be_washed).
 
 normative_outcome(mechaber, Case, meat_pot_forbidden_by_dairy_steam, claim_yd_92_8_dairy_steam_forbids_meat_pot) :-
   legal_category(Case, dairy_pan_below_meat_pot),
@@ -113,3 +117,31 @@ normative_outcome(rema, Case, lechatchila_avoid_steam_arrangement, claim_yd_92_8
   legal_category(Case, dairy_pan_below_meat_pot),
   legal_category(Case, meat_pot_above_dairy_pan),
   legal_category(Case, deliberately_arranged).
+
+normative_outcome(source_chain, Case, liquid_steam_source_status_confirmed, claim_yd_92_8_source_chain_liquid_steam_substance_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, liquid_steam_carries_source_status),
+  legal_category(Case, food_or_fat_steam_boundary_debated).
+
+normative_outcome(source_chain, Case, lower_pan_contents_measure_confirmed, claim_yd_92_8_source_chain_lower_pan_contents_measure) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, actual_milk_in_lower_pan_required),
+  legal_category(Case, upper_food_sixty_against_lower_milk),
+  legal_category(Case, upper_pot_remains_forbidden_after_sixty).
+
+normative_outcome(source_chain, Case, yad_soledet_upper_heat_boundary_confirmed, claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, cold_upper_requires_yad_soledet_steam),
+  legal_category(Case, hot_upper_pot_stricter_even_cooler_steam),
+  legal_category(Case, yad_soledet_doubt_lenient_unless_enclosed).
+
+normative_outcome(source_chain, Case, covered_touching_clean_surface_boundary_confirmed, claim_yd_92_8_source_chain_covered_touching_clean_surface) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, covered_lower_pan_blocks_steam_transfer),
+  legal_category(Case, touching_pots_do_not_transmit_wall_to_wall),
+  legal_category(Case, cleaned_dry_dairy_surface_like_touching_pots).
+
+normative_outcome(source_chain, Case, drying_meat_washing_boundary_confirmed, claim_yd_92_8_source_chain_drying_meat_washing_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, drying_meat_far_from_yad_soledet_steam),
+  legal_category(Case, drying_meat_should_be_washed).

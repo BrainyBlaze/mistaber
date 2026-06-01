@@ -1,51 +1,87 @@
 slice_id: smicha86_u01_s87_seif_4
-generated_at: '2026-05-25T16:08:00Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T10:41:52Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_4/positive.xlog
-    purpose: "Cooking meat in human milk is forbidden because of appearance."
-    source_claims:
-      - claim_yd_87_4_human_milk_cooking_appearance
-    expected_outputs:
-      - "normative_outcome(mechaber, case_meat_human_milk_cooking, prohibited, claim_yd_87_4_human_milk_cooking_appearance)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_4/negative.xlog
-    purpose: "Human milk that fell into meat food is nullified with no measure required."
-    source_claims:
-      - claim_yd_87_4_human_milk_fell_nullified
-    expected_outputs:
-      - "normative_outcome(mechaber, case_human_milk_fell_into_food, permitted, claim_yd_87_4_human_milk_fell_nullified)"
-      - "normative_outcome(mechaber, case_human_milk_fell_into_food, exempt, claim_yd_87_4_human_milk_fell_nullified)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_4/boundary.xlog
-    purpose: "Rema's appearance concern applies to domesticated impure-component cases and not fowl."
-    source_claims:
-      - claim_yd_87_4_rema_impure_component_appearance
-      - claim_yd_87_4_rema_fowl_no_concern
-    expected_outputs:
-      - "normative_outcome(rema, case_domestic_impure_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance)"
-      - "normative_outcome(rema, case_impure_domestic_kosher_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance)"
-      - "normative_outcome(rema, case_fowl_impure_component_initial, permitted, claim_yd_87_4_rema_fowl_no_concern)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_4/conflict.xlog
-    purpose: "Rema's domesticated-meat appearance scope is authority-specific and introduces no conflict fact."
-    source_claims:
-      - claim_yd_87_4_rema_domesticated_only
-    expected_outputs:
-      - "normative_outcome(rema, case_domesticated_appearance_scope, applies, claim_yd_87_4_rema_domesticated_only)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_4/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_4_human_milk_cooking_appearance
-      - claim_yd_87_4_human_milk_fell_nullified
-      - claim_yd_87_4_rema_impure_component_appearance
-      - claim_yd_87_4_rema_domesticated_only
-      - claim_yd_87_4_rema_fowl_no_concern
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_4/positive.xlog
+  purpose: Cooking meat in human milk is forbidden because of appearance.
+  source_claims:
+  - claim_yd_87_4_human_milk_cooking_appearance
+  expected_outputs:
+  - normative_outcome(mechaber, case_meat_human_milk_cooking, prohibited, claim_yd_87_4_human_milk_cooking_appearance)
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_4/negative.xlog
+  purpose: Human milk that fell into meat food is nullified with no measure required.
+  source_claims:
+  - claim_yd_87_4_human_milk_fell_nullified
+  expected_outputs:
+  - normative_outcome(mechaber, case_human_milk_fell_into_food, permitted, claim_yd_87_4_human_milk_fell_nullified)
+  - normative_outcome(mechaber, case_human_milk_fell_into_food, exempt, claim_yd_87_4_human_milk_fell_nullified)
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_4/boundary.xlog
+  purpose: Rema impure-component cases, Shach/Kaf stricter fowl concern, medical need,
+    deliberate mixture, and processed-sugar boundaries.
+  source_claims:
+  - claim_yd_87_4_rema_impure_component_appearance
+  - claim_yd_87_4_rema_fowl_no_concern
+  - claim_yd_87_4_shach_fowl_appearance_concern
+  - claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden
+  - claim_yd_87_4_kaf_medical_need_impure_component
+  - claim_yd_87_4_kaf_sugar_milk_processing_not_concern
+  expected_outputs:
+  - normative_outcome(rema, case_domestic_impure_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance)
+  - normative_outcome(rema, case_impure_domestic_kosher_milk_initial, prohibited,
+    claim_yd_87_4_rema_impure_component_appearance)
+  - normative_outcome(rema, case_fowl_impure_component_initial, permitted, claim_yd_87_4_rema_fowl_no_concern)
+  - normative_outcome(shach, case_fowl_impure_component_initial, prohibited, claim_yd_87_4_shach_fowl_appearance_concern)
+  - normative_outcome(kaf_hachayim, case_human_milk_deliberate_mixture, prohibited,
+    claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden)
+  - normative_outcome(rema, case_impure_component_medical_need, prohibited, claim_yd_87_4_rema_impure_component_appearance)
+  - normative_outcome(kaf_hachayim, case_impure_component_medical_need, permitted,
+    claim_yd_87_4_kaf_medical_need_impure_component)
+  - normative_outcome(kaf_hachayim, case_processed_sugar_meat, permitted, claim_yd_87_4_kaf_sugar_milk_processing_not_concern)
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_4/conflict.xlog
+  purpose: Rema domesticated-meat scope remains authority-specific while fowl appearance
+    disagreements are explicit conflict facts.
+  source_claims:
+  - claim_yd_87_4_rema_domesticated_only
+  - claim_yd_87_4_rema_fowl_no_concern
+  - claim_yd_87_4_taz_marit_ayin_scope_and_fowl
+  - claim_yd_87_4_shach_fowl_appearance_concern
+  - claim_yd_87_4_kaf_fowl_appearance_concern
+  expected_outputs:
+  - normative_outcome(rema, case_domesticated_appearance_scope, applies, claim_yd_87_4_rema_domesticated_only)
+  - conflict(claim_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_taz_marit_ayin_scope_and_fowl,
+    fowl_appearance_concern)
+  - conflict(claim_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_shach_fowl_appearance_concern,
+    fowl_appearance_concern)
+  - conflict(claim_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_kaf_fowl_appearance_concern,
+    fowl_appearance_concern)
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_4/provenance.xlog
+  purpose: Primary and linked source claims plus rule-support facts are queryable.
+  source_claims:
+  - claim_yd_87_4_human_milk_cooking_appearance
+  - claim_yd_87_4_human_milk_fell_nullified
+  - claim_yd_87_4_rema_impure_component_appearance
+  - claim_yd_87_4_rema_domesticated_only
+  - claim_yd_87_4_rema_fowl_no_concern
+  - claim_yd_87_4_taz_marit_ayin_scope_and_fowl
+  - claim_yd_87_4_shach_human_milk_impure_context
+  - claim_yd_87_4_shach_fowl_appearance_concern
+  - claim_yd_87_4_gra_human_milk_source_chain
+  - claim_yd_87_4_gra_rema_boundary_source_chain
+  - claim_yd_87_4_beer_hagolah_responsum_source
+  - claim_yd_87_4_kaf_human_milk_cooking_scope
+  - claim_yd_87_4_kaf_human_milk_fell_majority
+  - claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden
+  - claim_yd_87_4_kaf_impure_component_stringency
+  - claim_yd_87_4_kaf_medical_need_impure_component
+  - claim_yd_87_4_kaf_sugar_milk_processing_not_concern
+  - claim_yd_87_4_kaf_fowl_appearance_concern
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)
