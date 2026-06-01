@@ -1,65 +1,143 @@
 slice_id: smicha86_u04_s94_seif_3
 generated_at: '2026-05-26T09:15:27Z'
 claims:
-  - id: claim_yd_94_3_sixty_permits_pot_and_food
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, if there is sixty to nullify the spoon"
-    normalized_claim: "If there is sixty to nullify the spoon, the pot and the cooked food are permitted."
-    claim_role: sixty_nullification_permission
-    certainty: direct
-    notes: "Encoded as permission for the pot and cooked food when the pot has sixty against the spoon."
-    rules:
-      - rule_yd_94_3_pot_permitted_with_sixty
-      - rule_yd_94_3_food_permitted_with_sixty
-  - id: claim_yd_94_3_spoon_forbidden_for_meat_or_milk
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, but the spoon is prohibited"
-    normalized_claim: "The spoon is prohibited for both meat and milk because it has absorbed meat and milk."
-    claim_role: absorbed_meat_milk_spoon_prohibition
-    certainty: direct
-    notes: "Encoded as a spoon-forbidden outcome tied to absorbed meat-and-milk taste."
-    rules:
-      - rule_yd_94_3_spoon_forbidden_for_meat_or_milk
-  - id: claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, if it was inserted again while ben-yomo"
-    normalized_claim: "If the spoon is inserted again into meat or milk while it is ben-yomo, it forbids the food even after the fact."
-    claim_role: ben_yomo_reuse_forbids
-    certainty: direct
-    notes: "Encoded as a reuse outcome for a ben-yomo spoon absorbed with meat and milk."
-    rules:
-      - rule_yd_94_3_ben_yomo_reused_spoon_forbids
-  - id: claim_yd_94_3_without_sixty_all_forbidden_in_benefit
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, if there is not sixty"
-    normalized_claim: "If there is not sixty, everything is forbidden in benefit."
-    claim_role: no_sixty_benefit_prohibition
-    certainty: direct
-    notes: "Encoded as a benefit-prohibition outcome for the no-sixty case."
-    rules:
-      - rule_yd_94_3_all_forbidden_in_benefit_without_sixty
-  - id: claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, even the pot"
-    normalized_claim: "In the no-sixty case, even the pot is forbidden in benefit."
-    claim_role: no_sixty_pot_benefit_prohibition
-    certainty: direct
-    notes: "Encoded separately because the source singles out the pot after the general benefit prohibition."
-    rules:
-      - rule_yd_94_3_pot_forbidden_in_benefit_without_sixty
-  - id: claim_yd_94_3_fruit_or_cold_permitted_in_pot
-    source_ref: ref_yd_94_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
-    source_span: "Segment 3, fruits or cold foods in the pot"
-    normalized_claim: "It is permitted to place fruits or cold foods into the pot because one does not benefit from the body of the prohibition."
-    claim_role: cold_food_exception
-    certainty: direct
-    notes: "Encoded as a permitted cold-use exception to the pot benefit-prohibition context."
-    rules:
-      - rule_yd_94_3_fruit_or_cold_permitted_in_pot
+- id: claim_yd_94_3_sixty_permits_pot_and_food
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, if there is sixty to nullify the spoon
+  normalized_claim: If there is sixty to nullify the spoon, the pot and the cooked
+    food are permitted.
+  claim_role: sixty_nullification_permission
+  certainty: direct
+  notes: Encoded as permission for the pot and cooked food when the pot has sixty
+    against the spoon.
+  rules:
+  - rule_yd_94_3_pot_permitted_with_sixty
+  - rule_yd_94_3_food_permitted_with_sixty
+- id: claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, but the spoon is prohibited
+  normalized_claim: The spoon is prohibited for both meat and milk because it has
+    absorbed meat and milk.
+  claim_role: absorbed_meat_milk_spoon_prohibition
+  certainty: direct
+  notes: Encoded as a spoon-forbidden outcome tied to absorbed meat-and-milk taste.
+  rules:
+  - rule_yd_94_3_spoon_forbidden_for_meat_or_milk
+- id: claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, if it was inserted again while ben-yomo
+  normalized_claim: If the spoon is inserted again into meat or milk while it is ben-yomo,
+    it forbids the food even after the fact.
+  claim_role: ben_yomo_reuse_forbids
+  certainty: direct
+  notes: Encoded as a reuse outcome for a ben-yomo spoon absorbed with meat and milk.
+  rules:
+  - rule_yd_94_3_ben_yomo_reused_spoon_forbids
+- id: claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, if there is not sixty
+  normalized_claim: If there is not sixty, everything is forbidden in benefit.
+  claim_role: no_sixty_benefit_prohibition
+  certainty: direct
+  notes: Encoded as a benefit-prohibition outcome for the no-sixty case.
+  rules:
+  - rule_yd_94_3_all_forbidden_in_benefit_without_sixty
+- id: claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, even the pot
+  normalized_claim: In the no-sixty case, even the pot is forbidden in benefit.
+  claim_role: no_sixty_pot_benefit_prohibition
+  certainty: direct
+  notes: Encoded separately because the source singles out the pot after the general
+    benefit prohibition.
+  rules:
+  - rule_yd_94_3_pot_forbidden_in_benefit_without_sixty
+- id: claim_yd_94_3_fruit_or_cold_permitted_in_pot
+  source_ref: ref_yd_94_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 94:3
+  source_span: Segment 3, fruits or cold foods in the pot
+  normalized_claim: It is permitted to place fruits or cold foods into the pot because
+    one does not benefit from the body of the prohibition.
+  claim_role: cold_food_exception
+  certainty: direct
+  notes: Encoded as a permitted cold-use exception to the pot benefit-prohibition
+    context.
+  rules:
+  - rule_yd_94_3_fruit_or_cold_permitted_in_pot
+- id: claim_yd_94_3_source_chain_spoon_not_hagalah_boundary
+  source_ref: linked_responsa_rav_pealim_volume_i_yoreh_deah_13_2
+  sefaria_ref: Responsa Rav Pealim, Volume I, Yoreh Deah 13:2
+  source_span: Rav Pealim and linked commentaries on why insertion is not hagalah
+  normalized_claim: The linked source chain preserves that a spoon inserted into a
+    pot with sixty is not considered purged merely by that insertion; hagalah requires
+    a stronger boiling process and complete-purging context, with partial-insertion
+    uncertainty also preventing treating the spoon as kashered.
+  claim_role: source_chain_spoon_not_hagalah_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim refining why the spoon remains forbidden despite
+    pot and food permission.
+  rules:
+  - rule_yd_94_3_source_chain_spoon_not_hagalah_boundary
+- id: claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary
+  source_ref: linked_ben_ish_hai_halachot_2nd_year_korach_8_1
+  sefaria_ref: Ben Ish Hai, Halachot 2nd Year, Korach 8:1
+  source_span: Linked commentaries on forbidden spoon scope
+  normalized_claim: The spoon is treated as absorbed with meat and milk and may not
+    be reused with meat, milk, or other foods; Shakh and later authorities record
+    a Rema/Mechaber scope distinction for water or non-meat contents versus actual
+    meat in the pot.
+  claim_role: source_chain_spoon_forbidden_scope_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim expanding the first-pass spoon prohibition
+    beyond the literal meat/milk phrase.
+  rules:
+  - rule_yd_94_3_source_chain_spoon_forbidden_scope_boundary
+- id: claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_94_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 94:10:1
+  source_span: Shakh and linked commentaries on ben-yomo timing
+  normalized_claim: The ben-yomo reuse clock is counted from the first insertion that
+    made the spoon forbidden; reuse while still ben-yomo forbids after the fact, but
+    if the second insertion is no longer ben-yomo the food is permitted after the
+    fact though such use remains prohibited lechatchilah.
+  claim_role: source_chain_ben_yomo_reuse_timing_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim refining the ben-yomo condition in the first-pass
+    reuse rule.
+  rules:
+  - rule_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary
+- id: claim_yd_94_3_source_chain_no_sixty_benefit_boundary
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_94_6
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 94:6
+  source_span: No-sixty benefit prohibition chain and disposal boundaries
+  normalized_claim: The no-sixty case is grounded as a meat-milk cooking and benefit
+    prohibition through the Torah/Rambam source chain and linked commentaries; the
+    prohibition includes the pot and the forbidden food is not used for benefit, including
+    not feeding it even to an unrelated dog, while later use of the pot has a recorded
+    value-disposal dispute.
+  claim_role: source_chain_no_sixty_benefit_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim grounding the benefit-prohibition rule and
+    practical disposal boundary.
+  rules:
+  - rule_yd_94_3_source_chain_no_sixty_benefit_boundary
+- id: claim_yd_94_3_source_chain_cold_use_exception_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_94_39_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 94:39:1
+  source_span: Fruit/cold use exception chain
+  normalized_claim: The fruit/cold exception rests on absence of visible prohibited
+    substance and is bounded by dry/cold-use and wet-use disputes, non-food hot-use
+    custom, rinse/recognition requirements, and the practical rule that this exception
+    does not erase the pot prohibition itself.
+  claim_role: source_chain_cold_use_exception_boundary
+  certainty: source_chain
+  notes: Second-pass source-chain claim refining the cold-use exception rather than
+    broadening ordinary hot food use.
+  rules:
+  - rule_yd_94_3_source_chain_cold_use_exception_boundary
 open_questions: []
