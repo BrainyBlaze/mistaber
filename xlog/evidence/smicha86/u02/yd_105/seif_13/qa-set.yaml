@@ -1,50 +1,65 @@
 slice_id: smicha86_u02_s105_seif_13
-generated_at: '2026-05-25T21:54:22Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T21:37:13+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_13/positive.xlog
-    purpose: "Salt or spices in a meat bowl may be placed into milk."
-    source_claims:
-      - claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_salt_in_meat_bowl_used_with_milk, permitted_with_milk, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_13/negative.xlog
-    purpose: "Dirty or attached-issur forbidden vessels do not receive the clean dry-vessel permission."
-    source_claims:
-      - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
-    expected_outputs:
-      - "no normative_outcome(rema, case_dry_food_in_dirty_forbidden_vessel, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-      - "no normative_outcome(rema, case_dry_food_in_dirty_forbidden_vessel, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_13/boundary.xlog
-    purpose: "Dry food in a clean forbidden vessel with no attached issur is permitted and does not absorb from the vessel."
-    source_claims:
-      - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
-    expected_outputs:
-      - "normative_outcome(rema, case_dry_food_in_clean_forbidden_vessel, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-      - "normative_outcome(rema, case_dry_food_in_clean_forbidden_vessel, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_13/conflict.xlog
-    purpose: "The lchatchila stringency is praiseworthy while the clean dry-vessel permission remains represented."
-    source_claims:
-      - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
-      - claim_yd_105_13_lchatchila_stringency_praiseworthy
-    expected_outputs:
-      - "normative_outcome(rema, case_lchatchila_stringency, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-      - "normative_outcome(rema, case_lchatchila_stringency, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)"
-      - "normative_outcome(rema, case_lchatchila_stringency, lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_13/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
-      - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
-      - claim_yd_105_13_lchatchila_stringency_praiseworthy
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_105_13, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_13/positive.xlog
+  purpose: Salt or spices in a clean meat bowl may be placed into milk, with the linked-source
+    rationale that sharp spices are not a generic nat-bar-nat case.
+  source_claims:
+  - claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
+  - claim_yd_105_13_salting_does_not_extract_vessel_absorption
+  - claim_yd_105_13_sharp_spice_not_nat_bar_nat
+  expected_outputs:
+  - normative_outcome(mechaber, case_salt_in_clean_meat_bowl_used_with_milk, permitted_with_milk,
+    claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted)
+  - normative_outcome(source_chain, case_salt_in_clean_meat_bowl_used_with_milk, salting_does_not_extract_vessel_absorption,
+    claim_yd_105_13_salting_does_not_extract_vessel_absorption)
+  - normative_outcome(source_chain, case_salt_in_clean_meat_bowl_used_with_milk, sharp_spice_not_nat_bar_nat_basis,
+    claim_yd_105_13_sharp_spice_not_nat_bar_nat)
+- id: negative
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_13/negative.xlog
+  purpose: Attached issur and moist/liquid cases do not receive the dry clean-vessel lchatchila
+    permission.
+  source_claims:
+  - claim_yd_105_13_attached_issur_boundary
+  - claim_yd_105_13_moist_liquid_boundary_review
+  expected_outputs:
+  - attached issur boundary outcome present
+  - moist/liquid boundary outcome present
+  - no permitted/dry-no-absorption/lchatchila permission for attached-issur vessel
+- id: boundary
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_13/boundary.xlog
+  purpose: A presumed-clean dry forbidden vessel receives the clean-vessel permission and
+    clean-presumption rationale.
+  source_claims:
+  - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
+  - claim_yd_105_13_clean_vessel_presumption
+  expected_outputs:
+  - normative_outcome(rema, case_dry_food_in_presumed_clean_forbidden_vessel, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption)
+  - normative_outcome(source_chain, case_dry_food_in_presumed_clean_forbidden_vessel, clean_vessel_presumed,
+    claim_yd_105_13_clean_vessel_presumption)
+- id: conflict
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_13/conflict.xlog
+  purpose: The dry-food lchatchila permission and praiseworthy optional stringency coexist,
+    and exception edges are explicit.
+  source_claims:
+  - claim_yd_105_13_dry_issur_vessel_lchatchila_permitted
+  - claim_yd_105_13_lchatchila_stringency_praiseworthy
+  expected_outputs:
+  - lchatchila_permitted and lchatchila_stringency_praiseworthy are both present for the chumra
+    case
+  - exception_to facts for attached-issur and moist/liquid boundaries
+- id: provenance
+  file: xlog/scenarios/smicha86/u02/yd_105/seif_13/provenance.xlog
+  purpose: Base, second-pass, and linked source-chain claims/supports are queryable.
+  source_claims:
+  - claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted
+  - claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption
+  - claim_yd_105_13_lchatchila_stringency_praiseworthy
+  - plus selected linked source-chain claims
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

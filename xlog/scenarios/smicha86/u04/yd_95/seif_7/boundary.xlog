@@ -7,12 +7,60 @@ legal_category(case_after_fact_salt_from_meat_bowl_put_into_milk, salt_previousl
 legal_category(case_after_fact_salt_from_meat_bowl_put_into_milk, put_into_milk).
 legal_category(case_after_fact_salt_from_meat_bowl_put_into_milk, after_fact_context).
 
+item(case_clean_dry_forbidden_bowl_salt).
+legal_category(case_clean_dry_forbidden_bowl_salt, salt).
+legal_category(case_clean_dry_forbidden_bowl_salt, forbidden_bowl).
+legal_category(case_clean_dry_forbidden_bowl_salt, dry_salt).
+legal_category(case_clean_dry_forbidden_bowl_salt, clean_vessel).
+legal_category(case_clean_dry_forbidden_bowl_salt, source_chain_review).
+legal_category(case_clean_dry_forbidden_bowl_salt, source_chain_forbidden_bowl_extension).
+
+item(case_moist_salt_after_fact).
+legal_category(case_moist_salt_after_fact, salt).
+legal_category(case_moist_salt_after_fact, meat_bowl).
+legal_category(case_moist_salt_after_fact, moist_salt).
+legal_category(case_moist_salt_after_fact, after_fact_context).
+legal_category(case_moist_salt_after_fact, source_chain_review).
+legal_category(case_moist_salt_after_fact, source_chain_moist_salt_boundary).
+
+item(case_dirty_hands_separate_salt_vessels).
+legal_category(case_dirty_hands_separate_salt_vessels, salt).
+legal_category(case_dirty_hands_separate_salt_vessels, meat_bowl).
+legal_category(case_dirty_hands_separate_salt_vessels, milk_use_after_meat_contact).
+legal_category(case_dirty_hands_separate_salt_vessels, dirty_hands_risk).
+legal_category(case_dirty_hands_separate_salt_vessels, source_chain_review).
+legal_category(case_dirty_hands_separate_salt_vessels, source_chain_separate_salt_vessels).
+
+item(case_earthenware_lchatchila_stringency).
+legal_category(case_earthenware_lchatchila_stringency, salt).
+legal_category(case_earthenware_lchatchila_stringency, earthenware_vessel).
+legal_category(case_earthenware_lchatchila_stringency, lchatchila_context).
+legal_category(case_earthenware_lchatchila_stringency, source_chain_review).
+legal_category(case_earthenware_lchatchila_stringency, source_chain_earthenware_boundary).
+
+item(case_tosafot_rosh_tur_105_baseline).
+legal_category(case_tosafot_rosh_tur_105_baseline, source_chain_review).
+legal_category(case_tosafot_rosh_tur_105_baseline, source_chain_tosafot_chullin_113a).
+legal_category(case_tosafot_rosh_tur_105_baseline, source_chain_rosh_chullin_8).
+legal_category(case_tosafot_rosh_tur_105_baseline, source_chain_tur_yd_105).
+
+item(case_source_chain_basar_bechalav_baseline).
+legal_category(case_source_chain_basar_bechalav_baseline, source_chain_review).
+legal_category(case_source_chain_basar_bechalav_baseline, source_chain_basar_bechalav_baseline).
+legal_category(case_source_chain_basar_bechalav_baseline, source_chain_yd95_context).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_after_fact_salt_from_meat_bowl_put_into_milk, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted).
+expected_normative(source_chain, case_clean_dry_forbidden_bowl_salt, clean_dry_forbidden_bowl_salt_permission_confirmed, claim_yd_95_7_source_chain_forbidden_bowl_extension).
+expected_normative(source_chain, case_moist_salt_after_fact, moist_salt_lchatchila_boundary_bedieved_permission_confirmed, claim_yd_95_7_source_chain_moist_salt_boundary).
+expected_normative(source_chain, case_dirty_hands_separate_salt_vessels, separate_salt_vessels_practice_confirmed, claim_yd_95_7_source_chain_separate_salt_vessels_practice).
+expected_normative(source_chain, case_earthenware_lchatchila_stringency, earthenware_stringency_boundary_confirmed, claim_yd_95_7_source_chain_earthenware_boundary).
+expected_normative(source_chain, case_tosafot_rosh_tur_105_baseline, tosafot_rosh_tur_105_source_chain_confirmed, claim_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline).
+expected_normative(source_chain, case_source_chain_basar_bechalav_baseline, basar_bechalav_upstream_baseline_confirmed, claim_yd_95_7_source_chain_basar_bechalav_upstream_baseline).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

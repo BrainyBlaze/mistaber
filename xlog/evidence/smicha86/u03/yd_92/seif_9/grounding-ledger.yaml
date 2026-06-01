@@ -1,121 +1,124 @@
 slice_id: smicha86_u03_s92_seif_9
-generated_at: '2026-05-26T06:14:29Z'
+generated_at: '2026-06-01T09:58:00Z'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
   atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.xlog
   rule_subgraph:
-    - xlog/evidence/smicha86/u03/yd_92/seif_8/explain/*.json
-    - xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json
+  - xlog/evidence/smicha86/u03/yd_92/seif_8/explain/*.json
+  - xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json
   explanations:
-    - xlog/evidence/smicha86/u03/yd_92/seif_8/explain/*.json
-    - xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json
+  - xlog/evidence/smicha86/u03/yd_92/seif_8/explain/*.json
+  - xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json
 predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the exact Sefaria source reference and normalized source claims for this slice."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
-      - xlog/scenarios/smicha86/u03/yd_92/seif_9/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent the Mechaber legal voice in the existing reasoning-world model."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify vessel-contact cases by tallow candle, wax-like candle form, hot molten tallow, and vessel target using existing category facts."
-    proposed_name: case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.11
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
-      - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit scraping-only and hagalah-required vessel remediation outcomes."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.96
-    runner_up_delta: 0.24
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
-      - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
-    review_required: false
-  - intent_id: intent_source_conditions
-    intent: "Record tallow candle, wax-like form, drip on vessel, hot molten tallow, and hagalah boundary conditions without adding public predicates."
-    proposed_name: law_condition
-    proposed_arity: 2
-    selected_canonical: condition
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
-    review_required: false
+- intent_id: intent_source_provenance
+  intent: "Identify exact Sefaria source references and normalized direct plus source-chain claims for this slice."
+  proposed_name: source_provenance
+  proposed_arity: mixed
+  selected_canonical: source_ref, source_claim, supports_claim
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 1.0
+  runner_up_delta: 1.0
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
+  - xlog/scenarios/smicha86/u03/yd_92/seif_9/provenance.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9_sources.xlog
+  review_required: false
+- intent_id: intent_authority_world
+  intent: "Represent the Mechaber legal voice and source-chain review voice in the existing reasoning-world model."
+  proposed_name: authority_context
+  proposed_arity: mixed
+  selected_canonical: authority, world, holds_in
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.93
+  runner_up_delta: 0.18
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
+  review_required: false
+- intent_id: intent_case_classification
+  intent: "Classify vessel-contact, tallow-candle, hot-molten, source-chain, heat-source, interrupted-drip, material-remediation, and stale-tallow cases using existing category facts."
+  proposed_name: case_category
+  proposed_arity: 2
+  selected_canonical: legal_category
+  selected_arity: 2
+  decision: auto_reuse
+  score: 0.95
+  runner_up_delta: 0.11
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
+  - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
+  review_required: false
+- intent_id: intent_normative_outcome
+  intent: "Emit scraping-only, hagalah-required, and source-chain boundary confirmation outcomes."
+  proposed_name: legal_result
+  proposed_arity: 4
+  selected_canonical: normative_outcome
+  selected_arity: 4
+  decision: auto_reuse
+  score: 0.96
+  runner_up_delta: 0.24
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
+  - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
+  review_required: false
+- intent_id: intent_source_conditions
+  intent: "Record tallow candle, wax-like form, hot molten tallow, vessel contact, heat-source, interrupted-drip, single-drop, material-remediation, and stale-tallow conditions without adding public predicates."
+  proposed_name: law_condition
+  proposed_arity: 2
+  selected_canonical: condition
+  selected_arity: 2
+  decision: auto_reuse
+  score: 0.91
+  runner_up_delta: 0.12
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
+  review_required: false
 new_public_predicate_proposals: []
 private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_hagalah
-    arity: 3
-    scope: scenario_local
-  - name: unexpected_scraping_only
-    arity: 3
-    scope: scenario_local
-  - name: actual_conflict
-    arity: 3
-    scope: scenario_local
-  - name: unexpected_conflict
-    arity: 3
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
+- name: expected_normative
+  arity: 4
+  scope: scenario_local
+- name: actual_normative
+  arity: 4
+  scope: scenario_local
+- name: missing_expected
+  arity: 4
+  scope: scenario_local
+- name: unexpected_normative
+  arity: 4
+  scope: scenario_local
+- name: unexpected_hagalah
+  arity: 3
+  scope: scenario_local
+- name: unexpected_scraping_only
+  arity: 3
+  scope: scenario_local
+- name: actual_conflict
+  arity: 3
+  scope: scenario_local
+- name: unexpected_conflict
+  arity: 3
+  scope: scenario_local
+- name: expected_claim
+  arity: 1
+  scope: scenario_local
+- name: expected_support
+  arity: 2
+  scope: scenario_local
 summary:
   public_predicate_grounding_coverage: "12/12"
   high_confidence_auto_reuse_complete: true
   unreviewed_public_predicates: []
+  source_chain_grounding_rerun: true
+  new_public_predicates_added: 0

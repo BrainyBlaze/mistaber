@@ -1,15 +1,22 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_7/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------------------------------------+-------------+------------------------------------------------------------+
-| c0                                                                 | c1          | c2                                                         |
-+--------------------------------------------------------------------+-------------+------------------------------------------------------------+
-| claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted     | ref_yd_95_7 | Salt that was in a meat bowl may be put into milk.         |
-| claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy | ref_yd_95_7 | One who is stringent about this salt case is praiseworthy. |
-| claim_yd_95_7_rema_stringency_is_lchatchila                        | ref_yd_95_7 | The stringent view is an initial-practice stringency.      |
-+--------------------------------------------------------------------+-------------+------------------------------------------------------------+
++--------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                 | c1                                                       | c2                                                                                                                                                                          |
++--------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted     | ref_yd_95_7                                              | Salt that was in a meat bowl may be put into milk.                                                                                                                          |
+| claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy | ref_yd_95_7                                              | One who is stringent about this salt case is praiseworthy as initial practice.                                                                                              |
+| claim_yd_95_7_rema_stringency_is_lchatchila                        | ref_yd_95_7                                              | The stringent view is an initial-practice stringency, not an after-fact prohibition.                                                                                        |
+| claim_yd_95_7_source_chain_no_vessel_extraction_rationale          | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_25_1 | Shakh, Taz, Gra, Tosafot, Rosh, Tur, and Shulchan Arukh 105 explain that dry salt is sharp but does not extract absorbed taste from a clean vessel.                         |
+| claim_yd_95_7_source_chain_forbidden_bowl_extension                | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_69_1 | Shakh, Baer Hetev, Kaf HaChayim, Peri Megadim, and Shulchan Arukh 105 extend the dry clean-vessel rationale even to a forbidden bowl.                                       |
+| claim_yd_95_7_source_chain_moist_salt_boundary                     | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_70_1 | Kaf HaChayim and Peri Megadim rule that moist salt should be avoided initially, while after the fact it is not prohibited because salting does not extract from vessels.    |
+| claim_yd_95_7_source_chain_separate_salt_vessels_practice          | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_71_1 | Maharshal, Taz, Baer Hetev, Kaf HaChayim, and Peri Megadim praise separate meat and milk salt vessels because dirty hands can contaminate shared salt.                      |
+| claim_yd_95_7_source_chain_earthenware_boundary                    | linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_95_8 | Pitchei Teshuva reports Radbaz that the extra stringency especially belongs to earthenware vessels rather than all vessels equally.                                         |
+| claim_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline           | upstream_tosafot_on_chullin_113a                         | Chullin, Tosafot, Rosh, Tur YD 105, and Shulchan Arukh YD 105 form the upstream source chain for pure salted next to impure bland and dry salt not extracting from vessels. |
+| claim_yd_95_7_source_chain_basar_bechalav_upstream_baseline        | upstream_mishnah_chullin_8_1                             | The Torah verses, Mishnah Chullin, Rambam, Semag, and YD 105 establish the meat-milk and vessel-taste baseline for this salt-in-milk case.                                  |
++--------------------------------------------------------------------+----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
 +-------------------------------------------------------------------+--------------------------------------------------------------------+
 | c0                                                                | c1                                                                 |
@@ -17,8 +24,15 @@ __xlog_query_1
 | rule_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted     | claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted     |
 | rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy | claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy |
 | rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy | claim_yd_95_7_rema_stringency_is_lchatchila                        |
+| rule_yd_95_7_source_chain_no_vessel_extraction_rationale          | claim_yd_95_7_source_chain_no_vessel_extraction_rationale          |
+| rule_yd_95_7_source_chain_forbidden_bowl_extension                | claim_yd_95_7_source_chain_forbidden_bowl_extension                |
+| rule_yd_95_7_source_chain_moist_salt_boundary                     | claim_yd_95_7_source_chain_moist_salt_boundary                     |
+| rule_yd_95_7_source_chain_separate_salt_vessels_practice          | claim_yd_95_7_source_chain_separate_salt_vessels_practice          |
+| rule_yd_95_7_source_chain_earthenware_boundary                    | claim_yd_95_7_source_chain_earthenware_boundary                    |
+| rule_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline           | claim_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline           |
+| rule_yd_95_7_source_chain_basar_bechalav_upstream_baseline        | claim_yd_95_7_source_chain_basar_bechalav_upstream_baseline        |
 +-------------------------------------------------------------------+--------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":580,"strata":[{"stratum":0,"rules":37,"recursive":false,"iterations":1,"duration_ms":540,"ops":[{"op":"union","calls":37,"duration_ms":535},{"op":"scan","calls":44,"duration_ms":3},{"op":"filter","calls":10,"duration_ms":0},{"op":"join","calls":7,"duration_ms":0},{"op":"project","calls":3,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":39,"ops":[{"op":"diff","calls":3,"duration_ms":37},{"op":"union","calls":6,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 20 interned (1280 bytes)
+{"total_ms":1995,"strata":[{"stratum":0,"rules":138,"recursive":false,"iterations":1,"duration_ms":1960,"ops":[{"op":"union","calls":138,"duration_ms":1944},{"op":"project","calls":10,"duration_ms":0},{"op":"join","calls":27,"duration_ms":0},{"op":"scan","calls":165,"duration_ms":11},{"op":"filter","calls":36,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":35,"ops":[{"op":"union","calls":6,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":33}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":20}
+Symbols: 121 interned (8866 bytes)

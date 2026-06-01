@@ -1,5 +1,5 @@
 slice_id: smicha86_u03_s92_seif_3
-generated_at: '2026-05-26T03:03:49Z'
+generated_at: '2026-06-01T07:18:00+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -27,10 +27,11 @@ predicate_decisions:
     high_confidence_auto_reuse: true
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3.xlog
+      - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3_sources.xlog
       - xlog/scenarios/smicha86/u03/yd_92/seif_3/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent the Mechaber legal voice in the existing reasoning-world model."
+    intent: "Represent the Mechaber and source-chain legal voices in the existing reasoning-world model."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
@@ -43,7 +44,7 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify forbidden-piece cases by later cooking, recognition, sixty threshold, and presentable-piece status."
+    intent: "Classify forbidden-piece cases by later cooking, recognition, sixty threshold, sauce/liquid status, and presentable-piece status."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -57,7 +58,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u03/yd_92/seif_3/*.xlog
     review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit whole-piece-forbidden, sixty-required, recognized-piece, and unrecognized-presentable-piece outcomes with source support."
+    intent: "Emit whole-piece-forbidden, sixty-required, recognized-piece, unrecognized-presentable-piece, and source-chain boundary outcomes with source support."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -71,7 +72,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u03/yd_92/seif_3/*.xlog
     review_required: false
   - intent_id: intent_source_conditions
-    intent: "Record source conditions without adding new public predicates."
+    intent: "Record recognition, presentable-piece, sauce/liquid, whole-piece-measure, and source-chain conditions without adding new public predicates."
     proposed_name: law_condition
     proposed_arity: 2
     selected_canonical: condition
@@ -110,6 +111,6 @@ private_helpers:
     arity: 2
     scope: scenario_local
 summary:
-  public_predicate_grounding_coverage: "12/12"
+  public_predicate_grounding_coverage: "13/13"
   high_confidence_auto_reuse_complete: true
   unreviewed_public_predicates: []

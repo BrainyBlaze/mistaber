@@ -1,34 +1,152 @@
 slice_id: smicha86_u04_s95_seif_7
-generated_at: '2026-05-26T15:36:58Z'
+generated_at: '2026-06-01T16:49:12+00:00'
 claims:
-  - id: claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
-    source_ref: ref_yd_95_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:7"
-    source_span: "Segment 7, salt placed in a meat bowl may be put into milk"
-    normalized_claim: "Salt that was in a meat bowl may be put into milk."
-    claim_role: salt_from_meat_bowl_milk_permission
-    certainty: direct
-    notes: "Encoded as Mechaber's permission for salt previously placed in a meat bowl to be put into milk."
-    rules:
-      - rule_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
-  - id: claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
-    source_ref: ref_yd_95_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:7"
-    source_span: "Rema, one who is stringent in this too will be blessed"
-    normalized_claim: "One who is stringent about this salt case is praiseworthy."
-    claim_role: rema_praiseworthy_stringency
-    certainty: direct
-    notes: "Encoded as a Rema lchatchila stringency outcome, not as an after-fact prohibition."
-    rules:
-      - rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
-  - id: claim_yd_95_7_rema_stringency_is_lchatchila
-    source_ref: ref_yd_95_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:7"
-    source_span: "Rema, because some are stringent initially"
-    normalized_claim: "The stringent view is an initial-practice stringency."
-    claim_role: rema_lchatchila_stringency_boundary
-    certainty: direct
-    notes: "Encoded by conditioning the Rema stringency on lchatchila context."
-    rules:
-      - rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+- id: claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+  source_ref: ref_yd_95_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:7
+  source_span: Segment 7, salt placed in a meat bowl may be put into milk
+  normalized_claim: Salt that was in a meat bowl may be put into milk.
+  claim_role: salt_from_meat_bowl_milk_permission
+  certainty: direct
+  notes: Second pass preserved Mechaber's permission and added the Shakh/Tosafot/Rosh/SA
+    105 rationale that clean dry salt does not extract vessel taste.
+  second_pass_outcome: preserved
+  rules:
+  - rule_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+- id: claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+  source_ref: ref_yd_95_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:7
+  source_span: Rema, one who is stringent in this too will be blessed
+  normalized_claim: One who is stringent about this salt case is praiseworthy as initial
+    practice.
+  claim_role: rema_praiseworthy_stringency
+  certainty: direct
+  notes: 'Second pass refined the stringency: Taz challenges applying Tosafot to the
+    salt case, while Nekudot HaKesef, Kaf HaChayim, and Peri Megadim preserve practical
+    lchatchila caution through cleanliness, moisture, and dirty-hands boundaries.'
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+- id: claim_yd_95_7_rema_stringency_is_lchatchila
+  source_ref: ref_yd_95_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:7
+  source_span: Rema, because some are stringent initially
+  normalized_claim: The stringent view is an initial-practice stringency, not an after-fact
+    prohibition.
+  claim_role: rema_lchatchila_stringency_boundary
+  certainty: direct
+  notes: Second pass preserved the lchatchila boundary and added after-fact/moist-salt
+    boundaries from Kaf HaChayim and Peri Megadim.
+  second_pass_outcome: preserved
+  rules:
+  - rule_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+- id: claim_yd_95_7_source_chain_no_vessel_extraction_rationale
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_25_1
+  sefaria_ref: Shakh 95:25; Taz 95:18; Gra 95:28-29; Chullin 113a; Tosafot on Chullin
+    113a; Rosh on Chullin 8; Tur YD 105; Shulchan Arukh YD 105:13
+  source_span: Dry salt, pure-salted/impure-bland, and dry vessel extraction source
+    chain
+  normalized_claim: Dry salt is sharp, so the permission is not ordinary nat bar nat;
+    the permission rests on salt lacking power to extract absorbed taste from a clean
+    dry vessel.
+  claim_role: source_chain_no_vessel_extraction_rationale
+  certainty: source_chain
+  notes: Second-pass claim prevents over-explaining the Mechaber through nat bar nat
+    and grounds it in the Tosafot/Rosh/Shakh vessel-extraction chain.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_no_vessel_extraction_rationale
+- id: claim_yd_95_7_source_chain_forbidden_bowl_extension
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_69_1
+  sefaria_ref: Shakh 95:25; Ba'er Hetev 95:22; Kaf HaChayim 95:69; Peri Megadim SD
+    95:25; Shulchan Arukh YD 105:13
+  source_span: Extension from meat bowl to forbidden bowl where dry and clean
+  normalized_claim: The dry clean-vessel rationale extends even to a forbidden bowl
+    because dry salt does not absorb from the vessel.
+  claim_role: source_chain_forbidden_bowl_extension
+  certainty: source_chain
+  notes: Second-pass source-chain claim broadens the first-pass meat-bowl case without
+    inventing a new public predicate.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_forbidden_bowl_extension
+- id: claim_yd_95_7_source_chain_moist_salt_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_70_1
+  sefaria_ref: Kaf HaChayim 95:70; Peri Megadim MZ 95:18; Peri Megadim SD 95:25
+  source_span: Moist salt lchatchila and after-fact boundary
+  normalized_claim: Moist salt in a meat or forbidden vessel should be avoided initially,
+    but after the fact the salt is not prohibited because salting does not extract
+    from vessels.
+  claim_role: source_chain_moist_salt_boundary
+  certainty: source_chain
+  notes: Second-pass boundary keeps the Rema stringency lchatchila and rejects an
+    after-fact prohibition.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_moist_salt_boundary
+- id: claim_yd_95_7_source_chain_separate_salt_vessels_practice
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_71_1
+  sefaria_ref: Maharshal via Taz 95:18; Ba'er Hetev 95:22; Kaf HaChayim 95:71; Peri
+    Megadim SD 95:25
+  source_span: Separate salt vessels because hands may dirty shared salt
+  normalized_claim: It is proper to designate separate meat and milk salt vessels
+    because dirty hands during a meal can contaminate shared salt.
+  claim_role: source_chain_separate_salt_vessels_practice
+  certainty: source_chain
+  notes: Second-pass claim grounds Rema's practical caution in a concrete contamination
+    practice rather than absorbed vessel taste.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_separate_salt_vessels_practice
+- id: claim_yd_95_7_source_chain_earthenware_boundary
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_95_8
+  sefaria_ref: Pitchei Teshuva 95:8 citing Radbaz
+  source_span: Radbaz/Pitchei Teshuva vessel-material boundary
+  normalized_claim: The extra stringency is especially appropriate for earthenware
+    vessels and should not be generalized equally to every vessel material.
+  claim_role: source_chain_earthenware_boundary
+  certainty: source_chain
+  notes: Second-pass boundary narrows the lchatchila caution by vessel material.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_earthenware_boundary
+- id: claim_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline
+  source_ref: upstream_tosafot_on_chullin_113a
+  sefaria_ref: Chullin 113a:1; Tosafot on Chullin 113a; Rosh on Chullin 8; Tur YD
+    105; Shulchan Arukh YD 105:13
+  source_span: Pure salted/impure bland and dry salt-vessel source chain
+  normalized_claim: Chullin, Tosafot, Rosh, Tur, and Shulchan Arukh 105 establish
+    the upstream source chain for pure salted with impure bland and dry salt not extracting
+    from vessels.
+  claim_role: source_chain_tosafot_rosh_tur_105_baseline
+  certainty: source_chain
+  notes: Second-pass upstream claim records the core chain behind the Taz/Gra/Shakh
+    explanations.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_tosafot_rosh_tur_105_baseline
+- id: claim_yd_95_7_source_chain_basar_bechalav_upstream_baseline
+  source_ref: upstream_mishnah_chullin_8_1
+  sefaria_ref: Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1;
+    Mishneh Torah Forbidden Foods 9:1, 9:23; Semag Negative Commandments 141
+  source_span: Meat-milk prohibition and vessel/taste baseline
+  normalized_claim: The Torah verses, Mishnah Chullin, Rambam, and Semag establish
+    the meat-milk baseline around which the YD 95 salt and vessel-transfer rules operate.
+  claim_role: source_chain_basar_bechalav_baseline
+  certainty: source_chain
+  notes: Second-pass upstream claim ties the salt case to the broader meat-milk corpus
+    rather than treating it as an isolated vessel custom.
+  second_pass_outcome: added
+  rules:
+  - rule_yd_95_7_source_chain_basar_bechalav_upstream_baseline
+second_pass:
+  source_chain_expanded: true
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_7/linked-source-selection.yaml
+  commentary_changed_encoding: true
+  scenario_count_expected:
+    positive: 2
+    negative: 0
+    boundary: 7
+    conflict: 9
+    provenance: 20
 open_questions: []

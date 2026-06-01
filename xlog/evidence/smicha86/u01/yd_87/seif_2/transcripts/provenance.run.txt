@@ -3,22 +3,50 @@ exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------+----------------------------------------------------------------------------+
-| c0                             | c2                                                                         |
-+--------------------------------+----------------------------------------------------------------------------+
-| claim_yd_87_2_included_species | The word kid is not specific; ox, sheep, and goat are included.            |
-| claim_yd_87_2_any_milk_source  | There is no distinction between the mother's milk and other animal milk.   |
-| claim_yd_87_2_common_case      | The Torah speaks in the common case when it says kid in its mother's milk. |
-+--------------------------------+----------------------------------------------------------------------------+
++-----------------------------------------------------+--------------------------------+---------------------------------------------------------------------------------------------------------------+
+| c0                                                  | c1                             | c2                                                                                                            |
++-----------------------------------------------------+--------------------------------+---------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_2_included_species                      | ref_yd_87_2                    | The word kid is not specific; ox, sheep, and goat are included.                                               |
+| claim_yd_87_2_any_milk_source                       | ref_yd_87_2                    | There is no distinction between the mother's milk and other animal milk.                                      |
+| claim_yd_87_2_common_case                           | ref_yd_87_2                    | The Torah speaks in the common case when it says kid in its mother's milk.                                    |
+| claim_yd_87_2_rambam_pure_domestic_scope            | ref_rambam_forbidden_foods_9_3 | Rambam limits Torah-level meat with milk to pure domesticated animal meat with pure domesticated animal milk. |
+| claim_yd_87_2_gra_no_milk_distinction_source        | ref_gra_yd_87_4                | Gra points to the Talmudic source chain for the rule that the verse is not limited to literal mother's milk.  |
+| claim_yd_87_2_beer_hagolah_chullin_source_chain     | ref_beer_hagolah_yd_87_3       | Be'er HaGolah identifies the Mishnah and Gemara in Chullin 113 as the source chain for this seif.             |
+| claim_yd_87_2_chullin_all_meat_fish_locust_boundary | ref_chullin_103b_16            | Chullin states that all meat is barred from cooking with milk except fish and locusts.                        |
+| claim_yd_87_2_chullin_gdi_includes_domestic_species | ref_chullin_113b_2             | Chullin derives that unstated kid includes offspring of cow, ewe, and goat.                                   |
+| claim_yd_87_2_non_kosher_species_not_torah          | ref_rambam_forbidden_foods_9_3 | Rambam excludes non-kosher animal meat or milk from Torah-level meat with milk.                               |
+| claim_yd_87_2_wild_fowl_not_torah_but_rabbinic      | ref_rambam_forbidden_foods_9_4 | Rambam classifies wild animal and fowl with milk as not Torah-level but rabbinically prohibited for eating.   |
+| claim_yd_87_2_wild_fowl_cooking_benefit_permitted   | ref_rambam_forbidden_foods_9_4 | Rambam permits cooking and benefit for wild animal or fowl with milk.                                         |
+| claim_yd_87_2_fish_locust_excluded                  | ref_rambam_forbidden_foods_9_5 | Rambam permits fish and locusts with milk.                                                                    |
+| claim_yd_87_2_chullin_fish_locust_excluded          | ref_chullin_104a_7             | Chullin excludes fish and locusts from both Torah and rabbinic meat-with-milk prohibition.                    |
+| claim_yd_87_2_kaf_non_nursing_milk_included         | ref_kaf_hachayim_yd_87_17_1    | Kaf HaChayim includes milk from a goat that has not nursed or given birth when it has milk near birthing.     |
++-----------------------------------------------------+--------------------------------+---------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-------------------------------+--------------------------------+
-| c0                            | c1                             |
-+-------------------------------+--------------------------------+
-| rule_yd_87_2_included_species | claim_yd_87_2_included_species |
-| rule_yd_87_2_any_milk_source  | claim_yd_87_2_any_milk_source  |
-| rule_yd_87_2_common_case      | claim_yd_87_2_common_case      |
-+-------------------------------+--------------------------------+
++---------------------------------------------------+-----------------------------------------------------+
+| c0                                                | c1                                                  |
++---------------------------------------------------+-----------------------------------------------------+
+| rule_yd_87_2_included_species                     | claim_yd_87_2_included_species                      |
+| rule_yd_87_2_included_species                     | claim_yd_87_2_rambam_pure_domestic_scope            |
+| rule_yd_87_2_included_species                     | claim_yd_87_2_chullin_all_meat_fish_locust_boundary |
+| rule_yd_87_2_included_species                     | claim_yd_87_2_chullin_gdi_includes_domestic_species |
+| rule_yd_87_2_any_milk_source                      | claim_yd_87_2_any_milk_source                       |
+| rule_yd_87_2_any_milk_source                      | claim_yd_87_2_rambam_pure_domestic_scope            |
+| rule_yd_87_2_any_milk_source                      | claim_yd_87_2_gra_no_milk_distinction_source        |
+| rule_yd_87_2_common_case                          | claim_yd_87_2_common_case                           |
+| rule_yd_87_2_common_case                          | claim_yd_87_2_rambam_pure_domestic_scope            |
+| rule_yd_87_2_common_case                          | claim_yd_87_2_beer_hagolah_chullin_source_chain     |
+| rule_yd_87_2_fish_locust_permitted                | claim_yd_87_2_chullin_all_meat_fish_locust_boundary |
+| rule_yd_87_2_fish_locust_permitted                | claim_yd_87_2_fish_locust_excluded                  |
+| rule_yd_87_2_fish_locust_permitted                | claim_yd_87_2_chullin_fish_locust_excluded          |
+| rule_yd_87_2_non_kosher_species_boundary          | claim_yd_87_2_non_kosher_species_not_torah          |
+| rule_yd_87_2_non_kosher_cooking_benefit_boundary  | claim_yd_87_2_non_kosher_species_not_torah          |
+| rule_yd_87_2_wild_meat_boundary                   | claim_yd_87_2_wild_fowl_not_torah_but_rabbinic      |
+| rule_yd_87_2_fowl_boundary                        | claim_yd_87_2_wild_fowl_not_torah_but_rabbinic      |
+| rule_yd_87_2_wild_fowl_rabbinic_eating            | claim_yd_87_2_wild_fowl_not_torah_but_rabbinic      |
+| rule_yd_87_2_wild_fowl_cooking_benefit_permission | claim_yd_87_2_wild_fowl_cooking_benefit_permitted   |
+| rule_yd_87_2_non_nursing_milk_included            | claim_yd_87_2_kaf_non_nursing_milk_included         |
++---------------------------------------------------+-----------------------------------------------------+
 
 [stderr]
-{"total_ms":2523,"strata":[{"stratum":0,"rules":37,"recursive":false,"iterations":1,"duration_ms":2206,"ops":[{"op":"scan","calls":97,"duration_ms":22},{"op":"union","calls":37,"duration_ms":2160},{"op":"filter","calls":50,"duration_ms":9},{"op":"project","calls":14,"duration_ms":2},{"op":"join","calls":60,"duration_ms":9}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":316,"ops":[{"op":"scan","calls":16,"duration_ms":4},{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":308},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 23 interned (1241 bytes)
+{"total_ms":2227,"strata":[{"stratum":0,"rules":134,"recursive":false,"iterations":1,"duration_ms":2162,"ops":[{"op":"project","calls":25,"duration_ms":0},{"op":"filter","calls":90,"duration_ms":2},{"op":"join","calls":114,"duration_ms":3},{"op":"union","calls":134,"duration_ms":2135},{"op":"scan","calls":248,"duration_ms":15}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":65,"ops":[{"op":"diff","calls":4,"duration_ms":62},{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":34}
+Symbols: 89 interned (5659 bytes)

@@ -26,26 +26,23 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_2, "Shulchan Arukh, Yoreh De'ah 94:2").
-
-source_claim(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, ref_yd_94_2, "If the spoon was inserted into the pot twice and this was not known in between, two times sixty are required.").
-source_claim(claim_yd_94_2_single_sixty_sufficient_view, ref_yd_94_2, "Some say that one measure of sixty is sufficient.").
-source_claim(claim_yd_94_2_custom_follows_single_sixty, ref_yd_94_2, "The accepted custom follows the view that one measure of sixty is sufficient.").
-
-supports_claim(rule_yd_94_2_requires_double_sixty, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
-supports_claim(rule_yd_94_2_single_sixty_sufficient_view, claim_yd_94_2_single_sixty_sufficient_view).
-supports_claim(rule_yd_94_2_custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty).
-
 authority(mechaber).
 authority(rema).
 authority(yesh_omrim).
+authority(source_chain).
 world(mechaber).
 world(rema).
 world(yesh_omrim).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
 holds_in(yesh_omrim, yesh_omrim, claim_yd_94_2_single_sixty_sufficient_view).
 holds_in(rema, rema, claim_yd_94_2_custom_follows_single_sixty).
+holds_in(source_chain, source_chain, claim_yd_94_2_source_chain_double_sixty_chanan_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_2_source_chain_interim_knowledge_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_2_source_chain_single_sixty_custom_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_2_source_chain_many_insertions_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_2_source_chain_removed_food_second_pot_boundary).
 
 condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, spoon_inserted_in_pot).
 condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, inserted_twice).
@@ -57,6 +54,21 @@ condition(claim_yd_94_2_single_sixty_sufficient_view, yesh_omrim_context).
 condition(claim_yd_94_2_single_sixty_sufficient_view, single_sixty_measure).
 condition(claim_yd_94_2_custom_follows_single_sixty, accepted_custom_context).
 condition(claim_yd_94_2_custom_follows_single_sixty, single_sixty_measure).
+condition(claim_yd_94_2_source_chain_double_sixty_chanan_boundary, source_chain_inserted_twice).
+condition(claim_yd_94_2_source_chain_double_sixty_chanan_boundary, source_chain_no_interim_knowledge).
+condition(claim_yd_94_2_source_chain_double_sixty_chanan_boundary, spoon_removed_between_insertions).
+condition(claim_yd_94_2_source_chain_double_sixty_chanan_boundary, possible_residual_taste_becomes_forbidden).
+condition(claim_yd_94_2_source_chain_interim_knowledge_boundary, source_chain_known_between_insertions).
+condition(claim_yd_94_2_source_chain_interim_knowledge_boundary, first_insertion_nullified_before_second).
+condition(claim_yd_94_2_source_chain_single_sixty_custom_boundary, source_chain_single_sixty_measure).
+condition(claim_yd_94_2_source_chain_single_sixty_custom_boundary, absorbed_taste_not_treated_as_new_body).
+condition(claim_yd_94_2_source_chain_single_sixty_custom_boundary, source_chain_accepted_custom_context).
+condition(claim_yd_94_2_source_chain_many_insertions_boundary, more_than_two_insertions).
+condition(claim_yd_94_2_source_chain_many_insertions_boundary, two_sixty_caps_many_insertions_view).
+condition(claim_yd_94_2_source_chain_many_insertions_boundary, per_insertion_stringency_dispute).
+condition(claim_yd_94_2_source_chain_removed_food_second_pot_boundary, food_removed_with_spoon).
+condition(claim_yd_94_2_source_chain_removed_food_second_pot_boundary, second_pot_without_sixty).
+condition(claim_yd_94_2_source_chain_removed_food_second_pot_boundary, returned_to_first_pot).
 
 conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_single_sixty_sufficient_view, double_vs_single_sixty_authority_dispute).
 conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_custom_follows_single_sixty, double_vs_custom_single_sixty_dispute).
@@ -77,3 +89,33 @@ normative_outcome(rema, Case, custom_follows_single_sixty, claim_yd_94_2_custom_
   legal_category(Case, inserted_twice),
   legal_category(Case, no_interim_knowledge),
   legal_category(Case, accepted_custom_context).
+
+normative_outcome(source_chain, Case, double_sixty_chanan_boundary_confirmed, claim_yd_94_2_source_chain_double_sixty_chanan_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_inserted_twice),
+  legal_category(Case, source_chain_no_interim_knowledge),
+  legal_category(Case, spoon_removed_between_insertions),
+  legal_category(Case, possible_residual_taste_becomes_forbidden).
+
+normative_outcome(source_chain, Case, interim_knowledge_boundary_confirmed, claim_yd_94_2_source_chain_interim_knowledge_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_known_between_insertions),
+  legal_category(Case, first_insertion_nullified_before_second).
+
+normative_outcome(source_chain, Case, single_sixty_custom_boundary_confirmed, claim_yd_94_2_source_chain_single_sixty_custom_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_single_sixty_measure),
+  legal_category(Case, absorbed_taste_not_treated_as_new_body),
+  legal_category(Case, source_chain_accepted_custom_context).
+
+normative_outcome(source_chain, Case, many_insertions_boundary_confirmed, claim_yd_94_2_source_chain_many_insertions_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, more_than_two_insertions),
+  legal_category(Case, two_sixty_caps_many_insertions_view),
+  legal_category(Case, per_insertion_stringency_dispute).
+
+normative_outcome(source_chain, Case, removed_food_second_pot_boundary_confirmed, claim_yd_94_2_source_chain_removed_food_second_pot_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, food_removed_with_spoon),
+  legal_category(Case, second_pot_without_sixty),
+  legal_category(Case, returned_to_first_pot).
