@@ -1,14 +1,15 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_3/positive.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_3/positive.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+---------------------------------------------+-------------------------------------------------+---------------------------------------------------------------------------+
-| computed_0 | c0                                          | computed_2                                      | computed_3                                                                |
-+------------+---------------------------------------------+-------------------------------------------------+---------------------------------------------------------------------------+
-| mechaber   | case_spices_pounded_in_ben_yomo_meat_mortar | forbidden_with_dairy_after_ben_yomo_meat_mortar | claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy |
-+------------+---------------------------------------------+-------------------------------------------------+---------------------------------------------------------------------------+
++--------------+---------------------------------------------+---------------------------------------------------+---------------------------------------------------------------------------+
+| computed_0   | c0                                          | computed_2                                        | computed_3                                                                |
++--------------+---------------------------------------------+---------------------------------------------------+---------------------------------------------------------------------------+
+| mechaber     | case_spices_pounded_in_ben_yomo_meat_mortar | forbidden_with_dairy_after_ben_yomo_meat_mortar   | claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy |
+| source_chain | case_spices_pounded_in_ben_yomo_meat_mortar | pounding_pressure_mortar_spice_transfer_confirmed | claim_yd_96_3_source_chain_pounding_pressure_and_mortar_sharpness         |
++--------------+---------------------------------------------+---------------------------------------------------+---------------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":505,"strata":[{"stratum":0,"rules":31,"recursive":false,"iterations":1,"duration_ms":501,"ops":[{"op":"union","calls":31,"duration_ms":494},{"op":"project","calls":2,"duration_ms":0},{"op":"filter","calls":8,"duration_ms":2},{"op":"scan","calls":37,"duration_ms":3},{"op":"join","calls":6,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":3,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 19 interned (1291 bytes)
+{"total_ms":2584,"strata":[{"stratum":0,"rules":111,"recursive":false,"iterations":1,"duration_ms":2504,"ops":[{"op":"join","calls":20,"duration_ms":2},{"op":"union","calls":111,"duration_ms":2467},{"op":"project","calls":11,"duration_ms":1},{"op":"scan","calls":131,"duration_ms":16},{"op":"filter","calls":31,"duration_ms":11}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":80,"ops":[{"op":"diff","calls":2,"duration_ms":77},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":2}
+Symbols: 123 interned (9583 bytes)

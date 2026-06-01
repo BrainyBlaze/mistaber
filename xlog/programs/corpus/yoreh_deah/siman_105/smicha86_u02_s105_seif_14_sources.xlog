@@ -1,0 +1,83 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_14, "Shulchan Arukh, Yoreh De'ah 105:14").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:30").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:46:1").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:34").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:135:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:136:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:85").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:86").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:87").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:88").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:37").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:30:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:46:1-3").
+
+source_claim(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, ref_yd_105_14, "Salt that absorbed blood, such as salt used for salting meat, permits the pot contents when there is sixty against the whole salt.").
+source_claim(claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty, ref_yd_105_14, "Salted meat placed in a pot without rinsing is permitted when there is sixty against the salt attached to it.").
+source_claim(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, ref_yd_105_14, "Rema permits even when the salt gives taste because this salt is not forbidden in itself but only through absorbed blood, and a derivative prohibition does not spread farther than the original forbidding blood.").
+source_claim(claim_yd_105_14_requires_sixty_against_whole_salt, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1, "Sixty against the absorbed blood alone is insufficient because the absorbed blood quantity is unknown; the measure must be sixty against the whole salt.").
+source_claim(claim_yd_105_14_taste_producing_salt_boundary, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30, "Ordinary taste-producing salt or spices are not automatically nullified while their taste is perceptible; the derivative-blood-salt permission is not a blanket rule for intrinsically forbidden taste-producing salt.").
+source_claim(claim_yd_105_14_intrinsic_forbidden_salt_boundary, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1, "Salt that is intrinsically forbidden, such as idolatry-related forbidden salt, is not covered by the derivative-blood-salt permission while its taste is felt.").
+source_claim(claim_yd_105_14_blood_set_salt_boundary, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1, "Salt set or produced with forbidden blood is a separate boundary from salt that merely absorbed blood during meat salting.").
+source_claim(claim_yd_105_14_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30, "Taz 105:30 cross-references YD 98 and says taste-producing salt is not nullified while its taste is perceptible, setting a boundary around the Rema's derivative-blood-salt permission.").
+source_claim(claim_yd_105_14_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1, "Shakh 105:46 requires sixty against the whole salt, not just the absorbed blood, because the amount of blood absorbed by the salt is unknown.").
+source_claim(claim_yd_105_14_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34, "Ba'er Hetev 105:34 repeats Shakh's requirement to measure against the whole salt and cross-references YD 98.").
+source_claim(claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1, "Kaf HaChayim 105:135 restates the seif and the Shakh/PrCh/Chavot Daat requirement of sixty against the whole salt.").
+source_claim(claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1, "Kaf HaChayim 105:136 redirects blood-set salt to a separate YD 66 treatment.").
+source_claim(claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85, "Beur HaGra 105:85 anchors the blood-absorbed salt case in Tosafot.").
+source_claim(claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86, "Beur HaGra 105:86 frames the Rema clause against the general rule that taste-producing spices are not normally nullified by sixty.").
+source_claim(claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87, "Beur HaGra 105:87 clarifies that the taste-producing boundary persists as long as taste is perceptible.").
+source_claim(claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88, "Beur HaGra 105:88 adds a Tosafot source marker for the derivative spread principle.").
+source_claim(claim_yd_105_14_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37, "Be'er HaGolah 105:37 identifies the Tur, Sefer HaTerumot, and consensus of poskim as source markers for the rule.").
+source_claim(claim_yd_105_14_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1, "Pri Megadim Mishbezot Zahav 105:30 distinguishes the Mechaber's absorbed blood salt from intrinsically forbidden salt, where perceptible taste is not nullified.").
+source_claim(claim_yd_105_14_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3, "Pri Megadim Siftei Da'at 105:46 discusses Shakh's measurement, the Rema's derivative-salt rationale, and blood-used-to-set-salt as a separate boundary.").
+
+supports_claim(rule_yd_105_14_blood_absorbed_salt_sixty_permission, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+supports_claim(rule_yd_105_14_unwashed_salted_meat_sixty_permission, claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty).
+supports_claim(rule_yd_105_14_rema_permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+supports_claim(rule_yd_105_14_rema_salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+supports_claim(rule_yd_105_14_rema_derivative_limited_by_original_blood, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+supports_claim(rule_yd_105_14_requires_sixty_against_whole_salt, claim_yd_105_14_requires_sixty_against_whole_salt).
+supports_claim(rule_yd_105_14_taste_producing_salt_boundary, claim_yd_105_14_taste_producing_salt_boundary).
+supports_claim(rule_yd_105_14_intrinsic_forbidden_salt_boundary, claim_yd_105_14_intrinsic_forbidden_salt_boundary).
+supports_claim(rule_yd_105_14_blood_set_salt_boundary, claim_yd_105_14_blood_set_salt_boundary).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_turei_zahav_on_shulchan_arukh_yoreh_deah_105_30).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_46_1).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_baer_hetev_on_shulchan_arukh_yoreh_deah_105_34).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_135_1).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_136_1).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_85).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_86).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_87).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_beur_hagra_on_shulchan_arukh_yoreh_deah_105_88).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_37).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_30_1).
+supports_claim(rule_yd_105_14_source_chain_provenance, claim_yd_105_14_peri_megadim_on_yoreh_deah_siftei_daat_105_46_1_3).

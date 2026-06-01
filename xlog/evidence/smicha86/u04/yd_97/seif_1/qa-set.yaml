@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s97_seif_1
-generated_at: '2026-05-26T18:13:42Z'
+generated_at: '2026-06-01T22:40:09+00:00'
 validation_model: "real_xlog_scenarios_only"
 machine_validation_implemented_in: "scenario-local XLOG constraints"
 expected_outputs_are_review_evidence_only: true
@@ -7,13 +7,17 @@ expected_outputs_are_review_evidence_only: true
 scenarios:
   - id: positive
     file: xlog/scenarios/smicha86/u04/yd_97/seif_1/positive.xlog
-    purpose: "Ordinary milk-kneaded bread is forbidden even alone; bread from a tail-fat-smeared oven follows that rule."
+    purpose: "Ordinary milk-kneaded bread is forbidden even alone; bread from a tail-fat-smeared oven follows that rule, with source-chain risk and oven-heating confirmation."
     source_claims:
       - claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone
       - claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded
+      - claim_yd_97_1_source_chain_hergel_aveirah_bread_risk
+      - claim_yd_97_1_source_chain_tail_fat_oven_heating_requirement
     expected_outputs:
       - "normative_outcome(mechaber, case_ordinary_milk_kneaded_bread, forbidden_even_alone_milk_kneaded_bread, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone)"
       - "normative_outcome(mechaber, case_tail_fat_smeared_oven_bread, forbidden_like_milk_kneaded_bread, claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded)"
+      - "normative_outcome(source_chain, case_ordinary_milk_kneaded_bread, source_chain_hergel_aveirah_bread_risk_confirmed, claim_yd_97_1_source_chain_hergel_aveirah_bread_risk)"
+      - "normative_outcome(source_chain, case_tail_fat_smeared_oven_bread, source_chain_tail_fat_oven_heating_requirement_confirmed, claim_yd_97_1_source_chain_tail_fat_oven_heating_requirement)"
   - id: negative
     file: xlog/scenarios/smicha86/u04/yd_97/seif_1/negative.xlog
     purpose: "Plain parve bread is outside this seif's milk/fat-bread restrictions."
@@ -21,30 +25,47 @@ scenarios:
     expected_outputs: []
   - id: boundary
     file: xlog/scenarios/smicha86/u04/yd_97/seif_1/boundary.xlog
-    purpose: "One-meal quantity and distinct shape are the source's two permission boundaries."
+    purpose: "One-meal quantity, distinct shape, and visible marker are permission boundaries in the expanded source chain."
     source_claims:
       - claim_yd_97_1_small_one_meal_milk_bread_permitted
       - claim_yd_97_1_distinct_shape_milk_bread_permitted
+      - claim_yd_97_1_source_chain_one_meal_and_shape_boundaries
+      - claim_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion
     expected_outputs:
       - "normative_outcome(mechaber, case_one_meal_milk_bread, permitted_milk_bread_one_meal_amount, claim_yd_97_1_small_one_meal_milk_bread_permitted)"
       - "normative_outcome(mechaber, case_distinct_shape_milk_bread, permitted_milk_bread_distinct_shape, claim_yd_97_1_distinct_shape_milk_bread_permitted)"
+      - "normative_outcome(source_chain, case_one_meal_milk_bread, source_chain_one_meal_exception_narrowed, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries)"
+      - "normative_outcome(source_chain, case_distinct_shape_milk_bread, source_chain_distinct_shape_exception_requires_recognition, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries)"
+      - "normative_outcome(source_chain, case_visible_surface_fat_bread, source_chain_visible_fat_marker_permitted, claim_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion)"
   - id: conflict
     file: xlog/scenarios/smicha86/u04/yd_97/seif_1/conflict.xlog
-    purpose: "Rema's special bread and pastry permissions are visible alongside the adjacent-fat-leak risk."
+    purpose: "Rema's special bread and pastry permissions are visible alongside adjacent-fat-leak risk, pan lchatchila stringency, and remote-leak dispute."
     source_claims:
       - claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone
       - claim_yd_97_1_small_one_meal_milk_bread_permitted
       - claim_yd_97_1_distinct_shape_milk_bread_permitted
       - claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted
       - claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under
+      - claim_yd_97_1_source_chain_one_meal_and_shape_boundaries
+      - claim_yd_97_1_source_chain_rema_custom_small_shape_only
+      - claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary
+      - claim_yd_97_1_source_chain_remote_leak_dispute
     expected_outputs:
       - "normative_outcome(rema, case_shavuot_milk_bread, permitted_shavuot_milk_bread_custom, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted)"
       - "normative_outcome(mechaber, case_shavuot_milk_bread, permitted_milk_bread_one_meal_amount, claim_yd_97_1_small_one_meal_milk_bread_permitted)"
       - "normative_outcome(mechaber, case_shavuot_milk_bread, permitted_milk_bread_distinct_shape, claim_yd_97_1_distinct_shape_milk_bread_permitted)"
       - "normative_outcome(rema, case_meat_pastry, permitted_meat_pastry_itself, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under)"
       - "normative_outcome(rema, case_bread_with_pastry_fat_leaked_under, forbidden_adjacent_bread_as_kneaded_with_fat, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under)"
+      - "normative_outcome(source_chain, case_shavuot_milk_bread, source_chain_one_meal_exception_narrowed, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries)"
+      - "normative_outcome(source_chain, case_shavuot_milk_bread, source_chain_distinct_shape_exception_requires_recognition, claim_yd_97_1_source_chain_one_meal_and_shape_boundaries)"
+      - "normative_outcome(source_chain, case_shavuot_milk_bread, source_chain_custom_permission_small_distinct_only, claim_yd_97_1_source_chain_rema_custom_small_shape_only)"
+      - "normative_outcome(source_chain, case_meat_pastry, source_chain_pastry_itself_permitted_as_distinct, claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary)"
+      - "normative_outcome(source_chain, case_bread_with_pastry_fat_leaked_under, source_chain_visible_leak_forbids_adjacent_bread, claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary)"
+      - "normative_outcome(source_chain, case_bread_with_remote_pastry_fat_spread, source_chain_remote_leak_forbidden_by_shakh_taz, claim_yd_97_1_source_chain_remote_leak_dispute)"
+      - "normative_outcome(source_chain, case_pan_pastry_baking_lchatchila, source_chain_pan_baking_strict_lchatchila_only, claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary)"
       - "conflict(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, claim_yd_97_1_small_one_meal_milk_bread_permitted, one_meal_exception_to_general_milk_bread_prohibition)"
       - "conflict(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, permitted_special_bread_or_pastry_vs_adjacent_fat_leak_risk)"
+      - "conflict(claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary, claim_yd_97_1_source_chain_remote_leak_dispute, remote_leak_forbidden_vs_under_bread_only_dispute)"
   - id: provenance
     file: xlog/scenarios/smicha86/u04/yd_97/seif_1/provenance.xlog
     purpose: "Source claims and rule-support facts are queryable."
@@ -55,6 +76,14 @@ scenarios:
       - claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded
       - claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted
       - claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under
+      - claim_yd_97_1_source_chain_hergel_aveirah_bread_risk
+      - claim_yd_97_1_source_chain_one_meal_and_shape_boundaries
+      - claim_yd_97_1_source_chain_tail_fat_oven_heating_requirement
+      - claim_yd_97_1_source_chain_rema_custom_small_shape_only
+      - claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary
+      - claim_yd_97_1_source_chain_remote_leak_dispute
+      - claim_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion
+      - claim_yd_97_1_source_chain_upstream_meat_milk_baseline
     expected_outputs:
-      - "source_claim(<claim>, ref_yd_97_1, _)"
+      - "source_claim(<claim>, <source_ref>, _)"
       - "supports_claim(<rule>, <claim>)"

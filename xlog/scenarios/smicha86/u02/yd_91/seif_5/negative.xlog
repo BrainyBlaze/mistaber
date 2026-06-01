@@ -1,20 +1,24 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_5.
 
-item(case_insufficient_salted_meat_both_sides).
-legal_category(case_insufficient_salted_meat_both_sides, insufficient_salt).
-legal_category(case_insufficient_salted_meat_both_sides, salted_two_sides).
+item(case_insufficient_salt).
+legal_category(case_insufficient_salt, insufficient_salt).
+legal_category(case_insufficient_salt, edible_due_to_salt).
 
-item(case_both_dry_salted_contact).
-legal_category(case_both_dry_salted_contact, both_dry).
-legal_category(case_both_dry_salted_contact, salted_contact).
+item(case_dry_non_salt_moist).
+legal_category(case_dry_non_salt_moist, both_dry).
+legal_category(case_dry_non_salt_moist, salted_contact).
+legal_category(case_dry_non_salt_moist, non_salt_moisture).
+legal_category(case_dry_non_salt_moist, salt_force_exhausted).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_insufficient_salted_meat_both_sides, treated_as_cold, claim_yd_91_5_salted_inedible_status_boundaries).
-expected_normative(rema, case_both_dry_salted_contact, rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_normative(mechaber, case_insufficient_salt, treated_as_cold, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_normative(source_chain, case_insufficient_salt, edible_salted_food_not_hot, claim_yd_91_5_talmud_salted_as_hot_origin).
+expected_normative(rema, case_dry_non_salt_moist, rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_normative(source_chain, case_dry_non_salt_moist, non_salt_moisture_rinsing_boundary, claim_yd_91_5_dry_after_salt_force_exhausted_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

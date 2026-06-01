@@ -1,16 +1,21 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_4/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_4/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+------------------------------------------+------------+------------------------------------------------+
-| computed_0 | c0                                       | computed_2 | computed_3                                     |
-+------------+------------------------------------------+------------+------------------------------------------------+
-| rema       | case_domestic_impure_milk_initial        | prohibited | claim_yd_87_4_rema_impure_component_appearance |
-| rema       | case_impure_domestic_kosher_milk_initial | prohibited | claim_yd_87_4_rema_impure_component_appearance |
-| rema       | case_fowl_impure_component_initial       | permitted  | claim_yd_87_4_rema_fowl_no_concern             |
-+------------+------------------------------------------+------------+------------------------------------------------+
++--------------+------------------------------------------+------------+-----------------------------------------------------------+
+| computed_0   | c0                                       | computed_2 | computed_3                                                |
++--------------+------------------------------------------+------------+-----------------------------------------------------------+
+| rema         | case_domestic_impure_milk_initial        | prohibited | claim_yd_87_4_rema_impure_component_appearance            |
+| rema         | case_impure_domestic_kosher_milk_initial | prohibited | claim_yd_87_4_rema_impure_component_appearance            |
+| rema         | case_fowl_impure_component_initial       | permitted  | claim_yd_87_4_rema_fowl_no_concern                        |
+| rema         | case_impure_component_medical_need       | prohibited | claim_yd_87_4_rema_impure_component_appearance            |
+| shach        | case_fowl_impure_component_initial       | prohibited | claim_yd_87_4_shach_fowl_appearance_concern               |
+| kaf_hachayim | case_human_milk_deliberate_mixture       | prohibited | claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden |
+| kaf_hachayim | case_impure_component_medical_need       | permitted  | claim_yd_87_4_kaf_medical_need_impure_component           |
+| kaf_hachayim | case_processed_sugar_meat                | permitted  | claim_yd_87_4_kaf_sugar_milk_processing_not_concern       |
++--------------+------------------------------------------+------------+-----------------------------------------------------------+
 
 [stderr]
-{"total_ms":1163,"strata":[{"stratum":0,"rules":54,"recursive":false,"iterations":1,"duration_ms":1078,"ops":[{"op":"union","calls":54,"duration_ms":1052},{"op":"join","calls":13,"duration_ms":3},{"op":"scan","calls":67,"duration_ms":7},{"op":"project","calls":7,"duration_ms":1},{"op":"filter","calls":20,"duration_ms":10}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":85,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":83},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 47 interned (2694 bytes)
+{"total_ms":23088,"strata":[{"stratum":0,"rules":163,"recursive":false,"iterations":1,"duration_ms":23011,"ops":[{"op":"scan","calls":184,"duration_ms":127},{"op":"join","calls":21,"duration_ms":36},{"op":"project","calls":11,"duration_ms":21},{"op":"filter","calls":32,"duration_ms":93},{"op":"union","calls":163,"duration_ms":22725}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":76,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":74},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":8}
+Symbols: 128 interned (8912 bytes)

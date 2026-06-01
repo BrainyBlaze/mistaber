@@ -1,121 +1,146 @@
 slice_id: smicha86_u04_s94_seif_6
-generated_at: '2026-05-26T10:25:23Z'
+generated_at: '2026-06-01T13:20:22+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
   atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
-    - xlog/scenarios/smicha86/u04/yd_94/seif_5/*.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6_sources.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog
   rule_subgraph:
-    - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
-    - xlog/evidence/smicha86/u04/yd_94/seif_5/explain/*.json
+  - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
+  - xlog/evidence/smicha86/u04/yd_94/seif_5/explain/*.json
   explanations:
-    - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
-    - xlog/evidence/smicha86/u04/yd_94/seif_5/explain/*.json
+  - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
+  - xlog/evidence/smicha86/u04/yd_94/seif_5/explain/*.json
 predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the Sefaria source reference and normalized source claims for YD 94:6."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
-      - xlog/scenarios/smicha86/u04/yd_94/seif_6/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent Mechaber and Rema authority contexts for absorbed-meat and water-between-cookings measurement rules."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify onions or vegetables with absorbed meat, dairy-pot cooking, known absorbed amount, water boiled within twenty-four hours, and meat cooked afterward."
-    proposed_name: case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.94
-    runner_up_delta: 0.10
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
-      - xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit measurement outcomes limiting sixty to absorbed meat or absorbed milk, plus the no-extension boundary and water exclusion."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.23
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
-      - xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog
-    review_required: false
-  - intent_id: intent_condition_conflict
-    intent: "Record source conditions and verify that the Rema gloss narrows measurement rather than creating an authority conflict."
-    proposed_name: law_condition
-    proposed_arity: mixed
-    selected_canonical: condition, conflict
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
-      - xlog/scenarios/smicha86/u04/yd_94/seif_6/conflict.xlog
-    review_required: false
+- intent_id: intent_source_provenance
+  intent: Identify the Sefaria source reference and normalized source claims for YD
+    94:6.
+  proposed_name: source_provenance
+  proposed_arity: mixed
+  selected_canonical: source_ref, source_claim, supports_claim
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 1.0
+  runner_up_delta: 1.0
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/provenance.xlog
+  review_required: false
+- intent_id: intent_authority_world
+  intent: Represent Mechaber and Rema authority contexts for absorbed-meat and water-between-cookings
+    measurement rules.
+  proposed_name: authority_context
+  proposed_arity: mixed
+  selected_canonical: authority, world, holds_in
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.93
+  runner_up_delta: 0.18
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  review_required: false
+- intent_id: intent_case_classification
+  intent: Classify onions or vegetables with absorbed meat, dairy-pot cooking, known
+    absorbed amount, water boiled within twenty-four hours, and meat cooked afterward.
+  proposed_name: case_category
+  proposed_arity: 2
+  selected_canonical: legal_category
+  selected_arity: 2
+  decision: auto_reuse
+  score: 0.94
+  runner_up_delta: 0.1
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog
+  review_required: false
+- intent_id: intent_normative_outcome
+  intent: Emit measurement outcomes limiting sixty to absorbed meat or absorbed milk,
+    plus the no-extension boundary and water exclusion.
+  proposed_name: legal_result
+  proposed_arity: 4
+  selected_canonical: normative_outcome
+  selected_arity: 4
+  decision: auto_reuse
+  score: 0.95
+  runner_up_delta: 0.23
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog
+  review_required: false
+- intent_id: intent_condition_conflict
+  intent: Record source conditions and verify that the Rema gloss narrows measurement
+    rather than creating an authority conflict.
+  proposed_name: law_condition
+  proposed_arity: mixed
+  selected_canonical: condition, conflict
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.91
+  runner_up_delta: 0.12
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/conflict.xlog
+  review_required: false
+- intent_id: intent_second_pass_source_chain
+  intent: Represent second-pass commentary and upstream source-chain boundaries without
+    adding public predicates.
+  proposed_name: source_chain_boundary
+  proposed_arity: mixed
+  selected_canonical: authority, world, holds_in, condition, legal_category, normative_outcome
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.94
+  runner_up_delta: 0.16
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/boundary.xlog
+  - xlog/scenarios/smicha86/u04/yd_94/seif_6/provenance.xlog
+  review_required: false
 new_public_predicate_proposals: []
 private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: forbidden_outcome
-    arity: 3
-    scope: scenario_local
-  - name: actual_conflict
-    arity: 3
-    scope: scenario_local
-  - name: unexpected_conflict
-    arity: 3
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: actual_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
+- name: expected_normative
+  arity: 4
+  scope: scenario_local
+- name: actual_normative
+  arity: 4
+  scope: scenario_local
+- name: missing_expected
+  arity: 4
+  scope: scenario_local
+- name: unexpected_normative
+  arity: 4
+  scope: scenario_local
+- name: forbidden_outcome
+  arity: 3
+  scope: scenario_local
+- name: actual_conflict
+  arity: 3
+  scope: scenario_local
+- name: unexpected_conflict
+  arity: 3
+  scope: scenario_local
+- name: expected_claim
+  arity: 1
+  scope: scenario_local
+- name: actual_claim
+  arity: 1
+  scope: scenario_local
+- name: expected_support
+  arity: 2
+  scope: scenario_local
 notes:
-  - "No public predicate was introduced; measurement targets and no-extension reasoning remain outcome symbols and legal_category/2 facts."
+- No public predicate was introduced; source-chain refinements reuse authority/world/holds_in,
+  condition, legal_category, and normative_outcome.
+- Second-pass source-chain claims are isolated as outcome symbols and scenario categories
+  so direct law outcomes remain unchanged.

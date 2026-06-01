@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -17,6 +18,25 @@ expected_claim(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
 expected_claim(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
 expected_claim(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
 expected_claim(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+expected_claim(claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary).
+expected_claim(claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary).
+expected_claim(claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom).
+expected_claim(claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary).
+expected_claim(claim_yd_95_3_source_chain_sequential_kli_sheni_boundary).
+expected_claim(claim_yd_95_3_source_chain_irui_status_boundary).
+expected_claim(claim_yd_95_3_source_chain_found_dish_safek_boundary).
+expected_claim(claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline).
+
+actual_claim(Claim) :-
+  source_claim(Claim, _, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
 
 expected_support(rule_yd_95_3_clean_meat_dishes_dairy_boiler_permitted, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
 expected_support(rule_yd_95_3_attached_fat_requires_sixty, claim_yd_95_3_attached_fat_requires_sixty_in_water).
@@ -29,17 +49,14 @@ expected_support(rule_yd_95_3_kli_sheni_together_washing_permitted, claim_yd_95_
 expected_support(rule_yd_95_3_meat_kli_rishon_irui_forbids_dairy_ben_yomo, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
 expected_support(rule_yd_95_3_neutral_irui_on_meat_and_dairy_vessels_permitted, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
 expected_support(rule_yd_95_3_found_dairy_dish_no_forbidden_washing_concern, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
-
-actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_95_3, _).
-
-missing_claim(Claim) :-
-  expected_claim(Claim),
-  not actual_claim(Claim).
-
-unexpected_claim(Claim) :-
-  actual_claim(Claim),
-  not expected_claim(Claim).
+expected_support(rule_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary, claim_yd_95_3_source_chain_clean_dishes_nat_bar_nat_bedieved_boundary).
+expected_support(rule_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary, claim_yd_95_3_source_chain_attached_fat_mamash_sixty_boundary).
+expected_support(rule_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom, claim_yd_95_3_source_chain_rema_mixed_plita_kli_rishon_custom).
+expected_support(rule_yd_95_3_source_chain_one_not_ben_yomo_water_boundary, claim_yd_95_3_source_chain_one_not_ben_yomo_water_boundary).
+expected_support(rule_yd_95_3_source_chain_sequential_kli_sheni_boundary, claim_yd_95_3_source_chain_sequential_kli_sheni_boundary).
+expected_support(rule_yd_95_3_source_chain_irui_status_boundary, claim_yd_95_3_source_chain_irui_status_boundary).
+expected_support(rule_yd_95_3_source_chain_found_dish_safek_boundary, claim_yd_95_3_source_chain_found_dish_safek_boundary).
+expected_support(rule_yd_95_3_source_chain_upstream_nat_bar_nat_baseline, claim_yd_95_3_source_chain_upstream_nat_bar_nat_baseline).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -57,5 +74,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_95_3, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

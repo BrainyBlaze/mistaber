@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s97_seif_1
-generated_at: '2026-05-26T18:10:00Z'
+generated_at: '2026-06-01T22:40:09+00:00'
 claims:
   - id: claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone
     source_ref: ref_yd_97_1
@@ -55,4 +55,76 @@ claims:
     certainty: direct
     rules:
       - rule_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under
+  - id: claim_yd_97_1_source_chain_hergel_aveirah_bread_risk
+    source_ref: linked_mishneh_torah_forbidden_foods_9_22
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 9:22; Zevachim 95b:10; Pesachim 30a:9; Bava Metzia 91a:8; Siftei Kohen 97:1:1; Kaf HaChayim 97:1:1"
+    source_span: "The source chain states that milk/fat bread is forbidden because of hergel aveirah, lest ordinary bread be eaten with the opposite meat/dairy food."
+    normalized_claim: "The milk/fat bread ban is grounded in ordinary bread's confusion risk with both meat and dairy contexts."
+    claim_role: source_chain_hergel_aveirah_risk
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_hergel_aveirah_bread_risk
+  - id: claim_yd_97_1_source_chain_one_meal_and_shape_boundaries
+    source_ref: upstream_beit_yosef_yoreh_deah_97
+    sefaria_ref: "Beit Yosef, Yoreh De'ah 97; Tur, Yoreh De'ah 97; Mishneh Torah, Forbidden Foods 9:22; Kaf HaChayim 97:7:1; Kaf HaChayim 97:12:1; Pitchei Teshuva 97:3"
+    source_span: "The chain preserves the Rashi one-meal reading and the Rif/Rambam changed-shape reading, while later sources narrow sale and after-the-fact uses."
+    normalized_claim: "One-meal and recognizable changed-shape exceptions are narrow anti-confusion markers, not broad permissions."
+    claim_role: source_chain_quantity_and_shape_boundaries
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_one_meal_and_shape_boundaries
+  - id: claim_yd_97_1_source_chain_tail_fat_oven_heating_requirement
+    source_ref: linked_bava_metzia_91a_8
+    sefaria_ref: "Bava Metzia 91a:8; Pesachim 30a:9; Mishneh Torah, Forbidden Foods 9:22; Shulchan Arukh, Yoreh De'ah 97:2; Tur, Yoreh De'ah 97"
+    source_span: "The oven smeared with tail fat is prohibited until the oven is heated out; otherwise its bread follows the milk-kneaded bread rule."
+    normalized_claim: "Tail-fat-smeared oven bread remains under the same prohibition unless the oven-heating requirement clears the fat."
+    claim_role: source_chain_tail_fat_oven_heating_requirement
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_tail_fat_oven_heating_requirement
+  - id: claim_yd_97_1_source_chain_rema_custom_small_shape_only
+    source_ref: upstream_beit_yosef_yoreh_deah_97
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:1; Beit Yosef, Yoreh De'ah 97; Peri Megadim, Siftei Da'at 97:1:1-3"
+    source_span: "Rema's Shavuot and Sabbath customs are tied to small amount and distinct form."
+    normalized_claim: "Rema's custom permission applies only where custom bread is small and shape-distinct."
+    claim_role: source_chain_rema_custom_limit
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_rema_custom_small_shape_only
+  - id: claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_97_2_1
+    sefaria_ref: "Siftei Kohen 97:2:1; Turei Zahav 97:2-3; Ba'er Hetev 97:3; Peri Megadim, Siftei Da'at 97:2:1-2; Pitchei Teshuva 97:5"
+    source_span: "The pastry itself is permitted, but bread is forbidden where pastry fat leaks; lchatchila one does not bake bread with pastry, even with pan-stringency language."
+    normalized_claim: "Pastry permission is distinct from adjacent bread fat-leak risk and from lchatchila baking stringency."
+    claim_role: source_chain_pastry_leak_boundary
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary
+  - id: claim_yd_97_1_source_chain_remote_leak_dispute
+    source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_97_2
+    sefaria_ref: "Siftei Kohen 97:2:1; Turei Zahav 97:2; Kereti 97:5; Peleti 97:2; Mateh Yehonatan 97:1; Pitchei Teshuva 97:5"
+    source_span: "Shakh/Taz extend visible leak concern beyond directly-under bread, while Kereti/Peleti/Mateh Yehonatan press an under-bread or nat bar nat limitation."
+    normalized_claim: "There is a source-chain dispute over whether remote visible fat spread forbids adjacent bread beyond the under-bread case."
+    claim_role: source_chain_remote_leak_dispute
+    certainty: source_chain_dispute
+    rules:
+      - rule_yd_97_1_source_chain_remote_leak_dispute
+  - id: claim_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_97_1_1
+    sefaria_ref: "Kaf HaChayim 97:1:1; Kaf HaChayim 97:12:2; Pitchei Teshuva 97:3"
+    source_span: "Visible surface fat, recognized butter forms, or sweet pastry forms can remove the ordinary bread confusion concern."
+    normalized_claim: "A visible or culturally recognized marker can make the bread distinguishable enough to avoid the ordinary confusion decree."
+    claim_role: source_chain_visible_marker_boundary
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_visible_marker_and_sweet_pastry_no_confusion
+  - id: claim_yd_97_1_source_chain_upstream_meat_milk_baseline
+    source_ref: upstream_exodus_23_19
+    sefaria_ref: "Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1; Mishneh Torah, Forbidden Foods 9:1; Semag Negative Commandments 141"
+    source_span: "The upstream Torah, Mishnah, Rambam, and Semag chain establishes the meat-milk prohibition that the bread gezeirah protects."
+    normalized_claim: "YD 97:1's milk/fat bread rules protect the broader meat-milk prohibition baseline."
+    claim_role: source_chain_upstream_meat_milk_baseline
+    certainty: source_chain
+    rules:
+      - rule_yd_97_1_source_chain_upstream_meat_milk_baseline
 open_questions: []

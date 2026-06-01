@@ -6,6 +6,7 @@ legal_category(case_squash_cut_with_meat_knife_scraped, squash).
 legal_category(case_squash_cut_with_meat_knife_scraped, cut_with_meat_knife).
 legal_category(case_squash_cut_with_meat_knife_scraped, scraped_cut_surface).
 legal_category(case_squash_cut_with_meat_knife_scraped, dairy_eating_context).
+legal_category(case_squash_cut_with_meat_knife_scraped, moist_food).
 
 item(case_turnip_cut_with_meat_knife_rinsed).
 food(case_turnip_cut_with_meat_knife_rinsed).
@@ -13,6 +14,7 @@ legal_category(case_turnip_cut_with_meat_knife_rinsed, turnip).
 legal_category(case_turnip_cut_with_meat_knife_rinsed, cut_with_meat_knife).
 legal_category(case_turnip_cut_with_meat_knife_rinsed, rinsed).
 legal_category(case_turnip_cut_with_meat_knife_rinsed, dairy_eating_context).
+legal_category(case_turnip_cut_with_meat_knife_rinsed, unusual_taste_nullifies_knife_taste).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -21,6 +23,8 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_squash_cut_with_meat_knife_scraped, permitted_with_dairy_after_scraping_cut_surface, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping).
 expected_normative(mechaber, case_turnip_cut_with_meat_knife_rinsed, permitted_with_dairy_after_rinsing_only, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing).
+expected_normative(source_chain, case_squash_cut_with_meat_knife_scraped, source_chain_scraping_less_than_peeling_confirmed, claim_yd_96_5_source_chain_squash_scraping_moisture_boundary).
+expected_normative(source_chain, case_turnip_cut_with_meat_knife_rinsed, turnip_unusual_taste_nullifies_knife_taste_confirmed, claim_yd_96_5_source_chain_turnip_unusual_taste_nullification).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

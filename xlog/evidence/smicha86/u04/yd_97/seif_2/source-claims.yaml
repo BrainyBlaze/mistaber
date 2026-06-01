@@ -1,13 +1,14 @@
 slice_id: smicha86_u04_s97_seif_2
-generated_at: '2026-05-26T18:41:00Z'
+generated_at: '2026-06-01T23:05:23Z'
 claims:
   - id: claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
     source_ref: ref_yd_97_2
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 97:2"
-    source_span: "Bread should not be baked in an oven smeared with tail fat until the oven is heated white-hot from inside."
+    source_span: "The oven smeared with tail fat may not be used for bread until it is heated from inside until white-hot."
     normalized_claim: "Bread may not be baked in a tail-fat-smeared oven before internal white-hot heating."
     claim_role: tail_fat_smeared_oven_bread_prohibition_before_kashering
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
   - id: claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
@@ -17,6 +18,7 @@ claims:
     normalized_claim: "Internal white-hot heating permits bread baking after a tail-fat smear."
     claim_role: internal_white_hot_kashering_permit
     certainty: direct
+    second_pass_outcome: preserved
     rules:
       - rule_yd_97_2_internal_white_hot_permits_bread_after_kashering
   - id: claim_yd_97_2_bukhya_external_heating_not_sufficient
@@ -26,6 +28,70 @@ claims:
     normalized_claim: "External heating is insufficient for a bukhya or similar earthenware baking surface smeared with tail fat."
     claim_role: external_heating_insufficient_for_bukhya
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_97_2_bukhya_external_heating_not_sufficient
+  - id: claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_97_4
+    sefaria_ref: "Turei Zahav 97:4; Ba'er Hetev 97:4; Kaf HaChayim 97:34:1; Beit Yosef, Yoreh De'ah 97"
+    source_span: "Wiping is insufficient because the fat remains visibly in place until internal heating burns it out."
+    normalized_claim: "Visible oven fat requires internal heating; wiping or external-only treatment does not clear the oven for bread."
+    claim_role: source_chain_visible_fat_internal_heating_requirement
+    certainty: source_chain
+    rules:
+      - rule_yd_97_2_source_chain_visible_fat_requires_internal_heating
+  - id: claim_yd_97_2_source_chain_sugya_rambam_tur_baseline
+    source_ref: linked_zevachim_95b_11
+    sefaria_ref: "Zevachim 95b:11; Bava Metzia 91a:8; Pesachim 30a:9; Mishneh Torah, Forbidden Foods 9:22; Tur, Yoreh De'ah 97; Beit Yosef, Yoreh De'ah 97"
+    source_span: "The sugyot and codifiers preserve the rule that bread remains prohibited after a tail-fat oven smear until the oven is heated."
+    normalized_claim: "The Gemara-Rambam-Tur chain confirms the smeared-oven prohibition and the heating remedy."
+    claim_role: source_chain_sugya_rambam_tur_oven_baseline
+    certainty: source_chain
+    rules:
+      - rule_yd_97_2_source_chain_sugya_rambam_tur_baseline
+  - id: claim_yd_97_2_source_chain_bukhya_requires_inside_coals
+    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_97_5
+    sefaria_ref: "Tur, Yoreh De'ah 97; Turei Zahav 97:5; Kaf HaChayim 97:35:1-36:1; Peri Megadim, Mishbezot Zahav 97:5:1"
+    source_span: "A bukhya heated from outside still requires inside coals or internal heating until white-hot."
+    normalized_claim: "External heating alone does not kasher bukhya; inside heating/coals are required."
+    claim_role: source_chain_bukhya_inside_coals_requirement
+    certainty: source_chain
+    rules:
+      - rule_yd_97_2_source_chain_bukhya_requires_inside_coals
+  - id: claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+    source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_6
+    sefaria_ref: "Pitchei Teshuva 97:6 citing Maharit and Chavot Daat"
+    source_span: "Where the fat is stuck in place on the oven, sixty does not help because the prohibited matter stands in its place."
+    normalized_claim: "Sixty is not sufficient for stuck visible oven fat according to the stricter source-chain position."
+    claim_role: source_chain_stuck_fat_sixty_strict_view
+    certainty: source_chain_dispute
+    rules:
+      - rule_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+  - id: claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+    source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_97_6
+    sefaria_ref: "Pitchei Teshuva 97:6 citing Beit Ephraim"
+    source_span: "Beit Ephraim disagrees and allows sixty in every case, while requiring netilah at the affected place."
+    normalized_claim: "Beit Ephraim treats sixty plus netilah as a possible leniency even for the smeared-oven case."
+    claim_role: source_chain_beit_ephraim_sixty_netila_view
+    certainty: source_chain_dispute
+    rules:
+      - rule_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+  - id: claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+    source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_97_4_1
+    sefaria_ref: "Peri Megadim, Mishbezot Zahav 97:4:1"
+    source_span: "If partial heating burned the visible fat but did not reach white-hot, Peri Megadim distinguishes bedieved bread with salt from lchatchila or milk use."
+    normalized_claim: "Partial heating that burns visible fat creates a bedieved/salt boundary but does not replace the white-hot lchatchila requirement."
+    claim_role: source_chain_partial_heating_bedieved_boundary
+    certainty: source_chain
+    rules:
+      - rule_yd_97_2_source_chain_partial_heating_bedieved_boundary
+  - id: claim_yd_97_2_source_chain_upstream_meat_milk_baseline
+    source_ref: upstream_exodus_23_19
+    sefaria_ref: "Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1; Mishneh Torah, Forbidden Foods 9:1; Tur, Yoreh De'ah 97; Beit Yosef, Yoreh De'ah 97"
+    source_span: "The upstream Torah, Mishnah, Rambam, Tur, and Beit Yosef chain establishes the meat-milk baseline that YD 97's bread decrees protect."
+    normalized_claim: "YD 97:2's smeared-oven rule protects the broader meat-milk prohibition baseline."
+    claim_role: source_chain_upstream_meat_milk_baseline
+    certainty: source_chain
+    rules:
+      - rule_yd_97_2_source_chain_upstream_meat_milk_baseline
 open_questions: []

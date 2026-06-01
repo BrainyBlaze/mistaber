@@ -1,0 +1,59 @@
+slice_id: smicha86_u04_s97_seif_2
+generated_at: '2026-06-01T23:05:23Z'
+policy:
+  mandatory_second_pass_reencoding: true
+  first_pass_claims_without_outcome_allowed: false
+  first_pass_rules_without_outcome_allowed: false
+  allowed_outcomes:
+    - preserved
+    - refined
+    - split
+    - rejected
+    - escalated
+
+first_pass_claims:
+  - id: claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
+    outcome: refined
+    reason: "Expanded source chain explains why wiping/external treatment is insufficient: visible fat remains until internal heating burns it out."
+    second_pass_claims:
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_sugya_rambam_tur_baseline
+      - claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+      - claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+      - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+  - id: claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
+    outcome: preserved
+    reason: "Primary text and source chain retain internal white-hot heating as the ordinary full remedy."
+    second_pass_claims:
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+  - id: claim_yd_97_2_bukhya_external_heating_not_sufficient
+    outcome: refined
+    reason: "Tur, Taz, Kaf HaChayim, and Peri Megadim specify that bukhya needs inside coals/internal heating; external heat alone is insufficient."
+    second_pass_claims:
+      - claim_yd_97_2_source_chain_bukhya_requires_inside_coals
+
+first_pass_rules:
+  - id: rule_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
+    outcome: refined
+    reason: "Rule preserved for Mechaber world and supplemented with source_chain visible-fat, sixty/netilah, and partial-heating boundary rules."
+  - id: rule_yd_97_2_internal_white_hot_permits_bread_after_kashering
+    outcome: preserved
+    reason: "The permission boundary remains internal white-hot heating."
+  - id: rule_yd_97_2_bukhya_external_heating_not_sufficient
+    outcome: refined
+    reason: "Rule preserved for Mechaber world and supplemented with source_chain bukhya-inside-coals rule."
+
+new_second_pass_claims:
+  - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+  - claim_yd_97_2_source_chain_sugya_rambam_tur_baseline
+  - claim_yd_97_2_source_chain_bukhya_requires_inside_coals
+  - claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+  - claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+  - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+  - claim_yd_97_2_source_chain_upstream_meat_milk_baseline
+
+gate:
+  first_pass_claims_without_second_pass_outcome: 0
+  first_pass_rules_without_second_pass_outcome: 0
+  status: pass

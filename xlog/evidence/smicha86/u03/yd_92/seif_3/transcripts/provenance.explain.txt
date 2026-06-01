@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 31,
+    "statements": 41,
     "cache_hits": 0,
-    "cache_misses": 31
+    "cache_misses": 41
   },
   "ast": {
-    "rules": 16,
-    "queries": 2,
+    "rules": 24,
+    "queries": 3,
     "prob_queries": 0
   },
   "stratification": {
@@ -18,11 +18,11 @@ exit_code: 0
     "strata": 2
   },
   "rir": {
-    "status": "ok",
-    "sccs": 16
+    "status": "error: Compilation error: Symbol literal ref_yd_92_3 not valid for U64",
+    "sccs": 0
   },
   "optimizer": {
-    "status": "ok",
+    "status": "not_available",
     "est_memory_peak": 0
   },
   "wcoj": {
@@ -78,109 +78,181 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:9cd021890a353283",
-      "head": "actual_claim(Claim)",
+      "rule_id": "rule:source:4:79791c43cdac2b3b",
+      "head": "expected_claim(claim_yd_92_3_chullin_rambam_yd101_presentable_piece)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "9cd021890a353283",
+      "generation_trace_hash": "79791c43cdac2b3b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:cb74fcf54a695e26",
+      "head": "expected_claim(claim_yd_92_3_sauce_pieces_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "cb74fcf54a695e26",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:1eed7c511862dab9",
+      "head": "expected_claim(claim_yd_92_3_whole_piece_sixty_measure_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "1eed7c511862dab9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:af0a3aefeef05f54",
+      "head": "expected_claim(claim_yd_92_3_presentable_piece_identity_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "af0a3aefeef05f54",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:716aede4be1042af",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "716aede4be1042af",
       "support_relation_ids": ["source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:501319082174c573",
+      "rule_id": "rule:source:9:501319082174c573",
       "head": "missing_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
+      "source_span": "rule_index:9",
       "generation_trace_hash": "501319082174c573",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:4f6e3cf4b82ca288",
+      "rule_id": "rule:source:10:4f6e3cf4b82ca288",
       "head": "unexpected_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:10",
       "generation_trace_hash": "4f6e3cf4b82ca288",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:b4ca78ed99caf752",
+      "rule_id": "rule:source:11:b4ca78ed99caf752",
       "head": "expected_support(rule_yd_92_3_whole_piece_becomes_forbidden, claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:11",
       "generation_trace_hash": "b4ca78ed99caf752",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:e85fce1c4077adcb",
+      "rule_id": "rule:source:12:e85fce1c4077adcb",
       "head": "expected_support(rule_yd_92_3_requires_sixty_against_whole_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:12",
       "generation_trace_hash": "e85fce1c4077adcb",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:78f32723ece7d829",
+      "rule_id": "rule:source:13:78f32723ece7d829",
       "head": "expected_support(rule_yd_92_3_recognized_remove_piece, claim_yd_92_3_recognized_piece_removed_others_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:13",
       "generation_trace_hash": "78f32723ece7d829",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:c6df7be897e57314",
+      "rule_id": "rule:source:14:c6df7be897e57314",
       "head": "expected_support(rule_yd_92_3_recognized_others_permitted, claim_yd_92_3_recognized_piece_removed_others_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:14",
       "generation_trace_hash": "c6df7be897e57314",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:ee0a5838315943a5",
+      "rule_id": "rule:source:15:ee0a5838315943a5",
       "head": "expected_support(rule_yd_92_3_unrecognized_sauce_permitted, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
+      "source_span": "rule_index:15",
       "generation_trace_hash": "ee0a5838315943a5",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:b18c34ffb1ddb7b0",
+      "rule_id": "rule:source:16:b18c34ffb1ddb7b0",
       "head": "expected_support(rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:16",
       "generation_trace_hash": "b18c34ffb1ddb7b0",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:13:c5aae15398d1fdd1",
+      "rule_id": "rule:source:17:d186e65a280b48b6",
+      "head": "expected_support(rule_yd_92_3_chullin_rambam_yd101_presentable_piece, claim_yd_92_3_chullin_rambam_yd101_presentable_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "d186e65a280b48b6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:836d2c4268e61ad0",
+      "head": "expected_support(rule_yd_92_3_sauce_pieces_boundary, claim_yd_92_3_sauce_pieces_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "836d2c4268e61ad0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:05b686196ffbe23e",
+      "head": "expected_support(rule_yd_92_3_whole_piece_sixty_measure_chain, claim_yd_92_3_whole_piece_sixty_measure_chain)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "05b686196ffbe23e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:bc1c0ce4d3ebc9f8",
+      "head": "expected_support(rule_yd_92_3_presentable_piece_identity_boundary, claim_yd_92_3_presentable_piece_identity_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "bc1c0ce4d3ebc9f8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:13",
+      "source_span": "rule_index:21",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:14:763a75bfaaf0df2e",
+      "rule_id": "rule:source:22:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:14",
+      "source_span": "rule_index:22",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:15:6c6a74236ade7bb1",
+      "rule_id": "rule:source:23:6c6a74236ade7bb1",
       "head": "unexpected_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:15",
+      "source_span": "rule_index:23",
       "generation_trace_hash": "6c6a74236ade7bb1",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
@@ -197,9 +269,17 @@ exit_code: 0
       "rejected_alternatives": []
     },
     {
-      "query_id": "query:source:1:supports_claim(Rule, Claim)",
-      "query": "supports_claim(Rule, Claim)",
+      "query_id": "query:source:1:source_ref(Ref, Display)",
+      "query": "source_ref(Ref, Display)",
       "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []

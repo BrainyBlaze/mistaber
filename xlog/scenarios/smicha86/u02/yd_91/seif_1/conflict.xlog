@@ -1,23 +1,26 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_1.
 
-item(case_same_towel_contact_then_washed).
-legal_category(case_same_towel_contact_then_washed, meat).
-legal_category(case_same_towel_contact_then_washed, cheese).
-legal_category(case_same_towel_contact_then_washed, same_towel_wrapping).
-legal_category(case_same_towel_contact_then_washed, possible_future_contact).
-legal_category(case_same_towel_contact_then_washed, cold_contact).
-legal_category(case_same_towel_contact_then_washed, contact_between_meat_and_cheese).
-legal_category(case_same_towel_contact_then_washed, contact_place_rinsed).
+item(case_same_towel_no_contact).
+legal_category(case_same_towel_no_contact, meat).
+legal_category(case_same_towel_no_contact, cheese).
+legal_category(case_same_towel_no_contact, same_towel_wrapping).
+legal_category(case_same_towel_no_contact, possible_future_contact).
+legal_category(case_same_towel_no_contact, no_actual_contact).
 
+item(case_greasy_pressure_contact).
+legal_category(case_greasy_pressure_contact, grease_or_pressure_contact).
+
+item(case_bread_touched_meat).
+legal_category(case_bread_touched_meat, bread_touched_meat).
+
+expected_normative(mechaber, case_same_towel_no_contact, same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
+expected_normative(mechaber, case_same_towel_no_contact, no_fear_of_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
+expected_normative(source_chain, case_greasy_pressure_contact, scrubbing_required, claim_yd_91_1_grease_pressure_requires_scrubbing).
+expected_normative(source_chain, case_bread_touched_meat, bread_touched_meat_not_with_cheese, claim_yd_91_1_bread_contact_boundary).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_same_towel_contact_then_washed, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing).
-expected_normative(mechaber, case_same_towel_contact_then_washed, permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing).
-expected_normative(mechaber, case_same_towel_contact_then_washed, same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
-expected_normative(mechaber, case_same_towel_contact_then_washed, no_fear_of_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,4 +36,27 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_exception(claim_yd_91_1_both_dry_no_washing, claim_yd_91_1_salted_or_sharp_dry_requires_washing).
+expected_exception(claim_yd_91_1_meat_cheese_contact_requires_washing, claim_yd_91_1_grease_pressure_requires_scrubbing).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).

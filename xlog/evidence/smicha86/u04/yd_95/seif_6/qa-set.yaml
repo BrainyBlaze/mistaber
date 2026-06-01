@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s95_seif_6
-generated_at: '2026-05-26T14:22:19Z'
+generated_at: '2026-06-01T16:21:00+00:00'
 validation_model: "real_xlog_scenarios_only"
 machine_validation_implemented_in: "scenario-local XLOG constraints"
 expected_outputs_are_review_evidence_only: true
@@ -14,39 +14,60 @@ scenarios:
       - "normative_outcome(mechaber, case_meat_jug_next_to_milk_jug_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
   - id: negative
     file: xlog/scenarios/smicha86/u04/yd_95/seif_6/negative.xlog
-    purpose: "Unnecessary initial placement emits Rema's lchatchila caution alongside Mechaber's base permission."
+    purpose: "Uncovered unnecessary initial placement emits Rema's lchatchila caution alongside Mechaber's base permission."
     source_claims:
       - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
       - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
+      - claim_yd_95_6_source_chain_uncovered_boundary
     expected_outputs:
       - "normative_outcome(rema, case_unnecessary_lchatchila_meat_milk_jugs_in_box, should_avoid_meat_milk_jugs_together_lchatchila_when_unnecessary, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs)"
       - "normative_outcome(mechaber, case_unnecessary_lchatchila_meat_milk_jugs_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
   - id: boundary
     file: xlog/scenarios/smicha86/u04/yd_95/seif_6/boundary.xlog
-    purpose: "Needed storage is outside the unnecessary-case caution while retaining Mechaber's base permission."
+    purpose: "Needed storage, covered-vessel lchatchila permission, guarded-transfer rationale, thick/liquid boundary, and upstream baselines are all enforced."
     source_claims:
       - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
       - claim_yd_95_6_rema_caution_limited_to_unnecessary_cases
+      - claim_yd_95_6_source_chain_guarded_transfer_rationale
+      - claim_yd_95_6_source_chain_uncovered_boundary
+      - claim_yd_95_6_source_chain_thick_vs_liquid_boundary
+      - claim_yd_95_6_source_chain_avodah_zarah_tur_baseline
+      - claim_yd_95_6_source_chain_basar_bechalav_upstream_baseline
     expected_outputs:
       - "normative_outcome(rema, case_needed_lchatchila_meat_milk_jugs_in_box, no_unnecessary_case_caution_when_storage_is_needed, claim_yd_95_6_rema_caution_limited_to_unnecessary_cases)"
       - "normative_outcome(mechaber, case_needed_lchatchila_meat_milk_jugs_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+      - "normative_outcome(mechaber, case_covered_meat_milk_jugs_lchatchila, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+      - "normative_outcome(source_chain, case_source_chain_guarded_transfer_rationale, guarded_transfer_rationale_confirmed, claim_yd_95_6_source_chain_guarded_transfer_rationale)"
+      - "normative_outcome(source_chain, case_covered_meat_milk_jugs_lchatchila, covered_meat_milk_jugs_permitted_lchatchila_all_views, claim_yd_95_6_source_chain_uncovered_boundary)"
+      - "normative_outcome(source_chain, case_source_chain_thick_vs_liquid_boundary, thick_vs_liquid_transfer_boundary_confirmed, claim_yd_95_6_source_chain_thick_vs_liquid_boundary)"
+      - "normative_outcome(source_chain, case_source_chain_avodah_zarah_tur_baseline, avodah_zarah_tur_beit_yosef_source_chain_confirmed, claim_yd_95_6_source_chain_avodah_zarah_tur_baseline)"
+      - "normative_outcome(source_chain, case_source_chain_basar_bechalav_baseline, basar_bechalav_upstream_baseline_confirmed, claim_yd_95_6_source_chain_basar_bechalav_upstream_baseline)"
   - id: conflict
     file: xlog/scenarios/smicha86/u04/yd_95/seif_6/conflict.xlog
-    purpose: "Mechaber's permission and Rema's unnecessary-case initial caution are represented as a lchatchila stringency."
+    purpose: "Mechaber permission, Rema uncovered-vessel caution, and commentary refinements are represented without erasing the authority distinction."
     source_claims:
       - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
       - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
+      - claim_yd_95_6_source_chain_uncovered_boundary
+      - claim_yd_95_6_source_chain_thick_vs_liquid_boundary
     expected_outputs:
       - "normative_outcome(mechaber, case_lchatchila_meat_milk_jugs_box_authority_stringency, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
       - "normative_outcome(rema, case_lchatchila_meat_milk_jugs_box_authority_stringency, should_avoid_meat_milk_jugs_together_lchatchila_when_unnecessary, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs)"
       - "conflict(claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs, lchatchila_caution_stringency)"
+      - "conflict(claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs, claim_yd_95_6_source_chain_uncovered_boundary, rema_stringency_refined_to_uncovered_vessels)"
+      - "conflict(claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs, claim_yd_95_6_source_chain_thick_vs_liquid_boundary, rema_stringency_refined_to_visible_thick_transfer)"
   - id: provenance
     file: xlog/scenarios/smicha86/u04/yd_95/seif_6/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
+    purpose: "Primary, linked, and upstream source claims plus rule-support facts are queryable."
     source_claims:
       - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
       - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
       - claim_yd_95_6_rema_caution_limited_to_unnecessary_cases
+      - claim_yd_95_6_source_chain_guarded_transfer_rationale
+      - claim_yd_95_6_source_chain_uncovered_boundary
+      - claim_yd_95_6_source_chain_thick_vs_liquid_boundary
+      - claim_yd_95_6_source_chain_avodah_zarah_tur_baseline
+      - claim_yd_95_6_source_chain_basar_bechalav_upstream_baseline
     expected_outputs:
-      - "source_claim(<claim>, ref_yd_95_6, _)"
+      - "source_claim(<claim>, <ref>, _)"
       - "supports_claim(<rule>, <claim>)"

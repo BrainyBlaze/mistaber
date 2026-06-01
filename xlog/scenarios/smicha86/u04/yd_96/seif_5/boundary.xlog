@@ -7,6 +7,11 @@ legal_category(case_radish_once_after_turnip_rinsed, cut_after_turnip).
 legal_category(case_radish_once_after_turnip_rinsed, single_radish_cut_after_turnip).
 legal_category(case_radish_once_after_turnip_rinsed, rinsed).
 legal_category(case_radish_once_after_turnip_rinsed, dairy_eating_context).
+legal_category(case_radish_once_after_turnip_rinsed, rinse_after_turnip_is_humra).
+
+item(case_source_chain_upstream_squash_turnip_radish_baseline).
+food(case_source_chain_upstream_squash_turnip_radish_baseline).
+legal_category(case_source_chain_upstream_squash_turnip_radish_baseline, upstream_squash_turnip_radish_baseline).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -15,6 +20,8 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_with_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
 expected_normative(rema, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_once_with_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+expected_normative(source_chain, case_radish_once_after_turnip_rinsed, radish_after_turnip_rinsing_humra_confirmed, claim_yd_96_5_source_chain_radish_after_turnip_lchatchila_and_rinsing_boundary).
+expected_normative(source_chain, case_source_chain_upstream_squash_turnip_radish_baseline, upstream_squash_turnip_radish_baseline_confirmed, claim_yd_96_5_source_chain_upstream_squash_turnip_radish_baseline).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -16,9 +17,15 @@ expected_claim(claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
 expected_claim(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
 expected_claim(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
 expected_claim(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+expected_claim(claim_yd_92_7_source_chain_pressing_need_scope).
+expected_claim(claim_yd_92_7_source_chain_pressing_need_pour_boundary).
+expected_claim(claim_yd_92_7_source_chain_floor_spill_fire_heat_boundary).
+expected_claim(claim_yd_92_7_source_chain_stream_continuity_kelipah).
+expected_claim(claim_yd_92_7_source_chain_hot_receiving_lower_prevails_scope).
+expected_claim(claim_yd_92_7_source_chain_lid_boiling_steam_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_7, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -41,6 +48,12 @@ expected_support(rule_yd_92_7_hot_receiving_pot_lower_prevails, claim_yd_92_7_ho
 expected_support(rule_yd_92_7_hot_receiving_pot_all_forbidden, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
 expected_support(rule_yd_92_7_lid_drop_like_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
 expected_support(rule_yd_92_7_boiling_steam_returns_to_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+expected_support(rule_yd_92_7_source_chain_pressing_need_scope, claim_yd_92_7_source_chain_pressing_need_scope).
+expected_support(rule_yd_92_7_source_chain_pressing_need_pour_boundary, claim_yd_92_7_source_chain_pressing_need_pour_boundary).
+expected_support(rule_yd_92_7_source_chain_floor_spill_fire_heat_boundary, claim_yd_92_7_source_chain_floor_spill_fire_heat_boundary).
+expected_support(rule_yd_92_7_source_chain_stream_continuity_kelipah, claim_yd_92_7_source_chain_stream_continuity_kelipah).
+expected_support(rule_yd_92_7_source_chain_hot_receiving_lower_prevails_scope, claim_yd_92_7_source_chain_hot_receiving_lower_prevails_scope).
+expected_support(rule_yd_92_7_source_chain_lid_boiling_steam_boundary, claim_yd_92_7_source_chain_lid_boiling_steam_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -58,5 +71,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_7, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

@@ -5,6 +5,10 @@ legal_category(case_salt_from_meat_bowl_put_into_milk, salt).
 legal_category(case_salt_from_meat_bowl_put_into_milk, meat_bowl).
 legal_category(case_salt_from_meat_bowl_put_into_milk, salt_previously_in_meat_bowl).
 legal_category(case_salt_from_meat_bowl_put_into_milk, put_into_milk).
+legal_category(case_salt_from_meat_bowl_put_into_milk, dry_salt).
+legal_category(case_salt_from_meat_bowl_put_into_milk, clean_vessel).
+legal_category(case_salt_from_meat_bowl_put_into_milk, source_chain_review).
+legal_category(case_salt_from_meat_bowl_put_into_milk, source_chain_no_vessel_extraction).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -12,6 +16,7 @@ private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_salt_from_meat_bowl_put_into_milk, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted).
+expected_normative(source_chain, case_salt_from_meat_bowl_put_into_milk, dry_salt_no_vessel_extraction_confirmed, claim_yd_95_7_source_chain_no_vessel_extraction_rationale).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -5,6 +5,16 @@ food(case_non_sharp_apples_brought_by_gentiles).
 legal_category(case_non_sharp_apples_brought_by_gentiles, apples).
 legal_category(case_non_sharp_apples_brought_by_gentiles, non_sharp_food).
 legal_category(case_non_sharp_apples_brought_by_gentiles, brought_by_gentiles).
+legal_category(case_non_sharp_apples_brought_by_gentiles, not_very_sour).
+
+item(case_cabbage_cut_before_souring).
+food(case_cabbage_cut_before_souring).
+legal_category(case_cabbage_cut_before_souring, cut_cabbage_kompast).
+legal_category(case_cabbage_cut_before_souring, cut_before_souring).
+
+item(case_source_chain_upstream_gentile_sharp_knife_baseline).
+food(case_source_chain_upstream_gentile_sharp_knife_baseline).
+legal_category(case_source_chain_upstream_gentile_sharp_knife_baseline, upstream_gentile_sharp_knife_baseline).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -12,6 +22,9 @@ private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_non_sharp_apples_brought_by_gentiles, permitted_non_sharp_food_like_lemons, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons).
+expected_normative(source_chain, case_non_sharp_apples_brought_by_gentiles, not_very_sour_non_sharp_food_boundary_confirmed, claim_yd_96_4_source_chain_non_sharp_not_very_sour_boundary).
+expected_normative(source_chain, case_cabbage_cut_before_souring, cabbage_cut_before_souring_no_sharpness_concern_confirmed, claim_yd_96_4_source_chain_cabbage_after_souring_boundary).
+expected_normative(source_chain, case_source_chain_upstream_gentile_sharp_knife_baseline, upstream_gentile_sharp_knife_baseline_confirmed, claim_yd_96_4_source_chain_upstream_gentile_sharp_knife_baseline).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

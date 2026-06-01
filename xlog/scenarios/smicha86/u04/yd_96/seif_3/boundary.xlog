@@ -7,12 +7,50 @@ legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, pounded_in_meat_
 legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, non_ben_yomo_mortar).
 legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, dairy_eating_context).
 
+item(case_salt_pounded_in_meat_mortar).
+food(case_salt_pounded_in_meat_mortar).
+legal_category(case_salt_pounded_in_meat_mortar, salt).
+legal_category(case_salt_pounded_in_meat_mortar, sharp_food).
+legal_category(case_salt_pounded_in_meat_mortar, pounded_in_meat_mortar).
+legal_category(case_salt_pounded_in_meat_mortar, dairy_eating_context).
+
+item(case_spices_placed_not_pounded_in_meat_mortar).
+food(case_spices_placed_not_pounded_in_meat_mortar).
+legal_category(case_spices_placed_not_pounded_in_meat_mortar, spices).
+legal_category(case_spices_placed_not_pounded_in_meat_mortar, placed_in_meat_mortar).
+legal_category(case_spices_placed_not_pounded_in_meat_mortar, not_pounded).
+legal_category(case_spices_placed_not_pounded_in_meat_mortar, dairy_eating_context).
+
+item(case_cleaned_cold_meat_mortar).
+food(case_cleaned_cold_meat_mortar).
+legal_category(case_cleaned_cold_meat_mortar, spices).
+legal_category(case_cleaned_cold_meat_mortar, cold_meat_mortar_only).
+legal_category(case_cleaned_cold_meat_mortar, cleaned_mortar).
+legal_category(case_cleaned_cold_meat_mortar, dairy_eating_context).
+
+item(case_strong_salt_non_ben_yomo_loss).
+food(case_strong_salt_non_ben_yomo_loss).
+legal_category(case_strong_salt_non_ben_yomo_loss, salt).
+legal_category(case_strong_salt_non_ben_yomo_loss, strong_salting_amount).
+legal_category(case_strong_salt_non_ben_yomo_loss, pounded_in_meat_mortar).
+legal_category(case_strong_salt_non_ben_yomo_loss, non_ben_yomo_mortar).
+legal_category(case_strong_salt_non_ben_yomo_loss, loss_case).
+
+item(case_source_chain_upstream_baseline).
+legal_category(case_source_chain_upstream_baseline, upstream_meat_milk_and_sharp_food_baseline).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_spices_pounded_in_non_ben_yomo_meat_mortar, forbidden_with_dairy_even_non_ben_yomo_meat_mortar, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar).
+expected_normative(source_chain, case_spices_pounded_in_non_ben_yomo_meat_mortar, non_ben_yomo_sharp_mortar_stringency_confirmed, claim_yd_96_3_source_chain_non_ben_yomo_sharpness_stringency).
+expected_normative(source_chain, case_salt_pounded_in_meat_mortar, salt_and_sharp_items_included_when_pounded, claim_yd_96_3_source_chain_pounding_not_placement_boundary).
+expected_normative(source_chain, case_spices_placed_not_pounded_in_meat_mortar, mere_placement_not_pounding_boundary_confirmed, claim_yd_96_3_source_chain_pounding_not_placement_boundary).
+expected_normative(source_chain, case_cleaned_cold_meat_mortar, cleaned_cold_mortar_permission_boundary_confirmed, claim_yd_96_3_source_chain_modern_mortar_cleaned_cold_use_boundary).
+expected_normative(source_chain, case_strong_salt_non_ben_yomo_loss, strong_salt_non_ben_yomo_lenient_only_in_loss_or_need, claim_yd_96_3_source_chain_strong_salt_and_loss_boundary).
+expected_normative(source_chain, case_source_chain_upstream_baseline, upstream_meat_milk_and_sharp_food_baseline_confirmed, claim_yd_96_3_source_chain_upstream_meat_milk_sharp_food_baseline).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

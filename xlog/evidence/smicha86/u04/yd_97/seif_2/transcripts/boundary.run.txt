@@ -1,15 +1,21 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_2/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
-| computed_0 | c0                                                  | computed_2                                         | computed_3                                                            |
-+------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
-| mechaber   | case_tail_fat_smeared_oven_after_internal_white_hot | permitted_bread_after_internal_white_hot_kashering | claim_yd_97_2_internal_white_hot_permits_bread_after_kashering        |
-| mechaber   | case_tail_fat_smeared_oven_after_external_heat_only | forbidden_to_bake_bread_until_internal_white_hot   | claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot |
-+------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
++--------------+-----------------------------------------------------+-------------------------------------------------------+-----------------------------------------------------------------------+
+| computed_0   | c0                                                  | computed_2                                            | computed_3                                                            |
++--------------+-----------------------------------------------------+-------------------------------------------------------+-----------------------------------------------------------------------+
+| mechaber     | case_tail_fat_smeared_oven_after_internal_white_hot | permitted_bread_after_internal_white_hot_kashering    | claim_yd_97_2_internal_white_hot_permits_bread_after_kashering        |
+| mechaber     | case_tail_fat_smeared_oven_after_external_heat_only | forbidden_to_bake_bread_until_internal_white_hot      | claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot |
+| mechaber     | case_smeared_oven_bread_with_sixty_but_no_heating   | forbidden_to_bake_bread_until_internal_white_hot      | claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot |
+| mechaber     | case_partial_heated_smeared_oven_bread              | forbidden_to_bake_bread_until_internal_white_hot      | claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot |
+| source_chain | case_tail_fat_smeared_oven_after_external_heat_only | source_chain_visible_fat_requires_internal_heating    | claim_yd_97_2_source_chain_visible_fat_requires_internal_heating      |
+| source_chain | case_smeared_oven_bread_with_sixty_but_no_heating   | source_chain_sixty_not_sufficient_for_stuck_oven_fat  | claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient             |
+| source_chain | case_smeared_oven_bread_with_sixty_but_no_heating   | source_chain_beit_ephraim_requires_netila_after_sixty | claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency         |
+| source_chain | case_partial_heated_smeared_oven_bread              | source_chain_partial_heating_bedieved_salt_boundary   | claim_yd_97_2_source_chain_partial_heating_bedieved_boundary          |
++--------------+-----------------------------------------------------+-------------------------------------------------------+-----------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":835,"strata":[{"stratum":0,"rules":35,"recursive":false,"iterations":1,"duration_ms":671,"ops":[{"op":"scan","calls":35,"duration_ms":3},{"op":"union","calls":35,"duration_ms":667}]},{"stratum":1,"rules":7,"recursive":false,"iterations":1,"duration_ms":135,"ops":[{"op":"filter","calls":23,"duration_ms":5},{"op":"scan","calls":29,"duration_ms":2},{"op":"join","calls":17,"duration_ms":3},{"op":"project","calls":13,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":46},{"op":"union","calls":7,"duration_ms":75}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":27,"ops":[{"op":"scan","calls":4,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":26},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 25 interned (1869 bytes)
+{"total_ms":9461,"strata":[{"stratum":0,"rules":125,"recursive":false,"iterations":1,"duration_ms":7620,"ops":[{"op":"scan","calls":125,"duration_ms":47},{"op":"union","calls":125,"duration_ms":7567}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":1698,"ops":[{"op":"union","calls":12,"duration_ms":974},{"op":"diff","calls":24,"duration_ms":469},{"op":"scan","calls":106,"duration_ms":45},{"op":"project","calls":56,"duration_ms":26},{"op":"join","calls":70,"duration_ms":80},{"op":"filter","calls":100,"duration_ms":97}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":142,"ops":[{"op":"diff","calls":1,"duration_ms":137},{"op":"join","calls":1,"duration_ms":0},{"op":"project","calls":2,"duration_ms":1},{"op":"scan","calls":4,"duration_ms":3},{"op":"union","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":8}
+Symbols: 119 interned (9085 bytes)

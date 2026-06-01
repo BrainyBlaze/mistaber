@@ -26,19 +26,18 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_8, "Shulchan Arukh, Yoreh De'ah 94:8").
-
-source_claim(claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only, ref_yd_94_8, "If cheese falls on a meat pastry in the oven, even if the cheese is moist, only a thin outer layer is forbidden.").
-source_claim(claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only, ref_yd_94_8, "Hot cheese in a same-day meat bowl forbids only a thin outer layer.").
-
-supports_claim(rule_yd_94_8_moist_cheese_on_meat_pastry_klipah_only, claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only).
-supports_claim(rule_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_klipah_only, claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only).
 holds_in(mechaber, mechaber, claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only).
+holds_in(source_chain, source_chain, claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary).
 
 condition(claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only, cheese_fell_on_meat_pastry).
 condition(claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only, oven_context).
@@ -46,6 +45,21 @@ condition(claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only, cheese
 condition(claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only, hot_cheese).
 condition(claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only, meat_bowl).
 condition(claim_yd_94_8_hot_cheese_in_ben_yomo_meat_bowl_requires_klipah_only, meat_bowl_ben_yomo).
+condition(claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary, source_chain_no_knife_pressure).
+condition(claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary, source_chain_no_visible_knife_fat).
+condition(claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary, source_chain_bowl_contact_klipah).
+condition(claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary, source_chain_cheese_penetrates_little).
+condition(claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary, source_chain_counterfood_may_need_netilah).
+condition(claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary, source_chain_fatty_case_spreads).
+condition(claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary, source_chain_dry_hot_bowl_contact).
+condition(claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary, source_chain_wet_contact_netilah).
+condition(claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary, source_chain_fully_wet_sixty_against_bowl).
+condition(claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary, source_chain_nat_bar_nat_bowl_contact).
+condition(claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary, source_chain_hot_contact_klipah).
+condition(claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary, source_chain_upper_lower_heat_boundary).
+condition(claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary, source_chain_rema_yd105_stringency).
+condition(claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary, source_chain_great_loss_leniency).
+condition(claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary, source_chain_not_unconditional_universal_klipah).
 
 normative_outcome(mechaber, Case, only_klipah_forbidden_for_cheese_on_meat_pastry, claim_yd_94_8_moist_cheese_on_meat_pastry_requires_klipah_only) :-
   legal_category(Case, cheese_fell_on_meat_pastry),
@@ -55,3 +69,33 @@ normative_outcome(mechaber, Case, only_klipah_forbidden_for_hot_cheese_in_ben_yo
   legal_category(Case, hot_cheese),
   legal_category(Case, meat_bowl),
   legal_category(Case, meat_bowl_ben_yomo).
+
+normative_outcome(source_chain, Case, no_duchka_no_knife_fat_boundary_confirmed, claim_yd_94_8_source_chain_no_duchka_no_knife_fat_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_no_knife_pressure),
+  legal_category(Case, source_chain_no_visible_knife_fat),
+  legal_category(Case, source_chain_bowl_contact_klipah).
+
+normative_outcome(source_chain, Case, cheese_penetration_netilah_boundary_confirmed, claim_yd_94_8_source_chain_cheese_penetration_netilah_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_cheese_penetrates_little),
+  legal_category(Case, source_chain_counterfood_may_need_netilah),
+  legal_category(Case, source_chain_fatty_case_spreads).
+
+normative_outcome(source_chain, Case, dry_bowl_wet_bowl_boundary_confirmed, claim_yd_94_8_source_chain_dry_bowl_wet_bowl_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_dry_hot_bowl_contact),
+  legal_category(Case, source_chain_wet_contact_netilah),
+  legal_category(Case, source_chain_fully_wet_sixty_against_bowl).
+
+normative_outcome(source_chain, Case, nat_bar_nat_hot_contact_boundary_confirmed, claim_yd_94_8_source_chain_nat_bar_nat_hot_contact_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_nat_bar_nat_bowl_contact),
+  legal_category(Case, source_chain_hot_contact_klipah),
+  legal_category(Case, source_chain_upper_lower_heat_boundary).
+
+normative_outcome(source_chain, Case, ashkenazi_yd105_stringency_boundary_confirmed, claim_yd_94_8_source_chain_ashkenazi_yd105_stringency_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_rema_yd105_stringency),
+  legal_category(Case, source_chain_great_loss_leniency),
+  legal_category(Case, source_chain_not_unconditional_universal_klipah).

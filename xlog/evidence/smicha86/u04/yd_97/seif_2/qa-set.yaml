@@ -1,19 +1,23 @@
 slice_id: smicha86_u04_s97_seif_2
-generated_at: '2026-05-26T18:42:00Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T23:05:23Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
 
 scenarios:
   - id: positive
     file: xlog/scenarios/smicha86/u04/yd_97/seif_2/positive.xlog
-    purpose: "Bread in a tail-fat-smeared oven is forbidden before internal white-hot heating; external-heated bukhya remains forbidden."
+    purpose: "Bread in a tail-fat-smeared oven is forbidden before internal white-hot heating; external-heated bukhya remains forbidden and source-chain confirmations are queryable."
     source_claims:
       - claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
       - claim_yd_97_2_bukhya_external_heating_not_sufficient
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_bukhya_requires_inside_coals
     expected_outputs:
       - "normative_outcome(mechaber, case_tail_fat_smeared_oven_before_kashering, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot)"
+      - "normative_outcome(source_chain, case_tail_fat_smeared_oven_before_kashering, source_chain_visible_fat_requires_internal_heating, claim_yd_97_2_source_chain_visible_fat_requires_internal_heating)"
       - "normative_outcome(mechaber, case_bukhya_external_heated_only, forbidden_bukhya_bread_after_external_heating_only, claim_yd_97_2_bukhya_external_heating_not_sufficient)"
+      - "normative_outcome(source_chain, case_bukhya_external_heated_only, source_chain_bukhya_requires_inside_coals, claim_yd_97_2_source_chain_bukhya_requires_inside_coals)"
   - id: negative
     file: xlog/scenarios/smicha86/u04/yd_97/seif_2/negative.xlog
     purpose: "Plain bread in a clean oven is outside this seif's tail-fat-oven restriction."
@@ -21,30 +25,53 @@ scenarios:
     expected_outputs: []
   - id: boundary
     file: xlog/scenarios/smicha86/u04/yd_97/seif_2/boundary.xlog
-    purpose: "Internal white-hot heating is the permission boundary; external heating alone does not cross it."
+    purpose: "Internal white-hot heating, external heating, sixty/netilah dispute, and partial-heating bedieved treatment are explicit boundaries."
     source_claims:
       - claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
       - claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+      - claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+      - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
     expected_outputs:
       - "normative_outcome(mechaber, case_tail_fat_smeared_oven_after_internal_white_hot, permitted_bread_after_internal_white_hot_kashering, claim_yd_97_2_internal_white_hot_permits_bread_after_kashering)"
       - "normative_outcome(mechaber, case_tail_fat_smeared_oven_after_external_heat_only, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot)"
+      - "normative_outcome(source_chain, case_tail_fat_smeared_oven_after_external_heat_only, source_chain_visible_fat_requires_internal_heating, claim_yd_97_2_source_chain_visible_fat_requires_internal_heating)"
+      - "normative_outcome(mechaber, case_smeared_oven_bread_with_sixty_but_no_heating, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot)"
+      - "normative_outcome(source_chain, case_smeared_oven_bread_with_sixty_but_no_heating, source_chain_sixty_not_sufficient_for_stuck_oven_fat, claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient)"
+      - "normative_outcome(source_chain, case_smeared_oven_bread_with_sixty_but_no_heating, source_chain_beit_ephraim_requires_netila_after_sixty, claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency)"
+      - "normative_outcome(mechaber, case_partial_heated_smeared_oven_bread, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot)"
+      - "normative_outcome(source_chain, case_partial_heated_smeared_oven_bread, source_chain_partial_heating_bedieved_salt_boundary, claim_yd_97_2_source_chain_partial_heating_bedieved_boundary)"
   - id: conflict
     file: xlog/scenarios/smicha86/u04/yd_97/seif_2/conflict.xlog
-    purpose: "The source-level tension between the general smeared-oven prohibition, the internal-heating remedy, and external-heating insufficiency is visible."
+    purpose: "The source-level tensions between general prohibition, internal remedy, bukhya external-heating insufficiency, partial-heating boundary, and sixty/netilah dispute are visible."
     source_claims:
       - claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
       - claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
       - claim_yd_97_2_bukhya_external_heating_not_sufficient
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+      - claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+      - claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
     expected_outputs:
       - "conflict(claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot, claim_yd_97_2_internal_white_hot_permits_bread_after_kashering, internal_white_hot_exception_to_general_smeared_oven_prohibition)"
       - "conflict(claim_yd_97_2_internal_white_hot_permits_bread_after_kashering, claim_yd_97_2_bukhya_external_heating_not_sufficient, internal_kashering_vs_external_heating_insufficiency)"
+      - "conflict(claim_yd_97_2_source_chain_visible_fat_requires_internal_heating, claim_yd_97_2_source_chain_partial_heating_bedieved_boundary, white_hot_lchatchila_requirement_vs_partial_heating_bedieved_boundary)"
+      - "conflict(claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient, claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency, stuck_fat_not_batel_vs_sixty_netila_leniency)"
   - id: provenance
     file: xlog/scenarios/smicha86/u04/yd_97/seif_2/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
+    purpose: "Primary and source-chain claims plus rule-support facts are queryable."
     source_claims:
       - claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
       - claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
       - claim_yd_97_2_bukhya_external_heating_not_sufficient
+      - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
+      - claim_yd_97_2_source_chain_sugya_rambam_tur_baseline
+      - claim_yd_97_2_source_chain_bukhya_requires_inside_coals
+      - claim_yd_97_2_source_chain_stuck_fat_sixty_not_sufficient
+      - claim_yd_97_2_source_chain_beit_ephraim_sixty_netila_leniency
+      - claim_yd_97_2_source_chain_partial_heating_bedieved_boundary
+      - claim_yd_97_2_source_chain_upstream_meat_milk_baseline
     expected_outputs:
-      - "source_claim(<claim>, ref_yd_97_2, _)"
+      - "source_claim(<claim>, <source_ref>, <text>)"
       - "supports_claim(<rule>, <claim>)"
