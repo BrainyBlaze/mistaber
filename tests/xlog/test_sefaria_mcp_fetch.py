@@ -66,3 +66,26 @@ def test_build_linked_source_selection_records_selected_and_skipped_links():
     assert skipped["fetched_text_artifact"] is None
     assert skipped["skip_reason"]
     assert selection["gate"]["status"] == "source_chain_expansion_required"
+
+
+def test_build_extra_source_plan_records_upstream_artifacts():
+    plan = sefaria_mcp_fetch.build_extra_source_plan(
+        evidence_dir=Path("xlog/evidence/smicha86/u04/yd_95/seif_5"),
+        source_kind="upstream",
+        refs={
+            "Exodus 23:19": "Torah baseline for meat-milk prohibition",
+            "Tur, Yoreh Deah 95": "Tur upstream source chain for YD 95",
+        },
+    )
+
+    rows = {row["ref"]: row for row in plan}
+
+    exodus = rows["Exodus 23:19"]
+    assert exodus["request_id"] == "upstream-exodus_23_19"
+    assert exodus["source_ref_id"] == "upstream_exodus_23_19"
+    assert exodus["selection_reason"].startswith("Torah baseline")
+    assert exodus["output_file"].endswith("sources/upstream/exodus_23_19.json")
+
+    tur = rows["Tur, Yoreh Deah 95"]
+    assert tur["request_id"] == "upstream-tur_yoreh_deah_95"
+    assert tur["output_file"].endswith("sources/upstream/tur_yoreh_deah_95.json")
