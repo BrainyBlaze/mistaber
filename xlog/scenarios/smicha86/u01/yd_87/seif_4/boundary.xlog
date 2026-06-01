@@ -3,6 +3,9 @@ use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_4.
 item(case_domestic_impure_milk_initial).
 item(case_impure_domestic_kosher_milk_initial).
 item(case_fowl_impure_component_initial).
+item(case_human_milk_deliberate_mixture).
+item(case_impure_component_medical_need).
+item(case_processed_sugar_meat).
 legal_category(case_domestic_impure_milk_initial, kosher_domesticated_meat).
 legal_category(case_domestic_impure_milk_initial, non_kosher_animal_milk).
 legal_category(case_domestic_impure_milk_initial, initial_cooking_context).
@@ -12,6 +15,17 @@ legal_category(case_impure_domestic_kosher_milk_initial, initial_cooking_context
 legal_category(case_fowl_impure_component_initial, fowl_meat).
 legal_category(case_fowl_impure_component_initial, impure_component).
 legal_category(case_fowl_impure_component_initial, initial_cooking_context).
+legal_category(case_human_milk_deliberate_mixture, meat_food).
+legal_category(case_human_milk_deliberate_mixture, human_milk_deliberately_mixed).
+legal_category(case_human_milk_deliberate_mixture, mixing_context).
+legal_category(case_impure_component_medical_need, kosher_domesticated_meat).
+legal_category(case_impure_component_medical_need, non_kosher_animal_milk).
+legal_category(case_impure_component_medical_need, impure_component).
+legal_category(case_impure_component_medical_need, initial_cooking_context).
+legal_category(case_impure_component_medical_need, medical_need_context).
+legal_category(case_processed_sugar_meat, processed_sugar).
+legal_category(case_processed_sugar_meat, milk_processing_residue).
+legal_category(case_processed_sugar_meat, meat_eating_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -21,6 +35,11 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(rema, case_domestic_impure_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance).
 expected_normative(rema, case_impure_domestic_kosher_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance).
 expected_normative(rema, case_fowl_impure_component_initial, permitted, claim_yd_87_4_rema_fowl_no_concern).
+expected_normative(shach, case_fowl_impure_component_initial, prohibited, claim_yd_87_4_shach_fowl_appearance_concern).
+expected_normative(kaf_hachayim, case_human_milk_deliberate_mixture, prohibited, claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden).
+expected_normative(rema, case_impure_component_medical_need, prohibited, claim_yd_87_4_rema_impure_component_appearance).
+expected_normative(kaf_hachayim, case_impure_component_medical_need, permitted, claim_yd_87_4_kaf_medical_need_impure_component).
+expected_normative(kaf_hachayim, case_processed_sugar_meat, permitted, claim_yd_87_4_kaf_sugar_milk_processing_not_concern).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

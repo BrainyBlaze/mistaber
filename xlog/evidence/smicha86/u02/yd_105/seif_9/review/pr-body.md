@@ -18,6 +18,12 @@ All source material was fetched through Sefaria MCP.
 | `Shulchan Arukh, Yoreh De'ah 105:9` | `xlog/evidence/smicha86/u02/yd_105/seif_9/sources/seif-translations.json` | English translations listed for reviewer aid | same |
 | `Shulchan Arukh, Yoreh De'ah 105:9` | `xlog/evidence/smicha86/u02/yd_105/seif_9/sources/seif-links.json` | Commentary and link inventory | same |
 
+## Second-Pass Source Chain
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_9/linked-source-selection.yaml`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_9/second-pass-outcomes.yaml`
+- Selected linked sources: 142; skipped linked sources: 21
+- Mandatory re-encoding status: source-chain-expanded, with source claims and provenance scenario refreshed.
+
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
 | --- | --- | --- | --- | --- |

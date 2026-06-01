@@ -26,32 +26,22 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_6, "Shulchan Arukh, Yoreh De'ah 92:6").
-
-source_claim(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, ref_yd_92_6, "The prevailing custom forbids when a small milk drop falls on the outside pot wall not opposite the sauce, specifically on the side not facing the fire.").
-source_claim(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, ref_yd_92_6, "If a small drop falls on the side facing the fire, it is permitted because the fire burns and dries it, and the pot is also permitted.").
-source_claim(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, ref_yd_92_6, "If a large amount of milk fell, it is not permitted even on the fire side unless it fell opposite the sauce and there is sixty against it.").
-source_claim(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, ref_yd_92_6, "Rema says that even when the cooked food has sixty against the drop, the pot is forbidden, and the cooked food should immediately be poured out from the other side, away from the drop.").
-source_claim(claim_yd_92_6_rema_second_cooking_same_law, ref_yd_92_6, "Rema says that if another cooked dish is later cooked in that pot, its law is the same as the first time.").
-
-supports_claim(rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
-supports_claim(rule_yd_92_6_fire_side_burns_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
-supports_claim(rule_yd_92_6_fire_side_pot_permitted_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
-supports_claim(rule_yd_92_6_large_amount_requires_opposite_sauce_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
-supports_claim(rule_yd_92_6_rema_pot_forbidden_despite_food_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
-supports_claim(rule_yd_92_6_rema_immediate_pour_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
-supports_claim(rule_yd_92_6_rema_second_cooking_same_law, claim_yd_92_6_rema_second_cooking_same_law).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
 holds_in(mechaber, mechaber, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
 holds_in(mechaber, mechaber, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
 holds_in(rema, rema, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 holds_in(rema, rema, claim_yd_92_6_rema_second_cooking_same_law).
+holds_in(source_chain, source_chain, claim_yd_92_6_taz_shakh_gra_custom_scope_chain).
+holds_in(source_chain, source_chain, claim_yd_92_6_taz_pm_fire_side_current_fire_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale).
+holds_in(source_chain, source_chain, claim_yd_92_6_shakh_gra_rae_second_cooking_boundary).
 
 condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, milk_drop_on_outer_meat_pot).
 condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, small_drop).
@@ -66,6 +56,14 @@ condition(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, pot_cont
 condition(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, pot_contents_sixty_against_milk_amount).
 condition(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, poured_immediately_from_side_away_from_drop).
 condition(claim_yd_92_6_rema_second_cooking_same_law, second_cooking_in_same_pot).
+condition(claim_yd_92_6_taz_shakh_gra_custom_scope_chain, custom_non_fire_above_sauce_commentary_scope).
+condition(claim_yd_92_6_taz_shakh_gra_custom_scope_chain, cooling_leniency_preserved_by_commentaries).
+condition(claim_yd_92_6_taz_pm_fire_side_current_fire_boundary, fire_side_exception_currently_on_fire).
+condition(claim_yd_92_6_taz_pm_fire_side_current_fire_boundary, removed_from_fire_not_fire_side_exception).
+condition(claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale, pot_wall_residual_absorption_concern).
+condition(claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale, immediate_pour_prevents_further_wall_emission).
+condition(claim_yd_92_6_shakh_gra_rae_second_cooking_boundary, second_cooking_against_remaining_drop_boundary).
+condition(claim_yd_92_6_shakh_gra_rae_second_cooking_boundary, same_law_requires_against_drop_measure).
 
 exception_to(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
 
@@ -111,3 +109,19 @@ normative_outcome(rema, Case, pour_food_immediately_from_side_away_from_drop, cl
 normative_outcome(rema, Case, second_cooking_same_as_first, claim_yd_92_6_rema_second_cooking_same_law) :-
   legal_category(Case, second_cooking_in_same_pot),
   legal_category(Case, prior_large_amount_opposite_sauce_with_sixty).
+
+normative_outcome(source_chain, Case, custom_scope_and_cooling_boundary_confirmed, claim_yd_92_6_taz_shakh_gra_custom_scope_chain) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, custom_non_fire_above_sauce_commentary_scope).
+
+normative_outcome(source_chain, Case, fire_side_exception_requires_current_fire, claim_yd_92_6_taz_pm_fire_side_current_fire_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, fire_side_exception_currently_on_fire).
+
+normative_outcome(source_chain, Case, pot_forbidden_immediate_pour_rationale_confirmed, claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, pot_wall_residual_absorption_concern).
+
+normative_outcome(source_chain, Case, second_cooking_same_law_absorption_boundary_confirmed, claim_yd_92_6_shakh_gra_rae_second_cooking_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, second_cooking_against_remaining_drop_boundary).

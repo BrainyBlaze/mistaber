@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.
 
 item(case_wax_like_candle_form_boundary).
 item(case_hot_molten_heat_boundary).
+item(case_source_chain_tallow_boundaries).
 
 legal_category(case_wax_like_candle_form_boundary, tallow_candle_like_wax_candle).
 legal_category(case_wax_like_candle_form_boundary, tallow_drop_falls_on_vessel).
@@ -11,6 +12,21 @@ legal_category(case_hot_molten_heat_boundary, hot_molten_tallow).
 legal_category(case_hot_molten_heat_boundary, tallow_drop_falls_on_vessel).
 legal_category(case_hot_molten_heat_boundary, vessel_contact).
 
+legal_category(case_source_chain_tallow_boundaries, source_chain_review).
+legal_category(case_source_chain_tallow_boundaries, wax_like_congealed_tallow_lower_heat).
+legal_category(case_source_chain_tallow_boundaries, wick_mouth_fire_heated_molten_tallow).
+legal_category(case_source_chain_tallow_boundaries, side_drip_from_lamp_container_not_fire_heated).
+legal_category(case_source_chain_tallow_boundaries, interrupted_drop_not_continuous_irui).
+legal_category(case_source_chain_tallow_boundaries, scraping_or_kelipah_for_stopped_drop).
+legal_category(case_source_chain_tallow_boundaries, hot_single_drop_on_cold_target_cools).
+legal_category(case_source_chain_tallow_boundaries, large_hot_pour_stricter_than_single_drop).
+legal_category(case_source_chain_tallow_boundaries, knife_handle_scraping_only).
+legal_category(case_source_chain_tallow_boundaries, knife_blade_ten_stabbings).
+legal_category(case_source_chain_tallow_boundaries, candle_remnant_on_metal_requires_libun).
+legal_category(case_source_chain_tallow_boundaries, wood_tool_no_remedy_after_stayed_candle).
+legal_category(case_source_chain_tallow_boundaries, stale_tallow_candle_nat_lifgam_bedieved).
+legal_category(case_source_chain_tallow_boundaries, tallow_pipe_lighting_lechatchila_disputed).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -18,6 +34,11 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_wax_like_candle_form_boundary, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
 expected_normative(mechaber, case_hot_molten_heat_boundary, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+expected_normative(source_chain, case_source_chain_tallow_boundaries, candle_heat_source_boundary_confirmed, claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary).
+expected_normative(source_chain, case_source_chain_tallow_boundaries, interrupted_drip_irui_boundary_confirmed, claim_yd_92_9_source_chain_interrupted_drip_irui_boundary).
+expected_normative(source_chain, case_source_chain_tallow_boundaries, single_drop_lower_prevails_boundary_confirmed, claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary).
+expected_normative(source_chain, case_source_chain_tallow_boundaries, utensil_material_remediation_boundary_confirmed, claim_yd_92_9_source_chain_utensil_material_remediation_boundary).
+expected_normative(source_chain, case_source_chain_tallow_boundaries, stale_tallow_practical_boundary_confirmed, claim_yd_92_9_source_chain_stale_tallow_practical_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

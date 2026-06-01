@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_7.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_7_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -16,9 +17,15 @@ expected_claim(claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah).
 expected_claim(claim_yd_94_7_rema_kli_sheni_meat_requires_klipah).
 expected_claim(claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion).
 expected_claim(claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat).
+expected_claim(claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary).
+expected_claim(claim_yd_94_7_source_chain_cutting_area_measurement_boundary).
+expected_claim(claim_yd_94_7_source_chain_knife_residue_klipah_boundary).
+expected_claim(claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary).
+expected_claim(claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary).
+expected_claim(claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_7, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -36,6 +43,12 @@ expected_support(rule_yd_94_7_rema_kli_rishon_knife_hagalah, claim_yd_94_7_rema_
 expected_support(rule_yd_94_7_rema_kli_sheni_meat_klipah, claim_yd_94_7_rema_kli_sheni_meat_requires_klipah).
 expected_support(rule_yd_94_7_rema_kli_sheni_knife_ground_insertion, claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion).
 expected_support(rule_yd_94_7_custom_non_ben_yomo_scrape_for_fat, claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat).
+expected_support(rule_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary, claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary).
+expected_support(rule_yd_94_7_source_chain_cutting_area_measurement_boundary, claim_yd_94_7_source_chain_cutting_area_measurement_boundary).
+expected_support(rule_yd_94_7_source_chain_knife_residue_klipah_boundary, claim_yd_94_7_source_chain_knife_residue_klipah_boundary).
+expected_support(rule_yd_94_7_source_chain_kli_rishon_hagalah_boundary, claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary).
+expected_support(rule_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary, claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary).
+expected_support(rule_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary, claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -53,5 +66,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_7, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

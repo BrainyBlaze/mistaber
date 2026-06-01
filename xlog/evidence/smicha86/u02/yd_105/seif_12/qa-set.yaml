@@ -1,51 +1,16 @@
 slice_id: smicha86_u02_s105_seif_12
-generated_at: '2026-05-25T21:35:45Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
+iteration: second_pass_commentary_expanded
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_12/positive.xlog
-    purpose: "Cheese salted in gentile molds is permitted."
-    source_claims:
-      - claim_yd_105_12_cheese_in_gentile_molds_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_cheese_salted_in_gentile_mold, permitted, claim_yd_105_12_cheese_in_gentile_molds_permitted)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_12/negative.xlog
-    purpose: "Initial salting in a forbidden vessel is prohibited and does not receive the bedieved permission."
-    source_claims:
-      - claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
-      - claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
-    expected_outputs:
-      - "normative_outcome(rema, case_lchatchila_salt_in_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted)"
-      - "normative_outcome(rema, case_lchatchila_salt_in_forbidden_vessel, prohibited_lchatchila, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden)"
-      - "no permitted_bedieved outcome for the lchatchila case"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_12/boundary.xlog
-    purpose: "Post-facto salting in a nonperforated forbidden vessel is permitted because salting does not extract absorbed issur."
-    source_claims:
-      - claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
-    expected_outputs:
-      - "normative_outcome(rema, case_bedieved_nonperforated_forbidden_vessel, permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted)"
-      - "normative_outcome(rema, case_bedieved_nonperforated_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted)"
-      - "normative_outcome(rema, case_bedieved_nonperforated_forbidden_vessel, nonperforated_vessel_permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_12/conflict.xlog
-    purpose: "The bedieved permission is represented as an exception to the initial-use prohibition."
-    source_claims:
-      - claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
-      - claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
-    expected_outputs:
-      - "exception_to(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_105/seif_12/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_105_12_cheese_in_gentile_molds_permitted
-      - claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
-      - claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_105_12, _)"
-      - "supports_claim(<rule>, <claim>)"
+- name: positive
+  purpose: Clean/rinsed cheese molds and bedieved clean forbidden vessels are permitted
+    with no vessel extraction.
+- name: negative
+  purpose: Lchatchila salting remains prohibited and unrinsed cheese does not receive
+    the permission outcome.
+- name: boundary
+  purpose: Ben-yomo clean/rinsed mold and nonperforated bedieved vessel boundaries.
+- name: conflict
+  purpose: Bedieved and clean/rinsed permissions remain exceptions to the lchatchila
+    boundary.
+- name: provenance
+  purpose: Base and linked source claims plus support edges are queryable.

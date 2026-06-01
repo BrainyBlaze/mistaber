@@ -1,46 +1,103 @@
 slice_id: smicha86_u03_s92_seif_3
-generated_at: '2026-05-26T03:03:49Z'
+generated_at: '2026-06-01T07:18:00+00:00'
 claims:
-  - id: claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
-    source_ref: ref_yd_92_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
-    source_span: "Segment 3, piece forbidden due to milk"
-    normalized_claim: "When the piece becomes forbidden due to milk, the whole piece becomes forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world as the whole affected piece becoming forbidden."
-    rules:
-      - rule_yd_92_3_whole_piece_becomes_forbidden
-  - id: claim_yd_92_3_later_cooked_requires_sixty_whole_piece
-    source_ref: ref_yd_92_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
-    source_span: "Segment 3, cooked later with other pieces"
-    normalized_claim: "If the forbidden piece is cooked with other pieces, sixty is required against the whole forbidden piece."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a sixty-against-whole-piece requirement, reusing the existing chaticha-na'aseit-neveilah pattern."
-    rules:
-      - rule_yd_92_3_requires_sixty_against_whole_piece
-  - id: claim_yd_92_3_recognized_piece_removed_others_permitted
-    source_ref: ref_yd_92_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
-    source_span: "Segment 3, recognized forbidden piece"
-    normalized_claim: "If the forbidden piece is recognized, it is thrown out and the other pieces are permitted."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as removing the recognized forbidden piece and permitting the other pieces."
-    rules:
-      - rule_yd_92_3_recognized_remove_piece
-      - rule_yd_92_3_recognized_others_permitted
-  - id: claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
-    source_ref: ref_yd_92_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
-    source_span: "Segment 3, unrecognized presentable forbidden piece"
-    normalized_claim: "If the forbidden piece is not recognized and is presentable, the sauce is permitted and all pieces are forbidden."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded for the unrecognized ra'uyah lehitchabed boundary."
-    rules:
-      - rule_yd_92_3_unrecognized_sauce_permitted
-      - rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable
+- id: claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+  source_ref: ref_yd_92_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Segment 3, piece forbidden due to milk
+  normalized_claim: When the piece becomes forbidden due to milk, the whole piece
+    becomes forbidden.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass.
+  rules:
+  - rule_yd_92_3_whole_piece_becomes_forbidden
+  outcome: preserved
+- id: claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+  source_ref: ref_yd_92_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Segment 3, cooked later with other pieces
+  normalized_claim: If the forbidden piece is cooked with other pieces, sixty is
+    required against the whole forbidden piece.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved and grounded in the chanan whole-piece measure.
+  rules:
+  - rule_yd_92_3_requires_sixty_against_whole_piece
+  outcome: refined
+- id: claim_yd_92_3_recognized_piece_removed_others_permitted
+  source_ref: ref_yd_92_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Segment 3, recognized forbidden piece
+  normalized_claim: If the forbidden piece is recognized, it is removed and the
+    other pieces are permitted when there is sixty against the whole forbidden piece.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved and split from the unrecognized-presentable boundary.
+  rules:
+  - rule_yd_92_3_recognized_remove_piece
+  - rule_yd_92_3_recognized_others_permitted
+  outcome: refined
+- id: claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+  source_ref: ref_yd_92_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Segment 3, unrecognized presentable forbidden piece
+  normalized_claim: If the forbidden piece is not recognized and is presentable,
+    the sauce is permitted and all pieces are forbidden.
+  claim_role: boundary
+  certainty: direct
+  notes: Preserved and linked to the YD 101 presentable-piece source chain.
+  rules:
+  - rule_yd_92_3_unrecognized_sauce_permitted
+  - rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable
+  outcome: refined
+- id: claim_yd_92_3_chullin_rambam_yd101_presentable_piece
+  source_ref: linked_chullin_100a_2
+  sefaria_ref: Chullin 100a:2
+  source_span: Chullin 100a, Rambam Forbidden Foods 16:5-6, Semag, YD 101:1
+  normalized_claim: Chullin, Rambam, Semag, and YD 101 ground the presentable-piece
+    rule for an important piece that is not nullified among pieces.
+  claim_role: source_chain
+  certainty: source_chain
+  notes: Adds upstream grounding for chaticha hareuya lehitchabed.
+  rules:
+  - rule_yd_92_3_chullin_rambam_yd101_presentable_piece
+  outcome: added
+- id: claim_yd_92_3_sauce_pieces_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_8
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:8
+  source_span: Taz/Shakh/Kaf HaChayim sauce and pieces boundary
+  normalized_claim: Taz, Shakh, and Kaf HaChayim distinguish sauce/liquid taste from
+    the unrecognized presentable piece identity; the sauce may be permitted while
+    pieces remain forbidden.
+  claim_role: boundary
+  certainty: commentary
+  notes: Makes explicit why sauce and pieces receive different outcomes.
+  rules:
+  - rule_yd_92_3_sauce_pieces_boundary
+  outcome: added
+- id: claim_yd_92_3_whole_piece_sixty_measure_chain
+  source_ref: linked_mishneh_torah_forbidden_foods_16_5
+  sefaria_ref: Mishneh Torah, Forbidden Foods 16:5
+  source_span: Rambam and commentaries, whole forbidden piece measure
+  normalized_claim: Rambam and the commentaries ground the requirement to measure
+    sixty against the whole forbidden piece after the piece itself became forbidden.
+  claim_role: source_chain
+  certainty: source_chain
+  notes: Connects YD 92:3 to the broader chanan measure.
+  rules:
+  - rule_yd_92_3_whole_piece_sixty_measure_chain
+  outcome: added
+- id: claim_yd_92_3_presentable_piece_identity_boundary
+  source_ref: linked_shulchan_arukh_yoreh_deah_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  source_span: YD 101:1 and local commentaries
+  normalized_claim: YD 101 and the local commentaries distinguish recognized removal
+    from an unrecognized presentable piece that remains important in the mixture.
+  claim_role: boundary
+  certainty: source_chain
+  notes: Adds the recognition/identity boundary behind the seif.
+  rules:
+  - rule_yd_92_3_presentable_piece_identity_boundary
+  outcome: added
 open_questions: []

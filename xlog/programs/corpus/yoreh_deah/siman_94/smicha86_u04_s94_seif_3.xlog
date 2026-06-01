@@ -26,25 +26,10 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_3, "Shulchan Arukh, Yoreh De'ah 94:3").
-
-source_claim(claim_yd_94_3_sixty_permits_pot_and_food, ref_yd_94_3, "If there is sixty to nullify the spoon, the pot and the cooked food are permitted.").
-source_claim(claim_yd_94_3_spoon_forbidden_for_meat_or_milk, ref_yd_94_3, "The spoon is prohibited for both meat and milk because it has absorbed meat and milk.").
-source_claim(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact, ref_yd_94_3, "If the spoon is inserted again into meat or milk while it is ben-yomo, it forbids the food even after the fact.").
-source_claim(claim_yd_94_3_without_sixty_all_forbidden_in_benefit, ref_yd_94_3, "If there is not sixty, everything is forbidden in benefit.").
-source_claim(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit, ref_yd_94_3, "In the no-sixty case, even the pot is forbidden in benefit.").
-source_claim(claim_yd_94_3_fruit_or_cold_permitted_in_pot, ref_yd_94_3, "It is permitted to place fruits or cold foods into the pot because one does not benefit from the body of the prohibition.").
-
-supports_claim(rule_yd_94_3_pot_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
-supports_claim(rule_yd_94_3_food_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
-supports_claim(rule_yd_94_3_spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
-supports_claim(rule_yd_94_3_ben_yomo_reused_spoon_forbids, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
-supports_claim(rule_yd_94_3_all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
-supports_claim(rule_yd_94_3_pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
-supports_claim(rule_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_3_sixty_permits_pot_and_food).
 holds_in(mechaber, mechaber, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
@@ -52,6 +37,11 @@ holds_in(mechaber, mechaber, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_f
 holds_in(mechaber, mechaber, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
 holds_in(mechaber, mechaber, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
 holds_in(mechaber, mechaber, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+holds_in(source_chain, source_chain, claim_yd_94_3_source_chain_spoon_not_hagalah_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_3_source_chain_no_sixty_benefit_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_3_source_chain_cold_use_exception_boundary).
 
 condition(claim_yd_94_3_sixty_permits_pot_and_food, spoon_in_pot_case).
 condition(claim_yd_94_3_sixty_permits_pot_and_food, has_sixty_against_spoon).
@@ -66,6 +56,26 @@ condition(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit, lacks_sixty_agai
 condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, pot_forbidden_in_benefit_case).
 condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, fruit_or_cold_contents).
 condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, no_benefit_from_prohibited_body).
+condition(claim_yd_94_3_source_chain_spoon_not_hagalah_boundary, source_chain_has_sixty_against_spoon).
+condition(claim_yd_94_3_source_chain_spoon_not_hagalah_boundary, source_chain_spoon_not_purged_by_insertion).
+condition(claim_yd_94_3_source_chain_spoon_not_hagalah_boundary, hagalah_requires_boiling).
+condition(claim_yd_94_3_source_chain_spoon_not_hagalah_boundary, source_chain_partial_insertion_uncertainty).
+condition(claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary, source_chain_spoon_absorbed_meat_and_milk).
+condition(claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary, source_chain_forbidden_with_meat_milk_or_other_foods).
+condition(claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary, source_chain_rema_water_case).
+condition(claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary, source_chain_mechaber_basar_beyein_case).
+condition(claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary, source_chain_reuse_after_first_insertion).
+condition(claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary, source_chain_ben_yomo_from_first_insertion).
+condition(claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary, source_chain_second_insertion_not_ben_yomo_bedieved).
+condition(claim_yd_94_3_source_chain_no_sixty_benefit_boundary, source_chain_lacks_sixty_against_spoon).
+condition(claim_yd_94_3_source_chain_no_sixty_benefit_boundary, source_chain_benefit_prohibited_food_and_pot).
+condition(claim_yd_94_3_source_chain_no_sixty_benefit_boundary, source_chain_biblical_cooking_benefit_context).
+condition(claim_yd_94_3_source_chain_no_sixty_benefit_boundary, source_chain_disposal_not_fed_to_dog).
+condition(claim_yd_94_3_source_chain_cold_use_exception_boundary, source_chain_forbidden_pot).
+condition(claim_yd_94_3_source_chain_cold_use_exception_boundary, source_chain_cold_or_fruit_contents).
+condition(claim_yd_94_3_source_chain_cold_use_exception_boundary, source_chain_no_visible_issur_body).
+condition(claim_yd_94_3_source_chain_cold_use_exception_boundary, source_chain_dry_or_cold_use_dispute).
+condition(claim_yd_94_3_source_chain_cold_use_exception_boundary, source_chain_non_food_hot_use_custom).
 
 exception_to(claim_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
 
@@ -97,3 +107,38 @@ normative_outcome(mechaber, Case, fruit_or_cold_contents_permitted_in_pot, claim
   legal_category(Case, pot_forbidden_in_benefit_case),
   legal_category(Case, fruit_or_cold_contents),
   legal_category(Case, no_benefit_from_prohibited_body).
+
+normative_outcome(source_chain, Case, spoon_not_hagalah_boundary_confirmed, claim_yd_94_3_source_chain_spoon_not_hagalah_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_has_sixty_against_spoon),
+  legal_category(Case, source_chain_spoon_not_purged_by_insertion),
+  legal_category(Case, hagalah_requires_boiling),
+  legal_category(Case, source_chain_partial_insertion_uncertainty).
+
+normative_outcome(source_chain, Case, spoon_forbidden_scope_boundary_confirmed, claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_spoon_absorbed_meat_and_milk),
+  legal_category(Case, source_chain_forbidden_with_meat_milk_or_other_foods),
+  legal_category(Case, source_chain_rema_water_case),
+  legal_category(Case, source_chain_mechaber_basar_beyein_case).
+
+normative_outcome(source_chain, Case, ben_yomo_reuse_timing_boundary_confirmed, claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_reuse_after_first_insertion),
+  legal_category(Case, source_chain_ben_yomo_from_first_insertion),
+  legal_category(Case, source_chain_second_insertion_not_ben_yomo_bedieved).
+
+normative_outcome(source_chain, Case, no_sixty_benefit_boundary_confirmed, claim_yd_94_3_source_chain_no_sixty_benefit_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_lacks_sixty_against_spoon),
+  legal_category(Case, source_chain_benefit_prohibited_food_and_pot),
+  legal_category(Case, source_chain_biblical_cooking_benefit_context),
+  legal_category(Case, source_chain_disposal_not_fed_to_dog).
+
+normative_outcome(source_chain, Case, cold_use_exception_boundary_confirmed, claim_yd_94_3_source_chain_cold_use_exception_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_forbidden_pot),
+  legal_category(Case, source_chain_cold_or_fruit_contents),
+  legal_category(Case, source_chain_no_visible_issur_body),
+  legal_category(Case, source_chain_dry_or_cold_use_dispute),
+  legal_category(Case, source_chain_non_food_hot_use_custom).

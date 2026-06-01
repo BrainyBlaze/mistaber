@@ -1,37 +1,305 @@
 slice_id: smicha86_u01_s87_seif_9
-generated_at: '2026-05-25T17:18:05Z'
-
+generated_at: '2026-05-31T15:52:16+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_9_stomach_milk_not_milk_permitted
-    source_ref: ref_yd_87_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:9"
-    source_span: "Segment 9, stomach-milk permission clause"
-    normalized_claim: "Milk found in the stomach is not considered milk, and meat may be cooked in it, even in its liquid part."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a Mechaber-world not-milk classification and cooking permission for stomach milk and clear stomach milk."
-    encoded_by:
-      - rule_yd_87_9_stomach_milk_not_milk
-      - rule_yd_87_9_stomach_milk_cooking_permit
-  - id: claim_yd_87_9_forbidding_view
-    source_ref: ref_yd_87_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:9"
-    source_span: "Segment 9, forbidding view clause"
-    normalized_claim: "Some authorities forbid cooking meat with milk found in the stomach."
-    claim_role: dispute
-    certainty: direct
-    notes: "Encoded in a separate yesh_osrim world as a prohibition."
-    encoded_by:
-      - rule_yd_87_9_forbidding_view
-  - id: claim_yd_87_9_rema_custom_forbids
-    source_ref: ref_yd_87_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:9"
-    source_span: "Segment 9, gloss/custom clause"
-    normalized_claim: "Rema records that the custom follows the forbidding view for milk found in the stomach."
-    claim_role: authority
-    certainty: direct
-    notes: "Encoded in the Rema world as a custom-context prohibition."
-    encoded_by:
-      - rule_yd_87_9_rema_custom_forbids
-
+- id: claim_yd_87_9_stomach_milk_not_milk_permitted
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: Segment 9, stomach-milk permission clause
+  normalized_claim: Milk found in the stomach is not considered milk, and meat may
+    be cooked in it, even in its liquid part.
+  claim_role: primary_rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  - rule_yd_87_9_stomach_milk_cooking_permit
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_forbidding_view
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: Segment 9, forbidding view clause
+  normalized_claim: Some authorities forbid cooking meat with milk found in the stomach.
+  claim_role: primary_dispute
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_forbidding_view
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_rema_custom_forbids
+  source_ref: ref_shulchan_arukh_yoreh_deah_87_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: Segment 9, gloss/custom clause
+  normalized_claim: Rema records that the custom follows the forbidding view for milk
+    found in the stomach.
+  claim_role: primary_authority
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_rema_custom_forbids
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_rambam_stomach_milk_filth_permitted
+  source_ref: ref_mishneh_torah_forbidden_foods_9_15
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:15
+  source_span: Mishneh Torah, Forbidden Foods 9:15
+  normalized_claim: Rambam permits a stomach cooked with its own milk because that
+    liquid is not milk but waste changed in the intestines.
+  claim_role: upstream_codification
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  - rule_yd_87_9_stomach_milk_cooking_permit
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden
+  source_ref: ref_chullin_109b_9
+  sefaria_ref: Chullin 109b:9
+  source_span: Chullin 109b:9
+  normalized_claim: Chullin records a source formulation in which a stomach cooked
+    in its milk is forbidden.
+  claim_role: upstream_source_dispute
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_forbidding_view
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_shach_stomach_milk_filth_not_food
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_24_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:24:1
+  source_span: Siftei Kohen 87:24:1
+  normalized_claim: 'Shach explains the permissive view: stomach milk left the category
+    of food and is treated as waste or filth.'
+  claim_role: commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_baer_hetev_filth_reason
+  source_ref: ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_21
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Ba'er Hetev 87:21
+  normalized_claim: 'Ba''er Hetev gives the same reason: stomach milk left food status
+    and is considered filth.'
+  claim_role: commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kaf_stomach_milk_filth_not_food
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_74_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:74:1
+  source_span: Kaf HaChayim 87:74:1
+  normalized_claim: Kaf HaChayim records Beit Yosef and Shach's reason that stomach
+    milk is no longer food but filth.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_peri_still_filth_even_if_sets
+  source_ref: ref_peri_megadim_on_yoreh_deah_siftei_daat_87_24_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:24:1
+  source_span: Peri Megadim, Siftei Da'at 87:24:1
+  normalized_claim: Peri Megadim says that even though stomach milk can improve flavor
+    or act as a setting agent, the permissive view treats it as mere filth rather
+    than milk.
+  claim_role: super_commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_taz_rt_clear_only_rashi_congealed
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: Turei Zahav 87:7
+  normalized_claim: Taz explains that the forbidding view is Rabbeinu Tam's prohibition
+    of clear stomach milk, while Rashi forbids even congealed stomach milk.
+  claim_role: commentary_dispute
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  - rule_yd_87_9_rashi_congealed_by_law
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_taz_rema_follows_rt
+  source_ref: ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: Turei Zahav 87:7
+  normalized_claim: Taz reads Rema as following Rabbeinu Tam rather than Rashi for
+    the stomach-milk custom.
+  claim_role: commentary_authority
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_rema_custom_forbids
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_shach_clear_forbidden_custom
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:25:1
+  source_span: Siftei Kohen 87:25:1
+  normalized_claim: Shach says the forbidding view and Rema's custom refer to clear
+    stomach milk, which is forbidden even after the fact according to that custom.
+  claim_role: commentary_authority
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  - rule_yd_87_9_rema_custom_forbids
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_shach_congealed_initial_marit_ayin
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:25:1
+  source_span: Siftei Kohen 87:25:1
+  normalized_claim: Shach records that congealed stomach milk may be permitted by
+    the Rema path, but initially one should avoid it because of appearance concerns.
+  claim_role: commentary_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_congealed_initial_marit_ayin
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_shach_rashi_maharshal_congealed_by_law
+  source_ref: ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:25:1
+  source_span: Siftei Kohen 87:25:1
+  normalized_claim: Shach records Maharshal's Rashi-based view that even congealed
+    stomach milk is considered milk by law.
+  claim_role: commentary_dispute
+  certainty: reported_view
+  encoded_by:
+  - rule_yd_87_9_rashi_congealed_by_law
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin
+  source_ref: ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:22
+  source_span: Ba'er Hetev 87:22
+  normalized_claim: 'Ba''er Hetev records Shach''s distinction: clear stomach milk
+    is forbidden even after the fact, while congealed stomach milk has an initial
+    appearance concern.'
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  - rule_yd_87_9_congealed_initial_marit_ayin
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_baer_hetev_maharshal_congealed_by_law
+  source_ref: ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:22
+  source_span: Ba'er Hetev 87:22
+  normalized_claim: Ba'er Hetev records Maharshal, Ran, and Issur VeHeter as treating
+    even congealed stomach milk as milk by law.
+  claim_role: practical_dispute
+  certainty: reported_view
+  encoded_by:
+  - rule_yd_87_9_rashi_congealed_by_law
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kaf_clear_forbidden_bedieved
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:75:1
+  source_span: Kaf HaChayim 87:75:1
+  normalized_claim: Kaf HaChayim rules stringently that clear stomach milk is forbidden
+    even after the fact in line with Rema and Shach.
+  claim_role: practical_authority
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kaf_congealed_initial_stringency
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:75:1
+  source_span: Kaf HaChayim 87:75:1
+  normalized_claim: Kaf HaChayim says congealed stomach milk should be treated stringently
+    at the initial-use stage because many authorities forbid even congealed milk.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_congealed_initial_marit_ayin
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kaf_sephardi_stringency_boundary
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:75:1
+  source_span: Kaf HaChayim 87:75:1
+  normalized_claim: Kaf HaChayim records that even those who generally follow Shulchan
+    Arukh should be stringent with clear stomach milk in this case, while not protesting
+    communities that follow Shulchan Arukh where custom permits.
+  claim_role: practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_sephardi_stringency_boundary
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map
+  source_ref: ref_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_7_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:7:1
+  source_span: Peri Megadim, Mishbezot Zahav 87:7:1
+  normalized_claim: 'Peri Megadim maps the positions: Mechaber follows Rif and Rambam
+    to permit even clear stomach milk, Rabbeinu Tam forbids clear milk, and Rashi
+    forbids even congealed milk.'
+  claim_role: super_commentary_dispute_map
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_cooking_permit
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  - rule_yd_87_9_rashi_congealed_by_law
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_peri_forbidding_view_rt_not_rashi
+  source_ref: ref_peri_megadim_on_yoreh_deah_siftei_daat_87_25_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:25:1
+  source_span: Peri Megadim, Siftei Da'at 87:25:1
+  normalized_claim: Peri Megadim clarifies that the Shulchan Arukh's forbidding view
+    is Rabbeinu Tam's clear-milk view, not Rashi's congealed-milk prohibition.
+  claim_role: super_commentary_dispute_map
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kereti_clear_digested_dispute
+  source_ref: ref_kereti_on_shulchan_arukh_yoreh_deah_87_18
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:18
+  source_span: Kereti 87:18
+  normalized_claim: 'Kereti frames the dispute as whether clear stomach milk is considered
+    digested: the permissive view says yes, while the forbidding view says no.'
+  claim_role: commentary_dispute_map
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_not_milk
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_arukh_halacha_like_rif_rambam
+  source_ref: ref_arukh_hashulchan_yoreh_deah_87_38
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 87:38
+  source_span: Arukh HaShulchan 87:38
+  normalized_claim: Arukh HaShulchan reads Shulchan Arukh as ruling like Rif and Rambam,
+    permitting even clear stomach milk; the forbidding view is Rabbeinu Tam's clear-milk
+    view.
+  claim_role: later_halakhic_summary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_stomach_milk_cooking_permit
+  - rule_yd_87_9_clear_stomach_milk_forbidden
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_arukh_salted_soaked_boundary
+  source_ref: ref_arukh_hashulchan_yoreh_deah_87_38
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 87:38
+  source_span: Arukh HaShulchan 87:38
+  normalized_claim: 'Arukh HaShulchan separates the next boundary: stomach milk salted
+    or soaked with the stomach is forbidden for setting cheese because it absorbed
+    meat taste, even according to Rif and Rambam.'
+  claim_role: adjacent_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_salted_soaked_stomach_boundary
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_baer_hetev_cross_after_fact
+  source_ref: ref_baer_hetev_on_shulchan_arukh_yoreh_deah_81_13
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 81:13
+  source_span: Ba'er Hetev 81:13
+  normalized_claim: Ba'er Hetev cross-references that after the fact, or when mixed
+    with other stomachs, one may use it even when the stomach milk is clear.
+  claim_role: cross_siman_practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_after_fact_cross_siman_permission
+  notes: Second-pass source-chain claim extracted from selected fetched text.
+- id: claim_yd_87_9_kaf_cross_after_fact
+  source_ref: ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_81_46_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 81:46:1
+  source_span: Kaf HaChayim 81:46:1
+  normalized_claim: Kaf HaChayim cross-references that after the fact, or where mixed
+    with other stomachs, the clear stomach-milk case is permitted for setting.
+  claim_role: cross_siman_practical_boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_9_after_fact_cross_siman_permission
+  notes: Second-pass source-chain claim extracted from selected fetched text.
 open_questions: []

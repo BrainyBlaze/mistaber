@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 18,
+    "statements": 52,
     "cache_hits": 0,
-    "cache_misses": 18
+    "cache_misses": 52
   },
   "ast": {
-    "rules": 10,
+    "rules": 44,
     "queries": 1,
     "prob_queries": 0
   },
@@ -18,11 +18,11 @@ exit_code: 0
     "strata": 2
   },
   "rir": {
-    "status": "error: Compilation error: Symbol literal case_non_cooked_benefit not valid for U64",
-    "sccs": 0
+    "status": "ok",
+    "sccs": 11
   },
   "optimizer": {
-    "status": "not_available",
+    "status": "ok",
     "est_memory_peak": 0
   },
   "wcoj": {
@@ -96,37 +96,343 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:d10843e04112bb5c",
-      "head": "expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)",
+      "rule_id": "rule:source:6:5b5b7749a94c3c04",
+      "head": "item(case_rabbinic_benefit)",
       "source_kind": "source",
       "source_span": "rule_index:6",
+      "generation_trace_hash": "5b5b7749a94c3c04",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:0d05fb40c767e35d",
+      "head": "food(case_rabbinic_benefit)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "0d05fb40c767e35d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:a27aa216ae205c3b",
+      "head": "legal_category(case_rabbinic_benefit, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "a27aa216ae205c3b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:7142f8878440f8e0",
+      "head": "legal_category(case_rabbinic_benefit, rabbinic_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "7142f8878440f8e0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:1c293a86b4bbbb94",
+      "head": "legal_category(case_rabbinic_benefit, not_torah_prohibited)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "1c293a86b4bbbb94",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:3ed2f100f0911a4a",
+      "head": "legal_category(case_rabbinic_benefit, benefit_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "3ed2f100f0911a4a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:2cf3ef27944edf1a",
+      "head": "item(case_pickled_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "2cf3ef27944edf1a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:4f3093c39b0a4769",
+      "head": "food(case_pickled_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "4f3093c39b0a4769",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:7bda2d1570bfeccb",
+      "head": "legal_category(case_pickled_meat_milk, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "7bda2d1570bfeccb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c41212ca40fb3270",
+      "head": "legal_category(case_pickled_meat_milk, pickling_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c41212ca40fb3270",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:3f146a6e253e4dcd",
+      "head": "item(case_salted_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "3f146a6e253e4dcd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:e24ec8115c82baf4",
+      "head": "food(case_salted_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "e24ec8115c82baf4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:1b1025896017a8e8",
+      "head": "legal_category(case_salted_meat_milk, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "1b1025896017a8e8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:e921a2f64feb328c",
+      "head": "legal_category(case_salted_meat_milk, salting_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "e921a2f64feb328c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:850f3f9ad499a5cc",
+      "head": "item(case_unusual_eating)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "850f3f9ad499a5cc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:f2f29bd80e589cfd",
+      "head": "food(case_unusual_eating)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "f2f29bd80e589cfd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:4a25c19a572dfc7b",
+      "head": "legal_category(case_unusual_eating, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "4a25c19a572dfc7b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:8c1d49526796ef01",
+      "head": "legal_category(case_unusual_eating, cooked_meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "8c1d49526796ef01",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:eb50dac7d9d61cbd",
+      "head": "legal_category(case_unusual_eating, unusual_eating_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "eb50dac7d9d61cbd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:da47cc2090f65905",
+      "head": "item(case_unusual_benefit)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "da47cc2090f65905",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:a2fbc00303e5c0d2",
+      "head": "food(case_unusual_benefit)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "a2fbc00303e5c0d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:6584410321e56e6e",
+      "head": "legal_category(case_unusual_benefit, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "6584410321e56e6e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:cc9b13b3621afd36",
+      "head": "legal_category(case_unusual_benefit, cooked_meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "cc9b13b3621afd36",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:3df7304977ae418b",
+      "head": "legal_category(case_unusual_benefit, unusual_benefit_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "3df7304977ae418b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:d10843e04112bb5c",
+      "head": "expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
       "generation_trace_hash": "d10843e04112bb5c",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "rule_id": "rule:source:31:dba62c60ec13c52d",
+      "head": "expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "dba62c60ec13c52d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:054c9186ba718436",
+      "head": "expected_normative(maharshal, case_non_cooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "054c9186ba718436",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:75ddd0023c0367a3",
+      "head": "expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "75ddd0023c0367a3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:095e832f15028444",
+      "head": "expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "095e832f15028444",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:6dcfd1b1cfae773d",
+      "head": "expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_shach_rabbinic_benefit_permission)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "6dcfd1b1cfae773d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:c85203332c28ad73",
+      "head": "expected_normative(maharshal, case_rabbinic_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "c85203332c28ad73",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:232b3cbc2a800545",
+      "head": "expected_normative(mechaber, case_pickled_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "232b3cbc2a800545",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:ceeeced5dc515a98",
+      "head": "expected_normative(mechaber, case_salted_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "ceeeced5dc515a98",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:b987be550514d57b",
+      "head": "expected_normative(mechaber, case_unusual_eating, prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "b987be550514d57b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:8c76675551986c05",
+      "head": "expected_normative(mechaber, case_unusual_benefit, prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "8c76675551986c05",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:c0397aac5ecb52aa",
       "head": "actual_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:41",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "rule_id": "rule:source:42:0c883b52d0f09f1e",
       "head": "missing_expected(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:42",
       "generation_trace_hash": "0c883b52d0f09f1e",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "rule_id": "rule:source:43:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:43",
       "generation_trace_hash": "a5fa9ffa626742dc",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
@@ -135,8 +441,8 @@ exit_code: 0
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:normative_outcome(World, case_non_cooked_benefit, Outcome, Claim)",
-      "query": "normative_outcome(World, case_non_cooked_benefit, Outcome, Claim)",
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],
