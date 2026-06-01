@@ -1,62 +1,89 @@
 slice_id: smicha86_u04_s94_seif_7
-generated_at: '2026-05-26T10:54:46Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T13:50:30+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_7/positive.xlog
-    purpose: "Kli rishon hot meat cut with a ben-yomo dairy knife and no sixty emits whole-piece prohibition, Rema's all-forbidden scope, and knife hagalah."
-    source_claims:
-      - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
-      - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
-      - claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, whole_piece_forbidden_without_sixty_against_cutting_area, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden)"
-      - "normative_outcome(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, all_meat_forbidden_in_kli_rishon_ben_yomo_no_sixty_case, claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden)"
-      - "normative_outcome(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, knife_requires_hagalah, claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_7/negative.xlog
-    purpose: "A ben-yomo dairy knife case with sixty against the cutting area does not emit the no-sixty whole-piece prohibition."
-    source_claims:
-      - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
-      - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
-    expected_outputs:
-      - "no normative_outcome rows for the has-sixty case"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_7/boundary.xlog
-    purpose: "Non-ben-yomo and uncertain knife status require klipah only, kli sheni receives meat klipah plus knife ground insertion, and the non-ben-yomo custom scrape is represented separately."
-    source_claims:
-      - claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only
-      - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
-      - claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion
-      - claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat
-    expected_outputs:
-      - "normative_outcome(mechaber, case_non_ben_yomo_dairy_knife, meat_requires_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only)"
-      - "normative_outcome(mechaber, case_uncertain_ben_yomo_dairy_knife, meat_requires_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only)"
-      - "normative_outcome(rema, case_kli_sheni_hot_meat_dairy_knife, meat_requires_klipah_in_kli_sheni, claim_yd_94_7_rema_kli_sheni_meat_requires_klipah)"
-      - "normative_outcome(rema, case_kli_sheni_hot_meat_dairy_knife, knife_requires_ground_insertion, claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion)"
-      - "normative_outcome(rema, case_non_ben_yomo_dairy_knife, meat_scraped_slightly_for_knife_fat_custom, claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_7/conflict.xlog
-    purpose: "YD 94:7 vessel and custom boundaries are not modeled as authority conflicts; any conflict row fails the scenario."
-    source_claims:
-      - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
-      - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
-    expected_outputs:
-      - "no conflict rows"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u04/yd_94/seif_7/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
-      - claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only
-      - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
-      - claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah
-      - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
-      - claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion
-      - claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_94_7, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_7/positive.xlog
+  purpose: Kli rishon hot meat cut with a ben-yomo dairy knife and no sixty emits
+    whole-piece prohibition, Rema's all-forbidden scope, and knife hagalah.
+  source_claims:
+  - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
+  - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
+  - claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah
+  expected_outputs:
+  - normative_outcome(mechaber, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty,
+    whole_piece_forbidden_without_sixty_against_cutting_area, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden)
+  - normative_outcome(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty,
+    all_meat_forbidden_in_kli_rishon_ben_yomo_no_sixty_case, claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden)
+  - normative_outcome(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty,
+    knife_requires_hagalah, claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah)
+- id: negative
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_7/negative.xlog
+  purpose: A ben-yomo dairy knife case with sixty against the cutting area does not
+    emit the no-sixty whole-piece prohibition.
+  source_claims:
+  - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
+  - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
+  expected_outputs:
+  - no normative_outcome rows for the has-sixty case
+- id: boundary
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_7/boundary.xlog
+  purpose: Non-ben-yomo, uncertain status, kli sheni, custom scrape, and six source-chain
+    boundary cases are represented as XLOG outcomes.
+  source_claims:
+  - claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only
+  - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
+  - claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion
+  - claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat
+  - claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary
+  - claim_yd_94_7_source_chain_cutting_area_measurement_boundary
+  - claim_yd_94_7_source_chain_knife_residue_klipah_boundary
+  - claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary
+  - claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary
+  - claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary
+  expected_outputs:
+  - normative_outcome(mechaber, case_non_ben_yomo_dairy_knife, meat_requires_klipah_only,
+    claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only)
+  - normative_outcome(mechaber, case_uncertain_ben_yomo_dairy_knife, meat_requires_klipah_only,
+    claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only)
+  - normative_outcome(rema, case_kli_sheni_hot_meat_dairy_knife, meat_requires_klipah_in_kli_sheni,
+    claim_yd_94_7_rema_kli_sheni_meat_requires_klipah)
+  - normative_outcome(rema, case_kli_sheni_hot_meat_dairy_knife, knife_requires_ground_insertion,
+    claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion)
+  - normative_outcome(rema, case_non_ben_yomo_dairy_knife, meat_scraped_slightly_for_knife_fat_custom,
+    claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat)
+  - six source_chain normative_outcome rows for the commentary/upstream boundaries
+- id: conflict
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_7/conflict.xlog
+  purpose: YD 94:7 vessel, residue, and source-chain boundaries are not modeled as
+    authority conflicts; any conflict row fails the scenario.
+  source_claims:
+  - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
+  - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
+  - claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary
+  expected_outputs:
+  - no conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u04/yd_94/seif_7/provenance.xlog
+  purpose: Source refs, source claims, and rule-support facts are queryable from the
+    dedicated source module.
+  source_claims:
+  - claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden
+  - claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only
+  - claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden
+  - claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah
+  - claim_yd_94_7_rema_kli_sheni_meat_requires_klipah
+  - claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion
+  - claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat
+  - claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary
+  - claim_yd_94_7_source_chain_cutting_area_measurement_boundary
+  - claim_yd_94_7_source_chain_knife_residue_klipah_boundary
+  - claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary
+  - claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary
+  - claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary
+  expected_outputs:
+  - source_ref(<ref>, <display>) for all fetched direct/linked/upstream refs
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)
