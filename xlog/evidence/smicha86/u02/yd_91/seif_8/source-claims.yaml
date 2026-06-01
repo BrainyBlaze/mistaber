@@ -1,26 +1,304 @@
 slice_id: smicha86_u02_s91_seif_8
-generated_at: '2026-05-26T01:34:58Z'
+generated_at: '2026-06-01T00:10:02+00:00'
 claims:
-  - id: claim_yd_91_8_salted_meat_milk_eating_only
-    source_ref: ref_yd_91_8
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:8"
-    source_span: "Segment 8, meat with milk forbidden through salting only for eating and not for benefit"
-    normalized_claim: "Meat with milk that becomes forbidden through salting is forbidden for eating but not forbidden for benefit."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as eating-forbidden and benefit-permitted outcomes for salting."
-    rules:
-      - rule_yd_91_8_salted_meat_milk_eating_forbidden
-      - rule_yd_91_8_salted_meat_milk_benefit_permitted
-  - id: claim_yd_91_8_soaked_meat_milk_eating_only
-    source_ref: ref_yd_91_8
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:8"
-    source_span: "Segment 8, meat with milk forbidden through soaking only for eating and not for benefit"
-    normalized_claim: "Meat with milk that becomes forbidden through soaking or pickling is forbidden for eating but not forbidden for benefit."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as eating-forbidden and benefit-permitted outcomes for soaking/pickling."
-    rules:
-      - rule_yd_91_8_soaked_meat_milk_eating_forbidden
-      - rule_yd_91_8_soaked_meat_milk_benefit_permitted
+- id: claim_yd_91_8_salted_meat_milk_eating_only
+  source_ref: ref_yd_91_8
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:8
+  source_span: Segment 8, salting forbids eating but not benefit
+  normalized_claim: Meat with milk that becomes forbidden through salting is forbidden
+    for eating but not forbidden for benefit.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass and grounded by the non-cooking boundary in
+    YD 87:1.
+  rules:
+  - rule_yd_91_8_salted_meat_milk_eating_forbidden
+  - rule_yd_91_8_salted_meat_milk_benefit_permitted
+- id: claim_yd_91_8_soaked_meat_milk_eating_only
+  source_ref: ref_yd_91_8
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:8
+  source_span: Segment 8, pickling/soaking forbids eating but not benefit
+  normalized_claim: Meat with milk that becomes forbidden through pickling or soaking
+    is forbidden for eating but not forbidden for benefit.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass; the scenario vocabulary keeps soaked_transfer
+    for pickled/soaked cases.
+  rules:
+  - rule_yd_91_8_soaked_meat_milk_eating_forbidden
+  - rule_yd_91_8_soaked_meat_milk_benefit_permitted
+- id: claim_yd_91_8_cooked_meat_milk_torah_baseline
+  source_ref: extra_mishneh_torah_forbidden_foods_9_1
+  sefaria_ref: Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1;
+    Mishneh Torah, Forbidden Foods 9:1; Shulchan Arukh, Yoreh De'ah 87:1
+  source_span: Upstream cooked meat-in-milk baseline
+  normalized_claim: Actual cooking of meat with milk is the Torah-level case that
+    forbids cooking, eating, and benefit.
+  claim_role: upstream_source
+  certainty: direct
+  notes: This baseline explains why salting and pickling are treated as eating-only
+    prohibitions in this seif.
+  rules:
+  - rule_yd_91_8_cooked_meat_milk_eating_forbidden
+  - rule_yd_91_8_cooked_meat_milk_benefit_forbidden
+- id: claim_yd_91_8_non_cooking_derabbanan_benefit_permitted
+  source_ref: extra_shulchan_arukh_yoreh_deah_87_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:1; Beur HaGra on Shulchan Arukh, Yoreh
+    De'ah 91:19
+  source_span: YD 87:1 and Gra 91:19, non-cooking boundary
+  normalized_claim: Meat-in-milk cases that are not Torah-level cooking are rabbinic
+    in this respect and remain permitted for benefit.
+  claim_role: boundary
+  certainty: direct
+  notes: Supports both salted and pickled benefit-permitted rules.
+  rules:
+  - rule_yd_91_8_salted_meat_milk_benefit_permitted
+  - rule_yd_91_8_soaked_meat_milk_benefit_permitted
+- id: claim_yd_91_8_doubtful_pickling_lenient
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:22; Shulchan Arukh, Yoreh
+    De'ah 105:1
+  source_span: Ba'er Hetev 91:22 citing doubtful pickling
+  normalized_claim: A doubt whether meat and milk were pickled together is treated
+    leniently because meat-in-milk is Torah-forbidden only through actual cooking.
+  claim_role: boundary
+  certainty: direct
+  notes: Grounded in the YD 105:1 doubtful-pickling exception for meat and milk.
+  rules:
+  - rule_yd_91_8_doubtful_pickling_lenient
+- id: claim_yd_91_8_removed_from_fire_no_change_benefit_permitted
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:12; Kaf HaChayim
+    on Shulchan Arukh, Yoreh De'ah 91:72:1
+  source_span: Hot milk removed from fire, no visible change
+  normalized_claim: If beef falls into milk removed from the fire and the meat does
+    not visibly change, the case is treated like pickling and remains permitted for
+    benefit.
+  claim_role: boundary
+  certainty: direct
+  notes: Kaf HaChayim qualifies the Rabbi Akiva Eiger case by visible heat effect.
+  rules:
+  - rule_yd_91_8_removed_fire_no_change_benefit_permitted
+- id: claim_yd_91_8_heat_changed_benefit_forbidden
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:72:1
+  source_span: Hot milk removed from fire, visible heat change
+  normalized_claim: If the meat visibly changes from the heat of the milk, heat has
+    acted on it and benefit is forbidden.
+  claim_role: boundary
+  certainty: direct
+  notes: This limits the removed-from-fire leniency.
+  rules:
+  - rule_yd_91_8_heat_changed_benefit_forbidden
+- id: claim_yd_91_8_post_facto_not_lchatchilah
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1
+  source_span: Kaf HaChayim 91:73, post-facto limitation
+  normalized_claim: The benefit-permitted ruling for salted or pickled meat with milk
+    is post-facto and does not permit doing so intentionally at the outset.
+  claim_role: boundary
+  certainty: direct
+  notes: Prevents encoding the benefit permission as a lchatchilah permission.
+  rules:
+  - rule_yd_91_8_lchatchilah_not_permitted
+- id: claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1; Peri Megadim on
+    Yoreh De'ah, Siftei Da'at 91:27:1
+  source_span: Kaf HaChayim 91:73 citing Pri Megadim
+  normalized_claim: If the mixture is cooked after salting or pickling, the Torah-level
+    cooking prohibition returns and benefit is forbidden.
+  claim_role: boundary
+  certainty: direct
+  notes: This limits the eating-only rule to mixtures not later cooked.
+  rules:
+  - rule_yd_91_8_cooked_after_salt_pickle_benefit_forbidden
+- id: claim_yd_91_8_wild_animal_bird_benefit_permitted
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:71:1; Peri Megadim on
+    Yoreh De'ah, Siftei Da'at 91:27:1
+  source_span: Kaf HaChayim 91:71 and Peri Megadim 91:27
+  normalized_claim: Wild animal or poultry with milk remains permitted for benefit
+    even where its eating prohibition is rabbinic.
+  claim_role: boundary
+  certainty: direct
+  notes: This source-chain boundary follows the non-Torah species rule from YD 87.
+  rules:
+  - rule_yd_91_8_wild_bird_milk_benefit_permitted
+- id: claim_yd_91_8_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:27:1
+  source_span: Fetched source-chain text
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:27:1 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1
+- id: claim_yd_91_8_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:22
+  source_span: Fetched source-chain text
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:22 was fetched through
+    Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22
+- id: claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:71:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:71:1 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1
+- id: claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:72:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:72:1 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1
+- id: claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1
+- id: claim_yd_91_8_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:19
+  source_span: Fetched source-chain text
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:19 was fetched through
+    Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19
+- id: claim_yd_91_8_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:14
+  source_span: Fetched source-chain text
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:14 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14
+- id: claim_yd_91_8_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:27:1
+  source_span: Fetched source-chain text
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:27:1 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1
+- id: claim_yd_91_8_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:12
+  source_span: Fetched source-chain text
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:12 was fetched
+    through Sefaria MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked or upstream source for source-chain expansion.
+  rules:
+  - rule_yd_91_8_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12
+- id: claim_yd_91_8_exodus_23_19
+  source_ref: extra_exodus_23_19
+  sefaria_ref: Exodus 23:19
+  source_span: Fetched source-chain text
+  normalized_claim: Exodus 23:19 was fetched through Sefaria MCP and considered in
+    the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Torah meat-in-milk cooking prohibition used as the upstream biblical boundary
+  rules:
+  - rule_yd_91_8_source_chain_exodus_23_19
+- id: claim_yd_91_8_exodus_34_26
+  source_ref: extra_exodus_34_26
+  sefaria_ref: Exodus 34:26
+  source_span: Fetched source-chain text
+  normalized_claim: Exodus 34:26 was fetched through Sefaria MCP and considered in
+    the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Torah meat-in-milk cooking prohibition used as the upstream biblical boundary
+  rules:
+  - rule_yd_91_8_source_chain_exodus_34_26
+- id: claim_yd_91_8_deuteronomy_14_21
+  source_ref: extra_deuteronomy_14_21
+  sefaria_ref: Deuteronomy 14:21
+  source_span: Fetched source-chain text
+  normalized_claim: Deuteronomy 14:21 was fetched through Sefaria MCP and considered
+    in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Torah meat-in-milk cooking prohibition used as the upstream biblical boundary
+  rules:
+  - rule_yd_91_8_source_chain_deuteronomy_14_21
+- id: claim_yd_91_8_mishnah_chullin_8_1
+  source_ref: extra_mishnah_chullin_8_1
+  sefaria_ref: Mishnah Chullin 8:1
+  source_span: Fetched source-chain text
+  normalized_claim: Mishnah Chullin 8:1 was fetched through Sefaria MCP and considered
+    in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Mishnah source for cooked meat-in-milk eating/benefit severity
+  rules:
+  - rule_yd_91_8_source_chain_mishnah_chullin_8_1
+- id: claim_yd_91_8_mishneh_torah_forbidden_foods_9_1
+  source_ref: extra_mishneh_torah_forbidden_foods_9_1
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:1
+  source_span: Fetched source-chain text
+  normalized_claim: Mishneh Torah, Forbidden Foods 9:1 was fetched through Sefaria
+    MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Rambam codifies cooked meat-in-milk as eating and benefit forbidden
+  rules:
+  - rule_yd_91_8_source_chain_mishneh_torah_forbidden_foods_9_1
+- id: claim_yd_91_8_shulchan_arukh_yoreh_deah_87_1
+  source_ref: extra_shulchan_arukh_yoreh_deah_87_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:1
+  source_span: Fetched source-chain text
+  normalized_claim: Shulchan Arukh, Yoreh De'ah 87:1 was fetched through Sefaria MCP
+    and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Cross-reference for the cooked meat-in-milk baseline before salting/pickling
+  rules:
+  - rule_yd_91_8_source_chain_shulchan_arukh_yoreh_deah_87_1
+- id: claim_yd_91_8_shulchan_arukh_yoreh_deah_105_1
+  source_ref: extra_shulchan_arukh_yoreh_deah_105_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:1
+  source_span: Fetched source-chain text
+  normalized_claim: Shulchan Arukh, Yoreh De'ah 105:1 was fetched through Sefaria
+    MCP and considered in the YD 91:8 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Cross-reference for doubtful pickling leniency cited by Ba'er Hetev
+  rules:
+  - rule_yd_91_8_source_chain_shulchan_arukh_yoreh_deah_105_1
 open_questions: []

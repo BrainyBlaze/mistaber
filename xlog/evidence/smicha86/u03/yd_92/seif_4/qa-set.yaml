@@ -1,62 +1,104 @@
 slice_id: smicha86_u03_s92_seif_4
-generated_at: '2026-05-26T03:57:58Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T07:38:00Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_4/positive.xlog
-    purpose: "Mechaber limits chaticha na'aseit neveilah to meat-milk and requires only sixty against the original forbidden fat for other prohibitions."
-    source_claims:
-      - claim_yd_92_4_mechaber_chann_only_meat_milk
-      - claim_yd_92_4_other_issur_sixty_original_and_piece_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk)"
-      - "normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, requires_sixty_against_original_forbidden_fat, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)"
-      - "normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_4/negative.xlog
-    purpose: "Meat-milk keeps CHANN even when part of the piece is in sauce and the issur is not attached."
-    source_claims:
-      - claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce
-    expected_outputs:
-      - "normative_outcome(rema, case_meat_milk_partial_sauce_no_attachment, meat_milk_chann_even_without_attachment, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)"
-      - "normative_outcome(rema, case_meat_milk_partial_sauce_no_attachment, requires_sixty_against_whole_piece_meat_milk, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_4/boundary.xlog
-    purpose: "Rema boundaries cover attached issur, outside-sauce pieces, partial-in-sauce leniency, liquid-loss, dry-dry, and vessel absorption."
-    source_claims:
-      - claim_yd_92_4_mechaber_chann_only_meat_milk
-      - claim_yd_92_4_rema_custom_chann_all_prohibitions
-      - claim_yd_92_4_rema_chann_attached_or_outside_sauce
-      - claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent
-      - claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk
-      - claim_yd_92_4_dry_dry_no_chann_any_issur
-      - claim_yd_92_4_vessel_absorption_no_chann
-    expected_outputs:
-      - "normative_outcome(<world>, <case>, <outcome>, <claim>)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_4/conflict.xlog
-    purpose: "Mechaber and Rema disagree about CHANN scope for other prohibitions."
-    source_claims:
-      - claim_yd_92_4_mechaber_chann_only_meat_milk
-      - claim_yd_92_4_rema_custom_chann_all_prohibitions
-    expected_outputs:
-      - "conflict(claim_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions, chann_scope_authority_dispute)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u03/yd_92/seif_4/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_92_4_mechaber_chann_only_meat_milk
-      - claim_yd_92_4_other_issur_sixty_original_and_piece_permitted
-      - claim_yd_92_4_rema_custom_chann_all_prohibitions
-      - claim_yd_92_4_rema_chann_attached_or_outside_sauce
-      - claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent
-      - claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce
-      - claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk
-      - claim_yd_92_4_dry_dry_no_chann_any_issur
-      - claim_yd_92_4_vessel_absorption_no_chann
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_92_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_4/positive.xlog
+  purpose: Mechaber limits chaticha na'aseit neveilah to meat-milk and requires only
+    sixty against the original forbidden fat for other prohibitions.
+  source_claims:
+  - claim_yd_92_4_mechaber_chann_only_meat_milk
+  - claim_yd_92_4_other_issur_sixty_original_and_piece_permitted
+  expected_outputs:
+  - normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, no_chann_for_other_prohibitions,
+    claim_yd_92_4_mechaber_chann_only_meat_milk)
+  - normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, requires_sixty_against_original_forbidden_fat,
+    claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)
+  - normative_outcome(mechaber, case_other_issur_absorbed_fat_later_cooked, absorbing_piece_returns_permitted,
+    claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)
+- id: negative
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_4/negative.xlog
+  purpose: Meat-milk keeps CHANN even when part of the piece is in sauce and the issur
+    is not attached.
+  source_claims:
+  - claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce
+  expected_outputs:
+  - normative_outcome(rema, case_meat_milk_partial_sauce_no_attachment, meat_milk_chann_even_without_attachment,
+    claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)
+  - normative_outcome(rema, case_meat_milk_partial_sauce_no_attachment, requires_sixty_against_whole_piece_meat_milk,
+    claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)
+- id: boundary
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_4/boundary.xlog
+  purpose: Rema boundaries cover attached issur, outside-sauce pieces, partial-in-sauce
+    leniency, liquid-loss, dry-dry, and vessel absorption.
+  source_claims:
+  - claim_yd_92_4_mechaber_chann_only_meat_milk
+  - claim_yd_92_4_rema_custom_chann_all_prohibitions
+  - claim_yd_92_4_rema_chann_attached_or_outside_sauce
+  - claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent
+  - claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk
+  - claim_yd_92_4_dry_dry_no_chann_any_issur
+  - claim_yd_92_4_vessel_absorption_no_chann
+  - claim_yd_92_4_taz_shakh_reason_meat_milk_only
+  - claim_yd_92_4_gra_temurah_rambam_original_measure_chain
+  - claim_yd_92_4_rema_commentaries_scope_boundaries
+  - claim_yd_92_4_liquid_dry_vessel_exception_chain
+  - claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved
+  expected_outputs:
+  - normative_outcome(mechaber, case_rema_attached_other_issur, no_chann_for_other_prohibitions,
+    claim_yd_92_4_mechaber_chann_only_meat_milk)
+  - normative_outcome(rema, case_rema_attached_other_issur, chann_applies_to_all_prohibitions_by_custom,
+    claim_yd_92_4_rema_custom_chann_all_prohibitions)
+  - normative_outcome(rema, case_rema_attached_other_issur, whole_piece_becomes_neveilah_rema_attached,
+    claim_yd_92_4_rema_chann_attached_or_outside_sauce)
+  - normative_outcome(rema, case_rema_partial_sauce_other_issur, pot_joins_to_nullify_original_issur,
+    claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent)
+  - normative_outcome(rema, case_liquid_loss_other_issur, liquid_mixture_no_chann_in_great_loss,
+    claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk)
+  - normative_outcome(rema, case_dry_dry_any_issur, no_chann_dry_in_dry_any_prohibition,
+    claim_yd_92_4_dry_dry_no_chann_any_issur)
+  - normative_outcome(rema, case_vessel_absorbed_issur, vessel_absorption_no_chann,
+    claim_yd_92_4_vessel_absorption_no_chann)
+  - normative_outcome(source_chain, case_source_chain_meat_milk_distinction, meat_milk_only_chann_reason_confirmed_by_commentaries,
+    claim_yd_92_4_taz_shakh_reason_meat_milk_only)
+  - normative_outcome(source_chain, case_source_chain_original_measure, other_issur_original_measure_supported_by_upstream_sources,
+    claim_yd_92_4_gra_temurah_rambam_original_measure_chain)
+  - normative_outcome(source_chain, case_source_chain_rema_scope, rema_custom_scope_boundaries_confirmed_by_commentaries,
+    claim_yd_92_4_rema_commentaries_scope_boundaries)
+  - normative_outcome(source_chain, case_source_chain_liquid_exception, liquid_loss_dry_dry_vessel_exceptions_confirmed,
+    claim_yd_92_4_liquid_dry_vessel_exception_chain)
+  - normative_outcome(source_chain, case_source_chain_authority_boundary, authority_dispute_preserved_for_human_review,
+    claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved)
+- id: conflict
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_4/conflict.xlog
+  purpose: Mechaber and Rema disagree about CHANN scope for other prohibitions.
+  source_claims:
+  - claim_yd_92_4_mechaber_chann_only_meat_milk
+  - claim_yd_92_4_rema_custom_chann_all_prohibitions
+  expected_outputs:
+  - conflict(claim_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions,
+    chann_scope_authority_dispute)
+- id: provenance
+  file: xlog/scenarios/smicha86/u03/yd_92/seif_4/provenance.xlog
+  purpose: Source claims and rule-support facts are queryable.
+  source_claims:
+  - claim_yd_92_4_mechaber_chann_only_meat_milk
+  - claim_yd_92_4_other_issur_sixty_original_and_piece_permitted
+  - claim_yd_92_4_rema_custom_chann_all_prohibitions
+  - claim_yd_92_4_rema_chann_attached_or_outside_sauce
+  - claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent
+  - claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce
+  - claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk
+  - claim_yd_92_4_dry_dry_no_chann_any_issur
+  - claim_yd_92_4_vessel_absorption_no_chann
+  - claim_yd_92_4_taz_shakh_reason_meat_milk_only
+  - claim_yd_92_4_gra_temurah_rambam_original_measure_chain
+  - claim_yd_92_4_rema_commentaries_scope_boundaries
+  - claim_yd_92_4_liquid_dry_vessel_exception_chain
+  - claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved
+  expected_outputs:
+  - source_ref(<ref>, <display>)
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

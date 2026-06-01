@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 22,
+    "statements": 48,
     "cache_hits": 0,
-    "cache_misses": 22
+    "cache_misses": 48
   },
   "ast": {
-    "rules": 12,
-    "queries": 1,
+    "rules": 26,
+    "queries": 3,
     "prob_queries": 0
   },
   "stratification": {
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 12
+    "sccs": 26
   },
   "optimizer": {
     "status": "ok",
@@ -141,12 +141,138 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:9ce8d30154c15635",
-      "head": "unexpected_benefit_forbidden(Item, Outcome, Claim)",
+      "rule_id": "rule:source:11:eff29146e6e294a1",
+      "head": "expected_exception(claim_yd_91_8_salted_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline)",
       "source_kind": "source",
       "source_span": "rule_index:11",
-      "generation_trace_hash": "9ce8d30154c15635",
-      "support_relation_ids": ["actual_normative"],
+      "generation_trace_hash": "eff29146e6e294a1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:aaa3fb2c39631def",
+      "head": "expected_exception(claim_yd_91_8_soaked_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "aaa3fb2c39631def",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:e48ce286a31f9347",
+      "head": "expected_exception(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_salted_meat_milk_eating_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "e48ce286a31f9347",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:e82b3a210000eb21",
+      "head": "expected_exception(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_soaked_meat_milk_eating_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "e82b3a210000eb21",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c53560f792d0f123",
+      "head": "expected_exception(claim_yd_91_8_heat_changed_benefit_forbidden, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c53560f792d0f123",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:9a1bf825c20cf32a",
+      "head": "expected_conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_salted_meat_milk_eating_only, cooking_vs_salting_benefit_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "9a1bf825c20cf32a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:36bab072ac07bb69",
+      "head": "expected_conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_soaked_meat_milk_eating_only, cooking_vs_pickling_benefit_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "36bab072ac07bb69",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:a19ab2d971c2fd04",
+      "head": "expected_conflict(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, claim_yd_91_8_heat_changed_benefit_forbidden, removed_from_fire_heat_effect_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "a19ab2d971c2fd04",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:5676a77573338d66",
+      "head": "expected_conflict(claim_yd_91_8_non_cooking_derabbanan_benefit_permitted, claim_yd_91_8_post_facto_not_lchatchilah, post_facto_not_lchatchilah_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "5676a77573338d66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:4654d1754c4f9367",
+      "head": "actual_exception(Claim, LimitedClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "4654d1754c4f9367",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:e7bf8047d5be508c",
+      "head": "missing_exception(Claim, LimitedClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "e7bf8047d5be508c",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:5e26c7dd55b82d53",
+      "head": "unexpected_exception(Claim, LimitedClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "5e26c7dd55b82d53",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:53c6b6887d4c964d",
+      "head": "actual_conflict(Left, Right, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "53c6b6887d4c964d",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:3eb27fab8425738a",
+      "head": "missing_conflict(Left, Right, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "3eb27fab8425738a",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:1dcc975d6606493b",
+      "head": "unexpected_conflict(Left, Right, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "1dcc975d6606493b",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     }
   ]
@@ -156,6 +282,22 @@ exit_code: 0
       "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
       "query": "normative_outcome(World, Item, Outcome, Claim)",
       "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:exception_to(Claim, LimitedClaim)",
+      "query": "exception_to(Claim, LimitedClaim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:conflict(Left, Right, Kind)",
+      "query": "conflict(Left, Right, Kind)",
+      "answer_relation": "__xlog_query_2",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []

@@ -1,125 +1,130 @@
 slice_id: smicha86_u02_s105_seif_12
-generated_at: '2026-05-25T21:35:45Z'
+generated_at: '2026-05-31T21:17:46+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
   atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_*.xlog
-    - xlog/scenarios/smicha86/u02/yd_105/seif_*.xlog
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_*.xlog
+  - xlog/scenarios/smicha86/u02/yd_105/seif_*.xlog
   rule_subgraph:
-    - xlog/evidence/smicha86/u02/yd_105/seif_3/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
+  - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
   explanations:
-    - xlog/evidence/smicha86/u02/yd_105/seif_3/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
+  - xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json
 predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the exact Sefaria source reference and normalized source claims for this slice."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
-      - xlog/scenarios/smicha86/u02/yd_105/seif_12/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent the Mechaber and Rema legal voices in the existing reasoning-world model."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify cheese molds, forbidden vessels, absorbed issur, perforation status, and lchatchila/bedieved timing."
-    proposed_name: case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.94
-    runner_up_delta: 0.10
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
-      - xlog/scenarios/smicha86/u02/yd_105/seif_12/*.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit permitted, permitted-bedieved, salting-does-not-extract, and prohibited-lchatchila outcomes with source support."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.23
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
-      - xlog/scenarios/smicha86/u02/yd_105/seif_12/*.xlog
-    review_required: false
-  - intent_id: intent_condition_exception
-    intent: "Record source conditions and the bedieved exception to the initial forbidden-vessel salting rule."
-    proposed_name: law_condition
-    proposed_arity: mixed
-    selected_canonical: condition, exception_to
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
-      - xlog/scenarios/smicha86/u02/yd_105/seif_12/conflict.xlog
-    review_required: false
+- intent_id: intent_source_provenance
+  intent: Identify Sefaria references, normalized source claims, and rule support
+    edges.
+  proposed_name: source_provenance
+  proposed_arity: mixed
+  selected_canonical: source_ref, source_claim, supports_claim
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 1.0
+  runner_up_delta: 1.0
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12_sources.xlog
+  - xlog/scenarios/smicha86/u02/yd_105/seif_12/provenance.xlog
+  review_required: false
+- intent_id: intent_authority_world
+  intent: Represent Mechaber and Rema legal voices in the existing world model.
+  proposed_name: authority_context
+  proposed_arity: mixed
+  selected_canonical: authority, world, holds_in
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.93
+  runner_up_delta: 0.18
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+  review_required: false
+- intent_id: intent_case_classification
+  intent: Classify cheese molds, forbidden vessels, residue, rinsing, perforation
+    status, and lchatchila/bedieved timing.
+  proposed_name: case_category
+  proposed_arity: 2
+  selected_canonical: legal_category
+  selected_arity: 2
+  decision: auto_reuse
+  score: 0.94
+  runner_up_delta: 0.1
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+  - xlog/scenarios/smicha86/u02/yd_105/seif_12/*.xlog
+  review_required: false
+- intent_id: intent_normative_outcome
+  intent: Emit permission, rinsing, no-kelipah, vessel non-emission, and lchatchila-prohibition
+    outcomes with source support.
+  proposed_name: legal_result
+  proposed_arity: 4
+  selected_canonical: normative_outcome
+  selected_arity: 4
+  decision: auto_reuse
+  score: 0.95
+  runner_up_delta: 0.23
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+  - xlog/scenarios/smicha86/u02/yd_105/seif_12/*.xlog
+  review_required: false
+- intent_id: intent_condition_exception
+  intent: Record source conditions and bedieved/clean-mold exceptions to the lchatchila
+    vessel-salting boundary.
+  proposed_name: law_condition
+  proposed_arity: mixed
+  selected_canonical: condition, exception_to
+  selected_arity: mixed
+  decision: auto_reuse
+  score: 0.91
+  runner_up_delta: 0.12
+  high_confidence_auto_reuse: true
+  used_in_files:
+  - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.xlog
+  - xlog/scenarios/smicha86/u02/yd_105/seif_12/conflict.xlog
+  review_required: false
 new_public_predicate_proposals: []
 private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_bedieved_permission
-    arity: 3
-    scope: scenario_local
-  - name: expected_exception
-    arity: 2
-    scope: scenario_local
-  - name: actual_exception
-    arity: 2
-    scope: scenario_local
-  - name: missing_exception
-    arity: 2
-    scope: scenario_local
-  - name: unexpected_exception
-    arity: 2
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
+- name: expected_normative
+  arity: 4
+  scope: scenario_local
+- name: actual_normative
+  arity: 4
+  scope: scenario_local
+- name: missing_expected
+  arity: 4
+  scope: scenario_local
+- name: unexpected_normative
+  arity: 4
+  scope: scenario_local
+- name: unexpected_bedieved_permission
+  arity: 3
+  scope: scenario_local
+- name: unexpected_unrinsed_permission
+  arity: 3
+  scope: scenario_local
+- name: expected_exception
+  arity: 2
+  scope: scenario_local
+- name: actual_exception
+  arity: 2
+  scope: scenario_local
+- name: missing_exception
+  arity: 2
+  scope: scenario_local
+- name: unexpected_exception
+  arity: 2
+  scope: scenario_local
+- name: expected_claim
+  arity: 1
+  scope: scenario_local
+- name: expected_support
+  arity: 2
+  scope: scenario_local
 summary:
-  public_predicate_grounding_coverage: "13/13"
+  public_predicate_grounding_coverage: 17/17
   high_confidence_auto_reuse_complete: true
   unreviewed_public_predicates: []

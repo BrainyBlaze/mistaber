@@ -1,28 +1,51 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_1.
 
-item(case_late_no_taste_without_sixty).
-legal_category(case_late_no_taste_without_sixty, olive_size_meat_piece).
-legal_category(case_late_no_taste_without_sixty, boiling_milk_pot).
-legal_category(case_late_no_taste_without_sixty, gentile_no_meat_taste).
-legal_category(case_late_no_taste_without_sixty, late_removed_after_release).
-legal_category(case_late_no_taste_without_sixty, less_than_sixty).
-
-item(case_late_no_taste_with_sixty).
-legal_category(case_late_no_taste_with_sixty, olive_size_meat_piece).
-legal_category(case_late_no_taste_with_sixty, boiling_milk_pot).
-legal_category(case_late_no_taste_with_sixty, gentile_no_meat_taste).
-legal_category(case_late_no_taste_with_sixty, late_removed_after_release).
-legal_category(case_late_no_taste_with_sixty, has_sixty).
+item(case_late_no_sixty).
+legal_category(case_late_no_sixty, olive_size_meat_piece).
+legal_category(case_late_no_sixty, boiling_milk_pot).
+legal_category(case_late_no_sixty, late_removed_after_release).
+legal_category(case_late_no_sixty, less_than_sixty).
+item(case_late_has_sixty).
+legal_category(case_late_has_sixty, olive_size_meat_piece).
+legal_category(case_late_has_sixty, boiling_milk_pot).
+legal_category(case_late_has_sixty, late_removed_after_release).
+legal_category(case_late_has_sixty, has_sixty).
+item(case_rema_no_sixty).
+legal_category(case_rema_no_sixty, olive_size_meat_piece).
+legal_category(case_rema_no_sixty, boiling_milk_pot).
+legal_category(case_rema_no_sixty, rema_custom).
+legal_category(case_rema_no_sixty, less_than_sixty).
+item(case_current_practice).
+legal_category(case_current_practice, current_practice).
+item(case_less_than_kzayit).
+legal_category(case_less_than_kzayit, less_than_olive_size_piece).
+legal_category(case_less_than_kzayit, boiling_milk_pot).
+item(case_no_taster_same_kind).
+legal_category(case_no_taster_same_kind, no_gentile_taster).
+legal_category(case_no_taster_same_kind, same_kind_no_taste_detection).
+item(case_vessel_absorption).
+legal_category(case_vessel_absorption, absorbed_in_vessel).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_late_no_taste_without_sixty, milk_forbidden_without_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
-expected_normative(mechaber, case_late_no_taste_without_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
-expected_normative(mechaber, case_late_no_taste_with_sixty, milk_permitted_with_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
-expected_normative(mechaber, case_late_no_taste_with_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(mechaber, case_late_no_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(mechaber, case_late_no_sixty, milk_forbidden_without_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
+expected_normative(source_chain, case_late_no_sixty, absorbed_milk_reemerges_after_release, claim_yd_92_1_late_release_whole_piece_measure).
+expected_normative(source_chain, case_late_no_sixty, sixty_against_whole_piece_required, claim_yd_92_1_late_release_whole_piece_measure).
+expected_normative(mechaber, case_late_has_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(mechaber, case_late_has_sixty, milk_permitted_with_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
+expected_normative(source_chain, case_late_has_sixty, absorbed_milk_reemerges_after_release, claim_yd_92_1_late_release_whole_piece_measure).
+expected_normative(source_chain, case_late_has_sixty, sixty_against_whole_piece_required, claim_yd_92_1_late_release_whole_piece_measure).
+expected_normative(mechaber, case_rema_no_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(rema, case_rema_no_sixty, requires_sixty_in_all_cases, claim_yd_92_1_rema_requires_sixty_not_tasting).
+expected_normative(rema, case_rema_no_sixty, milk_forbidden_without_sixty_rema, claim_yd_92_1_rema_requires_sixty_not_tasting).
+expected_normative(source_chain, case_current_practice, current_practice_requires_sixty, claim_yd_92_1_current_practice_sixty_all_cases).
+expected_normative(source_chain, case_less_than_kzayit, less_than_olive_size_same_law, claim_yd_92_1_olive_size_not_exclusive).
+expected_normative(source_chain, case_no_taster_same_kind, sixty_required_when_no_taster_or_same_kind, claim_yd_92_1_taste_kafila_sixty_ladder).
+expected_normative(source_chain, case_vessel_absorption, vessel_absorption_not_food_piece_chanan, claim_yd_92_1_vessel_absorption_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -1,19 +1,36 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
 
-item(case_before_secondary_cooking).
-item(case_after_secondary_cooking).
-legal_category(case_before_secondary_cooking, meat).
-legal_category(case_before_secondary_cooking, nesiubei_dechalba).
-legal_category(case_before_secondary_cooking, curdled_cheese_extract).
-legal_category(case_before_secondary_cooking, meat_milk_context).
-legal_category(case_before_secondary_cooking, torah_law_context).
-legal_category(case_before_secondary_cooking, milk_water_definition_context).
-legal_category(case_after_secondary_cooking, cooked_nesiubei_residue).
-legal_category(case_after_secondary_cooking, floating_foodstuff_removed).
-legal_category(case_after_secondary_cooking, waterlike_remnant).
-legal_category(case_after_secondary_cooking, milk_water_definition_context).
-legal_category(case_after_secondary_cooking, meat_milk_context).
-legal_category(case_after_secondary_cooking, torah_law_context).
+
+    item(case_before_secondary_cooking).
+    item(case_after_secondary_cooking).
+    item(case_filtered_medical_preparation).
+    item(case_distilled_no_taste_meat_meal).
+    item(case_medicinal_milk_water_after_meat).
+    legal_category(case_before_secondary_cooking, meat).
+    legal_category(case_before_secondary_cooking, nesiubei_dechalba).
+    legal_category(case_before_secondary_cooking, curdled_cheese_extract).
+    legal_category(case_before_secondary_cooking, meat_milk_context).
+    legal_category(case_before_secondary_cooking, torah_law_context).
+    legal_category(case_before_secondary_cooking, milk_water_definition_context).
+    legal_category(case_after_secondary_cooking, cooked_nesiubei_residue).
+    legal_category(case_after_secondary_cooking, floating_foodstuff_removed).
+    legal_category(case_after_secondary_cooking, waterlike_remnant).
+    legal_category(case_after_secondary_cooking, milk_water_definition_context).
+    legal_category(case_filtered_medical_preparation, filtered_clear_nesiubei_water).
+    legal_category(case_filtered_medical_preparation, chicken).
+    legal_category(case_filtered_medical_preparation, blood_avoidance_prepared).
+    legal_category(case_filtered_medical_preparation, non_danger_patient).
+    legal_category(case_filtered_medical_preparation, medical_context).
+    legal_category(case_distilled_no_taste_meat_meal, distilled_milk_water).
+    legal_category(case_distilled_no_taste_meat_meal, no_milk_taste).
+    legal_category(case_distilled_no_taste_meat_meal, no_milk_smell).
+    legal_category(case_distilled_no_taste_meat_meal, non_danger_patient).
+    legal_category(case_distilled_no_taste_meat_meal, meat_meal_context).
+    legal_category(case_medicinal_milk_water_after_meat, medicinal_milk_water).
+    legal_category(case_medicinal_milk_water_after_meat, after_meat_meal).
+    legal_category(case_medicinal_milk_water_after_meat, one_hour_waited).
+    legal_category(case_medicinal_milk_water_after_meat, birkat_hamazon_completed).
+    legal_category(case_medicinal_milk_water_after_meat, non_danger_patient).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -23,6 +40,9 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_before_secondary_cooking, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
 expected_normative(mechaber, case_before_secondary_cooking, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
 expected_normative(mechaber, case_after_secondary_cooking, classified_as_milk_water, claim_yd_87_8_milk_water_definition).
+expected_normative(kaf_hachayim, case_filtered_medical_preparation, permitted, claim_yd_87_8_kaf_filtered_medical_preparation).
+expected_normative(kaf_hachayim, case_distilled_no_taste_meat_meal, permitted, claim_yd_87_8_kaf_distilled_no_taste_permission).
+expected_normative(kaf_hachayim, case_medicinal_milk_water_after_meat, permitted, claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

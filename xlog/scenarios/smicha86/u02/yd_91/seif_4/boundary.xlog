@@ -6,6 +6,18 @@ legal_category(case_hot_milk_on_cold_meat_peeled, upper_item_hot).
 legal_category(case_hot_milk_on_cold_meat_peeled, lower_item_cold).
 legal_category(case_hot_milk_on_cold_meat_peeled, meat_present).
 legal_category(case_hot_milk_on_cold_meat_peeled, peeled).
+legal_category(case_hot_milk_on_cold_meat_peeled, irui).
+legal_category(case_hot_milk_on_cold_meat_peeled, requires_kelipah).
+
+item(case_lower_kli_sheni).
+legal_category(case_lower_kli_sheni, meat_milk_mixture).
+legal_category(case_lower_kli_sheni, upper_item_cold).
+legal_category(case_lower_kli_sheni, lower_item_hot).
+legal_category(case_lower_kli_sheni, kli_sheni).
+
+item(case_dry_solid_hot_contact).
+legal_category(case_dry_solid_hot_contact, meat_milk_mixture).
+legal_category(case_dry_solid_hot_contact, dry_solid_contact).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -15,6 +27,14 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_hot_milk_on_cold_meat_peeled, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
 expected_normative(mechaber, case_hot_milk_on_cold_meat_peeled, remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
 expected_normative(mechaber, case_hot_milk_on_cold_meat_peeled, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_normative(source_chain, case_hot_milk_on_cold_meat_peeled, hot_upper_absorbs_kelipah_before_cooling, claim_yd_91_4_hot_upper_kelipah_absorption).
+expected_normative(source_chain, case_hot_milk_on_cold_meat_peeled, irui_hot_upper_requires_kelipah, claim_yd_91_4_irui_hot_upper_kelipah_boundary).
+expected_normative(source_chain, case_hot_milk_on_cold_meat_peeled, kelipah_measure_substantial_peel, claim_yd_91_4_kelipah_measure_definition).
+expected_normative(mechaber, case_lower_kli_sheni, all_forbidden_due_to_hot_lower, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+expected_normative(source_chain, case_lower_kli_sheni, lower_item_prevails_talmudic_source, claim_yd_91_4_tataah_gavar_origin).
+expected_normative(source_chain, case_lower_kli_sheni, rambam_hot_lower_codification, claim_yd_91_4_rambam_hot_cold_codification).
+expected_normative(source_chain, case_lower_kli_sheni, kli_sheni_not_full_heat_transfer, claim_yd_91_4_kli_rishon_heat_threshold).
+expected_normative(source_chain, case_dry_solid_hot_contact, dry_solid_contact_not_full_without_liquid, claim_yd_91_4_dry_or_absorbed_scope_caveat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
