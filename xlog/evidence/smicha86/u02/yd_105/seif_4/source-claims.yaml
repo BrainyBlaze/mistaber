@@ -1,86 +1,624 @@
 slice_id: smicha86_u02_s105_seif_4
-generated_at: '2026-05-25T19:01:10Z'
+generated_at: '2026-05-31T18:50:23+00:00'
 claims:
-  - id: claim_yd_105_4_gravy_spreads_forbids_whole_stew
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, opening cooked-liquid/gravy clause"
-    normalized_claim: "The prior whole-mixture rule applies when forbidden food falls into cooked liquid food, because gravy carries the forbidden emission and mixes it throughout the dish."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as taste-spreading and entirely-prohibited outcomes."
-    rules:
-      - rule_yd_105_4_gravy_spreads
-      - rule_yd_105_4_gravy_forbids_all
-  - id: claim_yd_105_4_roast_contact_requires_netilah
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, roasted-by-fire contact boundary"
-    normalized_claim: "Forbidden food, whether hot or cold, that falls onto roasted food by the fire forbids only a finger-width netilah."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as netilah-required, not whole-mixture prohibition."
-    rules:
-      - rule_yd_105_4_roast_netilah
-  - id: claim_yd_105_4_roasted_thigh_with_gid_netilah
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, roasted thigh with sinew example"
-    normalized_claim: "A thigh roasted with its sinew requires removing a netilah around the sinew."
-    claim_role: example_rule
-    certainty: direct
-    notes: "Encoded as remove-around-sinew outcome."
-    rules:
-      - rule_yd_105_4_gid_netilah
-  - id: claim_yd_105_4_roasted_forbidden_with_permitted_netilah
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, forbidden and permitted roasted pieces touching"
-    normalized_claim: "A forbidden piece roasted with a permitted piece touching it requires removing a netilah from the contact place."
-    claim_role: example_rule
-    certainty: direct
-    notes: "Encoded as remove-contact-area outcome."
-    rules:
-      - rule_yd_105_4_piece_contact_netilah
-  - id: claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, piece outside gravy with no stirring or cover"
-    normalized_claim: "If forbidden food fell on a pot piece outside the gravy and the pot was neither stirred nor covered, only a netilah is forbidden."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as netilah-required outside-gravy/no-agitation boundary."
-    rules:
-      - rule_yd_105_4_outside_no_agitation_netilah
-  - id: claim_yd_105_4_rashi_full_in_gravy_forbids_whole
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, Rashi gravy threshold"
-    normalized_claim: "Under the Rashi threshold, when the piece is wholly in the gravy, the whole is forbidden."
-    claim_role: authority_threshold
-    certainty: direct
-    notes: "Encoded in the Rashi world as whole prohibition only for a fully-in-gravy piece."
-    rules:
-      - rule_yd_105_4_rashi_full_gravy_forbids_all
-  - id: claim_yd_105_4_ri_partial_in_gravy_forbids_whole
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, Ri gravy threshold"
-    normalized_claim: "Under the Ri threshold, even a piece partially in the gravy is treated as the whole being forbidden."
-    claim_role: authority_threshold
-    certainty: direct
-    notes: "Encoded in the Ri world as whole prohibition even for a partially-in-gravy piece."
-    rules:
-      - rule_yd_105_4_ri_partial_gravy_forbids_all
-  - id: claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
-    source_ref: ref_yd_105_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
-    source_span: "Segment 4, stirred or covered pot"
-    normalized_claim: "Even when the piece is completely outside the gravy, if the pot was stirred or covered the gravy spreads the taste, mixes it, and it enters all of it."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as taste-spreading and entirely-prohibited outcomes for stirred-or-covered outside-gravy cases."
-    rules:
-      - rule_yd_105_4_agitated_gravy_spreads
-      - rule_yd_105_4_agitated_gravy_forbids_all
+- id: claim_yd_105_4_gravy_spreads_forbids_whole_stew
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, opening cooked-liquid/gravy clause
+  normalized_claim: The prior whole-mixture rule applies when forbidden food falls
+    into cooked liquid food, because gravy carries the forbidden emission and mixes
+    it throughout the dish.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_gravy_forbids_all
+- id: claim_yd_105_4_roast_contact_requires_netilah
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, roasted-by-fire contact boundary
+  normalized_claim: Forbidden food, whether hot or cold, that falls onto roasted food
+    by the fire forbids only a finger-width netilah.
+  claim_role: boundary
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_roast_netilah
+- id: claim_yd_105_4_roasted_thigh_with_gid_netilah
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, roasted thigh with sinew example
+  normalized_claim: A thigh roasted with its sinew requires removing a netilah around
+    the sinew.
+  claim_role: example_rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_gid_netilah
+- id: claim_yd_105_4_roasted_forbidden_with_permitted_netilah
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, forbidden and permitted roasted pieces touching
+  normalized_claim: A forbidden piece roasted with a permitted piece touching it requires
+    removing a netilah from the contact place.
+  claim_role: example_rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_piece_contact_netilah
+- id: claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, piece outside gravy with no stirring or cover
+  normalized_claim: If forbidden food fell on a pot piece outside the gravy and the
+    pot was neither stirred nor covered, only a netilah is forbidden.
+  claim_role: boundary
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_outside_no_agitation_netilah
+- id: claim_yd_105_4_rashi_full_in_gravy_forbids_whole
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, Rashi gravy threshold
+  normalized_claim: Under the Rashi threshold, when the piece is wholly in the gravy,
+    the whole is forbidden.
+  claim_role: authority_threshold
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+- id: claim_yd_105_4_ri_partial_in_gravy_forbids_whole
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, Ri gravy threshold
+  normalized_claim: Under the Ri threshold, even a piece partially in the gravy is
+    treated as the whole being forbidden.
+  claim_role: authority_threshold
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+- id: claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
+  source_ref: ref_yd_105_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:4
+  source_span: Segment 4, stirred or covered pot
+  normalized_claim: Even when the piece is completely outside the gravy, if the pot
+    was stirred or covered the gravy spreads the taste, mixes it, and it enters all
+    of it.
+  claim_role: rule
+  certainty: direct
+  notes: Rechecked against selected commentary and upstream source-chain evidence.
+  rules:
+  - rule_yd_105_4_agitated_gravy_spreads
+  - rule_yd_105_4_agitated_gravy_forbids_all
+- id: claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_7
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_7
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: major Taz commentary directly tagged on YD 105:4 gravy/netilah boundary
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:7 is selected as
+    Taz commentary evidence for YD 105:4; major Taz commentary directly tagged on
+    YD 105:4 gravy/netilah boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: major Taz commentary directly tagged on YD 105:4 Rashi/Ri gravy threshold
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:8 is selected as
+    Taz commentary evidence for YD 105:4; major Taz commentary directly tagged on
+    YD 105:4 Rashi/Ri gravy threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_turei_zahav_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: major Taz commentary directly tagged on YD 105:4 stirred-or-covered
+    clause
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:9 is selected as
+    Taz commentary evidence for YD 105:4; major Taz commentary directly tagged on
+    YD 105:4 stirred-or-covered clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_agitated_gravy_forbids_all
+  - rule_yd_105_4_agitated_gravy_spreads
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_yad_avraham_on_shulchan_arukh_yoreh_deah_105_6
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_6
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:6
+  source_span: commentary directly tagged on YD 105:4 roast/netilah clause
+  normalized_claim: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:6 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:4; commentary directly
+    tagged on YD 105:4 roast/netilah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_12_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_12_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:12:1
+  source_span: major Shakh commentary directly tagged on roast/netilah and gravy boundary
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:12:1 is selected
+    as Shakh commentary evidence for YD 105:4; major Shakh commentary directly tagged
+    on roast/netilah and gravy boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_13_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_13_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:13:1
+  source_span: major Shakh commentary directly tagged on Rashi/Ri gravy threshold
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:13:1 is selected
+    as Shakh commentary evidence for YD 105:4; major Shakh commentary directly tagged
+    on Rashi/Ri gravy threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_chullin_96b_9
+  source_ref: linked_chullin_96b_9
+  sefaria_ref: Chullin 96b:9
+  source_span: upstream Talmud source-chain evidence for taste-transfer and netilah
+  normalized_claim: Chullin 96b:9 is selected as upstream Talmud source-chain evidence
+    for YD 105:4; upstream Talmud source-chain evidence for taste-transfer and netilah.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_mishneh_torah_forbidden_foods_15_32
+  source_ref: linked_mishneh_torah_forbidden_foods_15_32
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:32
+  source_span: Rambam upstream source for taste-transfer and nullification threshold
+  normalized_claim: Mishneh Torah, Forbidden Foods 15:32 is selected as Rambam source-chain
+    evidence for YD 105:4 taste-transfer law; Rambam upstream source for taste-transfer
+    and nullification threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_baer_hetev_on_shulchan_arukh_yoreh_deah_105_12
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_12
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: digest commentary directly tagged on YD 105:4 gravy/netilah clauses
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:12 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; digest commentary
+    directly tagged on YD 105:4 gravy/netilah clauses.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_56_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_56_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:56:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:4
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:56:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:4; Kaf HaChayim commentary
+    directly linked to YD 105:4.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_57_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_57_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:57:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:4
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:57:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:4; Kaf HaChayim commentary
+    directly linked to YD 105:4.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_58_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_58_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:58:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:4
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:58:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:4; Kaf HaChayim commentary
+    directly linked to YD 105:4.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_59_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_59_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:59:1
+  source_span: Kaf HaChayim commentary directly linked to YD 105:4
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:59:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:4; Kaf HaChayim commentary
+    directly linked to YD 105:4.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_22
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_22
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:22
+  source_span: Beur HaGra source-chain note for cooked-liquid/gravy clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:22 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for cooked-liquid/gravy
+    clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_23
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_23
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:23
+  source_span: Beur HaGra source-chain note for roast netilah clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:23 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for roast
+    netilah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_24
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_24
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:24
+  source_span: Beur HaGra source-chain note for roasted thigh/gid example
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:24 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for roasted
+    thigh/gid example.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gid_netilah
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_25
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_25
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:25
+  source_span: Beur HaGra source-chain note for roasted pieces touching
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:25 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for roasted
+    pieces touching.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_piece_contact_netilah
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_26
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_26
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:26
+  source_span: Beur HaGra source-chain note for outside-gravy no-agitation boundary
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:26 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for outside-gravy
+    no-agitation boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_outside_no_agitation_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_27
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_27
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:27
+  source_span: Beur HaGra source-chain note for Rashi/Ri gravy threshold
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:27 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for Rashi/Ri
+    gravy threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beur_hagra_on_shulchan_arukh_yoreh_deah_105_28
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_28
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:28
+  source_span: Beur HaGra source-chain note for stirred-or-covered clause
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:28 is selected as
+    Gra source-chain evidence for YD 105:4; Beur HaGra source-chain note for stirred-or-covered
+    clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_agitated_gravy_forbids_all
+  - rule_yd_105_4_agitated_gravy_spreads
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:8
+  source_span: Be'er HaGolah source marker for cooked-liquid/gravy clause
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:8 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for cooked-liquid/gravy clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_9
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_9
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:9
+  source_span: Be'er HaGolah source marker for roast netilah clause
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:9 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for roast netilah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_10
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_10
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Be'er HaGolah source marker for roasted thigh/gid example
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:10 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for roasted thigh/gid example.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gid_netilah
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_11
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: Be'er HaGolah source marker for roasted piece contact
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:11 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for roasted piece contact.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_piece_contact_netilah
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_12
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_12
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Be'er HaGolah source marker for Rashi threshold
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:12 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for Rashi threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_13
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_13
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Be'er HaGolah source marker for Ri threshold
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:13 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Be'er HaGolah
+    source marker for Ri threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_10
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_10
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: Pitchei Teshuva commentary directly tagged on YD 105:4 gravy boundary
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:10 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; Pitchei Teshuva
+    commentary directly tagged on YD 105:4 gravy boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_sefer_mitzvot_gadol_negative_commandments_139
+  source_ref: linked_sefer_mitzvot_gadol_negative_commandments_139
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 139
+  source_span: upstream halakhic source linked through Ein Mishpat
+  normalized_claim: Sefer Mitzvot Gadol, Negative Commandments 139 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:4; upstream halakhic
+    source linked through Ein Mishpat.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_7_1_5
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_7_1_5
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:7:1-5
+  source_span: Pri Megadim supercommentary on Taz for YD 105:4 roast/netilah boundary
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:7:1-5 is selected
+    as Pri Megadim supercommentary evidence for YD 105:4; Pri Megadim supercommentary
+    on Taz for YD 105:4 roast/netilah boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_8_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_8_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:8:1
+  source_span: Pri Megadim supercommentary on Taz for YD 105:4 Rashi/Ri threshold
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:8:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:4; Pri Megadim supercommentary
+    on Taz for YD 105:4 Rashi/Ri threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_9_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_9_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:9:1
+  source_span: Pri Megadim supercommentary on Taz for YD 105:4 stirred-or-covered
+    boundary
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:9:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:4; Pri Megadim supercommentary
+    on Taz for YD 105:4 stirred-or-covered boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_agitated_gravy_forbids_all
+  - rule_yd_105_4_agitated_gravy_spreads
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_peri_megadim_on_yoreh_deah_siftei_daat_105_12_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_12_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:12:1
+  source_span: Pri Megadim on Shakh for roast/netilah clause
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:12:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:4; Pri Megadim on Shakh for
+    roast/netilah clause.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_roast_netilah
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_peri_megadim_on_yoreh_deah_siftei_daat_105_13_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_13_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:13:1
+  source_span: Pri Megadim on Shakh for Rashi/Ri gravy threshold
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:13:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:4; Pri Megadim on Shakh for
+    Rashi/Ri gravy threshold.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_gravy_forbids_all
+  - rule_yd_105_4_gravy_spreads
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_10
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_10
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:10
+  source_span: R. Akiva Eiger commentary directly tagged on YD 105:4 threshold/source-chain
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:10 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; R. Akiva
+    Eiger commentary directly tagged on YD 105:4 threshold/source-chain.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - rule_yd_105_4_source_chain_provenance
+- id: claim_yd_105_4_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_2
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_105_2
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 105:2
+  source_span: commentary directly linked to YD 105:4 source-chain boundary
+  normalized_claim: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 105:2 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:4; commentary
+    directly linked to YD 105:4 source-chain boundary.
+  claim_role: source_chain_context
+  certainty: direct
+  notes: Second-pass source-chain claim extracted from selected fetched Sefaria MCP
+    text and link metadata.
+  rules:
+  - rule_yd_105_4_source_chain_provenance
 open_questions: []

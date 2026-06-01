@@ -1,20 +1,21 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13.
 
-item(case_lchatchila_stringency).
-legal_category(case_lchatchila_stringency, dry_food).
-legal_category(case_lchatchila_stringency, in_forbidden_vessel).
-legal_category(case_lchatchila_stringency, clean_vessel).
-legal_category(case_lchatchila_stringency, no_attached_issur).
-legal_category(case_lchatchila_stringency, lchatchila).
+item(case_lchatchila_dry_clean_forbidden_vessel_with_chumra).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, dry_food).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, in_forbidden_vessel).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, clean_vessel).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, no_attached_issur).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, lchatchila).
+legal_category(case_lchatchila_dry_clean_forbidden_vessel_with_chumra, optional_stringency).
 
+expected_normative(rema, case_lchatchila_dry_clean_forbidden_vessel_with_chumra, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+expected_normative(rema, case_lchatchila_dry_clean_forbidden_vessel_with_chumra, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+expected_normative(rema, case_lchatchila_dry_clean_forbidden_vessel_with_chumra, lchatchila_permitted, claim_yd_105_13_dry_issur_vessel_lchatchila_permitted).
+expected_normative(rema, case_lchatchila_dry_clean_forbidden_vessel_with_chumra, lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(rema, case_lchatchila_stringency, permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
-expected_normative(rema, case_lchatchila_stringency, dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
-expected_normative(rema, case_lchatchila_stringency, lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -30,4 +31,27 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_exception(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, claim_yd_105_13_attached_issur_boundary).
+expected_exception(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, claim_yd_105_13_moist_liquid_boundary_review).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
