@@ -26,26 +26,27 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_2, "Shulchan Arukh, Yoreh De'ah 91:2").
-
-source_claim(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, ref_yd_91_2, "One may not initially place a food that would require rinsing, such as cold permitted meat in a cold forbidden bowl, because it might be eaten without rinsing.").
-source_claim(claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila, ref_yd_91_2, "Foods that are normally rinsed, such as raw meat, may initially be placed in the cold forbidden vessel case.").
-source_claim(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, ref_yd_91_2, "Rema limits the rinsing concern to slightly moist foods; a completely dry food may be placed in a vessel that absorbed only cold prohibition without any rinsing.").
-
-supports_claim(rule_yd_91_2_moist_cooked_food_lchatchila_forbidden, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
-supports_claim(rule_yd_91_2_moist_cooked_food_washing_required, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
-supports_claim(rule_yd_91_2_regularly_rinsed_food_permitted_lchatchila, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila).
-supports_claim(rule_yd_91_2_rema_dry_food_cold_absorbed_vessel_permitted, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
-supports_claim(rule_yd_91_2_rema_dry_food_no_rinsing, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
 holds_in(mechaber, mechaber, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila).
 holds_in(rema, rema, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
+holds_in(source_chain, source_chain, claim_yd_91_2_talmud_washing_no_kelipah_origin).
+holds_in(source_chain, source_chain, claim_yd_91_2_clear_issur_risk_lchatchila_restriction).
+holds_in(source_chain, source_chain, claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern).
+holds_in(source_chain, source_chain, claim_yd_91_2_washed_metal_vessel_cold_use_permitted).
+holds_in(source_chain, source_chain, claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing).
+holds_in(source_chain, source_chain, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted).
+holds_in(source_chain, source_chain, claim_yd_91_2_impossible_to_rinse_liquid_forbidden).
+holds_in(source_chain, source_chain, claim_yd_91_2_pressing_need_guest_bediavad).
+holds_in(source_chain, source_chain, claim_yd_91_2_grease_pressure_requires_scrubbing).
+holds_in(source_chain, source_chain, claim_yd_91_2_raw_roast_washing_custom_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined).
 
 condition(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, cold_permitted_food).
 condition(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, cold_forbidden_vessel).
@@ -60,6 +61,34 @@ condition(claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila, regularly_ri
 condition(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, completely_dry).
 condition(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, cold_forbidden_vessel).
 condition(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, vessel_absorbed_cold_only).
+condition(claim_yd_91_2_talmud_washing_no_kelipah_origin, cold_contact).
+condition(claim_yd_91_2_talmud_washing_no_kelipah_origin, washing_without_kelipah).
+condition(claim_yd_91_2_clear_issur_risk_lchatchila_restriction, clear_issur_present).
+condition(claim_yd_91_2_clear_issur_risk_lchatchila_restriction, remedy_may_be_forgotten).
+condition(claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern, cold_issur_food).
+condition(claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern, cold_heter_vessel).
+condition(claim_yd_91_2_washed_metal_vessel_cold_use_permitted, washed_vessel).
+condition(claim_yd_91_2_washed_metal_vessel_cold_use_permitted, metal_or_klei_shetef).
+condition(claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing, wiped_not_washed_vessel).
+condition(claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted, clay_vessel).
+condition(claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted, absorbed_hot_issur).
+condition(claim_yd_91_2_impossible_to_rinse_liquid_forbidden, brine_or_liquid).
+condition(claim_yd_91_2_impossible_to_rinse_liquid_forbidden, cannot_rinse).
+condition(claim_yd_91_2_pressing_need_guest_bediavad, pressing_need_or_guest).
+condition(claim_yd_91_2_grease_pressure_requires_scrubbing, grease_or_pressure_contact).
+condition(claim_yd_91_2_grease_pressure_requires_scrubbing, scrubbing_required).
+condition(claim_yd_91_2_raw_roast_washing_custom_boundary, raw_meat).
+condition(claim_yd_91_2_raw_roast_washing_custom_boundary, roasting_intended).
+condition(claim_yd_91_2_raw_roast_washing_custom_boundary, custom_washes_before_roasting).
+condition(claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined, completely_dry).
+condition(claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined, cold_absorption_or_clean_washed_vessel).
+
+exception_to(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila).
+exception_to(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
+exception_to(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_washed_metal_vessel_cold_use_permitted).
+exception_to(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_pressing_need_guest_bediavad).
+exception_to(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_grease_pressure_requires_scrubbing).
+exception_to(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted).
 
 normative_outcome(mechaber, Case, prohibited_lchatchila, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing) :-
   legal_category(Case, cold_permitted_food),
@@ -89,3 +118,51 @@ normative_outcome(rema, Case, no_rinsing_required, claim_yd_91_2_rema_dry_food_c
   legal_category(Case, completely_dry),
   legal_category(Case, cold_forbidden_vessel),
   legal_category(Case, vessel_absorbed_cold_only).
+
+normative_outcome(source_chain, Case, washing_without_kelipah_origin, claim_yd_91_2_talmud_washing_no_kelipah_origin) :-
+  legal_category(Case, cold_contact),
+  legal_category(Case, washing_without_kelipah).
+
+normative_outcome(source_chain, Case, prohibited_lchatchila_clear_issur_risk, claim_yd_91_2_clear_issur_risk_lchatchila_restriction) :-
+  legal_category(Case, clear_issur_present),
+  legal_category(Case, remedy_may_be_forgotten),
+  legal_category(Case, not_regularly_rinsed).
+
+normative_outcome(source_chain, Case, same_rinsing_concern_for_issur_in_heter_vessel, claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern) :-
+  legal_category(Case, cold_issur_food),
+  legal_category(Case, cold_heter_vessel),
+  legal_category(Case, not_regularly_rinsed).
+
+normative_outcome(source_chain, Case, cold_use_permitted_after_vessel_washing, claim_yd_91_2_washed_metal_vessel_cold_use_permitted) :-
+  legal_category(Case, cold_forbidden_vessel),
+  legal_category(Case, washed_vessel),
+  legal_category(Case, metal_or_klei_shetef).
+
+normative_outcome(source_chain, Case, food_washing_required_after_wiped_vessel_use, claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing) :-
+  legal_category(Case, cold_forbidden_vessel),
+  legal_category(Case, wiped_not_washed_vessel).
+
+normative_outcome(source_chain, Case, cold_use_restricted_in_hot_absorbed_clay_vessel, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted) :-
+  legal_category(Case, clay_vessel),
+  legal_category(Case, absorbed_hot_issur).
+
+normative_outcome(source_chain, Case, liquid_or_brine_forbidden_if_unwashable, claim_yd_91_2_impossible_to_rinse_liquid_forbidden) :-
+  legal_category(Case, cold_forbidden_vessel),
+  legal_category(Case, brine_or_liquid),
+  legal_category(Case, cannot_rinse).
+
+normative_outcome(source_chain, Case, pressing_need_treated_as_bediavad, claim_yd_91_2_pressing_need_guest_bediavad) :-
+  legal_category(Case, pressing_need_or_guest),
+  legal_category(Case, cold_forbidden_vessel).
+
+normative_outcome(source_chain, Case, scrubbing_required, claim_yd_91_2_grease_pressure_requires_scrubbing) :-
+  legal_category(Case, grease_or_pressure_contact).
+
+normative_outcome(source_chain, Case, raw_roast_washing_custom_boundary, claim_yd_91_2_raw_roast_washing_custom_boundary) :-
+  legal_category(Case, raw_meat),
+  legal_category(Case, roasting_intended),
+  legal_category(Case, custom_washes_before_roasting).
+
+normative_outcome(source_chain, Case, dry_food_no_rinsing_refined, claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined) :-
+  legal_category(Case, completely_dry),
+  legal_category(Case, cold_absorption_or_clean_washed_vessel).

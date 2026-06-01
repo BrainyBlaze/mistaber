@@ -1,16 +1,21 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_6/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_6/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-----------------------------------+-------------------------------------------------------+-------------------------------------------------+
-| computed_0 | c0                                | computed_2                                            | computed_3                                      |
-+------------+-----------------------------------+-------------------------------------------------------+-------------------------------------------------+
-| mechaber   | case_boundary_neither_piece_fatty | kelipah_sufficient_when_neither_piece_fatty           | claim_yd_91_6_nonfat_contact_peeling_suffices   |
-| mechaber   | case_boundary_one_piece_fatty     | fatty_piece_entirely_forbidden                        | claim_yd_91_6_fatty_piece_forbids_both_entirely |
-| mechaber   | case_boundary_one_piece_fatty     | neighboring_piece_entirely_forbidden_by_fat_diffusion | claim_yd_91_6_fatty_piece_forbids_both_entirely |
-+------------+-----------------------------------+-------------------------------------------------------+-------------------------------------------------+
++--------------+-----------------------------+---------------------------------------------+---------------------------------------------+
+| computed_0   | c0                          | computed_2                                  | computed_3                                  |
++--------------+-----------------------------+---------------------------------------------+---------------------------------------------+
+| rema         | case_current_practice_sixty | current_practice_all_salting_measured_sixty | claim_yd_91_6_current_practice_sixty_caveat |
+| source_chain | case_current_practice_sixty | salted_like_roasted_origin                  | claim_yd_91_6_salted_like_roasted_origin    |
+| source_chain | case_lower_fatty_salted     | lower_salty_fatty_requires_sixty            | claim_yd_91_6_lower_upper_salting_boundary  |
+| source_chain | case_lower_fatty_salted     | talmud_fat_diffusion_origin                 | claim_yd_91_6_talmud_fat_diffusion_origin   |
+| source_chain | case_upper_salted_boundary  | upper_salty_kelipah_boundary                | claim_yd_91_6_lower_upper_salting_boundary  |
+| source_chain | case_rabbinic_no_fat        | rabbinic_no_fat_leniency                    | claim_yd_91_6_rabbinic_no_fat_leniency      |
+| source_chain | case_talmud_fat_source      | talmud_fat_diffusion_origin                 | claim_yd_91_6_talmud_fat_diffusion_origin   |
+| source_chain | case_roasted_salt_source    | salted_like_roasted_origin                  | claim_yd_91_6_salted_like_roasted_origin    |
++--------------+-----------------------------+---------------------------------------------+---------------------------------------------+
 
 [stderr]
-{"total_ms":3992,"strata":[{"stratum":0,"rules":32,"recursive":false,"iterations":1,"duration_ms":3575,"ops":[{"op":"union","calls":32,"duration_ms":3538},{"op":"join","calls":3,"duration_ms":3},{"op":"scan","calls":35,"duration_ms":19},{"op":"filter","calls":6,"duration_ms":8},{"op":"project","calls":3,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":417,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":410},{"op":"scan","calls":8,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 21 interned (1424 bytes)
+{"total_ms":1364,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":1300,"ops":[{"op":"scan","calls":76,"duration_ms":7},{"op":"join","calls":7,"duration_ms":0},{"op":"project","calls":10,"duration_ms":1},{"op":"filter","calls":17,"duration_ms":3},{"op":"union","calls":69,"duration_ms":1285}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":64,"ops":[{"op":"diff","calls":2,"duration_ms":63},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":8}
+Symbols: 42 interned (2309 bytes)

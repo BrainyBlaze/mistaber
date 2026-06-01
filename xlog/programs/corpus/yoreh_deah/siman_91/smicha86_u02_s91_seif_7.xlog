@@ -26,46 +26,45 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_7, "Shulchan Arukh, Yoreh De'ah 91:7").
-
-source_claim(claim_yd_91_7_raw_meat_salt_degree_distinction, ref_yd_91_7, "The distinction between food that is edible because of its salt and food that is inedible because of its salt applies to raw meat.").
-source_claim(claim_yd_91_7_hot_roast_into_salted_food_kelipah, ref_yd_91_7, "Hot roasted meat that fell into salted food requires peeling even when the salted food remains edible because of its salt.").
-source_claim(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, ref_yd_91_7, "If the hot roasted meat has cracks or is spiced with spices, it is entirely forbidden.").
-source_claim(claim_yd_91_7_rema_baked_cooked_extension, ref_yd_91_7, "Rema extends the same law to baked and cooked foods.").
-source_claim(claim_yd_91_7_rema_cold_stringency_without_great_loss, ref_yd_91_7, "Rema records an opinion applying the same law even when the foods are cold, and says to follow it when there is no great loss.").
-
-supports_claim(rule_yd_91_7_raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction).
-supports_claim(rule_yd_91_7_hot_roast_edible_salt_requires_kelipah, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
-supports_claim(rule_yd_91_7_hot_roast_cracked_entirely_forbidden, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
-supports_claim(rule_yd_91_7_hot_roast_spiced_entirely_forbidden, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
-supports_claim(rule_yd_91_7_rema_baked_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
-supports_claim(rule_yd_91_7_rema_cooked_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
-supports_claim(rule_yd_91_7_rema_cold_requires_kelipah_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_7_raw_meat_salt_degree_distinction).
 holds_in(mechaber, mechaber, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
 holds_in(mechaber, mechaber, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
 holds_in(rema, rema, claim_yd_91_7_rema_baked_cooked_extension).
 holds_in(rema, rema, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+holds_in(source_chain, source_chain, claim_yd_91_7_talmud_rambam_roast_kutach_origin).
+holds_in(source_chain, source_chain, claim_yd_91_7_hot_into_cold_kelipah_mechanics).
+holds_in(source_chain, source_chain, claim_yd_91_7_cracks_spices_no_sixty_caveat).
+holds_in(source_chain, source_chain, claim_yd_91_7_baked_cooked_softness_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_7_milk_target_remains_permitted_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_7_hot_milk_lower_gavar_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_7_great_loss_two_leniencies_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_7_pickled_as_cooked_question).
 
 condition(claim_yd_91_7_raw_meat_salt_degree_distinction, raw_meat).
-condition(claim_yd_91_7_raw_meat_salt_degree_distinction, edible_due_to_salt).
-condition(claim_yd_91_7_raw_meat_salt_degree_distinction, inedible_due_to_salt).
 condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, hot_roasted).
 condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, fell_into_salted_food).
-condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, edible_due_to_salt).
-condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, hot_roasted).
 condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, cracked).
 condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, spiced).
 condition(claim_yd_91_7_rema_baked_cooked_extension, baked).
 condition(claim_yd_91_7_rema_baked_cooked_extension, cooked).
 condition(claim_yd_91_7_rema_cold_stringency_without_great_loss, cold).
 condition(claim_yd_91_7_rema_cold_stringency_without_great_loss, no_great_loss).
+condition(claim_yd_91_7_hot_milk_lower_gavar_boundary, hot_milk).
+condition(claim_yd_91_7_great_loss_two_leniencies_boundary, great_loss).
+condition(claim_yd_91_7_pickled_as_cooked_question, pickled_twenty_four_hours).
+
+exception_to(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
+exception_to(claim_yd_91_7_hot_milk_lower_gavar_boundary, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
+exception_to(claim_yd_91_7_great_loss_two_leniencies_boundary, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+conflict(claim_yd_91_7_hot_roast_into_salted_food_kelipah, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, cracks_spices_expand_beyond_kelipah).
+conflict(claim_yd_91_7_rema_cold_stringency_without_great_loss, claim_yd_91_7_great_loss_two_leniencies_boundary, great_loss_cold_roast_boundary).
 
 normative_outcome(mechaber, Case, raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction) :-
   legal_category(Case, raw_meat).
@@ -97,3 +96,30 @@ normative_outcome(rema, Case, cold_kelipah_stringency_without_great_loss, claim_
   legal_category(Case, cold),
   legal_category(Case, fell_into_salted_food),
   legal_category(Case, no_great_loss).
+
+normative_outcome(source_chain, Case, talmud_rambam_roast_kutach_origin, claim_yd_91_7_talmud_rambam_roast_kutach_origin) :-
+  legal_category(Case, roast_kutach_source).
+
+normative_outcome(source_chain, Case, hot_into_cold_kelipah_mechanics, claim_yd_91_7_hot_into_cold_kelipah_mechanics) :-
+  legal_category(Case, hot_roasted),
+  legal_category(Case, cold_liquid).
+
+normative_outcome(source_chain, Case, cracks_spices_no_sixty_caveat, claim_yd_91_7_cracks_spices_no_sixty_caveat) :-
+  legal_category(Case, hot_roasted),
+  legal_category(Case, cracked_or_spiced).
+
+normative_outcome(source_chain, Case, baked_cooked_softness_absorption_boundary, claim_yd_91_7_baked_cooked_softness_boundary) :-
+  legal_category(Case, softened_by_roasting_baking_or_cooking).
+
+normative_outcome(source_chain, Case, milk_target_remains_permitted_if_unsalted, claim_yd_91_7_milk_target_remains_permitted_boundary) :-
+  legal_category(Case, cold_milk_unsalted).
+
+normative_outcome(source_chain, Case, hot_milk_lower_gavar_stricter, claim_yd_91_7_hot_milk_lower_gavar_boundary) :-
+  legal_category(Case, hot_milk).
+
+normative_outcome(source_chain, Case, do_not_combine_great_loss_and_salt_leniencies, claim_yd_91_7_great_loss_two_leniencies_boundary) :-
+  legal_category(Case, great_loss),
+  legal_category(Case, partly_salted).
+
+normative_outcome(source_chain, Case, pickled_as_cooked_open_question, claim_yd_91_7_pickled_as_cooked_question) :-
+  legal_category(Case, pickled_twenty_four_hours).

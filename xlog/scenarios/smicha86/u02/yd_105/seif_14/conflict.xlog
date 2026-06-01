@@ -1,22 +1,21 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.
 
-item(case_salt_taste_absorbed_blood_limited_spread).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, blood_absorbed_salt).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, placed_in_pot).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, has_sixty_against_salt).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, salt_imparts_taste).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, forbidden_due_to_blood).
-legal_category(case_salt_taste_absorbed_blood_limited_spread, original_blood_cannot_travel).
+item(case_derivative_blood_salt_still_tastes_has_sixty).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, blood_absorbed_salt).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, placed_in_pot).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, has_sixty_against_salt).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, salt_imparts_taste).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, derivative_blood_absorption).
+legal_category(case_derivative_blood_salt_still_tastes_has_sixty, original_blood_cannot_travel).
 
+expected_normative(mechaber, case_derivative_blood_salt_still_tastes_has_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+expected_normative(rema, case_derivative_blood_salt_still_tastes_has_sixty, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_normative(rema, case_derivative_blood_salt_still_tastes_has_sixty, salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_normative(rema, case_derivative_blood_salt_still_tastes_has_sixty, derivative_does_not_extend_prohibition, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_salt_taste_absorbed_blood_limited_spread, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
-expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
-expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
-expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, derivative_does_not_extend_prohibition, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,3 +32,27 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_exception(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden, claim_yd_105_14_intrinsic_forbidden_salt_boundary).
+expected_exception(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty, claim_yd_105_14_blood_set_salt_boundary).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+
+?- exception_to(ClaimA, ClaimB).

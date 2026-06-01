@@ -1,45 +1,80 @@
 slice_id: smicha86_u01_s87_seif_5
-generated_at: '2026-05-25T16:18:38Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T12:59:42+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/positive.xlog
-    purpose: "Completed poultry eggs with white and yolk may be eaten with milk."
-    source_claims:
-      - claim_yd_87_5_complete_egg_with_milk
-    expected_outputs:
-      - "normative_outcome(mechaber, case_complete_poultry_egg_with_milk, permitted, claim_yd_87_5_complete_egg_with_milk)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/negative.xlog
-    purpose: "Yolk-only poultry eggs may not be cooked with milk."
-    source_claims:
-      - claim_yd_87_5_yolk_only_no_cooking_with_milk
-    expected_outputs:
-      - "normative_outcome(mechaber, case_yolk_only_egg_cooked_with_milk, prohibited, claim_yd_87_5_yolk_only_no_cooking_with_milk)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/boundary.xlog
-    purpose: "Completed poultry eggs remain permitted with milk even when attached by sinews."
-    source_claims:
-      - claim_yd_87_5_complete_egg_with_milk
-    expected_outputs:
-      - "normative_outcome(mechaber, case_complete_attached_poultry_egg_with_milk, permitted, claim_yd_87_5_complete_egg_with_milk)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/conflict.xlog
-    purpose: "The after-eating permission limits the cooking prohibition and introduces no conflict fact."
-    source_claims:
-      - claim_yd_87_5_yolk_only_afterward_milk_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_5_complete_egg_with_milk
-      - claim_yd_87_5_yolk_only_no_cooking_with_milk
-      - claim_yd_87_5_yolk_only_afterward_milk_permitted
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_5, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_5/positive.xlog
+  purpose: Complete poultry eggs with white and yolk are permitted with milk in the
+    Mechaber baseline and upstream Bavli/Rambam chain.
+  source_claims:
+  - claim_yd_87_5_complete_egg_with_milk
+  - claim_yd_87_5_bavli_complete_eggs_with_milk
+  - claim_yd_87_5_rambam_complete_eggs_with_milk
+  expected_outputs:
+  - 3 normative_outcome rows
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_5/negative.xlog
+  purpose: Yolk-only poultry eggs cooked with milk are prohibited in the primary rule
+    and Kaf practical stringency.
+  source_claims:
+  - claim_yd_87_5_yolk_only_no_cooking_with_milk
+  - claim_yd_87_5_kaf_yolk_only_meatlike_with_milk
+  expected_outputs:
+  - 2 normative_outcome rows
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_5/boundary.xlog
+  purpose: Test attached, soft-shell, natural-laying, after-the-fact, custom, and
+    living-limb boundaries introduced by commentary/upstream sources.
+  source_claims:
+  - claim_yd_87_5_yerushalmi_attached_egg_boundary
+  - claim_yd_87_5_shach_soft_complete_lchatchila_stringency
+  - claim_yd_87_5_kaf_natural_laid_soft_egg_permitted
+  - claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai
+  expected_outputs:
+  - 13 normative_outcome rows
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_5/conflict.xlog
+  purpose: Verify explicit conflict facts and the split between Mechaber/Shach after-eating
+    leniency and Kaf-reported later stringency.
+  source_claims:
+  - claim_yd_87_5_kaf_after_yolk_later_stringency
+  - claim_yd_87_5_yolk_only_afterward_milk_permitted
+  expected_outputs:
+  - 3 normative_outcome rows
+  - 4 conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_5/provenance.xlog
+  purpose: All expanded source claims and support facts are queryable.
+  source_claims:
+  - claim_yd_87_5_complete_egg_with_milk
+  - claim_yd_87_5_yolk_only_no_cooking_with_milk
+  - claim_yd_87_5_yolk_only_afterward_milk_permitted
+  - claim_yd_87_5_bavli_complete_eggs_with_milk
+  - claim_yd_87_5_yerushalmi_attached_egg_boundary
+  - claim_yd_87_5_rambam_complete_eggs_with_milk
+  - claim_yd_87_5_taz_attached_egg_meatlike_boundary
+  - claim_yd_87_5_taz_hard_shell_bedieved_not_meat
+  - claim_yd_87_5_shach_complete_attached_rabbinic_leniency
+  - claim_yd_87_5_shach_soft_complete_lchatchila_stringency
+  - claim_yd_87_5_shach_soft_unattached_bedieved_permitted
+  - claim_yd_87_5_shach_attached_soft_bedieved_prohibited
+  - claim_yd_87_5_shach_yolk_only_language_means_eating
+  - claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached
+  - claim_yd_87_5_kaf_custom_complete_egg_no_milk
+  - claim_yd_87_5_kaf_bedieved_milk_mixture_permitted
+  - claim_yd_87_5_kaf_natural_laid_soft_egg_permitted
+  - claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai
+  - claim_yd_87_5_kaf_yolk_only_meatlike_with_milk
+  - claim_yd_87_5_kaf_after_yolk_later_stringency
+  - claim_yd_87_5_gra_complete_egg_tanna_kamma_source
+  - claim_yd_87_5_gra_after_yolk_rabbinic_fowl_leniency
+  - claim_yd_87_5_beer_hagolah_complete_egg_braita_source
+  - claim_yd_87_5_beer_hagolah_yolk_only_poskim_source
+  - claim_yd_87_5_beer_hagolah_after_yolk_source
+  - claim_yd_87_5_pitchei_attached_egg_bj_boundary
+  - claim_yd_87_5_pitchei_natural_laid_soft_egg
+  expected_outputs:
+  - 27 source_claim rows
+  - 28 supports_claim rows
