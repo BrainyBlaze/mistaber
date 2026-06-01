@@ -1,25 +1,76 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_7/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------------+---------------------------------------------------------------------------------------------+
-| c0                                         | c2                                                                                          |
-+--------------------------------------------+---------------------------------------------------------------------------------------------+
-| claim_yd_87_7_fetus_cooking_eating_liable  | Cooking a fetus with milk is liable, and eating that mixture is liable.                     |
-| claim_yd_87_7_nonmeat_parts_cooking_exempt | Cooking placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt. |
-| claim_yd_87_7_nonmeat_parts_eating_exempt  | Eating placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt.  |
-+--------------------------------------------+---------------------------------------------------------------------------------------------+
++------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                   | c1                                                     | c2                                                                                                                                                                 |
++------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_7_fetus_cooking_eating_liable            | ref_shulchan_arukh_yoreh_deah_87_7                     | Cooking a fetus with milk is liable, and eating that mixture is liable.                                                                                            |
+| claim_yd_87_7_nonmeat_parts_cooking_exempt           | ref_shulchan_arukh_yoreh_deah_87_7                     | Cooking placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt from lashes.                                                            |
+| claim_yd_87_7_nonmeat_parts_eating_exempt            | ref_shulchan_arukh_yoreh_deah_87_7                     | Eating placenta, skin, tendons, bones, horn bases, or soft hoof parts with milk is exempt from lashes.                                                             |
+| claim_yd_87_7_shach_exempt_but_forbidden             | ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_22_1  | Shach says the exempt listed body-part cases are nevertheless prohibited.                                                                                          |
+| claim_yd_87_7_baer_hetev_exempt_but_forbidden        | ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_19      | Ba'er Hetev records that both cooking and eating in the exempt cases remain prohibited.                                                                            |
+| claim_yd_87_7_kaf_exempt_but_forbidden               | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_66_1  | Kaf HaChayim records that the listed no-lashes cases are still prohibited for both eating and cooking.                                                             |
+| claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_67_1  | Kaf HaChayim records that cooking the listed skin, sinew, and related parts with whey, slaughtered milk, or male milk is forbidden to eat.                         |
+| claim_yd_87_7_kaf_meatlike_skin_doubt                | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_68_1  | Kaf HaChayim records a doubt whether skins that are Torah-level meat, such as fetus skin, are forbidden in eating and benefit for meat with milk.                  |
+| claim_yd_87_7_kaf_hard_bones_rabbinic                | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_69_1  | Kaf HaChayim records that even hard bones prohibit meat with milk rabbinically.                                                                                    |
+| claim_yd_87_7_kaf_bone_marrow_practical_boundary     | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_70_1  | Kaf HaChayim is stringent when a hollow bone that commonly contains marrow may release marrow into a milk dish without sixty, but old dry bones are not a concern. |
+| claim_yd_87_7_gra_skin_placenta_source_chain         | ref_beur_hagra_on_shulchan_arukh_yoreh_deah_87_20      | Gra links placenta and skin exemptions to the Chullin source chain excluding placenta and related nonmeat parts.                                                   |
+| claim_yd_87_7_gra_sinews_bones_source_chain          | ref_beur_hagra_on_shulchan_arukh_yoreh_deah_87_21      | Gra links sinews, bones, horn bases, and hoof-part boundaries to the Chullin source chain.                                                                         |
+| claim_yd_87_7_beer_hagolah_fetus_source_chain        | ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_17    | Be'er HaGolah cites Shmuel's teaching as the source for fetus liability.                                                                                           |
+| claim_yd_87_7_beer_hagolah_nonmeat_source_chain      | ref_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_18    | Be'er HaGolah cites the baraita as the source for the listed nonmeat-part exemptions.                                                                              |
+| claim_yd_87_7_pitchei_bone_marrow_stringency         | ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15 | Pitchei Teshuva records Minchat Yaakov's stringency for a hollow bone in a milk dish where marrow may have melted without sixty.                                   |
+| claim_yd_87_7_pitchei_bone_marrow_leniency           | ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15 | Pitchei Teshuva records Beit Lechem Yehuda's leniency not to presume that marrow was present in the hollow bone.                                                   |
+| claim_yd_87_7_pitchei_meatlike_skin_doubt            | ref_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_87_15 | Pitchei Teshuva records Peri Megadim's doubt whether skins classified as meat by Rambam are also meat for meat-with-milk eating and benefit.                       |
+| claim_yd_87_7_chullin_fetus_inclusion                | ref_chullin_113b_5                                     | Chullin derives inclusion of fetus in the meat-with-milk prohibition.                                                                                              |
+| claim_yd_87_7_chullin_placenta_exclusion             | ref_chullin_113b_6                                     | Chullin derives exclusion of placenta from meat-with-milk liability.                                                                                               |
+| claim_yd_87_7_chullin_milk_exclusions                | ref_chullin_113b_7                                     | Chullin derives exclusion of male milk, slaughtered milk, and impure milk from the Torah meat-with-milk liability.                                                 |
+| claim_yd_87_7_rambam_nonstandard_milk_exemptions     | ref_mishneh_torah_forbidden_foods_9_6                  | Rambam codifies exemptions from meat-with-milk lashes for whey, milk from a dead animal, male milk, and blood with milk.                                           |
+| claim_yd_87_7_rambam_fetus_and_nonmeat_boundary      | ref_mishneh_torah_forbidden_foods_9_7                  | Rambam codifies liability for cooking and eating fetus with milk and exemption for placenta, skin, sinews, bones, horn bases, and soft hooves.                     |
+| claim_yd_87_7_peri_megadim_exempt_but_forbidden      | ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3   | Peri Megadim records that the exempt listed cases are at least rabbinically prohibited to eat.                                                                     |
+| claim_yd_87_7_peri_megadim_hard_bones_rabbinic       | ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3   | Peri Megadim indicates that hard bones also prohibit meat with milk rabbinically.                                                                                  |
+| claim_yd_87_7_peri_megadim_meatlike_skin_doubt       | ref_peri_megadim_on_yoreh_deah_siftei_daat_87_22_1_3   | Peri Megadim raises a doubt whether skins that are Torah-level meat are also forbidden in eating and benefit for meat with milk.                                   |
++------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+-------------------------------------------+--------------------------------------------+
-| c0                                        | c1                                         |
-+-------------------------------------------+--------------------------------------------+
-| rule_yd_87_7_fetus_cooking_liability      | claim_yd_87_7_fetus_cooking_eating_liable  |
-| rule_yd_87_7_fetus_eating_liability       | claim_yd_87_7_fetus_cooking_eating_liable  |
-| rule_yd_87_7_nonmeat_parts_cooking_exempt | claim_yd_87_7_nonmeat_parts_cooking_exempt |
-| rule_yd_87_7_nonmeat_parts_eating_exempt  | claim_yd_87_7_nonmeat_parts_eating_exempt  |
-+-------------------------------------------+--------------------------------------------+
++------------------------------------------------------+------------------------------------------------------+
+| c0                                                   | c1                                                   |
++------------------------------------------------------+------------------------------------------------------+
+| rule_yd_87_7_fetus_cooking_liability                 | claim_yd_87_7_fetus_cooking_eating_liable            |
+| rule_yd_87_7_fetus_cooking_liability                 | claim_yd_87_7_beer_hagolah_fetus_source_chain        |
+| rule_yd_87_7_fetus_cooking_liability                 | claim_yd_87_7_chullin_fetus_inclusion                |
+| rule_yd_87_7_fetus_cooking_liability                 | claim_yd_87_7_rambam_fetus_and_nonmeat_boundary      |
+| rule_yd_87_7_fetus_eating_liability                  | claim_yd_87_7_fetus_cooking_eating_liable            |
+| rule_yd_87_7_fetus_eating_liability                  | claim_yd_87_7_beer_hagolah_fetus_source_chain        |
+| rule_yd_87_7_fetus_eating_liability                  | claim_yd_87_7_chullin_fetus_inclusion                |
+| rule_yd_87_7_fetus_eating_liability                  | claim_yd_87_7_rambam_fetus_and_nonmeat_boundary      |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_nonmeat_parts_cooking_exempt           |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_gra_skin_placenta_source_chain         |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_gra_sinews_bones_source_chain          |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_beer_hagolah_nonmeat_source_chain      |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_chullin_placenta_exclusion             |
+| rule_yd_87_7_nonmeat_parts_cooking_exempt            | claim_yd_87_7_rambam_fetus_and_nonmeat_boundary      |
+| rule_yd_87_7_nonmeat_parts_eating_exempt             | claim_yd_87_7_nonmeat_parts_eating_exempt            |
+| rule_yd_87_7_nonmeat_parts_eating_exempt             | claim_yd_87_7_beer_hagolah_nonmeat_source_chain      |
+| rule_yd_87_7_nonmeat_parts_eating_exempt             | claim_yd_87_7_rambam_fetus_and_nonmeat_boundary      |
+| rule_yd_87_7_nonmeat_parts_prohibited_without_lashes | claim_yd_87_7_shach_exempt_but_forbidden             |
+| rule_yd_87_7_nonmeat_parts_prohibited_without_lashes | claim_yd_87_7_baer_hetev_exempt_but_forbidden        |
+| rule_yd_87_7_nonmeat_parts_prohibited_without_lashes | claim_yd_87_7_kaf_exempt_but_forbidden               |
+| rule_yd_87_7_nonmeat_parts_prohibited_without_lashes | claim_yd_87_7_peri_megadim_exempt_but_forbidden      |
+| rule_yd_87_7_nonstandard_milk_nonmeat_forbidden      | claim_yd_87_7_kaf_nonstandard_milk_nonmeat_forbidden |
+| rule_yd_87_7_nonstandard_milk_nonmeat_forbidden      | claim_yd_87_7_chullin_milk_exclusions                |
+| rule_yd_87_7_nonstandard_milk_nonmeat_forbidden      | claim_yd_87_7_rambam_nonstandard_milk_exemptions     |
+| rule_yd_87_7_meatlike_skin_stringency                | claim_yd_87_7_kaf_meatlike_skin_doubt                |
+| rule_yd_87_7_meatlike_skin_stringency                | claim_yd_87_7_pitchei_meatlike_skin_doubt            |
+| rule_yd_87_7_meatlike_skin_stringency                | claim_yd_87_7_peri_megadim_meatlike_skin_doubt       |
+| rule_yd_87_7_hard_bones_rabbinic_prohibition         | claim_yd_87_7_kaf_hard_bones_rabbinic                |
+| rule_yd_87_7_hard_bones_rabbinic_prohibition         | claim_yd_87_7_peri_megadim_hard_bones_rabbinic       |
+| rule_yd_87_7_bone_marrow_stringency                  | claim_yd_87_7_kaf_bone_marrow_practical_boundary     |
+| rule_yd_87_7_bone_marrow_stringency                  | claim_yd_87_7_pitchei_bone_marrow_stringency         |
+| rule_yd_87_7_bone_marrow_leniency                    | claim_yd_87_7_pitchei_bone_marrow_leniency           |
+| rule_yd_87_7_old_dry_bone_leniency                   | claim_yd_87_7_kaf_bone_marrow_practical_boundary     |
++------------------------------------------------------+------------------------------------------------------+
 
 [stderr]
-{"total_ms":3404,"strata":[{"stratum":0,"rules":60,"recursive":false,"iterations":1,"duration_ms":3181,"ops":[{"op":"scan","calls":88,"duration_ms":21},{"op":"join","calls":28,"duration_ms":3},{"op":"filter","calls":44,"duration_ms":6},{"op":"union","calls":60,"duration_ms":3145},{"op":"project","calls":16,"duration_ms":2}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":222,"ops":[{"op":"project","calls":8,"duration_ms":2},{"op":"diff","calls":4,"duration_ms":214},{"op":"scan","calls":16,"duration_ms":3},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
-Symbols: 25 interned (1378 bytes)
+{"total_ms":2449,"strata":[{"stratum":0,"rules":120,"recursive":false,"iterations":1,"duration_ms":2376,"ops":[{"op":"project","calls":1,"duration_ms":0},{"op":"union","calls":120,"duration_ms":2360},{"op":"scan","calls":120,"duration_ms":12}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":72,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":68},{"op":"scan","calls":16,"duration_ms":2},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":58}
+Symbols: 101 interned (8019 bytes)

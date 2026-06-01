@@ -1,52 +1,44 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_11.
 
-item(case_neveilah_skin_any_amount).
-item(case_tereifah_skin_any_amount).
-item(case_non_kosher_skin_any_amount).
-item(case_intrinsic_forbidden_rennet_thousand).
-item(case_mixed_rennet_less_than_sixty).
-legal_category(case_neveilah_skin_any_amount, neveilah_stomach_skin).
-legal_category(case_neveilah_skin_any_amount, cheese_setting_context).
-legal_category(case_neveilah_skin_any_amount, any_amount).
-legal_category(case_tereifah_skin_any_amount, tereifah_stomach_skin).
-legal_category(case_tereifah_skin_any_amount, cheese_setting_context).
-legal_category(case_tereifah_skin_any_amount, any_amount).
-legal_category(case_non_kosher_skin_any_amount, non_kosher_animal_stomach_skin).
-legal_category(case_non_kosher_skin_any_amount, cheese_setting_context).
-legal_category(case_non_kosher_skin_any_amount, any_amount).
-legal_category(case_intrinsic_forbidden_rennet_thousand, forbidden_rennet).
-legal_category(case_intrinsic_forbidden_rennet_thousand, intrinsically_forbidden_item).
-legal_category(case_intrinsic_forbidden_rennet_thousand, sole_coagulant).
-legal_category(case_intrinsic_forbidden_rennet_thousand, even_one_in_thousand).
-legal_category(case_mixed_rennet_less_than_sixty, forbidden_rennet).
-legal_category(case_mixed_rennet_less_than_sixty, permitted_coagulant_present).
-legal_category(case_mixed_rennet_less_than_sixty, mixed_coagulant_context).
-legal_category(case_mixed_rennet_less_than_sixty, less_than_sixty_ratio).
-
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_neveilah_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
-expected_normative(mechaber, case_tereifah_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
-expected_normative(mechaber, case_non_kosher_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
-expected_normative(rema, case_intrinsic_forbidden_rennet_thousand, not_nullified, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
-expected_normative(rema, case_intrinsic_forbidden_rennet_thousand, prohibited, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
-expected_normative(rema, case_mixed_rennet_less_than_sixty, prohibited, claim_yd_87_11_mixed_rennet_sixty_condition).
+legal_category(case_taste_boundary_taste, kosher_stomach_skin).
+legal_category(case_taste_boundary_taste, cheese_setting_context).
+legal_category(case_taste_boundary_taste, meat_taste_present).
+legal_category(case_taste_boundary_sixty, kosher_stomach_skin).
+legal_category(case_taste_boundary_sixty, cheese_setting_context).
+legal_category(case_taste_boundary_sixty, sixty_ratio).
+legal_category(case_intrinsic_boundary, non_kosher_animal_stomach_skin).
+legal_category(case_intrinsic_boundary, cheese_setting_context).
+legal_category(case_intrinsic_boundary, any_amount).
+legal_category(case_zvz_permitted, forbidden_rennet).
+legal_category(case_zvz_permitted, permitted_coagulant_present).
+legal_category(case_zvz_permitted, forbidden_coagulant_cannot_set_alone).
+legal_category(case_zvz_permitted, mixed_coagulant_context).
+legal_category(case_zvz_permitted, sixty_ratio).
+legal_category(case_zvz_disputed, forbidden_rennet).
+legal_category(case_zvz_disputed, permitted_coagulant_present).
+legal_category(case_zvz_disputed, mixed_coagulant_context).
+legal_category(case_zvz_disputed, forbidden_coagulant_can_set_alone).
+legal_category(case_zvz_disputed, dissenting_mateh_yehonatan_view).
+legal_category(case_skin_as_intestine, stomach_skin).
+legal_category(case_skin_as_intestine, forbidden_intestine_context).
+legal_category(case_skin_as_intestine, cheese_setting_context).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+expected_normative(mechaber, case_taste_boundary_taste, prohibited, claim_yd_87_11_kosher_stomach_skin_taste_forbids).
+expected_normative(shakh, case_taste_boundary_sixty, permitted, claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1).
+expected_normative(mechaber, case_intrinsic_boundary, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
+expected_normative(rema, case_zvz_permitted, permitted, claim_yd_87_11_mixed_rennet_sixty_condition).
+expected_normative(shakh, case_zvz_disputed, prohibited, claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1).
+expected_normative(mateh_yehonatan, case_zvz_disputed, permitted, claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_12).
+expected_normative(rambam, case_skin_as_intestine, prohibited, claim_yd_87_11_mishneh_torah_forbidden_foods_4_19).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
-
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
-
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-
-?- normative_outcome(World, Item, Outcome, Claim).
+actual_normative(World, Case, Outcome, Claim) :- normative_outcome(World, Case, Outcome, Claim).
+missing_expected(World, Case, Outcome, Claim) :- expected_normative(World, Case, Outcome, Claim), not actual_normative(World, Case, Outcome, Claim).
+unexpected_normative(World, Case, Outcome, Claim) :- actual_normative(World, Case, Outcome, Claim), not expected_normative(World, Case, Outcome, Claim).
+:- missing_expected(World, Case, Outcome, Claim).
+:- unexpected_normative(World, Case, Outcome, Claim).
+?- normative_outcome(World, Case, Outcome, Claim).

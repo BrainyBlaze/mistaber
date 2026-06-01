@@ -17,6 +17,18 @@ All source material was fetched through Sefaria MCP.
 | `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_6_lower_item_dominates_hot_cold_roast`, `claim_yd_105_6_hot_on_cold_requires_kelipah_only`, `claim_yd_105_6_cold_on_hot_no_sixty_forbids_all` |
 | `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-translations.json` | English translations listed for reviewer aid | same |
 | `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-links.json` | Commentary and link inventory | same |
+| `Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:72:1` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1` |
+| `Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:73:1` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1` |
+| `Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:38` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_105_38.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_38` |
+| `Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:39` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_105_39.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_39` |
+| `Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:20` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20` |
+| `Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:21` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21` |
+
+## Second-Pass Source Chain
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_6/linked-source-selection.yaml`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_6/second-pass-outcomes.yaml`
+- Selected linked sources: 6; skipped linked sources: 0
+- Mandatory re-encoding status: source-chain-expanded, with source claims and provenance scenario refreshed.
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |

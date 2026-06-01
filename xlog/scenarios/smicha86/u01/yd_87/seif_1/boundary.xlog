@@ -7,12 +7,51 @@ legal_category(case_non_cooked_benefit, non_cooked_manner).
 legal_category(case_non_cooked_benefit, not_torah_prohibited).
 legal_category(case_non_cooked_benefit, benefit_context).
 
+item(case_rabbinic_benefit).
+food(case_rabbinic_benefit).
+legal_category(case_rabbinic_benefit, meat_milk_mixture).
+legal_category(case_rabbinic_benefit, rabbinic_mixture).
+legal_category(case_rabbinic_benefit, not_torah_prohibited).
+legal_category(case_rabbinic_benefit, benefit_context).
+
+item(case_pickled_meat_milk).
+food(case_pickled_meat_milk).
+legal_category(case_pickled_meat_milk, meat_milk_mixture).
+legal_category(case_pickled_meat_milk, pickling_context).
+
+item(case_salted_meat_milk).
+food(case_salted_meat_milk).
+legal_category(case_salted_meat_milk, meat_milk_mixture).
+legal_category(case_salted_meat_milk, salting_context).
+
+item(case_unusual_eating).
+food(case_unusual_eating).
+legal_category(case_unusual_eating, meat_milk_mixture).
+legal_category(case_unusual_eating, cooked_meat_milk_mixture).
+legal_category(case_unusual_eating, unusual_eating_context).
+
+item(case_unusual_benefit).
+food(case_unusual_benefit).
+legal_category(case_unusual_benefit, meat_milk_mixture).
+legal_category(case_unusual_benefit, cooked_meat_milk_mixture).
+legal_category(case_unusual_benefit, unusual_benefit_context).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah).
+expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission).
+expected_normative(maharshal, case_non_cooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency).
+expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah).
+expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission).
+expected_normative(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_shach_rabbinic_benefit_permission).
+expected_normative(maharshal, case_rabbinic_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency).
+expected_normative(mechaber, case_pickled_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary).
+expected_normative(mechaber, case_salted_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary).
+expected_normative(mechaber, case_unusual_eating, prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited).
+expected_normative(mechaber, case_unusual_benefit, prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -28,4 +67,4 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
-?- normative_outcome(World, case_non_cooked_benefit, Outcome, Claim).
+?- normative_outcome(World, Item, Outcome, Claim).
