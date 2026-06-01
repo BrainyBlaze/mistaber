@@ -6,11 +6,34 @@ legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, salt_from_meat_salti
 legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, placed_in_pot).
 legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, lacks_sixty_against_salt).
 
-private pred actual_normative(symbol, symbol, symbol, symbol).
+item(case_intrinsic_forbidden_salt_with_taste).
+legal_category(case_intrinsic_forbidden_salt_with_taste, intrinsic_forbidden_salt).
+legal_category(case_intrinsic_forbidden_salt_with_taste, taste_producing_salt).
+legal_category(case_intrinsic_forbidden_salt_with_taste, salt_imparts_taste).
+
+expected_normative(source_chain, case_intrinsic_forbidden_salt_with_taste, taste_producing_salt_boundary, claim_yd_105_14_taste_producing_salt_boundary).
+expected_normative(source_chain, case_intrinsic_forbidden_salt_with_taste, intrinsic_forbidden_salt_not_covered_by_derivative_permission, claim_yd_105_14_intrinsic_forbidden_salt_boundary).
+
 private pred unexpected_permission(symbol, symbol, symbol).
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
 
 unexpected_permission(Item, Outcome, Claim) :-
   actual_normative(mechaber, Item, Outcome, Claim),

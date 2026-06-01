@@ -7,56 +7,62 @@
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_6/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:6`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:6` together with the cited commentary and upstream source chain.
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires the normal post-approval gate.
+All source material was fetched through Sefaria MCP. No direct HTTP or manual transcription was used.
 
 ## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 94:6` | `xlog/evidence/smicha86/u04/yd_94/seif_6/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | all `claim_yd_94_6_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 94:6` | `xlog/evidence/smicha86/u04/yd_94/seif_6/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 94:6` | `xlog/evidence/smicha86/u04/yd_94/seif_6/sources/seif-links.json` | Commentary and link inventory | same |
+| Source group | MCP evidence | Used for |
+| --- | --- | --- |
+| Base text and translations | `sources/seif-text.json`, `sources/seif-translations.json` | direct YD 94:6 claims |
+| Link inventory | `sources/seif-links.json` | source triage and skip ledger |
+| Selected linked sources | `sources/linked/*.json`; see `linked-source-selection.yaml` | 32 selected direct commentaries/super-commentaries |
+| Upstream source chain | `sources/linked/tur_yoreh_deah_94.json`, `beit_yosef_yoreh_deah_94.json`, `sefer_haterumah_*`, `avodah_zarah_76a.json`, `tosafot_on_avodah_zarah_76a.json`, `chullin_108b.json`, `mishneh_torah_forbidden_foods_9_23.json`, `deuteronomy_14_21.json` | Tur, Beit Yosef, Sefer HaTerumah, Talmud/Tosafot, Rambam, Torah |
+| Skipped links | `linked-source-selection.yaml` | 4 non-selected/cross-topic links with reasons |
 
 ## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat` | `YD 94:6` | Known absorbed meat in onions or vegetables cooked in a dairy pot requires sixty only against the absorbed meat. | absorbed_meat_measurement_limit | no |
-| `claim_yd_94_6_no_chanan_extension_because_all_permitted` | `YD 94:6` | Rema says chanan extension does not apply because everything remains permitted, so measurement is only against absorbed taste. | no_chanan_permitted_absorption_boundary | no |
-| `claim_yd_94_6_water_between_cookings_not_measured` | `YD 94:6` | Water boiled in the dairy pot within twenty-four hours before meat is not the measure target. | water_intermediate_not_measure_target | no |
-| `claim_yd_94_6_measure_only_against_milk_absorbed_by_pot` | `YD 94:6` | In that water-between-cookings case, measure only against milk absorbed by the pot. | absorbed_milk_measurement_limit | no |
+| Claim id | Source role | Claim summary | Needs escalation |
+| --- | --- | --- | --- |
+| `claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat` | direct YD 94:6 | Known absorbed meat in onions or vegetables cooked in a dairy pot requires sixty only against absorbed meat. | no |
+| `claim_yd_94_6_no_chanan_extension_because_all_permitted` | direct Rema | Chanan extension does not apply while everything remains permitted. | no |
+| `claim_yd_94_6_water_between_cookings_not_measured` | direct Rema | Water boiled in the dairy pot within twenty-four hours is not itself the measure target. | no |
+| `claim_yd_94_6_measure_only_against_milk_absorbed_by_pot` | direct Rema | The water-between-cookings case measures only against milk absorbed by the pot. | no |
+| `claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary` | second-pass source chain | Tur, Beit Yosef, Sefer HaTerumah, Taz, Shakh, Peri Megadim, and Kaf HaChayim confirm known absorbed-taste measurement rather than whole-vegetable measurement. | no |
+| `claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary` | second-pass source chain | Tosafot, Tur, Shakh, Gra, and Peri Megadim frame no-chanan as heter/nat-bar-nat absorption, not a broad exemption. | no |
+| `claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary` | second-pass source chain | Water cooked between dairy and meat use is an intermediate permitted-taste stage, so only absorbed milk remains relevant. | no |
+| `claim_yd_94_6_source_chain_forbidden_absorption_boundary` | second-pass boundary | If the absorbed food already contains meat-and-milk or other forbidden taste, the whole food can become the measure target. | no |
+| `claim_yd_94_6_source_chain_onion_food_status_boundary` | second-pass boundary | The XLOG records measurement target only; it does not unconditionally permit the onion or vegetable itself. | no |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6_sources.xlog`
 - `xlog/scenarios/smicha86/u04/yd_94/seif_6/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_94/seif_6/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
-
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Known absorbed meat in onions or vegetables cooked in a dairy pot emits the absorbed-meat-only measure and Rema's no-chanan boundary. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Unknown absorbed meat amount does not emit the known-amount measurement row. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Water boiled in a dairy pot before meat is excluded from measurement; milk absorbed by the pot remains the measure target. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | The measurement narrowing is not modeled as an authority conflict; any conflict row fails the scenario. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+The source facts are isolated in `_sources.xlog`. The main program contains the law and source-chain outcome rules. Scenario files encode expectations with XLOG constraints; there is no separate script oracle for legal correctness.
 
 ## Machine Validation Evidence
+| Scenario | Rows | Status |
+| --- | ---: | --- |
+| positive | 2 | pass |
+| negative | 0 | pass |
+| boundary | 7 | pass |
+| conflict | 0 | pass |
+| provenance | 60 | pass |
+
+- Machine status: `pass`
 - Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_6/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_6/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_6/explain/*.json`
-- Regression evidence: 48 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_94/seif_6/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_6/evidence-manifest.yaml`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_6/explain/*.json`
+- Second-pass ledger: `xlog/evidence/smicha86/u04/yd_94/seif_6/second-pass-outcomes.yaml`
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited base text, commentaries, and upstream sources.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority, dispute, exception, and boundary handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.

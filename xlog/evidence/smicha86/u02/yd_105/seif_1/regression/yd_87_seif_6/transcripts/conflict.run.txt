@@ -1,24 +1,29 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_6/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_6/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-----------------------------------+------------+------------------------------------------------+
-| computed_0 | c0                                | computed_2 | computed_3                                     |
-+------------+-----------------------------------+------------+------------------------------------------------+
-| rema       | case_gentile_pot_stoking          | prohibited | claim_yd_87_6_gentile_pot_stoking_stringency   |
-| rema       | case_mixed_dishwash_water_benefit | prohibited | claim_yd_87_6_mixed_dishwash_benefit_forbidden |
-| rema       | case_head_washing_vessel_use      | prohibited | claim_yd_87_6_ash_oven_vessel_stringency       |
-| rema       | case_winter_oven_pot_use          | prohibited | claim_yd_87_6_ash_oven_vessel_stringency       |
-| rema       | case_stringency_after_fact        | permitted  | claim_yd_87_6_after_fact_leniency              |
-| rema       | case_stringency_lenient_initial   | permitted  | claim_yd_87_6_after_fact_leniency              |
-+------------+-----------------------------------+------------+------------------------------------------------+
++--------------+-----------------------------------+------------+--------------------------------------------------+
+| computed_0   | c0                                | computed_2 | computed_3                                       |
++--------------+-----------------------------------+------------+--------------------------------------------------+
+| rema         | case_gentile_pot_stoking          | prohibited | claim_yd_87_6_gentile_pot_stoking_stringency     |
+| rema         | case_mixed_dishwash_water_benefit | prohibited | claim_yd_87_6_mixed_dishwash_benefit_forbidden   |
+| rema         | case_head_washing_vessel_use      | prohibited | claim_yd_87_6_ash_oven_vessel_stringency         |
+| rema         | case_stringency_after_fact        | permitted  | claim_yd_87_6_after_fact_leniency                |
+| rema         | case_stringency_lenient_initial   | permitted  | claim_yd_87_6_after_fact_leniency                |
+| shach        | case_head_washing_nonfood         | permitted  | claim_yd_87_6_shach_headwashing_not_benefit      |
+| kaf_hachayim | case_modern_oven_no_cooking       | permitted  | claim_yd_87_6_kaf_metal_and_modern_oven_leniency |
+| kaf_hachayim | case_tripod_hot_bread             | prohibited | claim_yd_87_6_kaf_tripod_bread_stringency        |
++--------------+-----------------------------------+------------+--------------------------------------------------+
 __xlog_query_1
-+----+----+----+
-| c0 | c1 | c2 |
-+----+----+----+
-+----+----+----+
++---------------------------------------+------------------------------------------+------------------------------+
+| c0                                    | c1                                       | c2                           |
++---------------------------------------+------------------------------------------+------------------------------+
+| claim_yd_87_6_shach_male_milk_scope   | claim_yd_87_6_male_milk_not_milk         | male_milk_scope_boundary     |
+| claim_yd_87_6_kaf_male_milk_scope     | claim_yd_87_6_male_milk_not_milk         | male_milk_scope_boundary     |
+| claim_yd_87_6_kaf_ash_common_leniency | claim_yd_87_6_ash_oven_vessel_stringency | ash_vessel_practice_boundary |
++---------------------------------------+------------------------------------------+------------------------------+
 
 [stderr]
-{"total_ms":3339,"strata":[{"stratum":0,"rules":111,"recursive":false,"iterations":1,"duration_ms":3249,"ops":[{"op":"filter","calls":47,"duration_ms":16},{"op":"project","calls":18,"duration_ms":2},{"op":"union","calls":111,"duration_ms":3203},{"op":"scan","calls":141,"duration_ms":19},{"op":"join","calls":30,"duration_ms":4}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":89,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":87},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
-Symbols: 72 interned (4418 bytes)
+{"total_ms":3289,"strata":[{"stratum":0,"rules":86,"recursive":false,"iterations":1,"duration_ms":3160,"ops":[{"op":"join","calls":65,"duration_ms":8},{"op":"filter","calls":104,"duration_ms":53},{"op":"scan","calls":151,"duration_ms":34},{"op":"union","calls":86,"duration_ms":3056},{"op":"project","calls":39,"duration_ms":4}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":128,"ops":[{"op":"project","calls":8,"duration_ms":1},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":125},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":11}
+Symbols: 104 interned (5353 bytes)

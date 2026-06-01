@@ -26,35 +26,12 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_92_2, "Shulchan Arukh, Yoreh De'ah 92:2").
-
-source_claim(claim_yd_92_2_no_milk_taste_all_permitted, ref_yd_92_2, "When milk falls into a meat pot and the piece on which the milk fell has no milk taste, everything is permitted.").
-source_claim(claim_yd_92_2_milk_taste_piece_forbidden, ref_yd_92_2, "If the affected piece has milk taste, that piece is forbidden.").
-source_claim(claim_yd_92_2_rema_piece_sixty_or_all_forbidden, ref_yd_92_2, "Rema rules that because we do not rely on a gentile taster, the affected piece requires sixty against the milk; if it lacks sixty, everything is forbidden.").
-source_claim(claim_yd_92_2_pot_sixty_against_piece_rest_permitted, ref_yd_92_2, "If the pot contents have sixty against the affected piece, the affected piece is forbidden and the rest is permitted.").
-source_claim(claim_yd_92_2_stirred_or_covered_all_joins, ref_yd_92_2, "If the pot was stirred from beginning to end, or was covered from the time the milk fell until the end, all contents join to nullify the milk taste.").
-source_claim(claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted, ref_yd_92_2, "Rema rules that if there was no stirring or covering, sixty in the pot against the milk drop forbids only the affected piece and permits the rest; immediate stirring or covering also lets the whole pot join.").
-source_claim(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, ref_yd_92_2, "If milk fell into soup or onto an unknown piece, the pot is stirred until mixed; if the pot has milk taste it is forbidden, if not it is permitted, and if no taster is available one measures by sixty.").
-source_claim(claim_yd_92_2_rema_stir_effective_only_immediate, ref_yd_92_2, "Rema records that some disagree and hold stirring helps only if done immediately after the prohibited matter fell, and that this is the custom.").
-
-supports_claim(rule_yd_92_2_no_milk_taste_all_permitted, claim_yd_92_2_no_milk_taste_all_permitted).
-supports_claim(rule_yd_92_2_milk_taste_piece_forbidden, claim_yd_92_2_milk_taste_piece_forbidden).
-supports_claim(rule_yd_92_2_rema_piece_sixty_required, claim_yd_92_2_rema_piece_sixty_or_all_forbidden).
-supports_claim(rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden, claim_yd_92_2_rema_piece_sixty_or_all_forbidden).
-supports_claim(rule_yd_92_2_pot_sixty_against_piece_rest_permitted, claim_yd_92_2_pot_sixty_against_piece_rest_permitted).
-supports_claim(rule_yd_92_2_stirred_begin_end_all_joins, claim_yd_92_2_stirred_or_covered_all_joins).
-supports_claim(rule_yd_92_2_covered_fall_to_end_all_joins, claim_yd_92_2_stirred_or_covered_all_joins).
-supports_claim(rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted, claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted).
-supports_claim(rule_yd_92_2_rema_immediate_stir_or_cover_all_joins, claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted).
-supports_claim(rule_yd_92_2_unknown_mix_milk_taste_forbidden, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
-supports_claim(rule_yd_92_2_unknown_mix_no_milk_taste_permitted, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
-supports_claim(rule_yd_92_2_unknown_no_taster_measure_sixty, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
-supports_claim(rule_yd_92_2_rema_late_stir_not_effective, claim_yd_92_2_rema_stir_effective_only_immediate).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_92_2_no_milk_taste_all_permitted).
 holds_in(mechaber, mechaber, claim_yd_92_2_milk_taste_piece_forbidden).
@@ -64,6 +41,12 @@ holds_in(mechaber, mechaber, claim_yd_92_2_stirred_or_covered_all_joins).
 holds_in(rema, rema, claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted).
 holds_in(mechaber, mechaber, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
 holds_in(rema, rema, claim_yd_92_2_rema_stir_effective_only_immediate).
+holds_in(source_chain, source_chain, claim_yd_92_2_drop_on_piece_outside_liquid_context).
+holds_in(source_chain, source_chain, claim_yd_92_2_partial_piece_in_liquid_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_2_current_practice_sixty_not_taste).
+holds_in(source_chain, source_chain, claim_yd_92_2_immediate_stir_cover_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_2_unknown_or_soup_mixing_boundary).
+holds_in(source_chain, source_chain, claim_yd_92_2_chullin_rambam_tur_source_chain).
 
 condition(claim_yd_92_2_no_milk_taste_all_permitted, milk_fell_into_meat_pot).
 condition(claim_yd_92_2_no_milk_taste_all_permitted, affected_piece_no_milk_taste).
@@ -87,9 +70,22 @@ condition(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, whole_pot_n
 condition(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, no_taster_available).
 condition(claim_yd_92_2_rema_stir_effective_only_immediate, stir_effective_only_immediate).
 condition(claim_yd_92_2_rema_stir_effective_only_immediate, custom_follows_immediate_requirement).
+condition(claim_yd_92_2_drop_on_piece_outside_liquid_context, drop_on_piece_outside_liquid).
+condition(claim_yd_92_2_drop_on_piece_outside_liquid_context, milk_drop_not_into_sauce).
+condition(claim_yd_92_2_partial_piece_in_liquid_boundary, piece_partly_in_liquid).
+condition(claim_yd_92_2_partial_piece_in_liquid_boundary, whole_piece_becomes_forbidden_by_transfer).
+condition(claim_yd_92_2_current_practice_sixty_not_taste, no_reliance_on_gentile_taste).
+condition(claim_yd_92_2_current_practice_sixty_not_taste, sixty_required_by_current_practice).
+condition(claim_yd_92_2_immediate_stir_cover_boundary, immediate_stir_or_cover).
+condition(claim_yd_92_2_immediate_stir_cover_boundary, late_stir_not_customarily_relied_on).
+condition(claim_yd_92_2_unknown_or_soup_mixing_boundary, milk_fell_into_soup_or_unknown_piece).
+condition(claim_yd_92_2_unknown_or_soup_mixing_boundary, mix_by_stirring_for_taste_or_sixty).
+condition(claim_yd_92_2_chullin_rambam_tur_source_chain, milk_drop_transfer_source_chain).
+condition(claim_yd_92_2_chullin_rambam_tur_source_chain, raavad_maggid_mishneh_rambam_boundary).
 
 exception_to(claim_yd_92_2_no_milk_taste_all_permitted, claim_yd_92_2_milk_taste_piece_forbidden).
 conflict(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, claim_yd_92_2_rema_stir_effective_only_immediate, late_stir_after_fall_dispute).
+conflict(claim_yd_92_2_stirred_or_covered_all_joins, claim_yd_92_2_rema_stir_effective_only_immediate, late_stir_effectiveness_boundary).
 
 normative_outcome(mechaber, Case, all_permitted_no_milk_taste, claim_yd_92_2_no_milk_taste_all_permitted) :-
   legal_category(Case, milk_fell_into_meat_pot),
@@ -149,3 +145,27 @@ normative_outcome(mechaber, Case, measure_sixty_when_no_taster, claim_yd_92_2_un
 normative_outcome(rema, Case, late_stir_not_relied_on_by_custom, claim_yd_92_2_rema_stir_effective_only_immediate) :-
   legal_category(Case, rema_custom),
   legal_category(Case, stirred_to_mix_late).
+
+normative_outcome(source_chain, Case, milk_drop_case_requires_piece_outside_liquid_context, claim_yd_92_2_drop_on_piece_outside_liquid_context) :-
+  legal_category(Case, milk_fell_into_meat_pot),
+  legal_category(Case, drop_on_piece_outside_liquid).
+
+normative_outcome(source_chain, Case, partial_piece_in_liquid_can_spread_prohibition, claim_yd_92_2_partial_piece_in_liquid_boundary) :-
+  legal_category(Case, milk_fell_into_meat_pot),
+  legal_category(Case, piece_partly_in_liquid).
+
+normative_outcome(source_chain, Case, current_practice_uses_sixty_not_taster, claim_yd_92_2_current_practice_sixty_not_taste) :-
+  legal_category(Case, milk_fell_into_meat_pot),
+  legal_category(Case, no_reliance_on_gentile_taste).
+
+normative_outcome(source_chain, Case, immediate_stir_or_cover_controls_joining, claim_yd_92_2_immediate_stir_cover_boundary) :-
+  legal_category(Case, milk_fell_into_meat_pot),
+  legal_category(Case, immediate_stir_or_cover).
+
+normative_outcome(source_chain, Case, late_stir_boundary_requires_custom_review, claim_yd_92_2_immediate_stir_cover_boundary) :-
+  legal_category(Case, milk_fell_into_soup_or_unknown_piece),
+  legal_category(Case, stirred_to_mix_late).
+
+normative_outcome(source_chain, Case, unknown_piece_or_soup_must_be_mixed_for_assessment, claim_yd_92_2_unknown_or_soup_mixing_boundary) :-
+  legal_category(Case, milk_fell_into_soup_or_unknown_piece),
+  legal_category(Case, stirred_to_mix).

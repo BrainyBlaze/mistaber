@@ -26,25 +26,59 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_9, "Shulchan Arukh, Yoreh De'ah 94:9").
-
-source_claim(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, ref_yd_94_9, "Honey cooked in a same-day meat pan and poured hot into a same-day dairy vessel is permitted.").
-source_claim(claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira, ref_yd_94_9, "The permission is because the absorbed taste is secondary transfer of permitted taste.").
-
-supports_claim(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
-supports_claim(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
 holds_in(mechaber, mechaber, claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
+holds_in(source_chain, source_chain, claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_9_source_chain_iruy_vessel_status_boundary).
 
 condition(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, honey_cooked_in_ben_yomo_meat_pan).
 condition(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, hot_honey_poured_into_ben_yomo_dairy_vessel).
 condition(claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira, nat_bar_nat_deheteira_context).
+condition(claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary, source_chain_actual_meat_milk_baseline).
+condition(claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary, source_chain_honey_not_actual_meat_milk).
+condition(claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary, source_chain_meat_gravy_not_in_scope).
+condition(claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary, source_chain_nat_bar_nat_deheteira).
+condition(claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary, source_chain_secondary_permitted_taste_only).
+condition(claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary, source_chain_clean_vessel_no_adhered_fat).
+condition(claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary, source_chain_noten_taam_lifgam_honey).
+condition(claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary, source_chain_actual_fat_alternate_rationale).
+condition(claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary, source_chain_rema_hefsed_or_custom_boundary).
+condition(claim_yd_94_9_source_chain_iruy_vessel_status_boundary, source_chain_hot_iruy_continuous_stream).
+condition(claim_yd_94_9_source_chain_iruy_vessel_status_boundary, source_chain_honey_permission_distinct_from_vessel_status).
+condition(claim_yd_94_9_source_chain_iruy_vessel_status_boundary, source_chain_ashkenazi_yd95_vessel_boundary).
 
 normative_outcome(mechaber, Case, honey_permitted_after_hot_transfer_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted) :-
   legal_category(Case, honey_cooked_in_ben_yomo_meat_pan),
   legal_category(Case, hot_honey_poured_into_ben_yomo_dairy_vessel),
   legal_category(Case, nat_bar_nat_deheteira_context).
+
+normative_outcome(source_chain, Case, actual_meat_milk_baseline_boundary_confirmed, claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_actual_meat_milk_baseline),
+  legal_category(Case, source_chain_honey_not_actual_meat_milk),
+  legal_category(Case, source_chain_meat_gravy_not_in_scope).
+
+normative_outcome(source_chain, Case, nat_bar_nat_clean_vessel_boundary_confirmed, claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_nat_bar_nat_deheteira),
+  legal_category(Case, source_chain_secondary_permitted_taste_only),
+  legal_category(Case, source_chain_clean_vessel_no_adhered_fat).
+
+normative_outcome(source_chain, Case, noten_taam_lifgam_honey_boundary_confirmed, claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_noten_taam_lifgam_honey),
+  legal_category(Case, source_chain_actual_fat_alternate_rationale),
+  legal_category(Case, source_chain_rema_hefsed_or_custom_boundary).
+
+normative_outcome(source_chain, Case, iruy_vessel_status_boundary_confirmed, claim_yd_94_9_source_chain_iruy_vessel_status_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_hot_iruy_continuous_stream),
+  legal_category(Case, source_chain_honey_permission_distinct_from_vessel_status),
+  legal_category(Case, source_chain_ashkenazi_yd95_vessel_boundary).

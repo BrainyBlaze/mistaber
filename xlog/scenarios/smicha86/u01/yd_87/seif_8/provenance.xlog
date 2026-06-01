@@ -1,4 +1,4 @@
-use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8_sources::{source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -11,9 +11,38 @@ private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
 expected_claim(claim_yd_87_8_milk_water_definition).
+expected_claim(claim_yd_87_8_shach_cross_reference_boundary).
+expected_claim(claim_yd_87_8_baer_hetev_shach_cross_reference).
+expected_claim(claim_yd_87_8_beer_hagolah_tur_rosh_source_chain).
+expected_claim(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+expected_claim(claim_yd_87_8_kaf_benefit_stringency).
+expected_claim(claim_yd_87_8_kaf_filtered_medical_preparation).
+expected_claim(claim_yd_87_8_kaf_distilled_no_taste_permission).
+expected_claim(claim_yd_87_8_peri_megadim_mechaber_practice).
+expected_claim(claim_yd_87_8_peri_megadim_double_doubt_unresolved).
+expected_claim(claim_yd_87_8_peleti_tosafot_rabbinic_view).
+expected_claim(claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water).
+
+expected_support(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_milk_water_definition).
+expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_shach_cross_reference_boundary).
+expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_baer_hetev_shach_cross_reference).
+expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_beer_hagolah_tur_rosh_source_chain).
+expected_support(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+expected_support(rule_yd_87_8_kaf_rabbinic_milk_water_boundary, claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic).
+expected_support(rule_yd_87_8_nesiubei_benefit_stringency, claim_yd_87_8_kaf_benefit_stringency).
+expected_support(rule_yd_87_8_filtered_medical_preparation, claim_yd_87_8_kaf_filtered_medical_preparation).
+expected_support(rule_yd_87_8_distilled_milk_water_medical_permission, claim_yd_87_8_kaf_distilled_no_taste_permission).
+expected_support(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_peri_megadim_mechaber_practice).
+expected_support(rule_yd_87_8_nesiubei_benefit_stringency, claim_yd_87_8_peri_megadim_mechaber_practice).
+expected_support(rule_yd_87_8_double_doubt_boundary, claim_yd_87_8_peri_megadim_double_doubt_unresolved).
+expected_support(rule_yd_87_8_peleti_rabbinic_view, claim_yd_87_8_peleti_tosafot_rabbinic_view).
+expected_support(rule_yd_87_8_milk_water_after_meat_wait, claim_yd_87_8_kaf_waiting_after_meat_medical_milk_water).
+
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_87_8, _).
+  source_claim(Claim, Ref, Text).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -22,9 +51,6 @@ missing_claim(Claim) :-
 unexpected_claim(Claim) :-
   actual_claim(Claim),
   not expected_claim(Claim).
-
-expected_support(rule_yd_87_8_nesiubei_torah_prohibition, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
-expected_support(rule_yd_87_8_milk_water_definition, claim_yd_87_8_milk_water_definition).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -42,5 +68,5 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_87_8, Text).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

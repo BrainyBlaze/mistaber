@@ -6,6 +6,7 @@ item(case_both_hot_meat_lid_on_dairy_pot_with_food).
 item(case_cold_lid_hot_pot_sweating).
 item(case_hot_lid_cold_pot_food_peel_possible).
 item(case_empty_pot_lid_contact).
+item(case_source_chain_review).
 
 legal_category(case_non_ben_yomo_lid_custom_no_need, pot_lid).
 legal_category(case_non_ben_yomo_lid_custom_no_need, non_ben_yomo).
@@ -34,6 +35,20 @@ legal_category(case_empty_pot_lid_contact, pot_lid).
 legal_category(case_empty_pot_lid_contact, empty_pot).
 legal_category(case_empty_pot_lid_contact, vessel_contact).
 
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, absorbed_taste_measure_by_taste_or_sixty).
+legal_category(case_source_chain_review, unknown_absorbed_amount_whole_pot_measure).
+legal_category(case_source_chain_review, non_ben_yomo_detrimental_taste_bedieved).
+legal_category(case_source_chain_review, pot_remains_restricted_for_meat_or_milk).
+legal_category(case_source_chain_review, other_foods_permitted_after_24h).
+legal_category(case_source_chain_review, lid_custom_tied_to_uncleanable_steam_residue).
+legal_category(case_source_chain_review, clean_or_need_loss_context_lenient).
+legal_category(case_source_chain_review, steam_yad_soledet_required_under_lid).
+legal_category(case_source_chain_review, cold_lid_hot_pot_sweat_transfer).
+legal_category(case_source_chain_review, hot_lid_cold_pot_not_continuous_irui).
+legal_category(case_source_chain_review, kelipah_or_cleaning_boundary).
+legal_category(case_source_chain_review, empty_or_dry_contact_permitted).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -50,6 +65,11 @@ expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, all_permitted
 expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, food_requires_kelipah_if_possible, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
 expected_normative(rema, case_empty_pot_lid_contact, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot).
 expected_normative(rema, case_empty_pot_lid_contact, all_permitted_when_pot_empty, claim_yd_93_1_empty_pot_lid_contact_permitted).
+expected_normative(source_chain, case_source_chain_review, absorbed_taste_measure_boundary_confirmed, claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary).
+expected_normative(source_chain, case_source_chain_review, non_ben_yomo_reuse_boundary_confirmed, claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary).
+expected_normative(source_chain, case_source_chain_review, lid_custom_cleanability_boundary_confirmed, claim_yd_93_1_source_chain_lid_custom_cleanability_boundary).
+expected_normative(source_chain, case_source_chain_review, steam_hand_solderet_boundary_confirmed, claim_yd_93_1_source_chain_steam_hand_solderet_boundary).
+expected_normative(source_chain, case_source_chain_review, hot_cold_lid_kelipah_boundary_confirmed, claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

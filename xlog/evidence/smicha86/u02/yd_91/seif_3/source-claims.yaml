@@ -1,26 +1,206 @@
 slice_id: smicha86_u02_s91_seif_3
-generated_at: '2026-05-25T23:34:20Z'
+generated_at: '2026-05-31T22:38:39+00:00'
 claims:
-  - id: claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
-    source_ref: ref_yd_91_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:3"
-    source_span: "Segment 3, meat touching bread"
-    normalized_claim: "Care must be taken that meat not touch bread; if meat touches the bread, the bread is forbidden to eat with cheese."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as both an initial-contact caution and the post-contact cheese-pairing prohibition."
-    rules:
-      - rule_yd_91_3_avoid_meat_bread_contact
-      - rule_yd_91_3_meat_touched_bread_forbidden_with_cheese
-  - id: claim_yd_91_3_cheese_touched_bread_forbidden_with_meat
-    source_ref: ref_yd_91_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:3"
-    source_span: "Segment 3, cheese touching bread"
-    normalized_claim: "Care must be taken that cheese not touch bread; if cheese touches the bread, the bread is forbidden to eat with meat."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded symmetrically for the cheese-contact case."
-    rules:
-      - rule_yd_91_3_avoid_cheese_bread_contact
-      - rule_yd_91_3_cheese_touched_bread_forbidden_with_meat
+- id: claim_yd_91_3_meat_touched_bread_forbidden_with_cheese
+  source_ref: ref_yd_91_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: second-pass source chain
+  normalized_claim: Care must be taken that meat not touch bread; if meat touches
+    the bread, the bread is forbidden to eat with cheese.
+  claim_role: rule
+  certainty: direct
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_avoid_meat_bread_contact
+  - rule_yd_91_3_meat_touched_bread_forbidden_with_cheese
+- id: claim_yd_91_3_cheese_touched_bread_forbidden_with_meat
+  source_ref: ref_yd_91_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: second-pass source chain
+  normalized_claim: Care must be taken that cheese not touch bread; if cheese touches
+    the bread, the bread is forbidden to eat with meat.
+  claim_role: rule
+  certainty: direct
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_avoid_cheese_bread_contact
+  - rule_yd_91_3_cheese_touched_bread_forbidden_with_meat
+- id: claim_yd_91_3_talmud_washing_no_kelipah_origin
+  source_ref: linked_chullin_107b_15_16
+  sefaria_ref: chullin_107b_15_16
+  source_span: second-pass source chain
+  normalized_claim: The upstream Talmudic cold-contact source requires washing but
+    not kelipah.
+  claim_role: upstream_source
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_talmud_washing_no_kelipah_origin
+- id: claim_yd_91_3_wet_contact_condition
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1
+  sefaria_ref: siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1
+  source_span: second-pass source chain
+  normalized_claim: The bread-contact restriction applies specifically when at least
+    one side is moist; ordinary dry contact is not the same concern.
+  claim_role: boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_wet_contact_condition
+  - rule_yd_91_3_dry_contact_no_cross_pairing_restriction
+- id: claim_yd_91_3_bread_contact_requires_washing_or_scraping
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  source_span: second-pass source chain
+  normalized_claim: Bread that absorbed meat or cheese contact may need washing, scraping,
+    or peeling depending on whether the contact was on a hard outer surface or soft
+    interior.
+  claim_role: remediation_boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_bread_contact_requires_washing_or_scraping
+- id: claim_yd_91_3_soft_or_roast_absorption_stricter
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  source_span: second-pass source chain
+  normalized_claim: Soft bread contact or roast gravy absorbed into bread is stricter;
+    ordinary washing may not suffice before eating it with the opposite food.
+  claim_role: exception
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_soft_bread_or_roast_absorption_stricter
+- id: claim_yd_91_3_raw_meat_blood_contact_requires_scraping
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1
+  source_span: second-pass source chain
+  normalized_claim: Raw meat or blood contact with bread requires scraping or peeling
+    of the contact place before eating with cheese.
+  claim_role: blood_boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_3_raw_meat_blood_contact_requires_scraping
+- id: claim_yd_91_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_4_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:4:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Siftei Kohen on Shulchan Arukh, Yoreh De''ah 91:4:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Shakh commentary on the YD 91:3 bread-contact rule
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_chullin_107b_15_16
+  source_ref: linked_chullin_107b_15_16
+  sefaria_ref: Chullin 107b:15-16
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Chullin 107b:15-16.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Talmud upstream source for cold contact requiring washing
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_baer_hetev_on_shulchan_arukh_yoreh_deah_91_4
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_4
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:4
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 91:4.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Baer Hetev digest on the YD 91:3 bread-contact rule
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_15_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_15_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:15:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:15:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_16_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:16:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:16:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_17_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:17:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:17:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Beer HaGolah source marker on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_4
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_4
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:4
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 91:4.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pitchei Teshuva commentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_peri_megadim_on_yoreh_deah_siftei_daat_91_4_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_4_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:4:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Siftei Da''at 91:4:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_kereti_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Kereti on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kereti commentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
+- id: claim_yd_91_3_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_4_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_4_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:4:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:3 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Mishbezot Zahav 91:4:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary on YD 91:3
+  rules:
+  - rule_yd_91_3_source_chain_provenance
 open_questions: []

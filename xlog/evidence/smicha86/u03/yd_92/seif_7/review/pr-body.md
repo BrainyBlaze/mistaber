@@ -3,63 +3,74 @@
 - Branch: `encode/smicha86/u03/yd-92/seif-7`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_92/seif_7/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:7`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the expanded second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:7` together with the selected seif-linked commentaries and close upstream/cross-reference sources.
+All source text used for claims was fetched through Sefaria MCP; direct HTTP and manual transcription remain disabled.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 92:7` | `xlog/evidence/smicha86/u03/yd_92/seif_7/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_92_7_pressing_need_sixty_leniency`, `claim_yd_92_7_rema_pressing_need_custom`, `claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted`, `claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel`, `claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah`, `claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails`, `claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling` |
-| `Shulchan Arukh, Yoreh De'ah 92:7` | `xlog/evidence/smicha86/u03/yd_92/seif_7/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 92:7` | `xlog/evidence/smicha86/u03/yd_92/seif_7/sources/seif-links.json` | Commentary and link inventory | same |
+## Source-Chain Expansion
+- Parsed `sources/seif-links.json`: 95 linked refs.
+- Selected linked refs fetched through Sefaria MCP: 89.
+- Skipped linked refs: 6, each with an explicit skip reason in `linked-source-selection.yaml`.
+- Added source module: `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7_sources.xlog`.
+- Moved direct `source_ref`, `source_claim`, and `supports_claim` facts out of the main law module and into the source module.
+- Added six second-pass source-chain claims covering pressing-need scope, urgent-pour boundary, floor-spill fire/heat boundary, stream continuity/kelipah boundary, hot receiving-pot lower-prevails scope, and lid boiling/steam boundary.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_92_7_pressing_need_sixty_leniency` | `YD 92:7` | Some permit in pressing circumstances, such as erev Shabbat, with sixty even when the drop is not opposite the sauce and not on the fire side. | leniency | no |
-| `claim_yd_92_7_rema_pressing_need_custom` | `YD 92:7` | Rema records that this pressing-need leniency is the custom. | gloss_custom | no |
-| `claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted` | `YD 92:7` | A hot forbidden floor spill away from the fire is second-vessel treatment; the pot is forbidden but the food is permitted because the lower item prevails. | gloss_boundary | no |
-| `claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel` | `YD 92:7` | An interrupted stream from a boiling pot to a cold pot is treated like a second vessel. | gloss_boundary | no |
-| `claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah` | `YD 92:7` | An uninterrupted yad-soledet stream is like pouring: the cold pot is forbidden, but the food remains permitted because pouring forbids only kelipah. | gloss_boundary | no |
-| `claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails` | `YD 92:7` | A stream reaching a hot first-vessel receiving pot forbids everything, even if the stream is cold, because the lower item prevails. | gloss_boundary | no |
-| `claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling` | `YD 92:7` | A drop on a lid is treated like a drop opposite the sauce when the pot has begun boiling and steam returns from the lid to the sauce. | gloss_rule | no |
+## Evidence Files
+| Artifact | Path |
+| --- | --- |
+| Source fetch log | `xlog/evidence/smicha86/u03/yd_92/seif_7/source-fetch-log.yaml` |
+| Linked source selection | `xlog/evidence/smicha86/u03/yd_92/seif_7/linked-source-selection.yaml` |
+| Source claims | `xlog/evidence/smicha86/u03/yd_92/seif_7/source-claims.yaml` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u03/yd_92/seif_7/second-pass-outcomes.yaml` |
+| Ontology grounding ledger | `xlog/evidence/smicha86/u03/yd_92/seif_7/grounding-ledger.yaml` |
+| QA set | `xlog/evidence/smicha86/u03/yd_92/seif_7/qa-set.yaml` |
+| QA run | `xlog/evidence/smicha86/u03/yd_92/seif_7/qa-run.yaml` |
+| Validation report | `xlog/evidence/smicha86/u03/yd_92/seif_7/validation-report.md` |
+
+## Second-Pass Claim Summary
+| Claim group | Count | Evidence |
+| --- | ---: | --- |
+| Direct YD 92:7 claims preserved/refined | 7 | `source-claims.yaml`, `second-pass-outcomes.yaml` |
+| Source-chain claims added | 6 | `source-claims.yaml`, `linked-source-selection.yaml` |
+| Rule-to-claim support facts | 19 | source module and provenance scenario |
+| Source refs queryable in provenance | 90 | source module and provenance transcript |
+
+Every first-pass claim and rule is marked `preserved` or `refined` in `second-pass-outcomes.yaml`; none are silently reused.
+No new public predicates were introduced. The grounding ledger reruns canonical reuse for the added source-chain semantics and records zero public predicate proposals.
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7_sources.xlog`
 - `xlog/scenarios/smicha86/u03/yd_92/seif_7/*.xlog`
 - `xlog/evidence/smicha86/u03/yd_92/seif_7/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The scenario files encode expected behavior with XLOG constraints; no transcript/string-substring oracle is used in place of real scenario constraints.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Pressing-need leniency with sixty and Rema custom acceptance. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Floor-spill second-vessel treatment, pot forbidden, food permitted, and no all-forbidden hot-first-vessel outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Interrupted stream, uninterrupted irui, hot first-vessel receiving pot, and boiling-lid boundaries. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Confirms no unsupported conflict rows are emitted. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Output rows | Run evidence |
+| --- | --- | ---: | --- |
+| positive | Pressing-need leniency with sixty and Rema custom acceptance. | 2 | `transcripts/positive.run.txt` |
+| negative | Floor-spill second-vessel treatment, pot forbidden, food permitted, and no all-forbidden hot-first-vessel outcome. | 3 | `transcripts/negative.run.txt` |
+| boundary | Stream, hot first-vessel, lid-drop, and source-chain commentary boundaries. | 12 | `transcripts/boundary.run.txt` |
+| conflict | Confirms no unsupported conflict rows are emitted. | 0 | `transcripts/conflict.run.txt` |
+| provenance | Source refs, source claims, and support facts are queryable from the source module. | 122 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_7/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u03/yd_92/seif_7/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json`
-- Regression evidence: 39 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_7/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u03/yd_92/seif_7/evidence-manifest.yaml`
+- `xlog run` and `xlog explain --format json` exited 0 for all five slice scenarios.
+- Official validator: `xlog/tools/run_xlog_slice_validation.py`.
+- Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_7/validation-report.md`.
+- Regression evidence: 39 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_7/regression/`.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Selected source-chain refs are sufficient and came through Sefaria MCP.
+- [ ] Direct and source-chain claims match the cited source artifacts.
+- [ ] Second-pass preserved/refined outcomes are acceptable.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority worlds, source-chain review world, and boundary cases are faithful.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.

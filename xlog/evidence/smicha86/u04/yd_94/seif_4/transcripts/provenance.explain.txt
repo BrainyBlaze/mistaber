@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 28,
+    "statements": 40,
     "cache_hits": 0,
-    "cache_misses": 28
+    "cache_misses": 40
   },
   "ast": {
-    "rules": 13,
-    "queries": 2,
+    "rules": 23,
+    "queries": 3,
     "prob_queries": 0
   },
   "stratification": {
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 16
+    "sccs": 18
   },
   "optimizer": {
     "status": "ok",
@@ -69,91 +69,181 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:efddc60d8592311c",
-      "head": "actual_claim(Claim)",
+      "rule_id": "rule:source:3:55642e2fe0e892dd",
+      "head": "expected_claim(claim_yd_94_4_source_chain_noten_taam_lifgam_boundary)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "efddc60d8592311c",
+      "generation_trace_hash": "55642e2fe0e892dd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:8db3efadb81c2b66",
+      "head": "expected_claim(claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "8db3efadb81c2b66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:2f731c729b54a55e",
+      "head": "expected_claim(claim_yd_94_4_source_chain_after_fact_reuse_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "2f731c729b54a55e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:3cd0c4c6b8174bae",
+      "head": "expected_claim(claim_yd_94_4_source_chain_other_foods_custom_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "3cd0c4c6b8174bae",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:84e5b09c92b78ca0",
+      "head": "expected_claim(claim_yd_94_4_source_chain_known_milk_measure_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "84e5b09c92b78ca0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:716aede4be1042af",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "716aede4be1042af",
       "support_relation_ids": ["source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:501319082174c573",
+      "rule_id": "rule:source:9:501319082174c573",
       "head": "missing_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:4",
+      "source_span": "rule_index:9",
       "generation_trace_hash": "501319082174c573",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:4f6e3cf4b82ca288",
+      "rule_id": "rule:source:10:4f6e3cf4b82ca288",
       "head": "unexpected_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
+      "source_span": "rule_index:10",
       "generation_trace_hash": "4f6e3cf4b82ca288",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:dd345d63f0bf3c39",
+      "rule_id": "rule:source:11:dd345d63f0bf3c39",
       "head": "expected_support(rule_yd_94_4_pot_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:11",
       "generation_trace_hash": "dd345d63f0bf3c39",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:5e22f1664c48a2f6",
+      "rule_id": "rule:source:12:5e22f1664c48a2f6",
       "head": "expected_support(rule_yd_94_4_food_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:12",
       "generation_trace_hash": "5e22f1664c48a2f6",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:d78dabfa23b38e62",
+      "rule_id": "rule:source:13:d78dabfa23b38e62",
       "head": "expected_support(rule_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:13",
       "generation_trace_hash": "d78dabfa23b38e62",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:4a6482a72fda8fec",
+      "rule_id": "rule:source:14:4a6482a72fda8fec",
       "head": "expected_support(rule_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:14",
       "generation_trace_hash": "4a6482a72fda8fec",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:c5aae15398d1fdd1",
+      "rule_id": "rule:source:15:f2a97a86d9a6e5f6",
+      "head": "expected_support(rule_yd_94_4_source_chain_noten_taam_lifgam_boundary, claim_yd_94_4_source_chain_noten_taam_lifgam_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "f2a97a86d9a6e5f6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:5f78e16ffc0905d6",
+      "head": "expected_support(rule_yd_94_4_source_chain_spoon_vs_pot_initial_boundary, claim_yd_94_4_source_chain_spoon_vs_pot_initial_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "5f78e16ffc0905d6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:d0a3e2ccf1e9b68e",
+      "head": "expected_support(rule_yd_94_4_source_chain_after_fact_reuse_boundary, claim_yd_94_4_source_chain_after_fact_reuse_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "d0a3e2ccf1e9b68e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:9c3329031f5c3f76",
+      "head": "expected_support(rule_yd_94_4_source_chain_other_foods_custom_boundary, claim_yd_94_4_source_chain_other_foods_custom_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "9c3329031f5c3f76",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:5e936d2fd6d9d6da",
+      "head": "expected_support(rule_yd_94_4_source_chain_known_milk_measure_boundary, claim_yd_94_4_source_chain_known_milk_measure_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "5e936d2fd6d9d6da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:20",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:763a75bfaaf0df2e",
+      "rule_id": "rule:source:21:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
+      "source_span": "rule_index:21",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:6c6a74236ade7bb1",
+      "rule_id": "rule:source:22:6c6a74236ade7bb1",
       "head": "unexpected_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:22",
       "generation_trace_hash": "6c6a74236ade7bb1",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
@@ -162,17 +252,25 @@ exit_code: 0
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:source_claim(Claim, ref_yd_94_4, Text)",
-      "query": "source_claim(Claim, ref_yd_94_4, Text)",
+      "query_id": "query:source:0:source_ref(Ref, Display)",
+      "query": "source_ref(Ref, Display)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []
     },
     {
-      "query_id": "query:source:1:supports_claim(Rule, Claim)",
-      "query": "supports_claim(Rule, Claim)",
+      "query_id": "query:source:1:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
       "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []

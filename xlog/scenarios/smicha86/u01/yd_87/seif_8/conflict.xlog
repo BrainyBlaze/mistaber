@@ -1,45 +1,54 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
 
-item(case_nesiubei_boundary).
-item(case_milk_water_boundary).
-legal_category(case_nesiubei_boundary, meat).
-legal_category(case_nesiubei_boundary, nesiubei_dechalba).
-legal_category(case_nesiubei_boundary, curdled_cheese_extract).
-legal_category(case_nesiubei_boundary, meat_milk_context).
-legal_category(case_nesiubei_boundary, torah_law_context).
-legal_category(case_nesiubei_boundary, milk_water_definition_context).
-legal_category(case_milk_water_boundary, cooked_nesiubei_residue).
-legal_category(case_milk_water_boundary, floating_foodstuff_removed).
-legal_category(case_milk_water_boundary, waterlike_remnant).
-legal_category(case_milk_water_boundary, milk_water_definition_context).
 
-private pred expected_normative(symbol, symbol, symbol, symbol).
-private pred actual_normative(symbol, symbol, symbol, symbol).
-private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_conflict(symbol, symbol, symbol).
+    item(case_peleti_kutach_nesiubei).
+    item(case_peri_megadim_double_doubt).
+    legal_category(case_peleti_kutach_nesiubei, nesiubei_dechalba).
+    legal_category(case_peleti_kutach_nesiubei, kutach_context).
+    legal_category(case_peleti_kutach_nesiubei, tosafot_view_context).
+    legal_category(case_peri_megadim_double_doubt, nesiubei_dechalba).
+    legal_category(case_peri_megadim_double_doubt, double_doubt_context).
 
-expected_normative(mechaber, case_nesiubei_boundary, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
-expected_normative(mechaber, case_nesiubei_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
-expected_normative(mechaber, case_milk_water_boundary, classified_as_milk_water, claim_yd_87_8_milk_water_definition).
+    private pred expected_normative(symbol, symbol, symbol, symbol).
+    private pred actual_normative(symbol, symbol, symbol, symbol).
+    private pred missing_expected(symbol, symbol, symbol, symbol).
+    private pred unexpected_normative(symbol, symbol, symbol, symbol).
+    private pred expected_conflict(symbol, symbol, symbol).
+    private pred actual_conflict(symbol, symbol, symbol).
+    private pred missing_conflict(symbol, symbol, symbol).
+    private pred unexpected_conflict(symbol, symbol, symbol).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+    expected_normative(peleti, case_peleti_kutach_nesiubei, not_torah_prohibited, claim_yd_87_8_peleti_tosafot_rabbinic_view).
+    expected_normative(peri_megadim, case_peri_megadim_double_doubt, unresolved, claim_yd_87_8_peri_megadim_double_doubt_unresolved).
+    expected_conflict(claim_yd_87_8_kaf_halacha_nesiubei_torah_mei_chalav_rabbinic, claim_yd_87_8_peleti_tosafot_rabbinic_view, nesiubei_torah_scope_dispute).
+    expected_conflict(claim_yd_87_8_peri_megadim_double_doubt_unresolved, claim_yd_87_8_kaf_benefit_stringency, double_doubt_benefit_boundary).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+    actual_normative(World, Item, Outcome, Claim) :-
+      normative_outcome(World, Item, Outcome, Claim).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+    missing_expected(World, Item, Outcome, Claim) :-
+      expected_normative(World, Item, Outcome, Claim),
+      not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  conflict(ClaimA, ClaimB, Reason).
+    unexpected_normative(World, Item, Outcome, Claim) :-
+      actual_normative(World, Item, Outcome, Claim),
+      not expected_normative(World, Item, Outcome, Claim).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_conflict(ClaimA, ClaimB, Reason).
+    actual_conflict(ClaimA, ClaimB, Reason) :-
+      conflict(ClaimA, ClaimB, Reason).
 
-?- normative_outcome(World, Item, Outcome, Claim).
-?- conflict(ClaimA, ClaimB, Reason).
+    missing_conflict(ClaimA, ClaimB, Reason) :-
+      expected_conflict(ClaimA, ClaimB, Reason),
+      not actual_conflict(ClaimA, ClaimB, Reason).
+
+    unexpected_conflict(ClaimA, ClaimB, Reason) :-
+      actual_conflict(ClaimA, ClaimB, Reason),
+      not expected_conflict(ClaimA, ClaimB, Reason).
+
+    :- missing_expected(World, Item, Outcome, Claim).
+    :- unexpected_normative(World, Item, Outcome, Claim).
+    :- missing_conflict(ClaimA, ClaimB, Reason).
+    :- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+    ?- normative_outcome(World, Item, Outcome, Claim).
+    ?- conflict(ClaimA, ClaimB, Reason).

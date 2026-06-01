@@ -7,57 +7,67 @@
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_14/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:14`.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:14` after commentary/upstream source-chain expansion.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+All source material was fetched through Sefaria MCP; direct HTTP and copied source text were not used.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 105:14` | `xlog/evidence/smicha86/u02/yd_105/seif_14/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty`, `claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty`, `claim_yd_105_14_rema_absorbed_salt_not_self_forbidden` |
-| `Shulchan Arukh, Yoreh De'ah 105:14` | `xlog/evidence/smicha86/u02/yd_105/seif_14/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 105:14` | `xlog/evidence/smicha86/u02/yd_105/seif_14/sources/seif-links.json` | Commentary and link inventory | same |
+## Second-Pass Source Chain
+- Selected linked sources: 12
+- Skipped linked sources: 1 (`Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 96:51:1`, off-siman quoting link)
+- Selection ledger: `xlog/evidence/smicha86/u02/yd_105/seif_14/linked-source-selection.yaml`
+- Fetch ledger: `xlog/evidence/smicha86/u02/yd_105/seif_14/source-fetch-log.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_14/second-pass-outcomes.yaml`
+
+The expanded chain includes Taz, Shakh/Siftei Kohen, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, and Pri Megadim. Rambam, Mishnah, Torah, Tur, or Talmud sources are in scope when directly relevant; for this seif the direct fetched chain provides Tur/Tosafot source markers through Be'er HaGolah and Gra rather than standalone upstream text refs.
+
+## What Changed In The Second Pass
+- Preserved the first-pass sixty-against-salt permission and made the measurement explicit: sixty is against the whole salt, not an estimated blood quantity.
+- Preserved the unwashed-salted-meat branch as sharing the same sixty-against-salt measurement.
+- Refined the Rema rationale to derivative blood-absorbed salt only: the salt is not forbidden in itself, so its taste does not extend farther than the blood that caused the prohibition.
+- Added boundaries for intrinsically forbidden taste-producing salt and blood-set/maamid salt instead of broadening the derivative-blood-salt permission.
+- Kept linked source-chain provenance in `smicha86_u02_s105_seif_14_sources.xlog` so normative runtime scenarios stay bounded.
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
 | --- | --- | --- | --- | --- |
-| `claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty` | `YD 105:14` | Blood-absorbed salt placed in a pot is permitted when there is sixty against the salt. | rule | no |
-| `claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty` | `YD 105:14` | Unwashed salted meat placed in a pot is permitted when there is sixty against the salt. | boundary | no |
-| `claim_yd_105_14_rema_absorbed_salt_not_self_forbidden` | `YD 105:14` | Rema permits despite salt taste because the salt is forbidden due to absorbed blood, not in itself, and does not extend prohibition beyond the original blood. | rationale | no |
+| `claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty` | `YD 105:14` | Blood-absorbed salt in a pot is permitted with sixty against the whole salt. | rule | no |
+| `claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty` | `YD 105:14` | Unwashed salted meat in a pot is permitted with sixty against the salt. | boundary | no |
+| `claim_yd_105_14_rema_absorbed_salt_not_self_forbidden` | `YD 105:14` | Derivative blood-salt may be permitted despite salt taste because the salt is not forbidden in itself. | rationale | no |
+| `claim_yd_105_14_requires_sixty_against_whole_salt` | linked Shakh/Ba'er Hetev/Kaf HaChayim | Sixty against absorbed blood alone is insufficient because the absorbed quantity is unknown. | measurement_refinement | no |
+| `claim_yd_105_14_taste_producing_salt_boundary` | linked Taz/Gra/Pri Megadim | Taste-producing salt is not generally nullified while taste is perceptible. | boundary | no |
+| `claim_yd_105_14_intrinsic_forbidden_salt_boundary` | linked Pri Megadim | Intrinsically forbidden salt is not covered by the derivative-blood-salt permission. | boundary | no |
+| `claim_yd_105_14_blood_set_salt_boundary` | linked Kaf HaChayim/Pri Megadim | Blood-set salt is a separate boundary from salting-meat absorbed-blood salt. | boundary | no |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14_sources.xlog`
 - `xlog/scenarios/smicha86/u02/yd_105/seif_14/*.xlog`
 - `xlog/evidence/smicha86/u02/yd_105/seif_14/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
-
 ## Validation Scenarios
 | Scenario | Purpose | Validation model | Run evidence |
 | --- | --- | --- | --- |
-| positive | Blood-absorbed salt placed in a pot is permitted when there is sixty against the salt. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Blood-absorbed salt without sixty against the salt does not receive the sixty-based permission. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Unwashed salted meat placed in a pot is permitted when there is sixty against the salt. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Rema permits despite salt taste because absorbed-prohibition salt is not forbidden in itself and does not extend beyond the original blood prohibition. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| positive | Blood-absorbed salt permission plus whole-salt measurement. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
+| negative | Lacking sixty blocks permission; intrinsic forbidden salt gets boundary outcomes only. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
+| boundary | Unwashed salted meat branch and blood-set salt boundary. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
+| conflict | Rema derivative-salt permission despite taste plus explicit exception boundaries. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
+| provenance | Base, second-pass, and linked source-chain claims/supports are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_14/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_14/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_14/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_87_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_12/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_14/regression/yd_105_seif_13/qa-run.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_14/evidence-manifest.yaml`
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority, rationale, exception, and boundary handling are faithful.
 - [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
+- [ ] Validation scenarios cover meaningful positive, negative, boundary, conflict, and provenance cases.
 - [ ] Evidence links are complete.
 
 ## Required Verdict

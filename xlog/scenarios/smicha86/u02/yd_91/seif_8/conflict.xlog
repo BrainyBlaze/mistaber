@@ -9,7 +9,6 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_benefit_forbidden(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_salted_and_soaked_meat_milk, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only).
 expected_normative(mechaber, case_salted_and_soaked_meat_milk, benefit_permitted_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only).
@@ -27,12 +26,50 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_benefit_forbidden(Item, Outcome, Claim) :-
-  actual_normative(mechaber, Item, Outcome, Claim),
-  Outcome = benefit_forbidden.
-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_benefit_forbidden(Item, Outcome, Claim).
+
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_91_8_salted_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+expected_exception(claim_yd_91_8_soaked_meat_milk_eating_only, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+expected_exception(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_salted_meat_milk_eating_only).
+expected_exception(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, claim_yd_91_8_soaked_meat_milk_eating_only).
+expected_exception(claim_yd_91_8_heat_changed_benefit_forbidden, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted).
+expected_conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_salted_meat_milk_eating_only, cooking_vs_salting_benefit_boundary).
+expected_conflict(claim_yd_91_8_cooked_meat_milk_torah_baseline, claim_yd_91_8_soaked_meat_milk_eating_only, cooking_vs_pickling_benefit_boundary).
+expected_conflict(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, claim_yd_91_8_heat_changed_benefit_forbidden, removed_from_fire_heat_effect_boundary).
+expected_conflict(claim_yd_91_8_non_cooking_derabbanan_benefit_permitted, claim_yd_91_8_post_facto_not_lchatchilah, post_facto_not_lchatchilah_boundary).
+
+actual_exception(Claim, LimitedClaim) :-
+  exception_to(Claim, LimitedClaim).
+missing_exception(Claim, LimitedClaim) :-
+  expected_exception(Claim, LimitedClaim),
+  not actual_exception(Claim, LimitedClaim).
+unexpected_exception(Claim, LimitedClaim) :-
+  actual_exception(Claim, LimitedClaim),
+  not expected_exception(Claim, LimitedClaim).
+actual_conflict(Left, Right, Kind) :-
+  conflict(Left, Right, Kind).
+missing_conflict(Left, Right, Kind) :-
+  expected_conflict(Left, Right, Kind),
+  not actual_conflict(Left, Right, Kind).
+unexpected_conflict(Left, Right, Kind) :-
+  actual_conflict(Left, Right, Kind),
+  not expected_conflict(Left, Right, Kind).
+:- missing_exception(Claim, LimitedClaim).
+:- unexpected_exception(Claim, LimitedClaim).
+:- missing_conflict(Left, Right, Kind).
+:- unexpected_conflict(Left, Right, Kind).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(Claim, LimitedClaim).
+?- conflict(Left, Right, Kind).

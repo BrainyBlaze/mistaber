@@ -8,7 +8,6 @@ private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_entire_forbidden(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_neither_piece_fatty_contact, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices).
 
@@ -23,16 +22,7 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_entire_forbidden(Item, Outcome, Claim) :-
-  actual_normative(mechaber, Item, Outcome, Claim),
-  Outcome = fatty_piece_entirely_forbidden.
-
-unexpected_entire_forbidden(Item, Outcome, Claim) :-
-  actual_normative(mechaber, Item, Outcome, Claim),
-  Outcome = neighboring_piece_entirely_forbidden_by_fat_diffusion.
-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_entire_forbidden(Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -15,9 +16,14 @@ expected_claim(claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
 expected_claim(claim_yd_92_8_cool_steam_and_drying_meat_permitted).
 expected_claim(claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 expected_claim(claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+expected_claim(claim_yd_92_8_source_chain_liquid_steam_substance_boundary).
+expected_claim(claim_yd_92_8_source_chain_lower_pan_contents_measure).
+expected_claim(claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary).
+expected_claim(claim_yd_92_8_source_chain_covered_touching_clean_surface).
+expected_claim(claim_yd_92_8_source_chain_drying_meat_washing_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_8, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -36,6 +42,11 @@ expected_support(rule_yd_92_8_drying_meat_over_dairy_pots_permitted, claim_yd_92
 expected_support(rule_yd_92_8_covered_pan_permits_all, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 expected_support(rule_yd_92_8_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
 expected_support(rule_yd_92_8_lechatchila_avoid, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+expected_support(rule_yd_92_8_source_chain_liquid_steam_substance_boundary, claim_yd_92_8_source_chain_liquid_steam_substance_boundary).
+expected_support(rule_yd_92_8_source_chain_lower_pan_contents_measure, claim_yd_92_8_source_chain_lower_pan_contents_measure).
+expected_support(rule_yd_92_8_source_chain_yad_soledet_upper_heat_boundary, claim_yd_92_8_source_chain_yad_soledet_upper_heat_boundary).
+expected_support(rule_yd_92_8_source_chain_covered_touching_clean_surface, claim_yd_92_8_source_chain_covered_touching_clean_surface).
+expected_support(rule_yd_92_8_source_chain_drying_meat_washing_boundary, claim_yd_92_8_source_chain_drying_meat_washing_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -53,5 +64,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_8, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

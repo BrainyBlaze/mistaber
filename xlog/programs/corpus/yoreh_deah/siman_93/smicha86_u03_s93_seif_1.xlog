@@ -26,42 +26,12 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_93_1, "Shulchan Arukh, Yoreh De'ah 93:1").
-
-source_claim(claim_yd_93_1_meat_pot_not_for_milk, ref_yd_93_1, "A pot in which meat was cooked may not be used to cook milk.").
-source_claim(claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste, ref_yd_93_1, "If milk was cooked in a meat pot within twenty-four hours, the cooked food is forbidden because the pot gives taste.").
-source_claim(claim_yd_93_1_rema_measure_against_entire_pot, ref_yd_93_1, "Rema says the required measure is against the entire pot.").
-source_claim(claim_yd_93_1_after_24h_food_permitted_bad_taste, ref_yd_93_1, "If twenty-four hours passed before cooking in the meat pot, the taste is detrimental and the cooked food is permitted.").
-source_claim(claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk, ref_yd_93_1, "Even after twenty-four hours, the pot may not be used to cook either meat or milk.").
-source_claim(claim_yd_93_1_rema_other_foods_permitted, ref_yd_93_1, "Rema permits cooking other foods in the pot.").
-source_claim(claim_yd_93_1_lid_same_as_pot, ref_yd_93_1, "The rule of a pot lid is like the rule of the pot itself.").
-source_claim(claim_yd_93_1_lid_non_ben_yomo_custom_stringency, ref_yd_93_1, "Some are stringent with a non-ben-yomo lid and treat it as if it were ben-yomo as a custom stringency.").
-source_claim(claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency, ref_yd_93_1, "Where there is another basis for leniency, Shabbat need, or loss, a non-ben-yomo lid may be permitted like the pot itself.").
-source_claim(claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food, ref_yd_93_1, "If a hot lid from a meat pot is placed on a dairy pot and both are hot with food present, both are forbidden.").
-source_claim(claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates, ref_yd_93_1, "If the lid is cold and the pot hot, both are forbidden when steam begins under the lid because the lower item dominates.").
-source_claim(claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah, ref_yd_93_1, "If the lid is hot and the pot cold, everything is permitted, except the food requires kelipah when kelipah is possible.").
-source_claim(claim_yd_93_1_empty_pot_lid_contact_permitted, ref_yd_93_1, "If there is no food in the pot, everything is permitted because it is like two pots touching.").
-
-supports_claim(rule_yd_93_1_meat_pot_not_for_milk, claim_yd_93_1_meat_pot_not_for_milk).
-supports_claim(rule_yd_93_1_within_24h_forbidden_by_taste, claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste).
-supports_claim(rule_yd_93_1_rema_measure_against_entire_pot, claim_yd_93_1_rema_measure_against_entire_pot).
-supports_claim(rule_yd_93_1_after_24h_food_permitted, claim_yd_93_1_after_24h_food_permitted_bad_taste).
-supports_claim(rule_yd_93_1_after_24h_pot_restricted, claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk).
-supports_claim(rule_yd_93_1_rema_other_foods_permitted, claim_yd_93_1_rema_other_foods_permitted).
-supports_claim(rule_yd_93_1_lid_same_as_pot, claim_yd_93_1_lid_same_as_pot).
-supports_claim(rule_yd_93_1_lid_custom_stringency, claim_yd_93_1_lid_non_ben_yomo_custom_stringency).
-supports_claim(rule_yd_93_1_non_ben_yomo_lid_need_loss_leniency, claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency).
-supports_claim(rule_yd_93_1_both_hot_lid_pot_forbid_both, claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food).
-supports_claim(rule_yd_93_1_cold_lid_hot_pot_sweat_forbids_both, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
-supports_claim(rule_yd_93_1_cold_lid_hot_pot_lower_dominates, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
-supports_claim(rule_yd_93_1_hot_lid_cold_pot_permitted, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
-supports_claim(rule_yd_93_1_hot_lid_cold_pot_kelipah, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
-supports_claim(rule_yd_93_1_empty_pot_lid_contact_permitted, claim_yd_93_1_empty_pot_lid_contact_permitted).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_93_1_meat_pot_not_for_milk).
 holds_in(mechaber, mechaber, claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste).
@@ -76,6 +46,11 @@ holds_in(rema, rema, claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_bo
 holds_in(rema, rema, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
 holds_in(rema, rema, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
 holds_in(rema, rema, claim_yd_93_1_empty_pot_lid_contact_permitted).
+holds_in(source_chain, source_chain, claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary).
+holds_in(source_chain, source_chain, claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary).
+holds_in(source_chain, source_chain, claim_yd_93_1_source_chain_lid_custom_cleanability_boundary).
+holds_in(source_chain, source_chain, claim_yd_93_1_source_chain_steam_hand_solderet_boundary).
+holds_in(source_chain, source_chain, claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary).
 
 condition(claim_yd_93_1_meat_pot_not_for_milk, meat_pot).
 condition(claim_yd_93_1_meat_pot_not_for_milk, milk_cooked_in_meat_pot).
@@ -110,6 +85,18 @@ condition(claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah, food_present).
 condition(claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah, kelipah_possible).
 condition(claim_yd_93_1_empty_pot_lid_contact_permitted, empty_pot).
 condition(claim_yd_93_1_empty_pot_lid_contact_permitted, vessel_contact).
+condition(claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary, absorbed_taste_measure_by_taste_or_sixty).
+condition(claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary, unknown_absorbed_amount_whole_pot_measure).
+condition(claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary, non_ben_yomo_detrimental_taste_bedieved).
+condition(claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary, pot_remains_restricted_for_meat_or_milk).
+condition(claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary, other_foods_permitted_after_24h).
+condition(claim_yd_93_1_source_chain_lid_custom_cleanability_boundary, lid_custom_tied_to_uncleanable_steam_residue).
+condition(claim_yd_93_1_source_chain_lid_custom_cleanability_boundary, clean_or_need_loss_context_lenient).
+condition(claim_yd_93_1_source_chain_steam_hand_solderet_boundary, steam_yad_soledet_required_under_lid).
+condition(claim_yd_93_1_source_chain_steam_hand_solderet_boundary, cold_lid_hot_pot_sweat_transfer).
+condition(claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary, hot_lid_cold_pot_not_continuous_irui).
+condition(claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary, kelipah_or_cleaning_boundary).
+condition(claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary, empty_or_dry_contact_permitted).
 
 exception_to(claim_yd_93_1_after_24h_food_permitted_bad_taste, claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste).
 exception_to(claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency, claim_yd_93_1_lid_non_ben_yomo_custom_stringency).
@@ -187,3 +174,30 @@ normative_outcome(rema, Case, food_requires_kelipah_if_possible, claim_yd_93_1_h
 normative_outcome(rema, Case, all_permitted_when_pot_empty, claim_yd_93_1_empty_pot_lid_contact_permitted) :-
   legal_category(Case, empty_pot),
   legal_category(Case, vessel_contact).
+
+normative_outcome(source_chain, Case, absorbed_taste_measure_boundary_confirmed, claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, absorbed_taste_measure_by_taste_or_sixty),
+  legal_category(Case, unknown_absorbed_amount_whole_pot_measure).
+
+normative_outcome(source_chain, Case, non_ben_yomo_reuse_boundary_confirmed, claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, non_ben_yomo_detrimental_taste_bedieved),
+  legal_category(Case, pot_remains_restricted_for_meat_or_milk),
+  legal_category(Case, other_foods_permitted_after_24h).
+
+normative_outcome(source_chain, Case, lid_custom_cleanability_boundary_confirmed, claim_yd_93_1_source_chain_lid_custom_cleanability_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, lid_custom_tied_to_uncleanable_steam_residue),
+  legal_category(Case, clean_or_need_loss_context_lenient).
+
+normative_outcome(source_chain, Case, steam_hand_solderet_boundary_confirmed, claim_yd_93_1_source_chain_steam_hand_solderet_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, steam_yad_soledet_required_under_lid),
+  legal_category(Case, cold_lid_hot_pot_sweat_transfer).
+
+normative_outcome(source_chain, Case, hot_cold_lid_kelipah_boundary_confirmed, claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, hot_lid_cold_pot_not_continuous_irui),
+  legal_category(Case, kelipah_or_cleaning_boundary),
+  legal_category(Case, empty_or_dry_contact_permitted).
