@@ -1,47 +1,796 @@
 slice_id: smicha86_u02_s105_seif_7
-generated_at: '2026-05-25T20:04:46Z'
+generated_at: '2026-05-31T19:26:25+00:00'
 claims:
-  - id: claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch
-    source_ref: ref_yd_105_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:7"
-    source_span: "Segment 7, opening limitation on when a forbidden piece forbids by touch"
-    normalized_claim: "A forbidden piece forbids another piece by touch only when the prohibition is intrinsic, such as neveilah or meat with milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as touched-piece-forbidden for intrinsic forbidden-piece contact."
-    rules:
-      - rule_yd_105_7_intrinsic_forbidden_touch
-  - id: claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid
-    source_ref: ref_yd_105_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:7"
-    source_span: "Segment 7, absorbed non-spreading prohibition from elsewhere"
-    normalized_claim: "A piece forbidden only because it absorbed non-spreading prohibition from elsewhere does not forbid another piece touching it, even if they were roasted together."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as non-transfer and permitted touched piece in touch and roast cases."
-    rules:
-      - rule_yd_105_7_absorbed_nonspreading_touch_permitted
-      - rule_yd_105_7_absorbed_nonspreading_roast_permitted
-  - id: claim_yd_105_7_absorbed_spreading_piece_forbids_touch
-    source_ref: ref_yd_105_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:7"
-    source_span: "Segment 7, absorbed naturally spreading prohibition such as fat"
-    normalized_claim: "If the piece absorbed naturally spreading prohibition such as fat, it forbids another piece in roast, hot-hot contact, or lower-hot upper-cold contact because the absorbed prohibition spreads from piece to piece."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as spreading and forbidden contact outcomes across the three listed contact modes."
-    rules:
-      - rule_yd_105_7_absorbed_spreading_roast_forbids
-      - rule_yd_105_7_absorbed_spreading_hot_hot_forbids
-      - rule_yd_105_7_absorbed_spreading_lower_hot_upper_cold_forbids
-  - id: claim_yd_105_7_vessel_absorbed_issur_forbids_contact
-    source_ref: ref_yd_105_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:7"
-    source_span: "Segment 7, Rema gloss limiting the two-piece rule"
-    normalized_claim: "Rema limits the two-piece rule: a vessel that absorbed prohibition forbids permitted food touching it even when the absorbed prohibition is not fatty."
-    claim_role: gloss_exception
-    certainty: direct
-    notes: "Encoded in the Rema world as a vessel contact exception."
-    rules:
-      - rule_yd_105_7_vessel_absorbed_nonfat_forbids
+- id: claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch
+  source_ref: ref_yd_105_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Segment 7, opening limitation on when a forbidden piece forbids by
+    touch
+  normalized_claim: A forbidden piece forbids another piece by touch only when the
+    prohibition is intrinsic, such as neveilah or meat with milk.
+  claim_role: rule
+  certainty: direct
+  notes: Encoded as touched-piece-forbidden for intrinsic forbidden-piece contact.
+  rules:
+  - rule_yd_105_7_intrinsic_forbidden_touch
+- id: claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid
+  source_ref: ref_yd_105_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Segment 7, absorbed non-spreading prohibition from elsewhere
+  normalized_claim: A piece forbidden only because it absorbed non-spreading prohibition
+    from elsewhere does not forbid another piece touching it, even if they were roasted
+    together.
+  claim_role: exception
+  certainty: direct
+  notes: Encoded as non-transfer and permitted touched piece in touch and roast cases.
+  rules:
+  - rule_yd_105_7_absorbed_nonspreading_touch_permitted
+  - rule_yd_105_7_absorbed_nonspreading_roast_permitted
+- id: claim_yd_105_7_absorbed_spreading_piece_forbids_touch
+  source_ref: ref_yd_105_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Segment 7, absorbed naturally spreading prohibition such as fat
+  normalized_claim: If the piece absorbed naturally spreading prohibition such as
+    fat, it forbids another piece in roast, hot-hot contact, or lower-hot upper-cold
+    contact because the absorbed prohibition spreads from piece to piece.
+  claim_role: exception
+  certainty: direct
+  notes: Encoded as spreading and forbidden contact outcomes across the three listed
+    contact modes.
+  rules:
+  - rule_yd_105_7_absorbed_spreading_roast_forbids
+  - rule_yd_105_7_absorbed_spreading_hot_hot_forbids
+  - rule_yd_105_7_absorbed_spreading_lower_hot_upper_cold_forbids
+- id: claim_yd_105_7_vessel_absorbed_issur_forbids_contact
+  source_ref: ref_yd_105_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 105:7
+  source_span: Segment 7, Rema gloss limiting the two-piece rule
+  normalized_claim: 'Rema limits the two-piece rule: a vessel that absorbed prohibition
+    forbids permitted food touching it even when the absorbed prohibition is not fatty.'
+  claim_role: gloss_exception
+  certainty: direct
+  notes: Encoded in the Rema world as a vessel contact exception.
+  rules:
+  - rule_yd_105_7_vessel_absorbed_nonfat_forbids
+- id: claim_yd_105_7_turei_zahav_on_shulchan_arukh_yoreh_deah_105_13
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_13
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:13 is selected
+    as Taz commentary evidence for YD 105:7; major Taz commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_turei_zahav_on_shulchan_arukh_yoreh_deah_105_14
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_14
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:14 is selected
+    as Taz commentary evidence for YD 105:7; major Taz commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_turei_zahav_on_shulchan_arukh_yoreh_deah_105_15
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:15 is selected
+    as Taz commentary evidence for YD 105:7; major Taz commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_turei_zahav_on_shulchan_arukh_yoreh_deah_105_16
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_16
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:16
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:16 is selected
+    as Taz commentary evidence for YD 105:7; major Taz commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_yad_avraham_on_shulchan_arukh_yoreh_deah_105_8
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_8
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:8
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Yad Avraham on Shulchan Arukh, Yoreh Deah 105:8 is selected as
+    linked commentary or upstream source-chain evidence for YD 105:7; Yad Avraham
+    commentary directly tagged on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_19_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_19_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:19:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:19:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_20_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_20_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:20:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:20:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_21_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_21_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:21:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:21:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_22_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_22_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:22:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:22:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_23_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_23_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:23:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:23:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_17_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_17_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:17:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:17:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_18_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_18_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:18:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:18:1 is selected
+    as Shakh commentary evidence for YD 105:7; major Shakh commentary directly tagged
+    on YD 105:7 absorbed-prohibition transfer and vessel-contact boundary.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_baer_hetev_on_shulchan_arukh_yoreh_deah_105_16
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_16
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:16
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:16 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Ba'er Hetev
+    digest commentary directly tagged on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_baer_hetev_on_shulchan_arukh_yoreh_deah_105_17
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_17
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:17
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:17 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Ba'er Hetev
+    digest commentary directly tagged on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_baer_hetev_on_shulchan_arukh_yoreh_deah_105_18
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_18
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:18
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:18 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Ba'er Hetev
+    digest commentary directly tagged on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_baer_hetev_on_shulchan_arukh_yoreh_deah_105_19
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_19
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:19
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:19 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Ba'er Hetev
+    digest commentary directly tagged on YD 105:7 absorbed-prohibition transfer boundary.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_74_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_74_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:74:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:74:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_75_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_75_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:75:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:75:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_76_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_76_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:76:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:76:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_77_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_77_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:77:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:77:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_78_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_78_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:78:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:78:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_79_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_79_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:79:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:79:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_80_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_80_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:80:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:80:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_81_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_81_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:81:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:81:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_82_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_82_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:82:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:82:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_83_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_83_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:83:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:83:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_84_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_84_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:84:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:84:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_85_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_85_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:85:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:85:1 is selected
+    as Kaf HaChayim practical-commentary evidence for YD 105:7; Kaf HaChayim practical-commentary
+    evidence directly linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_40
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_40
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:40
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:40 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_41
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_41
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:41
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:41 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_42
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_42
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:42
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:42 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_43
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_43
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:43
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:43 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_44
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_44
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:44
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:44 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beur_hagra_on_shulchan_arukh_yoreh_deah_105_45
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_45
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:45
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:45 is selected as
+    Gra source-chain evidence for YD 105:7; Beur HaGra source-chain note directly
+    linked to YD 105:7.
+  claim_role: commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_22
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_22
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:22
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:22 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Be'er HaGolah
+    source marker directly linked to YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_23
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_23
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:23
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:23 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Be'er HaGolah
+    source marker directly linked to YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_12
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_12
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:12 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Pitchei Teshuva
+    commentary directly tagged on YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_13
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_13
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:13 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Pitchei Teshuva
+    commentary directly tagged on YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_13_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_13_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:13:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:13:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_14_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_14_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:14:1-2
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:14:1-2 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_15_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_15_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:15:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:15:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_16_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_16_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:16:1-2
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:16:1-2 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_17_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_17_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:17:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:17:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_18_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_18_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:18:1-2
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:18:1-2 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_19_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_19_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:19:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:19:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_20_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_20_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:20:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:20:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_21_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_21_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:21:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:21:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_22_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_22_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:22:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:22:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peri_megadim_on_yoreh_deah_siftei_daat_105_23_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_105_23_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:23:1
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 105:23:1 is selected
+    as Pri Megadim supercommentary evidence for YD 105:7; Pri Megadim supercommentary
+    evidence directly linked to YD 105:7.
+  claim_role: super_commentary
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kereti_on_shulchan_arukh_yoreh_deah_105_14
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_14
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:14
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:14 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:7; Kereti commentary directly
+    linked to YD 105:7 absorbed-prohibition transfer law.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kereti_on_shulchan_arukh_yoreh_deah_105_15
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_15
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:15
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:15 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:7; Kereti commentary directly
+    linked to YD 105:7 absorbed-prohibition transfer law.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kereti_on_shulchan_arukh_yoreh_deah_105_16
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_16
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:16
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:16 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:7; Kereti commentary directly
+    linked to YD 105:7 absorbed-prohibition transfer law.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_kereti_on_shulchan_arukh_yoreh_deah_105_17
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_105_17
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 105:17
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 105:17 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:7; Kereti commentary directly
+    linked to YD 105:7 absorbed-prohibition transfer law.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_peleti_on_shulchan_arukh_yoreh_deah_105_11
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_105_11
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 105:11
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 105:11 is selected as linked
+    commentary or upstream source-chain evidence for YD 105:7; Peleti commentary directly
+    linked to YD 105:7 absorbed-prohibition transfer law.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_12
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_12
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:12
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:12 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; R. Akiva
+    Eiger commentary directly tagged on YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_13
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_13
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:13
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:13 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; R. Akiva
+    Eiger commentary directly tagged on YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
+- id: claim_yd_105_7_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_5
+  source_ref: linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_105_5
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:5
+  source_span: Linked source-chain text fetched through Sefaria MCP
+  normalized_claim: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 105:5 is selected
+    as linked commentary or upstream source-chain evidence for YD 105:7; Nekudot HaKesef
+    commentary directly linked to YD 105:7.
+  claim_role: source_chain
+  certainty: linked_source
+  notes: Second-pass source-chain expansion; represented as provenance support without
+    changing the first-pass normative branch.
+  rules:
+  - rule_yd_105_7_source_chain_provenance
 open_questions: []

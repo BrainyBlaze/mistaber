@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -11,9 +12,14 @@ private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
 expected_claim(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+expected_claim(claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary).
+expected_claim(claim_yd_92_9_source_chain_interrupted_drip_irui_boundary).
+expected_claim(claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary).
+expected_claim(claim_yd_92_9_source_chain_utensil_material_remediation_boundary).
+expected_claim(claim_yd_92_9_source_chain_stale_tallow_practical_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_9, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -25,6 +31,11 @@ unexpected_claim(Claim) :-
 
 expected_support(rule_yd_92_9_tallow_candle_drip_scraping_only, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
 expected_support(rule_yd_92_9_hot_molten_tallow_requires_hagalah, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+expected_support(rule_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary, claim_yd_92_9_source_chain_terumat_hadeshen_heat_source_boundary).
+expected_support(rule_yd_92_9_source_chain_interrupted_drip_irui_boundary, claim_yd_92_9_source_chain_interrupted_drip_irui_boundary).
+expected_support(rule_yd_92_9_source_chain_single_drop_lower_prevails_boundary, claim_yd_92_9_source_chain_single_drop_lower_prevails_boundary).
+expected_support(rule_yd_92_9_source_chain_utensil_material_remediation_boundary, claim_yd_92_9_source_chain_utensil_material_remediation_boundary).
+expected_support(rule_yd_92_9_source_chain_stale_tallow_practical_boundary, claim_yd_92_9_source_chain_stale_tallow_practical_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -42,5 +53,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_9, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

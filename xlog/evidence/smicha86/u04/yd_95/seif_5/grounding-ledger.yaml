@@ -1,12 +1,15 @@
 slice_id: smicha86_u04_s95_seif_5
-generated_at: '2026-05-26T13:46:48Z'
+generated_at: '2026-06-01T15:45:30+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_5/linked-source-selection.yaml
+  source_claims: xlog/evidence/smicha86/u04/yd_95/seif_5/source-claims.yaml
   atom_examples:
     - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4_sources.xlog
     - xlog/scenarios/smicha86/u04/yd_95/seif_4/*.xlog
   rule_subgraph:
     - xlog/evidence/smicha86/u04/yd_95/seif_4/explain/*.json
@@ -14,7 +17,7 @@ search_surfaces:
     - xlog/evidence/smicha86/u04/yd_95/seif_4/explain/*.json
 predicate_decisions:
   - intent_id: intent_source_provenance
-    intent: "Identify the Sefaria source reference and normalized source claims for YD 95:5."
+    intent: "Identify the Sefaria source reference, expanded linked/upstream source refs, and normalized source claims for YD 95:5."
     proposed_name: source_provenance
     proposed_arity: mixed
     selected_canonical: source_ref, source_claim, supports_claim
@@ -24,24 +27,24 @@ predicate_decisions:
     runner_up_delta: 1.0
     high_confidence_auto_reuse: true
     used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5.xlog
+      - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5_sources.xlog
       - xlog/scenarios/smicha86/u04/yd_95/seif_5/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent Mechaber and Rema authority contexts for YD 95:5 placement rules."
+    intent: "Represent Mechaber, Rema, and commentary/upstream source-chain authority contexts for YD 95:5."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
     selected_arity: mixed
     decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
+    score: 0.94
+    runner_up_delta: 0.19
     high_confidence_auto_reuse: true
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify adjacent vessels, kutach, salt, vinegar, uncovered or covered status, initial placement, and after-fact placement cases."
+    intent: "Classify adjacent vessels, kutach, salt, vinegar, uncovered or covered status, distance, fixed storage, temporary placement, after-fact use, and source-chain review cases."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -55,7 +58,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_95/seif_5/*.xlog
     review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit initial placement restrictions, vinegar permission, covered-vessel boundary, and after-fact permission outcomes."
+    intent: "Emit initial placement restrictions, vinegar permission, covered-vessel direct boundary, after-fact permission, and second-pass source-chain refinements."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -69,7 +72,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u04/yd_95/seif_5/*.xlog
     review_required: false
   - intent_id: intent_condition_exception_conflict
-    intent: "Record after-fact permission as an exception to the initial kutach-salt placement restriction without creating an authority conflict."
+    intent: "Record after-fact permission as an exception to the initial kutach-salt placement restriction and record commentary refinements as explicit source-chain conflicts/boundaries."
     proposed_name: law_condition
     proposed_arity: mixed
     selected_canonical: condition, exception_to, conflict
@@ -105,6 +108,18 @@ private_helpers:
   - name: missing_exception
     arity: 2
     scope: scenario_local
+  - name: unexpected_exception
+    arity: 2
+    scope: scenario_local
+  - name: expected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: actual_conflict
+    arity: 3
+    scope: scenario_local
+  - name: missing_conflict
+    arity: 3
+    scope: scenario_local
   - name: unexpected_conflict
     arity: 3
     scope: scenario_local
@@ -118,4 +133,9 @@ private_helpers:
     arity: 2
     scope: scenario_local
 notes:
-  - "No public predicate was introduced; legal results are represented as normative_outcome outcome symbols."
+  - "No public predicate was introduced; new commentary semantics are represented with existing legal_category, normative_outcome, condition, exception_to, conflict, source_ref, source_claim, and supports_claim predicates."
+  - "Second pass reused all high-confidence canonical predicates; outcome symbols carry slice-local semantics without expanding the ontology."
+coverage:
+  public_predicate_grounding: 100
+  high_confidence_canonical_reuse: 100
+  new_public_predicates: 0

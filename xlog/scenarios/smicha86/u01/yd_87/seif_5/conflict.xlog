@@ -5,25 +5,51 @@ legal_category(case_yolk_only_egg_eaten_before_milk, egg_found_in_poultry).
 legal_category(case_yolk_only_egg_eaten_before_milk, yolk_only).
 legal_category(case_yolk_only_egg_eaten_before_milk, eaten_alone).
 legal_category(case_yolk_only_egg_eaten_before_milk, cheese_or_milk_afterward).
+legal_category(case_yolk_only_egg_eaten_before_milk, later_stringent_authorities).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted).
+expected_normative(shach, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached).
+expected_normative(kaf_hachayim, case_yolk_only_egg_eaten_before_milk, prohibited, claim_yd_87_5_kaf_after_yolk_later_stringency).
+
+expected_conflict(claim_yd_87_5_yerushalmi_attached_egg_boundary, claim_yd_87_5_complete_egg_with_milk, attached_sinews_boundary).
+expected_conflict(claim_yd_87_5_kaf_custom_complete_egg_no_milk, claim_yd_87_5_complete_egg_with_milk, customary_stringency_boundary).
+expected_conflict(claim_yd_87_5_shach_attached_soft_bedieved_prohibited, claim_yd_87_5_complete_egg_with_milk, soft_shell_attached_bedieved_boundary).
+expected_conflict(claim_yd_87_5_kaf_after_yolk_later_stringency, claim_yd_87_5_yolk_only_afterward_milk_permitted, later_stringency_after_eating_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
 
 missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
 unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  conflict(ClaimA, ClaimB, Reason).
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
 :- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

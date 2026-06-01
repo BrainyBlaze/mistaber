@@ -1,14 +1,19 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_1/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
-| computed_0 | c0                                              | computed_2                                               | computed_3                                                         |
-+------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
-| mechaber   | case_roasted_fish_in_clean_meat_pot_with_kutach | fish_permitted_with_kutach_after_clean_meat_pot_roasting | claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach |
-+------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
++--------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
+| computed_0   | c0                                              | computed_2                                               | computed_3                                                         |
++--------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
+| mechaber     | case_roasted_fish_in_clean_meat_pot_with_kutach | fish_permitted_with_kutach_after_clean_meat_pot_roasting | claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach |
+| source_chain | case_source_chain_talmud_rambam_nat_bar_nat     | talmud_rambam_nat_bar_nat_basis_confirmed                | claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis         |
+| source_chain | case_source_chain_lchatchila_bedieved           | lchatchila_bedieved_boundary_confirmed                   | claim_yd_95_1_source_chain_lchatchila_bedieved_boundary            |
+| source_chain | case_source_chain_roasting_dispute              | roasting_dispute_boundary_confirmed                      | claim_yd_95_1_source_chain_roasting_dispute_boundary               |
+| source_chain | case_source_chain_clean_pot_stam                | clean_pot_stam_boundary_confirmed                        | claim_yd_95_1_source_chain_clean_pot_stam_boundary                 |
+| source_chain | case_source_chain_deheteira_not_issura_charif   | deheteira_not_issura_charif_boundary_confirmed           | claim_yd_95_1_source_chain_deheteira_not_issura_charif_boundary    |
++--------------+-------------------------------------------------+----------------------------------------------------------+--------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":807,"strata":[{"stratum":0,"rules":41,"recursive":false,"iterations":1,"duration_ms":804,"ops":[{"op":"join","calls":12,"duration_ms":2},{"op":"project","calls":3,"duration_ms":0},{"op":"filter","calls":15,"duration_ms":4},{"op":"scan","calls":53,"duration_ms":6},{"op":"union","calls":41,"duration_ms":789}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":3,"ops":[{"op":"diff","calls":2,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 27 interned (2144 bytes)
+{"total_ms":1757,"strata":[{"stratum":0,"rules":93,"recursive":false,"iterations":1,"duration_ms":1670,"ops":[{"op":"join","calls":27,"duration_ms":6},{"op":"union","calls":93,"duration_ms":1639},{"op":"project","calls":8,"duration_ms":1},{"op":"filter","calls":35,"duration_ms":10},{"op":"scan","calls":120,"duration_ms":10}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":87,"ops":[{"op":"diff","calls":2,"duration_ms":85},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":6}
+Symbols: 50 interned (3350 bytes)

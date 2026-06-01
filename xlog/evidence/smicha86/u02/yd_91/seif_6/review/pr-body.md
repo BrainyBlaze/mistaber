@@ -7,52 +7,56 @@
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_6/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:6`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:6` after linked source-chain expansion.
+All source material was fetched through Sefaria MCP; direct HTTP retrieval and manual transcription were not used.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 91:6` | `xlog/evidence/smicha86/u02/yd_91/seif_6/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_91_6_nonfat_contact_peeling_suffices`, `claim_yd_91_6_fatty_piece_forbids_both_entirely` |
-| `Shulchan Arukh, Yoreh De'ah 91:6` | `xlog/evidence/smicha86/u02/yd_91/seif_6/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 91:6` | `xlog/evidence/smicha86/u02/yd_91/seif_6/sources/seif-links.json` | Commentary and link inventory, including YD 105 cross-reference | same |
+## Second-Pass Source Chain
+- Selected linked sources: 12
+- Extra upstream sources selected from commentary citations: 4
+- Skipped linked sources: 2
+- Selection artifact: `xlog/evidence/smicha86/u02/yd_91/seif_6/linked-source-selection.yaml`
+- Fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_6/source-fetch-log.yaml`
 
 ## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_91_6_nonfat_contact_peeling_suffices` | `YD 91:6` | Kelipah-only suffices only when neither contacted piece is fatty. | boundary | no |
-| `claim_yd_91_6_fatty_piece_forbids_both_entirely` | `YD 91:6` | If one contacted piece is fatty, that piece and the neighboring piece are entirely forbidden because fat spreads. | rule | no |
+| Claim id | Role | Claim summary |
+| --- | --- | --- |
+| `claim_yd_91_6_nonfat_contact_peeling_suffices` | boundary | The rule that salted contact forbids only to the extent of peeling applies where neither contacted piece is fatty. |
+| `claim_yd_91_6_fatty_piece_forbids_both_entirely` | rule | If either the meat or cheese is fatty, the fatty piece is entirely forbidden and the neighboring piece is entirely forbidden because fat spreads. |
+| `claim_yd_91_6_fat_spread_commentary` | commentary_grounding | Major commentaries explain that if either contacted item is fatty, the fat enriches the other item and the case is treated as if all of it is fatty. |
+| `claim_yd_91_6_salted_like_roasted_origin` | upstream_source | Because salted food is treated like roasted-hot rather than cooked-hot, the fatty-contact rules are compared to roasting rules. |
+| `claim_yd_91_6_talmud_fat_diffusion_origin` | upstream_source | The upstream sugyot distinguish lean cases from fatty cases because fat diffuses and can make the neighboring food forbidden. |
+| `claim_yd_91_6_lower_upper_salting_boundary` | boundary | The stricter fatty salting transfer applies most directly when the salted forbidden item is below and the bland permitted item is above; when the salted item is above, the boundary can remain kelipah-only. |
+| `claim_yd_91_6_current_practice_sixty_caveat` | scope_caveat | Current practice does not distinguish lean from fatty salting with confidence, so salting cases are measured with sixty like cooking. |
+| `claim_yd_91_6_rabbinic_no_fat_leniency` | caveat | Where the prohibition is rabbinic and no fatty substance is relevant, Pri Megadim records room to be lenient rather than applying the ordinary fatty-sixty stringency. |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6_sources.xlog`
 - `xlog/scenarios/smicha86/u02/yd_91/seif_6/*.xlog`
 - `xlog/evidence/smicha86/u02/yd_91/seif_6/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+Source facts are isolated in the `_sources.xlog` module; the normative module keeps only authority/world/condition/exception/conflict/normative rules.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Fatty contact forbids the fatty piece and neighboring piece entirely. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Nonfat contact receives kelipah-only and no entire-forbidden fatty outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | The boundary switches from kelipah-only to entire-forbidden when one piece is fatty. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Fatty contact limits the nonfat kelipah-only boundary via `exception_to/2`. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Run evidence |
+| --- | --- | --- |
+| positive | fatty-piece contact and commentary fat-spread grounding | `transcripts/positive.run.txt` |
+| negative | nonfat contact remains kelipah-only | `transcripts/negative.run.txt` |
+| boundary | current-practice sixty, lower/upper, Talmudic, and rabbinic/no-fat caveats | `transcripts/boundary.run.txt` |
+| conflict | fatty/current-practice caveats limit the kelipah-only baseline | `transcripts/conflict.run.txt` |
+| provenance | selected source-chain claims and support facts are isolated in the source module | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_6/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_6/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_6/explain/*.json`
-- Regression evidence: 30 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u02/yd_91/seif_6/regression/`
 - Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_6/evidence-manifest.yaml`
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
 - [ ] Authority, dispute, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.

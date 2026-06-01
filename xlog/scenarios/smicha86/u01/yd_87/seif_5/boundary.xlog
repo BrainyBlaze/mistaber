@@ -5,14 +5,58 @@ legal_category(case_complete_attached_poultry_egg_with_milk, egg_found_in_poultr
 legal_category(case_complete_attached_poultry_egg_with_milk, complete_egg).
 legal_category(case_complete_attached_poultry_egg_with_milk, white_and_yolk).
 legal_category(case_complete_attached_poultry_egg_with_milk, attached_by_sinews).
+legal_category(case_complete_attached_poultry_egg_with_milk, upstream_attached_boundary).
 legal_category(case_complete_attached_poultry_egg_with_milk, eat_with_milk).
+
+item(case_soft_complete_initial_milk).
+legal_category(case_soft_complete_initial_milk, egg_found_in_poultry).
+legal_category(case_soft_complete_initial_milk, complete_egg).
+legal_category(case_soft_complete_initial_milk, white_and_yolk).
+legal_category(case_soft_complete_initial_milk, soft_shell).
+legal_category(case_soft_complete_initial_milk, initial_action).
+legal_category(case_soft_complete_initial_milk, found_after_slaughter).
+legal_category(case_soft_complete_initial_milk, customary_stringency_context).
+legal_category(case_soft_complete_initial_milk, eat_with_milk).
+
+item(case_natural_laid_soft_egg_with_milk).
+legal_category(case_natural_laid_soft_egg_with_milk, naturally_laid).
+legal_category(case_natural_laid_soft_egg_with_milk, soft_shell).
+legal_category(case_natural_laid_soft_egg_with_milk, not_attached_by_sinews).
+legal_category(case_natural_laid_soft_egg_with_milk, eat_with_milk).
+
+item(case_soft_complete_unattached_bedieved).
+legal_category(case_soft_complete_unattached_bedieved, egg_found_in_poultry).
+legal_category(case_soft_complete_unattached_bedieved, complete_egg).
+legal_category(case_soft_complete_unattached_bedieved, white_and_yolk).
+legal_category(case_soft_complete_unattached_bedieved, soft_shell).
+legal_category(case_soft_complete_unattached_bedieved, not_attached_by_sinews).
+legal_category(case_soft_complete_unattached_bedieved, rely_on_shulchan_arukh_context).
+legal_category(case_soft_complete_unattached_bedieved, milk_mixture_after_fact).
+
+item(case_attached_egg_eaten_alone_living_limb).
+legal_category(case_attached_egg_eaten_alone_living_limb, egg_found_in_poultry).
+legal_category(case_attached_egg_eaten_alone_living_limb, attached_by_sinews).
+legal_category(case_attached_egg_eaten_alone_living_limb, eaten_alone).
+legal_category(case_attached_egg_eaten_alone_living_limb, ever_min_hachai_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_prohibition(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_complete_attached_poultry_egg_with_milk, permitted, claim_yd_87_5_complete_egg_with_milk).
+expected_normative(bavli, case_complete_attached_poultry_egg_with_milk, permitted, claim_yd_87_5_bavli_complete_eggs_with_milk).
+expected_normative(rambam, case_complete_attached_poultry_egg_with_milk, permitted, claim_yd_87_5_rambam_complete_eggs_with_milk).
+expected_normative(yerushalmi, case_complete_attached_poultry_egg_with_milk, prohibited, claim_yd_87_5_yerushalmi_attached_egg_boundary).
+expected_normative(mechaber, case_soft_complete_initial_milk, permitted, claim_yd_87_5_complete_egg_with_milk).
+expected_normative(bavli, case_soft_complete_initial_milk, permitted, claim_yd_87_5_bavli_complete_eggs_with_milk).
+expected_normative(rambam, case_soft_complete_initial_milk, permitted, claim_yd_87_5_rambam_complete_eggs_with_milk).
+expected_normative(shach, case_soft_complete_initial_milk, prohibited, claim_yd_87_5_shach_soft_complete_lchatchila_stringency).
+expected_normative(kaf_hachayim, case_soft_complete_initial_milk, prohibited, claim_yd_87_5_kaf_custom_complete_egg_no_milk).
+expected_normative(kaf_hachayim, case_natural_laid_soft_egg_with_milk, permitted, claim_yd_87_5_kaf_natural_laid_soft_egg_permitted).
+expected_normative(shach, case_soft_complete_unattached_bedieved, permitted, claim_yd_87_5_shach_soft_unattached_bedieved_permitted).
+expected_normative(kaf_hachayim, case_soft_complete_unattached_bedieved, permitted, claim_yd_87_5_kaf_bedieved_milk_mixture_permitted).
+expected_normative(kaf_hachayim, case_attached_egg_eaten_alone_living_limb, prohibited, claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -21,10 +65,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_prohibition(World, Item, prohibited, Claim) :-
-  actual_normative(World, Item, prohibited, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_prohibition(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
