@@ -35,6 +35,16 @@ Changed files:
 
 The scenario files encode expected behavior with XLOG constraints. The validator records real `xlog run` and `xlog explain --format json` output for checked-in scenario files.
 
+## Second-Pass Re-encoding
+Every first-pass claim and rule was reviewed after linked commentary and upstream source-chain expansion:
+- `refined`: the hot-honey permission remains, but is bounded to honey cooked in a same-day meat pan and hot-poured into a same-day dairy vessel.
+- `refined`: the nat-bar-nat rationale now explicitly depends on secondary permitted taste in a clean-vessel context.
+- `split`: source-chain boundary rules were added for actual meat-milk baseline, nat-bar-nat clean-vessel scope, noten-taam-lifgam honey/mead rationale, and hot-iruy/receiving-vessel status.
+- `rejected`: none.
+- `escalated`: none.
+
+No public predicates were added; the encoding reused the canonical `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `item`, `legal_category`, `condition`, `normative_outcome`, and `conflict` surfaces. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_94/seif_9/second-pass-outcomes.yaml`.
+
 ## Validation Scenarios
 | Scenario | Purpose | Run evidence |
 | --- | --- | --- |
@@ -48,6 +58,7 @@ The scenario files encode expected behavior with XLOG constraints. The validator
 - Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_9/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_9/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_9/explain/*.json`
+- Direct scenario rows: positive 1, negative 0, boundary 5, conflict 0, provenance 38.
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_9/evidence-manifest.yaml`
 
 ## Reviewer Checklist
@@ -71,5 +82,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
+- `approved`
 - `changes_requested`
+- `rejected`
 - `domain_escalation_required`

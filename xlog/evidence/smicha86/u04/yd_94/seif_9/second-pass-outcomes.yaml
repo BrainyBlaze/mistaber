@@ -1,0 +1,66 @@
+slice_id: smicha86_u04_s94_seif_9
+generated_at: '2026-06-01T14:27:55+00:00'
+source_chain_expansion_required: true
+semantic_decomposition_rerun: true
+ontology_grounding_rerun: true
+program_artifact: xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_9.xlog
+sources_artifact: xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_9_sources.xlog
+first_pass_claim_outcomes:
+- claim_id: claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+  outcome: refined
+  reason: Commentary/upstream review preserved the Mechaber honey permission while narrowing it to honey cooked in a same-day meat pan and hot-poured into a same-day dairy vessel, not actual meat-gravy transfer.
+  supporting_claims:
+  - claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary
+  - claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+- claim_id: claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+  outcome: refined
+  reason: Source-chain review made the nat-bar-nat rationale explicit and constrained it to secondary permitted taste in a clean-vessel context.
+  supporting_claims:
+  - claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+  - claim_yd_94_9_source_chain_iruy_vessel_status_boundary
+first_pass_rule_outcomes:
+- rule_id: rule_yd_94_9_hot_honey_nat_bar_nat_permitted
+  outcome: refined
+  reason: The rule remains the primary Mechaber permission but now sits beside source-chain boundary rules that prevent overgeneralizing the honey case to meat gravy, adhered fat, or all receiving-vessel status questions.
+  supporting_claims:
+  - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+  - claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+added_claims:
+- claim_yd_94_9_source_chain_actual_meat_milk_baseline_boundary
+- claim_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+- claim_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary
+- claim_yd_94_9_source_chain_iruy_vessel_status_boundary
+added_rules:
+- rule_yd_94_9_source_chain_actual_meat_milk_baseline_boundary
+- rule_yd_94_9_source_chain_nat_bar_nat_clean_vessel_boundary
+- rule_yd_94_9_source_chain_noten_taam_lifgam_honey_boundary
+- rule_yd_94_9_source_chain_iruy_vessel_status_boundary
+rejected_claims: []
+escalated_claims: []
+public_predicate_changes:
+  added: []
+  reused_canonical:
+  - source_ref
+  - source_claim
+  - supports_claim
+  - authority
+  - world
+  - holds_in
+  - item
+  - legal_category
+  - condition
+  - normative_outcome
+  - conflict
+scenario_refresh:
+  positive: direct Mechaber honey permission remains one row.
+  negative: meat-gravy transfer still emits no honey permission.
+  boundary: direct both-ben-yomo case plus source-chain boundary rows are expected.
+  conflict: no explicit authority conflict is expected for this slice.
+  provenance: all direct and source-chain claims plus rule-support facts are expected.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  public_predicate_grounding_coverage: 100
+  high_confidence_canonical_reuse: 100
+  rule_to_source_coverage: 100
+  rule_to_provenance_coverage: 100
