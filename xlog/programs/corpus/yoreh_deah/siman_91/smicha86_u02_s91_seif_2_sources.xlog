@@ -1,0 +1,187 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_2, "Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1, "Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2, "Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3, "Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4, "Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:4").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 91:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:2:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:3:1").
+source_ref(linked_chullin_107b_15_16, "Chullin 107b:15-16").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:4:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:5:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:6:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:7:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:8:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:9:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:10:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:11:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:12:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:13:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:14:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:1:1-2").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:2:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:3:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 91:2:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 91:3:1").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_91_2, "Kereti on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_peleti_on_shulchan_arukh_yoreh_deah_91_1, "Peleti on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:2").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:3").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:4").
+source_ref(linked_ben_ish_hai_halachot_2nd_year_metzora_9_1, "Ben Ish Hai, Halachot 2nd Year, Metzora 9:1").
+source_ref(linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2, "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 91:2").
+
+source_claim(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, ref_yd_91_2, "One may not initially place a food that would require rinsing, such as cold permitted meat in a cold forbidden bowl, because it might be eaten without rinsing.").
+source_claim(claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila, ref_yd_91_2, "Foods that are normally rinsed, such as raw meat, may initially be placed in the cold forbidden vessel case.").
+source_claim(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, ref_yd_91_2, "Rema limits the rinsing concern to slightly moist foods; a completely dry food may be placed in a vessel that absorbed only cold prohibition without any rinsing.").
+source_claim(claim_yd_91_2_talmud_washing_no_kelipah_origin, linked_chullin_107b_15_16, "The upstream Talmudic source frames cold contact as requiring washing but not kelipah.").
+source_claim(claim_yd_91_2_clear_issur_risk_lchatchila_restriction, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1, "The lchatchila restriction applies where a clear issur or forbidden-vessel problem is present and the later remedy may be forgotten.").
+source_claim(claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1, "The same lchatchila concern applies when cold issur is placed in a cold heter vessel and the relevant item is not normally rinsed.").
+source_claim(claim_yd_91_2_washed_metal_vessel_cold_use_permitted, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1, "If a metal or regular washable forbidden vessel was washed well first, cold permitted food may be placed in it and the food does not require later washing.").
+source_claim(claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1, "A vessel that was merely wiped but not washed remains a disputed or stricter case; lchatchila use is restricted and the food requires washing if used.").
+source_claim(claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1, "Earthenware or no-remedy vessels that absorbed hot issur are restricted even for cold use, because washing does not remove the longer-term concern.").
+source_claim(claim_yd_91_2_impossible_to_rinse_liquid_forbidden, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2, "Liquids or brine that cannot be rinsed are a stricter case when placed in a forbidden vessel, because the ordinary washing remedy cannot be applied.").
+source_claim(claim_yd_91_2_pressing_need_guest_bediavad, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1, "In a pressing-need or guest-at-a-non-Jewish-home case, some authorities treat the case like bediavad, while still requiring washing the vessel first where possible.").
+source_claim(claim_yd_91_2_grease_pressure_requires_scrubbing, linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2, "Grease, pressure, congealed fat, or similar adhesion cases require scrubbing or stronger removal, not ordinary rinsing alone.").
+source_claim(claim_yd_91_2_raw_roast_washing_custom_boundary, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1, "Raw meat is treated as normally washed when it will be cooked; for roasting, the boundary depends on whether the relevant practice requires pre-roast washing.").
+source_claim(claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1, "The Rema dry-food permission is refined by commentaries distinguishing dry food, cold-only absorption, washing the vessel first, and disputed hot-absorbed vessel cases.").
+source_claim(claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1, "Selected linked source for YD 91:2 second-pass provenance: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:1").
+source_claim(claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1, linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1, "Selected linked source for YD 91:2 second-pass provenance: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:1").
+source_claim(claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2, linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3, linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4, linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4, "Selected linked source for YD 91:2 second-pass provenance: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:4").
+source_claim(claim_yd_91_2_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1, "Selected linked source for YD 91:2 second-pass provenance: Yad Avraham on Shulchan Arukh, Yoreh Deah 91:1").
+source_claim(claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1, "Selected linked source for YD 91:2 second-pass provenance: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:2:1").
+source_claim(claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1, "Selected linked source for YD 91:2 second-pass provenance: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:3:1").
+source_claim(claim_yd_91_2_chullin_107b_15_16, linked_chullin_107b_15_16, "Selected linked source for YD 91:2 second-pass provenance: Chullin 107b:15-16").
+source_claim(claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:4:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:5:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:6:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:7:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:8:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:9:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:10:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:11:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:12:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:13:1").
+source_claim(claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1, "Selected linked source for YD 91:2 second-pass provenance: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:14:1").
+source_claim(claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1, "Selected linked source for YD 91:2 second-pass provenance: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:1").
+source_claim(claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2, "Selected linked source for YD 91:2 second-pass provenance: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:1:1-2").
+source_claim(claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1, "Selected linked source for YD 91:2 second-pass provenance: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:2:1").
+source_claim(claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1, "Selected linked source for YD 91:2 second-pass provenance: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:3:1").
+source_claim(claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1, "Selected linked source for YD 91:2 second-pass provenance: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:2:1").
+source_claim(claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1, "Selected linked source for YD 91:2 second-pass provenance: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:3:1").
+source_claim(claim_yd_91_2_kereti_on_shulchan_arukh_yoreh_deah_91_2, linked_kereti_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Kereti on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_peleti_on_shulchan_arukh_yoreh_deah_91_1, linked_peleti_on_shulchan_arukh_yoreh_deah_91_1, "Selected linked source for YD 91:2 second-pass provenance: Peleti on Shulchan Arukh, Yoreh De'ah 91:1").
+source_claim(claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:2").
+source_claim(claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3, "Selected linked source for YD 91:2 second-pass provenance: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:3").
+source_claim(claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4, "Selected linked source for YD 91:2 second-pass provenance: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:4").
+source_claim(claim_yd_91_2_ben_ish_hai_halachot_2nd_year_metzora_9_1, linked_ben_ish_hai_halachot_2nd_year_metzora_9_1, "Selected linked source for YD 91:2 second-pass provenance: Ben Ish Hai, Halachot 2nd Year, Metzora 9:1").
+source_claim(claim_yd_91_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2, linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2, "Selected linked source for YD 91:2 second-pass provenance: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 91:2").
+
+supports_claim(rule_yd_91_2_moist_cooked_food_lchatchila_forbidden, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
+supports_claim(rule_yd_91_2_moist_cooked_food_washing_required, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
+supports_claim(rule_yd_91_2_regularly_rinsed_food_permitted_lchatchila, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila).
+supports_claim(rule_yd_91_2_rema_dry_food_cold_absorbed_vessel_permitted, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
+supports_claim(rule_yd_91_2_rema_dry_food_no_rinsing, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
+supports_claim(rule_yd_91_2_washing_origin_no_kelipah, claim_yd_91_2_talmud_washing_no_kelipah_origin).
+supports_claim(rule_yd_91_2_clear_issur_risk_lchatchila_restriction, claim_yd_91_2_clear_issur_risk_lchatchila_restriction).
+supports_claim(rule_yd_91_2_issur_in_heter_vessel_same_rinsing_concern, claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern).
+supports_claim(rule_yd_91_2_washed_metal_vessel_cold_use_permitted, claim_yd_91_2_washed_metal_vessel_cold_use_permitted).
+supports_claim(rule_yd_91_2_wiped_unwashed_vessel_still_needs_washing, claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing).
+supports_claim(rule_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted).
+supports_claim(rule_yd_91_2_impossible_to_rinse_liquid_forbidden, claim_yd_91_2_impossible_to_rinse_liquid_forbidden).
+supports_claim(rule_yd_91_2_pressing_need_guest_bediavad, claim_yd_91_2_pressing_need_guest_bediavad).
+supports_claim(rule_yd_91_2_grease_pressure_requires_scrubbing, claim_yd_91_2_grease_pressure_requires_scrubbing).
+supports_claim(rule_yd_91_2_raw_roast_washing_custom_boundary, claim_yd_91_2_raw_roast_washing_custom_boundary).
+supports_claim(rule_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined, claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_chullin_107b_15_16).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_kereti_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_peleti_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_ben_ish_hai_halachot_2nd_year_metzora_9_1).
+supports_claim(rule_yd_91_2_source_chain_provenance, claim_yd_91_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2).

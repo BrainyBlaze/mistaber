@@ -1,0 +1,125 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_13, "Shulchan Arukh, Yoreh De'ah 105:13").
+source_ref(linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 105:29").
+source_ref(linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18, "Yad Avraham on Shulchan Arukh, Yoreh Deah 105:18").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:43:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:44:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 105:45:1").
+source_ref(linked_shulchan_arukh_yoreh_deah_95, "Shulchan Arukh, Yoreh De'ah 95").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:32").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 105:33").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:131:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:132:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:133:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:134:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:80").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:81").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:82").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:83").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:84").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:36").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 105:15").
+source_ref(linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 105:29:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:43:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:44:1").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 105:45:1").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:20").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 105:21").
+
+source_claim(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted, ref_yd_105_13, "Salt or spices in a clean meat bowl may be placed into milk when no attached meat residue is present; the linked commentaries refine the reason as vessel non-extraction rather than ordinary nat-bar-nat.").
+source_claim(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption, ref_yd_105_13, "Dry permitted food in a clean forbidden vessel, with no attached issur, is permitted because dry food does not absorb from the vessel.").
+source_claim(claim_yd_105_13_lchatchila_stringency_praiseworthy, ref_yd_105_13, "One who is stringent initially in this dry-vessel context is praiseworthy, but the stringency is not encoded as a prohibition.").
+source_claim(claim_yd_105_13_salting_does_not_extract_vessel_absorption, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1, "The salt/spice permission is grounded in the principle that salting does not extract absorbed taste from vessels.").
+source_claim(claim_yd_105_13_sharp_spice_not_nat_bar_nat, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1, "Sharp salt or spices are not treated as a simple nat-bar-nat case; their sharpness is treated like substance present, so the permission needs the no-extraction/clean-vessel rationale.").
+source_claim(claim_yd_105_13_dry_issur_vessel_lchatchila_permitted, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18, "Completely dry food may initially be placed in a clean forbidden vessel because it does not require rinsing and does not absorb from the vessel.").
+source_claim(claim_yd_105_13_clean_vessel_presumption, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1, "The clean-vessel condition is load-bearing, and an ordinary unspecified vessel is presumed clean absent evidence of attached issur.").
+source_claim(claim_yd_105_13_attached_issur_boundary, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83, "The dry-vessel permission is bounded by absence of attached issur; where the forbidden substance is present in substance, the clean-vessel permission is not triggered.").
+source_claim(claim_yd_105_13_moist_liquid_boundary_review, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15, "Moist or liquid contact is a separate boundary in the linked commentary; it is not covered by the dry-food lchatchila permission.").
+source_claim(claim_yd_105_13_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29, linked_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29, "Taz 105:29 points the praiseworthy lchatchila stringency back to the YD 95 discussion.").
+source_claim(claim_yd_105_13_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18, linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18, "Yad Avraham 105:18 states that completely dry spices may be placed in a forbidden vessel lchatchila because no rinsing is needed, unlike moist food.").
+source_claim(claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1, "Shakh 105:43 permits salt or spices from a meat bowl into milk through the no-salting-to-vessels rationale, while rejecting a generic nat-bar-nat basis for sharp salt and spices.").
+source_claim(claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1, "Shakh 105:44 explains that dry foods may initially be put in a forbidden vessel, while even a moist case is permitted post facto because salting does not extract from vessels.").
+source_claim(claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1, "Shakh 105:45 makes cleanliness load-bearing and records the default presumption that the vessel was clean.").
+source_claim(claim_yd_105_13_shulchan_arukh_yoreh_deah_95, linked_shulchan_arukh_yoreh_deah_95, "Shulchan Arukh YD 95 supplies the nat-bar-nat background and clean-vessel contrast for the sharp-spice cross-reference.").
+source_claim(claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32, "Ba'er Hetev 105:32 repeats Shakh's no-salting-to-vessels rationale and says sharp salt/spices are not permitted merely as nat-bar-nat.").
+source_claim(claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33, "Ba'er Hetev 105:33 records lchatchila permission for dry foods in forbidden vessels and the ordinary presumption of vessel cleanliness.").
+source_claim(claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1, "Kaf HaChayim 105:131 identifies the salt/spice milk rule as parallel to the YD 95 discussion.").
+source_claim(claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1, "Kaf HaChayim 105:132 collects Shakh and later authorities on dry-food lchatchila permission, moist bedieved permission, and a dry/salted-food lchatchila caution.").
+source_claim(claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1, "Kaf HaChayim 105:133 records that the vessel must be clean and is ordinarily presumed clean.").
+source_claim(claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1, "Kaf HaChayim 105:134 treats dry cheese pieces found in salt as a source and known-kashrut boundary, not as a blanket expansion of the vessel rule.").
+source_claim(claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80, "Beur HaGra 105:80 anchors the salt/spice rule in the prior Tosafot-based rationale.").
+source_claim(claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81, "Beur HaGra 105:81 rejects a simple nat-bar-nat rationale for sharp spices and explains the rule through lack of vessel emission without pressure.").
+source_claim(claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82, "Beur HaGra 105:82 explains that the dry-food rule permits even lchatchila placement in a forbidden vessel.").
+source_claim(claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83, "Beur HaGra 105:83 distinguishes this case from direct attached issur, where washing is needed because forbidden substance is present in substance.").
+source_claim(claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84, "Beur HaGra 105:84 links the praiseworthy lchatchila stringency to the same Tosafot source chain.").
+source_claim(claim_yd_105_13_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36, "Be'er HaGolah 105:36 marks the source location for the Rema clause.").
+source_claim(claim_yd_105_13_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15, "Pitchei Teshuva 105:15 discusses moist/liquid boundaries while preserving the no-salting-to-vessels rationale in the dry case.").
+source_claim(claim_yd_105_13_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1, linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1, "Pri Megadim Mishbezot Zahav 105:29 cross-references the Taz's lchatchila stringency discussion.").
+source_claim(claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1, "Pri Megadim Siftei Da'at 105:43 points back to Shakh and YD 95 on the salt/spice rationale.").
+source_claim(claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1, "Pri Megadim Siftei Da'at 105:44 notes dry cheese with salt as permitted post facto while recommending lchatchila caution in salted dry-food cases.").
+source_claim(claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1, "Pri Megadim Siftei Da'at 105:45 cross-references the default-clean presumption for vessels.").
+source_claim(claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20, "Rabbi Akiva Eiger 105:20 cross-references the dry-food clause to later forbidden-vessel handling.").
+source_claim(claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21, "Rabbi Akiva Eiger 105:21 records a boundary discussion about whether salting extracts cooked absorption and whether vessel material matters.").
+
+supports_claim(rule_yd_105_13_meat_bowl_salt_spice_to_milk_permitted, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
+supports_claim(rule_yd_105_13_dry_food_clean_issur_vessel_permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+supports_claim(rule_yd_105_13_dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+supports_claim(rule_yd_105_13_lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy).
+supports_claim(rule_yd_105_13_salting_does_not_extract_vessel_absorption, claim_yd_105_13_salting_does_not_extract_vessel_absorption).
+supports_claim(rule_yd_105_13_sharp_spice_not_nat_bar_nat, claim_yd_105_13_sharp_spice_not_nat_bar_nat).
+supports_claim(rule_yd_105_13_dry_food_issur_vessel_lchatchila_permitted, claim_yd_105_13_dry_issur_vessel_lchatchila_permitted).
+supports_claim(rule_yd_105_13_clean_vessel_presumption, claim_yd_105_13_clean_vessel_presumption).
+supports_claim(rule_yd_105_13_attached_issur_boundary, claim_yd_105_13_attached_issur_boundary).
+supports_claim(rule_yd_105_13_moist_liquid_boundary_review, claim_yd_105_13_moist_liquid_boundary_review).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_turei_zahav_on_shulchan_arukh_yoreh_deah_105_29).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_yad_avraham_on_shulchan_arukh_yoreh_deah_105_18).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_43_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_44_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_45_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_shulchan_arukh_yoreh_deah_95).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_32).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_baer_hetev_on_shulchan_arukh_yoreh_deah_105_33).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_131_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_132_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_133_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_134_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_80).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_81).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_82).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_83).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beur_hagra_on_shulchan_arukh_yoreh_deah_105_84).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_36).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_105_15).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_peri_megadim_on_yoreh_deah_mishbezot_zahav_105_29_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_43_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_44_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_peri_megadim_on_yoreh_deah_siftei_daat_105_45_1).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_20).
+supports_claim(rule_yd_105_13_source_chain_provenance, claim_yd_105_13_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_21).

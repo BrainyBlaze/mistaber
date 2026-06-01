@@ -1,41 +1,49 @@
 use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_2.
 
-item(case_kli_sheni_lchatchila).
-item(case_kli_sheni_bedieved).
-legal_category(case_kli_sheni_lchatchila, second_utensil).
-legal_category(case_kli_sheni_lchatchila, absorption_dispute_context).
-legal_category(case_kli_sheni_lchatchila, lchatchila).
-legal_category(case_kli_sheni_bedieved, second_utensil).
-legal_category(case_kli_sheni_bedieved, absorption_dispute_context).
-legal_category(case_kli_sheni_bedieved, bedieved).
+
+item(case_kli_sheni_lchatchila_no_loss).
+legal_category(case_kli_sheni_lchatchila_no_loss, second_utensil).
+legal_category(case_kli_sheni_lchatchila_no_loss, absorption_dispute_context).
+legal_category(case_kli_sheni_lchatchila_no_loss, lchatchila).
+legal_category(case_kli_sheni_lchatchila_no_loss, no_significant_loss_context).
+item(case_kli_rishon_below_yad_soledet).
+legal_category(case_kli_rishon_below_yad_soledet, first_utensil).
+legal_category(case_kli_rishon_below_yad_soledet, below_yad_soledet_heat).
+item(case_irui_from_first).
+legal_category(case_irui_from_first, irui_from_first_utensil).
+item(case_stopped_irui).
+legal_category(case_stopped_irui, stopped_irui_stream).
+item(case_repeated_irui).
+legal_category(case_repeated_irui, repeated_irui_from_first_utensil).
+item(case_spoon_pour_doubt_major_loss).
+legal_category(case_spoon_pour_doubt_major_loss, spoon_pour_doubt).
+legal_category(case_spoon_pour_doubt_major_loss, major_loss_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_kli_sheni_lchatchila, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
-expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_lchatchila, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
-expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
-expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
-expected_normative(practical_ruling, case_kli_sheni_lchatchila, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
-expected_normative(mechaber, case_kli_sheni_bedieved, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
-expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_bedieved, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
-expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_bedieved, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
-expected_normative(practical_ruling, case_kli_sheni_bedieved, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient).
-expected_normative(practical_ruling, case_kli_sheni_bedieved, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+expected_normative(mechaber, case_kli_sheni_lchatchila_no_loss, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_lchatchila_no_loss, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila_no_loss, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila_no_loss, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(practical_ruling, case_kli_sheni_lchatchila_no_loss, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
+expected_normative(shakh, case_kli_sheni_lchatchila_no_loss, no_whole_prohibition, claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1).
+expected_normative(shakh, case_kli_sheni_lchatchila_no_loss, peel_layer_required, claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1).
+expected_normative(kaf_hachayim, case_kli_sheni_lchatchila_no_loss, no_loss_stringency, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_38_1).
+expected_normative(kaf_hachayim, case_kli_rishon_below_yad_soledet, rinsing_sufficient, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_27_1).
+expected_normative(rabbi_akiva_eiger, case_kli_rishon_below_yad_soledet, does_not_prohibit, claim_yd_105_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_105_7).
+expected_normative(shakh, case_irui_from_first, peel_layer_required, claim_yd_105_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_5_1).
+expected_normative(kaf_hachayim, case_irui_from_first, peel_layer_required, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_31_1).
+expected_normative(peleti, case_stopped_irui, stopped_irui_peel_boundary, claim_yd_105_2_peleti_on_shulchan_arukh_yoreh_deah_105_5).
+expected_normative(kaf_hachayim, case_repeated_irui, peel_layer_required, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_34_1).
+expected_normative(kaf_hachayim, case_spoon_pour_doubt_major_loss, spoon_pour_major_loss_lenient, claim_yd_105_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_36_1).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
-
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
-
+actual_normative(World, Item, Outcome, Claim) :- normative_outcome(World, Item, Outcome, Claim).
+missing_expected(World, Item, Outcome, Claim) :- expected_normative(World, Item, Outcome, Claim), not actual_normative(World, Item, Outcome, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :- actual_normative(World, Item, Outcome, Claim), not expected_normative(World, Item, Outcome, Claim).
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 

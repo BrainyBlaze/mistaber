@@ -1,21 +1,39 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.
 
-item(case_boundary_neither_piece_fatty).
-legal_category(case_boundary_neither_piece_fatty, contact_pieces).
-legal_category(case_boundary_neither_piece_fatty, neither_piece_fatty).
+item(case_current_practice_sixty).
+legal_category(case_current_practice_sixty, salted_contact).
+legal_category(case_current_practice_sixty, current_practice).
 
-item(case_boundary_one_piece_fatty).
-legal_category(case_boundary_one_piece_fatty, contact_pieces).
-legal_category(case_boundary_one_piece_fatty, at_least_one_piece_fatty).
+item(case_lower_fatty_salted).
+legal_category(case_lower_fatty_salted, salted_forbidden_item_below).
+legal_category(case_lower_fatty_salted, fatty_item).
+
+item(case_upper_salted_boundary).
+legal_category(case_upper_salted_boundary, salted_forbidden_item_above).
+
+item(case_rabbinic_no_fat).
+legal_category(case_rabbinic_no_fat, rabbinic_issur).
+legal_category(case_rabbinic_no_fat, no_fat_substance).
+
+item(case_talmud_fat_source).
+legal_category(case_talmud_fat_source, fatty_item).
+
+item(case_roasted_salt_source).
+legal_category(case_roasted_salt_source, salted_contact).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_boundary_neither_piece_fatty, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices).
-expected_normative(mechaber, case_boundary_one_piece_fatty, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely).
-expected_normative(mechaber, case_boundary_one_piece_fatty, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+expected_normative(rema, case_current_practice_sixty, current_practice_all_salting_measured_sixty, claim_yd_91_6_current_practice_sixty_caveat).
+expected_normative(source_chain, case_current_practice_sixty, salted_like_roasted_origin, claim_yd_91_6_salted_like_roasted_origin).
+expected_normative(source_chain, case_lower_fatty_salted, lower_salty_fatty_requires_sixty, claim_yd_91_6_lower_upper_salting_boundary).
+expected_normative(source_chain, case_lower_fatty_salted, talmud_fat_diffusion_origin, claim_yd_91_6_talmud_fat_diffusion_origin).
+expected_normative(source_chain, case_upper_salted_boundary, upper_salty_kelipah_boundary, claim_yd_91_6_lower_upper_salting_boundary).
+expected_normative(source_chain, case_rabbinic_no_fat, rabbinic_no_fat_leniency, claim_yd_91_6_rabbinic_no_fat_leniency).
+expected_normative(source_chain, case_talmud_fat_source, talmud_fat_diffusion_origin, claim_yd_91_6_talmud_fat_diffusion_origin).
+expected_normative(source_chain, case_roasted_salt_source, salted_like_roasted_origin, claim_yd_91_6_salted_like_roasted_origin).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

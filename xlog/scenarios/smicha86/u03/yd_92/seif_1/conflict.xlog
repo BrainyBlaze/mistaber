@@ -1,26 +1,27 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_1.
 
-item(case_rema_no_taste_less_than_sixty).
-legal_category(case_rema_no_taste_less_than_sixty, olive_size_meat_piece).
-legal_category(case_rema_no_taste_less_than_sixty, boiling_milk_pot).
-legal_category(case_rema_no_taste_less_than_sixty, gentile_no_meat_taste).
-legal_category(case_rema_no_taste_less_than_sixty, early_removed_before_release).
-legal_category(case_rema_no_taste_less_than_sixty, less_than_sixty).
-legal_category(case_rema_no_taste_less_than_sixty, rema_custom).
+item(case_rema_vs_mechaber_taste).
+legal_category(case_rema_vs_mechaber_taste, olive_size_meat_piece).
+legal_category(case_rema_vs_mechaber_taste, boiling_milk_pot).
+legal_category(case_rema_vs_mechaber_taste, gentile_no_meat_taste).
+legal_category(case_rema_vs_mechaber_taste, early_removed_before_release).
+legal_category(case_rema_vs_mechaber_taste, less_than_sixty).
+legal_category(case_rema_vs_mechaber_taste, rema_custom).
+item(case_same_kind_release).
+legal_category(case_same_kind_release, same_kind_milk_release).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred expected_conflict(symbol, symbol, symbol).
-private pred actual_conflict(symbol, symbol, symbol).
-private pred missing_conflict(symbol, symbol, symbol).
 
-expected_normative(mechaber, case_rema_no_taste_less_than_sixty, milk_permitted_without_sixty_no_taste, claim_yd_92_1_no_taste_before_release_permits_milk).
-expected_normative(mechaber, case_rema_no_taste_less_than_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
-expected_normative(rema, case_rema_no_taste_less_than_sixty, requires_sixty_in_all_cases, claim_yd_92_1_rema_requires_sixty_not_tasting).
-expected_normative(rema, case_rema_no_taste_less_than_sixty, milk_forbidden_without_sixty_rema, claim_yd_92_1_rema_requires_sixty_not_tasting).
-expected_conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_rema_requires_sixty_not_tasting, no_gentile_tasting_reliance_practice).
+expected_normative(mechaber, case_rema_vs_mechaber_taste, milk_permitted_without_sixty_no_taste, claim_yd_92_1_no_taste_before_release_permits_milk).
+expected_normative(mechaber, case_rema_vs_mechaber_taste, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(rema, case_rema_vs_mechaber_taste, requires_sixty_in_all_cases, claim_yd_92_1_rema_requires_sixty_not_tasting).
+expected_normative(rema, case_rema_vs_mechaber_taste, milk_forbidden_without_sixty_rema, claim_yd_92_1_rema_requires_sixty_not_tasting).
+expected_normative(source_chain, case_rema_vs_mechaber_taste, absorb_before_release_no_reemergence, claim_yd_92_1_rambam_tur_chullin_core_case).
+expected_normative(source_chain, case_rema_vs_mechaber_taste, piece_forbidden_despite_pot_permitted, claim_yd_92_1_weak_taste_piece_forbidden).
+expected_normative(source_chain, case_same_kind_release, same_kind_sixty_dispute_boundary, claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,16 +34,49 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-actual_conflict(ClaimA, ClaimB, Kind) :-
-  conflict(ClaimA, ClaimB, Kind).
-
-missing_conflict(ClaimA, ClaimB, Kind) :-
-  expected_conflict(ClaimA, ClaimB, Kind),
-  not actual_conflict(ClaimA, ClaimB, Kind).
-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- missing_conflict(ClaimA, ClaimB, Kind).
+
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_meat_taste_forbids_milk).
+expected_exception(claim_yd_92_1_late_release_needs_sixty, claim_yd_92_1_no_taste_before_release_permits_milk).
+expected_exception(claim_yd_92_1_rema_requires_sixty_not_tasting, claim_yd_92_1_no_taste_before_release_permits_milk).
+expected_exception(claim_yd_92_1_current_practice_sixty_all_cases, claim_yd_92_1_no_taste_before_release_permits_milk).
+expected_exception(claim_yd_92_1_vessel_absorption_boundary, claim_yd_92_1_late_release_whole_piece_measure).
+expected_conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_rema_requires_sixty_not_tasting, no_gentile_tasting_reliance_practice).
+expected_conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_fallen_piece_forbidden, pot_permitted_piece_forbidden_boundary).
+expected_conflict(claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute, claim_yd_92_1_late_release_needs_sixty, same_kind_amount_boundary).
+
+actual_exception(Claim, LimitedClaim) :-
+  exception_to(Claim, LimitedClaim).
+missing_exception(Claim, LimitedClaim) :-
+  expected_exception(Claim, LimitedClaim),
+  not actual_exception(Claim, LimitedClaim).
+unexpected_exception(Claim, LimitedClaim) :-
+  actual_exception(Claim, LimitedClaim),
+  not expected_exception(Claim, LimitedClaim).
+actual_conflict(Left, Right, Kind) :-
+  conflict(Left, Right, Kind).
+missing_conflict(Left, Right, Kind) :-
+  expected_conflict(Left, Right, Kind),
+  not actual_conflict(Left, Right, Kind).
+unexpected_conflict(Left, Right, Kind) :-
+  actual_conflict(Left, Right, Kind),
+  not expected_conflict(Left, Right, Kind).
+:- missing_exception(Claim, LimitedClaim).
+:- unexpected_exception(Claim, LimitedClaim).
+:- missing_conflict(Left, Right, Kind).
+:- unexpected_conflict(Left, Right, Kind).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
-?- conflict(ClaimA, ClaimB, Kind).
+?- exception_to(Claim, LimitedClaim).
+?- conflict(Left, Right, Kind).

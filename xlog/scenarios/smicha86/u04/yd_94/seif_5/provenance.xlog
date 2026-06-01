@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -16,9 +17,15 @@ expected_claim(claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
 expected_claim(claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
 expected_claim(claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
 expected_claim(claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+expected_claim(claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary).
+expected_claim(claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary).
+expected_claim(claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary).
+expected_claim(claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary).
+expected_claim(claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary).
+expected_claim(claim_yd_94_5_source_chain_actual_substance_and_water_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_5, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -36,6 +43,12 @@ expected_support(rule_yd_94_5_sixty_case_everything_permitted, claim_yd_94_5_rem
 expected_support(rule_yd_94_5_custom_food_follows_ben_yomo_utensil, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
 expected_support(rule_yd_94_5_custom_non_ben_yomo_utensil_forbidden, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
 expected_support(rule_yd_94_5_custom_stringency_only, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+expected_support(rule_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary, claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary).
+expected_support(rule_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary, claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary).
+expected_support(rule_yd_94_5_source_chain_sixty_and_spoon_touch_boundary, claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary).
+expected_support(rule_yd_94_5_source_chain_food_follows_ben_yomo_boundary, claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary).
+expected_support(rule_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary, claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary).
+expected_support(rule_yd_94_5_source_chain_actual_substance_and_water_boundary, claim_yd_94_5_source_chain_actual_substance_and_water_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -53,5 +66,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_5, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

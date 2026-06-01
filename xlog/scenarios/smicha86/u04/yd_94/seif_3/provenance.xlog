@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -15,9 +16,14 @@ expected_claim(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
 expected_claim(claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
 expected_claim(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
 expected_claim(claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+expected_claim(claim_yd_94_3_source_chain_spoon_not_hagalah_boundary).
+expected_claim(claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary).
+expected_claim(claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary).
+expected_claim(claim_yd_94_3_source_chain_no_sixty_benefit_boundary).
+expected_claim(claim_yd_94_3_source_chain_cold_use_exception_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_3, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -34,6 +40,11 @@ expected_support(rule_yd_94_3_ben_yomo_reused_spoon_forbids, claim_yd_94_3_reuse
 expected_support(rule_yd_94_3_all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
 expected_support(rule_yd_94_3_pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
 expected_support(rule_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+expected_support(rule_yd_94_3_source_chain_spoon_not_hagalah_boundary, claim_yd_94_3_source_chain_spoon_not_hagalah_boundary).
+expected_support(rule_yd_94_3_source_chain_spoon_forbidden_scope_boundary, claim_yd_94_3_source_chain_spoon_forbidden_scope_boundary).
+expected_support(rule_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary, claim_yd_94_3_source_chain_ben_yomo_reuse_timing_boundary).
+expected_support(rule_yd_94_3_source_chain_no_sixty_benefit_boundary, claim_yd_94_3_source_chain_no_sixty_benefit_boundary).
+expected_support(rule_yd_94_3_source_chain_cold_use_exception_boundary, claim_yd_94_3_source_chain_cold_use_exception_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -51,5 +62,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_3, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

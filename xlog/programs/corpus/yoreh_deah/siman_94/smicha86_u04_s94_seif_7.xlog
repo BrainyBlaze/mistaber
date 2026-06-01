@@ -26,29 +26,12 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_7, "Shulchan Arukh, Yoreh De'ah 94:7").
-
-source_claim(claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden, ref_yd_94_7, "Hot meat cut with a dairy knife is entirely forbidden when the meat lacks sixty against the part of the knife that cut it.").
-source_claim(claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only, ref_yd_94_7, "If the dairy knife is not ben-yomo, or its ben-yomo status is unknown, the meat is not forbidden except for a thin outer layer.").
-source_claim(claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden, ref_yd_94_7, "Rema states that the whole-forbidden no-sixty rule applies to hot meat in a first vessel when the knife is ben-yomo.").
-source_claim(claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah, ref_yd_94_7, "In the first-vessel ben-yomo no-sixty case, the dairy knife requires hagalah.").
-source_claim(claim_yd_94_7_rema_kli_sheni_meat_requires_klipah, ref_yd_94_7, "If the hot meat is in a second vessel, the meat requires a thin outer layer to be removed.").
-source_claim(claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion, ref_yd_94_7, "If the hot meat is in a second vessel, the knife requires insertion into the ground.").
-source_claim(claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat, ref_yd_94_7, "Even when the knife is not ben-yomo, the custom is to scrape the meat slightly because of fatty residue on the knife.").
-
-supports_claim(rule_yd_94_7_hot_meat_no_sixty_forbidden, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden).
-supports_claim(rule_yd_94_7_non_ben_yomo_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only).
-supports_claim(rule_yd_94_7_uncertain_ben_yomo_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only).
-supports_claim(rule_yd_94_7_rema_kli_rishon_all_forbidden, claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden).
-supports_claim(rule_yd_94_7_rema_kli_rishon_knife_hagalah, claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah).
-supports_claim(rule_yd_94_7_rema_kli_sheni_meat_klipah, claim_yd_94_7_rema_kli_sheni_meat_requires_klipah).
-supports_claim(rule_yd_94_7_rema_kli_sheni_knife_ground_insertion, claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion).
-supports_claim(rule_yd_94_7_custom_non_ben_yomo_scrape_for_fat, claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden).
 holds_in(mechaber, mechaber, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only).
@@ -57,6 +40,12 @@ holds_in(rema, rema, claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah).
 holds_in(rema, rema, claim_yd_94_7_rema_kli_sheni_meat_requires_klipah).
 holds_in(rema, rema, claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion).
 holds_in(rema, rema, claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_cutting_area_measurement_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_knife_residue_klipah_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary).
 
 condition(claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden, hot_meat_cut).
 condition(claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden, dairy_knife).
@@ -72,6 +61,21 @@ condition(claim_yd_94_7_rema_kli_sheni_meat_requires_klipah, kli_sheni_meat).
 condition(claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion, kli_sheni_meat).
 condition(claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat, knife_not_ben_yomo).
 condition(claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat, knife_fat_residue_context).
+condition(claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary, source_chain_knife_pressure).
+condition(claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary, source_chain_hot_meat_absorption).
+condition(claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary, source_chain_not_tataah_gavar_boundary).
+condition(claim_yd_94_7_source_chain_cutting_area_measurement_boundary, source_chain_known_cutting_area).
+condition(claim_yd_94_7_source_chain_cutting_area_measurement_boundary, source_chain_measure_against_cutting_area).
+condition(claim_yd_94_7_source_chain_cutting_area_measurement_boundary, source_chain_unknown_area_extends_to_blade).
+condition(claim_yd_94_7_source_chain_knife_residue_klipah_boundary, source_chain_non_ben_yomo_or_uncertain).
+condition(claim_yd_94_7_source_chain_knife_residue_klipah_boundary, source_chain_knife_fat_residue).
+condition(claim_yd_94_7_source_chain_knife_residue_klipah_boundary, source_chain_known_clean_knife_exception).
+condition(claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary, source_chain_kli_rishon_ben_yomo_no_sixty).
+condition(claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary, source_chain_knife_requires_hagalah).
+condition(claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary, source_chain_kli_sheni_davar_gush_dispute).
+condition(claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary, source_chain_rema_leniency_bedieved_boundary).
+condition(claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary, source_chain_ground_insertion_cleanup).
+condition(claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary, source_chain_hard_cutting_pressure).
 
 normative_outcome(mechaber, Case, whole_piece_forbidden_without_sixty_against_cutting_area, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden) :-
   legal_category(Case, hot_meat_cut),
@@ -117,3 +121,34 @@ normative_outcome(rema, Case, meat_scraped_slightly_for_knife_fat_custom, claim_
   legal_category(Case, dairy_knife),
   legal_category(Case, knife_not_ben_yomo),
   legal_category(Case, knife_fat_residue_context).
+
+normative_outcome(source_chain, Case, knife_pressure_absorption_boundary_confirmed, claim_yd_94_7_source_chain_duchka_hot_meat_absorption_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_knife_pressure),
+  legal_category(Case, source_chain_hot_meat_absorption),
+  legal_category(Case, source_chain_not_tataah_gavar_boundary).
+
+normative_outcome(source_chain, Case, cutting_area_measurement_boundary_confirmed, claim_yd_94_7_source_chain_cutting_area_measurement_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_known_cutting_area),
+  legal_category(Case, source_chain_measure_against_cutting_area).
+
+normative_outcome(source_chain, Case, knife_residue_klipah_boundary_confirmed, claim_yd_94_7_source_chain_knife_residue_klipah_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_non_ben_yomo_or_uncertain),
+  legal_category(Case, source_chain_knife_fat_residue).
+
+normative_outcome(source_chain, Case, kli_rishon_hagalah_boundary_confirmed, claim_yd_94_7_source_chain_kli_rishon_hagalah_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_kli_rishon_ben_yomo_no_sixty),
+  legal_category(Case, source_chain_knife_requires_hagalah).
+
+normative_outcome(source_chain, Case, kli_sheni_davar_gush_dispute_boundary_confirmed, claim_yd_94_7_source_chain_kli_sheni_davar_gush_dispute_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_kli_sheni_davar_gush_dispute),
+  legal_category(Case, source_chain_rema_leniency_bedieved_boundary).
+
+normative_outcome(source_chain, Case, ground_insertion_hard_cutting_boundary_confirmed, claim_yd_94_7_source_chain_ground_insertion_hard_cutting_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_ground_insertion_cleanup),
+  legal_category(Case, source_chain_hard_cutting_pressure).
