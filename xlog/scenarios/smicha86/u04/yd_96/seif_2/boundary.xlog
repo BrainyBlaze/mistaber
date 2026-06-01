@@ -16,6 +16,55 @@ legal_category(case_gentile_ginger_preserve_plucked_by_hand, gentile_sharp_prese
 legal_category(case_gentile_ginger_preserve_plucked_by_hand, ginger).
 legal_category(case_gentile_ginger_preserve_plucked_by_hand, plucked_without_knife).
 
+item(case_small_onion_non_ben_yomo_loss).
+food(case_small_onion_non_ben_yomo_loss).
+legal_category(case_small_onion_non_ben_yomo_loss, onion).
+legal_category(case_small_onion_non_ben_yomo_loss, small_unripe_onion).
+legal_category(case_small_onion_non_ben_yomo_loss, non_ben_yomo_knife).
+legal_category(case_small_onion_non_ben_yomo_loss, loss_case).
+
+item(case_very_sour_borscht).
+food(case_very_sour_borscht).
+legal_category(case_very_sour_borscht, sour_food).
+legal_category(case_very_sour_borscht, borscht).
+legal_category(case_very_sour_borscht, not_drinkable_raw_due_to_sourness).
+legal_category(case_very_sour_borscht, cut_with_meat_knife).
+
+item(case_sour_apple_loss_case).
+food(case_sour_apple_loss_case).
+legal_category(case_sour_apple_loss_case, sour_fruit).
+legal_category(case_sour_apple_loss_case, sour_apple).
+legal_category(case_sour_apple_loss_case, loss_case).
+legal_category(case_sour_apple_loss_case, cut_with_meat_knife).
+
+item(case_heavily_salted_fish_cut_after_salt).
+food(case_heavily_salted_fish_cut_after_salt).
+legal_category(case_heavily_salted_fish_cut_after_salt, salted_fish).
+legal_category(case_heavily_salted_fish_cut_after_salt, heavily_salted).
+legal_category(case_heavily_salted_fish_cut_after_salt, cut_after_salted).
+legal_category(case_heavily_salted_fish_cut_after_salt, cut_with_meat_knife).
+
+item(case_fish_cut_before_salted).
+food(case_fish_cut_before_salted).
+legal_category(case_fish_cut_before_salted, salted_fish).
+legal_category(case_fish_cut_before_salted, cut_before_salted).
+legal_category(case_fish_cut_before_salted, cut_with_meat_knife).
+
+item(case_ginger_known_gentile_knife).
+food(case_ginger_known_gentile_knife).
+legal_category(case_ginger_known_gentile_knife, gentile_sharp_preserve).
+legal_category(case_ginger_known_gentile_knife, ginger).
+legal_category(case_ginger_known_gentile_knife, known_gentile_knife_cut).
+legal_category(case_ginger_known_gentile_knife, non_ben_yomo_knife).
+
+item(case_sharp_food_cut_with_cold_meat_knife).
+food(case_sharp_food_cut_with_cold_meat_knife).
+legal_category(case_sharp_food_cut_with_cold_meat_knife, sharp_food).
+legal_category(case_sharp_food_cut_with_cold_meat_knife, cold_meat_knife_only).
+
+item(case_source_chain_upstream_baseline).
+legal_category(case_source_chain_upstream_baseline, upstream_radish_chiltit_baseline).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -24,6 +73,17 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_sour_fruit_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
 expected_normative(mechaber, case_salted_fish_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
 expected_normative(rema, case_gentile_ginger_preserve_plucked_by_hand, permitted_gentile_sharp_preserve_when_plucked_without_knife, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+expected_normative(source_chain, case_small_onion_non_ben_yomo_loss, small_onion_non_ben_yomo_loss_leniency_confirmed, claim_yd_96_2_source_chain_named_sharp_foods_scope_boundary).
+expected_normative(mechaber, case_sour_apple_loss_case, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+expected_normative(mechaber, case_heavily_salted_fish_cut_after_salt, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+expected_normative(mechaber, case_fish_cut_before_salted, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+expected_normative(source_chain, case_very_sour_borscht, very_sour_food_sharp_status_confirmed, claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary).
+expected_normative(source_chain, case_sour_apple_loss_case, sour_apple_loss_dispute_boundary_confirmed, claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary).
+expected_normative(source_chain, case_heavily_salted_fish_cut_after_salt, heavily_salted_fish_radish_rule_confirmed, claim_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary).
+expected_normative(source_chain, case_fish_cut_before_salted, fish_cut_before_salt_rinsing_boundary_confirmed, claim_yd_96_2_source_chain_salted_fish_degree_and_timing_boundary).
+expected_normative(source_chain, case_ginger_known_gentile_knife, known_gentile_knife_ginger_stringency_confirmed, claim_yd_96_2_source_chain_gentile_ginger_known_knife_boundary).
+expected_normative(source_chain, case_sharp_food_cut_with_cold_meat_knife, cold_meat_knife_requires_only_rinsing_lchatchila, claim_yd_96_2_source_chain_hot_vs_cold_meat_knife_boundary).
+expected_normative(source_chain, case_source_chain_upstream_baseline, upstream_sharp_food_knife_baseline_confirmed, claim_yd_96_2_source_chain_upstream_radish_chiltit_baseline).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

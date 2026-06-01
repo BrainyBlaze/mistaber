@@ -7,6 +7,20 @@ legal_category(case_gentile_ginger_preserve_special_utensils, ginger).
 legal_category(case_gentile_ginger_preserve_special_utensils, similar_sharp_food).
 legal_category(case_gentile_ginger_preserve_special_utensils, special_utensils).
 
+item(case_sour_apple_loss_case).
+food(case_sour_apple_loss_case).
+legal_category(case_sour_apple_loss_case, sour_fruit).
+legal_category(case_sour_apple_loss_case, sour_apple).
+legal_category(case_sour_apple_loss_case, loss_case).
+legal_category(case_sour_apple_loss_case, cut_with_meat_knife).
+
+item(case_ginger_known_gentile_knife).
+food(case_ginger_known_gentile_knife).
+legal_category(case_ginger_known_gentile_knife, gentile_sharp_preserve).
+legal_category(case_ginger_known_gentile_knife, ginger).
+legal_category(case_ginger_known_gentile_knife, known_gentile_knife_cut).
+legal_category(case_ginger_known_gentile_knife, non_ben_yomo_knife).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -19,8 +33,13 @@ private pred actual_conflict(symbol, symbol, symbol).
 private pred missing_conflict(symbol, symbol, symbol).
 
 expected_normative(rema, case_gentile_ginger_preserve_special_utensils, permitted_gentile_sharp_preserve_with_special_utensils, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+expected_normative(mechaber, case_sour_apple_loss_case, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+expected_normative(source_chain, case_sour_apple_loss_case, sour_apple_loss_dispute_boundary_confirmed, claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary).
+expected_normative(source_chain, case_ginger_known_gentile_knife, known_gentile_knife_ginger_stringency_confirmed, claim_yd_96_2_source_chain_gentile_ginger_known_knife_boundary).
 expected_exception(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
 expected_conflict(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, gentile_preserve_special_utensils_exception).
+expected_conflict(claim_yd_96_2_sour_fruits_follow_radish_cut_rule, claim_yd_96_2_source_chain_sour_food_intensity_and_loss_boundary, sour_fruit_intensity_loss_dispute).
+expected_conflict(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, claim_yd_96_2_source_chain_gentile_ginger_known_knife_boundary, known_gentile_knife_overrides_preserve_assumption).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
