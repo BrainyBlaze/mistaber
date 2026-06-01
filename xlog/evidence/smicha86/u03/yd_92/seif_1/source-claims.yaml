@@ -1,56 +1,603 @@
 slice_id: smicha86_u03_s92_seif_1
-generated_at: '2026-05-26T02:02:01Z'
+generated_at: '2026-06-01T06:48:55+00:00'
 claims:
-  - id: claim_yd_92_1_meat_taste_forbids_milk
-    source_ref: ref_yd_92_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
-    source_span: "Segment 1, meat-taste clause"
-    normalized_claim: "If an olive-sized piece of meat falls into boiling milk and a gentile taster says it has meat taste, the milk is forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world as milk-forbidden due to detected meat taste."
-    rules:
-      - rule_yd_92_1_meat_taste_forbids_milk
-  - id: claim_yd_92_1_no_taste_before_release_permits_milk
-    source_ref: ref_yd_92_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
-    source_span: "Segment 1, no-taste and early-removal clause"
-    normalized_claim: "If the piece was removed before releasing absorbed milk and the gentile taster says there is no meat taste, the milk is permitted even with less than sixty."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded in the Mechaber world as permission for the milk when early removal and no detected taste coincide."
-    rules:
-      - rule_yd_92_1_no_taste_before_release_permits_milk
-  - id: claim_yd_92_1_fallen_piece_forbidden
-    source_ref: ref_yd_92_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
-    source_span: "Segment 1, fallen piece forbidden clause"
-    normalized_claim: "The fallen meat piece is forbidden."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded in the Mechaber world for the meat piece that fell into boiling milk."
-    rules:
-      - rule_yd_92_1_fallen_piece_forbidden
-  - id: claim_yd_92_1_late_release_needs_sixty
-    source_ref: ref_yd_92_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
-    source_span: "Segment 1, late-removal sixty threshold"
-    normalized_claim: "If the piece was not removed before it could release the milk it absorbed, the milk is forbidden unless there is sixty, even when the gentile taster detects no taste."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a no-sixty prohibition and a sixty-threshold permission boundary."
-    rules:
-      - rule_yd_92_1_late_release_without_sixty_forbidden
-      - rule_yd_92_1_late_release_with_sixty_permitted
-  - id: claim_yd_92_1_rema_requires_sixty_not_tasting
-    source_ref: ref_yd_92_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
-    source_span: "Rema gloss, reference to siman 98"
-    normalized_claim: "Rema rules that the practice is not to rely on a gentile's tasting and to require sixty in every case."
-    claim_role: authority_boundary
-    certainty: direct
-    notes: "Encoded in the Rema world as a practical stringency that conflicts with relying on no detected taste."
-    rules:
-      - rule_yd_92_1_rema_sixty_required
-      - rule_yd_92_1_rema_no_sixty_forbidden
+- id: claim_yd_92_1_meat_taste_forbids_milk
+  source_ref: ref_yd_92_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Segment 1, meat taste in boiling milk
+  normalized_claim: If an olive-sized piece of meat falls into boiling milk and the
+    taster says the pot has meat taste, the milk is forbidden.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved from the first pass and grounded in Rambam, Chullin 108, and Arukh
+    HaShulchan.
+  rules:
+  - rule_yd_92_1_meat_taste_forbids_milk
+  outcome: preserved
+- id: claim_yd_92_1_no_taste_before_release_permits_milk
+  source_ref: ref_yd_92_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Segment 1, early removal before release
+  normalized_claim: If the piece was removed before releasing absorbed milk and the
+    taster says there is no meat taste, the milk is permitted even with less than
+    sixty.
+  claim_role: rule
+  certainty: direct
+  notes: 'Preserved and refined by Shakh/Peri Megadim: this is before the absorbed
+    milk re-emerges.'
+  rules:
+  - rule_yd_92_1_no_taste_before_release_permits_milk
+  outcome: refined
+- id: claim_yd_92_1_fallen_piece_forbidden
+  source_ref: ref_yd_92_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Segment 1, fallen piece itself
+  normalized_claim: The fallen meat piece is forbidden even where the surrounding
+    milk may be permitted.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved and refined by Peleti/Mateh Yehonatan on weak or undetectable absorbed
+    taste.
+  rules:
+  - rule_yd_92_1_fallen_piece_forbidden
+  outcome: refined
+- id: claim_yd_92_1_late_release_needs_sixty
+  source_ref: ref_yd_92_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Segment 1, late removal after release
+  normalized_claim: If the piece was not removed before it could release the milk
+    it absorbed, the milk is forbidden unless there is sixty, even when the taster
+    detects no taste.
+  claim_role: rule
+  certainty: direct
+  notes: 'Preserved and refined: the source chain explains this as absorbed milk becoming
+    forbidden and re-emerging into same-kind milk.'
+  rules:
+  - rule_yd_92_1_late_release_without_sixty_forbidden
+  - rule_yd_92_1_late_release_with_sixty_permitted
+  outcome: refined
+- id: claim_yd_92_1_rema_requires_sixty_not_tasting
+  source_ref: ref_yd_92_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Rema on Segment 1, no reliance on gentile tasting
+  normalized_claim: Rema rules that the practice is not to rely on a gentile's tasting
+    and to require sixty in every case.
+  claim_role: rule
+  certainty: direct
+  notes: Preserved and reinforced by YD 98:1, Kaf HaChayim, and Arukh HaShulchan.
+  rules:
+  - rule_yd_92_1_rema_sixty_required
+  - rule_yd_92_1_rema_no_sixty_forbidden
+  outcome: preserved
+- id: claim_yd_92_1_rambam_tur_chullin_core_case
+  source_ref: linked_mishneh_torah_forbidden_foods_9_8
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:8; Tur, Yoreh De'ah 92:1; Chullin
+    108a:12-108b:5
+  source_span: Upstream meat piece in boiling milk case
+  normalized_claim: 'Rambam, Tur, and Chullin ground the core distinction: while the
+    pot is still boiling the piece absorbs but does not yet release, and after resting/releasing
+    the absorbed forbidden milk can re-enter the pot.'
+  claim_role: upstream_source
+  certainty: direct
+  notes: This is the semantic mechanism behind early-removal permission and late-release
+    sixty.
+  rules:
+  - rule_yd_92_1_absorb_before_release_mechanism
+  outcome: added
+- id: claim_yd_92_1_taste_kafila_sixty_ladder
+  source_ref: linked_chullin_97a_6_97b_2
+  sefaria_ref: Chullin 97a:6-97b:2; Mishneh Torah, Forbidden Foods 15:29-30; Shulchan
+    Arukh, Yoreh De'ah 98:1
+  source_span: Taste, kafilah, and sixty ladder
+  normalized_claim: Where taste can be determined by a reliable taster the mixture
+    follows taste; where no taster is available or taste cannot distinguish same-kind
+    material, the measure is sixty.
+  claim_role: upstream_source
+  certainty: direct
+  notes: Reuses canonical normative_outcome rather than inventing a taste predicate.
+  rules:
+  - rule_yd_92_1_taste_reliance_ladder
+  - rule_yd_92_1_sixty_when_no_taster_or_same_kind
+  outcome: added
+- id: claim_yd_92_1_current_practice_sixty_all_cases
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_2_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:2:1; Shulchan Arukh,
+    Yoreh De'ah 98:1; Arukh HaShulchan, Yoreh De'ah 92:1
+  source_span: Current custom not to rely on gentile tasting
+  normalized_claim: Current practice, including Sephardic practice as reported by
+    Kaf HaChayim, does not rely on gentile tasting and requires sixty.
+  claim_role: authority_boundary
+  certainty: direct
+  notes: This strengthens the Rema-world practice boundary without adding a new public
+    predicate.
+  rules:
+  - rule_yd_92_1_current_practice_requires_sixty
+  outcome: added
+- id: claim_yd_92_1_late_release_whole_piece_measure
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:2; Shakh 92:2; Be'er
+    HaGolah 92:2; Kaf HaChayim 92:3
+  source_span: Late release and whole-piece sixty
+  normalized_claim: After late release, sixty is measured against the whole meat piece
+    because the absorbed milk became forbidden in the meat and re-entered same-kind
+    milk where taste cannot identify the amount.
+  claim_role: mechanism
+  certainty: direct
+  notes: Explains why late release can be forbidden despite no detected meat taste.
+  rules:
+  - rule_yd_92_1_absorbed_milk_reemerges
+  - rule_yd_92_1_sixty_against_whole_piece
+  outcome: added
+- id: claim_yd_92_1_olive_size_not_exclusive
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_1_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:1:1; Taz 92:1; Peri
+    Megadim Mishbezot Zahav 92:1
+  source_span: Kezayit wording
+  normalized_claim: The seif's olive-sized wording is not exclusive for prohibition;
+    less than an olive-sized piece follows the same taste-transfer law, while kezayit
+    matters for liability framing.
+  claim_role: boundary
+  certainty: direct
+  notes: Refines the first-pass condition without rejecting it.
+  rules:
+  - rule_yd_92_1_less_than_olive_size_same_law
+  outcome: added
+- id: claim_yd_92_1_weak_taste_piece_forbidden
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 92:1; Mateh Yehonatan 92:1
+  source_span: Weak or undetectable absorbed taste in the piece
+  normalized_claim: The piece can remain forbidden even where the pot is permitted
+    because weak or residual absorbed milk taste may remain in the piece without being
+    detectable in the pot.
+  claim_role: mechanism
+  certainty: direct
+  notes: Explains the split between pot permission and piece prohibition.
+  rules:
+  - rule_yd_92_1_piece_forbidden_despite_pot_permitted
+  outcome: added
+- id: claim_yd_92_1_rashi_rabbeinu_tam_same_kind_dispute
+  source_ref: linked_tur_yoreh_deah_92_1
+  sefaria_ref: Tur, Yoreh De'ah 92:1; Taz 92:1; Gra 92:1
+  source_span: Min b'mino after release dispute
+  normalized_claim: Tur and Taz record the dispute whether same-kind milk released
+    from the piece forbids by any amount or is nullified by sixty; accepted practice
+    follows the sixty boundary.
+  claim_role: machloket_boundary
+  certainty: direct
+  notes: Represented as a conflict/boundary, not as a new world-specific public predicate.
+  rules:
+  - rule_yd_92_1_same_kind_sixty_dispute_boundary
+  outcome: added
+- id: claim_yd_92_1_vessel_absorption_boundary
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:2; Peleti 92:2
+  source_span: Food absorption vs vessel absorption
+  normalized_claim: The late-release chanan mechanism applies to food absorption in
+    the meat piece and is not automatically identical to absorption in a utensil.
+  claim_role: boundary
+  certainty: direct
+  notes: Prevents overextending the meat-piece rule to vessel absorption cases.
+  rules:
+  - rule_yd_92_1_vessel_absorption_boundary
+  outcome: added
+- id: claim_yd_92_1_shulchan_arukh_yoreh_deah_98_1
+  source_ref: linked_shulchan_arukh_yoreh_deah_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: Fetched source-chain text
+  normalized_claim: Shulchan Arukh, Yoreh De'ah 98:1 was fetched through Sefaria MCP
+    and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_shulchan_arukh_yoreh_deah_98_1
+  outcome: added
+- id: claim_yd_92_1_turei_zahav_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_tur_yoreh_deah_92_1
+  source_ref: linked_tur_yoreh_deah_92_1
+  sefaria_ref: Tur, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Tur, Yoreh De'ah 92:1 was fetched through Sefaria MCP and considered
+    in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_tur_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_1_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_1_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:1:1
+  source_span: Fetched source-chain text
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:1:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_1_1
+  outcome: added
+- id: claim_yd_92_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_2_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_2_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:2:1
+  source_span: Fetched source-chain text
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:2:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_2_1
+  outcome: added
+- id: claim_yd_92_1_mishneh_torah_forbidden_foods_9_8
+  source_ref: linked_mishneh_torah_forbidden_foods_9_8
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:8
+  source_span: Fetched source-chain text
+  normalized_claim: Mishneh Torah, Forbidden Foods 9:8 was fetched through Sefaria
+    MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_mishneh_torah_forbidden_foods_9_8
+  outcome: added
+- id: claim_yd_92_1_mishneh_torah_forbidden_foods_15_29_30
+  source_ref: linked_mishneh_torah_forbidden_foods_15_29_30
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:29-30
+  source_span: Fetched source-chain text
+  normalized_claim: Mishneh Torah, Forbidden Foods 15:29-30 was fetched through Sefaria
+    MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_mishneh_torah_forbidden_foods_15_29_30
+  outcome: added
+- id: claim_yd_92_1_chullin_97a_6_97b_2
+  source_ref: linked_chullin_97a_6_97b_2
+  sefaria_ref: Chullin 97a:6-97b:2
+  source_span: Fetched source-chain text
+  normalized_claim: Chullin 97a:6-97b:2 was fetched through Sefaria MCP and considered
+    in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_chullin_97a_6_97b_2
+  outcome: added
+- id: claim_yd_92_1_baer_hetev_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_baer_hetev_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:2 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_1_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_1_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:1:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:1:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_1_1
+  outcome: added
+- id: claim_yd_92_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_2_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_2_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:2:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:2:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_2_1
+  outcome: added
+- id: claim_yd_92_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_3_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_3_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:3:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:3:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_3_1
+  outcome: added
+- id: claim_yd_92_1_beur_hagra_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_beur_hagra_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:2 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_beur_hagra_on_shulchan_arukh_yoreh_deah_92_3
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_3
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Fetched source-chain text
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:3 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_3
+  outcome: added
+- id: claim_yd_92_1_beur_hagra_on_shulchan_arukh_yoreh_deah_92_4
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_4
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:4
+  source_span: Fetched source-chain text
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:4 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_4
+  outcome: added
+- id: claim_yd_92_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:2 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_chullin_108a_12
+  source_ref: linked_chullin_108a_12
+  sefaria_ref: Chullin 108a:12
+  source_span: Fetched source-chain text
+  normalized_claim: Chullin 108a:12 was fetched through Sefaria MCP and considered
+    in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_chullin_108a_12
+  outcome: added
+- id: claim_yd_92_1_chullin_108b_4
+  source_ref: linked_chullin_108b_4
+  sefaria_ref: Chullin 108b:4
+  source_span: Fetched source-chain text
+  normalized_claim: Chullin 108b:4 was fetched through Sefaria MCP and considered
+    in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_chullin_108b_4
+  outcome: added
+- id: claim_yd_92_1_chullin_108b_5
+  source_ref: linked_chullin_108b_5
+  sefaria_ref: Chullin 108b:5
+  source_span: Fetched source-chain text
+  normalized_claim: Chullin 108b:5 was fetched through Sefaria MCP and considered
+    in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_chullin_108b_5
+  outcome: added
+- id: claim_yd_92_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_1_1_4
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_1_1_4
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:1:1-4
+  source_span: Fetched source-chain text
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:1:1-4 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_1_1_4
+  outcome: added
+- id: claim_yd_92_1_peri_megadim_on_yoreh_deah_siftei_daat_92_1_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_1_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:1:1
+  source_span: Fetched source-chain text
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:1:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_1_1
+  outcome: added
+- id: claim_yd_92_1_peri_megadim_on_yoreh_deah_siftei_daat_92_2_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_2_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:2:1-2
+  source_span: Fetched source-chain text
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:2:1-2 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_2_1_2
+  outcome: added
+- id: claim_yd_92_1_mishneh_torah_forbidden_foods_16_6
+  source_ref: linked_mishneh_torah_forbidden_foods_16_6
+  sefaria_ref: Mishneh Torah, Forbidden Foods 16:6
+  source_span: Fetched source-chain text
+  normalized_claim: Mishneh Torah, Forbidden Foods 16:6 was fetched through Sefaria
+    MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_mishneh_torah_forbidden_foods_16_6
+  outcome: added
+- id: claim_yd_92_1_kereti_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 92:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_kereti_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 92:2 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_kereti_on_shulchan_arukh_yoreh_deah_92_3
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_92_3
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Fetched source-chain text
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 92:3 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_3
+  outcome: added
+- id: claim_yd_92_1_peleti_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 92:1 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_peleti_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 92:2 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_peleti_on_shulchan_arukh_yoreh_deah_92_3
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_92_3
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Fetched source-chain text
+  normalized_claim: Peleti on Shulchan Arukh, Yoreh De'ah 92:3 was fetched through
+    Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_3
+  outcome: added
+- id: claim_yd_92_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_1
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_1
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:1 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_1
+  outcome: added
+- id: claim_yd_92_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_2
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_2
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:2
+  source_span: Fetched source-chain text
+  normalized_claim: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:2 was fetched
+    through Sefaria MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_2
+  outcome: added
+- id: claim_yd_92_1_arukh_hashulchan_yoreh_deah_92_1
+  source_ref: linked_arukh_hashulchan_yoreh_deah_92_1
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 92:1
+  source_span: Fetched source-chain text
+  normalized_claim: Arukh HaShulchan, Yoreh De'ah 92:1 was fetched through Sefaria
+    MCP and considered in the YD 92:1 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: direct
+  notes: Selected linked source for source-chain expansion.
+  rules:
+  - rule_yd_92_1_source_chain_arukh_hashulchan_yoreh_deah_92_1
+  outcome: added
 open_questions: []

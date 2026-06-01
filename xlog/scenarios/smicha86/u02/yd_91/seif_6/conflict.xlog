@@ -3,21 +3,32 @@ use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_6.
 item(case_fatty_contact_displaces_kelipah_only).
 legal_category(case_fatty_contact_displaces_kelipah_only, contact_pieces).
 legal_category(case_fatty_contact_displaces_kelipah_only, at_least_one_piece_fatty).
+legal_category(case_fatty_contact_displaces_kelipah_only, salted_contact).
+legal_category(case_fatty_contact_displaces_kelipah_only, current_practice).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred unexpected_kelipah(symbol, symbol, symbol).
 private pred expected_exception(symbol, symbol).
 private pred actual_exception(symbol, symbol).
 private pred missing_exception(symbol, symbol).
 private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_fatty_contact_displaces_kelipah_only, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely).
 expected_normative(mechaber, case_fatty_contact_displaces_kelipah_only, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+expected_normative(source_chain, case_fatty_contact_displaces_kelipah_only, commentary_fat_spreads_between_pieces, claim_yd_91_6_fat_spread_commentary).
+expected_normative(source_chain, case_fatty_contact_displaces_kelipah_only, salted_like_roasted_origin, claim_yd_91_6_salted_like_roasted_origin).
+expected_normative(rema, case_fatty_contact_displaces_kelipah_only, current_practice_all_salting_measured_sixty, claim_yd_91_6_current_practice_sixty_caveat).
 
 expected_exception(claim_yd_91_6_fatty_piece_forbids_both_entirely, claim_yd_91_6_nonfat_contact_peeling_suffices).
+expected_exception(claim_yd_91_6_current_practice_sixty_caveat, claim_yd_91_6_nonfat_contact_peeling_suffices).
+expected_conflict(claim_yd_91_6_nonfat_contact_peeling_suffices, claim_yd_91_6_fatty_piece_forbids_both_entirely, fat_diffusion_displaces_kelipah).
+expected_conflict(claim_yd_91_6_nonfat_contact_peeling_suffices, claim_yd_91_6_current_practice_sixty_caveat, current_practice_sixty_displaces_kelipah).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -30,10 +41,6 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_kelipah(Item, Outcome, Claim) :-
-  actual_normative(mechaber, Item, Outcome, Claim),
-  Outcome = kelipah_sufficient_when_neither_piece_fatty.
-
 actual_exception(Claim, LimitedClaim) :-
   exception_to(Claim, LimitedClaim).
 
@@ -45,11 +52,24 @@ unexpected_exception(Claim, LimitedClaim) :-
   actual_exception(Claim, LimitedClaim),
   not expected_exception(Claim, LimitedClaim).
 
+actual_conflict(Left, Right, Kind) :-
+  conflict(Left, Right, Kind).
+
+missing_conflict(Left, Right, Kind) :-
+  expected_conflict(Left, Right, Kind),
+  not actual_conflict(Left, Right, Kind).
+
+unexpected_conflict(Left, Right, Kind) :-
+  actual_conflict(Left, Right, Kind),
+  not expected_conflict(Left, Right, Kind).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- unexpected_kelipah(Item, Outcome, Claim).
 :- missing_exception(Claim, LimitedClaim).
 :- unexpected_exception(Claim, LimitedClaim).
+:- missing_conflict(Left, Right, Kind).
+:- unexpected_conflict(Left, Right, Kind).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
 ?- exception_to(Claim, LimitedClaim).
+?- conflict(Left, Right, Kind).

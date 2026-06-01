@@ -26,19 +26,20 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_95_4, "Shulchan Arukh, Yoreh De'ah 95:4").
-
-source_claim(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, ref_yd_95_4, "If ashes were put into the hot water in the boiler before the pots or dishes were placed into it, the vessels are permitted even when fat is attached to them.").
-source_claim(claim_yd_95_4_ashes_make_taste_impaired, ref_yd_95_4, "The reason for the permission is that the ashes make the taste impaired.").
-
-supports_claim(rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
-supports_claim(rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_ashes_make_taste_impaired).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
 holds_in(mechaber, mechaber, claim_yd_95_4_ashes_make_taste_impaired).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_taz_shakh_objection_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_accepted_practice_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_ash_timing_amount_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_actual_substance_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_absorbed_taste_wall_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline).
+holds_in(source_chain, source_chain, claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline).
 
 condition(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, hot_water_in_boiler).
 condition(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, ashes_added_before_dishes).
@@ -47,8 +48,30 @@ condition(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, attached_f
 condition(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, taam_lifgam_by_ashes).
 condition(claim_yd_95_4_ashes_make_taste_impaired, ashes_added_before_dishes).
 condition(claim_yd_95_4_ashes_make_taste_impaired, taam_lifgam_by_ashes).
+condition(claim_yd_95_4_source_chain_taz_shakh_objection_boundary, source_chain_review).
+condition(claim_yd_95_4_source_chain_taz_shakh_objection_boundary, source_chain_commentary_objection).
+condition(claim_yd_95_4_source_chain_taz_shakh_objection_boundary, source_chain_ash_heter_contested).
+condition(claim_yd_95_4_source_chain_accepted_practice_boundary, source_chain_review).
+condition(claim_yd_95_4_source_chain_accepted_practice_boundary, source_chain_accepted_practice).
+condition(claim_yd_95_4_source_chain_accepted_practice_boundary, source_chain_ash_pogem).
+condition(claim_yd_95_4_source_chain_ash_timing_amount_boundary, source_chain_review).
+condition(claim_yd_95_4_source_chain_ash_timing_amount_boundary, source_chain_ash_before_items).
+condition(claim_yd_95_4_source_chain_ash_timing_amount_boundary, source_chain_ash_amount_recognizable).
+condition(claim_yd_95_4_source_chain_actual_substance_boundary, source_chain_review).
+condition(claim_yd_95_4_source_chain_actual_substance_boundary, source_chain_little_stuck_fat_only).
+condition(claim_yd_95_4_source_chain_actual_substance_boundary, source_chain_actual_substance_not_blanket_permit).
+condition(claim_yd_95_4_source_chain_absorbed_taste_wall_boundary, source_chain_review).
+condition(claim_yd_95_4_source_chain_absorbed_taste_wall_boundary, source_chain_absorbed_taste_wall_boundary).
+condition(claim_yd_95_4_source_chain_absorbed_taste_wall_boundary, source_chain_later_vessel_use_review).
+condition(claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline, source_chain_review).
+condition(claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline, source_chain_taam_lifgam).
+condition(claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline, source_chain_pagum_from_beginning_to_end).
+condition(claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline, source_chain_review).
+condition(claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline, source_chain_basar_bechalav_baseline).
+condition(claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline, source_chain_yd95_context).
 
 exception_to(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+conflict(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_source_chain_taz_shakh_objection_boundary, ash_permission_questioned_by_taz_shakh_and_later_commentary).
 
 normative_outcome(mechaber, Case, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat) :-
   legal_category(Case, hot_water_in_boiler),
@@ -56,3 +79,38 @@ normative_outcome(mechaber, Case, vessels_permitted_by_ashes_before_immersion_ev
   legal_category(Case, dishes_inserted_after_ashes),
   legal_category(Case, attached_fat),
   legal_category(Case, taam_lifgam_by_ashes).
+
+normative_outcome(source_chain, Case, commentary_objection_boundary_confirmed, claim_yd_95_4_source_chain_taz_shakh_objection_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_commentary_objection),
+  legal_category(Case, source_chain_ash_heter_contested).
+
+normative_outcome(source_chain, Case, accepted_practice_boundary_confirmed, claim_yd_95_4_source_chain_accepted_practice_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_accepted_practice),
+  legal_category(Case, source_chain_ash_pogem).
+
+normative_outcome(source_chain, Case, ash_timing_amount_boundary_confirmed, claim_yd_95_4_source_chain_ash_timing_amount_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_ash_before_items),
+  legal_category(Case, source_chain_ash_amount_recognizable).
+
+normative_outcome(source_chain, Case, actual_substance_boundary_confirmed, claim_yd_95_4_source_chain_actual_substance_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_little_stuck_fat_only),
+  legal_category(Case, source_chain_actual_substance_not_blanket_permit).
+
+normative_outcome(source_chain, Case, absorbed_taste_wall_boundary_confirmed, claim_yd_95_4_source_chain_absorbed_taste_wall_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_absorbed_taste_wall_boundary),
+  legal_category(Case, source_chain_later_vessel_use_review).
+
+normative_outcome(source_chain, Case, taam_lifgam_upstream_baseline_confirmed, claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_taam_lifgam),
+  legal_category(Case, source_chain_pagum_from_beginning_to_end).
+
+normative_outcome(source_chain, Case, basar_bechalav_upstream_baseline_confirmed, claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_basar_bechalav_baseline),
+  legal_category(Case, source_chain_yd95_context).

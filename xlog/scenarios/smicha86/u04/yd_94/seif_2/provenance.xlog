@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2.
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -12,9 +13,14 @@ private pred unexpected_support(symbol, symbol).
 expected_claim(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
 expected_claim(claim_yd_94_2_single_sixty_sufficient_view).
 expected_claim(claim_yd_94_2_custom_follows_single_sixty).
+expected_claim(claim_yd_94_2_source_chain_double_sixty_chanan_boundary).
+expected_claim(claim_yd_94_2_source_chain_interim_knowledge_boundary).
+expected_claim(claim_yd_94_2_source_chain_single_sixty_custom_boundary).
+expected_claim(claim_yd_94_2_source_chain_many_insertions_boundary).
+expected_claim(claim_yd_94_2_source_chain_removed_food_second_pot_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_94_2, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -27,6 +33,11 @@ unexpected_claim(Claim) :-
 expected_support(rule_yd_94_2_requires_double_sixty, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
 expected_support(rule_yd_94_2_single_sixty_sufficient_view, claim_yd_94_2_single_sixty_sufficient_view).
 expected_support(rule_yd_94_2_custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty).
+expected_support(rule_yd_94_2_source_chain_double_sixty_chanan_boundary, claim_yd_94_2_source_chain_double_sixty_chanan_boundary).
+expected_support(rule_yd_94_2_source_chain_interim_knowledge_boundary, claim_yd_94_2_source_chain_interim_knowledge_boundary).
+expected_support(rule_yd_94_2_source_chain_single_sixty_custom_boundary, claim_yd_94_2_source_chain_single_sixty_custom_boundary).
+expected_support(rule_yd_94_2_source_chain_many_insertions_boundary, claim_yd_94_2_source_chain_many_insertions_boundary).
+expected_support(rule_yd_94_2_source_chain_removed_food_second_pot_boundary, claim_yd_94_2_source_chain_removed_food_second_pot_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -44,5 +55,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_94_2, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

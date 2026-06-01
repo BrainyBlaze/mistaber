@@ -7,6 +7,12 @@ legal_category(case_after_fact_kutach_next_to_salt, contains_salt).
 legal_category(case_after_fact_kutach_next_to_salt, uncovered_vessels).
 legal_category(case_after_fact_kutach_next_to_salt, after_fact_context).
 
+item(case_source_chain_after_fact_lchatchila_use_boundary).
+legal_category(case_source_chain_after_fact_lchatchila_use_boundary, source_chain_review).
+legal_category(case_source_chain_after_fact_lchatchila_use_boundary, after_fact_context).
+legal_category(case_source_chain_after_fact_lchatchila_use_boundary, lchatchila_use_salt_for_meat_after_placement).
+legal_category(case_source_chain_after_fact_lchatchila_use_boundary, salted_meat_already_done_bedieved).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -14,10 +20,18 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred expected_exception(symbol, symbol).
 private pred actual_exception(symbol, symbol).
 private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(rema, case_after_fact_kutach_next_to_salt, permitted_after_fact_kutach_salt_placement_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+expected_normative(source_chain, case_source_chain_after_fact_lchatchila_use_boundary, after_fact_lchatchila_use_boundary_confirmed, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary).
+
 expected_exception(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_kutach_not_placed_next_to_salt).
+expected_conflict(claim_yd_95_5_rema_uncovered_vessels_boundary, claim_yd_95_5_source_chain_rambam_covered_distance_boundary, rema_uncovered_boundary_refined_by_rambam_and_later_commentary).
+expected_conflict(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, after_fact_permission_refined_for_lchatchila_salt_use).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -37,12 +51,26 @@ missing_exception(ClaimA, ClaimB) :-
   expected_exception(ClaimA, ClaimB),
   not actual_exception(ClaimA, ClaimB).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 :- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

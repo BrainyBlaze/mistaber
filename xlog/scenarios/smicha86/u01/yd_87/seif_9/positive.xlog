@@ -1,21 +1,35 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_9.
 
-item(case_mechaber_stomach_milk_with_meat).
-item(case_stomach_milk_status).
-legal_category(case_mechaber_stomach_milk_with_meat, meat).
-legal_category(case_mechaber_stomach_milk_with_meat, stomach_milk).
-legal_category(case_mechaber_stomach_milk_with_meat, cooking_context).
-legal_category(case_stomach_milk_status, stomach_milk).
-legal_category(case_stomach_milk_status, stomach_milk_status_context).
-
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_mechaber_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
+
+    item(case_stomach_milk_status).
+    item(case_meat_with_stomach_milk).
+    item(case_meat_with_clear_stomach_milk).
+    item(case_rambam_stomach_milk).
+    legal_category(case_stomach_milk_status, stomach_milk).
+    legal_category(case_stomach_milk_status, stomach_milk_status_context).
+    legal_category(case_meat_with_stomach_milk, meat).
+    legal_category(case_meat_with_stomach_milk, stomach_milk).
+    legal_category(case_meat_with_stomach_milk, cooking_context).
+    legal_category(case_meat_with_clear_stomach_milk, meat).
+    legal_category(case_meat_with_clear_stomach_milk, clear_stomach_milk).
+    legal_category(case_meat_with_clear_stomach_milk, cooking_context).
+    legal_category(case_meat_with_clear_stomach_milk, rif_rambam_context).
+    legal_category(case_rambam_stomach_milk, stomach_milk).
+    legal_category(case_rambam_stomach_milk, changed_in_intestines_context).
+
 expected_normative(mechaber, case_stomach_milk_status, not_milk, claim_yd_87_9_stomach_milk_not_milk_permitted).
-expected_normative(yesh_osrim, case_mechaber_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view).
+expected_normative(mechaber, case_meat_with_stomach_milk, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
+expected_normative(mechaber, case_meat_with_clear_stomach_milk, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
+expected_normative(rambam, case_meat_with_stomach_milk, permitted, claim_yd_87_9_rambam_stomach_milk_filth_permitted).
+expected_normative(rambam, case_rambam_stomach_milk, not_milk, claim_yd_87_9_rambam_stomach_milk_filth_permitted).
+expected_normative(arukh_hashulchan, case_meat_with_clear_stomach_milk, permitted, claim_yd_87_9_arukh_halacha_like_rif_rambam).
+expected_normative(yesh_osrim, case_meat_with_clear_stomach_milk, prohibited, claim_yd_87_9_forbidding_view).
+expected_normative(rabbeinu_tam, case_meat_with_clear_stomach_milk, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
