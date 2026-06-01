@@ -5,13 +5,14 @@ legal_category(case_blood_absorbed_salt_in_pot_has_sixty, blood_absorbed_salt).
 legal_category(case_blood_absorbed_salt_in_pot_has_sixty, salt_from_meat_salting).
 legal_category(case_blood_absorbed_salt_in_pot_has_sixty, placed_in_pot).
 legal_category(case_blood_absorbed_salt_in_pot_has_sixty, has_sixty_against_salt).
+legal_category(case_blood_absorbed_salt_in_pot_has_sixty, unknown_absorbed_blood_quantity).
 
+expected_normative(mechaber, case_blood_absorbed_salt_in_pot_has_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+expected_normative(source_chain, case_blood_absorbed_salt_in_pot_has_sixty, requires_sixty_against_whole_salt, claim_yd_105_14_requires_sixty_against_whole_salt).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_blood_absorbed_salt_in_pot_has_sixty, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

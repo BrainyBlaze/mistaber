@@ -1,59 +1,87 @@
 slice_id: smicha86_u01_s87_seif_3
-generated_at: '2026-05-25T15:56:00Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-05-31T10:16:12Z'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_3/positive.xlog
-    purpose: "Kosher domesticated meat with kosher animal milk is within the meat-with-milk prohibition scope."
-    source_claims:
-      - claim_yd_87_3_scope_pure_domesticated
-    expected_outputs:
-      - "normative_outcome(mechaber, case_domestic_cooking, prohibited, claim_yd_87_3_scope_pure_domesticated)"
-      - "normative_outcome(mechaber, case_domestic_eating, prohibited, claim_yd_87_3_scope_pure_domesticated)"
-      - "normative_outcome(mechaber, case_domestic_benefit, prohibited, claim_yd_87_3_scope_pure_domesticated)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_3/negative.xlog
-    purpose: "Fish and locusts with milk have no rabbinic prohibition."
-    source_claims:
-      - claim_yd_87_3_fish_locust_no_rabbinic
-    expected_outputs:
-      - "normative_outcome(mechaber, case_fish_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic)"
-      - "normative_outcome(mechaber, case_locust_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_3/boundary.xlog
-    purpose: "Impure components, wild meat, and fowl sit at the scope boundary."
-    source_claims:
-      - claim_yd_87_3_impure_component_cook_benefit
-      - claim_yd_87_3_wild_fowl_cook_benefit
-      - claim_yd_87_3_wild_fowl_eating_rabbinic
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kosher_meat_impure_milk_cooking, permitted, claim_yd_87_3_impure_component_cook_benefit)"
-      - "normative_outcome(mechaber, case_impure_meat_kosher_milk_benefit, permitted, claim_yd_87_3_impure_component_cook_benefit)"
-      - "normative_outcome(mechaber, case_fowl_kosher_milk_eating, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic)"
-      - "normative_outcome(mechaber, case_wild_kosher_milk_benefit, permitted, claim_yd_87_3_wild_fowl_cook_benefit)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_3/conflict.xlog
-    purpose: "Rema almond-milk rulings are authority-scoped and introduce no conflict fact."
-    source_claims:
-      - claim_yd_87_3_rema_poultry_almond_milk
-      - claim_yd_87_3_rema_domesticated_almond_marker
-    expected_outputs:
-      - "normative_outcome(rema, case_poultry_almond_milk, permitted, claim_yd_87_3_rema_poultry_almond_milk)"
-      - "normative_outcome(rema, case_domestic_almond_milk, obligated, claim_yd_87_3_rema_domesticated_almond_marker)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_3/provenance.xlog
-    purpose: "Source claims and support facts are queryable."
-    source_claims:
-      - claim_yd_87_3_scope_pure_domesticated
-      - claim_yd_87_3_impure_component_cook_benefit
-      - claim_yd_87_3_wild_fowl_cook_benefit
-      - claim_yd_87_3_wild_fowl_eating_rabbinic
-      - claim_yd_87_3_fish_locust_no_rabbinic
-      - claim_yd_87_3_rema_poultry_almond_milk
-      - claim_yd_87_3_rema_domesticated_almond_marker
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_87_3, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_3/positive.xlog
+  purpose: Kosher domesticated meat with kosher animal milk is within the meat-with-milk
+    prohibition scope.
+  source_claims:
+  - claim_yd_87_3_scope_pure_domesticated
+  expected_outputs:
+  - normative_outcome(mechaber, case_domestic_cooking, prohibited, claim_yd_87_3_scope_pure_domesticated)
+  - normative_outcome(mechaber, case_domestic_eating, prohibited, claim_yd_87_3_scope_pure_domesticated)
+  - normative_outcome(mechaber, case_domestic_benefit, prohibited, claim_yd_87_3_scope_pure_domesticated)
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_3/negative.xlog
+  purpose: Fish and locusts with milk have no rabbinic prohibition.
+  source_claims:
+  - claim_yd_87_3_fish_locust_no_rabbinic
+  expected_outputs:
+  - normative_outcome(mechaber, case_fish_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic)
+  - normative_outcome(mechaber, case_locust_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic)
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_3/boundary.xlog
+  purpose: Impure components, wild/fowl boundaries, and public almond-milk appearance
+    marker sit at the scope boundary.
+  source_claims:
+  - claim_yd_87_3_impure_component_cook_benefit
+  - claim_yd_87_3_wild_fowl_cook_benefit
+  - claim_yd_87_3_wild_fowl_eating_rabbinic
+  - claim_yd_87_3_kaf_fowl_almond_public_marker
+  expected_outputs:
+  - normative_outcome(mechaber, case_kosher_meat_impure_milk_cooking, permitted, claim_yd_87_3_impure_component_cook_benefit)
+  - normative_outcome(mechaber, case_impure_meat_kosher_milk_benefit, permitted, claim_yd_87_3_impure_component_cook_benefit)
+  - normative_outcome(mechaber, case_fowl_kosher_milk_eating, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic)
+  - normative_outcome(mechaber, case_wild_kosher_milk_benefit, permitted, claim_yd_87_3_wild_fowl_cook_benefit)
+  - normative_outcome(rema, case_fowl_almond_public_marker, obligated, claim_yd_87_3_kaf_fowl_almond_public_marker)
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_3/conflict.xlog
+  purpose: Rema almond-milk rulings are authority-scoped and introduce no conflict
+    fact.
+  source_claims:
+  - claim_yd_87_3_rema_poultry_almond_milk
+  - claim_yd_87_3_rema_domesticated_almond_marker
+  expected_outputs:
+  - normative_outcome(rema, case_poultry_almond_milk, permitted, claim_yd_87_3_rema_poultry_almond_milk)
+  - normative_outcome(rema, case_domestic_almond_milk, obligated, claim_yd_87_3_rema_domesticated_almond_marker)
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_3/provenance.xlog
+  purpose: Expanded source claims and support facts are queryable across primary,
+    commentary, and upstream texts.
+  source_claims:
+  - claim_yd_87_3_scope_pure_domesticated
+  - claim_yd_87_3_impure_component_cook_benefit
+  - claim_yd_87_3_wild_fowl_cook_benefit
+  - claim_yd_87_3_wild_fowl_eating_rabbinic
+  - claim_yd_87_3_fish_locust_no_rabbinic
+  - claim_yd_87_3_rema_poultry_almond_milk
+  - claim_yd_87_3_rema_domesticated_almond_marker
+  - claim_yd_87_3_rambam_pure_impure_scope
+  - claim_yd_87_3_rambam_wild_fowl_rabbinic
+  - claim_yd_87_3_rambam_fish_locust_permitted
+  - claim_yd_87_3_chullin_all_meat_except_fish_locust
+  - claim_yd_87_3_chullin_torah_rabbinic_fish_locust
+  - claim_yd_87_3_chullin_mishnah_pure_impure_rakiva
+  - claim_yd_87_3_taz_impure_component_no_bbc_status
+  - claim_yd_87_3_taz_fish_milk_typo_no_danger
+  - claim_yd_87_3_taz_fowl_almond_marker_preferred
+  - claim_yd_87_3_shach_impure_component_no_bbc_status
+  - claim_yd_87_3_shach_wild_fowl_rabbinic_consensus
+  - claim_yd_87_3_shach_fish_milk_no_danger
+  - claim_yd_87_3_shach_almond_marker_even_fowl
+  - claim_yd_87_3_gra_wild_fowl_source_chain
+  - claim_yd_87_3_gra_cooking_language_eating_boundary
+  - claim_yd_87_3_gra_rabbinic_classification
+  - claim_yd_87_3_gra_almond_practice_sources
+  - claim_yd_87_3_beer_hagolah_mishnah_source
+  - claim_yd_87_3_beer_hagolah_rambam_rakiva_source
+  - claim_yd_87_3_beer_hagolah_rav_ashi_source
+  - claim_yd_87_3_kaf_impure_component_practical_boundary
+  - claim_yd_87_3_kaf_fish_milk_safety_caution
+  - claim_yd_87_3_kaf_fowl_almond_public_marker
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)
