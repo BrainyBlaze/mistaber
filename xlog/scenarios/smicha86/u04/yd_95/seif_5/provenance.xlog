@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5.
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -7,23 +8,40 @@ private pred unexpected_claim(symbol).
 private pred expected_support(symbol, symbol).
 private pred actual_support(symbol, symbol).
 private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_95_5_kutach_not_placed_next_to_salt).
 expected_claim(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
 expected_claim(claim_yd_95_5_rema_uncovered_vessels_boundary).
 expected_claim(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+expected_claim(claim_yd_95_5_source_chain_salt_vinegar_reason).
+expected_claim(claim_yd_95_5_source_chain_talmud_rambam_case_source).
+expected_claim(claim_yd_95_5_source_chain_rambam_covered_distance_boundary).
+expected_claim(claim_yd_95_5_source_chain_fixed_temporary_boundary).
+expected_claim(claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary).
+expected_claim(claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline).
 
 expected_support(rule_yd_95_5_kutach_not_placed_next_to_salt, claim_yd_95_5_kutach_not_placed_next_to_salt).
 expected_support(rule_yd_95_5_kutach_may_be_placed_next_to_vinegar, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
 expected_support(rule_yd_95_5_rema_covered_vessels_no_salt_concern, claim_yd_95_5_rema_uncovered_vessels_boundary).
 expected_support(rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+expected_support(rule_yd_95_5_source_chain_salt_vinegar_reason, claim_yd_95_5_source_chain_salt_vinegar_reason).
+expected_support(rule_yd_95_5_source_chain_talmud_rambam_case_source, claim_yd_95_5_source_chain_talmud_rambam_case_source).
+expected_support(rule_yd_95_5_source_chain_rambam_covered_distance_boundary, claim_yd_95_5_source_chain_rambam_covered_distance_boundary).
+expected_support(rule_yd_95_5_source_chain_fixed_temporary_boundary, claim_yd_95_5_source_chain_fixed_temporary_boundary).
+expected_support(rule_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary).
+expected_support(rule_yd_95_5_source_chain_basar_bechalav_upstream_baseline, claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_95_5, Text).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
   not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -32,13 +50,15 @@ missing_support(Rule, Claim) :-
   expected_support(Rule, Claim),
   not actual_support(Rule, Claim).
 
-unexpected_claim(Claim) :-
-  actual_claim(Claim),
-  not expected_claim(Claim).
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
 
 :- missing_claim(Claim).
-:- missing_support(Rule, Claim).
 :- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
 
+?- source_ref(Ref, Display).
 ?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

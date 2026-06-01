@@ -1,11 +1,11 @@
 {
   "parse": {
-    "statements": 18,
+    "statements": 21,
     "cache_hits": 0,
-    "cache_misses": 18
+    "cache_misses": 21
   },
   "ast": {
-    "rules": 10,
+    "rules": 13,
     "queries": 1,
     "prob_queries": 0
   },
@@ -38,91 +38,118 @@
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:2423af67e73d505f",
-      "head": "item(case_meat_touched_bread_for_cheese)",
+      "rule_id": "rule:source:0:ad0e217fd3ef63f0",
+      "head": "item(case_bread_touched_by_moist_meat)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "2423af67e73d505f",
+      "generation_trace_hash": "ad0e217fd3ef63f0",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:072f0a7648acaad2",
-      "head": "legal_category(case_meat_touched_bread_for_cheese, bread)",
+      "rule_id": "rule:source:1:384f4267fb8eb8e3",
+      "head": "legal_category(case_bread_touched_by_moist_meat, bread)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "072f0a7648acaad2",
+      "generation_trace_hash": "384f4267fb8eb8e3",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:c197b95fe03e703a",
-      "head": "legal_category(case_meat_touched_bread_for_cheese, meat_contact_risk)",
+      "rule_id": "rule:source:2:e4c03abd43443703",
+      "head": "legal_category(case_bread_touched_by_moist_meat, meat_contact_risk)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "c197b95fe03e703a",
+      "generation_trace_hash": "e4c03abd43443703",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:56d374585bb62534",
-      "head": "legal_category(case_meat_touched_bread_for_cheese, touched_by_meat)",
+      "rule_id": "rule:source:3:c37171b75b1fa1fd",
+      "head": "legal_category(case_bread_touched_by_moist_meat, touched_by_meat)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "56d374585bb62534",
+      "generation_trace_hash": "c37171b75b1fa1fd",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:c8a74a81e5082692",
-      "head": "legal_category(case_meat_touched_bread_for_cheese, intended_with_cheese)",
+      "rule_id": "rule:source:4:2e952cb251825c09",
+      "head": "legal_category(case_bread_touched_by_moist_meat, intended_with_cheese)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "c8a74a81e5082692",
+      "generation_trace_hash": "2e952cb251825c09",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:022e66ebeb55102a",
-      "head": "expected_normative(mechaber, case_meat_touched_bread_for_cheese, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)",
+      "rule_id": "rule:source:5:7ac2b39dae817f54",
+      "head": "legal_category(case_bread_touched_by_moist_meat, at_least_one_moist)",
       "source_kind": "source",
       "source_span": "rule_index:5",
-      "generation_trace_hash": "022e66ebeb55102a",
+      "generation_trace_hash": "7ac2b39dae817f54",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:c396cde246303ed3",
-      "head": "expected_normative(mechaber, case_meat_touched_bread_for_cheese, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)",
+      "rule_id": "rule:source:6:7b4e9e7ff53cf9af",
+      "head": "legal_category(case_bread_touched_by_moist_meat, meat_or_cheese_contact_risk)",
       "source_kind": "source",
       "source_span": "rule_index:6",
-      "generation_trace_hash": "c396cde246303ed3",
+      "generation_trace_hash": "7b4e9e7ff53cf9af",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:c0397aac5ecb52aa",
-      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "rule_id": "rule:source:7:1354a1b23c63a1ad",
+      "head": "expected_normative(mechaber, case_bread_touched_by_moist_meat, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)",
       "source_kind": "source",
       "source_span": "rule_index:7",
+      "generation_trace_hash": "1354a1b23c63a1ad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:778205213c816bb0",
+      "head": "expected_normative(mechaber, case_bread_touched_by_moist_meat, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "778205213c816bb0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:32f854481499250d",
+      "head": "expected_normative(source_chain, case_bread_touched_by_moist_meat, contact_restriction_applies_when_moist, claim_yd_91_3_wet_contact_condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "32f854481499250d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "rule_id": "rule:source:11:0c883b52d0f09f1e",
       "head": "missing_expected(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:11",
       "generation_trace_hash": "0c883b52d0f09f1e",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "rule_id": "rule:source:12:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:12",
       "generation_trace_hash": "a5fa9ffa626742dc",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []

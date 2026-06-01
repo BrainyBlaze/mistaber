@@ -1,4 +1,4 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_4/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
@@ -15,11 +15,12 @@ __xlog_query_1
 | claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat | claim_yd_95_3_attached_fat_requires_sixty_in_water |
 +------------------------------------------------------------+----------------------------------------------------+
 __xlog_query_2
-+----+----+----+
-| c0 | c1 | c2 |
-+----+----+----+
-+----+----+----+
++------------------------------------------------------------+---------------------------------------------------------+-------------------------------------------------------------+
+| c0                                                         | c1                                                      | c2                                                          |
++------------------------------------------------------------+---------------------------------------------------------+-------------------------------------------------------------+
+| claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat | claim_yd_95_4_source_chain_taz_shakh_objection_boundary | ash_permission_questioned_by_taz_shakh_and_later_commentary |
++------------------------------------------------------------+---------------------------------------------------------+-------------------------------------------------------------+
 
 [stderr]
-{"total_ms":473,"strata":[{"stratum":0,"rules":34,"recursive":false,"iterations":1,"duration_ms":467,"ops":[{"op":"project","calls":2,"duration_ms":0},{"op":"filter","calls":5,"duration_ms":1},{"op":"union","calls":34,"duration_ms":460},{"op":"scan","calls":38,"duration_ms":3},{"op":"join","calls":4,"duration_ms":1}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":5,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":2},{"op":"union","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 17 interned (1216 bytes)
+{"total_ms":892,"strata":[{"stratum":0,"rules":67,"recursive":false,"iterations":1,"duration_ms":886,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":85,"duration_ms":6},{"op":"join","calls":18,"duration_ms":1},{"op":"union","calls":67,"duration_ms":870},{"op":"filter","calls":26,"duration_ms":6}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":6,"ops":[{"op":"diff","calls":6,"duration_ms":2},{"op":"union","calls":12,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":1},{"op":"project","calls":12,"duration_ms":1},{"op":"join","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":5}
+Symbols: 43 interned (2818 bytes)

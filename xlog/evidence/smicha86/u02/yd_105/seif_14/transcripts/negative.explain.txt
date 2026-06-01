@@ -4,22 +4,22 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 13,
+    "statements": 26,
     "cache_hits": 0,
-    "cache_misses": 13
+    "cache_misses": 26
   },
   "ast": {
-    "rules": 8,
+    "rules": 16,
     "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
     "status": "ok",
-    "strata": 1
+    "strata": 2
   },
   "rir": {
     "status": "ok",
-    "sccs": 7
+    "sccs": 12
   },
   "optimizer": {
     "status": "ok",
@@ -87,28 +87,100 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:c0397aac5ecb52aa",
-      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "rule_id": "rule:source:5:749c81764df33019",
+      "head": "item(case_intrinsic_forbidden_salt_with_taste)",
       "source_kind": "source",
       "source_span": "rule_index:5",
+      "generation_trace_hash": "749c81764df33019",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:0652fa9569376df2",
+      "head": "legal_category(case_intrinsic_forbidden_salt_with_taste, intrinsic_forbidden_salt)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "0652fa9569376df2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:31fe382b26120c5c",
+      "head": "legal_category(case_intrinsic_forbidden_salt_with_taste, taste_producing_salt)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "31fe382b26120c5c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:17249e4dcef52c61",
+      "head": "legal_category(case_intrinsic_forbidden_salt_with_taste, salt_imparts_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "17249e4dcef52c61",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:e716063dd5c65cfb",
+      "head": "expected_normative(source_chain, case_intrinsic_forbidden_salt_with_taste, taste_producing_salt_boundary, claim_yd_105_14_taste_producing_salt_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "e716063dd5c65cfb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:61785e5440d28c0b",
+      "head": "expected_normative(source_chain, case_intrinsic_forbidden_salt_with_taste, intrinsic_forbidden_salt_not_covered_by_derivative_permission, claim_yd_105_14_intrinsic_forbidden_salt_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "61785e5440d28c0b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:9101c84efc024aca",
+      "rule_id": "rule:source:12:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:9101c84efc024aca",
       "head": "unexpected_permission(Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:14",
       "generation_trace_hash": "9101c84efc024aca",
       "support_relation_ids": ["actual_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:7d59c12d7c295e3e",
+      "rule_id": "rule:source:15:7d59c12d7c295e3e",
       "head": "unexpected_permission(Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:15",
       "generation_trace_hash": "7d59c12d7c295e3e",
       "support_relation_ids": ["actual_normative"],
       "counterexample_relation_ids": []

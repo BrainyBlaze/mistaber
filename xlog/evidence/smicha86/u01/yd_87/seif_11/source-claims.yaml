@@ -1,58 +1,683 @@
 slice_id: smicha86_u01_s87_seif_11
-generated_at: '2026-05-25T17:46:57Z'
-
+generated_at: '2026-05-31T16:43:33+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_11_kosher_stomach_skin_taste_forbids
-    source_ref: ref_yd_87_11
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
-    source_span: "Segment 11, kosher stomach skin taste clause"
-    normalized_claim: "Cheese set with skin of a kosher stomach is forbidden when it has the taste of meat."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a Mechaber-world prohibition for kosher stomach skin with meat taste."
-    encoded_by:
-      - rule_yd_87_11_kosher_skin_meat_taste_forbidden
-  - id: claim_yd_87_11_kosher_stomach_skin_no_taste_permits
-    source_ref: ref_yd_87_11
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
-    source_span: "Segment 11, kosher stomach skin no-taste clause"
-    normalized_claim: "Cheese set with skin of a kosher stomach is permitted when it does not have the taste of meat."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a Mechaber-world permission and exception to the taste-based prohibition."
-    encoded_by:
-      - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
-  - id: claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
-    source_ref: ref_yd_87_11
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
-    source_span: "Segment 11, forbidden animal stomach skin clause"
-    normalized_claim: "Stomach skin from a neveilah, tereifah, or non-kosher animal forbids cheese in any amount."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for the generic forbidden-stomach-skin category and the three named source cases."
-    encoded_by:
-      - rule_yd_87_11_forbidden_skin_any_amount
-  - id: claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
-    source_ref: ref_yd_87_11
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
-    source_span: "Segment 11, Rema intrinsic forbidden rennet gloss"
-    normalized_claim: "Rema explains that an intrinsically forbidden item used as the sole rennet is not nullified even in one thousand."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as Rema-world not-nullified and prohibited outcomes for sole intrinsically forbidden rennet."
-    encoded_by:
-      - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
-      - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
-  - id: claim_yd_87_11_mixed_rennet_sixty_condition
-    source_ref: ref_yd_87_11
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
-    source_span: "Segment 11, Rema permitted coagulant and sixty-ratio limitation"
-    normalized_claim: "Rema limits the strict rennet rule to cases with no permitted coagulant; when permitted coagulant also acts, the cheese is permitted only with sixty times against the forbidden coagulant."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a Rema-world permission with sixty and a prohibition below sixty."
-    encoded_by:
-      - rule_yd_87_11_mixed_rennet_sixty_permitted
-      - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
-
+- id: claim_yd_87_11_kosher_stomach_skin_taste_forbids
+  source_ref: ref_yd_87_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Segment 11, kosher stomach skin taste clause
+  normalized_claim: Cheese set with skin of a kosher stomach is forbidden when the
+    cheese has meat taste.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  notes: First-pass claim rechecked against the expanded second-pass source chain.
+- id: claim_yd_87_11_kosher_stomach_skin_no_taste_permits
+  source_ref: ref_yd_87_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Segment 11, kosher stomach skin no-taste clause
+  normalized_claim: Cheese set with skin of a kosher stomach is permitted when the
+    cheese has no meat taste.
+  claim_role: boundary
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  notes: First-pass claim rechecked against the expanded second-pass source chain.
+- id: claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
+  source_ref: ref_yd_87_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Segment 11, neveilah, tereifah, and non-kosher stomach skin clause
+  normalized_claim: Stomach skin from a neveilah, tereifah, or non-kosher animal forbids
+    cheese in any amount.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_forbidden_skin_any_amount
+  notes: First-pass claim rechecked against the expanded second-pass source chain.
+- id: claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  source_ref: ref_yd_87_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Segment 11, Rema intrinsically forbidden rennet gloss
+  normalized_claim: Rema explains that an intrinsically forbidden item used as the
+    sole rennet is not nullified even in one thousand.
+  claim_role: rule
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: First-pass claim rechecked against the expanded second-pass source chain.
+- id: claim_yd_87_11_mixed_rennet_sixty_condition
+  source_ref: ref_yd_87_11
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Segment 11, Rema permitted coagulant and sixty-ratio limitation
+  normalized_claim: When a permitted coagulant also helps set the cheese, the cheese
+    is permitted only if there is sixty against the forbidden coagulant.
+  claim_role: exception
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  notes: First-pass claim rechecked against the expanded second-pass source chain.
+- id: claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_12
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_87_12
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:12
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:12
+  normalized_claim: Taz explains that the case is a piece of kosher stomach skin placed
+    into milk, clarifying the taste-based cheese-setting case.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_turei_zahav_on_shulchan_arukh_yoreh_de_ah_87_13
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_87_13
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:13
+  source_span: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:13
+  normalized_claim: Taz grounds Rema's mixed-coagulant leniency in zeh v'zeh gorem
+    but argues the forbidden coagulant must not be able to set the cheese by itself.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_87_12
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 87:12
+  source_span: Yad Avraham on Shulchan Arukh, Yoreh Deah 87:12
+  normalized_claim: Yad Avraham records the Rema/Taz/Ba'er HaGolah mixed-coagulant
+    rule and the sixty-against-forbidden-coagulant condition.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_34_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_34_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:34:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:34:1
+  normalized_claim: Shakh explains that taste means less than sixty against the skin
+    and that in practice the case is measured by sixty rather than non-Jewish tasting.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_35_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_35_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:35:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:35:1
+  normalized_claim: Shakh distinguishes kosher stomach skin, which is only a meat-milk
+    taste concern, from intrinsically forbidden stomach skin, which forbids as a setting
+    agent.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_siftei_kohen_on_shulchan_arukh_yoreh_de_ah_87_36_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_36_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:36:1
+  source_span: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:36:1
+  normalized_claim: Shakh limits zeh v'zeh gorem to a case where the forbidden coagulant
+    cannot set the cheese without help from the permitted coagulant.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_28
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_28
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:28
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:28
+  normalized_claim: Ba'er Hetev summarizes that the taste clause is implemented for
+    us as a sixty-against-skin measurement.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_29
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_29
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:29
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:29
+  normalized_claim: Ba'er Hetev summarizes the distinction between kosher stomach
+    skin and intrinsically forbidden neveilah-like stomach skin.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_87_30
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_87_30
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:30
+  source_span: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 87:30
+  normalized_claim: Ba'er Hetev records Shakh's condition that the forbidden coagulant
+    must not be capable of setting the cheese alone.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_92_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_92_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:92:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:92:1
+  normalized_claim: Kaf HaChayim follows Taz that the case is a piece of stomach skin
+    placed in the milk.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_93_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_93_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:93:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:93:1
+  normalized_claim: Kaf HaChayim records that present practice measures kosher stomach
+    skin by sixty and does not rely on tasting.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_94_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_94_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:94:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:94:1
+  normalized_claim: 'Kaf HaChayim records Shakh''s intrinsic-forbidden-skin distinction:
+    forbidden stomach skin is treated as present because it sets the cheese.'
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_95_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_95_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:95:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:95:1
+  normalized_claim: Kaf HaChayim rules that zeh v'zeh gorem applies only when the
+    forbidden coagulant cannot set the cheese alone.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_96_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_96_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:96:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:96:1
+  normalized_claim: Kaf HaChayim records that if the forbidden agent can independently
+    sour or set after the permitted agent acted, the mixture is prohibited.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_97_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_97_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:97:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:97:1
+  normalized_claim: Kaf HaChayim records a practical leniency for bread soured with
+    whey and other starters where the forbidden setting concern is absent.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_87_98_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_98_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:98:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:98:1
+  normalized_claim: Kaf HaChayim permits mixed permitted and forbidden setting agents
+    only when neither alone can set and there is sufficient nullification.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_30
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_87_30
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:30
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:30
+  normalized_claim: 'Gra traces the forbidden setting-agent rule to Rambam and Rishonim:
+    an intrinsically forbidden maamid is not nullified.'
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_beur_hagra_on_shulchan_arukh_yoreh_de_ah_87_31
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_87_31
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:31
+  source_span: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:31
+  normalized_claim: Gra grounds the zeh v'zeh gorem qualification in Pesachim, Avodah
+    Zarah, and Temurah.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_21
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_21
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:21
+  normalized_claim: Be'er HaGolah cites the Mishnah in Chullin and Rishonim as the
+    source for the stomach-skin cheese rule.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_87_22
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_87_22
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:22
+  source_span: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:22
+  normalized_claim: Be'er HaGolah records Rashba and Ran that intrinsically forbidden
+    rennet is not nullified, while kosher stomach skin only forbids by meat taste.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_chullin_116a_17
+  source_ref: linked_chullin_116a_17
+  sefaria_ref: Chullin 116a:17
+  source_span: Chullin 116a:17
+  normalized_claim: The Mishnah in Chullin forbids the stomach of a gentile or neveilah
+    and introduces the kosher-stomach-skin cheese-setting case.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_stomach_contents_permitted
+  - rule_yd_87_11_stomach_skin_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_mishneh_torah_forbidden_foods_4_19
+  source_ref: linked_mishneh_torah_forbidden_foods_4_19
+  sefaria_ref: Mishneh Torah, Forbidden Foods 4:19
+  source_span: Mishneh Torah, Forbidden Foods 4:19
+  normalized_claim: Rambam distinguishes permitted stomach contents from stomach skin,
+    which is treated like other prohibited intestines.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_stomach_contents_permitted
+  - rule_yd_87_11_stomach_skin_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_mishneh_torah_forbidden_foods_9_16
+  source_ref: linked_mishneh_torah_forbidden_foods_9_16
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:16
+  source_span: Mishneh Torah, Forbidden Foods 9:16
+  normalized_claim: Rambam rules that kosher stomach skin forbids by meat taste, while
+    neveilah, tereifah, or non-kosher stomach skin forbids because the setting agent
+    is intrinsically forbidden.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_sefer_mitzvot_gadol_negative_commandments_134
+  source_ref: linked_sefer_mitzvot_gadol_negative_commandments_134
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 134
+  source_span: Sefer Mitzvot Gadol, Negative Commandments 134
+  normalized_claim: Smag grounds tereifah as an intrinsic Torah prohibition, supporting
+    the tereifah-stomach-skin category.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_12_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_12_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:12:1
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:12:1
+  normalized_claim: Pri Megadim explains Taz's kosher-stomach-skin case as skin pieces
+    placed in milk.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peri_megadim_on_yoreh_de_ah_mishbezot_zahav_87_13_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_13_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:13:1-2
+  source_span: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:13:1-2
+  normalized_claim: 'Pri Megadim accepts the strict mixed-coagulant condition: if
+    the forbidden agent can act alone, zeh v''zeh gorem does not permit.'
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_34_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_87_34_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:34:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:34:1
+  normalized_claim: Pri Megadim records that tasting is not relied upon even for rabbinic
+    prohibitions; the case is measured by sixty.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_35_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_87_35_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:35:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:35:1
+  normalized_claim: Pri Megadim distinguishes an intrinsically forbidden setting agent
+    from a permitted agent that merely absorbed prohibition.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peri_megadim_on_yoreh_de_ah_siftei_da_at_87_36_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_87_36_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:36:1
+  source_span: Peri Megadim on Yoreh De'ah, Siftei Da'at 87:36:1
+  normalized_claim: Pri Megadim agrees with Taz and Shakh that the forbidden coagulant
+    must not be able to set the cheese alone.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_23
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_87_23
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:23
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:23
+  normalized_claim: Kereti records that for us taste is implemented by sixty rather
+    than tasting.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_24
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_87_24
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:24
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:24
+  normalized_claim: 'Kereti explains that Shulchan Arukh follows Rambam/Ri Migash:
+    kosher skin is only meat-milk taste, but intrinsic forbidden skin forbids as a
+    setting agent.'
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kereti_on_shulchan_arukh_yoreh_de_ah_87_25
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_87_25
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 87:25
+  source_span: Kereti on Shulchan Arukh, Yoreh De'ah 87:25
+  normalized_claim: Kereti records that zeh v'zeh gorem permits only when the forbidden
+    agent cannot set the cheese alone.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_20
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_87_20
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 87:20
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 87:20
+  normalized_claim: Peleti explains the Rambam/Ri Migash rationale for intrinsically
+    forbidden stomach skin and the cheese-setting decree.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_peleti_on_shulchan_arukh_yoreh_de_ah_87_21
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_87_21
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 87:21
+  source_span: Peleti on Shulchan Arukh, Yoreh De'ah 87:21
+  normalized_claim: Peleti supports the strict view that zeh v'zeh gorem does not
+    permit when each agent can independently set the cheese.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_18
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_87_18
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 87:18
+  source_span: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 87:18
+  normalized_claim: R. Akiva Eiger raises the rabbinic meat-milk absorbed-taste issue
+    and why present practice is stricter than simple tasting.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_kosher_skin_sixty_permitted
+  - rule_yd_87_11_kosher_skin_less_than_sixty_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_12
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_87_12
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 87:12
+  source_span: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 87:12
+  normalized_claim: Mateh Yehonatan questions Shakh's strict zeh v'zeh gorem condition
+    and suggests a dissenting basis for leniency even when each agent can set.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mateh_yehonatan_dissent
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_arukh_hashulchan_yoreh_de_ah_87_42
+  source_ref: linked_arukh_hashulchan_yoreh_deah_87_42
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 87:42
+  source_span: Arukh HaShulchan, Yoreh De'ah 87:42
+  normalized_claim: Arukh HaShulchan rules like Taz, Shakh, Pri Chadash, Kereti, and
+    Peleti that the forbidden agent must not be able to set the cheese alone.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_mixed_rennet_sixty_permitted
+  - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+  - rule_yd_87_11_forbidden_alone_can_set_prohibited
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_29_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_29_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:29:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:29:1
+  normalized_claim: Kaf HaChayim links gentile-cheese concerns to stomach-skin setting
+    and treats the meat-milk aspect as rabbinic in the cold setting context.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_gentile_cheese_skin_rabbinic_concern
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_35_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_35_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:35:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:35:1
+  normalized_claim: Kaf HaChayim records a practical cheese concern where a small
+    amount of prohibited rennet is added but does not independently complete setting.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_gentile_cheese_skin_rabbinic_concern
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_115_37_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_115_37_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:37:1
+  source_span: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 115:37:1
+  normalized_claim: Kaf HaChayim rules that Karaite cheese set with stomach contents
+    may be permitted, while cheese set with their slaughtered stomach skin is forbidden
+    in any amount.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_forbidden_skin_any_amount
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  - rule_yd_87_11_karaite_stomach_contents_permitted
+  - rule_yd_87_11_karaite_stomach_skin_forbidden
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_de_ah_87_16
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_87_16
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 87:16
+  source_span: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 87:16
+  normalized_claim: R. Akiva Eiger uses this seif to distinguish rabbinic meat-milk
+    absorption from intrinsic forbidden maamid status.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
+- id: claim_yd_87_11_mateh_yehonatan_on_shulchan_arukh_yoreh_de_ah_87_10
+  source_ref: linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_87_10
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 87:10
+  normalized_claim: Mateh Yehonatan distinguishes absorbed forbidden taste from an
+    intrinsically forbidden setting agent in the prior rennet case.
+  claim_role: supporting_source
+  certainty: direct
+  encoded_by:
+  - rule_yd_87_11_source_chain_provenance
+  - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+  notes: Second-pass linked source fetched through Sefaria MCP and used for commentary/upstream
+    source-chain expansion.
 open_questions: []

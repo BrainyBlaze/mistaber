@@ -26,29 +26,12 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_5, "Shulchan Arukh, Yoreh De'ah 94:5").
-
-source_claim(claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted, ref_yd_94_5, "If water was cooked in a new pot, a dairy spoon was inserted, then water was cooked again and a meat spoon was inserted, both spoons were ben-yomo, and neither time was there sixty in the water against the spoon, the pot may not be used for meat or milk.").
-source_claim(claim_yd_94_5_new_pot_other_foods_permitted, ref_yd_94_5, "Other foods may be cooked in that pot because it was new and had never previously been used for cooking.").
-source_claim(claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat, ref_yd_94_5, "If one transgressed and cooked meat or milk in that pot, the food is permitted because the taste is secondary transfer of taste.").
-source_claim(claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted, ref_yd_94_5, "When vegetables or water were cooked in a pot and a spoon was inserted, if only one of the pot or spoon was ben-yomo, or the food had sixty, everything is permitted.").
-source_claim(claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil, ref_yd_94_5, "The custom is to be stringent and eat the food as the type of the utensil that is ben-yomo.").
-source_claim(claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden, ref_yd_94_5, "The custom is to forbid the utensil that is not ben-yomo.").
-source_claim(claim_yd_94_5_rema_custom_only_stringency_law_permits_all, ref_yd_94_5, "This custom is only a stringency, because according to the law all of these cases are permitted.").
-
-supports_claim(rule_yd_94_5_new_pot_forbidden_for_meat_or_milk, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
-supports_claim(rule_yd_94_5_new_pot_other_foods_permitted, claim_yd_94_5_new_pot_other_foods_permitted).
-supports_claim(rule_yd_94_5_bedieved_meat_or_milk_permitted_nat_bar_nat, claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat).
-supports_claim(rule_yd_94_5_one_ben_yomo_case_everything_permitted, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
-supports_claim(rule_yd_94_5_sixty_case_everything_permitted, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
-supports_claim(rule_yd_94_5_custom_food_follows_ben_yomo_utensil, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
-supports_claim(rule_yd_94_5_custom_non_ben_yomo_utensil_forbidden, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
-supports_claim(rule_yd_94_5_custom_stringency_only, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
 holds_in(mechaber, mechaber, claim_yd_94_5_new_pot_other_foods_permitted).
@@ -57,6 +40,12 @@ holds_in(rema, rema, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitt
 holds_in(rema, rema, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
 holds_in(rema, rema, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
 holds_in(rema, rema, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_5_source_chain_actual_substance_and_water_boundary).
 
 condition(claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted, new_pot).
 condition(claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted, water_cooked_twice).
@@ -74,6 +63,20 @@ condition(claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil, custom_string
 condition(claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden, custom_stringency_context).
 condition(claim_yd_94_5_rema_custom_only_stringency_law_permits_all, custom_stringency_context).
 condition(claim_yd_94_5_rema_custom_only_stringency_law_permits_all, legal_baseline_permitted_context).
+condition(claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary, source_chain_nat_bar_nat).
+condition(claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary, source_chain_new_pot_secondary_taste).
+condition(claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary, source_chain_initial_use_boundary).
+condition(claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary, source_chain_bedieved_nat_bar_nat).
+condition(claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary, source_chain_permitted_intermediary_taste).
+condition(claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary, source_chain_sixty_against_spoon).
+condition(claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary, source_chain_spoon_touch_boundary).
+condition(claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary, source_chain_food_follows_ben_yomo).
+condition(claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary, source_chain_food_not_water_boundary).
+condition(claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary, source_chain_non_ben_yomo_custom).
+condition(claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary, source_chain_law_permits_custom_stringent).
+condition(claim_yd_94_5_source_chain_actual_substance_and_water_boundary, source_chain_actual_substance_absorption).
+condition(claim_yd_94_5_source_chain_actual_substance_and_water_boundary, source_chain_both_ben_yomo_without_sixty).
+condition(claim_yd_94_5_source_chain_actual_substance_and_water_boundary, source_chain_water_stricter_than_food).
 
 normative_outcome(mechaber, Case, pot_forbidden_for_meat_or_milk_after_two_ben_yomo_spoons_without_sixty, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted) :-
   legal_category(Case, new_pot),
@@ -126,3 +129,35 @@ normative_outcome(rema, Case, non_ben_yomo_utensil_forbidden_by_custom, claim_yd
 normative_outcome(rema, Case, custom_stringency_only_law_permits_all, claim_yd_94_5_rema_custom_only_stringency_law_permits_all) :-
   legal_category(Case, custom_stringency_context),
   legal_category(Case, legal_baseline_permitted_context).
+
+normative_outcome(source_chain, Case, nat_bar_nat_new_pot_boundary_confirmed, claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_nat_bar_nat),
+  legal_category(Case, source_chain_new_pot_secondary_taste),
+  legal_category(Case, source_chain_initial_use_boundary).
+
+normative_outcome(source_chain, Case, bedieved_nat_bar_nat_boundary_confirmed, claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_bedieved_nat_bar_nat),
+  legal_category(Case, source_chain_permitted_intermediary_taste).
+
+normative_outcome(source_chain, Case, sixty_and_spoon_touch_boundary_confirmed, claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_sixty_against_spoon),
+  legal_category(Case, source_chain_spoon_touch_boundary).
+
+normative_outcome(source_chain, Case, food_follows_ben_yomo_boundary_confirmed, claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_food_follows_ben_yomo),
+  legal_category(Case, source_chain_food_not_water_boundary).
+
+normative_outcome(source_chain, Case, non_ben_yomo_utensil_custom_boundary_confirmed, claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_non_ben_yomo_custom),
+  legal_category(Case, source_chain_law_permits_custom_stringent).
+
+normative_outcome(source_chain, Case, actual_substance_and_water_boundary_confirmed, claim_yd_94_5_source_chain_actual_substance_and_water_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_actual_substance_absorption),
+  legal_category(Case, source_chain_both_ben_yomo_without_sixty),
+  legal_category(Case, source_chain_water_stricter_than_food).

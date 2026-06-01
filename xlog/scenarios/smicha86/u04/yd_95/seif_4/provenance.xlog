@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4.
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -11,12 +12,26 @@ private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
 expected_claim(claim_yd_95_4_ashes_make_taste_impaired).
+expected_claim(claim_yd_95_4_source_chain_taz_shakh_objection_boundary).
+expected_claim(claim_yd_95_4_source_chain_accepted_practice_boundary).
+expected_claim(claim_yd_95_4_source_chain_ash_timing_amount_boundary).
+expected_claim(claim_yd_95_4_source_chain_actual_substance_boundary).
+expected_claim(claim_yd_95_4_source_chain_absorbed_taste_wall_boundary).
+expected_claim(claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline).
+expected_claim(claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline).
 
 expected_support(rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
 expected_support(rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_4_ashes_make_taste_impaired).
+expected_support(rule_yd_95_4_source_chain_taz_shakh_objection_boundary, claim_yd_95_4_source_chain_taz_shakh_objection_boundary).
+expected_support(rule_yd_95_4_source_chain_accepted_practice_boundary, claim_yd_95_4_source_chain_accepted_practice_boundary).
+expected_support(rule_yd_95_4_source_chain_ash_timing_amount_boundary, claim_yd_95_4_source_chain_ash_timing_amount_boundary).
+expected_support(rule_yd_95_4_source_chain_actual_substance_boundary, claim_yd_95_4_source_chain_actual_substance_boundary).
+expected_support(rule_yd_95_4_source_chain_absorbed_taste_wall_boundary, claim_yd_95_4_source_chain_absorbed_taste_wall_boundary).
+expected_support(rule_yd_95_4_source_chain_taam_lifgam_upstream_baseline, claim_yd_95_4_source_chain_taam_lifgam_upstream_baseline).
+expected_support(rule_yd_95_4_source_chain_basar_bechalav_upstream_baseline, claim_yd_95_4_source_chain_basar_bechalav_upstream_baseline).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_95_4, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -42,5 +57,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_95_4, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

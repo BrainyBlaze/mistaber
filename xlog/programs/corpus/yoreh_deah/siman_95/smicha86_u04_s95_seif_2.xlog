@@ -26,33 +26,13 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_95_2, "Shulchan Arukh, Yoreh De'ah 95:2").
-
-source_claim(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, ref_yd_95_2, "An egg cooked in water in a dairy vessel may be placed into chicken even ab initio.").
-source_claim(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, ref_yd_95_2, "An egg cooked in a pot with meat, even in its shell, may not be eaten with kutach.").
-source_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, ref_yd_95_2, "For cooked or roasted secondary taste, the custom is to prohibit eating with the opposite type ab initio.").
-source_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, ref_yd_95_2, "After the fact, cooked or roasted secondary taste is permitted in every case.").
-source_claim(claim_yd_95_2_opposite_vessel_placement_permitted, ref_yd_95_2, "Putting the food into the opposite-type vessels is permitted ab initio.").
-source_claim(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, ref_yd_95_2, "If food was only placed on a meat vessel and not first cooked or roasted there, it may be eaten with milk, and likewise the inverse.").
-source_claim(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, ref_yd_95_2, "If the vessel in which the food was cooked or roasted was not ben yomo and imparted impaired taste, the custom permits eating it with the opposite type ab initio.").
-source_claim(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, ref_yd_95_2, "Sharp food cooked in a meat vessel, even not ben yomo, or spices crushed in a meat mortar, is forbidden with milk even after the fact until there is sixty times the absorbed meat.").
-source_claim(claim_yd_95_2_minor_spice_not_sharp_food, ref_yd_95_2, "Food is not called sharp merely because it contains a little spice; only wholly or mostly sharp food has that status.").
-
-supports_claim(rule_yd_95_2_dairy_pot_egg_permitted_in_chicken, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
-supports_claim(rule_yd_95_2_meat_pot_egg_forbidden_with_kutach, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
-supports_claim(rule_yd_95_2_custom_nat_bar_nat_lchatchila_forbidden, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
-supports_claim(rule_yd_95_2_custom_nat_bar_nat_bedieved_permitted, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
-supports_claim(rule_yd_95_2_opposite_vessel_placement_permitted, claim_yd_95_2_opposite_vessel_placement_permitted).
-supports_claim(rule_yd_95_2_only_placed_on_vessel_permitted_with_opposite_food, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
-supports_claim(rule_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
-supports_claim(rule_yd_95_2_sharp_food_forbidden_with_milk_until_sixty, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
-supports_claim(rule_yd_95_2_sharp_food_with_sixty_permitted, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
-supports_claim(rule_yd_95_2_minor_spice_not_sharp_food_boundary, claim_yd_95_2_minor_spice_not_sharp_food).
 
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
 holds_in(mechaber, mechaber, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
@@ -63,12 +43,21 @@ holds_in(rema, rema, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_mil
 holds_in(rema, rema, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
 holds_in(rema, rema, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
 holds_in(rema, rema, claim_yd_95_2_minor_spice_not_sharp_food).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_charif_absorbed_taste_exception).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_minor_spice_charif_boundary).
+holds_in(source_chain, source_chain, claim_yd_95_2_source_chain_actual_meat_milk_baseline).
 
 condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, egg_cooked_in_water).
 condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, dairy_vessel).
 condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, placed_into_chicken).
 condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, lchatchila).
 condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, egg_cooked_with_meat).
+condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, meat_vessel).
 condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, egg_in_shell).
 condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, eaten_with_kutach).
 condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, cooked_or_roasted_nat_bar_nat).
@@ -92,6 +81,39 @@ condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, eaten_wi
 condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, requires_sixty_against_absorbed_meat).
 condition(claim_yd_95_2_minor_spice_not_sharp_food, minor_spice_only).
 condition(claim_yd_95_2_minor_spice_not_sharp_food, not_wholly_or_mostly_sharp).
+condition(claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary, source_chain_review).
+condition(claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary, source_chain_egg_shell_boundary).
+condition(claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary, source_chain_clean_dairy_pot_permission).
+condition(claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary, source_chain_meat_pot_egg_kutach_forbidden).
+condition(claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis, source_chain_review).
+condition(claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis, source_chain_talmud_rambam_nat_bar_nat).
+condition(claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis, source_chain_secondary_permitted_taste).
+condition(claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis, source_chain_before_actual_issur).
+condition(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, source_chain_review).
+condition(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, source_chain_rema_custom).
+condition(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, source_chain_lchatchila_forbidden).
+condition(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, source_chain_bedieved_permitted).
+condition(claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom, source_chain_no_intentional_initial_cooking_for_opposite_food).
+condition(claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary, source_chain_review).
+condition(claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary, source_chain_opposite_vessel_placement).
+condition(claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary, source_chain_eating_with_opposite_food_excluded).
+condition(claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary, source_chain_iruy_boundary_reviewed).
+condition(claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission, source_chain_review).
+condition(claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission, source_chain_not_ben_yomo).
+condition(claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission, source_chain_pagam_taste).
+condition(claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission, source_chain_non_sharp_food).
+condition(claim_yd_95_2_source_chain_charif_absorbed_taste_exception, source_chain_review).
+condition(claim_yd_95_2_source_chain_charif_absorbed_taste_exception, source_chain_charif_food).
+condition(claim_yd_95_2_source_chain_charif_absorbed_taste_exception, source_chain_absorbed_meat_reactivated).
+condition(claim_yd_95_2_source_chain_charif_absorbed_taste_exception, source_chain_sixty_required).
+condition(claim_yd_95_2_source_chain_minor_spice_charif_boundary, source_chain_review).
+condition(claim_yd_95_2_source_chain_minor_spice_charif_boundary, source_chain_minor_spice_only).
+condition(claim_yd_95_2_source_chain_minor_spice_charif_boundary, source_chain_not_mostly_sharp).
+condition(claim_yd_95_2_source_chain_minor_spice_charif_boundary, source_chain_charif_excluded).
+condition(claim_yd_95_2_source_chain_actual_meat_milk_baseline, source_chain_review).
+condition(claim_yd_95_2_source_chain_actual_meat_milk_baseline, source_chain_actual_meat_milk_baseline).
+condition(claim_yd_95_2_source_chain_actual_meat_milk_baseline, source_chain_torah_mishnah_rambam).
+condition(claim_yd_95_2_source_chain_actual_meat_milk_baseline, source_chain_nat_bar_nat_only_before_issur).
 
 exception_to(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
 exception_to(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
@@ -154,3 +176,52 @@ normative_outcome(rema, Case, sharp_food_permitted_with_milk_when_sixty_against_
 
 normative_outcome(rema, Case, minor_spice_food_not_sharp_for_opposite_food_permission, claim_yd_95_2_minor_spice_not_sharp_food) :-
   legal_category(Case, minor_spice_only).
+
+normative_outcome(source_chain, Case, egg_shell_clean_pot_boundary_confirmed, claim_yd_95_2_source_chain_egg_shell_clean_pot_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_egg_shell_boundary),
+  legal_category(Case, source_chain_clean_dairy_pot_permission),
+  legal_category(Case, source_chain_meat_pot_egg_kutach_forbidden).
+
+normative_outcome(source_chain, Case, talmud_rambam_nat_bar_nat_basis_confirmed, claim_yd_95_2_source_chain_talmud_rambam_nat_bar_nat_basis) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_talmud_rambam_nat_bar_nat),
+  legal_category(Case, source_chain_secondary_permitted_taste),
+  legal_category(Case, source_chain_before_actual_issur).
+
+normative_outcome(source_chain, Case, rema_lchatchila_bedieved_custom_confirmed, claim_yd_95_2_source_chain_rema_lchatchila_bedieved_custom) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_rema_custom),
+  legal_category(Case, source_chain_lchatchila_forbidden),
+  legal_category(Case, source_chain_bedieved_permitted),
+  legal_category(Case, source_chain_no_intentional_initial_cooking_for_opposite_food).
+
+normative_outcome(source_chain, Case, opposite_vessel_iruy_boundary_confirmed, claim_yd_95_2_source_chain_opposite_vessel_iruy_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_opposite_vessel_placement),
+  legal_category(Case, source_chain_eating_with_opposite_food_excluded),
+  legal_category(Case, source_chain_iruy_boundary_reviewed).
+
+normative_outcome(source_chain, Case, not_ben_yomo_pagam_permission_confirmed, claim_yd_95_2_source_chain_not_ben_yomo_pagam_permission) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_not_ben_yomo),
+  legal_category(Case, source_chain_pagam_taste),
+  legal_category(Case, source_chain_non_sharp_food).
+
+normative_outcome(source_chain, Case, charif_absorbed_taste_exception_confirmed, claim_yd_95_2_source_chain_charif_absorbed_taste_exception) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_charif_food),
+  legal_category(Case, source_chain_absorbed_meat_reactivated),
+  legal_category(Case, source_chain_sixty_required).
+
+normative_outcome(source_chain, Case, minor_spice_charif_boundary_confirmed, claim_yd_95_2_source_chain_minor_spice_charif_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_minor_spice_only),
+  legal_category(Case, source_chain_not_mostly_sharp),
+  legal_category(Case, source_chain_charif_excluded).
+
+normative_outcome(source_chain, Case, actual_meat_milk_baseline_confirmed, claim_yd_95_2_source_chain_actual_meat_milk_baseline) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_actual_meat_milk_baseline),
+  legal_category(Case, source_chain_torah_mishnah_rambam),
+  legal_category(Case, source_chain_nat_bar_nat_only_before_issur).

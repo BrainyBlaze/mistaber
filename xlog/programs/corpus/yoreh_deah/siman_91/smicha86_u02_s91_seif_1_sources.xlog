@@ -1,0 +1,91 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_1, "Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_tur_yoreh_deah_91_1, "Tur, Yoreh De'ah 91:1").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:1:1").
+source_ref(linked_chullin_107b_15_16, "Chullin 107b:15-16").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:1:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:2:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:3:1").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_mishneh_torah_forbidden_foods_9_17, "Mishneh Torah, Forbidden Foods 9:17").
+source_ref(linked_sefer_mitzvot_gadol_negative_commandments_141, "Sefer Mitzvot Gadol, Negative Commandments 141").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 91:1:1").
+source_ref(linked_kereti_on_shulchan_arukh_yoreh_deah_91_1, "Kereti on Shulchan Arukh, Yoreh De'ah 91:1").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:1").
+
+source_claim(claim_yd_91_1_meat_cheese_contact_requires_washing, ref_yd_91_1, "Cold meat and cheese that actually touched remain permitted, but the place of contact requires washing.").
+source_claim(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, ref_yd_91_1, "It is permitted to wrap meat and cheese in one towel when they do not touch; possible future contact is not feared.").
+source_claim(claim_yd_91_1_no_kelipah_for_cold_contact, linked_chullin_107b_15_16, "The cold-contact case requires washing but does not require kelipah.").
+source_claim(claim_yd_91_1_both_dry_no_washing, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1, "Where both meat and cheese are ordinary dry items, even washing is not required.").
+source_claim(claim_yd_91_1_salted_or_sharp_dry_requires_washing, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1, "Dry contact still requires washing where the items are salted or sharp.").
+source_claim(claim_yd_91_1_grease_pressure_requires_scrubbing, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1, "Simple rinsing suffices for ordinary cold contact, but fatty residue with knife pressure, melted fat, or soft items may require scrubbing or scraping.").
+source_claim(claim_yd_91_1_normally_washed_raw_food_lchatchila, linked_tur_yoreh_deah_91_1, "The lchatchila concern for contact that requires washing is relaxed for raw items normally washed before use.").
+source_claim(claim_yd_91_1_bread_contact_boundary, linked_tur_yoreh_deah_91_1, "Bread that contacted meat should not be eaten with cheese, and bread that contacted cheese should not be eaten with meat.").
+source_claim(claim_yd_91_1_tur_yoreh_deah_91_1, linked_tur_yoreh_deah_91_1, "Tur 91:1 records washing for meat-cheese contact, no concern for wrapping without contact, the Baal HaItur lchatchila distinction for normally washed foods, bread-contact limits, and hot/cold continuations.").
+source_claim(claim_yd_91_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1, "Shakh 91:1 states that washing is required only when one item is moist; if both are dry, even washing is unnecessary.").
+source_claim(claim_yd_91_1_chullin_107b_15_16, linked_chullin_107b_15_16, "Chullin 107b permits wrapping meat and cheese in one cloth if they do not touch, and Abaye explains that actual cold contact requires washing but not kelipah.").
+source_claim(claim_yd_91_1_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1, "Ba'er Hetev 91:1 repeats the Bach/Shakh dry-contact boundary: one moist item requires washing, both dry do not.").
+source_claim(claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1, "Kaf HaChayim 91:1 collects the dry-contact no-washing boundary and adds that salted or sharp dry items still require washing.").
+source_claim(claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1, "Kaf HaChayim 91:2 adds fatty meat and cheese-crumb adhesion as washing/scrubbing concerns.").
+source_claim(claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1, "Kaf HaChayim 91:3 distinguishes ordinary rinsing from scrubbing where knife pressure and grease are present.").
+source_claim(claim_yd_91_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1, "Be'er HaGolah 91:1 identifies Mishnah Chullin 107 and Rashba/Abaye as source markers.").
+source_claim(claim_yd_91_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1, linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1, "Pitchei Teshuva 91:1 adds sharp dry food, fatty/soft-contact, scrubbing, scraping, and impossible-to-wash boundaries.").
+source_claim(claim_yd_91_1_mishneh_torah_forbidden_foods_9_17, linked_mishneh_torah_forbidden_foods_9_17, "Rambam Forbidden Foods 9:17 distinguishes hot/cooked cases from cold/cold contact, which requires washing and permits the item.").
+source_claim(claim_yd_91_1_sefer_mitzvot_gadol_negative_commandments_141, linked_sefer_mitzvot_gadol_negative_commandments_141, "Semag Negative Commandments 141 supplies the broader meat-with-milk prohibition background.").
+source_claim(claim_yd_91_1_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1, "Pri Megadim Siftei Da'at 91:1 discusses the dry-contact boundary and notes salted cases where washing remains required.").
+source_claim(claim_yd_91_1_kereti_on_shulchan_arukh_yoreh_deah_91_1, linked_kereti_on_shulchan_arukh_yoreh_deah_91_1, "Kereti 91:1 repeats that washing is required only when one item is moist, while both dry require no washing.").
+source_claim(claim_yd_91_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1, "Rabbi Akiva Eiger 91:1 repeats the one-moist boundary and notes salted items require washing later in the siman.").
+
+supports_claim(rule_yd_91_1_contact_wash_required, claim_yd_91_1_meat_cheese_contact_requires_washing).
+supports_claim(rule_yd_91_1_contact_permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing).
+supports_claim(rule_yd_91_1_same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
+supports_claim(rule_yd_91_1_no_fear_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
+supports_claim(rule_yd_91_1_no_kelipah_for_cold_contact, claim_yd_91_1_no_kelipah_for_cold_contact).
+supports_claim(rule_yd_91_1_both_dry_no_washing, claim_yd_91_1_both_dry_no_washing).
+supports_claim(rule_yd_91_1_salted_or_sharp_dry_requires_washing, claim_yd_91_1_salted_or_sharp_dry_requires_washing).
+supports_claim(rule_yd_91_1_grease_pressure_requires_scrubbing, claim_yd_91_1_grease_pressure_requires_scrubbing).
+supports_claim(rule_yd_91_1_normally_washed_raw_food_lchatchila, claim_yd_91_1_normally_washed_raw_food_lchatchila).
+supports_claim(rule_yd_91_1_bread_contact_boundary, claim_yd_91_1_bread_contact_boundary).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_tur_yoreh_deah_91_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_1_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_chullin_107b_15_16).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_baer_hetev_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_1_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_2_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_3_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_mishneh_torah_forbidden_foods_9_17).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_sefer_mitzvot_gadol_negative_commandments_141).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_peri_megadim_on_yoreh_deah_siftei_daat_91_1_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_kereti_on_shulchan_arukh_yoreh_deah_91_1).
+supports_claim(rule_yd_91_1_source_chain_provenance, claim_yd_91_1_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_1).
