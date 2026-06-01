@@ -1,0 +1,82 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+
+source_ref(ref_yd_91_8, "Yoreh Deah 91:8").
+source_ref(linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:27:1").
+source_ref(linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:22").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:71:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:72:1").
+source_ref(linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1").
+source_ref(linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:19").
+source_ref(linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:14").
+source_ref(linked_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 91:27:1").
+source_ref(linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:12").
+source_ref(extra_exodus_23_19, "Exodus 23:19").
+source_ref(extra_exodus_34_26, "Exodus 34:26").
+source_ref(extra_deuteronomy_14_21, "Deuteronomy 14:21").
+source_ref(extra_mishnah_chullin_8_1, "Mishnah Chullin 8:1").
+source_ref(extra_mishneh_torah_forbidden_foods_9_1, "Mishneh Torah, Forbidden Foods 9:1").
+source_ref(extra_shulchan_arukh_yoreh_deah_87_1, "Shulchan Arukh, Yoreh De'ah 87:1").
+source_ref(extra_shulchan_arukh_yoreh_deah_105_1, "Shulchan Arukh, Yoreh De'ah 105:1").
+
+source_claim(claim_yd_91_8_salted_meat_milk_eating_only, ref_yd_91_8, "Meat with milk that becomes forbidden through salting is forbidden for eating but not forbidden for benefit.").
+source_claim(claim_yd_91_8_soaked_meat_milk_eating_only, ref_yd_91_8, "Meat with milk that becomes forbidden through pickling or soaking is forbidden for eating but not forbidden for benefit.").
+source_claim(claim_yd_91_8_cooked_meat_milk_torah_baseline, extra_mishneh_torah_forbidden_foods_9_1, "Actual cooking of meat with milk is the Torah-level case that forbids cooking, eating, and benefit.").
+source_claim(claim_yd_91_8_non_cooking_derabbanan_benefit_permitted, extra_shulchan_arukh_yoreh_deah_87_1, "Meat-in-milk cases that are not Torah-level cooking are rabbinic in this respect and remain permitted for benefit.").
+source_claim(claim_yd_91_8_doubtful_pickling_lenient, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22, "A doubt whether meat and milk were pickled together is treated leniently because meat-in-milk is Torah-forbidden only through actual cooking.").
+source_claim(claim_yd_91_8_removed_from_fire_no_change_benefit_permitted, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12, "If beef falls into milk removed from the fire and the meat does not visibly change, the case is treated like pickling and remains permitted for benefit.").
+source_claim(claim_yd_91_8_heat_changed_benefit_forbidden, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1, "If the meat visibly changes from the heat of the milk, heat has acted on it and benefit is forbidden.").
+source_claim(claim_yd_91_8_post_facto_not_lchatchilah, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, "The benefit-permitted ruling for salted or pickled meat with milk is post-facto and does not permit doing so intentionally at the outset.").
+source_claim(claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, "If the mixture is cooked after salting or pickling, the Torah-level cooking prohibition returns and benefit is forbidden.").
+source_claim(claim_yd_91_8_wild_animal_bird_benefit_permitted, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1, "Wild animal or poultry with milk remains permitted for benefit even where its eating prohibition is rabbinic.").
+source_claim(claim_yd_91_8_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1, linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:27:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22, linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:22 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:71:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:72:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:73:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19, linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:19 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14, linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:14 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1, linked_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 91:27:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12, linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:12 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_exodus_23_19, extra_exodus_23_19, "Exodus 23:19 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_exodus_34_26, extra_exodus_34_26, "Exodus 34:26 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_deuteronomy_14_21, extra_deuteronomy_14_21, "Deuteronomy 14:21 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_mishnah_chullin_8_1, extra_mishnah_chullin_8_1, "Mishnah Chullin 8:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_mishneh_torah_forbidden_foods_9_1, extra_mishneh_torah_forbidden_foods_9_1, "Mishneh Torah, Forbidden Foods 9:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_shulchan_arukh_yoreh_deah_87_1, extra_shulchan_arukh_yoreh_deah_87_1, "Shulchan Arukh, Yoreh De'ah 87:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+source_claim(claim_yd_91_8_shulchan_arukh_yoreh_deah_105_1, extra_shulchan_arukh_yoreh_deah_105_1, "Shulchan Arukh, Yoreh De'ah 105:1 was fetched through Sefaria MCP and considered in the YD 91:8 second-pass source chain.").
+
+supports_claim(rule_yd_91_8_salted_meat_milk_eating_forbidden, claim_yd_91_8_salted_meat_milk_eating_only).
+supports_claim(rule_yd_91_8_salted_meat_milk_benefit_permitted, claim_yd_91_8_salted_meat_milk_eating_only).
+supports_claim(rule_yd_91_8_soaked_meat_milk_eating_forbidden, claim_yd_91_8_soaked_meat_milk_eating_only).
+supports_claim(rule_yd_91_8_soaked_meat_milk_benefit_permitted, claim_yd_91_8_soaked_meat_milk_eating_only).
+supports_claim(rule_yd_91_8_cooked_meat_milk_eating_forbidden, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+supports_claim(rule_yd_91_8_cooked_meat_milk_benefit_forbidden, claim_yd_91_8_cooked_meat_milk_torah_baseline).
+supports_claim(rule_yd_91_8_salted_meat_milk_benefit_permitted, claim_yd_91_8_non_cooking_derabbanan_benefit_permitted).
+supports_claim(rule_yd_91_8_soaked_meat_milk_benefit_permitted, claim_yd_91_8_non_cooking_derabbanan_benefit_permitted).
+supports_claim(rule_yd_91_8_doubtful_pickling_lenient, claim_yd_91_8_doubtful_pickling_lenient).
+supports_claim(rule_yd_91_8_removed_fire_no_change_benefit_permitted, claim_yd_91_8_removed_from_fire_no_change_benefit_permitted).
+supports_claim(rule_yd_91_8_heat_changed_benefit_forbidden, claim_yd_91_8_heat_changed_benefit_forbidden).
+supports_claim(rule_yd_91_8_lchatchilah_not_permitted, claim_yd_91_8_post_facto_not_lchatchilah).
+supports_claim(rule_yd_91_8_cooked_after_salt_pickle_benefit_forbidden, claim_yd_91_8_cooked_after_salt_pickle_forbidden_benefit).
+supports_claim(rule_yd_91_8_wild_bird_milk_benefit_permitted, claim_yd_91_8_wild_animal_bird_benefit_permitted).
+supports_claim(rule_yd_91_8_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1, claim_yd_91_8_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_27_1).
+supports_claim(rule_yd_91_8_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22, claim_yd_91_8_baer_hetev_on_shulchan_arukh_yoreh_deah_91_22).
+supports_claim(rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1, claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_71_1).
+supports_claim(rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1, claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_72_1).
+supports_claim(rule_yd_91_8_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1, claim_yd_91_8_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_73_1).
+supports_claim(rule_yd_91_8_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19, claim_yd_91_8_beur_hagra_on_shulchan_arukh_yoreh_deah_91_19).
+supports_claim(rule_yd_91_8_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14, claim_yd_91_8_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_14).
+supports_claim(rule_yd_91_8_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1, claim_yd_91_8_peri_megadim_on_yoreh_deah_siftei_daat_91_27_1).
+supports_claim(rule_yd_91_8_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12, claim_yd_91_8_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_12).
+supports_claim(rule_yd_91_8_source_chain_exodus_23_19, claim_yd_91_8_exodus_23_19).
+supports_claim(rule_yd_91_8_source_chain_exodus_34_26, claim_yd_91_8_exodus_34_26).
+supports_claim(rule_yd_91_8_source_chain_deuteronomy_14_21, claim_yd_91_8_deuteronomy_14_21).
+supports_claim(rule_yd_91_8_source_chain_mishnah_chullin_8_1, claim_yd_91_8_mishnah_chullin_8_1).
+supports_claim(rule_yd_91_8_source_chain_mishneh_torah_forbidden_foods_9_1, claim_yd_91_8_mishneh_torah_forbidden_foods_9_1).
+supports_claim(rule_yd_91_8_source_chain_shulchan_arukh_yoreh_deah_87_1, claim_yd_91_8_shulchan_arukh_yoreh_deah_87_1).
+supports_claim(rule_yd_91_8_source_chain_shulchan_arukh_yoreh_deah_105_1, claim_yd_91_8_shulchan_arukh_yoreh_deah_105_1).

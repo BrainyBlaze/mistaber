@@ -1,22 +1,42 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_7.
 
-item(case_fetus_boundary).
-item(case_placenta_boundary).
-legal_category(case_fetus_boundary, fetus).
-legal_category(case_fetus_boundary, milk).
-legal_category(case_fetus_boundary, cooking_context).
-legal_category(case_placenta_boundary, placenta).
-legal_category(case_placenta_boundary, milk).
-legal_category(case_placenta_boundary, cooking_context).
+item(case_meatlike_skin_with_milk).
+item(case_hollow_bone_no_sixty).
+item(case_hollow_bone_no_presumption).
+item(case_old_dry_bone_with_milk_food).
+legal_category(case_meatlike_skin_with_milk, skin).
+legal_category(case_meatlike_skin_with_milk, meatlike_skin).
+legal_category(case_meatlike_skin_with_milk, milk).
+legal_category(case_meatlike_skin_with_milk, stringency_context).
+legal_category(case_hollow_bone_no_sixty, hollow_bone).
+legal_category(case_hollow_bone_no_sixty, possible_marrow).
+legal_category(case_hollow_bone_no_sixty, milk_food).
+legal_category(case_hollow_bone_no_sixty, no_sixty).
+legal_category(case_hollow_bone_no_presumption, hollow_bone).
+legal_category(case_hollow_bone_no_presumption, possible_marrow).
+legal_category(case_hollow_bone_no_presumption, milk_food).
+legal_category(case_hollow_bone_no_presumption, no_presume_marrow).
+legal_category(case_old_dry_bone_with_milk_food, old_dry_bone).
+legal_category(case_old_dry_bone_with_milk_food, milk_food).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
-expected_normative(mechaber, case_fetus_boundary, liable, claim_yd_87_7_fetus_cooking_eating_liable).
-expected_normative(mechaber, case_placenta_boundary, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt).
+expected_normative(kaf_hachayim, case_meatlike_skin_with_milk, prohibited, claim_yd_87_7_kaf_meatlike_skin_doubt).
+expected_normative(pitchei_teshuva, case_meatlike_skin_with_milk, prohibited, claim_yd_87_7_pitchei_meatlike_skin_doubt).
+expected_normative(peri_megadim, case_meatlike_skin_with_milk, prohibited, claim_yd_87_7_peri_megadim_meatlike_skin_doubt).
+expected_normative(kaf_hachayim, case_hollow_bone_no_sixty, prohibited, claim_yd_87_7_kaf_bone_marrow_practical_boundary).
+expected_normative(minchat_yakov, case_hollow_bone_no_sixty, prohibited, claim_yd_87_7_pitchei_bone_marrow_stringency).
+expected_normative(beit_lechem_yehuda, case_hollow_bone_no_presumption, permitted, claim_yd_87_7_pitchei_bone_marrow_leniency).
+expected_normative(kaf_hachayim, case_old_dry_bone_with_milk_food, permitted, claim_yd_87_7_kaf_bone_marrow_practical_boundary).
+expected_conflict(claim_yd_87_7_pitchei_bone_marrow_stringency, claim_yd_87_7_pitchei_bone_marrow_leniency, bone_marrow_presumption_boundary).
+expected_conflict(claim_yd_87_7_kaf_meatlike_skin_doubt, claim_yd_87_7_nonmeat_parts_eating_exempt, meatlike_skin_status_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -29,11 +49,20 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
+actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

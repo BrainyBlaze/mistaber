@@ -26,52 +26,102 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_1, "Shulchan Arukh, Yoreh De'ah 91:1").
-
-source_claim(claim_yd_91_1_meat_cheese_contact_requires_washing, ref_yd_91_1, "Meat and cheese that touched each other are permitted, but the place of contact must be washed.").
-source_claim(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, ref_yd_91_1, "It is permitted to wrap meat and cheese in one towel, and possible future contact is not feared.").
-
-supports_claim(rule_yd_91_1_contact_wash_required, claim_yd_91_1_meat_cheese_contact_requires_washing).
-supports_claim(rule_yd_91_1_contact_permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing).
-supports_claim(rule_yd_91_1_same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
-supports_claim(rule_yd_91_1_no_fear_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
-
 authority(mechaber).
+authority(source_chain).
 world(mechaber).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_1_meat_cheese_contact_requires_washing).
 holds_in(mechaber, mechaber, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern).
+holds_in(source_chain, source_chain, claim_yd_91_1_no_kelipah_for_cold_contact).
+holds_in(source_chain, source_chain, claim_yd_91_1_both_dry_no_washing).
+holds_in(source_chain, source_chain, claim_yd_91_1_salted_or_sharp_dry_requires_washing).
+holds_in(source_chain, source_chain, claim_yd_91_1_grease_pressure_requires_scrubbing).
+holds_in(source_chain, source_chain, claim_yd_91_1_normally_washed_raw_food_lchatchila).
+holds_in(source_chain, source_chain, claim_yd_91_1_bread_contact_boundary).
 
 condition(claim_yd_91_1_meat_cheese_contact_requires_washing, meat).
 condition(claim_yd_91_1_meat_cheese_contact_requires_washing, cheese).
 condition(claim_yd_91_1_meat_cheese_contact_requires_washing, cold_contact).
-condition(claim_yd_91_1_meat_cheese_contact_requires_washing, contact_between_meat_and_cheese).
-condition(claim_yd_91_1_meat_cheese_contact_requires_washing, contact_place_rinsed).
+condition(claim_yd_91_1_meat_cheese_contact_requires_washing, actual_contact).
+condition(claim_yd_91_1_meat_cheese_contact_requires_washing, at_least_one_moist).
 condition(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, meat).
 condition(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, cheese).
 condition(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, same_towel_wrapping).
-condition(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, possible_future_contact).
+condition(claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern, no_actual_contact).
+condition(claim_yd_91_1_no_kelipah_for_cold_contact, cold_contact).
+condition(claim_yd_91_1_no_kelipah_for_cold_contact, actual_contact).
+condition(claim_yd_91_1_no_kelipah_for_cold_contact, washing_only).
+condition(claim_yd_91_1_no_kelipah_for_cold_contact, no_kelipah_required).
+condition(claim_yd_91_1_both_dry_no_washing, meat).
+condition(claim_yd_91_1_both_dry_no_washing, cheese).
+condition(claim_yd_91_1_both_dry_no_washing, both_dry).
+condition(claim_yd_91_1_both_dry_no_washing, ordinary_dry_contact).
+condition(claim_yd_91_1_salted_or_sharp_dry_requires_washing, both_dry).
+condition(claim_yd_91_1_salted_or_sharp_dry_requires_washing, salted_or_sharp_contact).
+condition(claim_yd_91_1_grease_pressure_requires_scrubbing, grease_or_pressure_contact).
+condition(claim_yd_91_1_grease_pressure_requires_scrubbing, scrubbing_required).
+condition(claim_yd_91_1_normally_washed_raw_food_lchatchila, normally_washed_raw_food).
+condition(claim_yd_91_1_normally_washed_raw_food_lchatchila, lchatchila).
+condition(claim_yd_91_1_bread_contact_boundary, bread).
+condition(claim_yd_91_1_bread_contact_boundary, contact_with_meat_or_cheese).
+
+exception_to(claim_yd_91_1_both_dry_no_washing, claim_yd_91_1_salted_or_sharp_dry_requires_washing).
+exception_to(claim_yd_91_1_meat_cheese_contact_requires_washing, claim_yd_91_1_grease_pressure_requires_scrubbing).
 
 normative_outcome(mechaber, Case, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing) :-
   legal_category(Case, meat),
   legal_category(Case, cheese),
   legal_category(Case, cold_contact),
-  legal_category(Case, contact_between_meat_and_cheese).
+  legal_category(Case, actual_contact),
+  legal_category(Case, at_least_one_moist).
 
 normative_outcome(mechaber, Case, permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing) :-
   legal_category(Case, meat),
   legal_category(Case, cheese),
   legal_category(Case, cold_contact),
-  legal_category(Case, contact_between_meat_and_cheese),
+  legal_category(Case, actual_contact),
   legal_category(Case, contact_place_rinsed).
+
+normative_outcome(source_chain, Case, no_kelipah_required, claim_yd_91_1_no_kelipah_for_cold_contact) :-
+  legal_category(Case, meat),
+  legal_category(Case, cheese),
+  legal_category(Case, cold_contact),
+  legal_category(Case, actual_contact).
+
+normative_outcome(source_chain, Case, no_washing_required, claim_yd_91_1_both_dry_no_washing) :-
+  legal_category(Case, meat),
+  legal_category(Case, cheese),
+  legal_category(Case, ordinary_dry_contact).
+
+normative_outcome(source_chain, Case, washing_required_even_dry, claim_yd_91_1_salted_or_sharp_dry_requires_washing) :-
+  legal_category(Case, meat),
+  legal_category(Case, cheese),
+  legal_category(Case, both_dry),
+  legal_category(Case, salted_or_sharp_contact).
+
+normative_outcome(source_chain, Case, scrubbing_required, claim_yd_91_1_grease_pressure_requires_scrubbing) :-
+  legal_category(Case, grease_or_pressure_contact).
 
 normative_outcome(mechaber, Case, same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern) :-
   legal_category(Case, meat),
   legal_category(Case, cheese),
-  legal_category(Case, same_towel_wrapping).
+  legal_category(Case, same_towel_wrapping),
+  legal_category(Case, no_actual_contact).
 
 normative_outcome(mechaber, Case, no_fear_of_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern) :-
   legal_category(Case, meat),
   legal_category(Case, cheese),
   legal_category(Case, same_towel_wrapping),
-  legal_category(Case, possible_future_contact).
+  legal_category(Case, possible_future_contact),
+  legal_category(Case, no_actual_contact).
+
+normative_outcome(source_chain, Case, lchatchila_contact_allowed_for_normally_washed_raw_food, claim_yd_91_1_normally_washed_raw_food_lchatchila) :-
+  legal_category(Case, normally_washed_raw_food),
+  legal_category(Case, lchatchila).
+
+normative_outcome(source_chain, Case, bread_touched_meat_not_with_cheese, claim_yd_91_1_bread_contact_boundary) :-
+  legal_category(Case, bread_touched_meat).
+
+normative_outcome(source_chain, Case, bread_touched_cheese_not_with_meat, claim_yd_91_1_bread_contact_boundary) :-
+  legal_category(Case, bread_touched_cheese).

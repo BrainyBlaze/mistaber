@@ -4,6 +4,7 @@ item(case_kosher_meat_impure_milk_cooking).
 item(case_impure_meat_kosher_milk_benefit).
 item(case_fowl_kosher_milk_eating).
 item(case_wild_kosher_milk_benefit).
+item(case_fowl_almond_public_marker).
 legal_category(case_kosher_meat_impure_milk_cooking, kosher_domesticated_meat).
 legal_category(case_kosher_meat_impure_milk_cooking, non_kosher_animal_milk).
 legal_category(case_kosher_meat_impure_milk_cooking, cooking_context).
@@ -16,6 +17,9 @@ legal_category(case_fowl_kosher_milk_eating, eating_context).
 legal_category(case_wild_kosher_milk_benefit, wild_kosher_meat).
 legal_category(case_wild_kosher_milk_benefit, kosher_animal_milk).
 legal_category(case_wild_kosher_milk_benefit, benefit_context).
+legal_category(case_fowl_almond_public_marker, fowl_meat).
+legal_category(case_fowl_almond_public_marker, almond_milk).
+legal_category(case_fowl_almond_public_marker, public_serving_context).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -26,6 +30,7 @@ expected_normative(mechaber, case_kosher_meat_impure_milk_cooking, permitted, cl
 expected_normative(mechaber, case_impure_meat_kosher_milk_benefit, permitted, claim_yd_87_3_impure_component_cook_benefit).
 expected_normative(mechaber, case_fowl_kosher_milk_eating, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic).
 expected_normative(mechaber, case_wild_kosher_milk_benefit, permitted, claim_yd_87_3_wild_fowl_cook_benefit).
+expected_normative(rema, case_fowl_almond_public_marker, obligated, claim_yd_87_3_kaf_fowl_almond_public_marker).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

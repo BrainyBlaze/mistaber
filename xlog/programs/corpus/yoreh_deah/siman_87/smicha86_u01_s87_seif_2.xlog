@@ -27,24 +27,81 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_87_2, "Shulchan Arukh, Yoreh De'ah 87:2").
+source_ref(ref_kaf_hachayim_yd_87_17_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:17:1").
+source_ref(ref_gra_yd_87_4, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:4").
+source_ref(ref_beer_hagolah_yd_87_3, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:3").
+source_ref(ref_chullin_103b_16, "Chullin 103b:16").
+source_ref(ref_chullin_104a_7, "Chullin 104a:7").
+source_ref(ref_chullin_113b_2, "Chullin 113b:2").
+source_ref(ref_rambam_forbidden_foods_9_3, "Mishneh Torah, Forbidden Foods 9:3").
+source_ref(ref_rambam_forbidden_foods_9_4, "Mishneh Torah, Forbidden Foods 9:4").
+source_ref(ref_rambam_forbidden_foods_9_5, "Mishneh Torah, Forbidden Foods 9:5").
 
 source_claim(claim_yd_87_2_included_species, ref_yd_87_2, "The word kid is not specific; ox, sheep, and goat are included.").
 source_claim(claim_yd_87_2_any_milk_source, ref_yd_87_2, "There is no distinction between the mother's milk and other animal milk.").
 source_claim(claim_yd_87_2_common_case, ref_yd_87_2, "The Torah speaks in the common case when it says kid in its mother's milk.").
+source_claim(claim_yd_87_2_rambam_pure_domestic_scope, ref_rambam_forbidden_foods_9_3, "Rambam limits Torah-level meat with milk to pure domesticated animal meat with pure domesticated animal milk.").
+source_claim(claim_yd_87_2_gra_no_milk_distinction_source, ref_gra_yd_87_4, "Gra points to the Talmudic source chain for the rule that the verse is not limited to literal mother's milk.").
+source_claim(claim_yd_87_2_beer_hagolah_chullin_source_chain, ref_beer_hagolah_yd_87_3, "Be'er HaGolah identifies the Mishnah and Gemara in Chullin 113 as the source chain for this seif.").
+source_claim(claim_yd_87_2_chullin_all_meat_fish_locust_boundary, ref_chullin_103b_16, "Chullin states that all meat is barred from cooking with milk except fish and locusts.").
+source_claim(claim_yd_87_2_chullin_gdi_includes_domestic_species, ref_chullin_113b_2, "Chullin derives that unstated kid includes offspring of cow, ewe, and goat.").
+source_claim(claim_yd_87_2_non_kosher_species_not_torah, ref_rambam_forbidden_foods_9_3, "Rambam excludes non-kosher animal meat or milk from Torah-level meat with milk.").
+source_claim(claim_yd_87_2_wild_fowl_not_torah_but_rabbinic, ref_rambam_forbidden_foods_9_4, "Rambam classifies wild animal and fowl with milk as not Torah-level but rabbinically prohibited for eating.").
+source_claim(claim_yd_87_2_wild_fowl_cooking_benefit_permitted, ref_rambam_forbidden_foods_9_4, "Rambam permits cooking and benefit for wild animal or fowl with milk.").
+source_claim(claim_yd_87_2_fish_locust_excluded, ref_rambam_forbidden_foods_9_5, "Rambam permits fish and locusts with milk.").
+source_claim(claim_yd_87_2_chullin_fish_locust_excluded, ref_chullin_104a_7, "Chullin excludes fish and locusts from both Torah and rabbinic meat-with-milk prohibition.").
+source_claim(claim_yd_87_2_kaf_non_nursing_milk_included, ref_kaf_hachayim_yd_87_17_1, "Kaf HaChayim includes milk from a goat that has not nursed or given birth when it has milk near birthing.").
 
 supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_included_species).
 supports_claim(rule_yd_87_2_any_milk_source, claim_yd_87_2_any_milk_source).
 supports_claim(rule_yd_87_2_common_case, claim_yd_87_2_common_case).
+supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_rambam_pure_domestic_scope).
+supports_claim(rule_yd_87_2_any_milk_source, claim_yd_87_2_rambam_pure_domestic_scope).
+supports_claim(rule_yd_87_2_common_case, claim_yd_87_2_rambam_pure_domestic_scope).
+supports_claim(rule_yd_87_2_any_milk_source, claim_yd_87_2_gra_no_milk_distinction_source).
+supports_claim(rule_yd_87_2_common_case, claim_yd_87_2_beer_hagolah_chullin_source_chain).
+supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_chullin_all_meat_fish_locust_boundary).
+supports_claim(rule_yd_87_2_fish_locust_permitted, claim_yd_87_2_chullin_all_meat_fish_locust_boundary).
+supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_chullin_gdi_includes_domestic_species).
+supports_claim(rule_yd_87_2_non_kosher_species_boundary, claim_yd_87_2_non_kosher_species_not_torah).
+supports_claim(rule_yd_87_2_non_kosher_cooking_benefit_boundary, claim_yd_87_2_non_kosher_species_not_torah).
+supports_claim(rule_yd_87_2_wild_meat_boundary, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+supports_claim(rule_yd_87_2_fowl_boundary, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+supports_claim(rule_yd_87_2_wild_fowl_rabbinic_eating, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+supports_claim(rule_yd_87_2_wild_fowl_cooking_benefit_permission, claim_yd_87_2_wild_fowl_cooking_benefit_permitted).
+supports_claim(rule_yd_87_2_fish_locust_permitted, claim_yd_87_2_fish_locust_excluded).
+supports_claim(rule_yd_87_2_fish_locust_permitted, claim_yd_87_2_chullin_fish_locust_excluded).
+supports_claim(rule_yd_87_2_non_nursing_milk_included, claim_yd_87_2_kaf_non_nursing_milk_included).
 
 authority(mechaber).
 world(mechaber).
 holds_in(mechaber, mechaber, claim_yd_87_2_included_species).
 holds_in(mechaber, mechaber, claim_yd_87_2_any_milk_source).
 holds_in(mechaber, mechaber, claim_yd_87_2_common_case).
+holds_in(mechaber, mechaber, claim_yd_87_2_rambam_pure_domestic_scope).
+holds_in(mechaber, mechaber, claim_yd_87_2_gra_no_milk_distinction_source).
+holds_in(mechaber, mechaber, claim_yd_87_2_beer_hagolah_chullin_source_chain).
+holds_in(mechaber, mechaber, claim_yd_87_2_chullin_all_meat_fish_locust_boundary).
+holds_in(mechaber, mechaber, claim_yd_87_2_chullin_gdi_includes_domestic_species).
+holds_in(mechaber, mechaber, claim_yd_87_2_non_kosher_species_not_torah).
+holds_in(mechaber, mechaber, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic).
+holds_in(mechaber, mechaber, claim_yd_87_2_wild_fowl_cooking_benefit_permitted).
+holds_in(mechaber, mechaber, claim_yd_87_2_fish_locust_excluded).
+holds_in(mechaber, mechaber, claim_yd_87_2_chullin_fish_locust_excluded).
+holds_in(mechaber, mechaber, claim_yd_87_2_kaf_non_nursing_milk_included).
 
 condition(claim_yd_87_2_included_species, ox_sheep_or_goat_meat).
 condition(claim_yd_87_2_any_milk_source, mother_or_other_animal_milk).
 condition(claim_yd_87_2_common_case, verse_uses_common_case).
+condition(claim_yd_87_2_rambam_pure_domestic_scope, pure_domesticated_animal).
+condition(claim_yd_87_2_gra_no_milk_distinction_source, mother_or_other_animal_milk).
+condition(claim_yd_87_2_beer_hagolah_chullin_source_chain, chullin_source_chain).
+condition(claim_yd_87_2_chullin_all_meat_fish_locust_boundary, all_meat_except_fish_locust).
+condition(claim_yd_87_2_non_kosher_species_not_torah, non_kosher_meat_or_milk).
+condition(claim_yd_87_2_wild_fowl_not_torah_but_rabbinic, wild_or_fowl_meat).
+condition(claim_yd_87_2_wild_fowl_cooking_benefit_permitted, cooking_or_benefit_context).
+condition(claim_yd_87_2_fish_locust_excluded, fish_or_locust).
+condition(claim_yd_87_2_kaf_non_nursing_milk_included, non_nursing_mother_milk).
 
 normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
   contains(Case, Meat),
@@ -140,4 +197,94 @@ normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
   contains(Case, Milk),
   food_category(Milk, other_animal_milk),
   legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_kaf_non_nursing_milk_included) :-
+  contains(Case, Meat),
+  food_category(Meat, goat_meat),
+  contains(Case, Milk),
+  food_category(Milk, non_nursing_mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_2_non_kosher_species_not_torah) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, non_kosher_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_2_non_kosher_species_not_torah) :-
+  contains(Case, Meat),
+  food_category(Meat, non_kosher_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_non_kosher_species_not_torah) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, non_kosher_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_non_kosher_species_not_torah) :-
+  contains(Case, Meat),
+  food_category(Meat, non_kosher_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic) :-
+  contains(Case, Meat),
+  food_category(Meat, wild_animal_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic) :-
+  contains(Case, Meat),
+  food_category(Meat, fowl_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_wild_fowl_not_torah_but_rabbinic) :-
+  contains(Case, Meat),
+  food_category(Meat, fowl_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_wild_fowl_cooking_benefit_permitted) :-
+  contains(Case, Meat),
+  food_category(Meat, wild_animal_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_wild_fowl_cooking_benefit_permitted) :-
+  contains(Case, Meat),
+  food_category(Meat, fowl_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_fish_locust_excluded) :-
+  contains(Case, Meat),
+  food_category(Meat, fish_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_2_chullin_fish_locust_excluded) :-
+  contains(Case, Meat),
+  food_category(Meat, locust_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
   legal_category(Case, eating_context).

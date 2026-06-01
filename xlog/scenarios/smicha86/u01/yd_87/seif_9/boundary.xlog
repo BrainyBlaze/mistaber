@@ -1,23 +1,44 @@
 use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_9.
 
-item(case_clear_stomach_milk_with_meat).
-item(case_regular_milk_with_meat).
-legal_category(case_clear_stomach_milk_with_meat, meat).
-legal_category(case_clear_stomach_milk_with_meat, clear_stomach_milk).
-legal_category(case_clear_stomach_milk_with_meat, cooking_context).
-legal_category(case_clear_stomach_milk_with_meat, custom_context).
-legal_category(case_regular_milk_with_meat, meat).
-legal_category(case_regular_milk_with_meat, milk).
-legal_category(case_regular_milk_with_meat, cooking_context).
-
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_regular_milk_permit(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_clear_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
-expected_normative(yesh_osrim, case_clear_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view).
-expected_normative(rema, case_clear_stomach_milk_with_meat, prohibited, claim_yd_87_9_rema_custom_forbids).
+
+    item(case_filth_status_even_sets).
+    item(case_congealed_initial).
+    item(case_congealed_by_law).
+    item(case_salted_soaked_stomach).
+    item(case_cross_siman_after_fact).
+    item(case_bavli_stomach_own_milk).
+    legal_category(case_filth_status_even_sets, stomach_milk).
+    legal_category(case_filth_status_even_sets, setting_agent_context).
+    legal_category(case_congealed_initial, meat).
+    legal_category(case_congealed_initial, congealed_stomach_milk).
+    legal_category(case_congealed_initial, initial_use_context).
+    legal_category(case_congealed_initial, marit_ayin_context).
+    legal_category(case_congealed_by_law, meat).
+    legal_category(case_congealed_by_law, congealed_stomach_milk).
+    legal_category(case_congealed_by_law, cooking_context).
+    legal_category(case_salted_soaked_stomach, salted_or_soaked_in_stomach).
+    legal_category(case_salted_soaked_stomach, meat_taste_absorbed).
+    legal_category(case_salted_soaked_stomach, cheese_setting_context).
+    legal_category(case_cross_siman_after_fact, clear_stomach_milk).
+    legal_category(case_cross_siman_after_fact, after_fact_context).
+    legal_category(case_cross_siman_after_fact, mixed_stomachs).
+    legal_category(case_bavli_stomach_own_milk, stomach_cooked_in_own_milk).
+    legal_category(case_bavli_stomach_own_milk, cooking_context).
+
+expected_normative(peri_megadim, case_filth_status_even_sets, not_milk, claim_yd_87_9_peri_still_filth_even_if_sets).
+expected_normative(shach, case_congealed_initial, prohibited, claim_yd_87_9_shach_congealed_initial_marit_ayin).
+expected_normative(kaf_hachayim, case_congealed_initial, prohibited, claim_yd_87_9_kaf_congealed_initial_stringency).
+expected_normative(rashi, case_congealed_by_law, prohibited, claim_yd_87_9_taz_rt_clear_only_rashi_congealed).
+expected_normative(maharshal, case_congealed_by_law, prohibited, claim_yd_87_9_shach_rashi_maharshal_congealed_by_law).
+expected_normative(arukh_hashulchan, case_salted_soaked_stomach, prohibited, claim_yd_87_9_arukh_salted_soaked_boundary).
+expected_normative(baer_hetev, case_cross_siman_after_fact, permitted, claim_yd_87_9_baer_hetev_cross_after_fact).
+expected_normative(kaf_hachayim, case_cross_siman_after_fact, permitted, claim_yd_87_9_kaf_cross_after_fact).
+expected_normative(bavli, case_bavli_stomach_own_milk, prohibited, claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -26,10 +47,11 @@ missing_expected(World, Item, Outcome, Claim) :-
   expected_normative(World, Item, Outcome, Claim),
   not actual_normative(World, Item, Outcome, Claim).
 
-unexpected_regular_milk_permit(World, case_regular_milk_with_meat, Outcome, Claim) :-
-  actual_normative(World, case_regular_milk_with_meat, Outcome, Claim).
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
 
 :- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_regular_milk_permit(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
