@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -18,9 +19,14 @@ expected_claim(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
 expected_claim(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
 expected_claim(claim_yd_92_4_dry_dry_no_chann_any_issur).
 expected_claim(claim_yd_92_4_vessel_absorption_no_chann).
+expected_claim(claim_yd_92_4_taz_shakh_reason_meat_milk_only).
+expected_claim(claim_yd_92_4_gra_temurah_rambam_original_measure_chain).
+expected_claim(claim_yd_92_4_rema_commentaries_scope_boundaries).
+expected_claim(claim_yd_92_4_liquid_dry_vessel_exception_chain).
+expected_claim(claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_4, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -44,6 +50,12 @@ expected_support(rule_yd_92_4_rema_liquid_loss_not_meat_milk, claim_yd_92_4_liqu
 expected_support(rule_yd_92_4_rema_dry_dry_no_chann, claim_yd_92_4_dry_dry_no_chann_any_issur).
 expected_support(rule_yd_92_4_rema_vessel_no_chann, claim_yd_92_4_vessel_absorption_no_chann).
 expected_support(rule_yd_92_4_rema_vessel_original_sixty, claim_yd_92_4_vessel_absorption_no_chann).
+expected_support(rule_yd_92_4_source_chain_meat_milk_distinction, claim_yd_92_4_taz_shakh_reason_meat_milk_only).
+expected_support(rule_yd_92_4_source_chain_original_measure_sources, claim_yd_92_4_gra_temurah_rambam_original_measure_chain).
+expected_support(rule_yd_92_4_source_chain_rema_scope_boundaries, claim_yd_92_4_rema_commentaries_scope_boundaries).
+expected_support(rule_yd_92_4_source_chain_liquid_loss_and_meat_milk_exception, claim_yd_92_4_liquid_dry_vessel_exception_chain).
+expected_support(rule_yd_92_4_source_chain_dry_vessel_exceptions, claim_yd_92_4_liquid_dry_vessel_exception_chain).
+expected_support(rule_yd_92_4_source_chain_authority_dispute_preserved, claim_yd_92_4_nekudot_hakesef_scope_dispute_preserved).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -61,5 +73,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_4, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

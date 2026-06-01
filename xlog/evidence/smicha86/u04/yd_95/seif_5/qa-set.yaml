@@ -1,48 +1,52 @@
 slice_id: smicha86_u04_s95_seif_5
-generated_at: '2026-05-26T14:03:02Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-01T15:45:30+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
   - id: positive
     file: xlog/scenarios/smicha86/u04/yd_95/seif_5/positive.xlog
     purpose: "Kutach may be placed next to vinegar in the initial-placement context."
     source_claims:
       - claim_yd_95_5_kutach_may_be_placed_next_to_vinegar
-    expected_outputs:
       - "normative_outcome(mechaber, case_kutach_next_to_vinegar_lchatchila, may_place_kutach_next_to_vinegar_lchatchila, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar)"
   - id: negative
     file: xlog/scenarios/smicha86/u04/yd_95/seif_5/negative.xlog
     purpose: "Uncovered adjacent kutach and salt vessels produce the initial placement restriction."
     source_claims:
       - claim_yd_95_5_kutach_not_placed_next_to_salt
-    expected_outputs:
       - "normative_outcome(mechaber, case_uncovered_kutach_next_to_salt_lchatchila, may_not_place_kutach_next_to_salt_lchatchila, claim_yd_95_5_kutach_not_placed_next_to_salt)"
   - id: boundary
     file: xlog/scenarios/smicha86/u04/yd_95/seif_5/boundary.xlog
-    purpose: "Covered vessels are outside the uncovered-vessels salt concern."
+    purpose: "Covered-vessel, salt-vinegar, Talmud/Rambam, fixed/temporary, and upstream baseline boundaries are explicit after commentary expansion."
     source_claims:
       - claim_yd_95_5_rema_uncovered_vessels_boundary
-    expected_outputs:
-      - "normative_outcome(rema, case_covered_kutach_next_to_salt_lchatchila, no_kutach_salt_placement_concern_when_vessels_covered, claim_yd_95_5_rema_uncovered_vessels_boundary)"
+      - claim_yd_95_5_source_chain_salt_vinegar_reason
+      - claim_yd_95_5_source_chain_talmud_rambam_case_source
+      - claim_yd_95_5_source_chain_rambam_covered_distance_boundary
+      - claim_yd_95_5_source_chain_fixed_temporary_boundary
+      - claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline
   - id: conflict
     file: xlog/scenarios/smicha86/u04/yd_95/seif_5/conflict.xlog
-    purpose: "After-fact kutach-salt placement is permitted and encoded as an exception to the initial restriction, with no conflict row."
+    purpose: "After-fact permission remains an exception, while commentary refinements are explicit conflict/boundary rows rather than hidden semantic drift."
     source_claims:
-      - claim_yd_95_5_kutach_not_placed_next_to_salt
       - claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
-    expected_outputs:
-      - "normative_outcome(rema, case_after_fact_kutach_next_to_salt, permitted_after_fact_kutach_salt_placement_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern)"
+      - claim_yd_95_5_source_chain_rambam_covered_distance_boundary
+      - claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary
       - "exception_to(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_kutach_not_placed_next_to_salt)"
+      - "conflict(claim_yd_95_5_rema_uncovered_vessels_boundary, claim_yd_95_5_source_chain_rambam_covered_distance_boundary, rema_uncovered_boundary_refined_by_rambam_and_later_commentary)"
+      - "conflict(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary, after_fact_permission_refined_for_lchatchila_salt_use)"
   - id: provenance
     file: xlog/scenarios/smicha86/u04/yd_95/seif_5/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
+    purpose: "Expanded source refs, source claims, and rule-support facts are queryable."
     source_claims:
       - claim_yd_95_5_kutach_not_placed_next_to_salt
       - claim_yd_95_5_kutach_may_be_placed_next_to_vinegar
       - claim_yd_95_5_rema_uncovered_vessels_boundary
       - claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_95_5, _)"
-      - "supports_claim(<rule>, <claim>)"
+      - claim_yd_95_5_source_chain_salt_vinegar_reason
+      - claim_yd_95_5_source_chain_talmud_rambam_case_source
+      - claim_yd_95_5_source_chain_rambam_covered_distance_boundary
+      - claim_yd_95_5_source_chain_fixed_temporary_boundary
+      - claim_yd_95_5_source_chain_after_fact_lchatchila_use_boundary
+      - claim_yd_95_5_source_chain_basar_bechalav_upstream_baseline

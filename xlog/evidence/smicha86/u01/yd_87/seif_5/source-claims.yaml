@@ -1,36 +1,317 @@
 slice_id: smicha86_u01_s87_seif_5
-generated_at: '2026-05-25T16:18:38Z'
-
+generated_at: '2026-05-31T12:59:42+00:00'
+iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_5_complete_egg_with_milk
-    source_ref: ref_yd_87_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-    source_span: "Segment 5, completed egg clause"
-    normalized_claim: "Eggs found in poultry that are complete, meaning they have white and yolk, may be eaten with milk even if attached by sinews."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a permitted outcome for complete poultry eggs eaten with milk, including the attached-by-sinews boundary."
-    encoded_by:
-      - rule_yd_87_5_complete_egg_with_milk
-  - id: claim_yd_87_5_yolk_only_no_cooking_with_milk
-    source_ref: ref_yd_87_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-    source_span: "Segment 5, yolk-only cooking clause"
-    normalized_claim: "If such eggs have only yolk, it is forbidden to cook them with milk."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a prohibited cooking-with-milk outcome for yolk-only poultry eggs."
-    encoded_by:
-      - rule_yd_87_5_yolk_only_no_cooking_with_milk
-  - id: claim_yd_87_5_yolk_only_afterward_milk_permitted
-    source_ref: ref_yd_87_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-    source_span: "Segment 5, after-eating clause"
-    normalized_claim: "If yolk-only eggs were eaten by themselves, cheese or milk may be eaten afterward."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a permitted afterward-milk outcome, limiting the cooking prohibition rather than contradicting it."
-    encoded_by:
-      - rule_yd_87_5_yolk_only_afterward_milk_permitted
-
+- id: claim_yd_87_5_complete_egg_with_milk
+  source_ref: ref_yd_87_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: Segment 5, completed egg clause
+  normalized_claim: Eggs found in poultry that are complete, meaning they have white
+    and yolk, may be eaten with milk even if attached by sinews.
+  claim_role: primary_rule
+  certainty: direct
+  notes: Mechaber baseline; second pass ties it to Bavli, Rambam, Gra, Beer HaGolah,
+    and Shach source-chain support.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_yolk_only_no_cooking_with_milk
+  source_ref: ref_yd_87_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: Segment 5, yolk-only cooking clause
+  normalized_claim: If such eggs have only yolk, it is forbidden to cook them with
+    milk.
+  claim_role: primary_rule
+  certainty: direct
+  notes: Preserved as primary source claim; Shach clarifies that the practical prohibition
+    is eating with milk.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_no_cooking_with_milk
+- id: claim_yd_87_5_yolk_only_afterward_milk_permitted
+  source_ref: ref_yd_87_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: Segment 5, after-eating clause
+  normalized_claim: If yolk-only eggs were eaten by themselves, cheese or milk may
+    be eaten afterward.
+  claim_role: primary_exception
+  certainty: direct
+  notes: Preserved in the Mechaber/Shach worlds and split from Kaf HaChayim reported
+    later stringency.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_afterward_milk_permitted
+- id: claim_yd_87_5_bavli_complete_eggs_with_milk
+  source_ref: ref_bavli_beitzah_6b_8
+  sefaria_ref: Beitzah 6b:8
+  source_span: Beitzah 6b:8
+  normalized_claim: The Bavli cites the baraita that complete eggs found in a slaughtered
+    hen may be eaten with milk.
+  claim_role: upstream_derivation
+  certainty: direct
+  notes: Bavli baraita source for complete eggs found in a slaughtered hen.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_yerushalmi_attached_egg_boundary
+  source_ref: ref_yerushalmi_beitzah_1_1_2
+  sefaria_ref: Jerusalem Talmud Beitzah 1:1:2
+  source_span: Jerusalem Talmud Beitzah 1:1:2
+  normalized_claim: 'The Yerushalmi preserves a source-chain boundary: eggs attached
+    to sinews are forbidden with milk, while unattached eggs are permitted.'
+  claim_role: upstream_boundary
+  certainty: direct
+  notes: Upstream attached-vs-unattached boundary recorded as a conflict against the
+    broad Mechaber attached-egg permission.
+  encoded_by:
+  - rule_yd_87_5_yerushalmi_attached_sinews_prohibition
+- id: claim_yd_87_5_rambam_complete_eggs_with_milk
+  source_ref: ref_rambam_forbidden_foods_9_5
+  sefaria_ref: Mishneh Torah, Forbidden Foods 9:5
+  source_span: Mishneh Torah, Forbidden Foods 9:5
+  normalized_claim: Rambam codifies that complete eggs found in a slaughtered fowl
+    may be eaten with milk.
+  claim_role: upstream_codification
+  certainty: direct
+  notes: Rambam codifies the complete-egg permission.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_taz_attached_egg_meatlike_boundary
+  source_ref: ref_taz_yd_87_6
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:6
+  source_span: Taz 87:6
+  normalized_claim: Taz records the difficulty from attached eggs being treated as
+    meat-like for other prohibitions, and preserves an attachment boundary for eggs
+    that remain connected by sinews.
+  claim_role: commentary_boundary
+  certainty: direct
+  notes: Taz records the attached-egg meat-like difficulty and source-chain tension.
+  encoded_by:
+  - rule_yd_87_5_taz_hard_shell_bedieved_permission
+  - rule_yd_87_5_attached_egg_source_chain_boundary
+- id: claim_yd_87_5_taz_hard_shell_bedieved_not_meat
+  source_ref: ref_taz_yd_87_6
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:6
+  source_span: Taz 87:6
+  normalized_claim: Taz records that after the egg has reached a completed shell state,
+    after-the-fact dairy mixture need not be treated as meat.
+  claim_role: commentary_rule
+  certainty: direct
+  notes: Taz after-the-fact shell-completion boundary.
+  encoded_by:
+  - rule_yd_87_5_taz_hard_shell_bedieved_permission
+- id: claim_yd_87_5_shach_complete_attached_rabbinic_leniency
+  source_ref: ref_shach_yd_87_9_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:9:1
+  source_span: Shach 87:9:1
+  normalized_claim: Shach explains the Mechaber's attached-egg leniency through the
+    rabbinic status of fowl with milk and through the independent permissibility of
+    each component.
+  claim_role: commentary_explanation
+  certainty: direct
+  notes: Shach explains the Mechaber leniency through rabbinic fowl-with-milk status.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_shach_soft_complete_lchatchila_stringency
+  source_ref: ref_shach_yd_87_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:10:1
+  source_span: Shach 87:10:1
+  normalized_claim: Shach rules that complete eggs with white and yolk but a soft
+    shell should not be eaten with milk initially even when not attached.
+  claim_role: commentary_rule
+  certainty: direct
+  notes: Shach initial-action stringency for soft-shell complete eggs.
+  encoded_by:
+  - rule_yd_87_5_shach_soft_complete_lchatchila_stringency
+- id: claim_yd_87_5_shach_soft_unattached_bedieved_permitted
+  source_ref: ref_shach_yd_87_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:10:1
+  source_span: Shach 87:10:1
+  normalized_claim: Shach permits a soft-shell complete egg after the fact when it
+    was cooked with milk and was not attached by sinews.
+  claim_role: commentary_exception
+  certainty: direct
+  notes: Shach after-the-fact leniency when not attached.
+  encoded_by:
+  - rule_yd_87_5_shach_soft_unattached_bedieved_permission
+- id: claim_yd_87_5_shach_attached_soft_bedieved_prohibited
+  source_ref: ref_shach_yd_87_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:10:1
+  source_span: Shach 87:10:1
+  normalized_claim: Shach prohibits even after the fact when a soft-shell complete
+    egg remains attached by sinews.
+  claim_role: commentary_rule
+  certainty: direct
+  notes: Shach after-the-fact prohibition when attached by sinews.
+  encoded_by:
+  - rule_yd_87_5_shach_attached_soft_bedieved_prohibition
+- id: claim_yd_87_5_shach_yolk_only_language_means_eating
+  source_ref: ref_shach_yd_87_11_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:11:1
+  source_span: Shach 87:11:1
+  normalized_claim: Shach explains that the seif's cooking language is imprecise because
+    even fowl may be cooked with milk; the practical prohibition means eating the
+    yolk-only egg with milk.
+  claim_role: commentary_interpretation
+  certainty: direct
+  notes: Shach interprets the cooking language as an eating-with-milk prohibition.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_no_cooking_with_milk
+- id: claim_yd_87_5_shach_after_yolk_milk_permitted_even_attached
+  source_ref: ref_shach_yd_87_12_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:12:1
+  source_span: Shach 87:12:1
+  normalized_claim: Shach permits milk or cheese after eating yolk-only eggs by themselves,
+    even when the eggs were still attached in the cluster.
+  claim_role: commentary_rule
+  certainty: direct
+  notes: Shach permits milk afterward even for attached/yolk-only eggs eaten alone.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_afterward_milk_permitted
+- id: claim_yd_87_5_kaf_custom_complete_egg_no_milk
+  source_ref: ref_kaf_hachayim_yd_87_37_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:37:1
+  source_span: Kaf HaChayim 87:37:1
+  normalized_claim: Kaf HaChayim records a custom to salt complete eggs found in poultry
+    and not eat them with milk, even when the outer shell is hard.
+  claim_role: practical_custom
+  certainty: direct
+  notes: Kaf records the custom not to eat such complete eggs with milk.
+  encoded_by:
+  - rule_yd_87_5_kaf_custom_complete_egg_stringency
+- id: claim_yd_87_5_kaf_bedieved_milk_mixture_permitted
+  source_ref: ref_kaf_hachayim_yd_87_38_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:38:1
+  source_span: Kaf HaChayim 87:38:1
+  normalized_claim: Kaf HaChayim records that after the fact, if such an egg mixed
+    into a dairy dish, the dish is not forbidden and one may rely on the Shulchan
+    Arukh.
+  claim_role: practical_exception
+  certainty: direct
+  notes: Kaf preserves after-the-fact reliance on Shulchan Arukh.
+  encoded_by:
+  - rule_yd_87_5_kaf_bedieved_complete_egg_permission
+- id: claim_yd_87_5_kaf_natural_laid_soft_egg_permitted
+  source_ref: ref_kaf_hachayim_yd_87_39_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:39:1
+  source_span: Kaf HaChayim 87:39:1
+  normalized_claim: Kaf HaChayim records that the custom applies only to eggs found
+    inside the hen after slaughter; a naturally laid soft-shell egg is permitted with
+    milk initially if not attached.
+  claim_role: practical_exception
+  certainty: direct
+  notes: Kaf limits the custom to eggs found after slaughter and permits naturally
+    laid soft-shell eggs when unattached.
+  encoded_by:
+  - rule_yd_87_5_kaf_natural_laid_soft_egg_permission
+- id: claim_yd_87_5_kaf_attached_egg_alone_ever_min_hachai
+  source_ref: ref_kaf_hachayim_yd_87_39_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:39:1
+  source_span: Kaf HaChayim 87:39:1
+  normalized_claim: Kaf HaChayim records that an attached egg may be forbidden even
+    by itself because of the living-limb prohibition.
+  claim_role: practical_rule
+  certainty: direct
+  notes: Kaf records living-limb concern for attached eggs.
+  encoded_by:
+  - rule_yd_87_5_kaf_attached_egg_alone_prohibition
+- id: claim_yd_87_5_kaf_yolk_only_meatlike_with_milk
+  source_ref: ref_kaf_hachayim_yd_87_41_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:41:1
+  source_span: Kaf HaChayim 87:41:1
+  normalized_claim: Kaf HaChayim records that a yolk-only egg is meat-like even if
+    unattached and is forbidden with milk, with the mixture requiring nullification.
+  claim_role: practical_rule
+  certainty: direct
+  notes: Kaf records meat-like status for yolk-only eggs with milk.
+  encoded_by:
+  - rule_yd_87_5_kaf_yolk_only_milk_prohibition
+- id: claim_yd_87_5_kaf_after_yolk_later_stringency
+  source_ref: ref_kaf_hachayim_yd_87_42_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:42:1
+  source_span: Kaf HaChayim 87:42:1
+  normalized_claim: Kaf HaChayim records that although the Shulchan Arukh and Shach
+    permit milk after eating yolk-only eggs, later authorities are stringent and treat
+    them like fowl meat.
+  claim_role: practical_dispute
+  certainty: direct
+  notes: Kaf records later-authority stringency against the Mechaber/Shach after-eating
+    leniency.
+  encoded_by:
+  - rule_yd_87_5_kaf_after_yolk_milk_stringency
+- id: claim_yd_87_5_gra_complete_egg_tanna_kamma_source
+  source_ref: ref_gra_yd_87_11
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Gra 87:11
+  normalized_claim: Gra identifies the complete-egg permission with the Tanna Kamma
+    source chain.
+  claim_role: source_citation
+  certainty: direct
+  notes: Gra ties the complete-egg permission to Tanna Kamma.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_gra_after_yolk_rabbinic_fowl_leniency
+  source_ref: ref_gra_yd_87_12
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:12
+  source_span: Gra 87:12
+  normalized_claim: Gra explains the after-eating leniency by the rabbinic status
+    of fowl with milk and by the poultry-then-cheese discussion.
+  claim_role: source_citation
+  certainty: direct
+  notes: Gra explains after-eating leniency through the rabbinic fowl boundary.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_afterward_milk_permitted
+- id: claim_yd_87_5_beer_hagolah_complete_egg_braita_source
+  source_ref: ref_beer_hagolah_yd_87_8
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:8
+  source_span: Beer HaGolah 87:8
+  normalized_claim: Be'er HaGolah cites the Beitzah baraita and Tanna Kamma as the
+    source for the complete-egg permission.
+  claim_role: source_citation
+  certainty: direct
+  notes: Beer HaGolah identifies the baraita source.
+  encoded_by:
+  - rule_yd_87_5_complete_egg_with_milk
+- id: claim_yd_87_5_beer_hagolah_yolk_only_poskim_source
+  source_ref: ref_beer_hagolah_yd_87_9
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: Beer HaGolah 87:9
+  normalized_claim: Be'er HaGolah cites Rashba, Torat HaBayit, Rabbeinu Yerucham,
+    and other decisors for the yolk-only boundary.
+  claim_role: source_citation
+  certainty: direct
+  notes: Beer HaGolah identifies the decisor chain for yolk-only eggs.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_no_cooking_with_milk
+- id: claim_yd_87_5_beer_hagolah_after_yolk_source
+  source_ref: ref_beer_hagolah_yd_87_10
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: Beer HaGolah 87:10
+  normalized_claim: Be'er HaGolah cites Orach Chaim in the name of R. Yonatan for
+    the permission to eat milk afterward.
+  claim_role: source_citation
+  certainty: direct
+  notes: Beer HaGolah identifies the source for milk afterward.
+  encoded_by:
+  - rule_yd_87_5_yolk_only_afterward_milk_permitted
+- id: claim_yd_87_5_pitchei_attached_egg_bj_boundary
+  source_ref: ref_pitchei_teshuva_yd_87_11
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:11
+  source_span: Pitchei Teshuva 87:11
+  normalized_claim: Pitchei Teshuva points to the Shach challenge and Shaar HaMelekh's
+    defense of Beit Yosef on the attached-egg boundary.
+  claim_role: commentary_boundary
+  certainty: direct
+  notes: Pitchei Teshuva records the Shach/Shaar HaMelekh discussion of Beit Yosef
+    on attached eggs.
+  encoded_by:
+  - rule_yd_87_5_attached_egg_source_chain_boundary
+- id: claim_yd_87_5_pitchei_natural_laid_soft_egg
+  source_ref: ref_pitchei_teshuva_yd_87_12
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:12
+  source_span: Pitchei Teshuva 87:12
+  normalized_claim: Pitchei Teshuva cites She'elat Yaavetz that the custom is limited
+    to eggs found after slaughter; naturally laid soft-shell eggs are permitted with
+    milk initially.
+  claim_role: practical_exception
+  certainty: direct
+  notes: Pitchei Teshuva cites Yaavetz for naturally laid soft-shell egg permission.
+  encoded_by:
+  - rule_yd_87_5_kaf_natural_laid_soft_egg_permission
 open_questions: []

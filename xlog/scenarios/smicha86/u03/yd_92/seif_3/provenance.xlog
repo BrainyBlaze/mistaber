@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -13,9 +14,13 @@ expected_claim(claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden).
 expected_claim(claim_yd_92_3_later_cooked_requires_sixty_whole_piece).
 expected_claim(claim_yd_92_3_recognized_piece_removed_others_permitted).
 expected_claim(claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
+expected_claim(claim_yd_92_3_chullin_rambam_yd101_presentable_piece).
+expected_claim(claim_yd_92_3_sauce_pieces_boundary).
+expected_claim(claim_yd_92_3_whole_piece_sixty_measure_chain).
+expected_claim(claim_yd_92_3_presentable_piece_identity_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_3, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -31,6 +36,10 @@ expected_support(rule_yd_92_3_recognized_remove_piece, claim_yd_92_3_recognized_
 expected_support(rule_yd_92_3_recognized_others_permitted, claim_yd_92_3_recognized_piece_removed_others_permitted).
 expected_support(rule_yd_92_3_unrecognized_sauce_permitted, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
 expected_support(rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
+expected_support(rule_yd_92_3_chullin_rambam_yd101_presentable_piece, claim_yd_92_3_chullin_rambam_yd101_presentable_piece).
+expected_support(rule_yd_92_3_sauce_pieces_boundary, claim_yd_92_3_sauce_pieces_boundary).
+expected_support(rule_yd_92_3_whole_piece_sixty_measure_chain, claim_yd_92_3_whole_piece_sixty_measure_chain).
+expected_support(rule_yd_92_3_presentable_piece_identity_boundary, claim_yd_92_3_presentable_piece_identity_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -49,4 +58,5 @@ unexpected_support(Rule, Claim) :-
 :- unexpected_support(Rule, Claim).
 
 ?- source_claim(Claim, ref_yd_92_3, Text).
+?- source_ref(Ref, Display).
 ?- supports_claim(Rule, Claim).

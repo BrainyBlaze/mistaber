@@ -1,25 +1,33 @@
-$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_1/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-----------------------------------------+----------------------------------------------+-------------------------------------------------------------------------------------+
-| computed_0 | c0                                      | computed_2                                   | computed_3                                                                          |
-+------------+-----------------------------------------+----------------------------------------------+-------------------------------------------------------------------------------------+
-| rema       | case_shavuot_milk_bread                 | permitted_shavuot_milk_bread_custom          | claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted                     |
-| rema       | case_meat_pastry                        | permitted_meat_pastry_itself                 | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under |
-| rema       | case_bread_with_pastry_fat_leaked_under | forbidden_adjacent_bread_as_kneaded_with_fat | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under |
-| mechaber   | case_shavuot_milk_bread                 | permitted_milk_bread_one_meal_amount         | claim_yd_97_1_small_one_meal_milk_bread_permitted                                   |
-| mechaber   | case_shavuot_milk_bread                 | permitted_milk_bread_distinct_shape          | claim_yd_97_1_distinct_shape_milk_bread_permitted                                   |
-+------------+-----------------------------------------+----------------------------------------------+-------------------------------------------------------------------------------------+
++--------------+------------------------------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------+
+| computed_0   | c0                                       | computed_2                                                 | computed_3                                                                          |
++--------------+------------------------------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------+
+| rema         | case_shavuot_milk_bread                  | permitted_shavuot_milk_bread_custom                        | claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted                     |
+| rema         | case_meat_pastry                         | permitted_meat_pastry_itself                               | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under |
+| rema         | case_bread_with_pastry_fat_leaked_under  | forbidden_adjacent_bread_as_kneaded_with_fat               | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under |
+| mechaber     | case_shavuot_milk_bread                  | permitted_milk_bread_one_meal_amount                       | claim_yd_97_1_small_one_meal_milk_bread_permitted                                   |
+| mechaber     | case_shavuot_milk_bread                  | permitted_milk_bread_distinct_shape                        | claim_yd_97_1_distinct_shape_milk_bread_permitted                                   |
+| source_chain | case_shavuot_milk_bread                  | source_chain_one_meal_exception_narrowed                   | claim_yd_97_1_source_chain_one_meal_and_shape_boundaries                            |
+| source_chain | case_shavuot_milk_bread                  | source_chain_distinct_shape_exception_requires_recognition | claim_yd_97_1_source_chain_one_meal_and_shape_boundaries                            |
+| source_chain | case_shavuot_milk_bread                  | source_chain_custom_permission_small_distinct_only         | claim_yd_97_1_source_chain_rema_custom_small_shape_only                             |
+| source_chain | case_meat_pastry                         | source_chain_pastry_itself_permitted_as_distinct           | claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary                      |
+| source_chain | case_bread_with_pastry_fat_leaked_under  | source_chain_visible_leak_forbids_adjacent_bread           | claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary                      |
+| source_chain | case_bread_with_remote_pastry_fat_spread | source_chain_remote_leak_forbidden_by_shakh_taz            | claim_yd_97_1_source_chain_remote_leak_dispute                                      |
+| source_chain | case_pan_pastry_baking_lchatchila        | source_chain_pan_baking_strict_lchatchila_only             | claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary                      |
++--------------+------------------------------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------+
 __xlog_query_1
 +-----------------------------------------------------------------+-------------------------------------------------------------------------------------+-------------------------------------------------------------+
 | c0                                                              | c1                                                                                  | c2                                                          |
 +-----------------------------------------------------------------+-------------------------------------------------------------------------------------+-------------------------------------------------------------+
 | claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under | permitted_special_bread_or_pastry_vs_adjacent_fat_leak_risk |
+| claim_yd_97_1_source_chain_pastry_leak_and_lchatchila_boundary  | claim_yd_97_1_source_chain_remote_leak_dispute                                      | remote_leak_forbidden_vs_under_bread_only_dispute           |
 | claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone           | claim_yd_97_1_small_one_meal_milk_bread_permitted                                   | one_meal_exception_to_general_milk_bread_prohibition        |
 +-----------------------------------------------------------------+-------------------------------------------------------------------------------------+-------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2085,"strata":[{"stratum":0,"rules":80,"recursive":false,"iterations":1,"duration_ms":1985,"ops":[{"op":"project","calls":8,"duration_ms":2},{"op":"filter","calls":28,"duration_ms":10},{"op":"union","calls":80,"duration_ms":1952},{"op":"scan","calls":100,"duration_ms":12},{"op":"join","calls":20,"duration_ms":4}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":99,"ops":[{"op":"scan","calls":12,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":96},{"op":"join","calls":3,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
-Symbols: 47 interned (3243 bytes)
+{"total_ms":6160,"strata":[{"stratum":0,"rules":225,"recursive":false,"iterations":1,"duration_ms":6025,"ops":[{"op":"project","calls":20,"duration_ms":5},{"op":"union","calls":225,"duration_ms":5942},{"op":"filter","calls":65,"duration_ms":24},{"op":"scan","calls":270,"duration_ms":33},{"op":"join","calls":45,"duration_ms":11}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":134,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":131}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":15}
+Symbols: 220 interned (16993 bytes)

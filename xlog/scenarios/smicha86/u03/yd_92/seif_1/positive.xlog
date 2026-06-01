@@ -1,17 +1,17 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_1.
 
-item(case_meat_taste_in_boiling_milk).
-legal_category(case_meat_taste_in_boiling_milk, olive_size_meat_piece).
-legal_category(case_meat_taste_in_boiling_milk, boiling_milk_pot).
-legal_category(case_meat_taste_in_boiling_milk, gentile_tastes_meat).
+item(case_meat_taste_in_milk).
+legal_category(case_meat_taste_in_milk, olive_size_meat_piece).
+legal_category(case_meat_taste_in_milk, boiling_milk_pot).
+legal_category(case_meat_taste_in_milk, gentile_tastes_meat).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_meat_taste_in_boiling_milk, milk_forbidden_due_to_meat_taste, claim_yd_92_1_meat_taste_forbids_milk).
-expected_normative(mechaber, case_meat_taste_in_boiling_milk, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(mechaber, case_meat_taste_in_milk, milk_forbidden_due_to_meat_taste, claim_yd_92_1_meat_taste_forbids_milk).
+expected_normative(mechaber, case_meat_taste_in_milk, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

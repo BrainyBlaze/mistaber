@@ -1,7 +1,7 @@
 slice_id: smicha86_u04_s97_seif_1
 branch: encode/smicha86/u04/yd-97/seif-1
 commit: latest_branch_revision
-generated_at: '2026-05-26T18:13:42Z'
+generated_at: '2026-06-01T22:40:09+00:00'
 
 source:
   fetch_log: xlog/evidence/smicha86/u04/yd_97/seif_1/source-fetch-log.yaml
@@ -12,7 +12,10 @@ source:
     - xlog/evidence/smicha86/u04/yd_97/seif_1/sources/seif-text.json
     - xlog/evidence/smicha86/u04/yd_97/seif_1/sources/seif-translations.json
     - xlog/evidence/smicha86/u04/yd_97/seif_1/sources/seif-links.json
-  source_basis_note: "YD 97:1 source text and translations were fetched through Sefaria MCP tools over the Sefaria MCP SSE endpoint."
+    - xlog/evidence/smicha86/u04/yd_97/seif_1/sources/linked/*.json
+    - xlog/evidence/smicha86/u04/yd_97/seif_1/sources/upstream/*.json
+    - xlog/evidence/smicha86/u04/yd_97/seif_1/linked-source-selection.yaml
+  source_basis_note: "YD 97:1 primary text, major linked commentaries, Rambam, Mishnah, Torah, Tur, Beit Yosef, Semag, and related Talmud sources were fetched through Sefaria MCP only."
 
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u04/yd_97/seif_1/grounding-ledger.yaml
@@ -35,6 +38,11 @@ xlog:
     review_only: true
     qa_set: xlog/evidence/smicha86/u04/yd_97/seif_1/qa-set.yaml
   machine_oracle: scenario-local XLOG constraints
+  second_pass_reencoding:
+    required: true
+    first_pass_claims_without_outcome: 0
+    source_chain_claims_added: 8
+    public_predicate_additions: 0
 
 validation:
   validation_model: real_xlog_scenarios_only

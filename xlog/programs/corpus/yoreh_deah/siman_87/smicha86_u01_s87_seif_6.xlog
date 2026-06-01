@@ -1,98 +1,20 @@
-domain source_ref: symbol.
 domain source_claim: symbol.
-domain rule_id: symbol.
-domain evidence_id: symbol.
-domain authority: symbol.
 domain world: symbol.
 domain item: symbol.
 domain category: symbol.
 domain outcome: symbol.
 
-pred source_ref(source_ref, symbol).
-pred source_claim(source_claim, source_ref, symbol).
-pred supports_claim(rule_id, source_claim).
-pred evidence_artifact(evidence_id, symbol, symbol).
-pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
-pred authority(authority).
-pred world(world).
-pred holds_in(world, authority, source_claim).
 pred item(item).
 pred food(item).
 pred legal_category(item, category).
 pred food_category(item, category).
 pred contains(item, item).
-pred condition(source_claim, symbol).
-pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_87_6, "Shulchan Arukh, Yoreh De'ah 87:6").
-
-source_claim(claim_yd_87_6_nonstandard_cooking_no_lashes, ref_yd_87_6, "A meat-with-milk mixture that is smoked or cooked in Tiberias hot springs does not incur lashes.").
-source_claim(claim_yd_87_6_nonstandard_ingredients_exempt, ref_yd_87_6, "Cooking meat with whey, milk from a dead animal, male milk, or blood with milk is exempt from lashes for meat with milk.").
-source_claim(claim_yd_87_6_male_milk_not_milk, ref_yd_87_6, "Rema says male milk is not considered milk at all and does not forbid meat food if it falls in.").
-source_claim(claim_yd_87_6_dead_milk_whey_forbidden_like_milk, ref_yd_87_6, "Rema says milk from a dead animal and whey forbid food like milk itself and are forbidden to cook initially with meat.").
-source_claim(claim_yd_87_6_gentile_pot_stoking_stringency, ref_yd_87_6, "Some say not to stoke the fire under a gentile pot because it may cook meat and milk together.").
-source_claim(claim_yd_87_6_mixed_dishwash_benefit_forbidden, ref_yd_87_6, "Some say not to mix meat dishwashing water with dairy dishwashing water and give it to an animal because benefit is forbidden.").
-source_claim(claim_yd_87_6_ash_oven_vessel_stringency, ref_yd_87_6, "Some say not to use vessels or winter-oven pots affected by ashes or splashes where meat and milk commonly mix.").
-source_claim(claim_yd_87_6_after_fact_leniency, ref_yd_87_6, "Rema says after the fact these stringencies need not be a concern, and even initially they are only stringencies such that one who is lenient loses nothing.").
-
-supports_claim(rule_yd_87_6_smoked_hot_spring_no_lashes, claim_yd_87_6_nonstandard_cooking_no_lashes).
-supports_claim(rule_yd_87_6_nonstandard_ingredients_exempt, claim_yd_87_6_nonstandard_ingredients_exempt).
-supports_claim(rule_yd_87_6_male_milk_not_milk, claim_yd_87_6_male_milk_not_milk).
-supports_claim(rule_yd_87_6_dead_milk_whey_forbid_food, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
-supports_claim(rule_yd_87_6_dead_milk_whey_initial_cooking, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
-supports_claim(rule_yd_87_6_gentile_pot_stoking_stringency, claim_yd_87_6_gentile_pot_stoking_stringency).
-supports_claim(rule_yd_87_6_mixed_dishwash_benefit_forbidden, claim_yd_87_6_mixed_dishwash_benefit_forbidden).
-supports_claim(rule_yd_87_6_ash_oven_vessel_stringency, claim_yd_87_6_ash_oven_vessel_stringency).
-supports_claim(rule_yd_87_6_after_fact_leniency, claim_yd_87_6_after_fact_leniency).
-
-authority(mechaber).
-authority(rema).
-world(mechaber).
-world(rema).
-
-holds_in(mechaber, mechaber, claim_yd_87_6_nonstandard_cooking_no_lashes).
-holds_in(mechaber, mechaber, claim_yd_87_6_nonstandard_ingredients_exempt).
-holds_in(rema, rema, claim_yd_87_6_male_milk_not_milk).
-holds_in(rema, rema, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
-holds_in(rema, rema, claim_yd_87_6_gentile_pot_stoking_stringency).
-holds_in(rema, rema, claim_yd_87_6_mixed_dishwash_benefit_forbidden).
-holds_in(rema, rema, claim_yd_87_6_ash_oven_vessel_stringency).
-holds_in(rema, rema, claim_yd_87_6_after_fact_leniency).
-
-condition(claim_yd_87_6_nonstandard_cooking_no_lashes, smoked_mixture).
-condition(claim_yd_87_6_nonstandard_cooking_no_lashes, tiberias_hot_spring_cooking).
-condition(claim_yd_87_6_nonstandard_cooking_no_lashes, lashes_liability_context).
-condition(claim_yd_87_6_nonstandard_ingredients_exempt, meat_with_whey).
-condition(claim_yd_87_6_nonstandard_ingredients_exempt, meat_with_dead_animal_milk).
-condition(claim_yd_87_6_nonstandard_ingredients_exempt, meat_with_male_milk).
-condition(claim_yd_87_6_nonstandard_ingredients_exempt, blood_with_milk).
-condition(claim_yd_87_6_nonstandard_ingredients_exempt, lashes_liability_context).
-condition(claim_yd_87_6_male_milk_not_milk, male_milk).
-condition(claim_yd_87_6_male_milk_not_milk, meat_food).
-condition(claim_yd_87_6_male_milk_not_milk, fell_in).
-condition(claim_yd_87_6_dead_milk_whey_forbidden_like_milk, dead_animal_milk).
-condition(claim_yd_87_6_dead_milk_whey_forbidden_like_milk, whey).
-condition(claim_yd_87_6_dead_milk_whey_forbidden_like_milk, meat_food).
-condition(claim_yd_87_6_dead_milk_whey_forbidden_like_milk, initial_cooking_context).
-condition(claim_yd_87_6_gentile_pot_stoking_stringency, gentile_pot).
-condition(claim_yd_87_6_gentile_pot_stoking_stringency, alternating_milk_meat_use).
-condition(claim_yd_87_6_gentile_pot_stoking_stringency, stoke_fire_action).
-condition(claim_yd_87_6_mixed_dishwash_benefit_forbidden, meat_dishwash_water).
-condition(claim_yd_87_6_mixed_dishwash_benefit_forbidden, dairy_dishwash_water).
-condition(claim_yd_87_6_mixed_dishwash_benefit_forbidden, animal_benefit_context).
-condition(claim_yd_87_6_ash_oven_vessel_stringency, head_washing_vessel).
-condition(claim_yd_87_6_ash_oven_vessel_stringency, winter_oven_pot).
-condition(claim_yd_87_6_ash_oven_vessel_stringency, meat_milk_residue_risk).
-condition(claim_yd_87_6_after_fact_leniency, after_fact_context).
-condition(claim_yd_87_6_after_fact_leniency, lenient_initial_reliance_context).
-condition(claim_yd_87_6_after_fact_leniency, stringency_case).
-
-exception_to(claim_yd_87_6_male_milk_not_milk, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
-exception_to(claim_yd_87_6_after_fact_leniency, claim_yd_87_6_gentile_pot_stoking_stringency).
-exception_to(claim_yd_87_6_after_fact_leniency, claim_yd_87_6_mixed_dishwash_benefit_forbidden).
-exception_to(claim_yd_87_6_after_fact_leniency, claim_yd_87_6_ash_oven_vessel_stringency).
+conflict(claim_yd_87_6_shach_male_milk_scope, claim_yd_87_6_male_milk_not_milk, male_milk_scope_boundary).
+conflict(claim_yd_87_6_kaf_male_milk_scope, claim_yd_87_6_male_milk_not_milk, male_milk_scope_boundary).
+conflict(claim_yd_87_6_kaf_ash_common_leniency, claim_yd_87_6_ash_oven_vessel_stringency, ash_vessel_practice_boundary).
 
 normative_outcome(mechaber, Case, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes) :-
   legal_category(Case, smoked_mixture),
@@ -101,6 +23,14 @@ normative_outcome(mechaber, Case, exempt, claim_yd_87_6_nonstandard_cooking_no_l
 normative_outcome(mechaber, Case, exempt, claim_yd_87_6_nonstandard_cooking_no_lashes) :-
   legal_category(Case, tiberias_hot_spring_cooking),
   legal_category(Case, lashes_liability_context).
+
+normative_outcome(shach, Case, prohibited, claim_yd_87_6_shach_no_lashes_but_forbidden) :-
+  legal_category(Case, smoked_mixture),
+  legal_category(Case, issur_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_no_lashes_but_forbidden) :-
+  legal_category(Case, tiberias_hot_spring_cooking),
+  legal_category(Case, issur_context).
 
 normative_outcome(mechaber, Case, exempt, claim_yd_87_6_nonstandard_ingredients_exempt) :-
   legal_category(Case, meat),
@@ -122,9 +52,29 @@ normative_outcome(mechaber, Case, exempt, claim_yd_87_6_nonstandard_ingredients_
   legal_category(Case, milk),
   legal_category(Case, eating_lashes_context).
 
+normative_outcome(shach, Case, prohibited, claim_yd_87_6_shach_blood_no_meat_milk_lashes) :-
+  legal_category(Case, blood),
+  legal_category(Case, milk),
+  legal_category(Case, rabbinic_blood_context).
+
 normative_outcome(rema, Case, permitted, claim_yd_87_6_male_milk_not_milk) :-
   legal_category(Case, meat_food),
   legal_category(Case, male_milk_fell_in),
+  legal_category(Case, mixture_context).
+
+normative_outcome(rema, Case, permitted, claim_yd_87_6_male_milk_not_milk) :-
+  legal_category(Case, meat_food),
+  legal_category(Case, human_male_milk_fell_in),
+  legal_category(Case, mixture_context).
+
+normative_outcome(shach, Case, prohibited, claim_yd_87_6_shach_male_milk_scope) :-
+  legal_category(Case, meat_food),
+  legal_category(Case, animal_male_milk_fell_in),
+  legal_category(Case, mixture_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_male_milk_scope) :-
+  legal_category(Case, meat_food),
+  legal_category(Case, animal_male_milk_fell_in),
   legal_category(Case, mixture_context).
 
 normative_outcome(rema, Case, prohibited, claim_yd_87_6_dead_milk_whey_forbidden_like_milk) :-
@@ -147,6 +97,35 @@ normative_outcome(rema, Case, prohibited, claim_yd_87_6_dead_milk_whey_forbidden
   legal_category(Case, whey),
   legal_category(Case, initial_cooking_context).
 
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_ben_pekuah_milk_stringency) :-
+  legal_category(Case, meat),
+  legal_category(Case, ben_pekuah_milk),
+  legal_category(Case, initial_cooking_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_roasting_dispute) :-
+  legal_category(Case, roasted_meat_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_frying_dispute) :-
+  legal_category(Case, fried_meat_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(kaf_hachayim, Case, permitted, claim_yd_87_6_kaf_doubtful_candles_after_purchase) :-
+  legal_category(Case, doubtful_butter_candle),
+  legal_category(Case, after_purchase).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_forbidden_butter_benefit) :-
+  legal_category(Case, forbidden_butter),
+  legal_category(Case, benefit_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_chanukah_lamp_benefit) :-
+  legal_category(Case, forbidden_butter),
+  legal_category(Case, chanukah_lamp).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_liver_fried_in_butter) :-
+  legal_category(Case, liver_fried_in_butter),
+  legal_category(Case, benefit_context).
+
 normative_outcome(rema, Case, prohibited, claim_yd_87_6_gentile_pot_stoking_stringency) :-
   legal_category(Case, gentile_pot),
   legal_category(Case, alternating_milk_meat_use),
@@ -155,6 +134,13 @@ normative_outcome(rema, Case, prohibited, claim_yd_87_6_gentile_pot_stoking_stri
 normative_outcome(rema, Case, prohibited, claim_yd_87_6_mixed_dishwash_benefit_forbidden) :-
   legal_category(Case, meat_dishwash_water),
   legal_category(Case, dairy_dishwash_water),
+  legal_category(Case, hot_dishwash_water),
+  legal_category(Case, animal_benefit_context).
+
+normative_outcome(shach, Case, permitted, claim_yd_87_6_shach_dishwash_hot_only) :-
+  legal_category(Case, meat_dishwash_water),
+  legal_category(Case, dairy_dishwash_water),
+  legal_category(Case, cold_dishwash_water),
   legal_category(Case, animal_benefit_context).
 
 normative_outcome(rema, Case, prohibited, claim_yd_87_6_ash_oven_vessel_stringency) :-
@@ -167,6 +153,28 @@ normative_outcome(rema, Case, prohibited, claim_yd_87_6_ash_oven_vessel_stringen
   legal_category(Case, meat_milk_residue_risk),
   legal_category(Case, use_context).
 
+normative_outcome(shach, Case, permitted, claim_yd_87_6_shach_headwashing_not_benefit) :-
+  legal_category(Case, head_washing_vessel),
+  legal_category(Case, nonfood_washing_context).
+
+normative_outcome(shach, Case, permitted, claim_yd_87_6_shach_metal_pot_leniency) :-
+  legal_category(Case, metal_pot),
+  legal_category(Case, meat_milk_residue_risk),
+  legal_category(Case, use_context).
+
+normative_outcome(kaf_hachayim, Case, permitted, claim_yd_87_6_kaf_metal_and_modern_oven_leniency) :-
+  legal_category(Case, modern_oven),
+  legal_category(Case, no_cooking_use_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_draw_water_utensil_caution) :-
+  legal_category(Case, dairy_then_meat_water_drawing),
+  legal_category(Case, residue_risk).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_tripod_bread_stringency) :-
+  legal_category(Case, tripod_stand),
+  legal_category(Case, hot_bread),
+  legal_category(Case, meat_milk_residue_risk).
+
 normative_outcome(rema, Case, permitted, claim_yd_87_6_after_fact_leniency) :-
   legal_category(Case, stringency_case),
   legal_category(Case, after_fact_context).
@@ -174,3 +182,18 @@ normative_outcome(rema, Case, permitted, claim_yd_87_6_after_fact_leniency) :-
 normative_outcome(rema, Case, permitted, claim_yd_87_6_after_fact_leniency) :-
   legal_category(Case, stringency_case),
   legal_category(Case, lenient_initial_reliance_context).
+
+normative_outcome(kaf_hachayim, Case, prohibited, claim_yd_87_6_kaf_fowl_and_wild_included) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, whey),
+  legal_category(Case, issur_context).
+
+normative_outcome(rambam, Case, liable, claim_yd_87_6_rambam_fetus_and_bones_boundary) :-
+  legal_category(Case, shlil),
+  legal_category(Case, milk),
+  legal_category(Case, cooking_lashes_context).
+
+normative_outcome(rambam, Case, exempt, claim_yd_87_6_rambam_fetus_and_bones_boundary) :-
+  legal_category(Case, bones_sinews_horns_hooves),
+  legal_category(Case, milk),
+  legal_category(Case, cooking_lashes_context).

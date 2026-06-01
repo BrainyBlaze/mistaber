@@ -7,52 +7,54 @@
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_3/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:3`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:3` after linked source-chain expansion.
+All source material was fetched through Sefaria MCP; direct HTTP retrieval and manual transcription were not used.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 91:3` | `xlog/evidence/smicha86/u02/yd_91/seif_3/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_91_3_meat_touched_bread_forbidden_with_cheese`, `claim_yd_91_3_cheese_touched_bread_forbidden_with_meat` |
-| `Shulchan Arukh, Yoreh De'ah 91:3` | `xlog/evidence/smicha86/u02/yd_91/seif_3/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 91:3` | `xlog/evidence/smicha86/u02/yd_91/seif_3/sources/seif-links.json` | Commentary and link inventory | same |
+## Second-Pass Source Chain
+- Selected linked sources: 11
+- Skipped linked sources: 3
+- Selection artifact: `xlog/evidence/smicha86/u02/yd_91/seif_3/linked-source-selection.yaml`
+- Fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_3/source-fetch-log.yaml`
 
 ## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_91_3_meat_touched_bread_forbidden_with_cheese` | `YD 91:3` | Meat must not touch bread; if it does, the bread may not be eaten with cheese. | rule | no |
-| `claim_yd_91_3_cheese_touched_bread_forbidden_with_meat` | `YD 91:3` | Cheese must not touch bread; if it does, the bread may not be eaten with meat. | rule | no |
+| Claim id | Role | Claim summary |
+| --- | --- | --- |
+| `claim_yd_91_3_meat_touched_bread_forbidden_with_cheese` | rule | Care must be taken that meat not touch bread; if meat touches the bread, the bread is forbidden to eat with cheese. |
+| `claim_yd_91_3_cheese_touched_bread_forbidden_with_meat` | rule | Care must be taken that cheese not touch bread; if cheese touches the bread, the bread is forbidden to eat with meat. |
+| `claim_yd_91_3_talmud_washing_no_kelipah_origin` | upstream_source | The upstream Talmudic cold-contact source requires washing but not kelipah. |
+| `claim_yd_91_3_wet_contact_condition` | boundary | The bread-contact restriction applies specifically when at least one side is moist; ordinary dry contact is not the same concern. |
+| `claim_yd_91_3_bread_contact_requires_washing_or_scraping` | remediation_boundary | Bread that absorbed meat or cheese contact may need washing, scraping, or peeling depending on whether the contact was on a hard outer surface or soft interior. |
+| `claim_yd_91_3_soft_or_roast_absorption_stricter` | exception | Soft bread contact or roast gravy absorbed into bread is stricter; ordinary washing may not suffice before eating it with the opposite food. |
+| `claim_yd_91_3_raw_meat_blood_contact_requires_scraping` | blood_boundary | Raw meat or blood contact with bread requires scraping or peeling of the contact place before eating with cheese. |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3_sources.xlog`
 - `xlog/scenarios/smicha86/u02/yd_91/seif_3/*.xlog`
 - `xlog/evidence/smicha86/u02/yd_91/seif_3/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+Source facts are isolated in the `_sources.xlog` module; the normative module keeps only authority/world/condition/exception/normative rules.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Bread touched by meat is forbidden to eat with cheese, and meat-bread contact must be avoided. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Bread near meat without actual meat contact receives only the contact-avoidance outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Bread touched by cheese is forbidden to eat with meat, and cheese-bread contact must be avoided. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Bread touched by both meat and cheese carries both cross-pairing prohibitions. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Run evidence |
+| --- | --- | --- |
+| positive | Moist meat-bread contact produces avoidance and cheese-pairing prohibition. | `transcripts/positive.run.txt` |
+| negative | Both-dry bread contact receives the dry boundary. | `transcripts/negative.run.txt` |
+| boundary | Hard-surface cheese-bread contact supports washing/scraping remediation. | `transcripts/boundary.run.txt` |
+| conflict | Soft/roast absorption, raw-meat blood contact, and Talmudic washing source are queryable. | `transcripts/conflict.run.txt` |
+| provenance | Selected source-chain claims and support facts are queryable from the source module. | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_3/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_3/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_3/explain/*.json`
-- Regression evidence: 27 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u02/yd_91/seif_3/regression/`
 - Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_3/evidence-manifest.yaml`
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
 - [ ] Authority, dispute, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.

@@ -26,27 +26,22 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_94_6, "Shulchan Arukh, Yoreh De'ah 94:6").
-
-source_claim(claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat, ref_yd_94_6, "When onions or vegetables absorbed meat and were cooked in a dairy pot, if the amount of absorbed meat is known, sixty is required only against the absorbed meat.").
-source_claim(claim_yd_94_6_no_chanan_extension_because_all_permitted, ref_yd_94_6, "The law of treating the whole piece as forbidden does not apply here because everything is still permitted, so measurement is only against what was absorbed.").
-source_claim(claim_yd_94_6_water_between_cookings_not_measured, ref_yd_94_6, "If water was cooked in a dairy pot within twenty-four hours and then meat was cooked in it, sixty is not required against all the water.").
-source_claim(claim_yd_94_6_measure_only_against_milk_absorbed_by_pot, ref_yd_94_6, "In the water-between-cookings case, sixty is required only against the milk absorbed by the pot.").
-
-supports_claim(rule_yd_94_6_absorbed_meat_measurement_only, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat).
-supports_claim(rule_yd_94_6_no_chanan_extension, claim_yd_94_6_no_chanan_extension_because_all_permitted).
-supports_claim(rule_yd_94_6_water_not_measure_target, claim_yd_94_6_water_between_cookings_not_measured).
-supports_claim(rule_yd_94_6_absorbed_milk_measurement_only, claim_yd_94_6_measure_only_against_milk_absorbed_by_pot).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat).
 holds_in(rema, rema, claim_yd_94_6_no_chanan_extension_because_all_permitted).
 holds_in(rema, rema, claim_yd_94_6_water_between_cookings_not_measured).
 holds_in(rema, rema, claim_yd_94_6_measure_only_against_milk_absorbed_by_pot).
+holds_in(source_chain, source_chain, claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_6_source_chain_forbidden_absorption_boundary).
+holds_in(source_chain, source_chain, claim_yd_94_6_source_chain_onion_food_status_boundary).
 
 condition(claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat, onions_or_vegetables_absorbed_meat).
 condition(claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat, cooked_in_dairy_pot).
@@ -61,6 +56,17 @@ condition(claim_yd_94_6_measure_only_against_milk_absorbed_by_pot, dairy_pot).
 condition(claim_yd_94_6_measure_only_against_milk_absorbed_by_pot, water_boiled_between_cookings).
 condition(claim_yd_94_6_measure_only_against_milk_absorbed_by_pot, meat_cooked_after_water).
 condition(claim_yd_94_6_measure_only_against_milk_absorbed_by_pot, milk_absorbed_by_pot).
+condition(claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary, source_chain_known_absorbed_amount).
+condition(claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary, source_chain_measure_absorbed_taste_only).
+condition(claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary, source_chain_heter_absorption).
+condition(claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary, source_chain_no_chanan_extension).
+condition(claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary, source_chain_water_between_cookings).
+condition(claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary, source_chain_nat_bar_nat_heter).
+condition(claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary, source_chain_measure_milk_absorbed_only).
+condition(claim_yd_94_6_source_chain_forbidden_absorption_boundary, source_chain_forbidden_absorption).
+condition(claim_yd_94_6_source_chain_forbidden_absorption_boundary, source_chain_whole_food_measure_boundary).
+condition(claim_yd_94_6_source_chain_onion_food_status_boundary, source_chain_actual_milk_or_food_status).
+condition(claim_yd_94_6_source_chain_onion_food_status_boundary, source_chain_no_unconditional_food_permission).
 
 normative_outcome(mechaber, Case, sixty_required_only_against_absorbed_meat, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat) :-
   legal_category(Case, onions_or_vegetables_absorbed_meat),
@@ -85,3 +91,29 @@ normative_outcome(rema, Case, sixty_required_only_against_milk_absorbed_by_pot, 
   legal_category(Case, water_boiled_within_24h),
   legal_category(Case, meat_cooked_after_water),
   legal_category(Case, milk_absorbed_by_pot).
+
+normative_outcome(source_chain, Case, absorbed_taste_measurement_boundary_confirmed, claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_known_absorbed_amount),
+  legal_category(Case, source_chain_measure_absorbed_taste_only).
+
+normative_outcome(source_chain, Case, no_chanan_heter_absorption_boundary_confirmed, claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_heter_absorption),
+  legal_category(Case, source_chain_no_chanan_extension).
+
+normative_outcome(source_chain, Case, water_nat_bar_nat_measurement_boundary_confirmed, claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_water_between_cookings),
+  legal_category(Case, source_chain_nat_bar_nat_heter),
+  legal_category(Case, source_chain_measure_milk_absorbed_only).
+
+normative_outcome(source_chain, Case, forbidden_absorption_boundary_confirmed, claim_yd_94_6_source_chain_forbidden_absorption_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_forbidden_absorption),
+  legal_category(Case, source_chain_whole_food_measure_boundary).
+
+normative_outcome(source_chain, Case, onion_food_status_boundary_confirmed, claim_yd_94_6_source_chain_onion_food_status_boundary) :-
+  legal_category(Case, source_chain_review),
+  legal_category(Case, source_chain_actual_milk_or_food_status),
+  legal_category(Case, source_chain_no_unconditional_food_permission).

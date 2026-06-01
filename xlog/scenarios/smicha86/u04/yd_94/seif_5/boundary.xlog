@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.
 
 item(case_bedieved_meat_or_milk_cooked).
 item(case_one_ben_yomo_custom_stringency).
+item(case_source_chain_review).
 
 legal_category(case_bedieved_meat_or_milk_cooked, new_pot).
 legal_category(case_bedieved_meat_or_milk_cooked, water_cooked_twice).
@@ -19,6 +20,22 @@ legal_category(case_one_ben_yomo_custom_stringency, pot_not_ben_yomo).
 legal_category(case_one_ben_yomo_custom_stringency, custom_stringency_context).
 legal_category(case_one_ben_yomo_custom_stringency, legal_baseline_permitted_context).
 
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, source_chain_nat_bar_nat).
+legal_category(case_source_chain_review, source_chain_new_pot_secondary_taste).
+legal_category(case_source_chain_review, source_chain_initial_use_boundary).
+legal_category(case_source_chain_review, source_chain_bedieved_nat_bar_nat).
+legal_category(case_source_chain_review, source_chain_permitted_intermediary_taste).
+legal_category(case_source_chain_review, source_chain_sixty_against_spoon).
+legal_category(case_source_chain_review, source_chain_spoon_touch_boundary).
+legal_category(case_source_chain_review, source_chain_food_follows_ben_yomo).
+legal_category(case_source_chain_review, source_chain_food_not_water_boundary).
+legal_category(case_source_chain_review, source_chain_non_ben_yomo_custom).
+legal_category(case_source_chain_review, source_chain_law_permits_custom_stringent).
+legal_category(case_source_chain_review, source_chain_actual_substance_absorption).
+legal_category(case_source_chain_review, source_chain_both_ben_yomo_without_sixty).
+legal_category(case_source_chain_review, source_chain_water_stricter_than_food).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -32,6 +49,12 @@ expected_normative(rema, case_one_ben_yomo_custom_stringency, everything_permitt
 expected_normative(rema, case_one_ben_yomo_custom_stringency, food_follows_ben_yomo_utensil_by_custom, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
 expected_normative(rema, case_one_ben_yomo_custom_stringency, non_ben_yomo_utensil_forbidden_by_custom, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
 expected_normative(rema, case_one_ben_yomo_custom_stringency, custom_stringency_only_law_permits_all, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+expected_normative(source_chain, case_source_chain_review, nat_bar_nat_new_pot_boundary_confirmed, claim_yd_94_5_source_chain_nat_bar_nat_new_pot_boundary).
+expected_normative(source_chain, case_source_chain_review, bedieved_nat_bar_nat_boundary_confirmed, claim_yd_94_5_source_chain_bedieved_nat_bar_nat_boundary).
+expected_normative(source_chain, case_source_chain_review, sixty_and_spoon_touch_boundary_confirmed, claim_yd_94_5_source_chain_sixty_and_spoon_touch_boundary).
+expected_normative(source_chain, case_source_chain_review, food_follows_ben_yomo_boundary_confirmed, claim_yd_94_5_source_chain_food_follows_ben_yomo_boundary).
+expected_normative(source_chain, case_source_chain_review, non_ben_yomo_utensil_custom_boundary_confirmed, claim_yd_94_5_source_chain_non_ben_yomo_utensil_custom_boundary).
+expected_normative(source_chain, case_source_chain_review, actual_substance_and_water_boundary_confirmed, claim_yd_94_5_source_chain_actual_substance_and_water_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
