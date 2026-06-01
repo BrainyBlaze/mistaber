@@ -1,5 +1,5 @@
 slice_id: smicha86_u04_s95_seif_6
-generated_at: '2026-05-26T14:06:41Z'
+generated_at: '2026-06-01T16:21:00+00:00'
 claims:
   - id: claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
     source_ref: ref_yd_95_6
@@ -8,17 +8,19 @@ claims:
     normalized_claim: "It is permitted to put a meat jug in a box next to a milk jug."
     claim_role: meat_milk_jug_box_permission
     certainty: direct
-    notes: "Encoded as Mechaber's permission for adjacent meat and milk jugs inside a box."
+    notes: "Second pass preserved Mechaber's direct permission and added source-chain rationale that meat and milk transfer is guarded."
+    second_pass_outcome: preserved
     rules:
       - rule_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
   - id: claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
     source_ref: ref_yd_95_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:6"
     source_span: "Rema, some are stringent initially"
-    normalized_claim: "Some are stringent initially about placing the meat and milk jugs together."
+    normalized_claim: "Some are stringent initially about placing uncovered meat and milk jugs together."
     claim_role: rema_lchatchila_stringency
     certainty: direct
-    notes: "Encoded as a Rema lchatchila caution outcome, not as an after-fact prohibition."
+    notes: "Second pass refined the first-pass stringency with Shakh, Baer Hetev, Peri Megadim, Kaf HaChayim, and Ben Ish Hai: the caution is modeled for uncovered vessels."
+    second_pass_outcome: refined
     rules:
       - rule_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
   - id: claim_yd_95_6_rema_caution_limited_to_unnecessary_cases
@@ -28,7 +30,76 @@ claims:
     normalized_claim: "Rema's initial caution applies where the placement is not needed."
     claim_role: unnecessary_case_caution_boundary
     certainty: direct
-    notes: "Encoded as a boundary: when the placement is needed, the unnecessary-case caution does not apply."
+    notes: "Second pass preserved this boundary and kept a separate necessary-case outcome."
+    second_pass_outcome: preserved
     rules:
       - rule_yd_95_6_rema_needed_case_no_unnecessary_caution
-open_questions: []
+  - id: claim_yd_95_6_source_chain_guarded_transfer_rationale
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_23_1
+    sefaria_ref: "Taz 95:17; Shakh 95:23; Ba'er Hetev 95:20; Kaf HaChayim 95:66; Peri Megadim MZ 95:17; Peri Megadim SD 95:23"
+    source_span: "Commentary rationale for meat/milk vessels versus kutach/salt"
+    normalized_claim: "Meat and milk vessels are guarded against transfer, unlike kutach and salt where the risk is easier to overlook."
+    claim_role: source_chain_guarded_transfer_rationale
+    certainty: source_chain
+    notes: "Second-pass source-chain claim explains why the seif is more permissive than the kutach-salt case in seif 5."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_6_source_chain_guarded_transfer_rationale
+  - id: claim_yd_95_6_source_chain_uncovered_boundary
+    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_95_24_1
+    sefaria_ref: "Shakh 95:24; Ba'er Hetev 95:21; Kaf HaChayim 95:67; Peri Megadim SD 95:24; Kereti 95:14; Ben Ish Hai Beha'alotcha 18"
+    source_span: "Commentary boundary limiting the Rema stringency to uncovered vessels"
+    normalized_claim: "The Rema lchatchila stringency is limited to uncovered vessels; covered meat and milk vessels are permitted lchatchila according to all views."
+    claim_role: source_chain_uncovered_boundary
+    certainty: source_chain
+    notes: "Second-pass claim splits the first-pass Rema caution into uncovered-vessel stringency and covered-vessel permission."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_6_source_chain_uncovered_boundary
+  - id: claim_yd_95_6_source_chain_thick_vs_liquid_boundary
+    source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_95_68_1
+    sefaria_ref: "Kaf HaChayim 95:68; Kereti 95:14; Ben Ish Hai Beha'alotcha 18"
+    source_span: "Thick visible milk/kutach versus clear liquid transfer"
+    normalized_claim: "The stricter concern is for thick visible milk or kutach; clear liquid milk or meat gravy that would not remain as visible substance is permitted like vinegar."
+    claim_role: source_chain_thick_vs_liquid_boundary
+    certainty: source_chain
+    notes: "Second-pass source-chain claim prevents overgeneralizing the lchatchila caution to every liquid adjacency."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_6_source_chain_thick_vs_liquid_boundary
+  - id: claim_yd_95_6_source_chain_avodah_zarah_tur_baseline
+    source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_95_26
+    sefaria_ref: "Gra 95:26-27; Be'er HaGolah 95:9; Avodah Zarah 12a; Tosafot on Avodah Zarah 12a; Rosh on Avodah Zarah 1:9; Tur and Beit Yosef YD 95"
+    source_span: "Adjacent-pots source chain for guarding against transfer"
+    normalized_claim: "Avodah Zarah, Tosafot, Rosh, Tur, Beit Yosef, Gra, and Be'er HaGolah establish the guarded-transfer source chain for permitting adjacent meat and milk vessels."
+    claim_role: source_chain_avodah_zarah_tur_baseline
+    certainty: source_chain
+    notes: "Second-pass upstream claim anchors the seif in the cited sugya and Tur/Beit Yosef chain."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_6_source_chain_avodah_zarah_tur_baseline
+  - id: claim_yd_95_6_source_chain_basar_bechalav_upstream_baseline
+    source_ref: upstream_mishnah_chullin_8_1
+    sefaria_ref: "Exodus 23:19; Exodus 34:26; Deuteronomy 14:21; Mishnah Chullin 8:1; Mishneh Torah Forbidden Foods 9:1, 9:23"
+    source_span: "Meat-milk source-chain baseline"
+    normalized_claim: "The Torah verses, Mishnah Chullin, and Rambam establish the meat-milk baseline around which YD 95 placement and taste-transfer rules operate."
+    claim_role: source_chain_basar_bechalav_baseline
+    certainty: source_chain
+    notes: "Second-pass upstream claim keeps the seif tied to the broader meat-milk corpus rather than treating vessel placement as an isolated rule."
+    second_pass_outcome: added
+    rules:
+      - rule_yd_95_6_source_chain_basar_bechalav_upstream_baseline
+second_pass:
+  source_chain_expanded: true
+  linked_source_selection: xlog/evidence/smicha86/u04/yd_95/seif_6/linked-source-selection.yaml
+  commentary_changed_encoding: true
+  scenario_count_expected:
+    positive: 1
+    negative: 2
+    boundary: 8
+    conflict: 5
+    provenance: 16
+open_questions:
+  - id: oq_yd_95_6_hagahot_ashiri_or_zarua
+    question: "Rema cites Hagahot Ashiri in the name of Or Zarua, but Sefaria MCP clarify did not expose a resolvable Hagahot Ashiri/Or Zarua text ref during this pass."
+    status: source_resolution_blocker_recorded
