@@ -1,18 +1,22 @@
-$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_6/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_6/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
-| computed_0 | c0                                              | computed_2                                                  | computed_3                                                   |
-+------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
-| mechaber   | case_large_amount_fire_side_without_sauce_sixty | large_amount_not_permitted_without_opposite_sauce_and_sixty | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
-| mechaber   | case_large_amount_opposite_sauce_with_sixty     | large_amount_permitted_with_opposite_sauce_and_sixty        | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
-| rema       | case_large_amount_opposite_sauce_with_sixty     | pot_forbidden_even_when_food_has_sixty                      | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
-| rema       | case_large_amount_opposite_sauce_with_sixty     | pour_food_immediately_from_side_away_from_drop              | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
-| rema       | case_second_cooking_same_pot                    | second_cooking_same_as_first                                | claim_yd_92_6_rema_second_cooking_same_law                   |
-+------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
++--------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
+| computed_0   | c0                                              | computed_2                                                  | computed_3                                                   |
++--------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
+| mechaber     | case_large_amount_fire_side_without_sauce_sixty | large_amount_not_permitted_without_opposite_sauce_and_sixty | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
+| mechaber     | case_large_amount_opposite_sauce_with_sixty     | large_amount_permitted_with_opposite_sauce_and_sixty        | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
+| rema         | case_large_amount_opposite_sauce_with_sixty     | pot_forbidden_even_when_food_has_sixty                      | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
+| rema         | case_large_amount_opposite_sauce_with_sixty     | pour_food_immediately_from_side_away_from_drop              | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
+| rema         | case_second_cooking_same_pot                    | second_cooking_same_as_first                                | claim_yd_92_6_rema_second_cooking_same_law                   |
+| source_chain | case_source_chain_custom_scope                  | custom_scope_and_cooling_boundary_confirmed                 | claim_yd_92_6_taz_shakh_gra_custom_scope_chain               |
+| source_chain | case_source_chain_fire_side_current_fire        | fire_side_exception_requires_current_fire                   | claim_yd_92_6_taz_pm_fire_side_current_fire_boundary         |
+| source_chain | case_source_chain_pot_immediate_pour            | pot_forbidden_immediate_pour_rationale_confirmed            | claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale    |
+| source_chain | case_source_chain_second_cooking                | second_cooking_same_law_absorption_boundary_confirmed       | claim_yd_92_6_shakh_gra_rae_second_cooking_boundary          |
++--------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
 
 [stderr]
-{"total_ms":5281,"strata":[{"stratum":0,"rules":65,"recursive":false,"iterations":1,"duration_ms":4976,"ops":[{"op":"join","calls":19,"duration_ms":11},{"op":"filter","calls":27,"duration_ms":22},{"op":"project","calls":8,"duration_ms":5},{"op":"scan","calls":84,"duration_ms":37},{"op":"union","calls":65,"duration_ms":4896}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":305,"ops":[{"op":"scan","calls":8,"duration_ms":3},{"op":"diff","calls":2,"duration_ms":298},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
-Symbols: 43 interned (3310 bytes)
+{"total_ms":2287,"strata":[{"stratum":0,"rules":86,"recursive":false,"iterations":1,"duration_ms":2196,"ops":[{"op":"union","calls":86,"duration_ms":2158},{"op":"join","calls":23,"duration_ms":5},{"op":"project","calls":12,"duration_ms":3},{"op":"filter","calls":35,"duration_ms":12},{"op":"scan","calls":109,"duration_ms":13}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":90,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":88},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":9}
+Symbols: 51 interned (3335 bytes)

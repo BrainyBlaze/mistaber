@@ -3,6 +3,10 @@ use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.
 item(case_large_amount_fire_side_without_sauce_sixty).
 item(case_large_amount_opposite_sauce_with_sixty).
 item(case_second_cooking_same_pot).
+item(case_source_chain_custom_scope).
+item(case_source_chain_fire_side_current_fire).
+item(case_source_chain_pot_immediate_pour).
+item(case_source_chain_second_cooking).
 
 legal_category(case_large_amount_fire_side_without_sauce_sixty, milk_drop_on_outer_meat_pot).
 legal_category(case_large_amount_fire_side_without_sauce_sixty, large_milk_amount).
@@ -17,6 +21,14 @@ legal_category(case_large_amount_opposite_sauce_with_sixty, poured_immediately_f
 
 legal_category(case_second_cooking_same_pot, second_cooking_in_same_pot).
 legal_category(case_second_cooking_same_pot, prior_large_amount_opposite_sauce_with_sixty).
+legal_category(case_source_chain_custom_scope, source_chain_review).
+legal_category(case_source_chain_custom_scope, custom_non_fire_above_sauce_commentary_scope).
+legal_category(case_source_chain_fire_side_current_fire, source_chain_review).
+legal_category(case_source_chain_fire_side_current_fire, fire_side_exception_currently_on_fire).
+legal_category(case_source_chain_pot_immediate_pour, source_chain_review).
+legal_category(case_source_chain_pot_immediate_pour, pot_wall_residual_absorption_concern).
+legal_category(case_source_chain_second_cooking, source_chain_review).
+legal_category(case_source_chain_second_cooking, second_cooking_against_remaining_drop_boundary).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -28,6 +40,10 @@ expected_normative(mechaber, case_large_amount_opposite_sauce_with_sixty, large_
 expected_normative(rema, case_large_amount_opposite_sauce_with_sixty, pot_forbidden_even_when_food_has_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 expected_normative(rema, case_large_amount_opposite_sauce_with_sixty, pour_food_immediately_from_side_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
 expected_normative(rema, case_second_cooking_same_pot, second_cooking_same_as_first, claim_yd_92_6_rema_second_cooking_same_law).
+expected_normative(source_chain, case_source_chain_custom_scope, custom_scope_and_cooling_boundary_confirmed, claim_yd_92_6_taz_shakh_gra_custom_scope_chain).
+expected_normative(source_chain, case_source_chain_fire_side_current_fire, fire_side_exception_requires_current_fire, claim_yd_92_6_taz_pm_fire_side_current_fire_boundary).
+expected_normative(source_chain, case_source_chain_pot_immediate_pour, pot_forbidden_immediate_pour_rationale_confirmed, claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale).
+expected_normative(source_chain, case_source_chain_second_cooking, second_cooking_same_law_absorption_boundary_confirmed, claim_yd_92_6_shakh_gra_rae_second_cooking_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

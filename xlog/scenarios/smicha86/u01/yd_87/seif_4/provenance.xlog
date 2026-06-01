@@ -14,9 +14,22 @@ expected_claim(claim_yd_87_4_human_milk_fell_nullified).
 expected_claim(claim_yd_87_4_rema_impure_component_appearance).
 expected_claim(claim_yd_87_4_rema_domesticated_only).
 expected_claim(claim_yd_87_4_rema_fowl_no_concern).
+expected_claim(claim_yd_87_4_taz_marit_ayin_scope_and_fowl).
+expected_claim(claim_yd_87_4_shach_human_milk_impure_context).
+expected_claim(claim_yd_87_4_shach_fowl_appearance_concern).
+expected_claim(claim_yd_87_4_gra_human_milk_source_chain).
+expected_claim(claim_yd_87_4_gra_rema_boundary_source_chain).
+expected_claim(claim_yd_87_4_beer_hagolah_responsum_source).
+expected_claim(claim_yd_87_4_kaf_human_milk_cooking_scope).
+expected_claim(claim_yd_87_4_kaf_human_milk_fell_majority).
+expected_claim(claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden).
+expected_claim(claim_yd_87_4_kaf_impure_component_stringency).
+expected_claim(claim_yd_87_4_kaf_medical_need_impure_component).
+expected_claim(claim_yd_87_4_kaf_sugar_milk_processing_not_concern).
+expected_claim(claim_yd_87_4_kaf_fowl_appearance_concern).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_87_4, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -31,6 +44,24 @@ expected_support(rule_yd_87_4_human_milk_fell_nullified, claim_yd_87_4_human_mil
 expected_support(rule_yd_87_4_rema_impure_component_appearance, claim_yd_87_4_rema_impure_component_appearance).
 expected_support(rule_yd_87_4_rema_domesticated_only, claim_yd_87_4_rema_domesticated_only).
 expected_support(rule_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_rema_fowl_no_concern).
+expected_support(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_taz_marit_ayin_scope_and_fowl).
+expected_support(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_shach_human_milk_impure_context).
+expected_support(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_gra_human_milk_source_chain).
+expected_support(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_beer_hagolah_responsum_source).
+expected_support(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_kaf_human_milk_cooking_scope).
+expected_support(rule_yd_87_4_human_milk_fell_nullified, claim_yd_87_4_gra_human_milk_source_chain).
+expected_support(rule_yd_87_4_human_milk_fell_nullified, claim_yd_87_4_kaf_human_milk_fell_majority).
+expected_support(rule_yd_87_4_deliberate_human_milk_mixture_forbidden, claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden).
+expected_support(rule_yd_87_4_rema_impure_component_appearance, claim_yd_87_4_shach_human_milk_impure_context).
+expected_support(rule_yd_87_4_rema_impure_component_appearance, claim_yd_87_4_kaf_impure_component_stringency).
+expected_support(rule_yd_87_4_rema_domesticated_only, claim_yd_87_4_gra_rema_boundary_source_chain).
+expected_support(rule_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_gra_rema_boundary_source_chain).
+expected_support(rule_yd_87_4_shach_fowl_appearance_concern, claim_yd_87_4_taz_marit_ayin_scope_and_fowl).
+expected_support(rule_yd_87_4_shach_fowl_appearance_concern, claim_yd_87_4_shach_fowl_appearance_concern).
+expected_support(rule_yd_87_4_shach_fowl_appearance_concern, claim_yd_87_4_kaf_fowl_appearance_concern).
+expected_support(rule_yd_87_4_medical_need_impure_component_permission, claim_yd_87_4_shach_human_milk_impure_context).
+expected_support(rule_yd_87_4_medical_need_impure_component_permission, claim_yd_87_4_kaf_medical_need_impure_component).
+expected_support(rule_yd_87_4_sugar_milk_processing_not_concern, claim_yd_87_4_kaf_sugar_milk_processing_not_concern).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -48,5 +79,5 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_87_4, Text).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

@@ -1,56 +1,245 @@
 slice_id: smicha86_u01_s87_seif_4
-generated_at: '2026-05-25T16:08:00Z'
-
+generated_at: '2026-05-31T10:41:52Z'
+source_chain_iteration: second_pass_commentary_expanded
 claims:
-  - id: claim_yd_87_4_human_milk_cooking_appearance
-    source_ref: ref_yd_87_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:4"
-    source_span: "Segment 4, opening clause"
-    normalized_claim: "It is forbidden to cook meat in human milk because of appearance."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded as a cooking-context prohibition under Mechaber."
-    encoded_by:
-      - rule_yd_87_4_human_milk_cooking_appearance
-  - id: claim_yd_87_4_human_milk_fell_nullified
-    source_ref: ref_yd_87_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:4"
-    source_span: "Segment 4, accidental fall clause"
-    normalized_claim: "If human milk fell into the cooked food it is nullified and no measure is required."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as permitted for the accidental mixture and exempt from a measurement requirement."
-    encoded_by:
-      - rule_yd_87_4_human_milk_fell_nullified
-  - id: claim_yd_87_4_rema_impure_component_appearance
-    source_ref: ref_yd_87_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:4"
-    source_span: "Rema gloss, impure component clause"
-    normalized_claim: "Rema infers that deliberate cooking with non-kosher milk or non-kosher meat with kosher milk is forbidden because of appearance."
-    claim_role: authority
-    certainty: direct
-    notes: "Encoded under the rema world for initial cooking cases."
-    encoded_by:
-      - rule_yd_87_4_rema_impure_component_appearance
-  - id: claim_yd_87_4_rema_domesticated_only
-    source_ref: ref_yd_87_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:4"
-    source_span: "Rema gloss, domesticated meat limitation"
-    normalized_claim: "Rema limits the appearance concern to domesticated animal meat."
-    claim_role: condition
-    certainty: direct
-    notes: "Encoded as an applies outcome for domesticated-meat appearance scope."
-    encoded_by:
-      - rule_yd_87_4_rema_domesticated_only
-  - id: claim_yd_87_4_rema_fowl_no_concern
-    source_ref: ref_yd_87_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:4"
-    source_span: "Rema gloss, fowl boundary"
-    normalized_claim: "Rema says there is no concern for fowl because its meat-with-milk prohibition is rabbinic."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a permitted initial-cooking fowl boundary for this appearance concern."
-    encoded_by:
-      - rule_yd_87_4_rema_fowl_no_concern
-
+- id: claim_yd_87_4_human_milk_cooking_appearance
+  source_ref: ref_yd_87_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: primary seif, human-milk cooking clause
+  normalized_claim: It is forbidden to cook meat in human milk because of appearance.
+  claim_role: rule
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as the Mechaber cooking-context prohibition and refined by Taz,
+    Shach, Gra, Beer HaGolah, and Kaf HaChayim appearance-source analysis.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+- id: claim_yd_87_4_human_milk_fell_nullified
+  source_ref: ref_yd_87_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: primary seif, accidental-fall clause
+  normalized_claim: If human milk fell into the cooked food it is nullified and no
+    measure is required.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as an accidental-mixture permission/exemption; Kaf HaChayim adds
+    a majority-not-sixty nuance while Gra ties it to the earlier source chain.
+  encoded_by:
+  - rule_yd_87_4_human_milk_fell_nullified
+- id: claim_yd_87_4_rema_impure_component_appearance
+  source_ref: ref_yd_87_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: Rema gloss, impure-component appearance clause
+  normalized_claim: Rema infers that deliberate cooking with non-kosher milk or non-kosher
+    meat with kosher milk is forbidden because of appearance.
+  claim_role: authority
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved under the Rema world; Shach and Kaf HaChayim refine the context
+    and Kaf records a medical-need exception separately.
+  encoded_by:
+  - rule_yd_87_4_rema_impure_component_appearance
+- id: claim_yd_87_4_rema_domesticated_only
+  source_ref: ref_yd_87_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: Rema gloss, domesticated-meat limitation
+  normalized_claim: Rema limits the appearance concern to domesticated animal meat.
+  claim_role: condition
+  certainty: direct
+  second_pass_outcome: refined
+  notes: Preserved as Rema-world scope and tied by Gra to the preceding meat-with-milk
+    boundary.
+  encoded_by:
+  - rule_yd_87_4_rema_domesticated_only
+- id: claim_yd_87_4_rema_fowl_no_concern
+  source_ref: ref_yd_87_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 87:4
+  source_span: Rema gloss, fowl rabbinic-boundary clause
+  normalized_claim: Rema says there is no concern for fowl because its meat-with-milk
+    prohibition is rabbinic.
+  claim_role: exception
+  certainty: direct
+  second_pass_outcome: split
+  notes: Rema-world fowl leniency is preserved, while Taz/Shach/Kaf HaChayim stricter
+    fowl-appearance concerns are split into commentary-world claims and conflict facts.
+  encoded_by:
+  - rule_yd_87_4_rema_fowl_no_concern
+- id: claim_yd_87_4_taz_marit_ayin_scope_and_fowl
+  source_ref: ref_taz_yd_87_5
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:5
+  source_span: linked Taz appearance-scope discussion
+  normalized_claim: Taz grounds the human-milk restriction in appearance for independently
+    permitted components, treats impure components as weaker for appearance, and is
+    stricter about fowl appearance unless there is a need.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to human-milk appearance
+    and stricter fowl-appearance provenance.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+  - rule_yd_87_4_shach_fowl_appearance_concern
+- id: claim_yd_87_4_shach_human_milk_impure_context
+  source_ref: ref_shach_yd_87_7_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:7:1
+  source_span: linked Shach human-milk and impure-component context discussion
+  normalized_claim: Shach explains the appearance concern as context-dependent, preserves
+    room for medical or non-eating contexts, and distinguishes impure components from
+    ordinary meat with milk.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass and tied to appearance-context
+    and medical/non-eating-context provenance.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+  - rule_yd_87_4_rema_impure_component_appearance
+  - rule_yd_87_4_medical_need_impure_component_permission
+- id: claim_yd_87_4_shach_fowl_appearance_concern
+  source_ref: ref_shach_yd_87_8_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:8:1
+  source_span: linked Shach fowl-boundary discussion
+  normalized_claim: Shach disagrees with the simple Rema fowl leniency and says fowl
+    can still raise an appearance concern.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the second pass as a commentary-world stricter fowl appearance rule
+    and conflict with the simple Rema leniency.
+  encoded_by:
+  - rule_yd_87_4_shach_fowl_appearance_concern
+- id: claim_yd_87_4_gra_human_milk_source_chain
+  source_ref: ref_gra_yd_87_9
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:9
+  source_span: linked Gra human-milk source-chain note
+  normalized_claim: Gra points to the earlier human-milk appearance discussion as
+    the source chain for the cooking and accidental-fall clauses.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass to connect the human-milk clauses
+    to their earlier source chain.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+  - rule_yd_87_4_human_milk_fell_nullified
+- id: claim_yd_87_4_gra_rema_boundary_source_chain
+  source_ref: ref_gra_yd_87_10
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:10
+  source_span: linked Gra Rema-boundary source-chain note
+  normalized_claim: Gra ties Rema's domesticated-only limitation to the preceding
+    meat-with-milk boundary.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass to connect Rema domesticated/fowl
+    boundaries to the preceding meat-with-milk boundary.
+  encoded_by:
+  - rule_yd_87_4_rema_domesticated_only
+  - rule_yd_87_4_rema_fowl_no_concern
+- id: claim_yd_87_4_beer_hagolah_responsum_source
+  source_ref: ref_beer_hagolah_yd_87_7
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:7
+  source_span: linked Beer HaGolah source citation
+  normalized_claim: Be'er HaGolah identifies the responsum source behind the human-milk
+    appearance clause.
+  claim_role: upstream_derivation
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass as the cited responsum source
+    for the human-milk appearance clause.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+- id: claim_yd_87_4_kaf_human_milk_cooking_scope
+  source_ref: ref_kaf_hachayim_yd_87_29_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:29:1
+  source_span: linked Kaf HaChayim human-milk cooking scope
+  normalized_claim: Kaf HaChayim records that human milk is forbidden for cooking
+    because of appearance, with additional opinions extending concern to recognizable
+    eating.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass to preserve the cooking appearance
+    concern and record the recognizable-eating extension as source-chain context.
+  encoded_by:
+  - rule_yd_87_4_human_milk_cooking_appearance
+- id: claim_yd_87_4_kaf_human_milk_fell_majority
+  source_ref: ref_kaf_hachayim_yd_87_30_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:30:1
+  source_span: linked Kaf HaChayim accidental-fall nullification scope
+  normalized_claim: Kaf HaChayim records the accidental-fall nullification and a view
+    that majority is needed though sixty is not required.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass to record the majority-not-sixty
+    nullification nuance.
+  encoded_by:
+  - rule_yd_87_4_human_milk_fell_nullified
+- id: claim_yd_87_4_kaf_deliberate_human_milk_mixture_forbidden
+  source_ref: ref_kaf_hachayim_yd_87_31_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:31:1
+  source_span: linked Kaf HaChayim deliberate-mixture boundary
+  normalized_claim: Kaf HaChayim records that deliberately mixing human milk into
+    a cooked dish is forbidden to the mixer and intended beneficiary.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the second pass as a new deliberate human-milk mixture prohibition
+    for the mixer and intended beneficiary.
+  encoded_by:
+  - rule_yd_87_4_deliberate_human_milk_mixture_forbidden
+- id: claim_yd_87_4_kaf_impure_component_stringency
+  source_ref: ref_kaf_hachayim_yd_87_32_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:32:1
+  source_span: linked Kaf HaChayim impure-component stringency
+  normalized_claim: Kaf HaChayim supports Rema's initial impure-component cooking
+    stringency and notes authorities against the Taz and Shach leniency.
+  claim_role: commentary_refinement
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass to support Rema initial-cooking
+    stringency against lenient readings.
+  encoded_by:
+  - rule_yd_87_4_rema_impure_component_appearance
+- id: claim_yd_87_4_kaf_medical_need_impure_component
+  source_ref: ref_kaf_hachayim_yd_87_33_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:33:1
+  source_span: linked Kaf HaChayim medical-need boundary
+  normalized_claim: Kaf HaChayim records that impure milk or impure meat may be cooked
+    with the other component for medical need even without life danger.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the second pass as a medical-need permission even without life danger.
+  encoded_by:
+  - rule_yd_87_4_medical_need_impure_component_permission
+- id: claim_yd_87_4_kaf_sugar_milk_processing_not_concern
+  source_ref: ref_kaf_hachayim_yd_87_34_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:34:1
+  source_span: linked Kaf HaChayim processed-sugar boundary
+  normalized_claim: Kaf HaChayim records that cane sugar processed with goat milk
+    need not be avoided with meat because the milk is nullified or no longer used
+    in practice.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_rule
+  notes: Added in the second pass as a processed-sugar milk-residue permission when
+    the milk is nullified or no longer used.
+  encoded_by:
+  - rule_yd_87_4_sugar_milk_processing_not_concern
+- id: claim_yd_87_4_kaf_fowl_appearance_concern
+  source_ref: ref_kaf_hachayim_yd_87_36_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:36:1
+  source_span: linked Kaf HaChayim fowl appearance boundary
+  normalized_claim: Kaf HaChayim applies the stricter appearance concern to fowl as
+    well, following the stricter view noted earlier.
+  claim_role: practical_boundary
+  certainty: direct
+  second_pass_outcome: new_support
+  notes: Added in the commentary/upstream second pass as support for the stricter
+    fowl appearance concern.
+  encoded_by:
+  - rule_yd_87_4_shach_fowl_appearance_concern
 open_questions: []

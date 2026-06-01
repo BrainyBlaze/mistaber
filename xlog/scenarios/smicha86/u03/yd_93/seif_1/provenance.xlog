@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1.
+use corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -22,9 +23,14 @@ expected_claim(claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_wit
 expected_claim(claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
 expected_claim(claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
 expected_claim(claim_yd_93_1_empty_pot_lid_contact_permitted).
+expected_claim(claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary).
+expected_claim(claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary).
+expected_claim(claim_yd_93_1_source_chain_lid_custom_cleanability_boundary).
+expected_claim(claim_yd_93_1_source_chain_steam_hand_solderet_boundary).
+expected_claim(claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_93_1, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -49,6 +55,11 @@ expected_support(rule_yd_93_1_cold_lid_hot_pot_lower_dominates, claim_yd_93_1_co
 expected_support(rule_yd_93_1_hot_lid_cold_pot_permitted, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
 expected_support(rule_yd_93_1_hot_lid_cold_pot_kelipah, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
 expected_support(rule_yd_93_1_empty_pot_lid_contact_permitted, claim_yd_93_1_empty_pot_lid_contact_permitted).
+expected_support(rule_yd_93_1_source_chain_ben_yomo_taste_measure_boundary, claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary).
+expected_support(rule_yd_93_1_source_chain_non_ben_yomo_reuse_boundary, claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary).
+expected_support(rule_yd_93_1_source_chain_lid_custom_cleanability_boundary, claim_yd_93_1_source_chain_lid_custom_cleanability_boundary).
+expected_support(rule_yd_93_1_source_chain_steam_hand_solderet_boundary, claim_yd_93_1_source_chain_steam_hand_solderet_boundary).
+expected_support(rule_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary, claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -66,5 +77,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_93_1, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
