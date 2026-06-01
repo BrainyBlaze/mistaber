@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -13,9 +14,13 @@ expected_claim(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
 expected_claim(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
 expected_claim(claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
 expected_claim(claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+expected_claim(claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain).
+expected_claim(claim_yd_92_5_taz_food_vs_pot_boundary_chain).
+expected_claim(claim_yd_92_5_commentaries_empty_wall_old_pot_boundary).
+expected_claim(claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_5, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -31,6 +36,10 @@ expected_support(rule_yd_92_5_empty_wall_old_pot_wall_forbidden, claim_yd_92_5_e
 expected_support(rule_yd_92_5_hot_pouring_through_forbidden_wall_forbids_food, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
 expected_support(rule_yd_92_5_leave_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
 expected_support(rule_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+expected_support(rule_yd_92_5_source_chain_outer_drop_uncertainty, claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain).
+expected_support(rule_yd_92_5_source_chain_food_vs_pot_boundary, claim_yd_92_5_taz_food_vs_pot_boundary_chain).
+expected_support(rule_yd_92_5_source_chain_empty_wall_old_pot_boundary, claim_yd_92_5_commentaries_empty_wall_old_pot_boundary).
+expected_support(rule_yd_92_5_source_chain_new_pot_cross_reference, claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -48,5 +57,6 @@ unexpected_support(Rule, Claim) :-
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_92_5, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
