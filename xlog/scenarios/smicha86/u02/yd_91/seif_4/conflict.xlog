@@ -6,15 +6,35 @@ legal_category(case_required_peeling_cooked_unpeeled, upper_item_hot).
 legal_category(case_required_peeling_cooked_unpeeled, lower_item_cold).
 legal_category(case_required_peeling_cooked_unpeeled, meat_present).
 legal_category(case_required_peeling_cooked_unpeeled, cooked_without_peeling).
+legal_category(case_required_peeling_cooked_unpeeled, recognizable_kelipah).
+
+item(case_both_cold_unrinsed_then_cooked).
+legal_category(case_both_cold_unrinsed_then_cooked, meat_milk_mixture).
+legal_category(case_both_cold_unrinsed_then_cooked, both_cold).
+legal_category(case_both_cold_unrinsed_then_cooked, cooked_without_rinsing).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_required_peeling_cooked_unpeeled, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
 expected_normative(mechaber, case_required_peeling_cooked_unpeeled, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
 expected_normative(rema, case_required_peeling_cooked_unpeeled, bedieved_permitted_if_cooked_without_peeling, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+expected_normative(source_chain, case_required_peeling_cooked_unpeeled, hot_upper_absorbs_kelipah_before_cooling, claim_yd_91_4_hot_upper_kelipah_absorption).
+expected_normative(source_chain, case_required_peeling_cooked_unpeeled, kelipah_bedieved_sixty_dispute, claim_yd_91_4_kelipah_bedieved_sixty_dispute).
+expected_normative(source_chain, case_required_peeling_cooked_unpeeled, recognizable_kelipah_sixty_caveat, claim_yd_91_4_kelipah_bedieved_sixty_dispute).
+expected_normative(mechaber, case_both_cold_unrinsed_then_cooked, rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+expected_normative(mechaber, case_both_cold_unrinsed_then_cooked, permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+expected_normative(source_chain, case_both_cold_unrinsed_then_cooked, rambam_cold_cold_rinse_codification, claim_yd_91_4_rambam_hot_cold_codification).
+expected_normative(source_chain, case_both_cold_unrinsed_then_cooked, cold_cold_rinse_not_kelipah, claim_yd_91_4_both_cold_rinse_not_kelipah).
+expected_normative(source_chain, case_both_cold_unrinsed_then_cooked, cold_contact_unrinsed_then_cooked_sixty_caveat, claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat).
+expected_conflict(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, claim_yd_91_4_kelipah_bedieved_sixty_dispute, bedieved_kelipah_sixty_dispute).
+expected_conflict(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat, cold_contact_bedieved_sixty_caveat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -27,7 +47,21 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+actual_conflict(Left, Right, Kind) :-
+  conflict(Left, Right, Kind).
+
+missing_conflict(Left, Right, Kind) :-
+  expected_conflict(Left, Right, Kind),
+  not actual_conflict(Left, Right, Kind).
+
+unexpected_conflict(Left, Right, Kind) :-
+  actual_conflict(Left, Right, Kind),
+  not expected_conflict(Left, Right, Kind).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(Left, Right, Kind).
+:- unexpected_conflict(Left, Right, Kind).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(Left, Right, Kind).

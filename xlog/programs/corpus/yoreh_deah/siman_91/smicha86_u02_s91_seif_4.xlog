@@ -26,31 +26,28 @@ pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
-source_ref(ref_yd_91_4, "Shulchan Arukh, Yoreh De'ah 91:4").
-
-source_claim(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, ref_yd_91_4, "Hot meat and milk mixed together, and even cold meat into hot milk or cold milk into hot meat, are entirely forbidden because the lower item prevails.").
-source_claim(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, ref_yd_91_4, "When hot milk falls on cold meat, or hot meat falls into cold milk, the meat is peeled, the remaining meat is permitted, and the milk is entirely permitted.").
-source_claim(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, ref_yd_91_4, "Rema states that where the meat required peeling, if it was not peeled and was cooked that way, it is permitted after the fact.").
-source_claim(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, ref_yd_91_4, "If meat and milk fell into one another while both were cold, the meat is rinsed and they are permitted.").
-
-supports_claim(rule_yd_91_4_both_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
-supports_claim(rule_yd_91_4_lower_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
-supports_claim(rule_yd_91_4_hot_upper_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
-supports_claim(rule_yd_91_4_remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
-supports_claim(rule_yd_91_4_milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
-supports_claim(rule_yd_91_4_rema_cooked_without_peeling_permitted_bedieved, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
-supports_claim(rule_yd_91_4_both_cold_rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
-supports_claim(rule_yd_91_4_both_cold_permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
-
 authority(mechaber).
 authority(rema).
+authority(source_chain).
 world(mechaber).
 world(rema).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
 holds_in(mechaber, mechaber, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
 holds_in(mechaber, mechaber, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
 holds_in(rema, rema, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+holds_in(source_chain, source_chain, claim_yd_91_4_tataah_gavar_origin).
+holds_in(source_chain, source_chain, claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder).
+holds_in(source_chain, source_chain, claim_yd_91_4_rambam_hot_cold_codification).
+holds_in(source_chain, source_chain, claim_yd_91_4_kli_rishon_heat_threshold).
+holds_in(source_chain, source_chain, claim_yd_91_4_dry_or_absorbed_scope_caveat).
+holds_in(source_chain, source_chain, claim_yd_91_4_hot_upper_kelipah_absorption).
+holds_in(source_chain, source_chain, claim_yd_91_4_irui_hot_upper_kelipah_boundary).
+holds_in(source_chain, source_chain, claim_yd_91_4_kelipah_bedieved_sixty_dispute).
+holds_in(source_chain, source_chain, claim_yd_91_4_both_cold_rinse_not_kelipah).
+holds_in(source_chain, source_chain, claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat).
+holds_in(source_chain, source_chain, claim_yd_91_4_kelipah_measure_definition).
 
 condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, meat_milk_mixture).
 condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, both_hot).
@@ -67,6 +64,42 @@ condition(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved,
 condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, meat_milk_mixture).
 condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, both_cold).
 condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, rinsing).
+condition(claim_yd_91_4_tataah_gavar_origin, lower_item_prevails).
+condition(claim_yd_91_4_tataah_gavar_origin, tataah_gavar).
+condition(claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder, hot_hot_forbidden).
+condition(claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder, cold_into_hot_forbidden).
+condition(claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder, hot_into_cold_kelipah).
+condition(claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder, cold_cold_rinse).
+condition(claim_yd_91_4_rambam_hot_cold_codification, rambam_codification).
+condition(claim_yd_91_4_rambam_hot_cold_codification, meat_milk_mixture).
+condition(claim_yd_91_4_kli_rishon_heat_threshold, kli_rishon).
+condition(claim_yd_91_4_kli_rishon_heat_threshold, kli_sheni_boundary).
+condition(claim_yd_91_4_dry_or_absorbed_scope_caveat, liquid_or_pot).
+condition(claim_yd_91_4_dry_or_absorbed_scope_caveat, dry_solid_contact).
+condition(claim_yd_91_4_dry_or_absorbed_scope_caveat, absorbed_prohibition).
+condition(claim_yd_91_4_hot_upper_kelipah_absorption, upper_item_hot).
+condition(claim_yd_91_4_hot_upper_kelipah_absorption, lower_item_cold).
+condition(claim_yd_91_4_hot_upper_kelipah_absorption, small_absorption_before_cooling).
+condition(claim_yd_91_4_irui_hot_upper_kelipah_boundary, irui).
+condition(claim_yd_91_4_irui_hot_upper_kelipah_boundary, upper_item_hot).
+condition(claim_yd_91_4_irui_hot_upper_kelipah_boundary, lower_item_cold).
+condition(claim_yd_91_4_kelipah_bedieved_sixty_dispute, cooked_without_peeling).
+condition(claim_yd_91_4_kelipah_bedieved_sixty_dispute, sixty_against_kelipah_dispute).
+condition(claim_yd_91_4_kelipah_bedieved_sixty_dispute, recognizable_kelipah).
+condition(claim_yd_91_4_both_cold_rinse_not_kelipah, both_cold).
+condition(claim_yd_91_4_both_cold_rinse_not_kelipah, rinsing).
+condition(claim_yd_91_4_both_cold_rinse_not_kelipah, not_kelipah).
+condition(claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat, both_cold).
+condition(claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat, cooked_without_rinsing).
+condition(claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat, sixty_caveat).
+condition(claim_yd_91_4_kelipah_measure_definition, requires_kelipah).
+condition(claim_yd_91_4_kelipah_measure_definition, kelipah_measure).
+
+exception_to(claim_yd_91_4_kli_rishon_heat_threshold, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+exception_to(claim_yd_91_4_dry_or_absorbed_scope_caveat, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+exception_to(claim_yd_91_4_irui_hot_upper_kelipah_boundary, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+conflict(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, claim_yd_91_4_kelipah_bedieved_sixty_dispute, bedieved_kelipah_sixty_dispute).
+conflict(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat, cold_contact_bedieved_sixty_caveat).
 
 normative_outcome(mechaber, Case, all_forbidden_both_hot, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden) :-
   legal_category(Case, meat_milk_mixture),
@@ -110,3 +143,69 @@ normative_outcome(mechaber, Case, rinse_meat, claim_yd_91_4_both_cold_requires_r
 normative_outcome(mechaber, Case, permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted) :-
   legal_category(Case, meat_milk_mixture),
   legal_category(Case, both_cold).
+
+normative_outcome(source_chain, Case, lower_item_prevails_talmudic_source, claim_yd_91_4_tataah_gavar_origin) :-
+  legal_category(Case, upper_item_cold),
+  legal_category(Case, lower_item_hot).
+
+normative_outcome(source_chain, Case, talmud_hot_cold_kelipah_rinse_ladder, claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, heat_transfer_ladder_case).
+
+normative_outcome(source_chain, Case, rambam_hot_lower_codification, claim_yd_91_4_rambam_hot_cold_codification) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_cold),
+  legal_category(Case, lower_item_hot).
+
+normative_outcome(source_chain, Case, rambam_cold_cold_rinse_codification, claim_yd_91_4_rambam_hot_cold_codification) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_cold).
+
+normative_outcome(source_chain, Case, kli_rishon_heat_threshold_applies, claim_yd_91_4_kli_rishon_heat_threshold) :-
+  legal_category(Case, lower_item_hot),
+  legal_category(Case, kli_rishon).
+
+normative_outcome(source_chain, Case, kli_sheni_not_full_heat_transfer, claim_yd_91_4_kli_rishon_heat_threshold) :-
+  legal_category(Case, lower_item_hot),
+  legal_category(Case, kli_sheni).
+
+normative_outcome(source_chain, Case, liquid_or_pot_full_prohibition_scope, claim_yd_91_4_dry_or_absorbed_scope_caveat) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, liquid_or_pot).
+
+normative_outcome(source_chain, Case, dry_solid_contact_not_full_without_liquid, claim_yd_91_4_dry_or_absorbed_scope_caveat) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, dry_solid_contact).
+
+normative_outcome(source_chain, Case, hot_upper_absorbs_kelipah_before_cooling, claim_yd_91_4_hot_upper_kelipah_absorption) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, meat_present).
+
+normative_outcome(source_chain, Case, irui_hot_upper_requires_kelipah, claim_yd_91_4_irui_hot_upper_kelipah_boundary) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, irui).
+
+normative_outcome(source_chain, Case, kelipah_bedieved_sixty_dispute, claim_yd_91_4_kelipah_bedieved_sixty_dispute) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooked_without_peeling).
+
+normative_outcome(source_chain, Case, recognizable_kelipah_sixty_caveat, claim_yd_91_4_kelipah_bedieved_sixty_dispute) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooked_without_peeling),
+  legal_category(Case, recognizable_kelipah).
+
+normative_outcome(source_chain, Case, cold_cold_rinse_not_kelipah, claim_yd_91_4_both_cold_rinse_not_kelipah) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_cold).
+
+normative_outcome(source_chain, Case, cold_contact_unrinsed_then_cooked_sixty_caveat, claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_cold),
+  legal_category(Case, cooked_without_rinsing).
+
+normative_outcome(source_chain, Case, kelipah_measure_substantial_peel, claim_yd_91_4_kelipah_measure_definition) :-
+  legal_category(Case, requires_kelipah).

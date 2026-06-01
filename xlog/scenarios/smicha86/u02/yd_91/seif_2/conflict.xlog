@@ -1,17 +1,40 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2.
 
-item(case_dry_food_in_cold_absorbed_forbidden_vessel).
-legal_category(case_dry_food_in_cold_absorbed_forbidden_vessel, completely_dry).
-legal_category(case_dry_food_in_cold_absorbed_forbidden_vessel, cold_forbidden_vessel).
-legal_category(case_dry_food_in_cold_absorbed_forbidden_vessel, vessel_absorbed_cold_only).
+item(case_washed_metal_vessel).
+legal_category(case_washed_metal_vessel, cold_forbidden_vessel).
+legal_category(case_washed_metal_vessel, washed_vessel).
+legal_category(case_washed_metal_vessel, metal_or_klei_shetef).
 
+item(case_wiped_not_washed_vessel).
+legal_category(case_wiped_not_washed_vessel, cold_forbidden_vessel).
+legal_category(case_wiped_not_washed_vessel, wiped_not_washed_vessel).
+
+item(case_hot_absorbed_clay_vessel).
+legal_category(case_hot_absorbed_clay_vessel, clay_vessel).
+legal_category(case_hot_absorbed_clay_vessel, absorbed_hot_issur).
+
+item(case_brine_in_forbidden_vessel).
+legal_category(case_brine_in_forbidden_vessel, cold_forbidden_vessel).
+legal_category(case_brine_in_forbidden_vessel, brine_or_liquid).
+legal_category(case_brine_in_forbidden_vessel, cannot_rinse).
+
+item(case_guest_pressing_need).
+legal_category(case_guest_pressing_need, pressing_need_or_guest).
+legal_category(case_guest_pressing_need, cold_forbidden_vessel).
+
+item(case_grease_pressure).
+legal_category(case_grease_pressure, grease_or_pressure_contact).
+
+expected_normative(source_chain, case_washed_metal_vessel, cold_use_permitted_after_vessel_washing, claim_yd_91_2_washed_metal_vessel_cold_use_permitted).
+expected_normative(source_chain, case_wiped_not_washed_vessel, food_washing_required_after_wiped_vessel_use, claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing).
+expected_normative(source_chain, case_hot_absorbed_clay_vessel, cold_use_restricted_in_hot_absorbed_clay_vessel, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted).
+expected_normative(source_chain, case_brine_in_forbidden_vessel, liquid_or_brine_forbidden_if_unwashable, claim_yd_91_2_impossible_to_rinse_liquid_forbidden).
+expected_normative(source_chain, case_guest_pressing_need, pressing_need_treated_as_bediavad, claim_yd_91_2_pressing_need_guest_bediavad).
+expected_normative(source_chain, case_grease_pressure, scrubbing_required, claim_yd_91_2_grease_pressure_requires_scrubbing).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(rema, case_dry_food_in_cold_absorbed_forbidden_vessel, dry_food_permitted_in_cold_forbidden_vessel, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
-expected_normative(rema, case_dry_food_in_cold_absorbed_forbidden_vessel, no_rinsing_required, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -27,4 +50,32 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_exception(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila).
+expected_exception(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing).
+expected_exception(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_washed_metal_vessel_cold_use_permitted).
+expected_exception(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_pressing_need_guest_bediavad).
+expected_exception(claim_yd_91_2_lchatchila_forbidden_food_requiring_washing, claim_yd_91_2_grease_pressure_requires_scrubbing).
+expected_exception(claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing, claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+
 ?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).

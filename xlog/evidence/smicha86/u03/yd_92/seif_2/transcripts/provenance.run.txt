@@ -1,21 +1,108 @@
-$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                           | c2                                                                                                                                                                                                              |
-+--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_92_2_no_milk_taste_all_permitted                    | When milk falls into a meat pot and the piece on which the milk fell has no milk taste, everything is permitted.                                                                                                |
-| claim_yd_92_2_milk_taste_piece_forbidden                     | If the affected piece has milk taste, that piece is forbidden.                                                                                                                                                  |
-| claim_yd_92_2_rema_piece_sixty_or_all_forbidden              | Rema rules that because we do not rely on a gentile taster, the affected piece requires sixty against the milk; if it lacks sixty, everything is forbidden.                                                     |
-| claim_yd_92_2_pot_sixty_against_piece_rest_permitted         | If the pot contents have sixty against the affected piece, the affected piece is forbidden and the rest is permitted.                                                                                           |
-| claim_yd_92_2_stirred_or_covered_all_joins                   | If the pot was stirred from beginning to end, or was covered from the time the milk fell until the end, all contents join to nullify the milk taste.                                                            |
-| claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted | Rema rules that if there was no stirring or covering, sixty in the pot against the milk drop forbids only the affected piece and permits the rest; immediate stirring or covering also lets the whole pot join. |
-| claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    | If milk fell into soup or onto an unknown piece, the pot is stirred until mixed; if the pot has milk taste it is forbidden, if not it is permitted, and if no taster is available one measures by sixty.        |
-| claim_yd_92_2_rema_stir_effective_only_immediate             | Rema records that some disagree and hold stirring helps only if done immediately after the prohibited matter fell, and that this is the custom.                                                                 |
-+--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c2                                                                                                                                                                                                                 |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_92_2_no_milk_taste_all_permitted                    | When milk falls into a meat pot and the affected piece has no milk taste, everything is permitted.                                                                                                                 |
+| claim_yd_92_2_milk_taste_piece_forbidden                     | If the affected piece has milk taste, that piece is forbidden.                                                                                                                                                     |
+| claim_yd_92_2_rema_piece_sixty_or_all_forbidden              | Rema rules that present practice does not rely on gentile tasting; the affected piece needs sixty against the milk or everything is forbidden.                                                                     |
+| claim_yd_92_2_pot_sixty_against_piece_rest_permitted         | When the pot was not stirred at the beginning and not covered, if the pot has sixty against the affected piece, that piece is forbidden and the rest is permitted.                                                 |
+| claim_yd_92_2_stirred_or_covered_all_joins                   | If the pot was stirred from beginning to end or covered from the fall until the end, all contents join to nullify the milk taste.                                                                                  |
+| claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted | Rema rules that when there was no stirring or covering, sixty in the pot against the milk drop forbids only the affected piece and permits the rest; immediate stirring or covering also makes the whole pot join. |
+| claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    | If milk fell into soup or onto an unknown piece, the pot is stirred and assessed by taste or, without a taster, by sixty.                                                                                          |
+| claim_yd_92_2_rema_stir_effective_only_immediate             | Rema records the custom that stirring is effective only if done immediately after the prohibited matter fell.                                                                                                      |
+| claim_yd_92_2_unknown_or_soup_mixing_boundary                | The soup or unknown-piece clause requires mixing the whole pot before taste or sixty assessment.                                                                                                                   |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
++------------------------------------------------------------+-------------------------------------------------------+
+| c0                                                         | c1                                                    |
++------------------------------------------------------------+-------------------------------------------------------+
+| ref_yd_92_2                                                | Shulchan Arukh, Yoreh De'ah 92:2                      |
+| linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_2       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:2       |
+| linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_3       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:3       |
+| linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_4       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:4       |
+| linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_5       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:5       |
+| linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_6       | Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:6       |
+| linked_yad_avraham_on_shulchan_arukh_yoreh_deah_92_1       | Yad Avraham on Shulchan Arukh, Yoreh Deah 92:1        |
+| linked_yad_avraham_on_shulchan_arukh_yoreh_deah_92_2       | Yad Avraham on Shulchan Arukh, Yoreh Deah 92:2        |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_3_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:3:1    |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_4_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:4:1    |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_5_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:5:1    |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_6_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:6:1    |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_7_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:7:1    |
+| linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_8_1    | Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:8:1    |
+| linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_3        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:3       |
+| linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_4        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:4       |
+| linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_5        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:5       |
+| linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_6        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:6       |
+| linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_7        | Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:7       |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_4_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:4:1    |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_5_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:5:1    |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_6_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:6:1    |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_7_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:7:1    |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_8_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:8:1    |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_10_1   | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:10:1   |
+| linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_9_1    | Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:9:1    |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_5        | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:5        |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_6        | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:6        |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_7        | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:7        |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_8        | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:8        |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_9        | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:9        |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_10       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:10       |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_11       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:11       |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_12       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:12       |
+| linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_13       | Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:13       |
+| linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_3      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:3     |
+| linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_4      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:4     |
+| linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_5      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:5     |
+| linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_6      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:6     |
+| linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_7      | Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:7     |
+| linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_1   | Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 92:1   |
+| linked_chullin_108a_2                                      | Chullin 108a:2                                        |
+| linked_mishneh_torah_forbidden_foods_9_8                   | Mishneh Torah, Forbidden Foods 9:8                    |
+| linked_mishneh_torah_forbidden_foods_9_10                  | Mishneh Torah, Forbidden Foods 9:10                   |
+| linked_sefer_mitzvot_gadol_negative_commandments_148       | Sefer Mitzvot Gadol, Negative Commandments 148        |
+| linked_chullin_108b_11                                     | Chullin 108b:11                                       |
+| linked_chullin_108b_13                                     | Chullin 108b:13                                       |
+| linked_chullin_108b_14                                     | Chullin 108b:14                                       |
+| linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_2_1_2 | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:2:1-2 |
+| linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_3_1   | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:3:1   |
+| linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_4_1   | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:4:1   |
+| linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_5_1   | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:5:1   |
+| linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_6_1_3 | Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:6:1-3 |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_3_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:3:1      |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_4_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:4:1      |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_5_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:5:1      |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_6_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:6:1      |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_7_1       | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:7:1      |
+| linked_peri_megadim_on_yoreh_deah_siftei_daat_92_8_1_3     | Peri Megadim on Yoreh De'ah, Siftei Da'at 92:8:1-3    |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_4            | Kereti on Shulchan Arukh, Yoreh De'ah 92:4            |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_5            | Kereti on Shulchan Arukh, Yoreh De'ah 92:5            |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_6            | Kereti on Shulchan Arukh, Yoreh De'ah 92:6            |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_7            | Kereti on Shulchan Arukh, Yoreh De'ah 92:7            |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_8            | Kereti on Shulchan Arukh, Yoreh De'ah 92:8            |
+| linked_kereti_on_shulchan_arukh_yoreh_deah_92_9            | Kereti on Shulchan Arukh, Yoreh De'ah 92:9            |
+| linked_peleti_on_shulchan_arukh_yoreh_deah_92_4            | Peleti on Shulchan Arukh, Yoreh De'ah 92:4            |
+| linked_peleti_on_shulchan_arukh_yoreh_deah_92_5            | Peleti on Shulchan Arukh, Yoreh De'ah 92:5            |
+| linked_peleti_on_shulchan_arukh_yoreh_deah_92_6            | Peleti on Shulchan Arukh, Yoreh De'ah 92:6            |
+| linked_peleti_on_shulchan_arukh_yoreh_deah_92_7            | Peleti on Shulchan Arukh, Yoreh De'ah 92:7            |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_1 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:1 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_2 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:2 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_3 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:3 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_4 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:4 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_5 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:5 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_6 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:6 |
+| linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_7 | Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:7 |
+| linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_3   | Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:3   |
+| linked_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_4   | Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 92:4   |
+| linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_1   | Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 92:1   |
+| linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_2   | Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 92:2   |
+| linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_3   | Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 92:3   |
++------------------------------------------------------------+-------------------------------------------------------+
+__xlog_query_2
 +-----------------------------------------------------+--------------------------------------------------------------+
 | c0                                                  | c1                                                           |
 +-----------------------------------------------------+--------------------------------------------------------------+
@@ -32,8 +119,14 @@ __xlog_query_1
 | rule_yd_92_2_unknown_mix_no_milk_taste_permitted    | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
 | rule_yd_92_2_unknown_no_taster_measure_sixty        | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
 | rule_yd_92_2_rema_late_stir_not_effective           | claim_yd_92_2_rema_stir_effective_only_immediate             |
+| rule_yd_92_2_drop_outside_liquid_context            | claim_yd_92_2_drop_on_piece_outside_liquid_context           |
+| rule_yd_92_2_partial_piece_in_liquid_boundary       | claim_yd_92_2_partial_piece_in_liquid_boundary               |
+| rule_yd_92_2_current_practice_sixty_not_taste       | claim_yd_92_2_current_practice_sixty_not_taste               |
+| rule_yd_92_2_immediate_stir_cover_boundary          | claim_yd_92_2_immediate_stir_cover_boundary                  |
+| rule_yd_92_2_unknown_or_soup_mixing_boundary        | claim_yd_92_2_unknown_or_soup_mixing_boundary                |
+| rule_yd_92_2_chullin_rambam_tur_source_chain        | claim_yd_92_2_chullin_rambam_tur_source_chain                |
 +-----------------------------------------------------+--------------------------------------------------------------+
 
 [stderr]
-{"total_ms":6010,"strata":[{"stratum":0,"rules":95,"recursive":false,"iterations":1,"duration_ms":5773,"ops":[{"op":"union","calls":95,"duration_ms":5724},{"op":"project","calls":14,"duration_ms":1},{"op":"join","calls":23,"duration_ms":2},{"op":"scan","calls":118,"duration_ms":34},{"op":"filter","calls":37,"duration_ms":5}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":237,"ops":[{"op":"project","calls":8,"duration_ms":2},{"op":"join","calls":4,"duration_ms":1},{"op":"scan","calls":16,"duration_ms":3},{"op":"union","calls":8,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":228}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":21}
-Symbols: 67 interned (5003 bytes)
+{"total_ms":6031,"strata":[{"stratum":0,"rules":227,"recursive":false,"iterations":1,"duration_ms":5938,"ops":[{"op":"filter","calls":48,"duration_ms":1},{"op":"join","calls":29,"duration_ms":0},{"op":"union","calls":227,"duration_ms":5872},{"op":"scan","calls":256,"duration_ms":45},{"op":"project","calls":20,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":92,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":89},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":109}
+Symbols: 263 interned (20142 bytes)

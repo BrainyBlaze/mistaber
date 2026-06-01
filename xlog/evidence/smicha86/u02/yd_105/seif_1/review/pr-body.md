@@ -1,93 +1,73 @@
 # Mistaber XLOG Human Validation PR
+
 - Slice id: `smicha86_u02_s105_seif_1`
 - Branch: `encode/smicha86/u02/yd-105/seif-1`
 - Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
-- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_1/evidence-manifest.yaml`
 
-## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:1`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+## Second-Pass Source-Chain Expansion
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 105:1` | `xlog/evidence/smicha86/u02/yd_105/seif_1/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all`, `claim_yd_105_1_less_than_24h_rinsing_sufficient`, `claim_yd_105_1_rema_outside_brine_forbidden_by_spread`, `claim_yd_105_1_outside_brine_lenient_view`, `claim_yd_105_1_uncertain_kavush_forbidden`, `claim_yd_105_1_meat_milk_uncertain_kavush_lenient`, `claim_yd_105_1_brine_vinegar_boiling_time_like_cooked`, `claim_yd_105_1_brine_vinegar_short_time_peel_only` |
-| `Shulchan Arukh, Yoreh De'ah 105:1` | `xlog/evidence/smicha86/u02/yd_105/seif_1/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 105:1` | `xlog/evidence/smicha86/u02/yd_105/seif_1/sources/seif-links.json` | Commentary and link inventory | same |
+This update reworks the existing PR in place with commentary/upstream source-chain expansion and mandatory second-pass re-encoding.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all` | `YD 105:1` | A forbidden item soaked with permitted food for twenty-four hours in cold liquid is kavush, like cooked, and entirely forbidden. | rule | no |
-| `claim_yd_105_1_less_than_24h_rinsing_sufficient` | `YD 105:1` | Less than twenty-four hours of cold soaking requires only rinsing. | boundary | no |
-| `claim_yd_105_1_rema_outside_brine_forbidden_by_spread` | `YD 105:1` | Rema forbids even the portion outside the liquid when kavush is like cooked, because transfer spreads upward. | rule | no |
-| `claim_yd_105_1_outside_brine_lenient_view` | `YD 105:1` | Rema records lenient authorities for the portion outside the liquid. | dispute | no |
-| `claim_yd_105_1_uncertain_kavush_forbidden` | `YD 105:1` | Doubtful kavush is forbidden. | rule | no |
-| `claim_yd_105_1_meat_milk_uncertain_kavush_lenient` | `YD 105:1` | Doubtful kavush of meat with milk is treated leniently because the Torah prohibition requires actual cooking. | exception | no |
-| `claim_yd_105_1_brine_vinegar_boiling_time_like_cooked` | `YD 105:1` | Brine or vinegar soaking is like cooked if it lasts long enough to boil and begin cooking on fire. | rule | no |
-| `claim_yd_105_1_brine_vinegar_short_time_peel_only` | `YD 105:1` | Brine or vinegar soaking below that threshold forbids only a peel thickness. | boundary | no |
+- Parsed existing `sources/seif-links.json`.
+- Selected 91 relevant linked sources after triage; skipped 21 with reasons in `linked-source-selection.yaml`.
+- Fetched selected linked texts only through Sefaria MCP; direct HTTP/manual source retrieval count is 0.
+- Added `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1_sources.xlog`.
+- Updated source claims from 8 first-pass Shulchan Arukh/Rema claims to 99 total source claims with 201 rule-support links.
+- Recorded first-pass claim/rule outcomes in `second-pass-outcomes.yaml`; no first-pass claim/rule is missing an outcome.
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog`
-- `xlog/scenarios/smicha86/u02/yd_105/seif_1/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_105/seif_1/**`
-- `xlog/goal-ledger.yaml`
+Selected source families include Taz, Tur, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Bavli, Rambam, Pri Megadim, Kereti, Peleti, R. Akiva Eiger, Mateh Yehonatan, Arukh HaShulchan, and Nekudot HaKesef. The selection file documents why cross-siman, modern, responsa, or loose quoting links were not fetched.
 
-Public predicates used:
-| Predicate | Arity | Canonical catalog entry | Grounding decision | Evidence |
-| --- | --- | --- | --- | --- |
-| `source_ref` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `source_claim` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `supports_claim` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `authority` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `world` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `holds_in` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `item` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `legal_category` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `condition` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `exception_to` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `normative_outcome` | 4 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `conflict` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
+## What Changed In The Encoding
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The second pass preserves the core YD 105:1 Shulchan Arukh/Rema rules and adds commentary-grounded boundaries:
 
-## Ontology Grounding
-Grounding ledger:
-- `xlog/evidence/smicha86/u02/yd_105/seif_1/grounding-ledger.yaml`
+- vessel kavush dispute: Issur ve-Heter stringency vs Taz/Shakh bedieved leniency;
+- outside-liquid portion dispute refined by Shakh/Kaf HaChayim, including fatty or sharp brine/vinegar limits;
+- doubtful kavush refined into elapsed-time doubt, known-one-of-two-item doubt, and chazakah cases;
+- meat-with-milk doubtful-kavush leniency limited when later cooking is intended;
+- ordinary vinegar vs strong vinegar threshold dispute;
+- continuous same-liquid requirement for the 24-hour threshold;
+- solid-in-liquid requirement for kavush;
+- brine peel-level and sixty-nullification boundaries.
 
-New public ontology deltas: none.
+## Evidence Files
 
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Cold soaking for twenty-four hours is treated like cooked and forbidden entirely, while shorter cold soaking requires only rinsing. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Below-threshold cold or brine/vinegar soaking does not produce an entire-prohibition result. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Doubtful kavush is forbidden generally but lenient in meat-with-milk doubt, and brine/vinegar depends on the boiling threshold. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Rema's outside-piece stringency and the recorded lenient view are represented as an authority conflict. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
+- Source selection: `xlog/evidence/smicha86/u02/yd_105/seif_1/linked-source-selection.yaml`
+- Fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_1/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_1/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_1/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_105/seif_1/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_1/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_1/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_1/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/yd_87_seif_11/qa-run.yaml`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_1/evidence-manifest.yaml`
+- QA run: `xlog/evidence/smicha86/u02/yd_105/seif_1/qa-run.yaml`
+- Final manifest: `xlog/evidence/smicha86/u02/yd_105/seif_1/evidence-manifest.yaml`
+
+## Machine Validation
+
+All validation used real XLOG scenario constraints; no transcript/string-substring oracle was used.
+
+| Scenario | Rows | Status |
+| --- | ---: | --- |
+| positive | 5 | pass |
+| negative | 5 | pass |
+| boundary | 10 | pass |
+| conflict | 14 | pass |
+| provenance | 300 | pass |
+
+Regression rerun: YD 87:1 through YD 87:11 all passed. Evidence is under `xlog/evidence/smicha86/u02/yd_105/seif_1/regression/`.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
+
+- [ ] Selected commentary/upstream sources are sufficient for YD 105:1.
+- [ ] Source claims faithfully summarize the cited sources.
+- [ ] Second-pass XLOG rules preserve/refine the first-pass law without unsupported assumptions.
+- [ ] Commentary-introduced disputes and exceptions are represented faithfully.
+- [ ] Ontology reuse is acceptable; no new public predicate is proposed.
+- [ ] Scenario coverage is adequate for human review.
 
 ## Required Verdict
+
 Paste one verdict block in a PR comment:
 
 ```yaml

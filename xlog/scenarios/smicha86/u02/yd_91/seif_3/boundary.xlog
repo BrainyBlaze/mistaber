@@ -1,18 +1,20 @@
 use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.
 
-item(case_cheese_touched_bread_for_meat).
-legal_category(case_cheese_touched_bread_for_meat, bread).
-legal_category(case_cheese_touched_bread_for_meat, cheese_contact_risk).
-legal_category(case_cheese_touched_bread_for_meat, touched_by_cheese).
-legal_category(case_cheese_touched_bread_for_meat, intended_with_meat).
+item(case_hard_surface_bread_touched_by_cheese).
+legal_category(case_hard_surface_bread_touched_by_cheese, bread).
+legal_category(case_hard_surface_bread_touched_by_cheese, cheese_contact_risk).
+legal_category(case_hard_surface_bread_touched_by_cheese, touched_by_cheese).
+legal_category(case_hard_surface_bread_touched_by_cheese, intended_with_meat).
+legal_category(case_hard_surface_bread_touched_by_cheese, hard_outer_bread_surface).
+legal_category(case_hard_surface_bread_touched_by_cheese, touched_by_meat_or_cheese).
 
+expected_normative(mechaber, case_hard_surface_bread_touched_by_cheese, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+expected_normative(mechaber, case_hard_surface_bread_touched_by_cheese, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+expected_normative(source_chain, case_hard_surface_bread_touched_by_cheese, washing_or_scraping_required_before_opposite_pairing, claim_yd_91_3_bread_contact_requires_washing_or_scraping).
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-
-expected_normative(mechaber, case_cheese_touched_bread_for_meat, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
-expected_normative(mechaber, case_cheese_touched_bread_for_meat, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

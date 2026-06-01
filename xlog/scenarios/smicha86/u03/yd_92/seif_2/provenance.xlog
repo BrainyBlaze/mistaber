@@ -1,4 +1,5 @@
 use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2_sources::{source_ref, source_claim, supports_claim}.
 
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
@@ -17,9 +18,15 @@ expected_claim(claim_yd_92_2_stirred_or_covered_all_joins).
 expected_claim(claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted).
 expected_claim(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
 expected_claim(claim_yd_92_2_rema_stir_effective_only_immediate).
+expected_claim(claim_yd_92_2_drop_on_piece_outside_liquid_context).
+expected_claim(claim_yd_92_2_partial_piece_in_liquid_boundary).
+expected_claim(claim_yd_92_2_current_practice_sixty_not_taste).
+expected_claim(claim_yd_92_2_immediate_stir_cover_boundary).
+expected_claim(claim_yd_92_2_unknown_or_soup_mixing_boundary).
+expected_claim(claim_yd_92_2_chullin_rambam_tur_source_chain).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_92_2, _).
+  source_claim(Claim, _, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -42,6 +49,12 @@ expected_support(rule_yd_92_2_unknown_mix_milk_taste_forbidden, claim_yd_92_2_un
 expected_support(rule_yd_92_2_unknown_mix_no_milk_taste_permitted, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
 expected_support(rule_yd_92_2_unknown_no_taster_measure_sixty, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
 expected_support(rule_yd_92_2_rema_late_stir_not_effective, claim_yd_92_2_rema_stir_effective_only_immediate).
+expected_support(rule_yd_92_2_drop_outside_liquid_context, claim_yd_92_2_drop_on_piece_outside_liquid_context).
+expected_support(rule_yd_92_2_partial_piece_in_liquid_boundary, claim_yd_92_2_partial_piece_in_liquid_boundary).
+expected_support(rule_yd_92_2_current_practice_sixty_not_taste, claim_yd_92_2_current_practice_sixty_not_taste).
+expected_support(rule_yd_92_2_immediate_stir_cover_boundary, claim_yd_92_2_immediate_stir_cover_boundary).
+expected_support(rule_yd_92_2_unknown_or_soup_mixing_boundary, claim_yd_92_2_unknown_or_soup_mixing_boundary).
+expected_support(rule_yd_92_2_chullin_rambam_tur_source_chain, claim_yd_92_2_chullin_rambam_tur_source_chain).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -60,4 +73,5 @@ unexpected_support(Rule, Claim) :-
 :- unexpected_support(Rule, Claim).
 
 ?- source_claim(Claim, ref_yd_92_2, Text).
+?- source_ref(Ref, Display).
 ?- supports_claim(Rule, Claim).

@@ -1,0 +1,22 @@
+slice_id: smicha86_u03_s92_seif_3
+generated_at: '2026-06-01T07:18:00+00:00'
+status: source_chain_expanded
+first_pass_preserved:
+- claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+- claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+- claim_yd_92_3_recognized_piece_removed_others_permitted
+- claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+added_source_chain_claims:
+- claim_yd_92_3_chullin_rambam_yd101_presentable_piece
+- claim_yd_92_3_sauce_pieces_boundary
+- claim_yd_92_3_whole_piece_sixty_measure_chain
+- claim_yd_92_3_presentable_piece_identity_boundary
+semantic_deltas:
+- Adds Chullin/Rambam/Semag/YD101 source-chain grounding for a presentable piece that is not nullified among pieces.
+- Separates sauce/liquid permissibility from the unrecognized presentable-piece identity boundary.
+- Makes the whole forbidden-piece sixty measure explicit as the chanan consequence of the piece becoming forbidden.
+- Separates recognized-piece removal from unrecognized presentable-piece status.
+scenario_changes:
+- boundary.xlog now tests the source-chain presentable-piece, sauce/pieces, whole-piece-sixty, and recognized-identity boundaries.
+- provenance.xlog imports the isolated source module and checks expanded claims and supports.
+- positive.xlog, negative.xlog, and conflict.xlog preserve the first-pass behavior.
