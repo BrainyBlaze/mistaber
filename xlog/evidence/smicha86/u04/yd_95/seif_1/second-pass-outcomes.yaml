@@ -1,0 +1,90 @@
+slice_id: smicha86_u04_s95_seif_1
+generated_at: '2026-06-01T14:41:51+00:00'
+source_chain_expansion_required: true
+semantic_decomposition_rerun: true
+ontology_grounding_rerun: true
+program_artifact: xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_1.xlog
+sources_artifact: xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_1_sources.xlog
+first_pass_claim_outcomes:
+- claim_id: claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach
+  outcome: refined
+  reason: Source-chain review preserved the cooked-fish permission while making the clean-pot, no-attached-fat, and after-the-fact nat-bar-nat context explicit.
+  supporting_claims:
+  - claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+  - claim_yd_95_1_source_chain_clean_pot_stam_boundary
+- claim_id: claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach
+  outcome: refined
+  reason: The roasted-fish permission was preserved as the Mechaber outcome, with a separate source-chain boundary documenting the cooked-versus-roasted dispute.
+  supporting_claims:
+  - claim_yd_95_1_source_chain_roasting_dispute_boundary
+  - claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+- claim_id: claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
+  outcome: refined
+  reason: The nat-bar-nat rationale was retained and constrained to deheteira, not issura or sharp-food cases.
+  supporting_claims:
+  - claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+  - claim_yd_95_1_source_chain_deheteira_not_issura_charif_boundary
+- claim_id: claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+  outcome: refined
+  reason: The unclean-pot residue boundary was preserved and tied to known attached substance rather than a presumed clean cooking pot.
+  supporting_claims:
+  - claim_yd_95_1_source_chain_clean_pot_stam_boundary
+first_pass_rule_outcomes:
+- rule_id: rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
+  outcome: refined
+  reason: Preserved as the cooked-fish permission with explicit clean-pot and nat-bar-nat deheteira constraints.
+  supporting_claims:
+  - claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach
+  - claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
+- rule_id: rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
+  outcome: refined
+  reason: Preserved as the Mechaber roasted-fish permission while the source chain records the dispute boundary.
+  supporting_claims:
+  - claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach
+  - claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
+- rule_id: rule_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+  outcome: refined
+  reason: Preserved as the known-residue exception that prevents the clean-pot leniency from covering attached meat/fat over sixty.
+  supporting_claims:
+  - claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+added_claims:
+- claim_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+- claim_yd_95_1_source_chain_lchatchila_bedieved_boundary
+- claim_yd_95_1_source_chain_roasting_dispute_boundary
+- claim_yd_95_1_source_chain_clean_pot_stam_boundary
+- claim_yd_95_1_source_chain_deheteira_not_issura_charif_boundary
+added_rules:
+- rule_yd_95_1_source_chain_talmud_rambam_nat_bar_nat_basis
+- rule_yd_95_1_source_chain_lchatchila_bedieved_boundary
+- rule_yd_95_1_source_chain_roasting_dispute_boundary
+- rule_yd_95_1_source_chain_clean_pot_stam_boundary
+- rule_yd_95_1_source_chain_deheteira_not_issura_charif_boundary
+rejected_claims: []
+escalated_claims: []
+public_predicate_changes:
+  added: []
+  reused_canonical:
+  - source_ref
+  - source_claim
+  - supports_claim
+  - authority
+  - world
+  - holds_in
+  - item
+  - legal_category
+  - condition
+  - normative_outcome
+  - conflict
+scenario_refresh:
+  positive: cooked clean-pot permission is expected.
+  negative: unclean residue produces the forbidden boundary without clean-pot permission.
+  boundary: roasted permission and five source-chain boundary rows are expected.
+  conflict: no explicit conflict row is expected for this slice.
+  provenance: all direct and source-chain claims plus rule-support facts are expected.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  public_predicate_grounding_coverage: 100
+  high_confidence_canonical_reuse: 100
+  rule_to_source_coverage: 100
+  rule_to_provenance_coverage: 100

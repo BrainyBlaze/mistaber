@@ -18,6 +18,17 @@ Included direct text, Taz, Tur, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, G
 - Direct: unwashed pot with residue over one-sixtieth forbids eating with kutach.
 - Source-chain: Talmud/Rambam basis, initial-use boundary, cooked/roasted dispute, clean-pot presumption, and deheteira-not-issura/charif boundary.
 
+## Second-Pass Re-encoding
+Every first-pass claim and rule was reviewed after linked commentary and upstream source-chain expansion:
+- `refined`: cooked-fish clean-pot permission now carries explicit clean-pot, no-attached-fat, and after-the-fact nat-bar-nat context.
+- `refined`: roasted-fish permission is preserved as the Mechaber outcome while the source chain records the cooked-versus-roasted dispute.
+- `refined`: nat-bar-nat rationale is bounded to deheteira and does not cover issura or sharp-food cases.
+- `refined`: unclean-pot residue over sixty remains the exception boundary.
+- `rejected`: none.
+- `escalated`: none.
+
+No public predicates were added; the encoding reused canonical source, authority, case-category, condition, outcome, and conflict predicates. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_1/second-pass-outcomes.yaml`.
+
 ## Validation Scenarios
 | Scenario | Purpose | Run evidence |
 | --- | --- | --- |
@@ -31,6 +42,7 @@ Included direct text, Taz, Tur, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, G
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_1/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_1/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_1/explain/*.json`
+- Direct scenario rows: positive 1, negative 1, boundary 6, conflict 0, provenance 67.
 
 ## Required Verdict
 ```yaml
@@ -41,4 +53,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `changes_requested`, `domain_escalation_required`.
+Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
