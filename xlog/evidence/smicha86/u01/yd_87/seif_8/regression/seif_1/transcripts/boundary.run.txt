@@ -1,14 +1,24 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+------------+--------------------------------------+
-| computed_0 | computed_2 | computed_3                           |
-+------------+------------+--------------------------------------+
-| rema       | permitted  | claim_yd_87_1_rema_benefit_non_torah |
-+------------+------------+--------------------------------------+
++------------+-------------------------+----------------------+-------------------------------------------------+
+| computed_0 | c0                      | computed_2           | computed_3                                      |
++------------+-------------------------+----------------------+-------------------------------------------------+
+| rema       | case_non_cooked_benefit | permitted            | claim_yd_87_1_rema_benefit_non_torah            |
+| rema       | case_non_cooked_benefit | permitted            | claim_yd_87_1_taz_standard_benefit_permission   |
+| rema       | case_rabbinic_benefit   | permitted            | claim_yd_87_1_rema_benefit_non_torah            |
+| rema       | case_rabbinic_benefit   | permitted            | claim_yd_87_1_taz_standard_benefit_permission   |
+| rema       | case_rabbinic_benefit   | permitted            | claim_yd_87_1_shach_rabbinic_benefit_permission |
+| maharshal  | case_non_cooked_benefit | prohibited           | claim_yd_87_1_maharshal_benefit_stringency      |
+| maharshal  | case_rabbinic_benefit   | prohibited           | claim_yd_87_1_maharshal_benefit_stringency      |
+| mechaber   | case_pickled_meat_milk  | not_torah_prohibited | claim_yd_87_1_shach_pickling_salting_boundary   |
+| mechaber   | case_salted_meat_milk   | not_torah_prohibited | claim_yd_87_1_shach_pickling_salting_boundary   |
+| mechaber   | case_unusual_eating     | prohibited           | claim_yd_87_1_pitchei_unusual_eating_prohibited |
+| mechaber   | case_unusual_benefit    | prohibited           | claim_yd_87_1_unusual_eating_benefit_prohibited |
++------------+-------------------------+----------------------+-------------------------------------------------+
 
 [stderr]
-{"total_ms":3833,"strata":[{"stratum":0,"rules":44,"recursive":false,"iterations":1,"duration_ms":3809,"ops":[{"op":"filter","calls":13,"duration_ms":13},{"op":"scan","calls":51,"duration_ms":24},{"op":"join","calls":7,"duration_ms":2},{"op":"project","calls":6,"duration_ms":3},{"op":"union","calls":44,"duration_ms":3762}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":24,"ops":[{"op":"project","calls":4,"duration_ms":9},{"op":"diff","calls":2,"duration_ms":6},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":6},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 33 interned (1929 bytes)
+{"total_ms":3165,"strata":[{"stratum":0,"rules":157,"recursive":false,"iterations":1,"duration_ms":3063,"ops":[{"op":"filter","calls":32,"duration_ms":9},{"op":"join","calls":19,"duration_ms":3},{"op":"union","calls":157,"duration_ms":3029},{"op":"project","calls":13,"duration_ms":2},{"op":"scan","calls":176,"duration_ms":16}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":101,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":99}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":11}
+Symbols: 106 interned (6930 bytes)

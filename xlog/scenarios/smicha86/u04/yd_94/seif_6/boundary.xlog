@@ -1,11 +1,24 @@
 use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.
 
 item(case_water_boiled_between_dairy_pot_and_meat).
+item(case_source_chain_review).
 legal_category(case_water_boiled_between_dairy_pot_and_meat, dairy_pot).
 legal_category(case_water_boiled_between_dairy_pot_and_meat, water_boiled_between_cookings).
 legal_category(case_water_boiled_between_dairy_pot_and_meat, water_boiled_within_24h).
 legal_category(case_water_boiled_between_dairy_pot_and_meat, meat_cooked_after_water).
 legal_category(case_water_boiled_between_dairy_pot_and_meat, milk_absorbed_by_pot).
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, source_chain_known_absorbed_amount).
+legal_category(case_source_chain_review, source_chain_measure_absorbed_taste_only).
+legal_category(case_source_chain_review, source_chain_heter_absorption).
+legal_category(case_source_chain_review, source_chain_no_chanan_extension).
+legal_category(case_source_chain_review, source_chain_water_between_cookings).
+legal_category(case_source_chain_review, source_chain_nat_bar_nat_heter).
+legal_category(case_source_chain_review, source_chain_measure_milk_absorbed_only).
+legal_category(case_source_chain_review, source_chain_forbidden_absorption).
+legal_category(case_source_chain_review, source_chain_whole_food_measure_boundary).
+legal_category(case_source_chain_review, source_chain_actual_milk_or_food_status).
+legal_category(case_source_chain_review, source_chain_no_unconditional_food_permission).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -15,6 +28,11 @@ private pred forbidden_outcome(symbol, symbol, symbol).
 
 expected_normative(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_against_boiled_water_not_required, claim_yd_94_6_water_between_cookings_not_measured).
 expected_normative(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_required_only_against_milk_absorbed_by_pot, claim_yd_94_6_measure_only_against_milk_absorbed_by_pot).
+expected_normative(source_chain, case_source_chain_review, absorbed_taste_measurement_boundary_confirmed, claim_yd_94_6_source_chain_absorbed_taste_measurement_boundary).
+expected_normative(source_chain, case_source_chain_review, no_chanan_heter_absorption_boundary_confirmed, claim_yd_94_6_source_chain_no_chanan_heter_absorption_boundary).
+expected_normative(source_chain, case_source_chain_review, water_nat_bar_nat_measurement_boundary_confirmed, claim_yd_94_6_source_chain_water_nat_bar_nat_measurement_boundary).
+expected_normative(source_chain, case_source_chain_review, forbidden_absorption_boundary_confirmed, claim_yd_94_6_source_chain_forbidden_absorption_boundary).
+expected_normative(source_chain, case_source_chain_review, onion_food_status_boundary_confirmed, claim_yd_94_6_source_chain_onion_food_status_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

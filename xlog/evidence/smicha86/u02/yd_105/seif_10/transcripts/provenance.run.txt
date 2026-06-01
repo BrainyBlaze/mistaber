@@ -1,26 +1,54 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_10/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_10/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                        | c2                                                                                                                                     |
-+-----------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_105_10_salting_rules_apply_when_issur_salted     | The salting transfer rules apply when the issur and heter are both salted, and even when the issur is salted while the heter is bland. |
-| claim_yd_105_10_heter_salted_issur_bland_requires_washing | If the heter is salted and the issur is bland, only washing is required.                                                               |
-| claim_yd_105_10_rema_touching_stringency_loss_leniency    | Rema records that some forbid when the heter-salted and issur-bland items touch, but one may be lenient in a case of loss.             |
-+-----------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                  | c1                                                         | c2                                                                                                                                                                 |
++---------------------------------------------------------------------+------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_10_salting_rules_apply_when_issur_salted               | ref_yd_105_10                                              | The salting transfer rules apply when both the issur and heter are salted, and also when the issur alone is salted while the heter is bland.                       |
+| claim_yd_105_10_heter_salted_issur_bland_requires_washing           | ref_yd_105_10                                              | If the heter is salted and the issur is bland, only washing is required when the pieces touch.                                                                     |
+| claim_yd_105_10_rema_touching_stringency_loss_leniency              | ref_yd_105_10                                              | Rema records that some forbid when the heter-salted and issur-bland items touch, but one may be lenient in a case of loss.                                         |
+| claim_yd_105_10_issur_salted_emission_reaches_without_touch         | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14     | Yad Avraham explains that the issur-salted branch applies even without direct touch when the forbidden emission reaches the permitted item.                        |
+| claim_yd_105_10_no_touch_no_washing_required                        | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15     | Yad Avraham explains that the heter-salted and issur-bland washing rule is limited to direct contact; without contact even washing is not required.                |
+| claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14     | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14     | Yad Avraham 105:14 supports the issur-salted transfer branch and refines it to include forbidden emission reaching the heter even without direct touch.            |
+| claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15     | linked_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15     | Yad Avraham 105:15 supports the heter-salted and issur-bland washing rule, limits it to touching cases, and explains the Rema touching formulation.                |
+| claim_yd_105_10_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1  | linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1  | Siftei Kohen 105:39:1 links the Rema some-forbid rule to the parallel salting dispute in Yoreh Deah 70.                                                            |
+| claim_yd_105_10_shulchan_arukh_yoreh_deah_70                        | linked_shulchan_arukh_yoreh_deah_70                        | Shulchan Arukh Yoreh Deah 70 is selected as the upstream salting cross-reference for the heter-salted and issur-bland dispute cited by the YD 105:10 commentaries. |
+| claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1 | Kaf HaChayim 105:121 restates the issur/heter salted branch and the heter-salted/issur-bland washing branch with a YD 70:3 cross-reference.                        |
+| claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1 | Kaf HaChayim 105:122 records the Rema some-forbid view but notes the primary rule follows the first lenient view in Yoreh Deah 70.                                 |
+| claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1 | linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1 | Kaf HaChayim 105:123 supports the Rema loss leniency and notes later authorities treat the first lenient view as primary.                                          |
+| claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72      | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72      | Beur HaGra 105:72 anchors the issur-salted branch in the Chullin source chain.                                                                                     |
+| claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73      | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73      | Beur HaGra 105:73 anchors the washing-only branch in the Pesachim and Chullin source chain.                                                                        |
+| claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74      | linked_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74      | Beur HaGra 105:74 explains the Rema stringent view through Ran while noting the lenient conclusion in Shulchan Arukh and related simanim.                          |
+| claim_yd_105_10_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33    | linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33    | Be'er HaGolah 105:33 marks the Yoreh Deah 70:3 cross-reference for the heter-salted and issur-bland rule.                                                          |
+| claim_yd_105_10_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1     | linked_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1     | Pri Megadim Siftei Da'at 105:39:1 tracks the Rema some-forbid rule through Shakh on YD 70 and states the first view remains primary.                               |
++---------------------------------------------------------------------+------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------------------+-----------------------------------------------------------+
-| c0                                                       | c1                                                        |
-+----------------------------------------------------------+-----------------------------------------------------------+
-| rule_yd_105_10_both_salted_transfer_applies              | claim_yd_105_10_salting_rules_apply_when_issur_salted     |
-| rule_yd_105_10_issur_salted_heter_bland_transfer_applies | claim_yd_105_10_salting_rules_apply_when_issur_salted     |
-| rule_yd_105_10_heter_salted_issur_bland_washing          | claim_yd_105_10_heter_salted_issur_bland_requires_washing |
-| rule_yd_105_10_rema_some_forbid_touching                 | claim_yd_105_10_rema_touching_stringency_loss_leniency    |
-| rule_yd_105_10_rema_loss_leniency                        | claim_yd_105_10_rema_touching_stringency_loss_leniency    |
-+----------------------------------------------------------+-----------------------------------------------------------+
++----------------------------------------------------------+---------------------------------------------------------------------+
+| c0                                                       | c1                                                                  |
++----------------------------------------------------------+---------------------------------------------------------------------+
+| rule_yd_105_10_both_salted_transfer_applies              | claim_yd_105_10_salting_rules_apply_when_issur_salted               |
+| rule_yd_105_10_issur_salted_heter_bland_transfer_applies | claim_yd_105_10_salting_rules_apply_when_issur_salted               |
+| rule_yd_105_10_heter_salted_issur_bland_washing          | claim_yd_105_10_heter_salted_issur_bland_requires_washing           |
+| rule_yd_105_10_rema_some_forbid_touching                 | claim_yd_105_10_rema_touching_stringency_loss_leniency              |
+| rule_yd_105_10_rema_loss_leniency                        | claim_yd_105_10_rema_touching_stringency_loss_leniency              |
+| rule_yd_105_10_issur_salted_emission_transfer            | claim_yd_105_10_issur_salted_emission_reaches_without_touch         |
+| rule_yd_105_10_no_touch_no_washing                       | claim_yd_105_10_no_touch_no_washing_required                        |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_14     |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_yad_avraham_on_shulchan_arukh_yoreh_deah_105_15     |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_siftei_kohen_on_shulchan_arukh_yoreh_deah_105_39_1  |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_shulchan_arukh_yoreh_deah_70                        |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_121_1 |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_122_1 |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_123_1 |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_72      |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_73      |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_beur_hagra_on_shulchan_arukh_yoreh_deah_105_74      |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_33    |
+| rule_yd_105_10_source_chain_provenance                   | claim_yd_105_10_peri_megadim_on_yoreh_deah_siftei_daat_105_39_1     |
++----------------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2356,"strata":[{"stratum":0,"rules":48,"recursive":false,"iterations":1,"duration_ms":2278,"ops":[{"op":"filter","calls":19,"duration_ms":2},{"op":"join","calls":12,"duration_ms":0},{"op":"scan","calls":60,"duration_ms":13},{"op":"project","calls":7,"duration_ms":0},{"op":"union","calls":48,"duration_ms":2258}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":75}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
-Symbols: 27 interned (1778 bytes)
+{"total_ms":1784,"strata":[{"stratum":0,"rules":76,"recursive":false,"iterations":1,"duration_ms":1718,"ops":[{"op":"scan","calls":76,"duration_ms":9},{"op":"union","calls":76,"duration_ms":1707},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":65,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":62},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":36}
+Symbols: 55 interned (5686 bytes)

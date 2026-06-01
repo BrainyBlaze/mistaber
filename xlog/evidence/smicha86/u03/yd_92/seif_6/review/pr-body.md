@@ -7,16 +7,20 @@
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_92/seif_6/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:6`.
+Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 92:6` with its linked major commentaries and source-chain boundaries.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+All source material was fetched through Sefaria MCP; direct HTTP and manual transcription were not used.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 92:6` | `xlog/evidence/smicha86/u03/yd_92/seif_6/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_92_6_custom_forbids_above_sauce_non_fire_side`, `claim_yd_92_6_small_drop_fire_side_permits_food_and_pot`, `claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty`, `claim_yd_92_6_rema_pot_forbidden_and_immediate_pour`, `claim_yd_92_6_rema_second_cooking_same_law` |
-| `Shulchan Arukh, Yoreh De'ah 92:6` | `xlog/evidence/smicha86/u03/yd_92/seif_6/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 92:6` | `xlog/evidence/smicha86/u03/yd_92/seif_6/sources/seif-links.json` | Commentary and link inventory | same |
+## Source Chain Expansion
+- Selected linked refs fetched: 44
+- Skipped linked refs: 1
+- Source claims: 9
+- Rule supports: 11
+- Source module: `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources.xlog`
+- Selection ledger: `xlog/evidence/smicha86/u03/yd_92/seif_6/linked-source-selection.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u03/yd_92/seif_6/second-pass-outcomes.yaml`
+
+Selected sources include direct Taz, Shakh/Siftei Kohen, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Peri Megadim, Kereti, Rabbi Akiva Eiger, Bach, and Arukh HaShulchan cross-siman refs. Modern Peninei Halakhah was logged as skipped in `linked-source-selection.yaml`.
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
@@ -26,25 +30,29 @@ All source material was fetched through Sefaria MCP.
 | `claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty` | `YD 92:6` | A large milk amount is not permitted even on the fire side unless it is opposite the sauce and there is sixty. | boundary | no |
 | `claim_yd_92_6_rema_pot_forbidden_and_immediate_pour` | `YD 92:6` | Rema says the pot is forbidden even when the food has sixty, and the food should be poured immediately from the other side. | gloss | no |
 | `claim_yd_92_6_rema_second_cooking_same_law` | `YD 92:6` | Rema says later cooking in that pot follows the same law as the first time. | recurrence | no |
+| `claim_yd_92_6_taz_shakh_gra_custom_scope_chain` | `Taz 92:20; Shakh 92:24-25; Gra 92:29` | Commentaries preserve the non-fire-side custom scope, old-pot concern, and cooling boundary. | source_chain | no |
+| `claim_yd_92_6_taz_pm_fire_side_current_fire_boundary` | `Taz 92:21; Peri Megadim MZ 92:21; Gra 92:30` | The fire-side small-drop exception applies only while the pot is still at the fire. | source_chain | no |
+| `claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale` | `Shakh 92:27-28; Gra 92:31-32; Peri Megadim SD 92:27-28` | Rema's pot-forbidden and immediate-pour instruction is grounded in residual wall absorption and gradual emission concern. | source_chain | no |
+| `claim_yd_92_6_shakh_gra_rae_second_cooking_boundary` | `Shakh 92:27; Gra 92:33; Rabbi Akiva Eiger 92:16` | The second-cooking rule is bounded by uncertainty over how much absorbed drop remains in the pot wall. | source_chain | no |
 
 ## XLOG Encoding Summary
 Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.xlog`
+- `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources.xlog`
 - `xlog/scenarios/smicha86/u03/yd_92/seif_6/*.xlog`
 - `xlog/evidence/smicha86/u03/yd_92/seif_6/**`
 - `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The main module contains law rules and source-chain normative outcomes. The source module contains fetched `source_ref`, `source_claim`, and `supports_claim` facts. The scenario files encode expected behavior with XLOG constraints; the validator records real `xlog run` and `xlog explain` status.
 
 ## Validation Scenarios
 | Scenario | Purpose | Validation model | Run evidence |
 | --- | --- | --- | --- |
 | positive | Custom forbids the small non-fire-side, above-sauce wall drop. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
 | negative | Fire-side small drop permits the case and the pot, and rejects the non-fire-side forbidden outcome. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Large-amount sauce/sixty boundary, Rema pot status, immediate pouring, and later cooking. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
+| boundary | Large-amount sauce/sixty boundary, Rema pot status, immediate pouring, later cooking, and source-chain boundaries. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
 | conflict | Confirms no unsupported conflict rows are emitted. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| provenance | Source refs, source claims, and rule-support facts are queryable from the source module. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_6/validation-report.md`
@@ -55,7 +63,7 @@ The scenario files encode expected behavior with XLOG constraints; the validator
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
 - [ ] Authority, dispute, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.

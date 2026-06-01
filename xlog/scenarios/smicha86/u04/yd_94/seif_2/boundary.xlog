@@ -2,6 +2,7 @@ use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2.
 
 item(case_custom_twice_inserted_no_interim_knowledge).
 item(case_twice_inserted_known_between).
+item(case_source_chain_review).
 
 legal_category(case_custom_twice_inserted_no_interim_knowledge, spoon_inserted_in_pot).
 legal_category(case_custom_twice_inserted_no_interim_knowledge, inserted_twice).
@@ -13,6 +14,23 @@ legal_category(case_twice_inserted_known_between, spoon_inserted_in_pot).
 legal_category(case_twice_inserted_known_between, inserted_twice).
 legal_category(case_twice_inserted_known_between, known_between_insertions).
 
+legal_category(case_source_chain_review, source_chain_review).
+legal_category(case_source_chain_review, source_chain_inserted_twice).
+legal_category(case_source_chain_review, source_chain_no_interim_knowledge).
+legal_category(case_source_chain_review, spoon_removed_between_insertions).
+legal_category(case_source_chain_review, possible_residual_taste_becomes_forbidden).
+legal_category(case_source_chain_review, source_chain_known_between_insertions).
+legal_category(case_source_chain_review, first_insertion_nullified_before_second).
+legal_category(case_source_chain_review, source_chain_single_sixty_measure).
+legal_category(case_source_chain_review, absorbed_taste_not_treated_as_new_body).
+legal_category(case_source_chain_review, source_chain_accepted_custom_context).
+legal_category(case_source_chain_review, more_than_two_insertions).
+legal_category(case_source_chain_review, two_sixty_caps_many_insertions_view).
+legal_category(case_source_chain_review, per_insertion_stringency_dispute).
+legal_category(case_source_chain_review, food_removed_with_spoon).
+legal_category(case_source_chain_review, second_pot_without_sixty).
+legal_category(case_source_chain_review, returned_to_first_pot).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -22,6 +40,11 @@ private pred forbidden_outcome(symbol, symbol, symbol).
 expected_normative(mechaber, case_custom_twice_inserted_no_interim_knowledge, requires_double_sixty_against_spoon, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
 expected_normative(yesh_omrim, case_custom_twice_inserted_no_interim_knowledge, single_sixty_suffices, claim_yd_94_2_single_sixty_sufficient_view).
 expected_normative(rema, case_custom_twice_inserted_no_interim_knowledge, custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty).
+expected_normative(source_chain, case_source_chain_review, double_sixty_chanan_boundary_confirmed, claim_yd_94_2_source_chain_double_sixty_chanan_boundary).
+expected_normative(source_chain, case_source_chain_review, interim_knowledge_boundary_confirmed, claim_yd_94_2_source_chain_interim_knowledge_boundary).
+expected_normative(source_chain, case_source_chain_review, single_sixty_custom_boundary_confirmed, claim_yd_94_2_source_chain_single_sixty_custom_boundary).
+expected_normative(source_chain, case_source_chain_review, many_insertions_boundary_confirmed, claim_yd_94_2_source_chain_many_insertions_boundary).
+expected_normative(source_chain, case_source_chain_review, removed_food_second_pot_boundary_confirmed, claim_yd_94_2_source_chain_removed_food_second_pot_boundary).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
