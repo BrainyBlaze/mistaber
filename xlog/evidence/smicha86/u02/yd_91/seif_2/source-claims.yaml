@@ -1,36 +1,629 @@
 slice_id: smicha86_u02_s91_seif_2
-generated_at: '2026-05-25T23:12:45Z'
+generated_at: '2026-05-31T22:27:46+00:00'
 claims:
-  - id: claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
-    source_ref: ref_yd_91_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
-    source_span: "Segment 2, foods that require rinsing"
-    normalized_claim: "One may not initially place a food that would require rinsing, such as cold permitted meat in a cold forbidden bowl, because it might be eaten without rinsing."
-    claim_role: rule
-    certainty: direct
-    notes: "Encoded for cooked or not-normally-rinsed slightly moist foods."
-    rules:
-      - rule_yd_91_2_moist_cooked_food_lchatchila_forbidden
-      - rule_yd_91_2_moist_cooked_food_washing_required
-  - id: claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila
-    source_ref: ref_yd_91_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
-    source_span: "Segment 2, raw meat and foods normally rinsed"
-    normalized_claim: "Foods that are normally rinsed, such as raw meat, may initially be placed in the cold forbidden vessel case."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a lchatchila permission for regular-rinsing foods."
-    rules:
-      - rule_yd_91_2_regularly_rinsed_food_permitted_lchatchila
-  - id: claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing
-    source_ref: ref_yd_91_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
-    source_span: "Segment 2, Rema dry food in cold-absorbed vessel"
-    normalized_claim: "Rema limits the rinsing concern to slightly moist foods; a completely dry food may be placed in a vessel that absorbed only cold prohibition without any rinsing."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as a dry-food exception from the moist-food rinsing concern."
-    rules:
-      - rule_yd_91_2_rema_dry_food_cold_absorbed_vessel_permitted
-      - rule_yd_91_2_rema_dry_food_no_rinsing
+- id: claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
+  source_ref: ref_yd_91_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: second-pass source chain
+  normalized_claim: One may not initially place a food that would require rinsing,
+    such as cold permitted meat in a cold forbidden bowl, because it might be eaten
+    without rinsing.
+  claim_role: rule
+  certainty: direct
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_moist_cooked_food_lchatchila_forbidden
+  - rule_yd_91_2_moist_cooked_food_washing_required
+- id: claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila
+  source_ref: ref_yd_91_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: second-pass source chain
+  normalized_claim: Foods that are normally rinsed, such as raw meat, may initially
+    be placed in the cold forbidden vessel case.
+  claim_role: boundary
+  certainty: direct
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_regularly_rinsed_food_permitted_lchatchila
+- id: claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing
+  source_ref: ref_yd_91_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: second-pass source chain
+  normalized_claim: Rema limits the rinsing concern to slightly moist foods; a completely
+    dry food may be placed in a vessel that absorbed only cold prohibition without
+    any rinsing.
+  claim_role: exception
+  certainty: direct
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_rema_dry_food_cold_absorbed_vessel_permitted
+  - rule_yd_91_2_rema_dry_food_no_rinsing
+- id: claim_yd_91_2_talmud_washing_no_kelipah_origin
+  source_ref: linked_chullin_107b_15_16
+  sefaria_ref: chullin_107b_15_16
+  source_span: second-pass source chain
+  normalized_claim: The upstream Talmudic source frames cold contact as requiring
+    washing but not kelipah.
+  claim_role: upstream_source
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_washing_origin_no_kelipah
+- id: claim_yd_91_2_clear_issur_risk_lchatchila_restriction
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: turei_zahav_on_shulchan_arukh_yoreh_deah_91_1
+  source_span: second-pass source chain
+  normalized_claim: The lchatchila restriction applies where a clear issur or forbidden-vessel
+    problem is present and the later remedy may be forgotten.
+  claim_role: rationale
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_clear_issur_risk_lchatchila_restriction
+- id: claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1
+  sefaria_ref: siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1
+  source_span: second-pass source chain
+  normalized_claim: The same lchatchila concern applies when cold issur is placed
+    in a cold heter vessel and the relevant item is not normally rinsed.
+  claim_role: extension
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_issur_in_heter_vessel_same_rinsing_concern
+- id: claim_yd_91_2_washed_metal_vessel_cold_use_permitted
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1
+  source_span: second-pass source chain
+  normalized_claim: If a metal or regular washable forbidden vessel was washed well
+    first, cold permitted food may be placed in it and the food does not require later
+    washing.
+  claim_role: boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_washed_metal_vessel_cold_use_permitted
+- id: claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1
+  source_span: second-pass source chain
+  normalized_claim: A vessel that was merely wiped but not washed remains a disputed
+    or stricter case; lchatchila use is restricted and the food requires washing if
+    used.
+  claim_role: boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_wiped_unwashed_vessel_still_needs_washing
+- id: claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1
+  source_span: second-pass source chain
+  normalized_claim: Earthenware or no-remedy vessels that absorbed hot issur are restricted
+    even for cold use, because washing does not remove the longer-term concern.
+  claim_role: exception
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted
+- id: claim_yd_91_2_impossible_to_rinse_liquid_forbidden
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: turei_zahav_on_shulchan_arukh_yoreh_deah_91_2
+  source_span: second-pass source chain
+  normalized_claim: Liquids or brine that cannot be rinsed are a stricter case when
+    placed in a forbidden vessel, because the ordinary washing remedy cannot be applied.
+  claim_role: exception
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_impossible_to_rinse_liquid_forbidden
+- id: claim_yd_91_2_pressing_need_guest_bediavad
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1
+  source_span: second-pass source chain
+  normalized_claim: In a pressing-need or guest-at-a-non-Jewish-home case, some authorities
+    treat the case like bediavad, while still requiring washing the vessel first where
+    possible.
+  claim_role: bediavad_boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_pressing_need_guest_bediavad
+- id: claim_yd_91_2_grease_pressure_requires_scrubbing
+  source_ref: linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2
+  source_span: second-pass source chain
+  normalized_claim: Grease, pressure, congealed fat, or similar adhesion cases require
+    scrubbing or stronger removal, not ordinary rinsing alone.
+  claim_role: scrubbing_boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_grease_pressure_requires_scrubbing
+- id: claim_yd_91_2_raw_roast_washing_custom_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1
+  sefaria_ref: kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1
+  source_span: second-pass source chain
+  normalized_claim: Raw meat is treated as normally washed when it will be cooked;
+    for roasting, the boundary depends on whether the relevant practice requires pre-roast
+    washing.
+  claim_role: custom_boundary
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_raw_roast_washing_custom_boundary
+- id: claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1
+  sefaria_ref: siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1
+  source_span: second-pass source chain
+  normalized_claim: The Rema dry-food permission is refined by commentaries distinguishing
+    dry food, cold-only absorption, washing the vessel first, and disputed hot-absorbed
+    vessel cases.
+  claim_role: refinement
+  certainty: commentary_grounded
+  notes: Second-pass claim refreshed after linked commentary/upstream review.
+  rules:
+  - rule_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined
+- id: claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Turei Zahav on Shulchan Arukh, Yoreh De''ah 91:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Taz commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Turei Zahav on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Taz commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Turei Zahav on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Taz commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1
+  source_ref: linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Yad Ephraim on Shulchan Arukh, Yoreh De''ah 91:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Yad Ephraim commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Yad Ephraim on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Yad Ephraim commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Yad Ephraim on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Yad Ephraim commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4
+  source_ref: linked_yad_ephraim_on_shulchan_arukh_yoreh_deah_91_4
+  sefaria_ref: Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:4
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Yad Ephraim on Shulchan Arukh, Yoreh De''ah 91:4.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Yad Ephraim commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1
+  source_ref: linked_yad_avraham_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 91:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Yad Avraham on Shulchan Arukh, Yoreh Deah 91:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Yad Avraham commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_2_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:2:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Siftei Kohen on Shulchan Arukh, Yoreh De''ah 91:2:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Shakh commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_91_3_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:3:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Siftei Kohen on Shulchan Arukh, Yoreh De''ah 91:3:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Shakh commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_chullin_107b_15_16
+  source_ref: linked_chullin_107b_15_16
+  sefaria_ref: Chullin 107b:15-16
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Chullin 107b:15-16.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Talmud upstream source for the washing/rinsing rule
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Baer Hetev digest linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Baer Hetev digest linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_4_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:4:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:4:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_5_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:5:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:5:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_6_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:6:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:6:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_7_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:7:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:7:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_8_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:8:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:8:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_9_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:9:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:9:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_10_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:10:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:10:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_11_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:11:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:11:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_12_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:12:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:12:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_13_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:13:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:13:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_91_14_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:14:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 91:14:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kaf HaChayim practical commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Beur HaGra on Shulchan Arukh, Yoreh De''ah 91:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Gra commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Beur HaGra on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Gra commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Beur HaGra on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Gra commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Beer HaGolah source marker linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pitchei Teshuva commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pitchei Teshuva commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_1_1_2
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:1:1-2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Mishbezot Zahav 91:1:1-2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_2_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:2:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Mishbezot Zahav 91:2:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_91_3_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:3:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Mishbezot Zahav 91:3:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_2_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:2:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Siftei Da''at 91:2:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_91_3_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 91:3:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peri Megadim on Yoreh De''ah, Siftei Da''at 91:3:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Pri Megadim supercommentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_kereti_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Kereti on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Kereti commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_peleti_on_shulchan_arukh_yoreh_deah_91_1
+  source_ref: linked_peleti_on_shulchan_arukh_yoreh_deah_91_1
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 91:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Peleti on Shulchan Arukh, Yoreh De''ah 91:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Peleti commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Rabbi Akiva Eiger commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_3
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:3
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De''ah 91:3.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Rabbi Akiva Eiger commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_91_4
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:4
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De''ah 91:4.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Rabbi Akiva Eiger commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_ben_ish_hai_halachot_2nd_year_metzora_9_1
+  source_ref: linked_ben_ish_hai_halachot_2nd_year_metzora_9_1
+  sefaria_ref: Ben Ish Hai, Halachot 2nd Year, Metzora 9:1
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Ben Ish Hai, Halachot 2nd Year, Metzora 9:1.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: classic later halakhah link relevant to the practical vessel/rinsing case
+  rules:
+  - rule_yd_91_2_source_chain_provenance
+- id: claim_yd_91_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2
+  source_ref: linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_91_2
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 91:2
+  source_span: selected linked source
+  normalized_claim: 'Selected linked source contributes to the YD 91:2 second-pass
+    source chain: Nekudot HaKesef on Shulchan Arukh, Yoreh De''ah 91:2.'
+  claim_role: source_chain_provenance
+  certainty: selected_link
+  notes: direct Nekudot HaKesef commentary linked to YD 91:2
+  rules:
+  - rule_yd_91_2_source_chain_provenance
 open_questions: []

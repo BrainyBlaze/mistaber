@@ -1,25 +1,79 @@
-$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_9/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_9/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------+----------------------------------------------------------------------------------------------------------+
-| c0                                            | c2                                                                                                       |
-+-----------------------------------------------+----------------------------------------------------------------------------------------------------------+
-| claim_yd_87_9_stomach_milk_not_milk_permitted | Milk found in the stomach is not considered milk, and meat may be cooked in it, even in its liquid part. |
-| claim_yd_87_9_forbidding_view                 | Some authorities forbid cooking meat with milk found in the stomach.                                     |
-| claim_yd_87_9_rema_custom_forbids             | Rema records that the custom follows the forbidding view for milk found in the stomach.                  |
-+-----------------------------------------------+----------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                            | c1                                                    | c2                                                                                                                                                                                                                   |
++---------------------------------------------------------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_9_stomach_milk_not_milk_permitted                 | ref_shulchan_arukh_yoreh_deah_87_9                    | Milk found in the stomach is not considered milk, and meat may be cooked in it, even in its liquid part.                                                                                                             |
+| claim_yd_87_9_forbidding_view                                 | ref_shulchan_arukh_yoreh_deah_87_9                    | Some authorities forbid cooking meat with milk found in the stomach.                                                                                                                                                 |
+| claim_yd_87_9_rema_custom_forbids                             | ref_shulchan_arukh_yoreh_deah_87_9                    | Rema records that the custom follows the forbidding view for milk found in the stomach.                                                                                                                              |
+| claim_yd_87_9_rambam_stomach_milk_filth_permitted             | ref_mishneh_torah_forbidden_foods_9_15                | Rambam permits a stomach cooked with its own milk because that liquid is not milk but waste changed in the intestines.                                                                                               |
+| claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden        | ref_chullin_109b_9                                    | Chullin records a source formulation in which a stomach cooked in its milk is forbidden.                                                                                                                             |
+| claim_yd_87_9_shach_stomach_milk_filth_not_food               | ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_24_1 | Shach explains the permissive view: stomach milk left the category of food and is treated as waste or filth.                                                                                                         |
+| claim_yd_87_9_baer_hetev_filth_reason                         | ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_21     | Ba'er Hetev gives the same reason: stomach milk left food status and is considered filth.                                                                                                                            |
+| claim_yd_87_9_kaf_stomach_milk_filth_not_food                 | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_74_1 | Kaf HaChayim records Beit Yosef and Shach's reason that stomach milk is no longer food but filth.                                                                                                                    |
+| claim_yd_87_9_peri_still_filth_even_if_sets                   | ref_peri_megadim_on_yoreh_deah_siftei_daat_87_24_1    | Peri Megadim says that even though stomach milk can improve flavor or act as a setting agent, the permissive view treats it as mere filth rather than milk.                                                          |
+| claim_yd_87_9_taz_rt_clear_only_rashi_congealed               | ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7     | Taz explains that the forbidding view is Rabbeinu Tam's prohibition of clear stomach milk, while Rashi forbids even congealed stomach milk.                                                                          |
+| claim_yd_87_9_taz_rema_follows_rt                             | ref_turei_zahav_on_shulchan_arukh_yoreh_deah_87_7     | Taz reads Rema as following Rabbeinu Tam rather than Rashi for the stomach-milk custom.                                                                                                                              |
+| claim_yd_87_9_shach_clear_forbidden_custom                    | ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1 | Shach says the forbidding view and Rema's custom refer to clear stomach milk, which is forbidden even after the fact according to that custom.                                                                       |
+| claim_yd_87_9_shach_congealed_initial_marit_ayin              | ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1 | Shach records that congealed stomach milk may be permitted by the Rema path, but initially one should avoid it because of appearance concerns.                                                                       |
+| claim_yd_87_9_shach_rashi_maharshal_congealed_by_law          | ref_siftei_kohen_on_shulchan_arukh_yoreh_deah_87_25_1 | Shach records Maharshal's Rashi-based view that even congealed stomach milk is considered milk by law.                                                                                                               |
+| claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin | ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22     | Ba'er Hetev records Shach's distinction: clear stomach milk is forbidden even after the fact, while congealed stomach milk has an initial appearance concern.                                                        |
+| claim_yd_87_9_baer_hetev_maharshal_congealed_by_law           | ref_baer_hetev_on_shulchan_arukh_yoreh_deah_87_22     | Ba'er Hetev records Maharshal, Ran, and Issur VeHeter as treating even congealed stomach milk as milk by law.                                                                                                        |
+| claim_yd_87_9_kaf_clear_forbidden_bedieved                    | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1 | Kaf HaChayim rules stringently that clear stomach milk is forbidden even after the fact in line with Rema and Shach.                                                                                                 |
+| claim_yd_87_9_kaf_congealed_initial_stringency                | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1 | Kaf HaChayim says congealed stomach milk should be treated stringently at the initial-use stage because many authorities forbid even congealed milk.                                                                 |
+| claim_yd_87_9_kaf_sephardi_stringency_boundary                | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_75_1 | Kaf HaChayim records that even those who generally follow Shulchan Arukh should be stringent with clear stomach milk in this case, while not protesting communities that follow Shulchan Arukh where custom permits. |
+| claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map          | ref_peri_megadim_on_yoreh_deah_mishbezot_zahav_87_7_1 | Peri Megadim maps the positions: Mechaber follows Rif and Rambam to permit even clear stomach milk, Rabbeinu Tam forbids clear milk, and Rashi forbids even congealed milk.                                          |
+| claim_yd_87_9_peri_forbidding_view_rt_not_rashi               | ref_peri_megadim_on_yoreh_deah_siftei_daat_87_25_1    | Peri Megadim clarifies that the Shulchan Arukh's forbidding view is Rabbeinu Tam's clear-milk view, not Rashi's congealed-milk prohibition.                                                                          |
+| claim_yd_87_9_kereti_clear_digested_dispute                   | ref_kereti_on_shulchan_arukh_yoreh_deah_87_18         | Kereti frames the dispute as whether clear stomach milk is considered digested: the permissive view says yes, while the forbidding view says no.                                                                     |
+| claim_yd_87_9_arukh_halacha_like_rif_rambam                   | ref_arukh_hashulchan_yoreh_deah_87_38                 | Arukh HaShulchan reads Shulchan Arukh as ruling like Rif and Rambam, permitting even clear stomach milk; the forbidding view is Rabbeinu Tam's clear-milk view.                                                      |
+| claim_yd_87_9_arukh_salted_soaked_boundary                    | ref_arukh_hashulchan_yoreh_deah_87_38                 | Arukh HaShulchan separates the next boundary: stomach milk salted or soaked with the stomach is forbidden for setting cheese because it absorbed meat taste, even according to Rif and Rambam.                       |
+| claim_yd_87_9_baer_hetev_cross_after_fact                     | ref_baer_hetev_on_shulchan_arukh_yoreh_deah_81_13     | Ba'er Hetev cross-references that after the fact, or when mixed with other stomachs, one may use it even when the stomach milk is clear.                                                                             |
+| claim_yd_87_9_kaf_cross_after_fact                            | ref_kaf_hachayim_on_shulchan_arukh_yoreh_deah_81_46_1 | Kaf HaChayim cross-references that after the fact, or where mixed with other stomachs, the clear stomach-milk case is permitted for setting.                                                                         |
++---------------------------------------------------------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+------------------------------------------+-----------------------------------------------+
-| c0                                       | c1                                            |
-+------------------------------------------+-----------------------------------------------+
-| rule_yd_87_9_stomach_milk_not_milk       | claim_yd_87_9_stomach_milk_not_milk_permitted |
-| rule_yd_87_9_stomach_milk_cooking_permit | claim_yd_87_9_stomach_milk_not_milk_permitted |
-| rule_yd_87_9_forbidding_view             | claim_yd_87_9_forbidding_view                 |
-| rule_yd_87_9_rema_custom_forbids         | claim_yd_87_9_rema_custom_forbids             |
-+------------------------------------------+-----------------------------------------------+
++------------------------------------------------+---------------------------------------------------------------+
+| c0                                             | c1                                                            |
++------------------------------------------------+---------------------------------------------------------------+
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_stomach_milk_not_milk_permitted                 |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_rambam_stomach_milk_filth_permitted             |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_shach_stomach_milk_filth_not_food               |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_baer_hetev_filth_reason                         |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_kaf_stomach_milk_filth_not_food                 |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_peri_still_filth_even_if_sets                   |
+| rule_yd_87_9_stomach_milk_not_milk             | claim_yd_87_9_kereti_clear_digested_dispute                   |
+| rule_yd_87_9_stomach_milk_cooking_permit       | claim_yd_87_9_stomach_milk_not_milk_permitted                 |
+| rule_yd_87_9_stomach_milk_cooking_permit       | claim_yd_87_9_rambam_stomach_milk_filth_permitted             |
+| rule_yd_87_9_stomach_milk_cooking_permit       | claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map          |
+| rule_yd_87_9_stomach_milk_cooking_permit       | claim_yd_87_9_arukh_halacha_like_rif_rambam                   |
+| rule_yd_87_9_forbidding_view                   | claim_yd_87_9_forbidding_view                                 |
+| rule_yd_87_9_forbidding_view                   | claim_yd_87_9_chullin_stomach_cooked_in_milk_forbidden        |
+| rule_yd_87_9_rema_custom_forbids               | claim_yd_87_9_rema_custom_forbids                             |
+| rule_yd_87_9_rema_custom_forbids               | claim_yd_87_9_taz_rema_follows_rt                             |
+| rule_yd_87_9_rema_custom_forbids               | claim_yd_87_9_shach_clear_forbidden_custom                    |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_taz_rt_clear_only_rashi_congealed               |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_shach_clear_forbidden_custom                    |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_kaf_clear_forbidden_bedieved                    |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map          |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_peri_forbidding_view_rt_not_rashi               |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_kereti_clear_digested_dispute                   |
+| rule_yd_87_9_clear_stomach_milk_forbidden      | claim_yd_87_9_arukh_halacha_like_rif_rambam                   |
+| rule_yd_87_9_rashi_congealed_by_law            | claim_yd_87_9_taz_rt_clear_only_rashi_congealed               |
+| rule_yd_87_9_rashi_congealed_by_law            | claim_yd_87_9_shach_rashi_maharshal_congealed_by_law          |
+| rule_yd_87_9_rashi_congealed_by_law            | claim_yd_87_9_baer_hetev_maharshal_congealed_by_law           |
+| rule_yd_87_9_rashi_congealed_by_law            | claim_yd_87_9_peri_mishbezot_rif_rambam_rt_rashi_map          |
+| rule_yd_87_9_congealed_initial_marit_ayin      | claim_yd_87_9_shach_congealed_initial_marit_ayin              |
+| rule_yd_87_9_congealed_initial_marit_ayin      | claim_yd_87_9_baer_hetev_clear_forbidden_congealed_marit_ayin |
+| rule_yd_87_9_congealed_initial_marit_ayin      | claim_yd_87_9_kaf_congealed_initial_stringency                |
+| rule_yd_87_9_sephardi_stringency_boundary      | claim_yd_87_9_kaf_sephardi_stringency_boundary                |
+| rule_yd_87_9_salted_soaked_stomach_boundary    | claim_yd_87_9_arukh_salted_soaked_boundary                    |
+| rule_yd_87_9_after_fact_cross_siman_permission | claim_yd_87_9_baer_hetev_cross_after_fact                     |
+| rule_yd_87_9_after_fact_cross_siman_permission | claim_yd_87_9_kaf_cross_after_fact                            |
++------------------------------------------------+---------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2986,"strata":[{"stratum":0,"rules":49,"recursive":false,"iterations":1,"duration_ms":2750,"ops":[{"op":"filter","calls":24,"duration_ms":4},{"op":"project","calls":9,"duration_ms":1},{"op":"union","calls":49,"duration_ms":2725},{"op":"scan","calls":64,"duration_ms":17},{"op":"join","calls":15,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":235,"ops":[{"op":"diff","calls":4,"duration_ms":227},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":2},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
-Symbols: 27 interned (1535 bytes)
+{"total_ms":2065,"strata":[{"stratum":0,"rules":126,"recursive":false,"iterations":1,"duration_ms":2011,"ops":[{"op":"project","calls":1,"duration_ms":0},{"op":"scan","calls":126,"duration_ms":11},{"op":"union","calls":126,"duration_ms":1997}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":53,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":51},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":61}
+Symbols: 108 interned (9038 bytes)

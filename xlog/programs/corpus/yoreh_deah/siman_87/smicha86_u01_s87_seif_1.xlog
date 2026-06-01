@@ -27,6 +27,20 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_87_1, "Shulchan Arukh, Yoreh De'ah 87:1").
+source_ref(ref_taz_yd_87_1, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:1").
+source_ref(ref_tur_yd_87_1, "Tur, Yoreh De'ah 87:1").
+source_ref(ref_shach_yd_87_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:1:1").
+source_ref(ref_shach_yd_87_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:2:1").
+source_ref(ref_rambam_forbidden_foods_9_1, "Mishneh Torah, Forbidden Foods 9:1").
+source_ref(ref_kiddushin_57b_9, "Kiddushin 57b:9").
+source_ref(ref_kaf_hachayim_yd_87_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 87:1:1").
+source_ref(ref_gra_yd_87_1, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:1").
+source_ref(ref_pitchei_teshuva_yd_87_1, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 87:1").
+source_ref(ref_pri_megadim_mz_yd_87_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 87:1:1-4").
+source_ref(ref_pri_megadim_sd_yd_87_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 87:1:1").
+source_ref(ref_torah_exodus_23_19, "Exodus 23:19").
+source_ref(ref_torah_exodus_34_26, "Exodus 34:26").
+source_ref(ref_torah_deuteronomy_14_21, "Deuteronomy 14:21").
 
 source_claim(claim_yd_87_1_torah_cooking, ref_yd_87_1, "Torah source assigns a meat-with-milk prohibition to cooking.").
 source_claim(claim_yd_87_1_torah_eating, ref_yd_87_1, "Torah source assigns a meat-with-milk prohibition to eating.").
@@ -34,6 +48,17 @@ source_claim(claim_yd_87_1_torah_benefit, ref_yd_87_1, "Torah source assigns a m
 source_claim(claim_yd_87_1_cooked_condition, ref_yd_87_1, "Torah-level meat-with-milk prohibition applies only through cooking.").
 source_claim(claim_yd_87_1_rabbinic_all_forms, ref_yd_87_1, "Rabbinic law prohibits meat-with-milk mixtures beyond Torah cooking form.").
 source_claim(claim_yd_87_1_rema_benefit_non_torah, ref_yd_87_1, "Rema permits benefit from meat-with-milk mixtures not prohibited at Torah level.").
+source_claim(claim_yd_87_1_rambam_cooking_eating_benefit, ref_rambam_forbidden_foods_9_1, "Rambam codifies cooking, eating, and benefit prohibitions for meat and milk cooked together.").
+source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_kiddushin_57b_9, "The Talmud derives eating, benefit, and cooking prohibitions from the three repeated verses.").
+source_claim(claim_yd_87_1_torah_repeated_verses, ref_torah_deuteronomy_14_21, "The Torah repeats the kid-in-mother's-milk verse as the textual basis for the threefold derivation.").
+source_claim(claim_yd_87_1_shach_pickling_salting_boundary, ref_shach_yd_87_1_1, "Shach clarifies that Torah-level cooking excludes pickling and salting because they are not the way of cooking.").
+source_claim(claim_yd_87_1_gra_fire_cooking_boundary, ref_gra_yd_87_1, "Gra grounds the cooking boundary in preparation through fire and excludes pickling from Torah cooking.").
+source_claim(claim_yd_87_1_taz_standard_benefit_permission, ref_taz_yd_87_1, "Taz affirms the standard position that non-Torah meat-milk mixtures are permitted in benefit.").
+source_claim(claim_yd_87_1_maharshal_benefit_stringency, ref_taz_yd_87_1, "Taz reports Maharshal's stricter view prohibiting benefit from non-Torah meat-milk mixtures.").
+source_claim(claim_yd_87_1_shach_rabbinic_benefit_permission, ref_shach_yd_87_2_1, "Shach supports benefit permission for rabbinic meat-milk mixtures such as fowl in milk.").
+source_claim(claim_yd_87_1_unusual_eating_benefit_prohibited, ref_kaf_hachayim_yd_87_1_1, "Kaf HaChayim records that meat with milk remains prohibited even outside ordinary enjoyment.").
+source_claim(claim_yd_87_1_pitchei_unusual_eating_prohibited, ref_pitchei_teshuva_yd_87_1, "Pitchei Teshuva records liability even when eating or benefit is not in the usual manner.").
+source_claim(claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic, ref_pri_megadim_mz_yd_87_1, "Pri Megadim preserves benefit permission for non-Torah mixtures while maintaining a rabbinic cooking prohibition.").
 
 supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_cooking).
 supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_eating).
@@ -41,11 +66,31 @@ supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit).
 supports_claim(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition).
 supports_claim(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms).
 supports_claim(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah).
+supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_rambam_cooking_eating_benefit).
+supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_rambam_cooking_eating_benefit).
+supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_rambam_cooking_eating_benefit).
+supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_talmud_threefold_derivation).
+supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_talmud_threefold_derivation).
+supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_talmud_threefold_derivation).
+supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_repeated_verses).
+supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_repeated_verses).
+supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_repeated_verses).
+supports_claim(rule_yd_87_1_pickling_torah_boundary, claim_yd_87_1_shach_pickling_salting_boundary).
+supports_claim(rule_yd_87_1_salting_torah_boundary, claim_yd_87_1_shach_pickling_salting_boundary).
+supports_claim(rule_yd_87_1_pickling_torah_boundary, claim_yd_87_1_gra_fire_cooking_boundary).
+supports_claim(rule_yd_87_1_taz_standard_benefit_permission, claim_yd_87_1_taz_standard_benefit_permission).
+supports_claim(rule_yd_87_1_maharshal_benefit_stringency, claim_yd_87_1_maharshal_benefit_stringency).
+supports_claim(rule_yd_87_1_shach_rabbinic_benefit_permission, claim_yd_87_1_shach_rabbinic_benefit_permission).
+supports_claim(rule_yd_87_1_unusual_eating_prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited).
+supports_claim(rule_yd_87_1_unusual_benefit_prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited).
+supports_claim(rule_yd_87_1_non_torah_cooking_rabbinic, claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic).
 
 authority(mechaber).
 authority(rema).
+authority(maharshal).
 world(mechaber).
 world(rema).
+world(maharshal).
 
 holds_in(mechaber, mechaber, claim_yd_87_1_torah_cooking).
 holds_in(mechaber, mechaber, claim_yd_87_1_torah_eating).
@@ -53,6 +98,17 @@ holds_in(mechaber, mechaber, claim_yd_87_1_torah_benefit).
 holds_in(mechaber, mechaber, claim_yd_87_1_cooked_condition).
 holds_in(mechaber, mechaber, claim_yd_87_1_rabbinic_all_forms).
 holds_in(rema, rema, claim_yd_87_1_rema_benefit_non_torah).
+holds_in(mechaber, mechaber, claim_yd_87_1_rambam_cooking_eating_benefit).
+holds_in(mechaber, mechaber, claim_yd_87_1_talmud_threefold_derivation).
+holds_in(mechaber, mechaber, claim_yd_87_1_torah_repeated_verses).
+holds_in(mechaber, mechaber, claim_yd_87_1_shach_pickling_salting_boundary).
+holds_in(mechaber, mechaber, claim_yd_87_1_gra_fire_cooking_boundary).
+holds_in(rema, rema, claim_yd_87_1_taz_standard_benefit_permission).
+holds_in(maharshal, maharshal, claim_yd_87_1_maharshal_benefit_stringency).
+holds_in(rema, rema, claim_yd_87_1_shach_rabbinic_benefit_permission).
+holds_in(mechaber, mechaber, claim_yd_87_1_unusual_eating_benefit_prohibited).
+holds_in(mechaber, mechaber, claim_yd_87_1_pitchei_unusual_eating_prohibited).
+holds_in(mechaber, mechaber, claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic).
 
 condition(claim_yd_87_1_torah_cooking, cooking_context).
 condition(claim_yd_87_1_torah_eating, eating_context).
@@ -61,6 +117,20 @@ condition(claim_yd_87_1_cooked_condition, through_cooking_required).
 condition(claim_yd_87_1_rabbinic_all_forms, non_cooked_manner).
 condition(claim_yd_87_1_rema_benefit_non_torah, not_torah_prohibited).
 condition(claim_yd_87_1_rema_benefit_non_torah, benefit_context).
+condition(claim_yd_87_1_rambam_cooking_eating_benefit, cooked_together).
+condition(claim_yd_87_1_rambam_cooking_eating_benefit, kezayit_threshold).
+condition(claim_yd_87_1_shach_pickling_salting_boundary, pickling_context).
+condition(claim_yd_87_1_shach_pickling_salting_boundary, salting_context).
+condition(claim_yd_87_1_gra_fire_cooking_boundary, through_fire).
+condition(claim_yd_87_1_taz_standard_benefit_permission, not_torah_prohibited).
+condition(claim_yd_87_1_taz_standard_benefit_permission, benefit_context).
+condition(claim_yd_87_1_maharshal_benefit_stringency, not_torah_prohibited).
+condition(claim_yd_87_1_maharshal_benefit_stringency, benefit_context).
+condition(claim_yd_87_1_shach_rabbinic_benefit_permission, rabbinic_mixture).
+condition(claim_yd_87_1_unusual_eating_benefit_prohibited, unusual_benefit_context).
+condition(claim_yd_87_1_pitchei_unusual_eating_prohibited, unusual_eating_context).
+condition(claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic, not_torah_prohibited).
+condition(claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic, cooking_context).
 
 normative_outcome(mechaber, Case, prohibited, claim_yd_87_1_torah_cooking) :-
   legal_category(Case, cooked_meat_milk_mixture),
@@ -84,3 +154,40 @@ normative_outcome(rema, Case, permitted, claim_yd_87_1_rema_benefit_non_torah) :
   legal_category(Case, not_torah_prohibited),
   legal_category(Case, benefit_context).
 
+normative_outcome(rema, Case, permitted, claim_yd_87_1_taz_standard_benefit_permission) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, not_torah_prohibited),
+  legal_category(Case, benefit_context).
+
+normative_outcome(rema, Case, permitted, claim_yd_87_1_shach_rabbinic_benefit_permission) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, rabbinic_mixture),
+  legal_category(Case, benefit_context).
+
+normative_outcome(maharshal, Case, prohibited, claim_yd_87_1_maharshal_benefit_stringency) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, not_torah_prohibited),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, pickling_context).
+
+normative_outcome(mechaber, Case, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, salting_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited) :-
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, unusual_eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited) :-
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, unusual_benefit_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, not_torah_prohibited),
+  legal_category(Case, cooking_context).
+
+conflict(claim_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_maharshal_benefit_stringency, benefit_from_non_torah_meat_milk).

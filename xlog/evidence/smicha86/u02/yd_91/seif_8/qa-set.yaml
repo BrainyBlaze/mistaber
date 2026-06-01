@@ -1,51 +1,12 @@
 slice_id: smicha86_u02_s91_seif_8
-generated_at: '2026-05-26T01:56:43Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
-expected_outputs_are_review_evidence_only: true
-
-scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_8/positive.xlog
-    purpose: "Salted meat with milk is forbidden for eating and permitted for benefit."
-    source_claims:
-      - claim_yd_91_8_salted_meat_milk_eating_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_salted_meat_milk, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_salted_meat_milk, benefit_permitted_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_8/negative.xlog
-    purpose: "A benefit question for salted meat with milk must not produce a benefit-forbidden outcome."
-    source_claims:
-      - claim_yd_91_8_salted_meat_milk_eating_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_salted_meat_milk_benefit_question, benefit_permitted_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_salted_meat_milk_benefit_question, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-  - id: boundary
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_8/boundary.xlog
-    purpose: "Soaked or pickled meat with milk is forbidden for eating and permitted for benefit."
-    source_claims:
-      - claim_yd_91_8_soaked_meat_milk_eating_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_soaked_meat_milk, eating_forbidden_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_soaked_meat_milk, benefit_permitted_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_8/conflict.xlog
-    purpose: "A case with both salted and soaked transfer receives both eating-forbidden and benefit-permitted outcomes, with no benefit-forbidden outcome."
-    source_claims:
-      - claim_yd_91_8_salted_meat_milk_eating_only
-      - claim_yd_91_8_soaked_meat_milk_eating_only
-    expected_outputs:
-      - "normative_outcome(mechaber, case_salted_and_soaked_meat_milk, eating_forbidden_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_salted_and_soaked_meat_milk, benefit_permitted_salted_meat_milk, claim_yd_91_8_salted_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_salted_and_soaked_meat_milk, eating_forbidden_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only)"
-      - "normative_outcome(mechaber, case_salted_and_soaked_meat_milk, benefit_permitted_soaked_meat_milk, claim_yd_91_8_soaked_meat_milk_eating_only)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u02/yd_91/seif_8/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_91_8_salted_meat_milk_eating_only
-      - claim_yd_91_8_soaked_meat_milk_eating_only
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_91_8, _)"
-      - "supports_claim(<rule>, <claim>)"
+generated_at: '2026-06-01T00:10:02+00:00'
+questions:
+- id: positive_salted
+  scenario: xlog/scenarios/smicha86/u02/yd_91/seif_8/positive.xlog
+  expect: salted meat with milk is eating-forbidden and benefit-permitted
+- id: boundary_cooked_vs_pickled
+  scenario: xlog/scenarios/smicha86/u02/yd_91/seif_8/boundary.xlog
+  expect: cooking is benefit-forbidden, salting/pickling is not
+- id: provenance_expanded
+  scenario: xlog/scenarios/smicha86/u02/yd_91/seif_8/provenance.xlog
+  expect: all selected source-chain claims and supports are present
