@@ -2,20 +2,19 @@
 - Slice id: `smicha86_u05_s98_seif_5`
 - Branch: `encode/smicha86/u05/yd-98/seif-5`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u05/yd_98/seif_5/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 98:5`.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 98:5` after commentary and upstream source-chain expansion.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 98` | `xlog/evidence/smicha86/u05/yd_98/seif_5/sources/siman-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888; fetched through Sefaria MCP | all `claim_yd_98_5_*` ids |
-| `Shulchan Arukh, Yoreh De'ah 98:5` | `xlog/evidence/smicha86/u05/yd_98/seif_5/sources/seif-text.json` | Hebrew source fetched through Sefaria MCP | same |
-| `Shulchan Arukh, Yoreh De'ah 98:5` | `xlog/evidence/smicha86/u05/yd_98/seif_5/sources/seif-translations.json` | English translations fetched through Sefaria MCP | claim comprehension aid |
+## Second-Pass Source Expansion
+- Parsed existing `sources/seif-links.json`: 53 linked refs.
+- Selected 49 linked commentary/cross-reference refs and 2 upstream refs; skipped 4 later/off-target refs with reasons in `linked-source-selection.yaml`.
+- Fetched selected texts through Sefaria MCP only; direct non-MCP retrieval count is 0.
+- Added source-chain coverage for Tur, Beit Yosef, Taz, Shakh, Baer Hetev, Kaf HaChayim, Gra, Beer HaGolah, Peri Megadim, Kereti, Peleti, Nekudot HaKesef, Yad Avraham, and YD 92/94 cross-refs.
 
 ## Legal Claim Table
 | Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
@@ -27,6 +26,10 @@ Approval is semantic approval of the law encoding at the commit listed above; me
 | `claim_yd_98_5_rema_first_opinion_primary` | `YD 98:5` | Rema treats the first old-ben-yomo spoon opinion as primary. | rema_practical_ruling | no |
 | `claim_yd_98_5_earthenware_only_material_distinction` | `YD 98:5` | Some distinguish earthenware from purgeable utensils for utensil-neveilah treatment. | material_distinction_opinion | no |
 | `claim_yd_98_5_rema_good_to_be_stringent_material_distinction` | `YD 98:5` | Rema recommends stringency for the earthenware material-distinction view. | rema_stringency | no |
+| `claim_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement` | source chain | Tur/Beit Yosef transmit the spoon-measurement chain and Ramban dissent. | upstream_spoon_measurement_chain | no |
+| `claim_yd_98_5_source_chain_other_issur_loss_leniency` | source chain | Other-issur old-utensil stringency yields to known-amount measurement in loss cases. | other_issur_loss_boundary | no |
+| `claim_yd_98_5_source_chain_overnight_second_opinion_leniency` | source chain | An intervening night permits relying on the second opinion against known absorbed milk. | overnight_second_opinion_boundary | no |
+| `claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope` | source chain | Earthenware utensil-neveilah stringency is limited to absorbed issur, not new heter absorption. | earthenware_scope_boundary | no |
 
 ## XLOG Encoding Summary
 Changed files:
@@ -36,19 +39,21 @@ Changed files:
 - `xlog/goal-ledger.yaml`
 
 Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_5.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The scenario files encode expected behavior with XLOG constraints, including the second-pass loss, overnight, earthenware-scope, and source-chain provenance boundaries.
 
 ## Validation Scenarios
 | Scenario | Purpose | Validation model | Run evidence |
 | --- | --- | --- | --- |
 | positive | Core spoon-absorption measurement rules for known absorption, utensil no-CHANN, and old ben-yomo spoon measurement. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
 | negative | Incomplete spoon and earthenware categories do not trigger outcomes. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | New/non-ben-yomo known absorption is contrasted with old ben-yomo and non-earthenware boundaries. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Old ben-yomo first opinion versus dissent; utensil no-CHANN versus earthenware stringency. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
+| boundary | New/non-ben-yomo known absorption, old ben-yomo, non-earthenware, other-issur loss, overnight, and new-earthenware boundaries. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
+| conflict | Old ben-yomo first opinion versus dissent; utensil no-CHANN versus earthenware stringency; Taz/Ramban/Rema and earthenware-scope tensions. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
+| provenance | Direct and source-chain claims plus rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u05/yd_98/seif_5/validation-report.md`
+- Source selection: `xlog/evidence/smicha86/u05/yd_98/seif_5/linked-source-selection.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u05/yd_98/seif_5/second-pass-outcomes.yaml`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u05/yd_98/seif_5/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u05/yd_98/seif_5/explain/*.json`
 - Regression evidence: 71 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u05/yd_98/seif_5/regression/`

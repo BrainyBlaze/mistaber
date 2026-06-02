@@ -1,69 +1,565 @@
 slice_id: smicha86_u05_s98_seif_5
-generated_at: '2026-05-26T21:01:20Z'
+generated_at: '2026-06-02T21:46:28+00:00'
 claims:
-  - id: claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "If the amount of issur absorbed by a new spoon or non-ben-yomo spoon is known, such as an olive-bulk of milk later stirred into meat, only sixty against that known amount is needed."
-    normalized_claim: "Known spoon absorption requires sixty only against the known absorbed issur amount."
-    claim_role: known_absorbed_amount_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_5_new_spoon_known_absorbed_amount
-      - rule_yd_98_5_non_ben_yomo_known_absorbed_amount
-  - id: claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "The gloss says chaticha na'aseit neveilah is not applied to a utensil, even if prohibited matter was stirred with it."
-    normalized_claim: "A utensil's absorbed prohibition is not treated as chaticha na'aseit neveilah."
-    claim_role: utensil_no_chann_boundary
-    certainty: direct
-    rules:
-      - rule_yd_98_5_utensil_absorption_no_chann
-  - id: claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "For an old ben-yomo spoon, the measure is against the whole spoon because everything absorbed is forbidden and the absorbed amount is unknown."
-    normalized_claim: "An old ben-yomo spoon requires sixty against the whole spoon under the first opinion."
-    claim_role: old_ben_yomo_whole_spoon_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_5_old_ben_yomo_whole_spoon_measure
-  - id: claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "There is an opinion that even in the old ben-yomo spoon case, sixty is needed only against the olive-bulk it absorbed."
-    normalized_claim: "A dissenting view measures even an old ben-yomo spoon only against the known absorbed amount."
-    claim_role: old_ben_yomo_absorbed_amount_dissent
-    certainty: direct
-    rules:
-      - rule_yd_98_5_dissent_known_amount_old_ben_yomo
-  - id: claim_yd_98_5_rema_first_opinion_primary
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "Rema says the first reasoning is primary, as explained earlier regarding a drop of milk that fell on a pot."
-    normalized_claim: "Rema treats the first opinion, requiring whole-spoon measurement for an old ben-yomo spoon, as primary."
-    claim_role: rema_practical_ruling
-    certainty: direct
-    rules:
-      - rule_yd_98_5_rema_first_opinion_primary
-  - id: claim_yd_98_5_earthenware_only_material_distinction
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "Some distinguish only between earthenware and other utensils: earthenware cannot be purged by hagalah and is considered to become neveilah, unlike other utensils."
-    normalized_claim: "The material-distinction view treats earthenware as becoming neveilah because it cannot be purged, but does not do so for other utensils."
-    claim_role: material_distinction_opinion
-    certainty: direct
-    rules:
-      - rule_yd_98_5_earthenware_utensil_becomes_neveilah
-      - rule_yd_98_5_non_earthenware_utensil_not_neveilah
-  - id: claim_yd_98_5_rema_good_to_be_stringent_material_distinction
-    source_ref: ref_yd_98_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
-    source_span: "Rema concludes that it is good to be concerned for the stringent view."
-    normalized_claim: "Rema recommends stringency for the earthenware material-distinction view."
-    claim_role: rema_stringency
-    certainty: direct
-    rules:
-      - rule_yd_98_5_rema_stringency_for_earthenware_distinction
+- id: claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: If the amount of issur absorbed by a new spoon or non-ben-yomo spoon
+    is known, only sixty against that known amount is needed.
+  normalized_claim: Known spoon absorption requires sixty only against the known absorbed
+    issur amount.
+  claim_role: known_absorbed_amount_measurement
+  certainty: direct
+  rules:
+  - rule_yd_98_5_new_spoon_known_absorbed_amount
+  - rule_yd_98_5_non_ben_yomo_known_absorbed_amount
+  second_pass_outcome: refined
+  second_pass_note: Expanded by Tur/Beit Yosef, Shakh, Kaf HaChayim, and YD 92/94
+    cross-reference support for new and non-ben-yomo known-amount measurement.
+- id: claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: The gloss says chaticha na'aseit neveilah is not applied to a utensil,
+    even if prohibited matter was stirred with it.
+  normalized_claim: A utensil's absorbed prohibition is not treated as chaticha na'aseit
+    neveilah.
+  claim_role: utensil_no_chann_boundary
+  certainty: direct
+  rules:
+  - rule_yd_98_5_utensil_absorption_no_chann
+  second_pass_outcome: refined
+  second_pass_note: Refined by Shakh, Taz, Peri Megadim, Kereti, Peleti, and Kaf HaChayim
+    into absorbed-utensil and earthenware scope boundaries.
+- id: claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: For an old ben-yomo spoon, the measure is against the whole spoon because
+    everything absorbed is forbidden and the absorbed amount is unknown.
+  normalized_claim: An old ben-yomo spoon requires sixty against the whole spoon under
+    the first opinion.
+  claim_role: old_ben_yomo_whole_spoon_measurement
+  certainty: direct
+  rules:
+  - rule_yd_98_5_old_ben_yomo_whole_spoon_measure
+  second_pass_outcome: refined
+  second_pass_note: Expanded by Tur/Beit Yosef, Taz, Shakh, Gra, and Kaf HaChayim
+    as the primary/Rema whole-spoon measure for old ben-yomo unknown absorption.
+- id: claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: There is an opinion that even in the old ben-yomo spoon case, sixty
+    is needed only against the known absorbed amount.
+  normalized_claim: A dissenting view measures even an old ben-yomo spoon only against
+    the known absorbed amount.
+  claim_role: old_ben_yomo_absorbed_amount_dissent
+  certainty: direct
+  rules:
+  - rule_yd_98_5_dissent_known_amount_old_ben_yomo
+  second_pass_outcome: refined
+  second_pass_note: Anchored to the Ramban/Ran dissent as transmitted by Beit Yosef
+    and discussed by Taz, Shakh, and Kaf HaChayim.
+- id: claim_yd_98_5_rema_first_opinion_primary
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: Rema says the first reasoning is primary, as explained earlier regarding
+    a drop of milk that fell on a pot.
+  normalized_claim: Rema treats the first opinion, requiring whole-spoon measurement
+    for an old ben-yomo spoon, as primary.
+  claim_role: rema_practical_ruling
+  certainty: direct
+  rules:
+  - rule_yd_98_5_rema_first_opinion_primary
+  second_pass_outcome: refined
+  second_pass_note: Expanded by Taz, Kaf HaChayim, and YD 92/94 cross-references that
+    explain the practical primary ruling.
+- id: claim_yd_98_5_earthenware_only_material_distinction
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: 'Some distinguish only between earthenware and other utensils: earthenware
+    cannot be purged by hagalah and is considered to become neveilah, unlike other
+    utensils.'
+  normalized_claim: The material-distinction view treats earthenware as becoming neveilah
+    because it cannot be purged, but does not do so for other utensils.
+  claim_role: material_distinction_opinion
+  certainty: direct
+  rules:
+  - rule_yd_98_5_earthenware_utensil_becomes_neveilah
+  - rule_yd_98_5_non_earthenware_utensil_not_neveilah
+  second_pass_outcome: refined
+  second_pass_note: Refined by Shakh, Gra, Kereti, Peleti, and Nekudot HaKesef to
+    distinguish absorbed-issur earthenware from new heter absorption and purgeable
+    utensils.
+- id: claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+  source_ref: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: Rema concludes that it is good to be concerned for the stringent view.
+  normalized_claim: Rema recommends stringency for the earthenware material-distinction
+    view.
+  claim_role: rema_stringency
+  certainty: direct
+  rules:
+  - rule_yd_98_5_rema_stringency_for_earthenware_distinction
+  second_pass_outcome: refined
+  second_pass_note: Expanded by Kaf HaChayim and Baer Hetev into a no-loss stringency
+    with loss-case boundaries.
+- id: claim_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:63:1
+  - Tur, Yoreh De'ah 98
+  - Beit Yosef, Yoreh De'ah 98
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Tur and Beit Yosef transmit the YD 98:5 spoon chain for known
+    amount, old ben-yomo whole-spoon measure, and Ramban dissent.
+  claim_role: upstream_spoon_measurement_chain
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_taz_rema_ramban_split
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:8
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:14
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:64:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:65:1
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:23
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:25
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:12
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:14
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:8:1-7
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:17
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Taz frames the Beit Yosef/Rema/Ramban interpretive split on utensil
+    absorption and CHANN.
+  claim_role: taz_interpretive_split
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_taz_rema_ramban_split
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_new_non_ben_yomo_no_chann
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:17:1
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:19:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Shakh and Kaf HaChayim explain why new and non-ben-yomo spoons
+    need only known-amount measurement.
+  claim_role: new_non_ben_yomo_no_chann_chain
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_new_non_ben_yomo_no_chann
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_other_issur_loss_leniency
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:18:1
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:13
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:13
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:17:1-4
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:18:1
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:18
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Shakh and Baer Hetev preserve old-utensil stringency for other
+    issurim only outside loss cases.
+  claim_role: other_issur_loss_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_other_issur_loss_leniency
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_overnight_second_opinion_leniency
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:66:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Kaf HaChayim records reliance on the second opinion after an intervening
+    night.
+  claim_role: overnight_second_opinion_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_overnight_second_opinion_leniency
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Yad Avraham on Shulchan Arukh, Yoreh Deah 98:7
+  - Yad Avraham on Shulchan Arukh, Yoreh Deah 98:6
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:22:1
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:15
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:67:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:68:1
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:22
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:19:1
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:22:1
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:15
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:16
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:19
+  - Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:3
+  - Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:4
+  - Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:5
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Shakh, Kaf HaChayim, and Nekudot HaKesef limit earthenware CHANN
+    to absorbed issur, not new heter absorption.
+  claim_role: earthenware_scope_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_purgeable_utensil_boundary
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:21:1
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:21
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:26
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:21:1
+  - Peleti on Shulchan Arukh, Yoreh De'ah 98:8
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Gra, Peleti, and Kereti preserve the purgeable-utensil boundary
+    because hagalah can separate absorbed prohibition.
+  claim_role: purgeable_utensil_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_purgeable_utensil_boundary
+  second_pass_outcome: added
+- id: claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:20:1
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:24
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:20:1
+  - Shulchan Arukh, Yoreh De'ah 92
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 94:6
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:37:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:50:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:55:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:78:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: YD 92 and YD 94 cross-references reinforce the old ben-yomo pot/spoon
+    and new/non-ben-yomo distinctions.
+  claim_role: yd_92_94_crossref_chain
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+  second_pass_outcome: added
+first_pass_rule_outcomes:
+- rule_id: rule_yd_98_5_new_spoon_known_absorbed_amount
+  claim_id: claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+  second_pass_outcome: refined
+  note: Expanded by Tur/Beit Yosef, Shakh, Kaf HaChayim, and YD 92/94 cross-reference
+    support for new and non-ben-yomo known-amount measurement.
+- rule_id: rule_yd_98_5_non_ben_yomo_known_absorbed_amount
+  claim_id: claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+  second_pass_outcome: refined
+  note: Expanded by Tur/Beit Yosef, Shakh, Kaf HaChayim, and YD 92/94 cross-reference
+    support for new and non-ben-yomo known-amount measurement.
+- rule_id: rule_yd_98_5_utensil_absorption_no_chann
+  claim_id: claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+  second_pass_outcome: refined
+  note: Refined by Shakh, Taz, Peri Megadim, Kereti, Peleti, and Kaf HaChayim into
+    absorbed-utensil and earthenware scope boundaries.
+- rule_id: rule_yd_98_5_old_ben_yomo_whole_spoon_measure
+  claim_id: claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+  second_pass_outcome: refined
+  note: Expanded by Tur/Beit Yosef, Taz, Shakh, Gra, and Kaf HaChayim as the primary/Rema
+    whole-spoon measure for old ben-yomo unknown absorption.
+- rule_id: rule_yd_98_5_dissent_known_amount_old_ben_yomo
+  claim_id: claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+  second_pass_outcome: refined
+  note: Anchored to the Ramban/Ran dissent as transmitted by Beit Yosef and discussed
+    by Taz, Shakh, and Kaf HaChayim.
+- rule_id: rule_yd_98_5_rema_first_opinion_primary
+  claim_id: claim_yd_98_5_rema_first_opinion_primary
+  second_pass_outcome: refined
+  note: Expanded by Taz, Kaf HaChayim, and YD 92/94 cross-references that explain
+    the practical primary ruling.
+- rule_id: rule_yd_98_5_earthenware_utensil_becomes_neveilah
+  claim_id: claim_yd_98_5_earthenware_only_material_distinction
+  second_pass_outcome: refined
+  note: Refined by Shakh, Gra, Kereti, Peleti, and Nekudot HaKesef to distinguish
+    absorbed-issur earthenware from new heter absorption and purgeable utensils.
+- rule_id: rule_yd_98_5_non_earthenware_utensil_not_neveilah
+  claim_id: claim_yd_98_5_earthenware_only_material_distinction
+  second_pass_outcome: refined
+  note: Refined by Shakh, Gra, Kereti, Peleti, and Nekudot HaKesef to distinguish
+    absorbed-issur earthenware from new heter absorption and purgeable utensils.
+- rule_id: rule_yd_98_5_rema_stringency_for_earthenware_distinction
+  claim_id: claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+  second_pass_outcome: refined
+  note: Expanded by Kaf HaChayim and Baer Hetev into a no-loss stringency with loss-case
+    boundaries.
+source_refs:
+- ref_id: ref_yd_98_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:5
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/seif-text.json
+  used_for_claims:
+  - claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+  - claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+  - claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+  - claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+  - claim_yd_98_5_rema_first_opinion_primary
+  - claim_yd_98_5_earthenware_only_material_distinction
+  - claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+- ref_id: ref_yd_98_5_source_chain_01
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:8
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_98_8.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_02
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 98:7
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/yad_avraham_on_shulchan_arukh_yoreh_deah_98_7.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_03
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 98:6
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/yad_avraham_on_shulchan_arukh_yoreh_deah_98_6.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_04
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:17:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_17_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_new_non_ben_yomo_no_chann
+- ref_id: ref_yd_98_5_source_chain_05
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:18:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_18_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_06
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:19:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_19_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_new_non_ben_yomo_no_chann
+- ref_id: ref_yd_98_5_source_chain_07
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:20:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_20_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_08
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:21:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_21_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_purgeable_utensil_boundary
+- ref_id: ref_yd_98_5_source_chain_09
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:22:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_22_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_10
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:13
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_98_13.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_11
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:14
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_98_14.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_12
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:15
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_98_15.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_13
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:63:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_63_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement
+- ref_id: ref_yd_98_5_source_chain_14
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:64:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_64_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_15
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:65:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_65_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_16
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:66:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_66_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_overnight_second_opinion_leniency
+- ref_id: ref_yd_98_5_source_chain_17
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:67:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_67_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_18
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:68:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_68_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_19
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:21
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_21.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_purgeable_utensil_boundary
+- ref_id: ref_yd_98_5_source_chain_20
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:22
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_22.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_21
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:23
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_23.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_22
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:24
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_24.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_23
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:25
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_25.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_24
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:26
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_26.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_purgeable_utensil_boundary
+- ref_id: ref_yd_98_5_source_chain_25
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:12
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_98_12.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_26
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:13
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_98_13.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_27
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:14
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_98_14.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_28
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:8:1-7
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_mishbezot_zahav_98_8_1_7.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_29
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:17:1-4
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_17_1_4.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_30
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:18:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_18_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_31
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:19:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_19_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_32
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:20:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_20_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_33
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:21:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_21_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_purgeable_utensil_boundary
+- ref_id: ref_yd_98_5_source_chain_34
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:22:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_22_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_35
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:15
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_15.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_36
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:16
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_16.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_37
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:17
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_17.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_taz_rema_ramban_split
+- ref_id: ref_yd_98_5_source_chain_38
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:18
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_18.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_other_issur_loss_leniency
+- ref_id: ref_yd_98_5_source_chain_39
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:19
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_19.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_40
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 98:8
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/peleti_on_shulchan_arukh_yoreh_deah_98_8.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_purgeable_utensil_boundary
+- ref_id: ref_yd_98_5_source_chain_41
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:3
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/nekudot_hakesef_on_shulchan_arukh_yoreh_deah_98_3.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_42
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:4
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/nekudot_hakesef_on_shulchan_arukh_yoreh_deah_98_4.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_43
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:5
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/nekudot_hakesef_on_shulchan_arukh_yoreh_deah_98_5.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_earthenware_absorbed_issur_scope
+- ref_id: ref_yd_98_5_source_chain_44
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/shulchan_arukh_yoreh_deah_92.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_45
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 94:6
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_94_6.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_46
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:37:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_37_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_47
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:50:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_50_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_48
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:55:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_55_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_49
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:78:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_78_1.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_yd_92_94_pot_spoon_crossref
+- ref_id: ref_yd_98_5_source_chain_50
+  sefaria_ref: Tur, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/upstream/tur_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement
+- ref_id: ref_yd_98_5_source_chain_51
+  sefaria_ref: Beit Yosef, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_5/sources/upstream/beit_yosef_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_5_source_chain_tur_beit_yosef_spoon_measurement
 open_questions: []
