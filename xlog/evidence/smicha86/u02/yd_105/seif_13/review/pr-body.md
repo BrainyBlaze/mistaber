@@ -2,23 +2,24 @@
 - Slice id: `smicha86_u02_s105_seif_13`
 - Branch: `encode/smicha86/u02/yd-105/seif-13`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_13/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:13` after commentary/upstream source-chain expansion.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP; direct HTTP and copied source text were not used.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:13` after commentary/upstream source-chain expansion and mandatory second-pass re-encoding.
+All source material was fetched through Sefaria MCP.
 
-## Second-Pass Source Chain
-- Selected linked sources: 25
-- Skipped linked sources: 1 (`Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 96:49:1`, off-siman quoting link)
-- Selection ledger: `xlog/evidence/smicha86/u02/yd_105/seif_13/linked-source-selection.yaml`
-- Fetch ledger: `xlog/evidence/smicha86/u02/yd_105/seif_13/source-fetch-log.yaml`
-- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_13/second-pass-outcomes.yaml`
-
-The expanded chain includes Taz, Yad Avraham, Shakh/Siftei Kohen, Shulchan Arukh YD 95, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, and Rabbi Akiva Eiger. Rambam, Mishnah, Torah, Tur, or Talmud sources are in scope when relevant, but no such direct upstream ref was selected for this seif's fetched linked chain.
+## Source-Chain Expansion
+- Parsed existing source links: `xlog/evidence/smicha86/u02/yd_105/seif_13/sources/seif-links.json`
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_13/linked-source-selection.yaml`
+- Selected linked sources: 25; skipped linked sources: 1
+- Selected families include Taz, Yad Avraham, Shakh/Siftei Kohen, Shulchan Arukh YD 95, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, and Rabbi Akiva Eiger.
+- Rambam, Mishnah, Torah, Tur, and Talmud sources remain in scope when relevant; no such direct upstream ref was selected for this seif's fetched linked chain.
+- Direct HTTP source retrieval: 0; manual/copied source retrieval: 0
+- Source claim refresh: 34 claims and 35 rule-support links in `source-claims.yaml`
+- Second-pass outcomes: 3 first-pass claims and 4 first-pass rules covered; uncovered first-pass claims/rules: 0
+- Ontology grounding rerun: 17/17 public predicate decisions reused canonical predicates with high confidence.
 
 ## What Changed In The Second Pass
 - Preserved and refined the salt/spice-in-meat-bowl permission with clean/no-attached-issur and sharp-spice rationale boundaries.
@@ -26,41 +27,41 @@ The expanded chain includes Taz, Yad Avraham, Shakh/Siftei Kohen, Shulchan Arukh
 - Added a moist/liquid boundary review outcome from Pitchei Teshuva/Rabbi Akiva Eiger rather than broadening the dry-food permission.
 - Kept linked source-chain provenance in `smicha86_u02_s105_seif_13_sources.xlog` so normative runtime scenarios stay bounded.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted` | `YD 105:13` | Salt/spices in a clean meat bowl may be placed into milk when no attached issur is present. | rule | no |
-| `claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption` | `YD 105:13` | Dry food in a clean forbidden vessel is permitted and does not absorb from the vessel. | extension | no |
-| `claim_yd_105_13_lchatchila_stringency_praiseworthy` | `YD 105:13` | Optional lchatchila stringency is praiseworthy, not a prohibition. | authority_custom | no |
-| `claim_yd_105_13_salting_does_not_extract_vessel_absorption` | linked Shakh/Gra/Ba'er Hetev/Pitchei Teshuva/Rabbi Akiva Eiger | Salting does not extract absorbed taste from vessels. | rationale | no |
-| `claim_yd_105_13_sharp_spice_not_nat_bar_nat` | linked Shakh/Ba'er Hetev/Gra/YD 95 | Sharp salt/spice is not encoded as a generic nat-bar-nat case. | rationale | no |
-| `claim_yd_105_13_dry_issur_vessel_lchatchila_permitted` | linked Yad Avraham/Shakh/Gra/Kaf HaChayim | Completely dry food may be placed in a clean forbidden vessel lchatchila. | lchatchila_refinement | no |
-| `claim_yd_105_13_clean_vessel_presumption` | linked Shakh/Kaf HaChayim/Pri Megadim | An unspecified vessel is presumed clean absent attached issur. | boundary | no |
-| `claim_yd_105_13_attached_issur_boundary` | linked Gra/Rema wording | Attached issur blocks the clean-vessel permission. | boundary | no |
-| `claim_yd_105_13_moist_liquid_boundary_review` | linked Pitchei Teshuva/Rabbi Akiva Eiger | Moist/liquid cases are not covered by the dry-food lchatchila permission. | boundary | no |
-
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13.xlog`
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13_sources.xlog`
-- `xlog/scenarios/smicha86/u02/yd_105/seif_13/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_105/seif_13/**`
-- `xlog/goal-ledger.yaml`
-
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Salt/spice permission plus source-chain rationale. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Attached issur and moist/liquid boundaries block broad dry-vessel permission. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Presumed-clean dry forbidden vessel receives the clean-vessel permission. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Lchatchila permission and optional praiseworthy stringency coexist. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Base, second-pass, and linked source-chain claims/supports are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
+## Evidence Files
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_13/linked-source-selection.yaml`
+- Source fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_13/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_13/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_13/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_105/seif_13/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_13/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_13/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_13/explain/*.json`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_13/evidence-manifest.yaml`
+- QA run: `xlog/evidence/smicha86/u02/yd_105/seif_13/qa-run.yaml`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_105/seif_13/*.xlog`
+- Run transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_13/transcripts/*.run.txt`
+- Explain JSON: `xlog/evidence/smicha86/u02/yd_105/seif_13/explain/*.json`
+
+## Machine Validation
+| Scenario | Output rows | Status |
+| --- | ---: | --- |
+| positive | 3 | pass |
+| negative | 2 | pass |
+| boundary | 3 | pass |
+| conflict | 6 | pass |
+| provenance | 69 | pass |
+
+Validation used real `xlog run` and `xlog explain --format json` scenario execution with `--memory-mb 16`.
+Regression scenarios for YD 87:1 through YD 87:11 and YD 105:1 through YD 105:12 passed.
+
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -72,8 +73,6 @@ Changed files:
 - [ ] Evidence links are complete.
 
 ## Required Verdict
-Paste one verdict block in a PR comment:
-
 ```yaml
 human_verdict:
   slice_id: "smicha86_u02_s105_seif_13"
@@ -83,8 +82,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: `approved`, `changes_requested`, `domain_escalation_required`.
