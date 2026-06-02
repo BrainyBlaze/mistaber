@@ -1,94 +1,126 @@
 slice_id: smicha86_u01_s87_seif_1
-generated_at: '2026-05-31T09:43:00Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-02T18:16:21+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
 source_chain_iteration: second_pass_commentary_expanded
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
-    purpose: "Cooked meat-with-milk case produces Torah-level cooking, eating, and benefit prohibitions."
-    source_claims:
-      - claim_yd_87_1_torah_cooking
-      - claim_yd_87_1_torah_eating
-      - claim_yd_87_1_torah_benefit
-    expected_outputs:
-      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_cooking)"
-      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_eating)"
-      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_benefit)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
-    purpose: "Meat without milk does not trigger this seif's meat-with-milk outcomes."
-    source_claims:
-      - claim_yd_87_1_cooked_condition
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
-    purpose: "Expanded commentary boundaries cover non-Torah benefit, rabbinic benefit, pickling/salting, and unusual eating or benefit."
-    source_claims:
-      - claim_yd_87_1_cooked_condition
-      - claim_yd_87_1_rema_benefit_non_torah
-      - claim_yd_87_1_taz_standard_benefit_permission
-      - claim_yd_87_1_shach_rabbinic_benefit_permission
-      - claim_yd_87_1_maharshal_benefit_stringency
-      - claim_yd_87_1_shach_pickling_salting_boundary
-      - claim_yd_87_1_unusual_eating_benefit_prohibited
-      - claim_yd_87_1_pitchei_unusual_eating_prohibited
-    expected_outputs:
-      - "normative_outcome(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)"
-      - "normative_outcome(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)"
-      - "normative_outcome(maharshal, case_non_cooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)"
-      - "normative_outcome(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_shach_rabbinic_benefit_permission)"
-      - "normative_outcome(mechaber, case_pickled_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)"
-      - "normative_outcome(mechaber, case_salted_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)"
-      - "normative_outcome(mechaber, case_unusual_eating, prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited)"
-      - "normative_outcome(mechaber, case_unusual_benefit, prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
-    purpose: "Authority-sensitive case keeps non-cooked eating prohibition, Rema/Taz benefit permission, and Maharshal strictness separate."
-    source_claims:
-      - claim_yd_87_1_rabbinic_all_forms
-      - claim_yd_87_1_rema_benefit_non_torah
-      - claim_yd_87_1_taz_standard_benefit_permission
-      - claim_yd_87_1_maharshal_benefit_stringency
-    expected_outputs:
-      - "normative_outcome(mechaber, case_uncooked_eating, prohibited, claim_yd_87_1_rabbinic_all_forms)"
-      - "normative_outcome(rema, case_uncooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)"
-      - "normative_outcome(rema, case_uncooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)"
-      - "normative_outcome(maharshal, case_uncooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)"
-    required_if: "authority gloss or claim qualification is present"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
-    purpose: "Rules and source claims can be queried from the executable program."
-    source_claims:
-      - claim_yd_87_1_torah_cooking
-      - claim_yd_87_1_torah_eating
-      - claim_yd_87_1_torah_benefit
-      - claim_yd_87_1_cooked_condition
-      - claim_yd_87_1_rabbinic_all_forms
-      - claim_yd_87_1_rema_benefit_non_torah
-      - claim_yd_87_1_rambam_cooking_eating_benefit
-      - claim_yd_87_1_talmud_threefold_derivation
-      - claim_yd_87_1_torah_repeated_verses
-      - claim_yd_87_1_shach_pickling_salting_boundary
-      - claim_yd_87_1_gra_fire_cooking_boundary
-      - claim_yd_87_1_taz_standard_benefit_permission
-      - claim_yd_87_1_maharshal_benefit_stringency
-      - claim_yd_87_1_shach_rabbinic_benefit_permission
-      - claim_yd_87_1_unusual_eating_benefit_prohibited
-      - claim_yd_87_1_pitchei_unusual_eating_prohibited
-      - claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic
-    expected_outputs:
-      - "source_claim(claim_yd_87_1_torah_cooking, ref_yd_87_1, _)"
-      - "source_claim(claim_yd_87_1_torah_eating, ref_yd_87_1, _)"
-      - "source_claim(claim_yd_87_1_torah_benefit, ref_yd_87_1, _)"
-      - "source_claim(claim_yd_87_1_cooked_condition, ref_yd_87_1, _)"
-      - "source_claim(claim_yd_87_1_rabbinic_all_forms, ref_yd_87_1, _)"
-      - "source_claim(claim_yd_87_1_rema_benefit_non_torah, ref_yd_87_1, _)"
-      - "supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_cooking)"
-      - "supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_eating)"
-      - "supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit)"
-      - "supports_claim(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition)"
-      - "supports_claim(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms)"
-      - "supports_claim(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah)"
+- id: positive
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+  purpose: Cooked meat-with-milk case produces Torah-level cooking, eating, and benefit
+    prohibitions.
+  source_claims:
+  - claim_yd_87_1_torah_cooking
+  - claim_yd_87_1_torah_eating
+  - claim_yd_87_1_torah_benefit
+  expected_outputs:
+  - normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_cooking)
+  - normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_eating)
+  - normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_benefit)
+- id: negative
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
+  purpose: Meat without milk does not trigger this seif's meat-with-milk outcomes.
+  source_claims:
+  - claim_yd_87_1_cooked_condition
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
+  purpose: Expanded commentary boundaries cover non-Torah benefit, rabbinic benefit,
+    pickling/salting, and unusual eating or benefit.
+  source_claims:
+  - claim_yd_87_1_cooked_condition
+  - claim_yd_87_1_rema_benefit_non_torah
+  - claim_yd_87_1_taz_standard_benefit_permission
+  - claim_yd_87_1_shach_rabbinic_benefit_permission
+  - claim_yd_87_1_maharshal_benefit_stringency
+  - claim_yd_87_1_shach_pickling_salting_boundary
+  - claim_yd_87_1_unusual_eating_benefit_prohibited
+  - claim_yd_87_1_pitchei_unusual_eating_prohibited
+  expected_outputs:
+  - normative_outcome(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)
+  - normative_outcome(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)
+  - normative_outcome(maharshal, case_non_cooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)
+  - normative_outcome(rema, case_rabbinic_benefit, permitted, claim_yd_87_1_shach_rabbinic_benefit_permission)
+  - normative_outcome(mechaber, case_pickled_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)
+  - normative_outcome(mechaber, case_salted_meat_milk, not_torah_prohibited, claim_yd_87_1_shach_pickling_salting_boundary)
+  - normative_outcome(mechaber, case_unusual_eating, prohibited, claim_yd_87_1_pitchei_unusual_eating_prohibited)
+  - normative_outcome(mechaber, case_unusual_benefit, prohibited, claim_yd_87_1_unusual_eating_benefit_prohibited)
+- id: conflict
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
+  purpose: Authority-sensitive case keeps non-cooked eating prohibition, Rema/Taz
+    benefit permission, and Maharshal strictness separate.
+  source_claims:
+  - claim_yd_87_1_rabbinic_all_forms
+  - claim_yd_87_1_rema_benefit_non_torah
+  - claim_yd_87_1_taz_standard_benefit_permission
+  - claim_yd_87_1_maharshal_benefit_stringency
+  expected_outputs:
+  - normative_outcome(mechaber, case_uncooked_eating, prohibited, claim_yd_87_1_rabbinic_all_forms)
+  - normative_outcome(rema, case_uncooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)
+  - normative_outcome(rema, case_uncooked_benefit, permitted, claim_yd_87_1_taz_standard_benefit_permission)
+  - normative_outcome(maharshal, case_uncooked_benefit, prohibited, claim_yd_87_1_maharshal_benefit_stringency)
+  required_if: authority gloss or claim qualification is present
+- id: provenance
+  file: xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
+  purpose: Rules and source claims can be queried from the executable program.
+  source_claims:
+  - claim_yd_87_1_torah_cooking
+  - claim_yd_87_1_torah_eating
+  - claim_yd_87_1_torah_benefit
+  - claim_yd_87_1_cooked_condition
+  - claim_yd_87_1_rabbinic_all_forms
+  - claim_yd_87_1_rema_benefit_non_torah
+  - claim_yd_87_1_rambam_cooking_eating_benefit
+  - claim_yd_87_1_talmud_threefold_derivation
+  - claim_yd_87_1_torah_repeated_verses
+  - claim_yd_87_1_shach_pickling_salting_boundary
+  - claim_yd_87_1_gra_fire_cooking_boundary
+  - claim_yd_87_1_taz_standard_benefit_permission
+  - claim_yd_87_1_maharshal_benefit_stringency
+  - claim_yd_87_1_shach_rabbinic_benefit_permission
+  - claim_yd_87_1_unusual_eating_benefit_prohibited
+  - claim_yd_87_1_pitchei_unusual_eating_prohibited
+  - claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic
+  expected_outputs:
+  - source_claim(claim_yd_87_1_cooked_condition, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_gra_fire_cooking_boundary, ref_gra_yd_87_1, _)
+  - source_claim(claim_yd_87_1_maharshal_benefit_stringency, ref_taz_yd_87_1, _)
+  - source_claim(claim_yd_87_1_pitchei_unusual_eating_prohibited, ref_pitchei_teshuva_yd_87_1,
+    _)
+  - source_claim(claim_yd_87_1_pri_megadim_non_torah_cooking_rabbinic, ref_pri_megadim_mz_yd_87_1,
+    _)
+  - source_claim(claim_yd_87_1_rabbinic_all_forms, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_rambam_cooking_eating_benefit, ref_rambam_forbidden_foods_9_1,
+    _)
+  - source_claim(claim_yd_87_1_rema_benefit_non_torah, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_shach_pickling_salting_boundary, ref_pri_megadim_sd_yd_87_1,
+    _)
+  - source_claim(claim_yd_87_1_shach_pickling_salting_boundary, ref_shach_yd_87_1_1,
+    _)
+  - source_claim(claim_yd_87_1_shach_rabbinic_benefit_permission, ref_shach_yd_87_2_1,
+    _)
+  - source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_beer_hagolah_yd_87_1,
+    _)
+  - source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_bekhorot_6b_11, _)
+  - source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_chullin_115b_18, _)
+  - source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_kiddushin_57b_9, _)
+  - source_claim(claim_yd_87_1_talmud_threefold_derivation, ref_nazir_37a_12, _)
+  - source_claim(claim_yd_87_1_taz_standard_benefit_permission, ref_taz_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_benefit, ref_tur_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_benefit, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_cooking, ref_tur_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_cooking, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_eating, ref_tur_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_eating, ref_yd_87_1, _)
+  - source_claim(claim_yd_87_1_torah_repeated_verses, ref_torah_deuteronomy_14_21,
+    _)
+  - source_claim(claim_yd_87_1_torah_repeated_verses, ref_torah_exodus_23_19, _)
+  - source_claim(claim_yd_87_1_torah_repeated_verses, ref_torah_exodus_34_26, _)
+  - source_claim(claim_yd_87_1_unusual_eating_benefit_prohibited, ref_kaf_hachayim_yd_87_1_1,
+    _)
+  - supports_claim(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition)
+  - supports_claim(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms)
+  - supports_claim(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah)
+  - supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit)
+  - supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_cooking)
+  - supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_eating)

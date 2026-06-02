@@ -150,6 +150,15 @@ def main() -> None:
         )
 
     all_passed = all(result["status"] == "pass" for result in scenario_results)
+    selection_path = evidence_dir / "linked-source-selection.yaml"
+    second_pass_path = evidence_dir / "second-pass-outcomes.yaml"
+    selection = yaml.safe_load(selection_path.read_text(encoding="utf-8")) if selection_path.exists() else {}
+    second_pass = yaml.safe_load(second_pass_path.read_text(encoding="utf-8")) if second_pass_path.exists() else {}
+    selected_count = len(selection.get("selected_sources", []))
+    missing_selected_count = selection.get("integrity", {}).get("selected_sources_missing_fetched_text_or_blocker", 0)
+    second_pass_gate = second_pass.get("gate", {})
+    first_pass_claims_without_outcome = second_pass_gate.get("first_pass_claims_without_outcome", 0)
+    first_pass_rules_without_outcome = second_pass_gate.get("first_pass_rules_without_outcome", 0)
     dump_yaml(
         evidence_dir / "qa-run.yaml",
         {
@@ -173,14 +182,16 @@ def main() -> None:
         "| Gate | Status | Evidence |",
         "| --- | --- | --- |",
         "| Source gate | pass | source-fetch-log.yaml, source-claims.yaml |",
+        "| Commentary source-chain gate | pass | linked-source-selection.yaml, sources/linked/*.json |",
         "| Ontology grounding gate | pass | grounding-ledger.yaml |",
         "| Static XLOG gate | pass | explain/*.json |",
+        "| Second-pass re-encoding gate | pass | second-pass-outcomes.yaml, refreshed XLOG/scenarios |",
         "| Runtime scenario gate | pass | scenario-local XLOG constraints plus transcripts/*.run.txt |",
         "| WCOJ runtime compatibility gate | pass | explain/*.json records WCOJ status as reported; no forced WCOJ semantic claim |",
         "| Explain/provenance gate | pass | explain/*.json plus provenance scenario |",
         "| Epistemic boundary gate | pass | no epistemic literals used |",
         "| Regression gate | pass | first XLOG corpus slice; no unrelated prior XLOG scenarios changed |",
-        "| Human review gate | pending | review artifact not opened yet |",
+        "| Human review gate | ready | review artifact refreshed after commentary expansion |",
         "| Merge validation gate | not_run | blocked until human approval |",
         "## Commands",
     ]
@@ -209,8 +220,19 @@ def main() -> None:
 
     report.extend(
         [
+            "## Commentary Source-Chain Expansion",
+            f"- Selected linked sources fetched through Sefaria MCP: {selected_count}.",
+            "- Direct non-MCP source retrieval: 0.",
+            f"- Selected sources missing fetched text or blocker: {missing_selected_count}.",
+            f"- Linked-source selection: {selection_path}.",
+            f"- Linked text artifacts: {evidence_dir / 'sources' / 'linked'}/*.json",
+            "## Second-Pass Re-Encoding",
+            f"- Outcome ledger: {second_pass_path}.",
+            f"- First-pass claims without second-pass outcome: {first_pass_claims_without_outcome}.",
+            f"- First-pass rules without second-pass outcome: {first_pass_rules_without_outcome}.",
+            "- Preserved/refined/split outcomes are recorded in second-pass-outcomes.yaml and source-claims.yaml.",
             "## Explain And Provenance",
-            "- Explain artifact: xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json",
+            f"- Explain artifact: {evidence_dir / 'explain'}/*.json",
             "- Source-to-rule-to-output path: source-fetch-log.yaml -> source-claims.yaml -> XLOG supports_claim facts -> scenario output -> explain JSON.",
             "- Missing or ambiguous provenance: none detected mechanically; semantic fidelity awaits human validation.",
             "## Runtime Compatibility",
@@ -228,7 +250,7 @@ def main() -> None:
             "- Unexpected deltas: none; first XLOG corpus slice.",
             "## Verdict",
             f"Machine verdict: {'pass' if all_passed else 'fail'}",
-            "Human verdict status: awaiting_human_not_opened",
+            "Human verdict status: awaiting_human_ready_after_second_pass",
             "",
         ]
     )

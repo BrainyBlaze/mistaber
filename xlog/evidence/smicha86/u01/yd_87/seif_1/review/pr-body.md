@@ -54,11 +54,11 @@ No new public predicates were introduced. The ontology grounding ledger was reru
 | negative | 0 | pass |
 | boundary | 11 | pass |
 | conflict | 4 | pass |
-| provenance | 41 | pass |
+| provenance | 50 | pass |
 
 Both `xlog run` and `xlog explain --format json` passed for every scenario. Full transcripts and explain JSON are under `xlog/evidence/smicha86/u01/yd_87/seif_1/`.
 
-Direct scenario rows: positive 3, negative 0, boundary 11, conflict 4, provenance 41.
+Direct scenario rows: positive 3, negative 0, boundary 11, conflict 4, provenance 50.
 
 ## Human Validation Checklist
 
