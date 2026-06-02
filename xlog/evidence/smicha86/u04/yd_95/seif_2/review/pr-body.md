@@ -19,6 +19,18 @@ Included direct text, Taz, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, Gra, B
 - Direct/Rema: sharp food cooked in a meat vessel or crushed in a meat mortar is forbidden with milk until sixty; minor spice alone does not create sharp-food status.
 - Source-chain: egg-shell absorption, Talmud/Rambam nat-bar-nat basis, Rema custom, vessel/iruy boundary, not-ben-yomo permission, charif exception, minor-spice boundary, and Torah/Mishnah/Rambam meat-milk baseline.
 
+## Second-Pass Re-encoding
+Every first-pass claim and rule was reviewed after linked commentary and upstream source-chain expansion:
+- `refined`: dairy-pot egg permission now carries clean-vessel and egg-shell absorption boundaries.
+- `refined`: meat-pot egg prohibition remains tied to shell absorption.
+- `refined`: Rema lchatchila stringency and bedieved permission are separated as distinct custom outcomes.
+- `refined`: opposite-vessel placement, only-placed-on-vessel, and not-ben-yomo permissions remain distinct boundary cases.
+- `refined`: sharp-food absorbed-taste stringency and minor-spice exclusion are preserved through the charif source chain.
+- `rejected`: none.
+- `escalated`: none.
+
+No public predicates were added; the encoding reused canonical source, authority, case-category, condition, outcome, and conflict predicates. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_2/second-pass-outcomes.yaml`.
+
 ## Validation Scenarios
 | Scenario | Purpose | Run evidence |
 | --- | --- | --- |
@@ -32,6 +44,7 @@ Included direct text, Taz, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, Gra, B
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_2/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_2/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_2/explain/*.json`
+- Direct scenario rows: positive 1, negative 1, boundary 11, conflict 2, provenance 128.
 
 ## Required Verdict
 ```yaml
@@ -42,4 +55,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `changes_requested`, `domain_escalation_required`.
+Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
