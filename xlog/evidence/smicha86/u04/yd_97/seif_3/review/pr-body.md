@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s97_seif_3`
 - Branch: `encode/smicha86/u04/yd-97/seif-3`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_97/seif_3/evidence-manifest.yaml`
 
@@ -40,8 +40,8 @@ Every first-pass claim and rule was reviewed after source-chain expansion:
 - `refined`: small-oven bread/fish prohibitions now carry lchatchila reicha reasoning and fish-as-issur-not-danger scope.
 - `refined`: large-open-oven permission now records floor-vs-cavity measurement dispute.
 - `preserved`: covered roast and covered pastida opening exceptions.
-- `rejected`: none.
-- `escalated`: none.
+- rejected: none.
+- escalated: none.
 
 No public predicates were added; the encoding reused `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `legal_category`, `condition`, `exception_to`, `normative_outcome`, and `conflict`.
 
@@ -59,6 +59,9 @@ No public predicates were added; the encoding reused `source_ref`, `source_claim
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_97/seif_3/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_97/seif_3/explain/*.json`
 - Direct scenario rows: positive 5, negative 0, boundary 9, conflict 5, provenance 28.
+- Source refs: `39`; Source claims: 14; Supports: 14.
+- Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_97/seif_3/second-pass-outcomes.yaml`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s97_seif_3 --evidence-dir xlog/evidence/smicha86/u04/yd_97/seif_3 --scenario-dir xlog/scenarios/smicha86/u04/yd_97/seif_3 --module-path xlog/programs --memory-mb 16`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_97/seif_3/evidence-manifest.yaml`
 
 ## Required Verdict
@@ -71,4 +74,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
