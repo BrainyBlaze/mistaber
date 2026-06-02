@@ -1,13 +1,18 @@
 slice_id: smicha86_u04_s97_seif_2
-generated_at: '2026-06-02T13:35:29+00:00'
+generated_at: '2026-06-02T14:48:32+00:00'
 source_chain_expansion_required: true
 semantic_decomposition_rerun: true
 ontology_grounding_rerun: true
 selected_source_selection_refs: 16
 upstream_artifacts: 11
 skipped_refs_after_fetch: 0
+selected_linked_sources_missing_fetched_text_or_blocker: 0
+skipped_linked_sources_missing_reason: 0
 direct_claims: 3
 source_chain_claims: 7
+source_ref_fact_count: 28
+source_claim_fact_count: 10
+supports_claim_fact_count: 10
 program_artifact: xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_2.xlog
 policy:
   mandatory_second_pass_reencoding: true
@@ -53,6 +58,22 @@ first_pass_rules:
     outcome: refined
     reason: "Rule preserved for Mechaber world and supplemented with source_chain bukhya-inside-coals rule."
 
+first_pass_claim_outcomes:
+  - id: claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
+    outcome: refined
+  - id: claim_yd_97_2_internal_white_hot_permits_bread_after_kashering
+    outcome: preserved
+  - id: claim_yd_97_2_bukhya_external_heating_not_sufficient
+    outcome: refined
+
+first_pass_rule_outcomes:
+  - id: rule_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot
+    outcome: refined
+  - id: rule_yd_97_2_internal_white_hot_permits_bread_after_kashering
+    outcome: preserved
+  - id: rule_yd_97_2_bukhya_external_heating_not_sufficient
+    outcome: refined
+
 new_second_pass_claims:
   - claim_yd_97_2_source_chain_visible_fat_requires_internal_heating
   - claim_yd_97_2_source_chain_sugya_rambam_tur_baseline
@@ -63,6 +84,12 @@ new_second_pass_claims:
   - claim_yd_97_2_source_chain_upstream_meat_milk_baseline
 
 scenario_refresh:
+  memory_mb: 16
+  positive_rows: 4
+  negative_rows: 0
+  boundary_rows: 8
+  conflict_rows: 4
+  provenance_rows: 20
   positive: Tail-fat smeared oven and external-heated bukhya prohibition rows are expected.
   negative: Clean-oven bread remains outside this seif's restriction.
   boundary: Internal white-hot heating, external heat, sixty/netilah dispute, and partial-heating rows are expected.
@@ -76,4 +103,5 @@ gate:
   high_confidence_canonical_reuse: 100
   rule_to_source_coverage: 100
   rule_to_provenance_coverage: 100
+  scenario_pass_rate_percent: 100
   status: pass
