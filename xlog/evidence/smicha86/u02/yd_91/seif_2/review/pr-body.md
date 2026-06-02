@@ -2,73 +2,64 @@
 - Slice id: `smicha86_u02_s91_seif_2`
 - Branch: `encode/smicha86/u02/yd-91/seif-2`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_2/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:2` after the linked source-chain expansion.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP; direct HTTP retrieval and manual transcription were not used.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:2` after linked commentary/upstream source-chain expansion.
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires final validation after approval.
 
-## Second-Pass Source Chain
+## Source-Chain Expansion
 - Selected linked sources: 42
 - Skipped linked sources: 8
+- Selected source families: Taz/Turei Zahav, Yad Ephraim, Yad Avraham, Shakh/Siftei Kohen, Chullin, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti/Peleti, Rabbi Akiva Eiger, Ben Ish Hai, and Nekudot HaKesef.
 - Selection artifact: `xlog/evidence/smicha86/u02/yd_91/seif_2/linked-source-selection.yaml`
 - Fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_2/source-fetch-log.yaml`
-- Selected refs: Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:1; Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:2; Turei Zahav on Shulchan Arukh, Yoreh De'ah 91:3; Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:1; Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:2; Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:3; Yad Ephraim on Shulchan Arukh, Yoreh De'ah 91:4; Yad Avraham on Shulchan Arukh, Yoreh Deah 91:1; Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:2:1; Siftei Kohen on Shulchan Arukh, Yoreh De'ah 91:3:1; Chullin 107b:15-16; Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:2; Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 91:3; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:4:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:5:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:6:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:7:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:8:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:9:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:10:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:11:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:12:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:13:1; Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 91:14:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:2; Beur HaGra on Shulchan Arukh, Yoreh De'ah 91:3; Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 91:2; Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:2; Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 91:3; Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:1:1-2; Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:2:1; Peri Megadim on Yoreh De'ah, Mishbezot Zahav 91:3:1; Peri Megadim on Yoreh De'ah, Siftei Da'at 91:2:1; Peri Megadim on Yoreh De'ah, Siftei Da'at 91:3:1; Kereti on Shulchan Arukh, Yoreh De'ah 91:2; Peleti on Shulchan Arukh, Yoreh De'ah 91:1; Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:2; Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:3; Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 91:4; Ben Ish Hai, Halachot 2nd Year, Metzora 9:1; Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 91:2
+- Direct HTTP retrieval: 0
+- Manual/copied source text: 0
+- Selected linked sources missing fetched text or blocker: 0
 
-## Legal Claim Table
-| Claim id | Role | Claim summary |
-| --- | --- | --- |
-| `claim_yd_91_2_lchatchila_forbidden_food_requiring_washing` | rule | One may not initially place a food that would require rinsing, such as cold permitted meat in a cold forbidden bowl, because it might be eaten without rinsing. |
-| `claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila` | boundary | Foods that are normally rinsed, such as raw meat, may initially be placed in the cold forbidden vessel case. |
-| `claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing` | exception | Rema limits the rinsing concern to slightly moist foods; a completely dry food may be placed in a vessel that absorbed only cold prohibition without any rinsing. |
-| `claim_yd_91_2_talmud_washing_no_kelipah_origin` | upstream_source | The upstream Talmudic source frames cold contact as requiring washing but not kelipah. |
-| `claim_yd_91_2_clear_issur_risk_lchatchila_restriction` | rationale | The lchatchila restriction applies where a clear issur or forbidden-vessel problem is present and the later remedy may be forgotten. |
-| `claim_yd_91_2_issur_in_heter_vessel_same_rinsing_concern` | extension | The same lchatchila concern applies when cold issur is placed in a cold heter vessel and the relevant item is not normally rinsed. |
-| `claim_yd_91_2_washed_metal_vessel_cold_use_permitted` | boundary | If a metal or regular washable forbidden vessel was washed well first, cold permitted food may be placed in it and the food does not require later washing. |
-| `claim_yd_91_2_wiped_unwashed_vessel_still_needs_washing` | boundary | A vessel that was merely wiped but not washed remains a disputed or stricter case; lchatchila use is restricted and the food requires washing if used. |
-| `claim_yd_91_2_clay_hot_absorbed_vessel_cold_use_restricted` | exception | Earthenware or no-remedy vessels that absorbed hot issur are restricted even for cold use, because washing does not remove the longer-term concern. |
-| `claim_yd_91_2_impossible_to_rinse_liquid_forbidden` | exception | Liquids or brine that cannot be rinsed are a stricter case when placed in a forbidden vessel, because the ordinary washing remedy cannot be applied. |
-| `claim_yd_91_2_pressing_need_guest_bediavad` | bediavad_boundary | In a pressing-need or guest-at-a-non-Jewish-home case, some authorities treat the case like bediavad, while still requiring washing the vessel first where possible. |
-| `claim_yd_91_2_grease_pressure_requires_scrubbing` | scrubbing_boundary | Grease, pressure, congealed fat, or similar adhesion cases require scrubbing or stronger removal, not ordinary rinsing alone. |
-| `claim_yd_91_2_raw_roast_washing_custom_boundary` | custom_boundary | Raw meat is treated as normally washed when it will be cooked; for roasting, the boundary depends on whether the relevant practice requires pre-roast washing. |
-| `claim_yd_91_2_dry_cold_absorbed_vessel_no_rinsing_refined` | refinement | The Rema dry-food permission is refined by commentaries distinguishing dry food, cold-only absorption, washing the vessel first, and disputed hot-absorbed vessel cases. |
+## Second-Pass Encoding
+- Source claims: 56
+- XLOG `supports_claim` facts: 58
+- First-pass claims with explicit second-pass outcomes: 3/3
+- First-pass rules with explicit second-pass outcomes: 5/5
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- New public predicate proposals: none
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2.xlog`
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2_sources.xlog`
-- `xlog/scenarios/smicha86/u02/yd_91/seif_2/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_91/seif_2/**`
-- `xlog/goal-ledger.yaml`
+What changed in the second pass:
+- Preserved the base moist-food lchatchila restriction, regular-washing boundary, and Rema dry-food/no-rinsing boundary.
+- Added clear-issur rationale and the inverse case of issur in a heter vessel.
+- Added washed metal vessel permission, wiped-but-unwashed vessel boundary, and clay/hot-absorbed vessel restriction.
+- Added impossible-to-rinse liquid/brine restriction, pressing-need guest bediavad treatment, grease/pressure scrubbing, raw-meat/roasting custom, and dry-cold-absorbed-vessel refinements.
+- Isolated source-chain facts in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2_sources.xlog`.
 
-Source facts are isolated in the `_sources.xlog` module; the normative module keeps only authority/world/condition/exception/normative rules.
-
-## Validation Scenarios
-| Scenario | Purpose | Run evidence |
-| --- | --- | --- |
-| positive | Moist cooked food in a cold forbidden vessel remains prohibited lchatchila and requires washing. | `transcripts/positive.run.txt` |
-| negative | Dry cold-absorbed vessel case receives Rema/no-rinsing treatment. | `transcripts/negative.run.txt` |
-| boundary | Normally washed raw meat and the roasting custom boundary are represented. | `transcripts/boundary.run.txt` |
-| conflict | Washed-vessel, clay-vessel, liquid/brine, pressing-need, and scrubbing boundaries are queryable. | `transcripts/conflict.run.txt` |
-| provenance | Selected source-chain claims and support facts are queryable from the source module. | `transcripts/provenance.run.txt` |
+## Evidence Files
+- Source claims: `xlog/evidence/smicha86/u02/yd_91/seif_2/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_2/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_91/seif_2/grounding-ledger.yaml`
+- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_2/validation-report.md`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_91/seif_2/*.xlog`
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_2/validation-report.md`
+- Runner: `python xlog/tools/run_xlog_slice_validation.py ... --memory-mb 16`
+- Scenario rows: positive 3, negative 3, boundary 2, conflict 12, provenance 114
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_2/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_2/explain/*.json`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_2/evidence-manifest.yaml`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_2/explain/*.json`
+- Regression evidence: YD 87:1-11, YD 105:1-14, and YD 91:1 evidence files referenced in the manifest.
 
-## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source chain.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0/0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
@@ -85,5 +76,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`

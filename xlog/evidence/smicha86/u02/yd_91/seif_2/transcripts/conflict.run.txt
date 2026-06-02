@@ -1,4 +1,4 @@
-$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_2/conflict.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_2/conflict.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
@@ -26,5 +26,5 @@ __xlog_query_1
 +-------------------------------------------------------------+-------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2059,"strata":[{"stratum":0,"rules":111,"recursive":false,"iterations":1,"duration_ms":1955,"ops":[{"op":"scan","calls":140,"duration_ms":12},{"op":"filter","calls":45,"duration_ms":11},{"op":"join","calls":29,"duration_ms":2},{"op":"project","calls":16,"duration_ms":1},{"op":"union","calls":111,"duration_ms":1923}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":103,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":100},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":12}
+{"total_ms":2257,"strata":[{"stratum":0,"rules":111,"recursive":false,"iterations":1,"duration_ms":2130,"ops":[{"op":"scan","calls":140,"duration_ms":18},{"op":"join","calls":29,"duration_ms":2},{"op":"union","calls":111,"duration_ms":2093},{"op":"project","calls":16,"duration_ms":1},{"op":"filter","calls":45,"duration_ms":10}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":127,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":123},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":12}
 Symbols: 68 interned (3904 bytes)
