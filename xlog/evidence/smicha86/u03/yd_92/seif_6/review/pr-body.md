@@ -63,6 +63,7 @@ The main module contains law rules and source-chain normative outcomes. The sour
 ## Machine Validation Evidence
 
 - Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_6/validation-report.md`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u03_s92_seif_6 --evidence-dir xlog/evidence/smicha86/u03/yd_92/seif_6 --scenario-dir xlog/scenarios/smicha86/u03/yd_92/seif_6 --module-path xlog/programs --memory-mb 16`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u03/yd_92/seif_6/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u03/yd_92/seif_6/explain/*.json`
 - Regression evidence: 38 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_6/regression/`
