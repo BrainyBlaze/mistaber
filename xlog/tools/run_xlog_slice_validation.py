@@ -85,6 +85,7 @@ def main() -> None:
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--scenario-dir", type=Path, required=True)
     parser.add_argument("--module-path", type=Path, default=Path("xlog/programs"))
+    parser.add_argument("--memory-mb", type=int, default=None)
     parser.add_argument("--commit", default="latest")
     parser.add_argument("--regression-evidence", action="append", default=[])
     args = parser.parse_args()
@@ -103,10 +104,10 @@ def main() -> None:
             str(scenario_file),
             "--module-path",
             str(args.module_path),
-            "--stats",
-            "--stats-format",
-            "json",
         ]
+        if args.memory_mb is not None:
+            run_command_line.extend(["--memory-mb", str(args.memory_mb)])
+        run_command_line.extend(["--stats", "--stats-format", "json"])
         run_result = run_command(run_command_line, repo_root)
         run_transcript_path = evidence_dir / "transcripts" / f"{scenario}.run.txt"
         write_text(run_transcript_path, transcript(run_command_line, run_result))

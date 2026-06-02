@@ -1,72 +1,229 @@
 slice_id: smicha86_u05_s98_seif_1
-generated_at: '2026-05-26T19:31:16Z'
+generated_at: '2026-06-02T15:25:22+00:00'
 claims:
+- id: claim_yd_98_1_taster_no_forbidden_taste_permits
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: If a qualified taster says no forbidden taste is present, the unlike-type
+    mixture is permitted.
+  normalized_claim: An unlike-type forbidden/permitted mixture is permitted when a
+    qualified non-Jewish taster detects no forbidden taste.
+  claim_role: unlike_species_no_forbidden_taste_permission
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_no_forbidden_taste_permits
+- id: claim_yd_98_1_taster_impaired_forbidden_taste_permits
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: If the taster says the forbidden taste is present but pagum, the mixture
+    is permitted.
+  normalized_claim: An unlike-type mixture is permitted when the forbidden taste is
+    impaired rather than beneficial.
+  claim_role: unlike_species_impaired_taste_permission
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_impaired_taste_permits
+- id: claim_yd_98_1_no_future_improvement_condition
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: Permission by impaired taste applies only when the forbidden taste
+    will not later improve.
+  normalized_claim: The taste-based permission requires that the forbidden taste not
+    be destined to improve.
+  claim_role: no_future_improvement_condition
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_no_forbidden_taste_permits
+  - rule_yd_98_1_impaired_taste_permits
+- id: claim_yd_98_1_taster_unaware_reliance_condition
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: The taster must not know that the ruling relies on the tasting.
+  normalized_claim: The taster's report is relied on only when the taster is unaware
+    that the ruling depends on it.
+  claim_role: taster_unaware_reliance_condition
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_no_forbidden_taste_permits
+  - rule_yd_98_1_impaired_taste_permits
+- id: claim_yd_98_1_no_taster_requires_sixty
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: If there is no non-Jewish taster available, the mixture is measured
+    against sixty.
+  normalized_claim: When no qualified taster is available, the permitted food must
+    be sixty times the forbidden food.
+  claim_role: no_taster_sixty_measurement
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_no_taster_requires_sixty
+  - rule_yd_98_1_no_taster_sixty_permits
+- id: claim_yd_98_1_same_species_requires_sixty
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: For a same-type forbidden/permitted mixture, since taste cannot be
+    determined, it is measured against sixty.
+  normalized_claim: A same-type mixture is measured by sixty because taste cannot
+    be ascertained.
+  claim_role: same_species_sixty_measurement
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_same_species_requires_sixty
+  - rule_yd_98_1_same_species_sixty_permits
+- id: claim_yd_98_1_rema_current_custom_requires_sixty
+  source_ref: ref_yd_98_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:1
+  source_span: 'Rema: Nowadays the custom is not to rely on a non-Jewish taster, and
+    everything is measured by sixty.'
+  normalized_claim: Rema records the current custom not to rely on gentile tasting
+    and to measure all such mixtures by sixty.
+  claim_role: current_custom_sixty_measurement
+  certainty: direct
+  second_pass_outcome: refined
+  rules:
+  - rule_yd_98_1_rema_current_custom_requires_sixty
+  - rule_yd_98_1_rema_current_custom_sixty_permits
+- id: claim_yd_98_1_source_chain_chelev_meat_unlike_species_context
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_98_1_1
+  sefaria_ref: Siftei Kohen 98:1:1; Turei Zahav 98:1; Beur HaGra 98:1; Peri Megadim,
+    Siftei Da'at 98:1:1-3
+  normalized_claim: Shakh, Taz, Gra, and Peri Megadim treat the chelev-in-meat example
+    as a taste-sensitive species classification, with dispute boundaries around whether
+    the tastes match.
+  claim_role: source_chain_chelev_species_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_source_chain_chelev_species_boundary
+- id: claim_yd_98_1_source_chain_taste_kefeila_sixty_framework
+  source_ref: upstream_beit_yosef_yoreh_deah_98_1
+  sefaria_ref: Beit Yosef, Yoreh De'ah 98:1; Chullin 97a:6-97b:2
+  normalized_claim: 'Beit Yosef and Chullin establish the tripartite framework: taste
+    where accessible, kefeila or taster where available, and sixty where taste cannot
+    be tested.'
+  claim_role: source_chain_taste_kefeila_sixty_framework
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_source_chain_taste_framework
+- id: claim_yd_98_1_source_chain_rambam_taster_no_taste_pagum
+  source_ref: linked_mishneh_torah_forbidden_foods_15_29_30
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:29-30
+  normalized_claim: Rambam encodes reliance on a gentile taster for no forbidden taste
+    or pagum taste, with sixty used when no taster is available.
+  claim_role: source_chain_rambam_taster_no_taste_pagum
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_impaired_taste_permits
+- id: claim_yd_98_1_source_chain_taster_reliance_masiach_kefeila
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_98_2_1
+  sefaria_ref: Siftei Kohen 98:2:1; Turei Zahav 98:2
+  normalized_claim: Shakh and Taz refine the taster condition as kefeila or innocent
+    taste evidence, not a taster who knows the ruling depends on the report.
+  claim_role: source_chain_taster_reliance_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_no_forbidden_taste_permits
+- id: claim_yd_98_1_source_chain_noten_taam_lifgam_no_later_improvement
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_98_3_1
+  sefaria_ref: Siftei Kohen 98:3:1; Avodah Zarah 69a:4; Pesachim 29b:14
+  normalized_claim: The pagum-taste permission depends on noten taam lifgam remaining
+    unimproved later.
+  claim_role: source_chain_noten_taam_lifgam
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_impaired_taste_permits
+- id: claim_yd_98_1_source_chain_sixty_only_when_no_taste_access
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_98_4_1
+  sefaria_ref: Siftei Kohen 98:4:1; Chullin 97a:6-97b:2; Mishneh Torah, Forbidden
+    Foods 15:6
+  normalized_claim: Shakh explains that sixty is used when taste access is unavailable;
+    if a taster reports forbidden taste the mixture is forbidden even above sixty,
+    and if no taste is reported it can be permitted below sixty.
+  claim_role: source_chain_sixty_fallback_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_no_taster_requires_sixty
+  - rule_yd_98_1_detected_forbidden_taste_forbids
+- id: claim_yd_98_1_source_chain_current_custom_sixty_replaces_gentile_taster
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_98_5_1
+  sefaria_ref: Siftei Kohen 98:5:1; Pitchei Teshuva 98:3; Rema to YD 98:1
+  normalized_claim: Rema's current custom replaces gentile taster reliance with sixty
+    measurement for ordinary current practice.
+  claim_role: source_chain_current_custom_sixty
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_rema_current_custom_requires_sixty
+- id: claim_yd_98_1_source_chain_jewish_tasting_boundary
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_98_3
+  sefaria_ref: Pitchei Teshuva 98:3; Siftei Kohen 98:5:1
+  normalized_claim: Shakh and Pitchei Teshuva distinguish the current custom against
+    gentile reliance from permitted Jewish tasting in specific heter contexts.
+  claim_role: source_chain_jewish_tasting_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_rema_current_custom_requires_sixty
+- id: claim_yd_98_1_source_chain_sixty_measure_by_volume_boundary
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_5_1
+  sefaria_ref: Kaf HaChayim 98:5:1; Pitchei Teshuva 98:2
+  normalized_claim: Kaf HaChayim and Pitchei Teshuva treat sixty measurement as estimation
+    or volume measurement, with special handling where weight better reflects heavy
+    or light substances.
+  claim_role: source_chain_sixty_measurement_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_source_chain_sixty_measurement
+- id: claim_yd_98_1_source_chain_torah_chelev_baseline
+  source_ref: upstream_leviticus_7_23
+  sefaria_ref: Leviticus 7:23; Sefer Mitzvot Gadol, Negative Commandments 141
+  normalized_claim: Leviticus and Semag supply the Torah-level chelev prohibition
+    baseline behind the chelev-mixture example.
+  claim_role: source_chain_torah_chelev_baseline
+  certainty: source_chain
+  rules:
+  - rule_yd_98_1_source_chain_chelev_baseline
+second_pass:
+  source_chain_expanded: true
+  linked_source_selection: xlog/evidence/smicha86/u05/yd_98/seif_1/linked-source-selection.yaml
+  outcome_ledger: xlog/evidence/smicha86/u05/yd_98/seif_1/second-pass-outcomes.yaml
+  commentary_changed_encoding: true
+  direct_claim_count: 7
+  source_chain_claim_count: 10
+  first_pass_claim_outcomes:
   - id: claim_yd_98_1_taster_no_forbidden_taste_permits
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "If a non-Jewish taster says that the unlike-type mixture has no taste of the forbidden food, the mixture is permitted."
-    normalized_claim: "An unlike-type forbidden/permitted mixture is permitted when a qualified non-Jewish taster detects no forbidden taste."
-    claim_role: unlike_species_no_forbidden_taste_permission
-    certainty: direct
-    rules:
-      - rule_yd_98_1_no_forbidden_taste_permits
+    outcome: refined
   - id: claim_yd_98_1_taster_impaired_forbidden_taste_permits
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "If the taster says that the forbidden taste is present but pagum, the mixture is permitted."
-    normalized_claim: "An unlike-type mixture is permitted when the forbidden taste is impaired rather than beneficial."
-    claim_role: unlike_species_impaired_taste_permission
-    certainty: direct
-    rules:
-      - rule_yd_98_1_impaired_taste_permits
+    outcome: refined
   - id: claim_yd_98_1_no_future_improvement_condition
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "Permission by impaired taste applies only when the forbidden taste will not later improve."
-    normalized_claim: "The taste-based permission requires that the forbidden taste not be destined to improve."
-    claim_role: no_future_improvement_condition
-    certainty: direct
-    rules:
-      - rule_yd_98_1_no_forbidden_taste_permits
-      - rule_yd_98_1_impaired_taste_permits
+    outcome: refined
   - id: claim_yd_98_1_taster_unaware_reliance_condition
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "The taster must not know that the ruling relies on the tasting."
-    normalized_claim: "The taster's report is relied on only when the taster is unaware that the ruling depends on it."
-    claim_role: taster_unaware_reliance_condition
-    certainty: direct
-    rules:
-      - rule_yd_98_1_no_forbidden_taste_permits
-      - rule_yd_98_1_impaired_taste_permits
+    outcome: refined
   - id: claim_yd_98_1_no_taster_requires_sixty
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "If there is no non-Jewish taster available, the mixture is measured against sixty."
-    normalized_claim: "When no qualified taster is available, the permitted food must be sixty times the forbidden food."
-    claim_role: no_taster_sixty_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_1_no_taster_requires_sixty
-      - rule_yd_98_1_no_taster_sixty_permits
+    outcome: refined
   - id: claim_yd_98_1_same_species_requires_sixty
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "For a same-type forbidden/permitted mixture, since taste cannot be determined, it is measured against sixty."
-    normalized_claim: "A same-type mixture is measured by sixty because taste cannot be ascertained."
-    claim_role: same_species_sixty_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_1_same_species_requires_sixty
-      - rule_yd_98_1_same_species_sixty_permits
+    outcome: refined
   - id: claim_yd_98_1_rema_current_custom_requires_sixty
-    source_ref: ref_yd_98_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:1"
-    source_span: "Rema: Nowadays the custom is not to rely on a non-Jewish taster, and everything is measured by sixty."
-    normalized_claim: "Rema records the current custom not to rely on tasting and to measure all such mixtures by sixty."
-    claim_role: current_custom_sixty_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_1_rema_current_custom_requires_sixty
-      - rule_yd_98_1_rema_current_custom_sixty_permits
+    outcome: refined
+  first_pass_rule_outcomes:
+  - id: rule_yd_98_1_no_forbidden_taste_permits
+    outcome: refined
+  - id: rule_yd_98_1_impaired_taste_permits
+    outcome: refined
+  - id: rule_yd_98_1_no_taster_requires_sixty
+    outcome: refined
+  - id: rule_yd_98_1_no_taster_sixty_permits
+    outcome: refined
+  - id: rule_yd_98_1_same_species_requires_sixty
+    outcome: refined
+  - id: rule_yd_98_1_same_species_sixty_permits
+    outcome: refined
+  - id: rule_yd_98_1_rema_current_custom_requires_sixty
+    outcome: refined
+  - id: rule_yd_98_1_rema_current_custom_sixty_permits
+    outcome: refined
+  scenario_count_expected: 5
 open_questions: []

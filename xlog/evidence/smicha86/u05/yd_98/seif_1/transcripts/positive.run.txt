@@ -1,15 +1,17 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_1/positive.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_1/positive.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+---------------------------------------------+---------------------------------------+-------------------------------------------------------+
-| computed_0 | c0                                          | computed_2                            | computed_3                                            |
-+------------+---------------------------------------------+---------------------------------------+-------------------------------------------------------+
-| mechaber   | case_unlike_taster_no_forbidden_taste       | permitted_by_no_forbidden_taste       | claim_yd_98_1_taster_no_forbidden_taste_permits       |
-| mechaber   | case_unlike_taster_impaired_forbidden_taste | permitted_by_impaired_forbidden_taste | claim_yd_98_1_taster_impaired_forbidden_taste_permits |
-+------------+---------------------------------------------+---------------------------------------+-------------------------------------------------------+
++--------------+---------------------------------------------+---------------------------------------------+----------------------------------------------------------+
+| computed_0   | c0                                          | computed_2                                  | computed_3                                               |
++--------------+---------------------------------------------+---------------------------------------------+----------------------------------------------------------+
+| mechaber     | case_unlike_taster_no_forbidden_taste       | permitted_by_no_forbidden_taste             | claim_yd_98_1_taster_no_forbidden_taste_permits          |
+| mechaber     | case_unlike_taster_impaired_forbidden_taste | permitted_by_impaired_forbidden_taste       | claim_yd_98_1_taster_impaired_forbidden_taste_permits    |
+| source_chain | case_unlike_taster_no_forbidden_taste       | taste_framework_uses_taster_when_accessible | claim_yd_98_1_source_chain_taste_kefeila_sixty_framework |
+| source_chain | case_unlike_taster_impaired_forbidden_taste | taste_framework_uses_taster_when_accessible | claim_yd_98_1_source_chain_taste_kefeila_sixty_framework |
++--------------+---------------------------------------------+---------------------------------------------+----------------------------------------------------------+
 
 [stderr]
-{"total_ms":1923,"strata":[{"stratum":0,"rules":80,"recursive":false,"iterations":1,"duration_ms":1845,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":80,"duration_ms":1815},{"op":"filter","calls":31,"duration_ms":9},{"op":"scan","calls":103,"duration_ms":13},{"op":"join","calls":23,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":76},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 50 interned (3488 bytes)
+{"total_ms":26830,"strata":[{"stratum":0,"rules":200,"recursive":false,"iterations":1,"duration_ms":26398,"ops":[{"op":"union","calls":200,"duration_ms":26029},{"op":"filter","calls":49,"duration_ms":147},{"op":"project","calls":14,"duration_ms":9},{"op":"scan","calls":235,"duration_ms":159},{"op":"join","calls":35,"duration_ms":44}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":432,"ops":[{"op":"project","calls":4,"duration_ms":3},{"op":"scan","calls":8,"duration_ms":5},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":422},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":4}
+Symbols: 214 interned (16285 bytes)

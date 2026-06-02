@@ -5,12 +5,21 @@ legal_category(case_unlike_no_taster_has_sixty, forbidden_food_mixed_with_permit
 legal_category(case_unlike_no_taster_has_sixty, unlike_species_mixture).
 legal_category(case_unlike_no_taster_has_sixty, no_qualified_taster_available).
 legal_category(case_unlike_no_taster_has_sixty, has_sixty_against_forbidden_food).
+legal_category(case_unlike_no_taster_has_sixty, measured_by_volume).
 
 item(case_same_species_has_sixty).
 legal_category(case_same_species_has_sixty, forbidden_food_mixed_with_permitted_food).
 legal_category(case_same_species_has_sixty, same_species_mixture).
 legal_category(case_same_species_has_sixty, taste_not_ascertainable).
 legal_category(case_same_species_has_sixty, has_sixty_against_forbidden_food).
+legal_category(case_same_species_has_sixty, measured_by_volume).
+
+item(case_unlike_taster_detects_forbidden_taste_over_sixty).
+legal_category(case_unlike_taster_detects_forbidden_taste_over_sixty, forbidden_food_mixed_with_permitted_food).
+legal_category(case_unlike_taster_detects_forbidden_taste_over_sixty, unlike_species_mixture).
+legal_category(case_unlike_taster_detects_forbidden_taste_over_sixty, qualified_taster_available).
+legal_category(case_unlike_taster_detects_forbidden_taste_over_sixty, taster_reports_beneficial_forbidden_taste).
+legal_category(case_unlike_taster_detects_forbidden_taste_over_sixty, has_sixty_against_forbidden_food).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -19,8 +28,13 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_unlike_no_taster_has_sixty, requires_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty).
 expected_normative(mechaber, case_unlike_no_taster_has_sixty, permitted_by_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty).
+expected_normative(source_chain, case_unlike_no_taster_has_sixty, sixty_fallback_when_no_taster, claim_yd_98_1_source_chain_sixty_only_when_no_taste_access).
+expected_normative(source_chain, case_unlike_no_taster_has_sixty, sixty_measurement_by_volume, claim_yd_98_1_source_chain_sixty_measure_by_volume_boundary).
 expected_normative(mechaber, case_same_species_has_sixty, requires_sixty_same_species, claim_yd_98_1_same_species_requires_sixty).
 expected_normative(mechaber, case_same_species_has_sixty, permitted_by_sixty_same_species, claim_yd_98_1_same_species_requires_sixty).
+expected_normative(source_chain, case_same_species_has_sixty, sixty_fallback_same_species, claim_yd_98_1_source_chain_sixty_only_when_no_taste_access).
+expected_normative(source_chain, case_same_species_has_sixty, sixty_measurement_by_volume, claim_yd_98_1_source_chain_sixty_measure_by_volume_boundary).
+expected_normative(mechaber, case_unlike_taster_detects_forbidden_taste_over_sixty, forbidden_by_detected_forbidden_taste, claim_yd_98_1_source_chain_sixty_only_when_no_taste_access).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
