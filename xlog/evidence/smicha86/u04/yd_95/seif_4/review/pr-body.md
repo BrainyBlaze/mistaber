@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_4`
 - Branch: `encode/smicha86/u04/yd-95/seif-4`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_4/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -30,8 +30,12 @@ Included direct Shulchan Arukh text, Taz, Shakh, Ba'er Hetev, Kaf HaChayim, Gra,
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_4/validation-report.md`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_4/second-pass-outcomes.yaml`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_4/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_4/explain/*.json`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_4 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_4 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_4 --module-path xlog/programs --memory-mb 16`
+- Scenario rows: positive 1, negative 0, boundary 8, conflict 5, provenance 55.
+- Source refs: 37. Source claims: 9. Supports: 9. Selected linked sources: 21. Skipped linked sources: 5.
 
 ## Required Verdict
 ```yaml
@@ -42,4 +46,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `changes_requested`, `domain_escalation_required`.
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
