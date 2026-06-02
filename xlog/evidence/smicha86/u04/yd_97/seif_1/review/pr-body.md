@@ -70,7 +70,7 @@ The scenario files encode expected behavior with XLOG constraints; the validator
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_97/seif_1/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_97/seif_1/explain/*.json`
 - Direct scenario rows: positive 4, negative 0, boundary 5, conflict 15, provenance 28.
-- Source refs: `63`; Source claims: 14; Supports: 14.
+- Source refs: 63. Source claims: 14. Supports: 14. Selected linked sources: 52. Selected upstream sources: 10. Skipped linked sources: 31.
 - Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_97/seif_1/second-pass-outcomes.yaml`
 - Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s97_seif_1 --evidence-dir xlog/evidence/smicha86/u04/yd_97/seif_1 --scenario-dir xlog/scenarios/smicha86/u04/yd_97/seif_1 --module-path xlog/programs --memory-mb 16`
 - Regression evidence: 64 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_97/seif_1/regression/`
