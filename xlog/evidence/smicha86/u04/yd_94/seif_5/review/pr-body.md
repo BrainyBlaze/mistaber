@@ -22,6 +22,7 @@ All source material was fetched through Sefaria MCP; direct HTTP and manual tran
 
 ## Second-Pass Source Chain
 - Selected linked refs: `52`; upstream/cross refs: `6`; skipped refs: `10`.
+- Source refs: `59`; Source claims: 13; Supports: 14.
 - Added six source-chain claims for nat-bar-nat/new-pot, bedieved nat-bar-nat, sixty/spoon-touch, food-vessel custom, non-ben-yomo utensil custom, and actual-substance/water boundaries.
 - Source facts live in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5_sources.xlog`; the main law module contains law rules and source-chain outcomes only.
 - Adjacent seif-6 onion/vegetable material was fetched during triage but explicitly skipped instead of used as support for YD 94:5.
@@ -66,6 +67,7 @@ The scenario files encode expected behavior with XLOG constraints; the validator
 - Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_5/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_5/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_5/explain/*.json`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s94_seif_5 --evidence-dir xlog/evidence/smicha86/u04/yd_94/seif_5 --scenario-dir xlog/scenarios/smicha86/u04/yd_94/seif_5 --module-path xlog/programs --memory-mb 16`
 - Regression directory: 47 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_94/seif_5/regression/`; this slice-local validator run reports the regression gate as `not_run`.
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_5/evidence-manifest.yaml`
 
