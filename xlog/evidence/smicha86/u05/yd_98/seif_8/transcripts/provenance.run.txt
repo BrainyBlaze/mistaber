@@ -1,29 +1,57 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_8/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_8/provenance.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+
-| c0                                                                          | c2                                                                                                                          |
-+-----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_98_8_kachal_nullified_by_fifty_nine                                | A kachal or udder mixture is nullified by a fifty-nine measure.                                                             |
-| claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine   | Rema states that current ordinary prohibitions are nullified by sixty, excluding chametz on Pesach and yayin nesech.        |
-| claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste                 | Rema's sixty-fold nullification rule applies only when the prohibited item does not impart discernible taste.               |
-| claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand | An intrinsically prohibited item that gives discernible taste is not nullified even by a thousand while that taste remains. |
-| claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty             | Intrinsically forbidden salt or spices that are made to give taste are not nullified by sixty.                              |
-+-----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------------------+------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                              | c1                           | c2                                                                                                                                                                        |
++---------------------------------------------------------------------------------+------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_98_8_kachal_nullified_by_fifty_nine                                    | ref_yd_98_8                  | A kachal or udder mixture is nullified by a fifty-nine measure.                                                                                                           |
+| claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine       | ref_yd_98_8                  | Rema states that current ordinary prohibitions are nullified by sixty, excluding chametz on Pesach and yayin nesech.                                                      |
+| claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste                     | ref_yd_98_8                  | Rema's sixty-fold nullification rule applies only when the prohibited item does not impart discernible taste.                                                             |
+| claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand     | ref_yd_98_8                  | An intrinsically prohibited item that gives discernible taste is not nullified even by a thousand while that taste remains.                                               |
+| claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty                 | ref_yd_98_8                  | Intrinsically forbidden salt or spices that are made to give a distinct taste are not nullified by sixty unless their taste is definitely absent.                         |
+| claim_yd_98_8_source_chain_kachal_counted_toward_sixty                          | ref_yd_98_8_chullin_97b_10   | Chullin and the codifiers read kachal in sixty with the kachal itself counted toward the sixty.                                                                           |
+| claim_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted               | ref_yd_98_8_sa_yd_90_1       | YD 90 states that when kachal cooked with meat has sixty including the kachal, the kachal itself remains forbidden and the rest is permitted.                             |
+| claim_yd_98_8_source_chain_ordinary_rabbinic_requires_sixty                     | ref_yd_98_8_shakh_98_26      | Ordinary rabbinic prohibitions practiced now require sixty like Torah prohibitions, unlike a kachal-style fifty-nine leniency.                                            |
+| claim_yd_98_8_source_chain_current_exceptions_include_mashehu_and_other_systems | ref_yd_98_8_shakh_98_27      | The source chain treats chametz on Pesach and yayin nesech as mashehu exceptions and notes other systems such as tevel, orlah, and terumah outside this local sixty rule. |
+| claim_yd_98_8_source_chain_taste_felt_overrides_sixty                           | ref_yd_98_8_shakh_98_28      | Sixty works for ordinary prohibitions only because their taste is presumed absent beyond sixty; if taste is actually felt, sixty does not permit.                         |
+| claim_yd_98_8_source_chain_ordinary_fat_not_taste_made                          | ref_yd_98_8_kaf_98_76        | Forbidden fat is not treated as a sharp taste-making spice and remains a sixty case unless its taste is actually discerned.                                               |
+| claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view                     | ref_yd_98_8_shakh_98_29      | One source-chain view treats the even-in-a-thousand taste-maker rule as rabbinic.                                                                                         |
+| claim_yd_98_8_source_chain_taste_giving_spice_torah_view                        | ref_yd_98_8_pm_sd_98_29      | Another source-chain view treats taste actually discerned beyond sixty as potentially Torah-level, including for true spices.                                             |
+| claim_yd_98_8_source_chain_same_taste_spices_nullified_in_sixty                 | ref_yd_98_8_shakh_98_30      | Forbidden salt or spices that fall into a mixture with the same taste are nullified in sixty rather than treated as distinct taste-makers.                                |
+| claim_yd_98_8_source_chain_intrinsic_spices_include_rabbinic_issur              | ref_yd_98_8_shakh_98_31      | The intrinsic-prohibition spice rule applies even when the intrinsic prohibition is rabbinic.                                                                             |
+| claim_yd_98_8_source_chain_absorbed_issur_spice_boundary                        | ref_yd_98_8_shakh_98_32      | The salt/spice exception applies to items prohibited intrinsically, not to spices merely absorbed from a different prohibition.                                           |
+| claim_yd_98_8_source_chain_absorbed_forbidden_spice_doubt                       | ref_yd_98_8_pm_sd_98_32      | Peri Megadim records doubt where permitted spices absorbed forbidden spices that themselves would not be nullified when taste-making.                                     |
+| claim_yd_98_8_source_chain_zeh_vezeh_gorem_salt                                 | ref_yd_98_8_kaf_98_80        | When forbidden salt alone lacks enough taste and permitted salt completes the taste, the zeh-vezeh-gorem combination is permitted.                                        |
+| claim_yd_98_8_source_chain_definite_no_taste_allows_taste_maker                 | ref_yd_98_8_baer_hetev_98_19 | Even taste-making salt or spices are permitted when it is definitely known that the small amount gives no taste in the large pot.                                         |
++---------------------------------------------------------------------------------+------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------------------------------------+-----------------------------------------------------------------------------+
-| c0                                                                         | c1                                                                          |
-+----------------------------------------------------------------------------+-----------------------------------------------------------------------------+
-| rule_yd_98_8_kachal_nullified_by_fifty_nine                                | claim_yd_98_8_kachal_nullified_by_fifty_nine                                |
-| rule_yd_98_8_rema_current_issurim_nullified_in_sixty                       | claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine   |
-| rule_yd_98_8_rema_chametz_yayin_excluded_from_sixty_rule                   | claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine   |
-| rule_yd_98_8_rema_sixty_requires_no_discernible_taste                      | claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste                 |
-| rule_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand | claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand |
-| rule_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty             | claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty             |
-+----------------------------------------------------------------------------+-----------------------------------------------------------------------------+
++----------------------------------------------------------------------------+---------------------------------------------------------------------------------+
+| c0                                                                         | c1                                                                              |
++----------------------------------------------------------------------------+---------------------------------------------------------------------------------+
+| rule_yd_98_8_kachal_nullified_by_fifty_nine                                | claim_yd_98_8_kachal_nullified_by_fifty_nine                                    |
+| rule_yd_98_8_rema_current_issurim_nullified_in_sixty                       | claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine       |
+| rule_yd_98_8_rema_chametz_yayin_excluded_from_sixty_rule                   | claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine       |
+| rule_yd_98_8_rema_sixty_requires_no_discernible_taste                      | claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste                     |
+| rule_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand | claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand     |
+| rule_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty             | claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty                 |
+| rule_yd_98_8_source_chain_kachal_counted_toward_sixty                      | claim_yd_98_8_source_chain_kachal_counted_toward_sixty                          |
+| rule_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted           | claim_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted               |
+| rule_yd_98_8_source_chain_ordinary_rabbinic_sixty                          | claim_yd_98_8_source_chain_ordinary_rabbinic_requires_sixty                     |
+| rule_yd_98_8_source_chain_current_exceptions                               | claim_yd_98_8_source_chain_current_exceptions_include_mashehu_and_other_systems |
+| rule_yd_98_8_source_chain_taste_felt_overrides_sixty                       | claim_yd_98_8_source_chain_taste_felt_overrides_sixty                           |
+| rule_yd_98_8_source_chain_ordinary_fat_not_taste_made                      | claim_yd_98_8_source_chain_ordinary_fat_not_taste_made                          |
+| rule_yd_98_8_source_chain_taste_giving_spice_rabbinic_view                 | claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view                     |
+| rule_yd_98_8_source_chain_taste_giving_spice_torah_view                    | claim_yd_98_8_source_chain_taste_giving_spice_torah_view                        |
+| rule_yd_98_8_source_chain_same_taste_spices_sixty                          | claim_yd_98_8_source_chain_same_taste_spices_nullified_in_sixty                 |
+| rule_yd_98_8_source_chain_intrinsic_rabbinic_spices                        | claim_yd_98_8_source_chain_intrinsic_spices_include_rabbinic_issur              |
+| rule_yd_98_8_source_chain_absorbed_issur_spice_boundary                    | claim_yd_98_8_source_chain_absorbed_issur_spice_boundary                        |
+| rule_yd_98_8_source_chain_absorbed_forbidden_spice_doubt                   | claim_yd_98_8_source_chain_absorbed_forbidden_spice_doubt                       |
+| rule_yd_98_8_source_chain_zeh_vezeh_gorem_salt                             | claim_yd_98_8_source_chain_zeh_vezeh_gorem_salt                                 |
+| rule_yd_98_8_source_chain_definite_no_taste_taste_maker                    | claim_yd_98_8_source_chain_definite_no_taste_allows_taste_maker                 |
++----------------------------------------------------------------------------+---------------------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":972,"strata":[{"stratum":0,"rules":58,"recursive":false,"iterations":1,"duration_ms":897,"ops":[{"op":"union","calls":58,"duration_ms":889},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":10,"duration_ms":0},{"op":"filter","calls":18,"duration_ms":1},{"op":"scan","calls":68,"duration_ms":5}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":74,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":72},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":11}
-Symbols: 40 interned (2904 bytes)
+{"total_ms":2071,"strata":[{"stratum":0,"rules":141,"recursive":false,"iterations":1,"duration_ms":2008,"ops":[{"op":"scan","calls":178,"duration_ms":13},{"op":"project","calls":21,"duration_ms":0},{"op":"union","calls":141,"duration_ms":1989},{"op":"filter","calls":57,"duration_ms":1},{"op":"join","calls":37,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":62,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":60},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":39}
+Symbols: 169 interned (12823 bytes)

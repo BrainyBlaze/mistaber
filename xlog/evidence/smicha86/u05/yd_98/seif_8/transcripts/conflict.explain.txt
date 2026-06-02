@@ -4,22 +4,22 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 11,
+    "statements": 13,
     "cache_hits": 0,
-    "cache_misses": 11
+    "cache_misses": 13
   },
   "ast": {
-    "rules": 6,
+    "rules": 5,
     "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
     "status": "ok",
-    "strata": 1
+    "strata": 2
   },
   "rir": {
     "status": "ok",
-    "sccs": 7
+    "sccs": 8
   },
   "optimizer": {
     "status": "ok",
@@ -42,57 +42,48 @@ exit_code: 0
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:1560c810f203660f",
-      "head": "item(case_rema_exception_without_authority_dispute)",
+      "rule_id": "rule:source:0:7e8e4ad8d98127c5",
+      "head": "expected_conflict(claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view, claim_yd_98_8_source_chain_taste_giving_spice_torah_view, taste_giving_spice_severity_dispute)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "1560c810f203660f",
+      "generation_trace_hash": "7e8e4ad8d98127c5",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:633faa1e75d68eec",
-      "head": "legal_category(case_rema_exception_without_authority_dispute, intrinsically_forbidden_issur)",
+      "rule_id": "rule:source:1:bea3682b00b95875",
+      "head": "expected_conflict(claim_yd_98_8_source_chain_taste_giving_spice_torah_view, claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view, taste_giving_spice_severity_dispute)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "633faa1e75d68eec",
+      "generation_trace_hash": "bea3682b00b95875",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:01de28c7e6cf6529",
-      "head": "legal_category(case_rema_exception_without_authority_dispute, gives_discernible_taste)",
-      "source_kind": "source",
-      "source_span": "rule_index:2",
-      "generation_trace_hash": "01de28c7e6cf6529",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:3:c76f72e44c1dffd2",
-      "head": "legal_category(case_rema_exception_without_authority_dispute, heter_has_one_thousand_measure)",
-      "source_kind": "source",
-      "source_span": "rule_index:3",
-      "generation_trace_hash": "c76f72e44c1dffd2",
-      "support_relation_ids": [],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:4:5107197e0f741a27",
+      "rule_id": "rule:source:2:5107197e0f741a27",
       "head": "actual_conflict(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
-      "source_span": "rule_index:4",
+      "source_span": "rule_index:2",
       "generation_trace_hash": "5107197e0f741a27",
       "support_relation_ids": ["conflict"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:9fb2bad6c1fb6a63",
+      "rule_id": "rule:source:3:6487b60544d59608",
+      "head": "missing_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "6487b60544d59608",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:10c13330c2b06413",
       "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
-      "generation_trace_hash": "9fb2bad6c1fb6a63",
-      "support_relation_ids": ["actual_conflict"],
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "10c13330c2b06413",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     }
   ]

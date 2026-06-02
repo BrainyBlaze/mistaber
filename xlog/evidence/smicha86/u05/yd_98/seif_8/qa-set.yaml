@@ -1,53 +1,102 @@
 slice_id: smicha86_u05_s98_seif_8
-generated_at: '2026-05-26T22:21:24Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-02T23:25:57+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_8/positive.xlog
-    purpose: "Kachal at fifty-nine, ordinary current issur at sixty without taste, taste-giving intrinsic issur, and intrinsic salt/spices produce the source outcomes."
-    source_claims:
-      - claim_yd_98_8_kachal_nullified_by_fifty_nine
-      - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
-      - claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand
-      - claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kachal_with_fifty_nine, kachal_udder_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine)"
-      - "normative_outcome(rema, case_current_issur_sixty_no_taste, current_issur_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine)"
-      - "normative_outcome(rema, case_taste_giving_intrinsic_issur_even_thousand, not_nullified_even_by_thousand_while_taste_discerned, claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand)"
-      - "normative_outcome(rema, case_intrinsic_salt_spice_sixty, intrinsic_salt_spices_not_nullified_in_sixty, claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_8/negative.xlog
-    purpose: "Missing no-taste, missing sixty, and non-intrinsic salt/spice cases do not trigger this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_8/boundary.xlog
-    purpose: "Exact fifty-nine for kachal and exact sixty for ordinary issur satisfy their rules; chametz on Pesach and yayin nesech remain excluded."
-    source_claims:
-      - claim_yd_98_8_kachal_nullified_by_fifty_nine
-      - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
-    expected_outputs:
-      - "normative_outcome(mechaber, case_kachal_exact_fifty_nine, kachal_udder_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine)"
-      - "normative_outcome(rema, case_current_issur_exact_sixty_no_taste, current_issur_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine)"
-      - "normative_outcome(rema, case_chametz_on_pesach_with_sixty, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine)"
-      - "normative_outcome(rema, case_yayin_nesech_with_sixty, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_8/conflict.xlog
-    purpose: "The source's exceptions are encoded without inventing an authority conflict."
-    source_claims: []
-    expected_outputs: []
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_8/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_98_8_kachal_nullified_by_fifty_nine
-      - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
-      - claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste
-      - claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand
-      - claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_98_8, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_8/positive.xlog
+  purpose: Direct rules plus source-chain kachal, rabbinic, fat, same-taste spice,
+    rabbinic intrinsic spice, zeh-vezeh-gorem, and definite-no-taste cases produce
+    expected outcomes.
+  source_claims:
+  - claim_yd_98_8_kachal_nullified_by_fifty_nine
+  - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
+  - claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste
+  - claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand
+  - claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty
+  - claim_yd_98_8_source_chain_kachal_counted_toward_sixty
+  - claim_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted
+  - claim_yd_98_8_source_chain_ordinary_rabbinic_requires_sixty
+  - claim_yd_98_8_source_chain_current_exceptions_include_mashehu_and_other_systems
+  - claim_yd_98_8_source_chain_taste_felt_overrides_sixty
+  - claim_yd_98_8_source_chain_ordinary_fat_not_taste_made
+  - claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view
+  - claim_yd_98_8_source_chain_taste_giving_spice_torah_view
+  - claim_yd_98_8_source_chain_same_taste_spices_nullified_in_sixty
+  - claim_yd_98_8_source_chain_intrinsic_spices_include_rabbinic_issur
+  - claim_yd_98_8_source_chain_absorbed_issur_spice_boundary
+  - claim_yd_98_8_source_chain_absorbed_forbidden_spice_doubt
+  - claim_yd_98_8_source_chain_zeh_vezeh_gorem_salt
+  - claim_yd_98_8_source_chain_definite_no_taste_allows_taste_maker
+  expected_outputs:
+  - normative_outcome rows asserted in positive.xlog
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_8/negative.xlog
+  purpose: Missing measure, missing intrinsic prohibition, fewer-than-fifty-nine kachal,
+    incomplete same-taste/no-taste proof, and incomplete large-pot proof produce no
+    outcome.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_8/boundary.xlog
+  purpose: 'Exact thresholds and refined source-chain boundaries are enforced: kachal
+    counting, taste felt, rabbinic fifty-nine insufficiency, mashehu/other exceptions,
+    and absorbed-spice cases.'
+  source_claims:
+  - claim_yd_98_8_kachal_nullified_by_fifty_nine
+  - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
+  - claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste
+  - claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand
+  - claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty
+  - claim_yd_98_8_source_chain_kachal_counted_toward_sixty
+  - claim_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted
+  - claim_yd_98_8_source_chain_ordinary_rabbinic_requires_sixty
+  - claim_yd_98_8_source_chain_current_exceptions_include_mashehu_and_other_systems
+  - claim_yd_98_8_source_chain_taste_felt_overrides_sixty
+  - claim_yd_98_8_source_chain_ordinary_fat_not_taste_made
+  - claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view
+  - claim_yd_98_8_source_chain_taste_giving_spice_torah_view
+  - claim_yd_98_8_source_chain_same_taste_spices_nullified_in_sixty
+  - claim_yd_98_8_source_chain_intrinsic_spices_include_rabbinic_issur
+  - claim_yd_98_8_source_chain_absorbed_issur_spice_boundary
+  - claim_yd_98_8_source_chain_absorbed_forbidden_spice_doubt
+  - claim_yd_98_8_source_chain_zeh_vezeh_gorem_salt
+  - claim_yd_98_8_source_chain_definite_no_taste_allows_taste_maker
+  expected_outputs:
+  - normative_outcome rows asserted in boundary.xlog
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_8/conflict.xlog
+  purpose: Taste-maker severity dispute is encoded explicitly as bidirectional authority
+    conflict.
+  source_claims:
+  - claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view
+  - claim_yd_98_8_source_chain_taste_giving_spice_torah_view
+  expected_outputs:
+  - conflict rows asserted in conflict.xlog
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_8/provenance.xlog
+  purpose: All source claims and rule-support facts are queryable.
+  source_claims:
+  - claim_yd_98_8_kachal_nullified_by_fifty_nine
+  - claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine
+  - claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste
+  - claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand
+  - claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty
+  - claim_yd_98_8_source_chain_kachal_counted_toward_sixty
+  - claim_yd_98_8_source_chain_kachal_itself_forbidden_rest_permitted
+  - claim_yd_98_8_source_chain_ordinary_rabbinic_requires_sixty
+  - claim_yd_98_8_source_chain_current_exceptions_include_mashehu_and_other_systems
+  - claim_yd_98_8_source_chain_taste_felt_overrides_sixty
+  - claim_yd_98_8_source_chain_ordinary_fat_not_taste_made
+  - claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view
+  - claim_yd_98_8_source_chain_taste_giving_spice_torah_view
+  - claim_yd_98_8_source_chain_same_taste_spices_nullified_in_sixty
+  - claim_yd_98_8_source_chain_intrinsic_spices_include_rabbinic_issur
+  - claim_yd_98_8_source_chain_absorbed_issur_spice_boundary
+  - claim_yd_98_8_source_chain_absorbed_forbidden_spice_doubt
+  - claim_yd_98_8_source_chain_zeh_vezeh_gorem_salt
+  - claim_yd_98_8_source_chain_definite_no_taste_allows_taste_maker
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

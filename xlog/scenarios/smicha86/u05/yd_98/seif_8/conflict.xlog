@@ -1,19 +1,25 @@
 use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_8.
 
-item(case_rema_exception_without_authority_dispute).
-legal_category(case_rema_exception_without_authority_dispute, intrinsically_forbidden_issur).
-legal_category(case_rema_exception_without_authority_dispute, gives_discernible_taste).
-legal_category(case_rema_exception_without_authority_dispute, heter_has_one_thousand_measure).
-
+private pred expected_conflict(symbol, symbol, symbol).
 private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view, claim_yd_98_8_source_chain_taste_giving_spice_torah_view, taste_giving_spice_severity_dispute).
+expected_conflict(claim_yd_98_8_source_chain_taste_giving_spice_torah_view, claim_yd_98_8_source_chain_taste_giving_spice_rabbinic_view, taste_giving_spice_severity_dispute).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  actual_conflict(ClaimA, ClaimB, Reason).
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
 
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- conflict(ClaimA, ClaimB, Reason).
