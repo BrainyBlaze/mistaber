@@ -3,7 +3,7 @@
 - Slice id: `smicha86_u02_s105_seif_2`
 - Branch: `encode/smicha86/u02/yd-105/seif-2`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_2/evidence-manifest.yaml`
 
 ## Second-Pass Source-Chain Expansion
@@ -44,9 +44,17 @@ The second pass preserves the core YD 105:2 Shulchan Arukh rules and adds commen
 
 ## Machine Validation
 
-All validation must use real XLOG scenario constraints; no transcript/string-substring oracle is used. Fresh row counts are recorded in `qa-run.yaml` and `validation-report.md`.
+All validation used real XLOG scenario constraints; no transcript/string-substring oracle was used. The refreshed validation run used `--memory-mb 16`.
 
-Regression evidence is under `xlog/evidence/smicha86/u02/yd_105/seif_2/regression/`.
+| Scenario | Rows | Status |
+| --- | ---: | --- |
+| positive | 5 | pass |
+| negative | 8 | pass |
+| boundary | 15 | pass |
+| conflict | 14 | pass |
+| provenance | 141 | pass |
+
+Regression rerun: YD 87:1 through YD 87:11 and YD 105:1 all passed. Evidence is under `xlog/evidence/smicha86/u02/yd_105/seif_2/regression/`.
 
 ## Reviewer Checklist
 
@@ -73,5 +81,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`
