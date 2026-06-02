@@ -1,22 +1,102 @@
 slice_id: smicha86_u03_s92_seif_6
-generated_at: '2026-06-01T08:12:23Z'
-selected_linked_refs: 44
-skipped_linked_refs: 1
-source_chain_claims_added:
+generated_at: '2026-06-02T12:04:21+00:00'
+status: source_chain_expanded
+source_chain_expansion:
+  selected_linked_sources: 44
+  skipped_linked_sources: 1
+  families:
+  - Taz/Turei Zahav
+  - Shakh/Siftei Kohen
+  - Ba'er Hetev
+  - Kaf HaChayim
+  - Beur HaGra
+  - Be'er HaGolah
+  - Pitchei Teshuva
+  - Pri Megadim
+  - Kereti
+  - Rabbi Akiva Eiger
+  - Bach
+  - Arukh HaShulchan
+  selected_source_artifact_claim_count: 44
+  semantic_source_chain_claim_count: 4
+semantic_decomposition:
+  base_claims_preserved:
+  - claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  - claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  - claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+  - claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  - claim_yd_92_6_rema_second_cooking_same_law
+  new_claims:
+  - claim_yd_92_6_taz_shakh_gra_custom_scope_chain
+  - claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
+  - claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
+  - claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
+  key_refinements:
+  - non-fire-side wall-above-sauce custom scope and old-pot cooling boundary
+  - fire-side small-drop exception limited to current fire contact
+  - Rema pot-forbidden and immediate-pour rationale from residual wall absorption
+  - second-cooking same-law boundary from absorbed-drop uncertainty
+ontology_grounding:
+  public_predicates_reused: 100%
+  new_public_predicates: []
+  review_required_predicates: []
+  source_facts_isolated_in: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources.xlog
+first_pass_claims:
+- claim_id: claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  outcome: preserved
+- claim_id: claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  outcome: preserved
+- claim_id: claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+  outcome: preserved
+- claim_id: claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  outcome: preserved
+- claim_id: claim_yd_92_6_rema_second_cooking_same_law
+  outcome: preserved
+first_pass_rules:
+- rule_id: rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce
+  outcome: preserved
+- rule_id: rule_yd_92_6_fire_side_burns_small_drop
+  outcome: preserved
+- rule_id: rule_yd_92_6_fire_side_pot_permitted_small_drop
+  outcome: preserved
+- rule_id: rule_yd_92_6_large_amount_requires_opposite_sauce_sixty
+  outcome: preserved
+- rule_id: rule_yd_92_6_rema_pot_forbidden_despite_food_sixty
+  outcome: preserved
+- rule_id: rule_yd_92_6_rema_immediate_pour_away_from_drop
+  outcome: preserved
+- rule_id: rule_yd_92_6_rema_second_cooking_same_law
+  outcome: preserved
+new_second_pass_claims:
 - claim_yd_92_6_taz_shakh_gra_custom_scope_chain
 - claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
 - claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
 - claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
-source_chain_outputs_added:
-- custom_scope_and_cooling_boundary_confirmed
-- fire_side_exception_requires_current_fire
-- pot_forbidden_immediate_pour_rationale_confirmed
-- second_cooking_same_law_absorption_boundary_confirmed
-source_module: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources.xlog
-main_program: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.xlog
+new_second_pass_rules:
+- rule_yd_92_6_source_chain_custom_scope_and_cooling
+- rule_yd_92_6_source_chain_fire_side_current_fire
+- rule_yd_92_6_source_chain_pot_forbidden_immediate_pour_rationale
+- rule_yd_92_6_source_chain_second_cooking_same_law_boundary
+source_chain_artifact_claim_count: 44
+provenance_encoding:
+  source_module: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6_sources.xlog
+  source_claim_fact_count: 53
+  supports_claim_fact_count: 55
+  provenance_expected_claim_count: 53
+  provenance_expected_support_count: 55
+  provenance_output_rows: 153
 validation_model: real_xlog_scenarios_only
+validation_rows:
+  positive: 1
+  negative: 2
+  boundary: 9
+  conflict: 0
+  provenance: 153
 notes:
-- Direct source_ref/source_claim/supports_claim facts moved into isolated source module.
-- Main XLOG module retains law rules and source-chain normative outcomes only.
+- All selected linked source artifacts now have explicit source-chain artifact claims.
+- Artifact-level source-chain claims record fetched linked-source coverage and do
+  not add independent halakhic semantics.
+- Direct source_ref/source_claim/supports_claim facts remain isolated in the source
+  module.
 - Boundary and provenance scenarios were refreshed for custom scope, fire-side timing,
   pot-status/immediate-pour rationale, second-cooking absorption boundaries, and provenance.

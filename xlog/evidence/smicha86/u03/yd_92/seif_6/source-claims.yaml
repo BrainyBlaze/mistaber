@@ -1,96 +1,697 @@
 slice_id: smicha86_u03_s92_seif_6
-generated_at: '2026-06-01T08:12:23Z'
+generated_at: '2026-06-02T12:04:21+00:00'
 claims:
-  - id: claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
-    source_ref: ref_yd_92_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
-    source_span: "Segment 6, custom for drop on wall not opposite sauce and not on fire side"
-    normalized_claim: "The prevailing custom forbids when a small milk drop falls on the outside pot wall not opposite the sauce, specifically on the side not facing the fire."
-    claim_role: custom_rule
-    certainty: direct
-    notes: "Encoded as a custom-based forbidden outcome for the non-fire-side wall-above-sauce case."
-    rules:
-      - rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce
-  - id: claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
-    source_ref: ref_yd_92_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
-    source_span: "Segment 6, fire-side small drop"
-    normalized_claim: "If a small drop falls on the side facing the fire, it is permitted because the fire burns and dries it, and the pot is also permitted."
-    claim_role: exception
-    certainty: direct
-    notes: "Encoded as food/case permitted and pot permitted for a small fire-side drop."
-    rules:
-      - rule_yd_92_6_fire_side_burns_small_drop
-      - rule_yd_92_6_fire_side_pot_permitted_small_drop
-  - id: claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
-    source_ref: ref_yd_92_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
-    source_span: "Segment 6, large amount boundary"
-    normalized_claim: "If a large amount of milk fell, it is not permitted even on the fire side unless it fell opposite the sauce and there is sixty against it."
-    claim_role: boundary
-    certainty: direct
-    notes: "Encoded as a large-amount boundary requiring both opposite-sauce placement and sixty."
-    rules:
-      - rule_yd_92_6_large_amount_requires_opposite_sauce_sixty
-  - id: claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
-    source_ref: ref_yd_92_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
-    source_span: "Rema gloss, pot status and pouring instruction"
-    normalized_claim: "Rema says that even when the cooked food has sixty against the drop, the pot is forbidden, and the cooked food should immediately be poured out from the other side, away from the drop."
-    claim_role: gloss
-    certainty: direct
-    notes: "Encoded in the Rema world as pot-forbidden and immediate-pour outcomes."
-    rules:
-      - rule_yd_92_6_rema_pot_forbidden_despite_food_sixty
-      - rule_yd_92_6_rema_immediate_pour_away_from_drop
-  - id: claim_yd_92_6_rema_second_cooking_same_law
-    source_ref: ref_yd_92_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
-    source_span: "Rema gloss, later cooking in same pot"
-    normalized_claim: "Rema says that if another cooked dish is later cooked in that pot, its law is the same as the first time."
-    claim_role: recurrence
-    certainty: direct
-    notes: "Encoded as a second-cooking same-law outcome."
-    rules:
-      - rule_yd_92_6_rema_second_cooking_same_law
-  - id: claim_yd_92_6_taz_shakh_gra_custom_scope_chain
-    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_20
-    sefaria_ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:20; Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:24:1-25:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:29; Kereti on Shulchan Arukh, Yoreh De'ah 92:24-25"
-    source_span: "Direct commentaries on the non-fire-side wall-above-sauce custom"
-    normalized_claim: "Taz, Shakh, Gra, and Kereti preserve the custom forbidding a non-fire-side wall-above-sauce drop while also preserving its scope limits, including the old-pot concern and the cooling-before-pouring boundary."
-    claim_role: source_chain
-    certainty: commentary_corrobated
-    notes: "Second-pass claim tying the custom outcome to the direct commentary scope and cooling discussion."
-    rules:
-      - rule_yd_92_6_source_chain_custom_scope_and_cooling
-  - id: claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
-    source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_21
-    sefaria_ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:21; Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:21:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:30"
-    source_span: "Taz and Peri Megadim on the fire-side exception"
-    normalized_claim: "The fire-side small-drop exception applies while the pot is still at the fire where the drop is burned and dried; once removed from the fire, residual heat alone does not preserve that exception."
-    claim_role: source_chain
-    certainty: commentary_corrobated
-    notes: "Second-pass claim preventing the fire-side exception from extending to a pot already removed from the fire."
-    rules:
-      - rule_yd_92_6_source_chain_fire_side_current_fire
-  - id: claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
-    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
-    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1-28:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:31-32; Peri Megadim on Yoreh De'ah, Siftei Da'at 92:27:1-28:1"
-    source_span: "Shakh and Gra on pot status and immediate pouring"
-    normalized_claim: "Shakh, Gra, and Peri Megadim explain Rema's pot-forbidden and immediate-pour instruction by concern that some absorbed taste remains in or gradually emits from the pot wall, even where the food itself has sixty."
-    claim_role: source_chain
-    certainty: commentary_corrobated
-    notes: "Second-pass claim preserving the rationale for separating food permission from pot status and immediate pouring."
-    rules:
-      - rule_yd_92_6_source_chain_pot_forbidden_immediate_pour_rationale
-  - id: claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
-    source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
-    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:33; Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:16"
-    source_span: "Shakh, Gra, and Rabbi Akiva Eiger on second cooking in the same pot"
-    normalized_claim: "The second-cooking rule remains bounded by the absorbed-drop uncertainty: later cooking is treated like the first time and is measured against the drop because the amount remaining in the wall is unknown."
-    claim_role: source_chain
-    certainty: commentary_corrobated
-    notes: "Second-pass claim preserving Rema's recurrence rule as an absorption-boundary rule, not a new independent prohibition."
-    rules:
-      - rule_yd_92_6_source_chain_second_cooking_same_law_boundary
+- id: claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+  source_ref: ref_yd_92_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:6
+  source_span: Segment 6, custom for drop on wall not opposite sauce and not on fire
+    side
+  normalized_claim: The prevailing custom forbids when a small milk drop falls on
+    the outside pot wall not opposite the sauce, specifically on the side not facing
+    the fire.
+  claim_role: custom_rule
+  certainty: direct
+  notes: Encoded as a custom-based forbidden outcome for the non-fire-side wall-above-sauce
+    case.
+  rules:
+  - rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce
+- id: claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+  source_ref: ref_yd_92_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:6
+  source_span: Segment 6, fire-side small drop
+  normalized_claim: If a small drop falls on the side facing the fire, it is permitted
+    because the fire burns and dries it, and the pot is also permitted.
+  claim_role: exception
+  certainty: direct
+  notes: Encoded as food/case permitted and pot permitted for a small fire-side drop.
+  rules:
+  - rule_yd_92_6_fire_side_burns_small_drop
+  - rule_yd_92_6_fire_side_pot_permitted_small_drop
+- id: claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+  source_ref: ref_yd_92_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:6
+  source_span: Segment 6, large amount boundary
+  normalized_claim: If a large amount of milk fell, it is not permitted even on the
+    fire side unless it fell opposite the sauce and there is sixty against it.
+  claim_role: boundary
+  certainty: direct
+  notes: Encoded as a large-amount boundary requiring both opposite-sauce placement
+    and sixty.
+  rules:
+  - rule_yd_92_6_large_amount_requires_opposite_sauce_sixty
+- id: claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+  source_ref: ref_yd_92_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:6
+  source_span: Rema gloss, pot status and pouring instruction
+  normalized_claim: Rema says that even when the cooked food has sixty against the
+    drop, the pot is forbidden, and the cooked food should immediately be poured out
+    from the other side, away from the drop.
+  claim_role: gloss
+  certainty: direct
+  notes: Encoded in the Rema world as pot-forbidden and immediate-pour outcomes.
+  rules:
+  - rule_yd_92_6_rema_pot_forbidden_despite_food_sixty
+  - rule_yd_92_6_rema_immediate_pour_away_from_drop
+- id: claim_yd_92_6_rema_second_cooking_same_law
+  source_ref: ref_yd_92_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92:6
+  source_span: Rema gloss, later cooking in same pot
+  normalized_claim: Rema says that if another cooked dish is later cooked in that
+    pot, its law is the same as the first time.
+  claim_role: recurrence
+  certainty: direct
+  notes: Encoded as a second-cooking same-law outcome.
+  rules:
+  - rule_yd_92_6_rema_second_cooking_same_law
+- id: claim_yd_92_6_taz_shakh_gra_custom_scope_chain
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_20
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:20; Siftei Kohen on Shulchan
+    Arukh, Yoreh De'ah 92:24:1-25:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:29;
+    Kereti on Shulchan Arukh, Yoreh De'ah 92:24-25
+  source_span: Direct commentaries on the non-fire-side wall-above-sauce custom
+  normalized_claim: Taz, Shakh, Gra, and Kereti preserve the custom forbidding a non-fire-side
+    wall-above-sauce drop while also preserving its scope limits, including the old-pot
+    concern and the cooling-before-pouring boundary.
+  claim_role: source_chain
+  certainty: commentary_corrobated
+  notes: Second-pass claim tying the custom outcome to the direct commentary scope
+    and cooling discussion.
+  rules:
+  - rule_yd_92_6_source_chain_custom_scope_and_cooling
+- id: claim_yd_92_6_taz_pm_fire_side_current_fire_boundary
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_21
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:21; Peri Megadim on Yoreh
+    De'ah, Mishbezot Zahav 92:21:1; Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:30
+  source_span: Taz and Peri Megadim on the fire-side exception
+  normalized_claim: The fire-side small-drop exception applies while the pot is still
+    at the fire where the drop is burned and dried; once removed from the fire, residual
+    heat alone does not preserve that exception.
+  claim_role: source_chain
+  certainty: commentary_corrobated
+  notes: Second-pass claim preventing the fire-side exception from extending to a
+    pot already removed from the fire.
+  rules:
+  - rule_yd_92_6_source_chain_fire_side_current_fire
+- id: claim_yd_92_6_shakh_gra_rema_pot_immediate_pour_rationale
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1-28:1; Beur HaGra
+    on Shulchan Arukh, Yoreh De'ah 92:31-32; Peri Megadim on Yoreh De'ah, Siftei Da'at
+    92:27:1-28:1
+  source_span: Shakh and Gra on pot status and immediate pouring
+  normalized_claim: Shakh, Gra, and Peri Megadim explain Rema's pot-forbidden and
+    immediate-pour instruction by concern that some absorbed taste remains in or gradually
+    emits from the pot wall, even where the food itself has sixty.
+  claim_role: source_chain
+  certainty: commentary_corrobated
+  notes: Second-pass claim preserving the rationale for separating food permission
+    from pot status and immediate pouring.
+  rules:
+  - rule_yd_92_6_source_chain_pot_forbidden_immediate_pour_rationale
+- id: claim_yd_92_6_shakh_gra_rae_second_cooking_boundary
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1; Beur HaGra on
+    Shulchan Arukh, Yoreh De'ah 92:33; Rabbi Akiva Eiger on Shulchan Arukh, Yoreh
+    De'ah 92:16
+  source_span: Shakh, Gra, and Rabbi Akiva Eiger on second cooking in the same pot
+  normalized_claim: 'The second-cooking rule remains bounded by the absorbed-drop
+    uncertainty: later cooking is treated like the first time and is measured against
+    the drop because the amount remaining in the wall is unknown.'
+  claim_role: source_chain
+  certainty: commentary_corrobated
+  notes: Second-pass claim preserving Rema's recurrence rule as an absorption-boundary
+    rule, not a new independent prohibition.
+  rules:
+  - rule_yd_92_6_source_chain_second_cooking_same_law_boundary
+- id: claim_yd_92_6_turei_zahav_on_shulchan_arukh_yoreh_deah_92_20
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_20
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:20
+  source_span: Full fetched linked source artifact
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:20 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_20
+  outcome: added
+- id: claim_yd_92_6_turei_zahav_on_shulchan_arukh_yoreh_deah_92_21
+  source_ref: linked_turei_zahav_on_shulchan_arukh_yoreh_deah_92_21
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:21
+  source_span: Full fetched linked source artifact
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 92:21 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_21
+  outcome: added
+- id: claim_yd_92_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_24_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_24_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:24:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:24:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_24_1
+  outcome: added
+- id: claim_yd_92_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_25_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_25_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:25:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:25:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_25_1
+  outcome: added
+- id: claim_yd_92_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_26_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_26_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:26:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:26:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_26_1
+  outcome: added
+- id: claim_yd_92_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:27:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_27_1
+  outcome: added
+- id: claim_yd_92_6_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_28_1
+  source_ref: linked_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_28_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:28:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 92:28:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_28_1
+  outcome: added
+- id: claim_yd_92_6_baer_hetev_on_shulchan_arukh_yoreh_deah_92_19
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_19
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:19
+  source_span: Full fetched linked source artifact
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:19 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_19
+  outcome: added
+- id: claim_yd_92_6_baer_hetev_on_shulchan_arukh_yoreh_deah_92_20
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_20
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:20
+  source_span: Full fetched linked source artifact
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:20 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_20
+  outcome: added
+- id: claim_yd_92_6_baer_hetev_on_shulchan_arukh_yoreh_deah_92_21
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_21
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:21
+  source_span: Full fetched linked source artifact
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:21 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_21
+  outcome: added
+- id: claim_yd_92_6_baer_hetev_on_shulchan_arukh_yoreh_deah_92_22
+  source_ref: linked_baer_hetev_on_shulchan_arukh_yoreh_deah_92_22
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:22
+  source_span: Full fetched linked source artifact
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 92:22 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_22
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_56_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_56_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:56:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:56:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_56_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_57_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_57_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:57:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:57:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_57_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_58_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_58_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:58:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:58:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_58_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_59_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_59_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:59:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:59:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_59_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_60_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_60_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:60:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:60:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_60_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_61_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_61_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:61:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:61:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_61_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_62_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_62_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:62:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:62:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_62_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_63_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_63_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:63:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:63:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_63_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_64_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_64_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:64:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:64:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_64_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_65_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_65_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:65:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:65:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_65_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_66_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_66_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:66:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:66:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_66_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_67_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_67_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:67:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:67:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_67_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_68_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_68_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:68:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:68:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_68_1
+  outcome: added
+- id: claim_yd_92_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_69_1
+  source_ref: linked_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_69_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:69:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 92:69:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_69_1
+  outcome: added
+- id: claim_yd_92_6_beur_hagra_on_shulchan_arukh_yoreh_deah_92_29
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_29
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:29
+  source_span: Full fetched linked source artifact
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:29 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_29
+  outcome: added
+- id: claim_yd_92_6_beur_hagra_on_shulchan_arukh_yoreh_deah_92_30
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_30
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:30
+  source_span: Full fetched linked source artifact
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:30 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_30
+  outcome: added
+- id: claim_yd_92_6_beur_hagra_on_shulchan_arukh_yoreh_deah_92_31
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_31
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:31
+  source_span: Full fetched linked source artifact
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:31 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_31
+  outcome: added
+- id: claim_yd_92_6_beur_hagra_on_shulchan_arukh_yoreh_deah_92_32
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_32
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:32
+  source_span: Full fetched linked source artifact
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:32 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_32
+  outcome: added
+- id: claim_yd_92_6_beur_hagra_on_shulchan_arukh_yoreh_deah_92_33
+  source_ref: linked_beur_hagra_on_shulchan_arukh_yoreh_deah_92_33
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:33
+  source_span: Full fetched linked source artifact
+  normalized_claim: Beur HaGra on Shulchan Arukh, Yoreh De'ah 92:33 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_33
+  outcome: added
+- id: claim_yd_92_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_14
+  source_ref: linked_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_14
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:14
+  source_span: Full fetched linked source artifact
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 92:14 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_14
+  outcome: added
+- id: claim_yd_92_6_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_3
+  source_ref: linked_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_3
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 92:3
+  source_span: Full fetched linked source artifact
+  normalized_claim: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 92:3 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_3
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_20_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_20_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:20:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:20:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_20_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_21_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_21_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:21:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 92:21:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_21_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_siftei_daat_92_24_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_24_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:24:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:24:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_24_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_siftei_daat_92_25_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_25_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:25:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:25:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_25_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_siftei_daat_92_26_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_26_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:26:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:26:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_26_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_siftei_daat_92_27_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_27_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:27:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:27:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_27_1
+  outcome: added
+- id: claim_yd_92_6_peri_megadim_on_yoreh_deah_siftei_daat_92_28_1
+  source_ref: linked_peri_megadim_on_yoreh_deah_siftei_daat_92_28_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:28:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Peri Megadim on Yoreh De'ah, Siftei Da'at 92:28:1 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_28_1
+  outcome: added
+- id: claim_yd_92_6_kereti_on_shulchan_arukh_yoreh_deah_92_24
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_92_24
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 92:24
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 92:24 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_24
+  outcome: added
+- id: claim_yd_92_6_kereti_on_shulchan_arukh_yoreh_deah_92_25
+  source_ref: linked_kereti_on_shulchan_arukh_yoreh_deah_92_25
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 92:25
+  source_span: Full fetched linked source artifact
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 92:25 was fetched through
+    Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_25
+  outcome: added
+- id: claim_yd_92_6_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_16
+  source_ref: linked_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_16
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:16
+  source_span: Full fetched linked source artifact
+  normalized_claim: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 92:16 was fetched
+    through Sefaria MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_16
+  outcome: added
+- id: claim_yd_92_6_bach_yoreh_deah_105_9_1
+  source_ref: linked_bach_yoreh_deah_105_9_1
+  sefaria_ref: Bach, Yoreh De'ah 105:9:1
+  source_span: Full fetched linked source artifact
+  normalized_claim: Bach, Yoreh De'ah 105:9:1 was fetched through Sefaria MCP and
+    considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_bach_yoreh_deah_105_9_1
+  outcome: added
+- id: claim_yd_92_6_arukh_hashulchan_yoreh_deah_72_12
+  source_ref: linked_arukh_hashulchan_yoreh_deah_72_12
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 72:12
+  source_span: Full fetched linked source artifact
+  normalized_claim: Arukh HaShulchan, Yoreh De'ah 72:12 was fetched through Sefaria
+    MCP and considered in the YD 92:6 second-pass source chain.
+  claim_role: source_chain_artifact
+  certainty: source_chain
+  notes: Records fetched linked source coverage for second-pass provenance; it does
+    not add independent halakhic semantics.
+  rules:
+  - rule_yd_92_6_source_chain_arukh_hashulchan_yoreh_deah_72_12
+  outcome: added
 open_questions: []
