@@ -2,38 +2,42 @@
 - Slice id: `smicha86_u03_s92_seif_3`
 - Branch: `encode/smicha86/u03/yd-92/seif-3`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_92/seif_3/evidence-manifest.yaml`
 
 ## Summary
-- Expands YD 92:3 beyond the Shulchan Arukh text into selected commentaries and upstream sources.
-- Adds source-chain coverage for Taz, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, Gra, Be'er HaGolah, Chullin, Rambam, Semag, YD 101:1, Peri Megadim, and Kereti.
-- Re-encodes the slice with source/provenance facts isolated in `smicha86_u03_s92_seif_3_sources.xlog`.
+- Reworks YD 92:3 after commentary/upstream source-chain expansion.
+- Includes Shulchan Arukh plus selected major commentaries and upstream sources: Taz, Temurah, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaChayim, Gra, Be'er HaGolah, Chullin, Rambam, Semag, YD 101:1, Pri Megadim, and Kereti.
+- Second-pass re-encoding preserves or refines all first-pass claims/rules and keeps source/provenance facts isolated in `smicha86_u03_s92_seif_3_sources.xlog`.
 
 ## Source Chain
 - Selected linked refs: 24
 - Skipped linked refs: 1
-- Source claims: 8
-- Supports: 10
+- Source claims: 32
+- Supports: 34
 - Fetch path: Sefaria MCP only; no direct HTTP and no manual transcription.
 
-## Semantic Delta
-- Preserves the first-pass outcomes for whole-piece prohibition, sixty against the whole piece, recognized removal, and unrecognized presentable-piece status.
-- Adds Chullin/Rambam/Semag/YD101 grounding for chaticha hareuya lehitchabed.
-- Adds the sauce-versus-pieces boundary: sauce/liquid may be permitted while unrecognized presentable pieces remain forbidden.
-- Adds whole-piece-sixty and recognized-piece identity boundaries as explicit source-chain outcomes.
+## Second Pass
+- First-pass claims with explicit outcomes: 4/4
+- First-pass rules with explicit outcomes: 6/6
+- New public predicates: none
+- Canonical predicate reuse: 100%
+- Provenance scenario expectations: 32 claims and 34 supports
+
+## Validation
+- Validation model: real repo XLOG scenarios only, under `xlog/scenarios/smicha86/u03/yd_92/seif_3`.
+- Command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u03_s92_seif_3 --evidence-dir xlog/evidence/smicha86/u03/yd_92/seif_3 --scenario-dir xlog/scenarios/smicha86/u03/yd_92/seif_3 --module-path xlog/programs --memory-mb 16`
+- Machine validation: pass after `xlog run` and `xlog explain --format json` for all five scenarios.
+- Scenario rows: positive 2, negative 2, boundary 11, conflict 0, provenance 63.
+- Human semantic validation remains required.
 
 ## Evidence Files
 - Source selection: `xlog/evidence/smicha86/u03/yd_92/seif_3/linked-source-selection.yaml`
 - Fetch log: `xlog/evidence/smicha86/u03/yd_92/seif_3/source-fetch-log.yaml`
 - Source claims: `xlog/evidence/smicha86/u03/yd_92/seif_3/source-claims.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u03/yd_92/seif_3/grounding-ledger.yaml`
 - Second-pass outcomes: `xlog/evidence/smicha86/u03/yd_92/seif_3/second-pass-outcomes.yaml`
 - Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_3/validation-report.md`
-
-## Validation
-- Validation model: real repo XLOG scenarios only, under `xlog/scenarios/smicha86/u03/yd_92/seif_3`.
-- Machine validation: pass after `xlog run` and `xlog explain --format json` for all five scenarios.
-- Human semantic validation remains required.
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
@@ -50,5 +54,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`

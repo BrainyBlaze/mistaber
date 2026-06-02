@@ -1,22 +1,44 @@
 slice_id: smicha86_u03_s92_seif_3
-generated_at: '2026-06-01T07:18:00+00:00'
-status: source_chain_expanded
-first_pass_preserved:
-- claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
-- claim_yd_92_3_later_cooked_requires_sixty_whole_piece
-- claim_yd_92_3_recognized_piece_removed_others_permitted
-- claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+generated_at: '2026-06-02T11:43:23+00:00'
+status: source_chain_expanded_and_second_pass_validated
+first_pass_claims:
+  - claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+  - claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+  - claim_yd_92_3_recognized_piece_removed_others_permitted
+  - claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+first_pass_claim_outcomes:
+  claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden: preserved
+  claim_yd_92_3_later_cooked_requires_sixty_whole_piece: refined
+  claim_yd_92_3_recognized_piece_removed_others_permitted: refined
+  claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted: refined
+first_pass_rule_outcomes:
+  rule_yd_92_3_whole_piece_becomes_forbidden: preserved
+  rule_yd_92_3_requires_sixty_against_whole_piece: refined
+  rule_yd_92_3_recognized_remove_piece: refined
+  rule_yd_92_3_recognized_others_permitted: refined
+  rule_yd_92_3_unrecognized_sauce_permitted: refined
+  rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable: refined
 added_source_chain_claims:
-- claim_yd_92_3_chullin_rambam_yd101_presentable_piece
-- claim_yd_92_3_sauce_pieces_boundary
-- claim_yd_92_3_whole_piece_sixty_measure_chain
-- claim_yd_92_3_presentable_piece_identity_boundary
+  - claim_yd_92_3_chullin_rambam_yd101_presentable_piece
+  - claim_yd_92_3_sauce_pieces_boundary
+  - claim_yd_92_3_whole_piece_sixty_measure_chain
+  - claim_yd_92_3_presentable_piece_identity_boundary
+selected_source_artifact_claim_count: 24
 semantic_deltas:
-- Adds Chullin/Rambam/Semag/YD101 source-chain grounding for a presentable piece that is not nullified among pieces.
-- Separates sauce/liquid permissibility from the unrecognized presentable-piece identity boundary.
-- Makes the whole forbidden-piece sixty measure explicit as the chanan consequence of the piece becoming forbidden.
-- Separates recognized-piece removal from unrecognized presentable-piece status.
+  - Adds Chullin/Rambam/Semag/YD101 source-chain grounding for a presentable piece that is not nullified among pieces.
+  - Separates sauce/liquid permissibility from the unrecognized presentable-piece identity boundary.
+  - Makes the whole forbidden-piece sixty measure explicit as the chanan consequence of the piece becoming forbidden.
+  - Separates recognized-piece removal from unrecognized presentable-piece status.
 scenario_changes:
-- boundary.xlog now tests the source-chain presentable-piece, sauce/pieces, whole-piece-sixty, and recognized-identity boundaries.
-- provenance.xlog imports the isolated source module and checks expanded claims and supports.
-- positive.xlog, negative.xlog, and conflict.xlog preserve the first-pass behavior.
+  - boundary.xlog tests the source-chain presentable-piece, sauce/pieces, whole-piece-sixty, and recognized-identity boundaries.
+  - provenance.xlog imports the isolated source module and checks all expanded source claims and supports.
+  - positive.xlog, negative.xlog, and conflict.xlog preserve the first-pass behavior.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  selected_sources_without_claims: 0
+  source_claim_facts: 32
+  supports_claim_facts: 34
+  provenance_expected_claims: 32
+  provenance_expected_supports: 34
+  status: pass
