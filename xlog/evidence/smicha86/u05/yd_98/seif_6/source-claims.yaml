@@ -1,31 +1,169 @@
 slice_id: smicha86_u05_s98_seif_6
-generated_at: '2026-05-26T21:30:42Z'
+generated_at: '2026-06-02T21:59:26+00:00'
 claims:
-  - id: claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
-    source_ref: ref_yd_98_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
-    source_span: "A half-kezayit of forbidden matter mixed with permitted matter needs sixty half-kezayitim of permitted matter to nullify it."
-    normalized_claim: "When a half-kezayit of issur is mixed into heter, nullification requires sixty half-kezayitim of heter."
-    claim_role: proportional_sixty_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_6_half_kezayit_requires_sixty_halves
-  - id: claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
-    source_ref: ref_yd_98_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
-    source_span: "The permitted food must be sixty half-kezayitim against the half-kezayit issur."
-    normalized_claim: "The sixty-half-kezayit measure is the satisfying threshold for the half-kezayit issur case."
-    claim_role: exact_sixty_boundary
-    certainty: direct
-    rules:
-      - rule_yd_98_6_exact_sixty_halves_satisfies_measure
-  - id: claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
-    source_ref: ref_yd_98_6
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
-    source_span: "Because sixty half-kezayitim are required, less than that measure does not satisfy the stated nullification requirement."
-    normalized_claim: "Less than sixty half-kezayitim of heter is insufficient for a half-kezayit issur mixture."
-    claim_role: below_threshold_boundary
-    certainty: directly_implied
-    rules:
-      - rule_yd_98_6_less_than_sixty_halves_insufficient
+- id: claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+  source_ref: ref_yd_98_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:6
+  source_span: A half-kezayit of forbidden matter mixed with permitted matter needs
+    sixty half-kezayitim of permitted matter to nullify it.
+  normalized_claim: When a half-kezayit of issur is mixed into heter, nullification
+    requires sixty half-kezayitim of heter.
+  claim_role: proportional_sixty_measurement
+  certainty: direct
+  rules:
+  - rule_yd_98_6_half_kezayit_requires_sixty_halves
+  second_pass_outcome: refined
+  second_pass_note: Expanded by Chullin, Tur/Beit Yosef, Shakh, Taz, Kaf HaChayim,
+    Baer Hetev, and Peri Megadim; the proportional sixty rule is preserved.
+- id: claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+  source_ref: ref_yd_98_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:6
+  source_span: The permitted food must be sixty half-kezayitim against the half-kezayit
+    issur.
+  normalized_claim: The sixty-half-kezayit measure is the satisfying threshold for
+    the half-kezayit issur case.
+  claim_role: exact_sixty_boundary
+  certainty: direct
+  rules:
+  - rule_yd_98_6_exact_sixty_halves_satisfies_measure
+  second_pass_outcome: preserved
+  second_pass_note: No commentary source lowered the exact sixty-half threshold.
+- id: claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+  source_ref: ref_yd_98_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:6
+  source_span: Because sixty half-kezayitim are required, less than that measure does
+    not satisfy the stated nullification requirement.
+  normalized_claim: Less than sixty half-kezayitim of heter is insufficient for a
+    half-kezayit issur mixture.
+  claim_role: below_threshold_boundary
+  certainty: directly_implied
+  rules:
+  - rule_yd_98_6_less_than_sixty_halves_insufficient
+  second_pass_outcome: preserved
+  second_pass_note: Chullin and the codifiers reject diminishing the measurement to
+    thirty half-measures.
+- id: claim_yd_98_6_source_chain_chullin_half_measure_not_diminished
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Chullin 98a:8
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Chullin grounds that a half-kezayit is not measured leniently
+    as thirty half-measures.
+  claim_role: talmudic_half_measure_basis
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_6_source_chain_chullin_half_measure_not_diminished
+  second_pass_outcome: added
+- id: claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Tur, Yoreh De'ah 98
+  - Beit Yosef, Yoreh De'ah 98
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Tur and Beit Yosef codify sixty half-kezayitim against a half-kezayit
+    of issur.
+  claim_role: upstream_proportional_measure_chain
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
+  second_pass_outcome: added
+- id: claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:9
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:23:1
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:16
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:69:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:70:1
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:15
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:9:1
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:23:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Taz, Baer Hetev, Kaf HaChayim, and Peri Megadim extend the sixty
+    requirement even to rabbinic half-measure prohibitions.
+  claim_role: rabbinic_half_measure_scope
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+  second_pass_outcome: added
+first_pass_rule_outcomes:
+- rule_id: rule_yd_98_6_half_kezayit_requires_sixty_halves
+  claim_id: claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+  second_pass_outcome: refined
+  note: Expanded by Chullin, Tur/Beit Yosef, Shakh, Taz, Kaf HaChayim, Baer Hetev,
+    and Peri Megadim; the proportional sixty rule is preserved.
+- rule_id: rule_yd_98_6_exact_sixty_halves_satisfies_measure
+  claim_id: claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+  second_pass_outcome: preserved
+  note: No commentary source lowered the exact sixty-half threshold.
+- rule_id: rule_yd_98_6_less_than_sixty_halves_insufficient
+  claim_id: claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+  second_pass_outcome: preserved
+  note: Chullin and the codifiers reject diminishing the measurement to thirty half-measures.
+source_refs:
+- ref_id: ref_yd_98_6
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:6
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/seif-text.json
+  used_for_claims:
+  - claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+  - claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+  - claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+- ref_id: ref_yd_98_6_source_chain_01
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:9
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_98_9.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_02
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:23:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_23_1.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_03
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:16
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_98_16.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_04
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:69:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_69_1.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_05
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:70:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_70_1.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_06
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:15
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_98_15.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_07
+  sefaria_ref: Chullin 98a:8
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/chullin_98a_8.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_chullin_half_measure_not_diminished
+- ref_id: ref_yd_98_6_source_chain_08
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:9:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/peri_megadim_on_yoreh_deah_mishbezot_zahav_98_9_1.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_09
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:23:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_23_1.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+- ref_id: ref_yd_98_6_source_chain_10
+  sefaria_ref: Tur, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/upstream/tur_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
+- ref_id: ref_yd_98_6_source_chain_11
+  sefaria_ref: Beit Yosef, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_6/sources/upstream/beit_yosef_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
 open_questions: []

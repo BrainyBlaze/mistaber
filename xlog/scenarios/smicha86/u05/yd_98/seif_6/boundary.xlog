@@ -9,6 +9,10 @@ item(case_fifty_nine_half_kezayitim).
 legal_category(case_fifty_nine_half_kezayitim, half_kezayit_issur_mixed_with_heter).
 legal_category(case_fifty_nine_half_kezayitim, heter_has_fewer_than_sixty_half_kezayitim).
 
+item(case_rabbinic_half_issur_sixty_halves).
+legal_category(case_rabbinic_half_issur_sixty_halves, rabbinic_half_issur_mixed_with_heter).
+legal_category(case_rabbinic_half_issur_sixty_halves, heter_has_sixty_half_kezayitim).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -17,6 +21,7 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_exact_sixty_half_kezayitim, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
 expected_normative(mechaber, case_exact_sixty_half_kezayitim, exact_sixty_half_kezayitim_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
 expected_normative(mechaber, case_fifty_nine_half_kezayitim, less_than_sixty_half_kezayitim_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+expected_normative(source_chain, case_rabbinic_half_issur_sixty_halves, rabbinic_half_issur_requires_sixty_half_kezayitim, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

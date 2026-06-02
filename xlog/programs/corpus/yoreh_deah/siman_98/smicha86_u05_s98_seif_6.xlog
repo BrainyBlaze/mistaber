@@ -21,26 +21,76 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_98_6, "Shulchan Arukh, Yoreh De'ah 98:6").
+source_ref(ref_yd_98_6_taz_98_9, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:9").
+source_ref(ref_yd_98_6_shakh_98_23, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:23:1").
+source_ref(ref_yd_98_6_baer_hetev_98_16, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:16").
+source_ref(ref_yd_98_6_kaf_hachayim_98_69, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:69:1").
+source_ref(ref_yd_98_6_kaf_hachayim_98_70, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:70:1").
+source_ref(ref_yd_98_6_beer_hagolah_98_15, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:15").
+source_ref(ref_yd_98_6_chullin_98a_8, "Chullin 98a:8").
+source_ref(ref_yd_98_6_pm_mz_98_9, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:9:1").
+source_ref(ref_yd_98_6_pm_sd_98_23, "Peri Megadim on Yoreh De'ah, Siftei Da'at 98:23:1").
+source_ref(ref_yd_98_6_tur_98, "Tur, Yoreh De'ah 98").
+source_ref(ref_yd_98_6_beit_yosef_98, "Beit Yosef, Yoreh De'ah 98").
 
 source_claim(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, ref_yd_98_6, "When a half-kezayit of issur is mixed into heter, nullification requires sixty half-kezayitim of heter.").
 source_claim(claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure, ref_yd_98_6, "The sixty-half-kezayit measure is the satisfying threshold for the half-kezayit issur case.").
 source_claim(claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient, ref_yd_98_6, "Less than sixty half-kezayitim of heter is insufficient for a half-kezayit issur mixture.").
+source_claim(claim_yd_98_6_source_chain_chullin_half_measure_not_diminished, ref_yd_98_6_chullin_98a_8, "Chullin grounds that a half-kezayit of forbidden fat is not measured leniently as thirty half-measures; rabbinic measures are not diminished.").
+source_claim(claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure, ref_yd_98_6_tur_98, "Tur and Beit Yosef codify that a half-kezayit of issur requires sixty half-kezayitim of heter.").
+source_claim(claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure, ref_yd_98_6_beit_yosef_98, "Tur and Beit Yosef codify that a half-kezayit of issur requires sixty half-kezayitim of heter.").
+source_claim(claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, ref_yd_98_6_taz_98_9, "Taz, Baer Hetev, Kaf HaChayim, and Peri Megadim extend the sixty-half-measure requirement even to rabbinic half-measure prohibitions.").
+source_claim(claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, ref_yd_98_6_kaf_hachayim_98_70, "Taz, Baer Hetev, Kaf HaChayim, and Peri Megadim extend the sixty-half-measure requirement even to rabbinic half-measure prohibitions.").
 
 supports_claim(rule_yd_98_6_half_kezayit_requires_sixty_halves, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
 supports_claim(rule_yd_98_6_exact_sixty_halves_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
 supports_claim(rule_yd_98_6_less_than_sixty_halves_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+supports_claim(rule_yd_98_6_source_chain_chullin_half_measure_not_diminished, claim_yd_98_6_source_chain_chullin_half_measure_not_diminished).
+supports_claim(rule_yd_98_6_source_chain_tur_beit_yosef_proportional_measure, claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+supports_claim(rule_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
 
 authority(mechaber).
+authority(source_chain).
+authority(bavli).
+authority(tur).
+authority(beit_yosef).
+authority(taz).
+authority(shakh).
+authority(kaf_hachayim).
+authority(baer_hetev).
+authority(peri_megadim).
 world(mechaber).
+world(source_chain).
+world(bavli).
+world(tur).
+world(beit_yosef).
+world(taz).
+world(shakh).
+world(kaf_hachayim).
+world(baer_hetev).
+world(peri_megadim).
 
 holds_in(mechaber, mechaber, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
 holds_in(mechaber, mechaber, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
 holds_in(mechaber, mechaber, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+holds_in(source_chain, source_chain, claim_yd_98_6_source_chain_chullin_half_measure_not_diminished).
+holds_in(bavli, bavli, claim_yd_98_6_source_chain_chullin_half_measure_not_diminished).
+holds_in(source_chain, source_chain, claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+holds_in(tur, tur, claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+holds_in(beit_yosef, beit_yosef, claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+holds_in(source_chain, source_chain, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
+holds_in(taz, taz, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
+holds_in(peri_megadim, peri_megadim, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
 
 condition(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, half_kezayit_issur_mixed_with_heter).
 condition(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, heter_has_sixty_half_kezayitim).
 condition(claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure, exact_sixty_half_measure).
 condition(claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient, heter_has_fewer_than_sixty_half_kezayitim).
+condition(claim_yd_98_6_source_chain_chullin_half_measure_not_diminished, half_kezayit_issur_mixed_with_heter).
+condition(claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure, half_kezayit_issur_mixed_with_heter).
+condition(claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, rabbinic_half_issur_mixed_with_heter).
+condition(claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, heter_has_sixty_half_kezayitim).
 
 normative_outcome(mechaber, Case, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter) :-
   legal_category(Case, half_kezayit_issur_mixed_with_heter),
@@ -54,3 +104,7 @@ normative_outcome(mechaber, Case, exact_sixty_half_kezayitim_satisfies_measure, 
 normative_outcome(mechaber, Case, less_than_sixty_half_kezayitim_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient) :-
   legal_category(Case, half_kezayit_issur_mixed_with_heter),
   legal_category(Case, heter_has_fewer_than_sixty_half_kezayitim).
+
+normative_outcome(source_chain, Case, rabbinic_half_issur_requires_sixty_half_kezayitim, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty) :-
+  legal_category(Case, rabbinic_half_issur_mixed_with_heter),
+  legal_category(Case, heter_has_sixty_half_kezayitim).

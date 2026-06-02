@@ -1,0 +1,55 @@
+slice_id: smicha86_u05_s98_seif_6
+generated_at: '2026-06-02T21:59:26+00:00'
+status: source_chain_expanded
+source_chain_expansion:
+  linked_source_selection: xlog/evidence/smicha86/u05/yd_98/seif_6/linked-source-selection.yaml
+  selected_linked_sources: 11
+  skipped_linked_sources: 0
+  policy: Select all direct YD 98:6 commentary/Talmud links plus Tur/Beit Yosef upstream
+    YD 98; no linked refs skipped.
+semantic_decomposition:
+  outcome: refined
+  notes: Second-pass source-chain review preserved the first-pass proportional sixty
+    rules and added explicit rabbinic half-measure scope.
+first_pass_claims:
+- claim_id: claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+  outcome: refined
+  notes: Expanded by Chullin, Tur/Beit Yosef, Shakh, Taz, Kaf HaChayim, Baer Hetev,
+    and Peri Megadim; the proportional sixty rule is preserved.
+- claim_id: claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+  outcome: preserved
+  notes: No commentary source lowered the exact sixty-half threshold.
+- claim_id: claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+  outcome: preserved
+  notes: Chullin and the codifiers reject diminishing the measurement to thirty half-measures.
+first_pass_rules:
+- rule_id: rule_yd_98_6_half_kezayit_requires_sixty_halves
+  outcome: refined
+  notes: Expanded by Chullin, Tur/Beit Yosef, Shakh, Taz, Kaf HaChayim, Baer Hetev,
+    and Peri Megadim; the proportional sixty rule is preserved.
+- rule_id: rule_yd_98_6_exact_sixty_halves_satisfies_measure
+  outcome: preserved
+  notes: No commentary source lowered the exact sixty-half threshold.
+- rule_id: rule_yd_98_6_less_than_sixty_halves_insufficient
+  outcome: preserved
+  notes: Chullin and the codifiers reject diminishing the measurement to thirty half-measures.
+added_source_chain_claims:
+- claim_id: claim_yd_98_6_source_chain_chullin_half_measure_not_diminished
+  rule_id: rule_yd_98_6_source_chain_chullin_half_measure_not_diminished
+  role: talmudic_half_measure_basis
+- claim_id: claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
+  rule_id: rule_yd_98_6_source_chain_tur_beit_yosef_proportional_measure
+  role: upstream_proportional_measure_chain
+- claim_id: claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+  rule_id: rule_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty
+  role: rabbinic_half_measure_scope
+provenance_encoding:
+  source_chain_support_edges_added: true
+  selected_sources_without_claims: 0
+  runtime_reason: Source-chain support is encoded as aggregate source_claim and supports_claim
+    facts without adding public predicates.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  selected_sources_without_claims: 0
+  status: pass

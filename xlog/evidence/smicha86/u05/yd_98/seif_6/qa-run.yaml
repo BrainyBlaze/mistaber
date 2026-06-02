@@ -1,13 +1,17 @@
 slice_id: smicha86_u05_s98_seif_6
-generated_at: '2026-05-26T21:48:26+00:00'
+generated_at: '2026-06-02T22:00:17+00:00'
 validation_model: real_xlog_scenarios_only
 machine_status: pass
+gate_status:
+  scenario_gate: pass
+  source_chain_gate: pass
+  second_pass_gate: pass
 scenarios:
 - scenario: positive
   file: xlog/scenarios/smicha86/u05/yd_98/seif_6/positive.xlog
   validation_model: xlog_scenario_constraints
   run_command: xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/positive.xlog --module-path
-    xlog/programs --stats --stats-format json
+    xlog/programs --memory-mb 16 --stats --stats-format json
   run_exit_code: 0
   run_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/positive.run.txt
   explain_command: xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_6/positive.xlog
@@ -20,7 +24,7 @@ scenarios:
   file: xlog/scenarios/smicha86/u05/yd_98/seif_6/negative.xlog
   validation_model: xlog_scenario_constraints
   run_command: xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/negative.xlog --module-path
-    xlog/programs --stats --stats-format json
+    xlog/programs --memory-mb 16 --stats --stats-format json
   run_exit_code: 0
   run_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/negative.run.txt
   explain_command: xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_6/negative.xlog
@@ -33,20 +37,20 @@ scenarios:
   file: xlog/scenarios/smicha86/u05/yd_98/seif_6/boundary.xlog
   validation_model: xlog_scenario_constraints
   run_command: xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/boundary.xlog --module-path
-    xlog/programs --stats --stats-format json
+    xlog/programs --memory-mb 16 --stats --stats-format json
   run_exit_code: 0
   run_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/boundary.run.txt
   explain_command: xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_6/boundary.xlog
   explain_exit_code: 0
   explain_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/boundary.explain.txt
   explain_output: xlog/evidence/smicha86/u05/yd_98/seif_6/explain/boundary.json
-  output_rows: 3
+  output_rows: 4
   status: pass
 - scenario: conflict
   file: xlog/scenarios/smicha86/u05/yd_98/seif_6/conflict.xlog
   validation_model: xlog_scenario_constraints
   run_command: xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/conflict.xlog --module-path
-    xlog/programs --stats --stats-format json
+    xlog/programs --memory-mb 16 --stats --stats-format json
   run_exit_code: 0
   run_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/conflict.run.txt
   explain_command: xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_6/conflict.xlog
@@ -59,12 +63,12 @@ scenarios:
   file: xlog/scenarios/smicha86/u05/yd_98/seif_6/provenance.xlog
   validation_model: xlog_scenario_constraints
   run_command: xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/provenance.xlog --module-path
-    xlog/programs --stats --stats-format json
+    xlog/programs --memory-mb 16 --stats --stats-format json
   run_exit_code: 0
   run_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/provenance.run.txt
   explain_command: xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_6/provenance.xlog
   explain_exit_code: 0
   explain_transcript: xlog/evidence/smicha86/u05/yd_98/seif_6/transcripts/provenance.explain.txt
   explain_output: xlog/evidence/smicha86/u05/yd_98/seif_6/explain/provenance.json
-  output_rows: 6
+  output_rows: 9
   status: pass

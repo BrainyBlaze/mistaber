@@ -12,9 +12,12 @@ private pred unexpected_support(symbol, symbol).
 expected_claim(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
 expected_claim(claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
 expected_claim(claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+expected_claim(claim_yd_98_6_source_chain_chullin_half_measure_not_diminished).
+expected_claim(claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+expected_claim(claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_98_6, _).
+  source_claim(Claim, SourceRef, _).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -27,6 +30,9 @@ unexpected_claim(Claim) :-
 expected_support(rule_yd_98_6_half_kezayit_requires_sixty_halves, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
 expected_support(rule_yd_98_6_exact_sixty_halves_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
 expected_support(rule_yd_98_6_less_than_sixty_halves_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+expected_support(rule_yd_98_6_source_chain_chullin_half_measure_not_diminished, claim_yd_98_6_source_chain_chullin_half_measure_not_diminished).
+expected_support(rule_yd_98_6_source_chain_tur_beit_yosef_proportional_measure, claim_yd_98_6_source_chain_tur_beit_yosef_proportional_measure).
+expected_support(rule_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty, claim_yd_98_6_source_chain_rabbinic_half_measure_requires_sixty).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
