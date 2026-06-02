@@ -2,23 +2,24 @@
 - Slice id: `smicha86_u02_s91_seif_1`
 - Branch: `encode/smicha86/u02/yd-91/seif-1`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:1` after commentary/upstream source-chain expansion.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP; direct HTTP and copied source text were not used.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:1` after commentary/upstream source-chain expansion and mandatory second-pass re-encoding.
+All source material was fetched through Sefaria MCP.
 
-## Second-Pass Source Chain
-- Selected linked sources: 14
-- Skipped linked sources: 5 (duplicate Chullin singletons, two Peninei Halakhah modern secondary links, and off-seif Ba'er Hetev 91:4)
-- Selection ledger: `xlog/evidence/smicha86/u02/yd_91/seif_1/linked-source-selection.yaml`
-- Fetch ledger: `xlog/evidence/smicha86/u02/yd_91/seif_1/source-fetch-log.yaml`
-- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_1/second-pass-outcomes.yaml`
-
-The expanded chain includes Tur, Chullin, Rambam/Mishneh Torah, Semag, Shakh, Ba'er Hetev, Kaf HaChayim, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti, and Rabbi Akiva Eiger.
+## Source-Chain Expansion
+- Parsed existing source links: `xlog/evidence/smicha86/u02/yd_91/seif_1/sources/seif-links.json`
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_91/seif_1/linked-source-selection.yaml`
+- Selected linked sources: 14; skipped linked sources: 5
+- Selected families include Tur, Chullin, Rambam/Mishneh Torah, Semag, Shakh/Siftei Kohen, Ba'er Hetev, Kaf HaChayim, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti, and Rabbi Akiva Eiger.
+- Skipped links were duplicate Chullin singletons, modern secondary links, and off-seif Ba'er Hetev 91:4.
+- Direct HTTP source retrieval: 0; manual/copied source retrieval: 0
+- Source claim refresh: 22 claims and 24 rule-support links in `source-claims.yaml`
+- Second-pass outcomes: 2 first-pass claims and 4 first-pass rules covered; uncovered first-pass claims/rules: 0
+- Ontology grounding rerun: 17/17 public predicate decisions reused canonical predicates with high confidence.
 
 ## What Changed In The Second Pass
 - Refined actual cold meat-cheese contact to require washing, not kelipah, and to permit after rinsing.
@@ -28,27 +29,43 @@ The expanded chain includes Tur, Chullin, Rambam/Mishneh Torah, Semag, Shakh, Ba
 - Added Tur-derived lchatchila raw-food and bread-contact boundaries without inventing public predicates.
 - Kept linked source-chain provenance in `smicha86_u02_s91_seif_1_sources.xlog` so normative runtime scenarios stay bounded.
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_91_1_meat_cheese_contact_requires_washing` | `YD 91:1` | Cold meat-cheese contact requires washing and permits after rinsing. | rule | no |
-| `claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern` | `YD 91:1` | Same-towel wrapping is permitted where meat and cheese do not touch. | boundary | no |
-| `claim_yd_91_1_no_kelipah_for_cold_contact` | linked Chullin/Rambam | Cold contact requires washing but no kelipah. | rationale | no |
-| `claim_yd_91_1_both_dry_no_washing` | linked Shakh/Ba'er Hetev/Kereti/Kaf HaChayim | Ordinary both-dry contact needs no washing. | boundary | no |
-| `claim_yd_91_1_salted_or_sharp_dry_requires_washing` | linked Kaf HaChayim/Pitchei Teshuva/Pri Megadim/R. Akiva Eiger | Salted or sharp dry contact still requires washing. | boundary | no |
-| `claim_yd_91_1_grease_pressure_requires_scrubbing` | linked Kaf HaChayim/Pitchei Teshuva | Grease, knife pressure, or soft/adhesive residue may require scrubbing or scraping. | boundary | no |
-| `claim_yd_91_1_normally_washed_raw_food_lchatchila` | linked Tur | Raw food normally washed before use may be treated differently for lchatchila contact. | lchatchila_boundary | no |
-| `claim_yd_91_1_bread_contact_boundary` | linked Tur | Bread touched by meat/cheese should not be eaten with the opposite food. | boundary | no |
-
-## Machine Validation Evidence
+## Evidence Files
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_91/seif_1/linked-source-selection.yaml`
+- Source fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_1/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_91/seif_1/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_1/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_91/seif_1/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_1/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_1/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_1/explain/*.json`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_1/evidence-manifest.yaml`
+- QA run: `xlog/evidence/smicha86/u02/yd_91/seif_1/qa-run.yaml`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_1.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_1_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_91/seif_1/*.xlog`
+- Run transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_1/transcripts/*.run.txt`
+- Explain JSON: `xlog/evidence/smicha86/u02/yd_91/seif_1/explain/*.json`
+
+## Machine Validation
+| Scenario | Output rows | Status |
+| --- | ---: | --- |
+| positive | 3 | pass |
+| negative | 2 | pass |
+| boundary | 2 | pass |
+| conflict | 6 | pass |
+| provenance | 46 | pass |
+
+Validation used real `xlog run` and `xlog explain --format json` scenario execution with `--memory-mb 16`.
+Regression scenarios for YD 87:1 through YD 87:11 and YD 105:1 through YD 105:14 passed.
+
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Required Verdict
-Paste one verdict block in a PR comment:
-
 ```yaml
 human_verdict:
   slice_id: "smicha86_u02_s91_seif_1"
@@ -58,4 +75,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`
+Allowed verdicts: `approved`, `changes_requested`, `domain_escalation_required`.
