@@ -80,7 +80,7 @@ Second-pass changes:
 - Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_96/seif_4/second-pass-outcomes.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_96/seif_4/evidence-manifest.yaml`
 - Direct scenario rows: positive 5, negative 0, boundary 4, conflict 6, provenance 24.
-- Source refs: `33`; Source claims: 12; Supports: 12.
+- Source refs: 33. Source claims: 12. Supports: 12. Selected linked sources: 21. Selected upstream sources: 11. Skipped after fetch: 1.
 - Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s96_seif_4 --evidence-dir xlog/evidence/smicha86/u04/yd_96/seif_4 --scenario-dir xlog/scenarios/smicha86/u04/yd_96/seif_4 --module-path xlog/programs --memory-mb 16`
 
 Machine status: `pass`.
