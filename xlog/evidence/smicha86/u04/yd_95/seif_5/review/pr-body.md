@@ -3,7 +3,7 @@
 - Slice id: `smicha86_u04_s95_seif_5`
 - Branch: `encode/smicha86/u04/yd-95/seif-5`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human_after_source_chain_expansion`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_5/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -66,10 +66,13 @@ Public predicate grounding coverage: `100%`. No new public predicate was introdu
 ## Machine Validation Evidence
 
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_5/validation-report.md`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_5/second-pass-outcomes.yaml`
 - QA run: `xlog/evidence/smicha86/u04/yd_95/seif_5/qa-run.yaml`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_5/transcripts/*.run.txt`
 - `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_5/explain/*.json`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_95/seif_5/evidence-manifest.yaml`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_5 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_5 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_5 --module-path xlog/programs --memory-mb 16`
+- Source refs: 27. Source claims: 10. Supports: 10. Selected linked sources: 17. Skipped linked sources: 2.
 
 ## Reviewer Checklist
 
@@ -95,8 +98,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-
-- `approved`
-- `changes_requested`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
