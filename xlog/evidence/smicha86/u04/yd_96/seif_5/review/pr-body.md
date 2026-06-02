@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s96_seif_5`
 - Branch: `encode/smicha86/u04/yd-96/seif-5`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_96/seif_5/evidence-manifest.yaml`
 
@@ -74,7 +74,11 @@ Second-pass changes:
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_96/seif_5/transcripts/*.run.txt`
 - `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_96/seif_5/explain/*.json`
 - Source-chain selection: `xlog/evidence/smicha86/u04/yd_96/seif_5/linked-source-selection.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_96/seif_5/second-pass-outcomes.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_96/seif_5/evidence-manifest.yaml`
+- Direct scenario rows: positive 4, negative 0, boundary 4, conflict 9, provenance 22.
+- Source refs: `37`; Source claims: 11; Supports: 11.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s96_seif_5 --evidence-dir xlog/evidence/smicha86/u04/yd_96/seif_5 --scenario-dir xlog/scenarios/smicha86/u04/yd_96/seif_5 --module-path xlog/programs --memory-mb 16`
 
 Machine status: `pass`.
 
@@ -99,8 +103,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
