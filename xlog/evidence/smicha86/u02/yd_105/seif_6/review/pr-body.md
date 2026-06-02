@@ -1,95 +1,77 @@
 # Mistaber XLOG Human Validation PR
+
 - Slice id: `smicha86_u02_s105_seif_6`
 - Branch: `encode/smicha86/u02/yd-105/seif-6`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_6/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:6`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG encoding faithfully represents `Shulchan Arukh, Yoreh De'ah 105:6` after commentary and upstream source-chain expansion.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_6_lower_item_dominates_hot_cold_roast`, `claim_yd_105_6_hot_on_cold_requires_kelipah_only`, `claim_yd_105_6_cold_on_hot_no_sixty_forbids_all` |
-| `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 105:6` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/seif-links.json` | Commentary and link inventory | same |
-| `Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:72:1` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_72_1` |
-| `Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:73:1` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_73_1` |
-| `Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:38` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_105_38.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_38` |
-| `Beur HaGra on Shulchan Arukh, Yoreh De'ah 105:39` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_105_39.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beur_hagra_on_shulchan_arukh_yoreh_deah_105_39` |
-| `Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:20` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_20` |
-| `Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 105:21` | `xlog/evidence/smicha86/u02/yd_105/seif_6/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21.json` | selected linked source-chain text via Sefaria MCP | `claim_yd_105_6_beer_hagolah_on_shulchan_arukh_yoreh_deah_105_21` |
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires post-review machine validation.
 
-## Second-Pass Source Chain
+## Second-Pass Source-Chain Expansion
+This update expands the source chain for `Shulchan Arukh, Yoreh De'ah 105:6`, reruns source-claim decomposition, reruns ontology grounding, refreshes XLOG scenarios, and records second-pass outcomes for every first-pass claim and rule.
+
+- Parsed existing `sources/seif-links.json`.
+- Selected 6 relevant linked sources after major-source triage; skipped 0 with reasons in `linked-source-selection.yaml`.
+- Fetched selected linked texts only through Sefaria MCP; direct HTTP/manual source retrieval count is 0.
+- Updated source claims to 9 total source claims with 11 rule-support links.
+- Recorded second-pass outcomes for 3 first-pass claims and 5 first-pass rules; missing second-pass outcomes: 0.
+- Public predicate grounding coverage is 14/14 with high-confidence canonical reuse complete.
+
+Selected source families include Kaf HaChayim, Beur HaGra, and Be'er HaGolah.
+
+## What Changed In The Second Pass
+- The lower item dominance rule is represented for hot/cold roast contact involving spreading material.
+- Hot forbidden upper item on cold permitted lower item is encoded as kelipah-only.
+- Cold forbidden upper item on hot permitted lower item is encoded as whole prohibition when the lower item lacks sixty.
+- The sixty boundary is represented separately from the no-sixty whole-prohibition case.
+- The conflict scenario verifies that this seif does not introduce authority-conflict facts.
+- Linked commentary sources are represented through source-chain provenance claims and one source-chain support rule to keep XLOG union evaluation bounded.
+
+## Evidence Files
 - Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_6/linked-source-selection.yaml`
-- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_6/second-pass-outcomes.yaml`
-- Selected linked sources: 6; skipped linked sources: 0
-- Mandatory re-encoding status: source-chain-expanded, with source claims and provenance scenario refreshed.
-
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_105_6_lower_item_dominates_hot_cold_roast` | `YD 105:6` | In roast contact involving an item that spreads, when one item is hot and one cold, the lower item dominates. | rule | no |
-| `claim_yd_105_6_hot_on_cold_requires_kelipah_only` | `YD 105:6` | A hot forbidden item falling onto a cold permitted lower item forbids only kelipah. | boundary | no |
-| `claim_yd_105_6_cold_on_hot_no_sixty_forbids_all` | `YD 105:6` | A cold forbidden item falling onto a hot permitted lower item forbids all if the permitted item lacks sixty against the forbidden item. | rule | no |
-
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_6.xlog`
-- `xlog/scenarios/smicha86/u02/yd_105/seif_6/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_105/seif_6/**`
-- `xlog/goal-ledger.yaml`
-
-Public predicates used:
-| Predicate | Arity | Canonical catalog entry | Grounding decision | Evidence |
-| --- | --- | --- | --- | --- |
-| `source_ref` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `source_claim` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `supports_claim` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `authority` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `world` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `holds_in` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `item` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `legal_category` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `condition` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `exception_to` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `normative_outcome` | 4 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `conflict` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_6.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
-
-## Ontology Grounding
-Grounding ledger:
-- `xlog/evidence/smicha86/u02/yd_105/seif_6/grounding-ledger.yaml`
-
-New public ontology deltas: none.
-
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Cold forbidden upper item on hot permitted lower item follows lower-hot dominance and forbids all without sixty. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Hot forbidden upper item on cold permitted lower item requires kelipah only. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Sixty separates cold-on-hot whole prohibition from the sixty boundary outcome. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | The hot/cold applications are represented without introducing authority-conflict facts. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
+- Source fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_6/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_6/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_6/second-pass-outcomes.yaml`
+- Ontology grounding: `xlog/evidence/smicha86/u02/yd_105/seif_6/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_6/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_6/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_6/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_87_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_105_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_105_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_105_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_105_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_6/regression/yd_105_seif_5/qa-run.yaml`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_6/evidence-manifest.yaml`
+- QA run: `xlog/evidence/smicha86/u02/yd_105/seif_6/qa-run.yaml`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_6.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_105/seif_6/*.xlog`
+- Run transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_6/transcripts/*.run.txt`
+- Explain JSON: `xlog/evidence/smicha86/u02/yd_105/seif_6/explain/*.json`
+
+## Machine Validation
+Real XLOG validation was rerun with `xlog/tools/run_xlog_slice_validation.py --memory-mb 16`.
+
+| Scenario | Rows | Status |
+| --- | ---: | --- |
+| positive | 2 | pass |
+| negative | 2 | pass |
+| boundary | 4 | pass |
+| conflict | 4 | pass |
+| provenance | 20 | pass |
+
+Regression rerun: YD 87:1 through YD 87:11, YD 105:1, YD 105:2, YD 105:3, YD 105:4, and YD 105:5 all passed.
+
+## Production Gates
+- Direct non-MCP source retrieval count: 0.
+- Selected linked sources missing fetched text or blocker: 0.
+- First-pass claims/rules without second-pass outcome: 0.
+- Public predicate grounding coverage: 100%.
+- High-confidence canonical reuse: 100%.
+- Rule-to-source and rule-to-provenance coverage: 100%.
+- Scenario pass rate before human review: 100%.
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates are green or pending only on human verdict.
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority, dispute, custom, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.
@@ -109,5 +91,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`
