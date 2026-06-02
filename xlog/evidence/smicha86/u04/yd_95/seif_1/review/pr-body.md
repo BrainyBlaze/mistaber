@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_1`
 - Branch: `encode/smicha86/u04/yd-95/seif-1`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -24,7 +24,7 @@ Every first-pass claim and rule was reviewed after linked commentary and upstrea
 - `refined`: roasted-fish permission is preserved as the Mechaber outcome while the source chain records the cooked-versus-roasted dispute.
 - `refined`: nat-bar-nat rationale is bounded to deheteira and does not cover issura or sharp-food cases.
 - `refined`: unclean-pot residue over sixty remains the exception boundary.
-- `rejected`: none.
+- rejected: none.
 - `escalated`: none.
 
 No public predicates were added; the encoding reused canonical source, authority, case-category, condition, outcome, and conflict predicates. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_1/second-pass-outcomes.yaml`.
@@ -43,6 +43,8 @@ No public predicates were added; the encoding reused canonical source, authority
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_1/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_1/explain/*.json`
 - Direct scenario rows: positive 1, negative 1, boundary 6, conflict 0, provenance 67.
+- Source refs: `48`; Source claims: 9; Supports: 10.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_1 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_1 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_1 --module-path xlog/programs --memory-mb 16`
 
 ## Required Verdict
 ```yaml
@@ -53,4 +55,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
