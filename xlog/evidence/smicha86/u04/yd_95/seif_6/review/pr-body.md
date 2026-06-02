@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_6`
 - Branch: `encode/smicha86/u04/yd-95/seif-6`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_6/evidence-manifest.yaml`
 
@@ -44,7 +44,6 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_6.xlog`
 - `xlog/scenarios/smicha86/u04/yd_95/seif_6/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_95/seif_6/**`
-- `xlog/goal-ledger.yaml`
 
 The scenario files encode expected behavior with XLOG constraints. The validator records real `xlog run` and `xlog explain --format json` status for each scenario.
 
@@ -59,10 +58,13 @@ The scenario files encode expected behavior with XLOG constraints. The validator
 
 ## Machine Validation Evidence
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_6/validation-report.md`
+- Second-pass outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_6/second-pass-outcomes.yaml`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_6/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_6/explain/*.json`
 - QA run summary: `xlog/evidence/smicha86/u04/yd_95/seif_6/qa-run.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_95/seif_6/evidence-manifest.yaml`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_6 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_6 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_6 --module-path xlog/programs --memory-mb 16`
+- Source refs: 28. Source claims: 8. Supports: 8. Selected linked sources: 16. Skipped linked sources: 2.
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -87,6 +89,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `changes_requested`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
