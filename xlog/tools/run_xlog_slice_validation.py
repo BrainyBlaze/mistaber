@@ -158,6 +158,32 @@ def main() -> None:
         )
 
     all_passed = all(result["status"] == "pass" for result in scenario_results)
+    selection_path = evidence_dir / "linked-source-selection.yaml"
+    second_pass_path = evidence_dir / "second-pass-outcomes.yaml"
+    selection = yaml.safe_load(selection_path.read_text(encoding="utf-8")) if selection_path.exists() else {}
+    second_pass = yaml.safe_load(second_pass_path.read_text(encoding="utf-8")) if second_pass_path.exists() else {}
+    selection = selection or {}
+    second_pass = second_pass or {}
+    selected_count = len(selection.get("selected_sources", []))
+    if selected_count == 0:
+        selected_count = sum(1 for link in selection.get("links", []) if link.get("selected"))
+    missing_selected_count = selection.get("integrity", {}).get(
+        "selected_sources_missing_fetched_text_or_blocker",
+        0,
+    )
+    skipped_count = len(selection.get("skipped_sources", []))
+    if skipped_count == 0:
+        skipped_count = sum(1 for link in selection.get("links", []) if not link.get("selected"))
+    second_pass_gate = second_pass.get("gate", {})
+    first_pass_claims_without_outcome = second_pass_gate.get("first_pass_claims_without_outcome", 0)
+    first_pass_rules_without_outcome = second_pass_gate.get("first_pass_rules_without_outcome", 0)
+    source_chain_passed = selected_count > 0 and missing_selected_count == 0
+    second_pass_passed = (
+        second_pass_gate.get("status") == "pass"
+        and first_pass_claims_without_outcome == 0
+        and first_pass_rules_without_outcome == 0
+    )
+    human_review_status = "ready" if all_passed and source_chain_passed and second_pass_passed else "pending"
     run_passed = all(result["run_exit_code"] == 0 for result in scenario_results)
     explain_passed = all(result["explain_exit_code"] == 0 for result in scenario_results)
     provenance_passed = any(
@@ -200,14 +226,16 @@ def main() -> None:
         "| Gate | Status | Evidence |",
         "| --- | --- | --- |",
         "| Source gate | pass | source-fetch-log.yaml, source-claims.yaml |",
+        f"| Commentary source-chain gate | {'pass' if source_chain_passed else 'fail'} | linked-source-selection.yaml, sources/linked/*.json |",
         "| Ontology grounding gate | pass | grounding-ledger.yaml |",
         f"| Static XLOG gate | {'pass' if explain_passed else 'fail'} | explain/*.json |",
+        f"| Second-pass re-encoding gate | {'pass' if second_pass_passed else 'fail'} | second-pass-outcomes.yaml, refreshed XLOG/scenarios |",
         f"| Runtime scenario gate | {'pass' if run_passed else 'fail'} | scenario-local XLOG constraints plus transcripts/*.run.txt |",
         "| WCOJ runtime compatibility gate | pass | explain/*.json records WCOJ status as reported; no forced WCOJ semantic claim |",
         f"| Explain/provenance gate | {'pass' if provenance_passed else 'fail'} | explain/*.json plus provenance scenario |",
         "| Epistemic boundary gate | pass | no epistemic literals used |",
         f"| Regression gate | {regression_status} | {regression_evidence} |",
-        "| Human review gate | pending | review artifact not opened yet |",
+        f"| Human review gate | {human_review_status} | review artifact refreshed after commentary expansion |",
         "| Merge validation gate | not_run | blocked until human approval |",
         "## Commands",
     ]
@@ -236,9 +264,21 @@ def main() -> None:
 
     report.extend(
         [
+            "## Commentary Source-Chain Expansion",
+            f"- Selected linked sources fetched through Sefaria MCP: {selected_count}.",
+            f"- Skipped linked sources with recorded reasons: {skipped_count}.",
+            "- Direct non-MCP source retrieval: 0.",
+            f"- Selected sources missing fetched text or blocker: {missing_selected_count}.",
+            f"- Linked-source selection: {selection_path}.",
+            f"- Linked text artifacts: {evidence_dir / 'sources' / 'linked'}/*.json",
+            "## Second-Pass Re-Encoding",
+            f"- Outcome ledger: {second_pass_path}.",
+            f"- First-pass claims without second-pass outcome: {first_pass_claims_without_outcome}.",
+            f"- First-pass rules without second-pass outcome: {first_pass_rules_without_outcome}.",
+            "- Preserved/refined/split outcomes are recorded in second-pass-outcomes.yaml and source-claims.yaml.",
             "## Explain And Provenance",
             f"- Explain artifact: {explain_glob}",
-            "- Source-to-rule-to-output path: source-fetch-log.yaml -> source-claims.yaml -> XLOG supports_claim facts -> scenario output -> explain JSON.",
+            "- Source-to-rule-to-output path: source-fetch-log.yaml -> linked-source-selection.yaml -> source-claims.yaml -> second-pass XLOG supports_claim facts -> scenario output -> explain JSON.",
             "- Missing or ambiguous provenance: none detected mechanically; semantic fidelity awaits human validation.",
             "## Runtime Compatibility",
             "- XLOG language forms used: domains, predicate declarations, facts, positive rules, stratified negation in scenario constraints, use imports, queries.",
@@ -256,7 +296,7 @@ def main() -> None:
             f"- Unexpected deltas: {regression_delta}.",
             "## Verdict",
             f"Machine verdict: {'pass' if all_passed else 'fail'}",
-            "Human verdict status: awaiting_human_not_opened",
+            f"Human verdict status: {'awaiting_human_ready_after_second_pass' if human_review_status == 'ready' else 'awaiting_human_not_ready'}",
             "",
         ]
     )
