@@ -1,0 +1,934 @@
+reference: "YD 87:7"
+ran_at: "2026-05-28T10:00:00+00:00"
+runs:
+  - question_id: "Q-87-7-001"
+    scenario_path: "mistaber-artifacts/tests/scenario_q001_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 21283
+    atoms_path: "mistaber-artifacts/qa-runs/q001_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q001_traces.txt"
+    selected_atoms:
+      - "is_shlil(shlil_veal)"
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m1,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m1,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_bb_beheima_achiila
+              Source rule: r_bb_beheima_achiila
+              Sources: gemara("chullin:115b"), gemara("kiddushin:57b"), rambam("maachalot:9:1"), sa("yd:87:1"), torah("shemot:34:26"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m1)
+          │   ├── mixture_has_basar(m1,beheima)
+          │   │   ├── mixture(m1)
+          │   │   ├── contains(m1,shlil_veal)
+          │   │   ├── food(shlil_veal)
+          │   │   ├── food_type(shlil_veal,beheima)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m1)
+          │       ├── mixture(m1)
+          │       ├── contains(m1,cow_milk)
+          │       ├── food(cow_milk)
+          │       ├── food_type(cow_milk,chalav)
+          │       └── kashrut_status(cow_milk,tahor)
+          │           ├── food(cow_milk)
+          │           └── food_type(cow_milk,chalav)
+          └── is_derech_bishul(m1)
+              └── is_beheima_chalav_mixture(m1)
+                  ├── mixture_has_basar(m1,beheima)
+                  │   ├── mixture(m1)
+                  │   ├── contains(m1,shlil_veal)
+                  │   ├── food(shlil_veal)
+                  │   ├── food_type(shlil_veal,beheima)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m1)
+                      ├── mixture(m1)
+                      ├── contains(m1,cow_milk)
+                      ├── food(cow_milk)
+                      ├── food_type(cow_milk,chalav)
+                      └── kashrut_status(cow_milk,tahor)
+                          ├── food(cow_milk)
+                          └── food_type(cow_milk,chalav)
+      - atom: "asserts(mechaber,issur(bishul,m1,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(bishul,m1,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_bb_beheima_bishul
+              Source rule: r_bb_beheima_bishul
+              Sources: gemara("chullin:115b"), rambam("maachalot:9:1"), sa("yd:87:1"), torah("shemot:23:19"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m1)
+          │   ├── mixture_has_basar(m1,beheima)
+          │   │   ├── mixture(m1)
+          │   │   ├── contains(m1,shlil_veal)
+          │   │   ├── food(shlil_veal)
+          │   │   ├── food_type(shlil_veal,beheima)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m1)
+          │       ├── mixture(m1)
+          │       ├── contains(m1,cow_milk)
+          │       ├── food(cow_milk)
+          │       ├── food_type(cow_milk,chalav)
+          │       └── kashrut_status(cow_milk,tahor)
+          │           ├── food(cow_milk)
+          │           └── food_type(cow_milk,chalav)
+          └── is_derech_bishul(m1)
+              └── is_beheima_chalav_mixture(m1)
+                  ├── mixture_has_basar(m1,beheima)
+                  │   ├── mixture(m1)
+                  │   ├── contains(m1,shlil_veal)
+                  │   ├── food(shlil_veal)
+                  │   ├── food_type(shlil_veal,beheima)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m1)
+                      ├── mixture(m1)
+                      ├── contains(m1,cow_milk)
+                      ├── food(cow_milk)
+                      ├── food_type(cow_milk,chalav)
+                      └── kashrut_status(cow_milk,tahor)
+                          ├── food(cow_milk)
+                          └── food_type(cow_milk,chalav)
+  - question_id: "Q-87-7-002"
+    scenario_path: "mistaber-artifacts/tests/scenario_q002_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 26033
+    atoms_path: "mistaber-artifacts/qa-runs/q002_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q002_traces.txt"
+    selected_atoms:
+      - "is_non_basar_part_chalav_mixture(m2)"
+      - "asserts(mechaber,issur(achiila,m2,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m2))"
+    selected_traces:
+      - atom: "is_non_basar_part_chalav_mixture(m2)"
+        tree_text: |-
+          is_non_basar_part_chalav_mixture(m2)
+          ├── mixture_has_non_basar_part(m2)
+          │   ├── mixture(m2)
+          │   ├── contains(m2,shilya_f)
+          │   ├── food(shilya_f)
+          │   └── food_type(shilya_f,non_basar_behema_part)
+          └── mixture_has_chalav(m2)
+              ├── mixture(m2)
+              ├── contains(m2,milk_f)
+              ├── food(milk_f)
+              ├── food_type(milk_f,chalav)
+              └── kashrut_status(milk_f,tahor)
+                  ├── food(milk_f)
+                  └── food_type(milk_f,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m2,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m2,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_non_basar_part_issur_achiila
+              Source rule: r_non_basar_part_issur_achiila
+              Sources: bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:7"), sa("yd:87:7"), shach("yd:87:22")
+          └── is_non_basar_part_chalav_mixture(m2)
+              ├── mixture_has_non_basar_part(m2)
+              │   ├── mixture(m2)
+              │   ├── contains(m2,shilya_f)
+              │   ├── food(shilya_f)
+              │   └── food_type(shilya_f,non_basar_behema_part)
+              └── mixture_has_chalav(m2)
+                  ├── mixture(m2)
+                  ├── contains(m2,milk_f)
+                  ├── food(milk_f)
+                  ├── food_type(milk_f,chalav)
+                  └── kashrut_status(milk_f,tahor)
+                      ├── food(milk_f)
+                      └── food_type(milk_f,chalav)
+      - atom: "asserts(mechaber,heter(hanaah,m2))"
+        tree_text: |-
+          asserts(mechaber,heter(hanaah,m2))
+              World: mechaber
+              Immediate rule: r_non_basar_part_heter_hanaah
+              Source rule: r_non_basar_part_heter_hanaah
+              Sources: sa("yd:87:1"), sa("yd:87:7")
+          └── is_non_basar_part_chalav_mixture(m2)
+              ├── mixture_has_non_basar_part(m2)
+              │   ├── mixture(m2)
+              │   ├── contains(m2,shilya_f)
+              │   ├── food(shilya_f)
+              │   └── food_type(shilya_f,non_basar_behema_part)
+              └── mixture_has_chalav(m2)
+                  ├── mixture(m2)
+                  ├── contains(m2,milk_f)
+                  ├── food(milk_f)
+                  ├── food_type(milk_f,chalav)
+                  └── kashrut_status(milk_f,tahor)
+                      ├── food(milk_f)
+                      └── food_type(milk_f,chalav)
+  - question_id: "Q-87-7-003"
+    scenario_path: "mistaber-artifacts/tests/scenario_q003_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 21887
+    atoms_path: "mistaber-artifacts/qa-runs/q003_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q003_traces.txt"
+    selected_atoms:
+      - "is_non_basar_part_chalav_mixture(m3)"
+      - "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m3))"
+    selected_traces:
+      - atom: "is_non_basar_part_chalav_mixture(m3)"
+        tree_text: |-
+          is_non_basar_part_chalav_mixture(m3)
+          ├── mixture_has_non_basar_part(m3)
+          │   ├── mixture(m3)
+          │   ├── contains(m3,hard_bone)
+          │   ├── food(hard_bone)
+          │   └── food_type(hard_bone,non_basar_behema_part)
+          └── mixture_has_chalav(m3)
+              ├── mixture(m3)
+              ├── contains(m3,dairy_f)
+              ├── food(dairy_f)
+              ├── food_type(dairy_f,chalav)
+              └── kashrut_status(dairy_f,tahor)
+                  ├── food(dairy_f)
+                  └── food_type(dairy_f,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m3,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_non_basar_part_issur_achiila
+              Source rule: r_non_basar_part_issur_achiila
+              Sources: bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:7"), sa("yd:87:7"), shach("yd:87:22")
+          └── is_non_basar_part_chalav_mixture(m3)
+              ├── mixture_has_non_basar_part(m3)
+              │   ├── mixture(m3)
+              │   ├── contains(m3,hard_bone)
+              │   ├── food(hard_bone)
+              │   └── food_type(hard_bone,non_basar_behema_part)
+              └── mixture_has_chalav(m3)
+                  ├── mixture(m3)
+                  ├── contains(m3,dairy_f)
+                  ├── food(dairy_f)
+                  ├── food_type(dairy_f,chalav)
+                  └── kashrut_status(dairy_f,tahor)
+                      ├── food(dairy_f)
+                      └── food_type(dairy_f,chalav)
+  - question_id: "Q-87-7-004"
+    scenario_path: "mistaber-artifacts/tests/scenario_q004_87_7.hll"
+    world: "ashk_ah"
+    elapsed_ms: 7719
+    atoms_path: "mistaber-artifacts/qa-runs/q004_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q004_traces.txt"
+    selected_atoms:
+      - "asserts(ashk_ah,issur(achiila,m4,d_oraita))"
+    selected_traces:
+      - atom: "asserts(ashk_ah,issur(achiila,m4,d_oraita))"
+        tree_text: |-
+          asserts(ashk_ah,issur(achiila,m4,d_oraita))
+              World: ashk_ah
+              Madrega: d_oraita
+              Immediate rule: r_ben_pekua_doraita_ashk_ah
+              Source rule: r_ben_pekua_doraita_ashk_ah
+              Sources: ah("yd:87:28"), nodeh_biyehuda("tinyana:36")
+          ├── mixture(m4)
+          ├── contains(m4,bp_animal)
+          ├── food(bp_animal)
+          ├── is_shlil(bp_animal)
+          │   ├── food(bp_animal)
+          │   └── food_part_type(bp_animal,ben_pekua)
+          ├── food_part_type(bp_animal,ben_pekua)
+          └── mixture_has_chalav(m4)
+              ├── mixture(m4)
+              ├── contains(m4,milk_bp)
+              ├── food(milk_bp)
+              ├── food_type(milk_bp,chalav)
+              └── kashrut_status(milk_bp,tahor)
+                  ├── food(milk_bp)
+                  └── food_type(milk_bp,chalav)
+  - question_id: "Q-87-7-005"
+    scenario_path: "mistaber-artifacts/tests/scenario_q005_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 17006
+    atoms_path: "mistaber-artifacts/qa-runs/q005_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q005_traces.txt"
+    selected_atoms:
+      - "is_special_skin(fetal_skin)"
+      - "is_special_skin_chalav_mixture(m5)"
+      - "asserts(mechaber,issur(achiila,m5,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m5,d_oraita))"
+    selected_traces:
+      - atom: "is_special_skin(fetal_skin)"
+        tree_text: |-
+          is_special_skin(fetal_skin)
+          ├── food(fetal_skin)
+          └── food_part_type(fetal_skin,or_shlil)
+      - atom: "is_special_skin_chalav_mixture(m5)"
+        tree_text: "No derivation trace available"
+      - atom: "asserts(mechaber,issur(achiila,m5,d_oraita))"
+        tree_text: "No derivation trace available"
+  - question_id: "Q-87-7-006"
+    scenario_path: "mistaber-artifacts/tests/scenario_q006_87_7.hll"
+    world: "ashk_ah"
+    elapsed_ms: 15348
+    atoms_path: "mistaber-artifacts/qa-runs/q006_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q006_traces.txt"
+    selected_atoms:
+      - "is_hollow_bone_mixture(m6)"
+      - "asserts(ashk_ah,issur(achiila,m6,d_oraita))"
+    selected_traces:
+      - atom: "is_hollow_bone_mixture(m6)"
+        tree_text: |-
+          is_hollow_bone_mixture(m6)
+          ├── mixture(m6)
+          ├── contains(m6,hollow_femur)
+          ├── food(hollow_femur)
+          ├── food_part_type(hollow_femur,atzamot)
+          ├── is_hollow_bone(hollow_femur)
+          └── mixture_has_chalav(m6)
+              ├── mixture(m6)
+              ├── contains(m6,butter_f)
+              ├── food(butter_f)
+              ├── food_type(butter_f,chalav)
+              └── kashrut_status(butter_f,tahor)
+                  ├── food(butter_f)
+                  └── food_type(butter_f,chalav)
+      - atom: "asserts(ashk_ah,issur(achiila,m6,d_oraita))"
+        tree_text: |-
+          asserts(ashk_ah,issur(achiila,m6,d_oraita))
+              World: ashk_ah
+              Madrega: d_oraita
+              Immediate rule: r_marrow_safek_issur_achiila_ashk_ah
+              Source rule: r_marrow_safek_issur_achiila_ashk_ah
+              Sources: ah("yd:87:29"), mei_yaakov("responsa:16")
+          └── is_marrow_safek_doraita(m6)
+              ├── is_hollow_bone_mixture(m6)
+              │   ├── mixture(m6)
+              │   ├── contains(m6,hollow_femur)
+              │   ├── food(hollow_femur)
+              │   ├── food_part_type(hollow_femur,atzamot)
+              │   ├── is_hollow_bone(hollow_femur)
+              │   └── mixture_has_chalav(m6)
+              │       ├── mixture(m6)
+              │       ├── contains(m6,butter_f)
+              │       ├── food(butter_f)
+              │       ├── food_type(butter_f,chalav)
+              │       └── kashrut_status(butter_f,tahor)
+              │           ├── food(butter_f)
+              │           └── food_type(butter_f,chalav)
+              ├── contains(m6,hollow_femur)
+              ├── food(hollow_femur)
+              ├── food_part_type(hollow_femur,atzamot)
+              └── usually_has_marrow(hollow_femur)
+  - question_id: "Q-87-7-007"
+    scenario_path: "mistaber-artifacts/tests/scenario_q007_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 22648
+    atoms_path: "mistaber-artifacts/qa-runs/q007_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q007_traces.txt"
+    selected_atoms:
+      - "is_moach(moach_f)"
+      - "is_beheima_chalav_mixture(m7)"
+      - "asserts(mechaber,issur(achiila,m7,d_oraita))"
+    selected_traces:
+      - atom: "is_moach(moach_f)"
+        tree_text: |-
+          is_moach(moach_f)
+          ├── food(moach_f)
+          └── food_part_type(moach_f,moach)
+      - atom: "is_beheima_chalav_mixture(m7)"
+        tree_text: |-
+          is_beheima_chalav_mixture(m7)
+          ├── mixture_has_basar(m7,beheima)
+          │   ├── mixture(m7)
+          │   ├── contains(m7,moach_f)
+          │   ├── food(moach_f)
+          │   ├── food_type(moach_f,beheima)
+          │   │   └── is_moach(moach_f)
+          │   │       ├── food(moach_f)
+          │   │       └── food_part_type(moach_f,moach)
+          │   └── is_basar_type(beheima)
+          │       └── basar_type(beheima)
+          └── mixture_has_chalav(m7)
+              ├── mixture(m7)
+              ├── contains(m7,cream_f)
+              ├── food(cream_f)
+              ├── food_type(cream_f,chalav)
+              └── kashrut_status(cream_f,tahor)
+                  ├── food(cream_f)
+                  └── food_type(cream_f,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m7,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m7,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_bb_beheima_achiila
+              Source rule: r_bb_beheima_achiila
+              Sources: gemara("chullin:115b"), gemara("kiddushin:57b"), rambam("maachalot:9:1"), sa("yd:87:1"), torah("shemot:34:26"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m7)
+          │   ├── mixture_has_basar(m7,beheima)
+          │   │   ├── mixture(m7)
+          │   │   ├── contains(m7,moach_f)
+          │   │   ├── food(moach_f)
+          │   │   ├── food_type(moach_f,beheima)
+          │   │   │   └── is_moach(moach_f)
+          │   │   │       ├── food(moach_f)
+          │   │   │       └── food_part_type(moach_f,moach)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m7)
+          │       ├── mixture(m7)
+          │       ├── contains(m7,cream_f)
+          │       ├── food(cream_f)
+          │       ├── food_type(cream_f,chalav)
+          │       └── kashrut_status(cream_f,tahor)
+          │           ├── food(cream_f)
+          │           └── food_type(cream_f,chalav)
+          └── is_derech_bishul(m7)
+              └── is_beheima_chalav_mixture(m7)
+                  ├── mixture_has_basar(m7,beheima)
+                  │   ├── mixture(m7)
+                  │   ├── contains(m7,moach_f)
+                  │   ├── food(moach_f)
+                  │   ├── food_type(moach_f,beheima)
+                  │   │   └── is_moach(moach_f)
+                  │   │       ├── food(moach_f)
+                  │   │       └── food_part_type(moach_f,moach)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m7)
+                      ├── mixture(m7)
+                      ├── contains(m7,cream_f)
+                      ├── food(cream_f)
+                      ├── food_type(cream_f,chalav)
+                      └── kashrut_status(cream_f,tahor)
+                          ├── food(cream_f)
+                          └── food_type(cream_f,chalav)
+  - question_id: "Q-87-7-008"
+    scenario_path: "mistaber-artifacts/tests/scenario_q008_87_7.hll"
+    world: "ashk_ah"
+    elapsed_ms: 18881
+    atoms_path: "mistaber-artifacts/qa-runs/q008_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q008_traces.txt"
+    selected_atoms:
+      - "mixture_has_soft_bone(m8)"
+      - "asserts(ashk_ah,requires_shishim_bitul(m8))"
+    selected_traces:
+      - atom: "mixture_has_soft_bone(m8)"
+        tree_text: |-
+          mixture_has_soft_bone(m8)
+          ├── mixture(m8)
+          ├── contains(m8,soft_bone_f)
+          ├── food(soft_bone_f)
+          ├── food_part_type(soft_bone_f,atzamot)
+          ├── bone_texture(soft_bone_f,rakhim)
+          └── mixture_has_chalav(m8)
+              ├── mixture(m8)
+              ├── contains(m8,milk_sb)
+              ├── food(milk_sb)
+              ├── food_type(milk_sb,chalav)
+              └── kashrut_status(milk_sb,tahor)
+                  ├── food(milk_sb)
+                  └── food_type(milk_sb,chalav)
+      - atom: "asserts(ashk_ah,requires_shishim_bitul(m8))"
+        tree_text: |-
+          asserts(ashk_ah,requires_shishim_bitul(m8))
+              World: ashk_ah
+              Madrega: d_rabanan
+              Immediate rule: r_soft_bone_requires_shishim_ashk_ah
+              Source rule: r_soft_bone_requires_shishim_ashk_ah
+              Sources: ah("yd:87:29")
+          └── mixture_has_soft_bone(m8)
+              ├── mixture(m8)
+              ├── contains(m8,soft_bone_f)
+              ├── food(soft_bone_f)
+              ├── food_part_type(soft_bone_f,atzamot)
+              ├── bone_texture(soft_bone_f,rakhim)
+              └── mixture_has_chalav(m8)
+                  ├── mixture(m8)
+                  ├── contains(m8,milk_sb)
+                  ├── food(milk_sb)
+                  ├── food_type(milk_sb,chalav)
+                  └── kashrut_status(milk_sb,tahor)
+                      ├── food(milk_sb)
+                      └── food_type(milk_sb,chalav)
+  - question_id: "Q-87-7-009"
+    scenario_path: "mistaber-artifacts/tests/scenario_q009_87_7.hll"
+    world: "rema"
+    elapsed_ms: 15726
+    atoms_path: "mistaber-artifacts/qa-runs/q009_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q009_traces.txt"
+    selected_atoms:
+      - "asserts(rema,issur(achiila,m9,d_oraita))"
+      - "asserts(mechaber,issur(achiila,m9,d_oraita))"
+    selected_traces:
+      - atom: "asserts(rema,issur(achiila,m9,d_oraita))"
+        tree_text: |-
+          asserts(rema,issur(achiila,m9,d_oraita))
+              World: rema
+              Madrega: d_oraita
+              Immediate rule: r_rema_bb_beheima_achiila
+              Source rule: r_rema_bb_beheima_achiila
+              Sources: gemara("chullin:115b"), sa("yd:87:1"), torah("shemot:34:26"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m9)
+          │   ├── mixture_has_basar(m9,beheima)
+          │   │   ├── mixture(m9)
+          │   │   ├── contains(m9,shlil_r)
+          │   │   ├── food(shlil_r)
+          │   │   ├── food_type(shlil_r,beheima)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m9)
+          │       ├── mixture(m9)
+          │       ├── contains(m9,milk_r)
+          │       ├── food(milk_r)
+          │       ├── food_type(milk_r,chalav)
+          │       └── kashrut_status(milk_r,tahor)
+          │           ├── food(milk_r)
+          │           └── food_type(milk_r,chalav)
+          └── is_derech_bishul(m9)
+              └── is_beheima_chalav_mixture(m9)
+                  ├── mixture_has_basar(m9,beheima)
+                  │   ├── mixture(m9)
+                  │   ├── contains(m9,shlil_r)
+                  │   ├── food(shlil_r)
+                  │   ├── food_type(shlil_r,beheima)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m9)
+                      ├── mixture(m9)
+                      ├── contains(m9,milk_r)
+                      ├── food(milk_r)
+                      ├── food_type(milk_r,chalav)
+                      └── kashrut_status(milk_r,tahor)
+                          ├── food(milk_r)
+                          └── food_type(milk_r,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m9,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m9,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_bb_beheima_achiila
+              Source rule: r_bb_beheima_achiila
+              Sources: gemara("chullin:115b"), gemara("kiddushin:57b"), rambam("maachalot:9:1"), sa("yd:87:1"), torah("shemot:34:26"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m9)
+          │   ├── mixture_has_basar(m9,beheima)
+          │   │   ├── mixture(m9)
+          │   │   ├── contains(m9,shlil_r)
+          │   │   ├── food(shlil_r)
+          │   │   ├── food_type(shlil_r,beheima)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m9)
+          │       ├── mixture(m9)
+          │       ├── contains(m9,milk_r)
+          │       ├── food(milk_r)
+          │       ├── food_type(milk_r,chalav)
+          │       └── kashrut_status(milk_r,tahor)
+          │           ├── food(milk_r)
+          │           └── food_type(milk_r,chalav)
+          └── is_derech_bishul(m9)
+              └── is_beheima_chalav_mixture(m9)
+                  ├── mixture_has_basar(m9,beheima)
+                  │   ├── mixture(m9)
+                  │   ├── contains(m9,shlil_r)
+                  │   ├── food(shlil_r)
+                  │   ├── food_type(shlil_r,beheima)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m9)
+                      ├── mixture(m9)
+                      ├── contains(m9,milk_r)
+                      ├── food(milk_r)
+                      ├── food_type(milk_r,chalav)
+                      └── kashrut_status(milk_r,tahor)
+                          ├── food(milk_r)
+                          └── food_type(milk_r,chalav)
+  - question_id: "Q-87-7-010"
+    scenario_path: "mistaber-artifacts/tests/scenario_q010_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 17365
+    atoms_path: "mistaber-artifacts/qa-runs/q010_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q010_traces.txt"
+    selected_atoms:
+      - "is_non_basar_part_chalav_mixture(m10)"
+      - "asserts(mechaber,issur(achiila,m10,d_rabanan))"
+    selected_traces:
+      - atom: "is_non_basar_part_chalav_mixture(m10)"
+        tree_text: |-
+          is_non_basar_part_chalav_mixture(m10)
+          ├── mixture_has_non_basar_part(m10)
+          │   ├── mixture(m10)
+          │   ├── contains(m10,hard_closed_bone)
+          │   ├── food(hard_closed_bone)
+          │   └── food_type(hard_closed_bone,non_basar_behema_part)
+          └── mixture_has_chalav(m10)
+              ├── mixture(m10)
+              ├── contains(m10,milk_hb)
+              ├── food(milk_hb)
+              ├── food_type(milk_hb,chalav)
+              └── kashrut_status(milk_hb,tahor)
+                  ├── food(milk_hb)
+                  └── food_type(milk_hb,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m10,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m10,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_non_basar_part_issur_achiila
+              Source rule: r_non_basar_part_issur_achiila
+              Sources: bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:7"), sa("yd:87:7"), shach("yd:87:22")
+          └── is_non_basar_part_chalav_mixture(m10)
+              ├── mixture_has_non_basar_part(m10)
+              │   ├── mixture(m10)
+              │   ├── contains(m10,hard_closed_bone)
+              │   ├── food(hard_closed_bone)
+              │   └── food_type(hard_closed_bone,non_basar_behema_part)
+              └── mixture_has_chalav(m10)
+                  ├── mixture(m10)
+                  ├── contains(m10,milk_hb)
+                  ├── food(milk_hb)
+                  ├── food_type(milk_hb,chalav)
+                  └── kashrut_status(milk_hb,tahor)
+                      ├── food(milk_hb)
+                      └── food_type(milk_hb,chalav)
+  - question_id: "Q-87-7-011"
+    scenario_path: "mistaber-artifacts/tests/scenario_q011_87_7.hll"
+    world: "ashk_mb"
+    elapsed_ms: 16444
+    atoms_path: "mistaber-artifacts/qa-runs/q011_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q011_traces.txt"
+    selected_atoms:
+      - "holds(issur(achiila,m11,d_oraita),ashk_mb)"
+      - "asserts(mechaber,issur(achiila,m11,d_oraita))"
+    selected_traces:
+      - atom: "holds(issur(achiila,m11,d_oraita),ashk_mb)"
+        tree_text: |-
+          holds(issur(achiila,m11,d_oraita),ashk_mb)
+              World: ashk_mb
+              Madrega: d_oraita
+              Immediate rule: r_mb_bb_beheima_achiila
+              Source rule: r_mb_bb_beheima_achiila
+              Sources: mishnah_berurah("yd:87:1")
+          └── holds_via(asserted,issur(achiila,m11,d_oraita),ashk_mb)
+                  World: ashk_mb
+                  Madrega: d_oraita
+                  Immediate rule: r_mb_bb_beheima_achiila
+                  Source rule: r_mb_bb_beheima_achiila
+                  Sources: mishnah_berurah("yd:87:1")
+              ├── asserts(ashk_mb,issur(achiila,m11,d_oraita))
+              │       World: ashk_mb
+              │       Madrega: d_oraita
+              │       Immediate rule: r_mb_bb_beheima_achiila
+              │       Source rule: r_mb_bb_beheima_achiila
+              │       Sources: mishnah_berurah("yd:87:1")
+              │   ├── is_beheima_chalav_mixture(m11)
+              │   │   ├── mixture_has_basar(m11,beheima)
+              │   │   │   ├── mixture(m11)
+              │   │   │   ├── contains(m11,shlil_mb)
+              │   │   │   ├── food(shlil_mb)
+              │   │   │   ├── food_type(shlil_mb,beheima)
+              │   │   │   └── is_basar_type(beheima)
+              │   │   │       └── basar_type(beheima)
+              │   │   └── mixture_has_chalav(m11)
+              │   │       ├── mixture(m11)
+              │   │       ├── contains(m11,milk_mb)
+              │   │       ├── food(milk_mb)
+              │   │       ├── food_type(milk_mb,chalav)
+              │   │       └── kashrut_status(milk_mb,tahor)
+              │   │           ├── food(milk_mb)
+              │   │           └── food_type(milk_mb,chalav)
+              │   └── is_derech_bishul(m11)
+              │       └── is_beheima_chalav_mixture(m11)
+              │           ├── mixture_has_basar(m11,beheima)
+              │           │   ├── mixture(m11)
+              │           │   ├── contains(m11,shlil_mb)
+              │           │   ├── food(shlil_mb)
+              │           │   ├── food_type(shlil_mb,beheima)
+              │           │   └── is_basar_type(beheima)
+              │           │       └── basar_type(beheima)
+              │           └── mixture_has_chalav(m11)
+              │               ├── mixture(m11)
+              │               ├── contains(m11,milk_mb)
+              │               ├── food(milk_mb)
+              │               ├── food_type(milk_mb,chalav)
+              │               └── kashrut_status(milk_mb,tahor)
+              │                   ├── food(milk_mb)
+              │                   └── food_type(milk_mb,chalav)
+              └── world(ashk_mb)
+      - atom: "asserts(mechaber,issur(achiila,m11,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m11,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_bb_beheima_achiila
+              Source rule: r_bb_beheima_achiila
+              Sources: gemara("chullin:115b"), gemara("kiddushin:57b"), rambam("maachalot:9:1"), sa("yd:87:1"), torah("shemot:34:26"), tur("yd:87")
+          ├── is_beheima_chalav_mixture(m11)
+          │   ├── mixture_has_basar(m11,beheima)
+          │   │   ├── mixture(m11)
+          │   │   ├── contains(m11,shlil_mb)
+          │   │   ├── food(shlil_mb)
+          │   │   ├── food_type(shlil_mb,beheima)
+          │   │   └── is_basar_type(beheima)
+          │   │       └── basar_type(beheima)
+          │   └── mixture_has_chalav(m11)
+          │       ├── mixture(m11)
+          │       ├── contains(m11,milk_mb)
+          │       ├── food(milk_mb)
+          │       ├── food_type(milk_mb,chalav)
+          │       └── kashrut_status(milk_mb,tahor)
+          │           ├── food(milk_mb)
+          │           └── food_type(milk_mb,chalav)
+          └── is_derech_bishul(m11)
+              └── is_beheima_chalav_mixture(m11)
+                  ├── mixture_has_basar(m11,beheima)
+                  │   ├── mixture(m11)
+                  │   ├── contains(m11,shlil_mb)
+                  │   ├── food(shlil_mb)
+                  │   ├── food_type(shlil_mb,beheima)
+                  │   └── is_basar_type(beheima)
+                  │       └── basar_type(beheima)
+                  └── mixture_has_chalav(m11)
+                      ├── mixture(m11)
+                      ├── contains(m11,milk_mb)
+                      ├── food(milk_mb)
+                      ├── food_type(milk_mb,chalav)
+                      └── kashrut_status(milk_mb,tahor)
+                          ├── food(milk_mb)
+                          └── food_type(milk_mb,chalav)
+  - question_id: "Q-87-7-012"
+    scenario_path: "mistaber-artifacts/tests/scenario_q012_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 21173
+    atoms_path: "mistaber-artifacts/qa-runs/q012_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q012_traces.txt"
+    selected_atoms:
+      - "is_non_basar_part_chalav_mixture(m12)"
+      - "asserts(mechaber,issur(achiila,m12,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m12))"
+    selected_traces:
+      - atom: "is_non_basar_part_chalav_mixture(m12)"
+        tree_text: |-
+          is_non_basar_part_chalav_mixture(m12)
+          ├── mixture_has_non_basar_part(m12)
+          │   ├── mixture(m12)
+          │   ├── contains(m12,shilya_12)
+          │   ├── food(shilya_12)
+          │   └── food_type(shilya_12,non_basar_behema_part)
+          └── mixture_has_chalav(m12)
+              ├── mixture(m12)
+              ├── contains(m12,milk_12)
+              ├── food(milk_12)
+              ├── food_type(milk_12,chalav)
+              └── kashrut_status(milk_12,tahor)
+                  ├── food(milk_12)
+                  └── food_type(milk_12,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m12,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m12,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_non_basar_part_issur_achiila
+              Source rule: r_non_basar_part_issur_achiila
+              Sources: bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:7"), sa("yd:87:7"), shach("yd:87:22")
+          └── is_non_basar_part_chalav_mixture(m12)
+              ├── mixture_has_non_basar_part(m12)
+              │   ├── mixture(m12)
+              │   ├── contains(m12,shilya_12)
+              │   ├── food(shilya_12)
+              │   └── food_type(shilya_12,non_basar_behema_part)
+              └── mixture_has_chalav(m12)
+                  ├── mixture(m12)
+                  ├── contains(m12,milk_12)
+                  ├── food(milk_12)
+                  ├── food_type(milk_12,chalav)
+                  └── kashrut_status(milk_12,tahor)
+                      ├── food(milk_12)
+                      └── food_type(milk_12,chalav)
+      - atom: "asserts(mechaber,heter(hanaah,m12))"
+        tree_text: |-
+          asserts(mechaber,heter(hanaah,m12))
+              World: mechaber
+              Immediate rule: r_non_basar_part_heter_hanaah
+              Source rule: r_non_basar_part_heter_hanaah
+              Sources: sa("yd:87:1"), sa("yd:87:7")
+          └── is_non_basar_part_chalav_mixture(m12)
+              ├── mixture_has_non_basar_part(m12)
+              │   ├── mixture(m12)
+              │   ├── contains(m12,shilya_12)
+              │   ├── food(shilya_12)
+              │   └── food_type(shilya_12,non_basar_behema_part)
+              └── mixture_has_chalav(m12)
+                  ├── mixture(m12)
+                  ├── contains(m12,milk_12)
+                  ├── food(milk_12)
+                  ├── food_type(milk_12,chalav)
+                  └── kashrut_status(milk_12,tahor)
+                      ├── food(milk_12)
+                      └── food_type(milk_12,chalav)
+  - question_id: "Q-87-7-013"
+    scenario_path: "mistaber-artifacts/tests/scenario_q013_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 23266
+    atoms_path: "mistaber-artifacts/qa-runs/q013_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q013_traces.txt"
+    selected_atoms:
+      - "is_moach(moach_e)"
+      - "is_beheima_chalav_mixture(m13a)"
+      - "is_non_basar_part_chalav_mixture(m13b)"
+    selected_traces:
+      - atom: "is_moach(moach_e)"
+        tree_text: |-
+          is_moach(moach_e)
+          ├── food(moach_e)
+          └── food_part_type(moach_e,moach)
+      - atom: "is_beheima_chalav_mixture(m13a)"
+        tree_text: |-
+          is_beheima_chalav_mixture(m13a)
+          ├── mixture_has_basar(m13a,beheima)
+          │   ├── mixture(m13a)
+          │   ├── contains(m13a,moach_e)
+          │   ├── food(moach_e)
+          │   ├── food_type(moach_e,beheima)
+          │   │   └── is_moach(moach_e)
+          │   │       ├── food(moach_e)
+          │   │       └── food_part_type(moach_e,moach)
+          │   └── is_basar_type(beheima)
+          │       └── basar_type(beheima)
+          └── mixture_has_chalav(m13a)
+              ├── mixture(m13a)
+              ├── contains(m13a,milk_13)
+              ├── food(milk_13)
+              ├── food_type(milk_13,chalav)
+              └── kashrut_status(milk_13,tahor)
+                  ├── food(milk_13)
+                  └── food_type(milk_13,chalav)
+      - atom: "is_non_basar_part_chalav_mixture(m13b)"
+        tree_text: |-
+          is_non_basar_part_chalav_mixture(m13b)
+          ├── mixture_has_non_basar_part(m13b)
+          │   ├── mixture(m13b)
+          │   ├── contains(m13b,plain_bone)
+          │   ├── food(plain_bone)
+          │   └── food_type(plain_bone,non_basar_behema_part)
+          └── mixture_has_chalav(m13b)
+              ├── mixture(m13b)
+              ├── contains(m13b,milk_13)
+              ├── food(milk_13)
+              ├── food_type(milk_13,chalav)
+              └── kashrut_status(milk_13,tahor)
+                  ├── food(milk_13)
+                  └── food_type(milk_13,chalav)
+  - question_id: "Q-87-7-014"
+    scenario_path: "mistaber-artifacts/tests/scenario_q014_87_7.hll"
+    world: "ashk_ah"
+    elapsed_ms: 21714
+    atoms_path: "mistaber-artifacts/qa-runs/q014_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q014_traces.txt"
+    selected_atoms:
+      - "mixture_has_soft_bone(m14a)"
+      - "asserts(ashk_ah,requires_shishim_bitul(m14a))"
+    selected_traces:
+      - atom: "mixture_has_soft_bone(m14a)"
+        tree_text: |-
+          mixture_has_soft_bone(m14a)
+          ├── mixture(m14a)
+          ├── contains(m14a,rakh_bone)
+          ├── food(rakh_bone)
+          ├── food_part_type(rakh_bone,atzamot)
+          ├── bone_texture(rakh_bone,rakhim)
+          └── mixture_has_chalav(m14a)
+              ├── mixture(m14a)
+              ├── contains(m14a,milk_14)
+              ├── food(milk_14)
+              ├── food_type(milk_14,chalav)
+              └── kashrut_status(milk_14,tahor)
+                  ├── food(milk_14)
+                  └── food_type(milk_14,chalav)
+      - atom: "asserts(ashk_ah,requires_shishim_bitul(m14a))"
+        tree_text: |-
+          asserts(ashk_ah,requires_shishim_bitul(m14a))
+              World: ashk_ah
+              Madrega: d_rabanan
+              Immediate rule: r_soft_bone_requires_shishim_ashk_ah
+              Source rule: r_soft_bone_requires_shishim_ashk_ah
+              Sources: ah("yd:87:29")
+          └── mixture_has_soft_bone(m14a)
+              ├── mixture(m14a)
+              ├── contains(m14a,rakh_bone)
+              ├── food(rakh_bone)
+              ├── food_part_type(rakh_bone,atzamot)
+              ├── bone_texture(rakh_bone,rakhim)
+              └── mixture_has_chalav(m14a)
+                  ├── mixture(m14a)
+                  ├── contains(m14a,milk_14)
+                  ├── food(milk_14)
+                  ├── food_type(milk_14,chalav)
+                  └── kashrut_status(milk_14,tahor)
+                      ├── food(milk_14)
+                      └── food_type(milk_14,chalav)
+  - question_id: "Q-87-7-015"
+    scenario_path: "mistaber-artifacts/tests/scenario_q015_87_7.hll"
+    world: "mechaber"
+    elapsed_ms: 23252
+    atoms_path: "mistaber-artifacts/qa-runs/q015_atoms.json"
+    trace_path: "mistaber-artifacts/qa-runs/q015_traces.txt"
+    selected_atoms:
+      - "is_special_skin(or_tachat_alya_f)"
+      - "asserts(mechaber,issur(achiila,m15,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m15,d_oraita))"
+      - "asserts(mechaber,heter(hanaah,m15b))"
+    selected_traces:
+      - atom: "is_special_skin(or_tachat_alya_f)"
+        tree_text: |-
+          is_special_skin(or_tachat_alya_f)
+          ├── food(or_tachat_alya_f)
+          └── food_part_type(or_tachat_alya_f,or_tachat_alya)
+      - atom: "asserts(mechaber,issur(achiila,m15,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m15,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_special_skin_issur_achiila
+              Source rule: r_special_skin_issur_achiila
+              Sources: ah("yd:87:29"), pmg("sd:87:22:2"), pt("yd:87:15"), rambam("maachalot_asurot:4:21"), sa("yd:87:7"), shach("yd:87:22")
+          └── is_special_skin_chalav_mixture(m15)
+              ├── mixture(m15)
+              ├── contains(m15,or_tachat_alya_f)
+              ├── food(or_tachat_alya_f)
+              ├── is_special_skin(or_tachat_alya_f)
+              │   ├── food(or_tachat_alya_f)
+              │   └── food_part_type(or_tachat_alya_f,or_tachat_alya)
+              └── mixture_has_chalav(m15)
+                  ├── mixture(m15)
+                  ├── contains(m15,milk_15)
+                  ├── food(milk_15)
+                  ├── food_type(milk_15,chalav)
+                  └── kashrut_status(milk_15,tahor)
+                      ├── food(milk_15)
+                      └── food_type(milk_15,chalav)
+      - atom: "asserts(mechaber,issur(hanaah,m15,d_oraita))"
+        tree_text: |-
+          asserts(mechaber,issur(hanaah,m15,d_oraita))
+              World: mechaber
+              Madrega: d_oraita
+              Immediate rule: r_special_skin_issur_hanaah
+              Source rule: r_special_skin_issur_hanaah
+              Sources: pmg("sd:87:22:2"), pt("yd:87:15"), rambam("maachalot_asurot:4:21"), sa("yd:87:7")
+          └── is_special_skin_chalav_mixture(m15)
+              ├── mixture(m15)
+              ├── contains(m15,or_tachat_alya_f)
+              ├── food(or_tachat_alya_f)
+              ├── is_special_skin(or_tachat_alya_f)
+              │   ├── food(or_tachat_alya_f)
+              │   └── food_part_type(or_tachat_alya_f,or_tachat_alya)
+              └── mixture_has_chalav(m15)
+                  ├── mixture(m15)
+                  ├── contains(m15,milk_15)
+                  ├── food(milk_15)
+                  ├── food_type(milk_15,chalav)
+                  └── kashrut_status(milk_15,tahor)
+                      ├── food(milk_15)
+                      └── food_type(milk_15,chalav)

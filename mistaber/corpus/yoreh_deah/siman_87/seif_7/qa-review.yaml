@@ -1,0 +1,88 @@
+reference: "YD 87:7"
+reviewed_at: "2026-05-28T10:00:00+00:00"
+reviewer: "RNekhoda"
+overall_result: "pass"
+
+verdicts:
+  - question_id: "Q-87-7-001"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-002"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-003"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-004"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-005"
+    verdict: "pass"
+    notes: >-
+      Engine outputs issur(d_oraita) which correctly reflects safek d'oraita l'chumra.
+      The safek annotation is stored as annotation/3 in the ontology. Translation clarifies this.
+
+  - question_id: "Q-87-7-006"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-007"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-008"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-009"
+    verdict: "pass"
+    notes: >-
+      Rema has its own independent rule (r_rema_bb_beheima_achiila) that mirrors Mechaber —
+      both independently assert d_oraita. Not inheritance but parallel agreement.
+      Translation updated to reflect this distinction (translation_wrong resolved).
+
+  - question_id: "Q-87-7-010"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-011"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-012"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-013"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-014"
+    verdict: "pass"
+    notes: ""
+
+  - question_id: "Q-87-7-015"
+    verdict: "pass"
+    notes: >-
+      encoding_wrong resolved: added 'not is_special_skin_chalav_mixture(M)' guard to
+      r_non_basar_part_heter_hanaah (mechaber, rema, ashk_ah). Now holds(heter(hanaah,m15))
+      is absent; only holds(issur(hanaah,m15,d_oraita)) fires for special skins.
+      Shilya contrast (m15b heter hanaah) confirmed preserved.
+    follow_up_required: false
+
+summary:
+  total_questions: 15
+  pass: 15
+  scenario_wrong: 0
+  encoding_wrong: 0
+  expected_answer_wrong: 0
+  translation_wrong: 0
+  encoding_fixes_applied:
+    - file: "mistaber/dsl/corpus/yd_87/seif_7.hll"
+      rules_modified: ["r_non_basar_part_heter_hanaah", "r_non_basar_part_heter_hanaah_rema", "r_non_basar_part_heter_hanaah_ashk_ah"]
+      change: "Added 'not is_special_skin_chalav_mixture(M)' guard to prevent heter+issur coexistence for special skins"
+      decision_ref: "ED-87-7-004b"

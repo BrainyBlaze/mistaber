@@ -1,0 +1,20 @@
+% scenario_q003_87_7.hll
+% Q-87-7-003 (negative): Hard atzamot cooked with milk — no d'oraita at all, only d'rabanan.
+% Expected: no is_beheima_chalav_mixture; d'rabanan only; hanaah permitted.
+% Source: SA YD 87:7, Rambam MA 4:18, Shach §22
+
+food(hard_bone).
+food_type(hard_bone, non_basar_behema_part).
+food_part_type(hard_bone, atzamot).
+food(dairy_f).
+food_type(dairy_f, chalav).
+mixture(m3).
+contains(m3, hard_bone).
+contains(m3, dairy_f).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_non_basar_part/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
+@show(mixture_has_non_basar_part/1)

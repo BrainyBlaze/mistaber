@@ -1,0 +1,18 @@
+% scenario_q012_87_7.hll
+% Q-87-7-012 (positive): Shach §22 contribution — patur does not mean full exemption.
+% Setup: shilya in dairy — SA says patur; Shach adds d'rabanan remains.
+% Expected: asserts(mechaber, issur(achiila, m12, d_rabanan)) + heter(hanaah).
+% Source: Shach YD 87:22, Baer Hetev 87:19, Rema 87:1
+
+food(shilya_12).
+food_type(shilya_12, non_basar_behema_part).
+food_part_type(shilya_12, shilya).
+food(milk_12).
+food_type(milk_12, chalav).
+mixture(m12).
+contains(m12, shilya_12).
+contains(m12, milk_12).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_non_basar_part_chalav_mixture/1)

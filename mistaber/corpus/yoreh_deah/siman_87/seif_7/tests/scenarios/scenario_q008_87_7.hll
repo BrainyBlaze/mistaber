@@ -1,0 +1,19 @@
+% scenario_q008_87_7.hll
+% Q-87-7-008 (boundary): Soft bone (rakhim) cooked in milk — requires shishim bitul (AH §29).
+% Expected: mixture_has_soft_bone fired; asserts(ashk_ah, requires_shishim_bitul(m8)).
+% Source: AH YD 87:29 (ken nire li)
+
+food(soft_bone_f).
+food_type(soft_bone_f, non_basar_behema_part).
+food_part_type(soft_bone_f, atzamot).
+bone_texture(soft_bone_f, rakhim).
+food(milk_sb).
+food_type(milk_sb, chalav).
+mixture(m8).
+contains(m8, soft_bone_f).
+contains(m8, milk_sb).
+
+@show(holds/2)
+@show(asserts/2)
+@show(mixture_has_soft_bone/1)
+@show(requires_shishim_bitul/1)

@@ -1,0 +1,18 @@
+% scenario_q005_87_7.hll
+% Q-87-7-005 (safek): Special skin (or shlil) cooked with milk — safek d'oraita per PMG.
+% Expected: is_special_skin fired; issur(achiila, d_oraita) + issur(hanaah, d_oraita) asserted.
+% Source: Rambam MA 4:21, PMG SD 87:22:2, PT §15, AH §29
+
+food(fetal_skin).
+food_type(fetal_skin, non_basar_behema_part).
+food_part_type(fetal_skin, or_shlil).
+food(milk_s).
+food_type(milk_s, chalav).
+mixture(m5).
+contains(m5, fetal_skin).
+contains(m5, milk_s).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_special_skin/1)
+@show(is_special_skin_chalav_mixture/1)

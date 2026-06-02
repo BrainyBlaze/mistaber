@@ -1,0 +1,17 @@
+% scenario_q009_87_7.hll
+% Q-87-7-009 (cross-world): Shlil in rema world — Rema agrees with Mechaber, no machloket.
+% Run in rema world. Expected: same d'oraita asserts as mechaber.
+% Source: SA YD 87:7 (no Rema gloss)
+
+food(shlil_r).
+food_type(shlil_r, beheima).
+food_part_type(shlil_r, shlil).
+food(milk_r).
+food_type(milk_r, chalav).
+mixture(m9).
+contains(m9, shlil_r).
+contains(m9, milk_r).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)

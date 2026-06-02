@@ -232,7 +232,8 @@ annotation(mechaber, r_non_basar_part_issur_bishul, patur_doraita_assur_derabana
 
 @rule(r_non_basar_part_heter_hanaah)
 @makor([sa("yd:87:1"), sa("yd:87:7")])
-asserts(mechaber, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+@encoding_note("ED-87-7-004b: Special skins override heter hanaah — safek d'oraita l'chumra applies. not is_special_skin_chalav_mixture guards against contradictory heter+issur holds for same mixture.")
+asserts(mechaber, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 
 % ---- Special skins: safek d'oraita (PMG/PT/AH — all end tzarich iyun) ----
 % D'rabanan baseline also fires (non_basar_behema_part). Safek d'oraita is additional.
@@ -280,7 +281,7 @@ asserts(rema, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M
 
 @rule(r_non_basar_part_heter_hanaah_rema)
 @makor([sa("yd:87:1"), sa("yd:87:7")])
-asserts(rema, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+asserts(rema, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 
 % Special skins: same safek d'oraita (Rema has no gloss, SA ruling stands)
 @rule(r_special_skin_issur_achiila_rema)
@@ -339,7 +340,7 @@ asserts(ashk_ah, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixtur
 
 @rule(r_non_basar_part_heter_hanaah_ashk_ah)
 @makor([sa("yd:87:1"), ah("yd:87:29")])
-asserts(ashk_ah, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+asserts(ashk_ah, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 
 % ---- AH: special skins — yesh ladonam kevasar, tzarich iyun (AH §29) ----
 

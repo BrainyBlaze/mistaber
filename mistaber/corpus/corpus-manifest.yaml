@@ -430,9 +430,18 @@ encoded_seifim:
         validation_status: passed
         tests_passed: 33
         tests_total: 33
+        qa_questions: 15
+        qa_questions_passed: 15
         encoded_date: "2026-05-01"
+        revalidated_date: "2026-06-02"
         session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        revalidation_session_id: "e9c4ac26-a927-42ce-99fb-8309377ab13e"
         reviewer: human
+        encoding_fixes:
+          - rule: r_non_basar_part_heter_hanaah (mechaber/rema/ashk_ah)
+            change: "Added 'not is_special_skin_chalav_mixture(M)' guard — prevents heter(hanaah)+issur(hanaah,d_oraita) coexistence for special skins"
+            decision_ref: ED-87-7-004b
+            detected_in: Q015 (qa-review-YD-87-7.yaml)
         key_rulings:
           - "Shlil (fetus) + chalav = d'oraita for bishul and achiila (Mechaber, Chullin 113b)"
           - "Shilya, or, gidin, atzamot, ikrei karnayim, tlafayim rakhim = patur min d'oraita"
@@ -498,6 +507,26 @@ encoded_seifim:
           - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_neg_hardbone_87_7.hll
           - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_shishim_87_7.hll
           - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/test_yd_87_7.py
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/qa-set.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/qa-run.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/qa-translation.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/qa-review.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q001_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q002_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q003_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q004_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q005_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q006_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q007_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q008_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q009_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q010_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q011_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q012_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q013_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q014_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q015_87_7.hll
+          - tests/engine/test_tech_health_yd_87_7.py
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:

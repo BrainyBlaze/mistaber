@@ -1,0 +1,19 @@
+% scenario_q001_87_7.hll
+% Q-87-7-001 (positive): Shlil cooked in milk — d'oraita for bishul and achila?
+% Expected: d'oraita asserted by mechaber for both bishul and achila (and hanaah).
+% Source: SA YD 87:7, Chullin 113b, Rambam MA 9:7
+
+food(shlil_veal).
+food_type(shlil_veal, beheima).
+food_part_type(shlil_veal, shlil).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, shlil_veal).
+contains(m1, cow_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_shlil/1)
+@show(is_basar_for_bb/1)
+@show(is_beheima_chalav_mixture/1)

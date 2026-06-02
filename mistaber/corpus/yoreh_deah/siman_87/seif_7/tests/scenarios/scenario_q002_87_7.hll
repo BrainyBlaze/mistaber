@@ -1,0 +1,18 @@
+% scenario_q002_87_7.hll
+% Q-87-7-002 (negative): Shilya (placenta) cooked with milk — patur d'oraita, assur d'rabanan?
+% Expected: no d'oraita issur; d'rabanan issur(achiila) + issur(bishul); heter(hanaah).
+% Source: SA YD 87:7, Shach §22, Rema 87:1
+
+food(shilya_f).
+food_type(shilya_f, non_basar_behema_part).
+food_part_type(shilya_f, shilya).
+food(milk_f).
+food_type(milk_f, chalav).
+mixture(m2).
+contains(m2, shilya_f).
+contains(m2, milk_f).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_non_basar_part/1)
+@show(is_non_basar_part_chalav_mixture/1)

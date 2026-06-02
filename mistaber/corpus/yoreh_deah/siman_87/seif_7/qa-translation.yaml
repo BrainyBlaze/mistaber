@@ -1,0 +1,190 @@
+reference: "YD 87:7"
+generated_at: "2026-05-28T10:00:00+00:00"
+translations:
+
+  - question_id: "Q-87-7-001"
+    engine_answer_natural: >-
+      Шлиль — полноценный «басар» д'орайта: is_shlil(shlil_veal) → is_beheima_chalav_mixture(m1).
+      Механизм выводится через правило r_bb_beheima_achiila (xclingo: Хуллин 115б).
+      Механизм: asserts(mechaber,issur(achiila,m1,d_oraita)), asserts(mechaber,issur(bishul,m1,d_oraita)),
+      asserts(mechaber,issur(hanaah,m1,d_oraita)). Все три категории д'орайта — варка,
+      еда и пользование. Аналогично ответу ожидаемому.
+    grounded_in_atoms:
+      - "is_shlil(shlil_veal)"
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila via xclingo: World=mechaber, Madrega=d_oraita, Sources=gemara(chullin:115b)"
+
+  - question_id: "Q-87-7-002"
+    engine_answer_natural: >-
+      Шлия (shilya_f, food_type=non_basar_behema_part, food_part_type=shilya) — не «шем
+      басар» д'орайта: is_non_basar_part_chalav_mixture(m2). Движок ассертирует:
+      issur(achiila,m2,d_rabanan) + issur(bishul,m2,d_rabanan) + heter(hanaah,m2).
+      Совпадает с ожидаемым: д'рабанан-запрет + ханаа мутар.
+    grounded_in_atoms:
+      - "is_non_basar_part_chalav_mixture(m2)"
+      - "asserts(mechaber,issur(achiila,m2,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m2))"
+    grounded_in_traces:
+      - "is_non_basar_part_chalav_mixture via xclingo: mixture_has_non_basar_part(m2)"
+
+  - question_id: "Q-87-7-003"
+    engine_answer_natural: >-
+      Твёрдые кости (hard_bone, atzamot, non_basar_behema_part) — is_non_basar_part_chalav_mixture(m3).
+      Нет is_beheima_chalav_mixture (не является «басар» д'орайта). Движок: issur(achiila,m3,d_rabanan)
+      + heter(hanaah,m3). Список частей из SA 87:7 подпадает под одинаковый статус д'рабанан.
+    grounded_in_atoms:
+      - "is_non_basar_part_chalav_mixture(m3)"
+      - "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m3))"
+    grounded_in_traces:
+      - "is_non_basar_part_chalav_mixture via xclingo: mixture_has_non_basar_part(m3)"
+
+  - question_id: "Q-87-7-004"
+    engine_answer_natural: >-
+      Бен пекуа (ben_pekua, food_type=beheima) в мире ashk_ah: asserts(ashk_ah,issur(achiila,m4,d_oraita))
+      через правило r_ben_pekua_doraita_ashk_ah. АГ §28 (НБY Тинняна §36): бен пекуа имеет
+      полноценный שם בשר לענין בב"ח → д'орайта-статус в мире ashk_ah.
+    grounded_in_atoms:
+      - "asserts(ashk_ah,issur(achiila,m4,d_oraita))"
+    grounded_in_traces:
+      - "r_ben_pekua_doraita_ashk_ah via xclingo: World=ashk_ah, Madrega=d_oraita"
+
+  - question_id: "Q-87-7-005"
+    engine_answer_natural: >-
+      Особая шкура or_shlil (fetal_skin): is_special_skin(fetal_skin) → is_special_skin_chalav_mixture(m5).
+      Движок ассертирует issur(achiila,m5,d_oraita) + issur(hanaah,m5,d_oraita). Мадрега d_oraita
+      отражает принцип «сафек д'орайта лехумра»; пометка safek_doraita_tzarich_iyun_pmg_22_2_pt_15_ah_29
+      хранится в annotation/3 (ПМГ/ПТ/АГ — все заканчивают «цариx июн»). НЕТ heter(hanaah) —
+      исправлено в процессе валидации (ED-87-7-004b: not is_special_skin_chalav_mixture guard).
+    grounded_in_atoms:
+      - "is_special_skin(fetal_skin)"
+      - "is_special_skin_chalav_mixture(m5)"
+      - "asserts(mechaber,issur(achiila,m5,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m5,d_oraita))"
+    grounded_in_traces:
+      - "is_special_skin via xclingo: food(fetal_skin), food_part_type(fetal_skin,or_shlil)"
+
+  - question_id: "Q-87-7-006"
+    engine_answer_natural: >-
+      Полая кость (hollow_femur, is_hollow_bone, atzamot) + usually_has_marrow →
+      is_hollow_bone_mixture(m6) → asserts(ashk_ah,issur(achiila,m6,d_oraita)).
+      Мадрега d_oraita = сафек лехумра (annotation: mei_yaakov_machmir). Позиция BYY-мягкая
+      (ло мазhикинун иссура) закодирована в annotation(belei_yosef,...). Мехабер тоже выдаёт d_oraita.
+    grounded_in_atoms:
+      - "is_hollow_bone_mixture(m6)"
+      - "asserts(ashk_ah,issur(achiila,m6,d_oraita))"
+    grounded_in_traces:
+      - "is_hollow_bone_mixture via xclingo: mixture(m6), contains(m6,hollow_femur), food(hollow_femur)"
+
+  - question_id: "Q-87-7-007"
+    engine_answer_natural: >-
+      Явный моах (moach_f, food_part_type=moach): is_moach(moach_f) → food_type(moach_f,beheima) →
+      is_beheima_chalav_mixture(m7) → issur(achiila,m7,d_oraita). Нет пути через «обычно содержит мозг»
+      (сафек). Моах = «басар мамаш» д'орайта без сомнения (АГ §29). xclingo подтверждает прямую цепочку.
+    grounded_in_atoms:
+      - "is_moach(moach_f)"
+      - "is_beheima_chalav_mixture(m7)"
+      - "asserts(mechaber,issur(achiila,m7,d_oraita))"
+    grounded_in_traces:
+      - "is_moach via xclingo: food(moach_f), food_part_type(moach_f,moach)"
+
+  - question_id: "Q-87-7-008"
+    engine_answer_natural: >-
+      Мягкая кость (soft_bone_f, bone_texture=rakhim): mixture_has_soft_bone(m8) →
+      asserts(ashk_ah,requires_shishim_bitul(m8)). Уровень запрета — д'рабанан (как у обычных костей);
+      только бitul-порог отличается. Правило АГ §29: «ובעצם רך נראה דצריך שישים».
+    grounded_in_atoms:
+      - "mixture_has_soft_bone(m8)"
+      - "asserts(ashk_ah,requires_shishim_bitul(m8))"
+    grounded_in_traces:
+      - "mixture_has_soft_bone via xclingo: mixture(m8), contains(m8,soft_bone_f), bone_texture(soft_bone_f,rakhim)"
+
+  - question_id: "Q-87-7-009"
+    engine_answer_natural: >-
+      В мире rema: asserts(rema,issur(achiila,m9,d_oraita)) через r_rema_bb_beheima_achiila.
+      asserts(mechaber,issur(achiila,m9,d_oraita)) через r_bb_beheima_achiila. Оба идентичны.
+      Рема имеет собственное правило для бехемы (параллельное мехаберу), а не просто наследует.
+      Практический результат: полное совпадение — «нет махлокет в этом сейфе». Нет глоссы Рамо.
+      ПРИМЕЧАНИЕ (translation_wrong исправлен): обе позиции идентичны; rema asserts независимо
+      (не через наследование), но с тем же результатом.
+    grounded_in_atoms:
+      - "asserts(rema,issur(achiila,m9,d_oraita))"
+      - "asserts(mechaber,issur(achiila,m9,d_oraita))"
+    grounded_in_traces:
+      - "r_rema_bb_beheima_achiila via xclingo: World=rema, Madrega=d_oraita"
+
+  - question_id: "Q-87-7-010"
+    engine_answer_natural: >-
+      Твёрдая закрытая кость (hard_closed_bone, kashim, non_basar_behema_part) без is_hollow_bone:
+      is_non_basar_part_chalav_mixture(m10). НЕТ is_hollow_bone_mixture — предикат requires
+      явный маркер is_hollow_bone(X). Только д'рабанан-запрет. Нет сафека д'орайта со стороны моах.
+    grounded_in_atoms:
+      - "is_non_basar_part_chalav_mixture(m10)"
+      - "asserts(mechaber,issur(achiila,m10,d_rabanan))"
+    grounded_in_traces:
+      - "is_non_basar_part_chalav_mixture via xclingo: mixture_has_non_basar_part(m10)"
+
+  - question_id: "Q-87-7-011"
+    engine_answer_natural: >-
+      holds(issur(achiila,m11,d_oraita),ashk_mb) через r_mb_bb_beheima_achiila. Мир ashk_mb
+      независимо ассертирует д'орайта для шлиля (food_type=beheima). Рема не оставил глоссы →
+      постановление СА действует во всех мирах без переопределения.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m11,d_oraita),ashk_mb)"
+      - "asserts(mechaber,issur(achiila,m11,d_oraita))"
+    grounded_in_traces:
+      - "r_mb_bb_beheima_achiila via xclingo: World=ashk_mb, Madrega=d_oraita"
+
+  - question_id: "Q-87-7-012"
+    engine_answer_natural: >-
+      Шлия (shilya_12) в мире mechaber: is_non_basar_part_chalav_mixture(m12) →
+      issur(achiila,m12,d_rabanan) + heter(hanaah,m12). СА говорит «патур»;
+      Шах (§22) добавляет д'рабанан-запрет на варку и еду. Ханаа мутар (Рема 87:1).
+    grounded_in_atoms:
+      - "is_non_basar_part_chalav_mixture(m12)"
+      - "asserts(mechaber,issur(achiila,m12,d_rabanan))"
+      - "asserts(mechaber,heter(hanaah,m12))"
+    grounded_in_traces:
+      - "is_non_basar_part_chalav_mixture via xclingo: mixture_has_non_basar_part(m12)"
+
+  - question_id: "Q-87-7-013"
+    engine_answer_natural: >-
+      Острое различие подтверждено одновременно: is_moach(moach_e) → is_beheima_chalav_mixture(m13a)
+      → issur(achiila,m13a,d_oraita). Обычная кость plain_bone → is_non_basar_part_chalav_mixture(m13b)
+      → issur(achiila,m13b,d_rabanan) только. Моах = «басар мамаш» д'орайта; etzem = д'рабанан.
+    grounded_in_atoms:
+      - "is_moach(moach_e)"
+      - "is_beheima_chalav_mixture(m13a)"
+      - "is_non_basar_part_chalav_mixture(m13b)"
+    grounded_in_traces:
+      - "is_moach via xclingo: food(moach_e), food_part_type(moach_e,moach)"
+
+  - question_id: "Q-87-7-014"
+    engine_answer_natural: >-
+      В мире ashk_ah: mixture_has_soft_bone(m14a) → requires_shishim_bitul(m14a) (мягкая кость).
+      Для m14b (твёрдая кость): нет requires_shishim_bitul — только д'рабанан issur. Оба имеют
+      is_non_basar_part_chalav_mixture → issur(achiila,d_rabanan). Различие: только bitul-порог.
+    grounded_in_atoms:
+      - "mixture_has_soft_bone(m14a)"
+      - "asserts(ashk_ah,requires_shishim_bitul(m14a))"
+    grounded_in_traces:
+      - "mixture_has_soft_bone via xclingo: mixture(m14a), bone_texture(rakh_bone,rakhim)"
+
+  - question_id: "Q-87-7-015"
+    engine_answer_natural: >-
+      Особая шкура or_tachat_alya (m15): is_special_skin(or_tachat_alya_f) →
+      issur(achiila,m15,d_oraita) + issur(hanaah,m15,d_oraita). НЕТ heter(hanaah,m15) —
+      исправлено: guard not is_special_skin_chalav_mixture в правиле r_non_basar_part_heter_hanaah.
+      Шлия m15b: heter(hanaah,m15b) — обычная не-особая часть. Контраст подтверждён.
+      ПМГ SD 87:22:2: «אפשר שאסור באכילה ובהנאה» → hanaah также под сафек д'орайта лехумра.
+    grounded_in_atoms:
+      - "is_special_skin(or_tachat_alya_f)"
+      - "asserts(mechaber,issur(achiila,m15,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m15,d_oraita))"
+      - "asserts(mechaber,heter(hanaah,m15b))"
+    grounded_in_traces:
+      - "is_special_skin via xclingo: food(or_tachat_alya_f), food_part_type(or_tachat_alya_f,or_tachat_alya)"
