@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s94_seif_5`
 - Branch: `encode/smicha86/u04/yd-94/seif-5`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_5/evidence-manifest.yaml`
 
@@ -49,7 +49,6 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5_sources.xlog`
 - `xlog/scenarios/smicha86/u04/yd_94/seif_5/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_94/seif_5/**`
-- `xlog/goal-ledger.yaml`
 
 Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog`.
 The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
@@ -92,7 +91,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+- approved
+- changes_requested
+- rejected
+- domain_escalation_required
