@@ -47,7 +47,7 @@ Selected source families include Shulchan Arukh cross-references, Taz, Yad Avrah
 - Explain JSON: `xlog/evidence/smicha86/u02/yd_105/seif_9/explain/*.json`
 
 ## Machine Validation
-Real XLOG validation was rerun with `xlog/tools/run_xlog_slice_validation.py --memory-mb 16`.
+Real XLOG validation was rerun with `xlog/tools/run_xlog_slice_validation.py --memory-mb 128`.
 
 | Scenario | Rows | Status |
 | --- | ---: | --- |

@@ -7,6 +7,7 @@ private pred unexpected_claim(symbol).
 private pred expected_support(symbol, symbol).
 private pred actual_support(symbol, symbol).
 private pred missing_support(symbol, symbol).
+private pred validation_failure(symbol, symbol, symbol).
 private pred unexpected_support(symbol, symbol).
 
 expected_claim(claim_yd_105_9_meliah_like_hot_kelipah).
@@ -335,10 +336,20 @@ unexpected_support(Rule, Claim) :-
   actual_support(Rule, Claim),
   not expected_support(Rule, Claim).
 
-:- missing_claim(Claim).
-:- unexpected_claim(Claim).
-:- missing_support(Rule, Claim).
-:- unexpected_support(Rule, Claim).
+validation_failure(missing_claim, Claim, none) :-
+  missing_claim(Claim).
 
+validation_failure(unexpected_claim, Claim, none) :-
+  unexpected_claim(Claim).
+
+validation_failure(missing_support, Rule, Claim) :-
+  missing_support(Rule, Claim).
+
+validation_failure(unexpected_support, Rule, Claim) :-
+  unexpected_support(Rule, Claim).
+
+:- validation_failure(Kind, Left, Right).
+
+?- validation_failure(Kind, Left, Right).
 ?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).
