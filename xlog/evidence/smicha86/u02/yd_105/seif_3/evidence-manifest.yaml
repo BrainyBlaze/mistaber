@@ -1,7 +1,7 @@
 slice_id: smicha86_u02_s105_seif_3
 branch: encode/smicha86/u02/yd-105/seif-3
 commit: latest
-generated_at: '2026-06-02T09:18:23+00:00'
+generated_at: '2026-06-02T19:46:13+00:00'
 source:
   fetch_log: xlog/evidence/smicha86/u02/yd_105/seif_3/source-fetch-log.yaml
   source_claims: xlog/evidence/smicha86/u02/yd_105/seif_3/source-claims.yaml
@@ -80,6 +80,16 @@ source:
   - xlog/evidence/smicha86/u02/yd_105/seif_3/sources/linked/ran_on_chullin_41b.json
   linked_source_selection: xlog/evidence/smicha86/u02/yd_105/seif_3/linked-source-selection.yaml
   second_pass_outcomes: xlog/evidence/smicha86/u02/yd_105/seif_3/second-pass-outcomes.yaml
+  source_basis_note: Direct seif plus selected commentary/upstream source-chain texts
+    fetched through Sefaria MCP.
+  source_integrity:
+    all_sources_from_sefaria_mcp: true
+    direct_http_used: false
+    manual_transcription_used: false
+    selected_linked_sources_count: 65
+    skipped_linked_sources_count: 15
+    fetched_but_skipped_sources_count: 0
+    selected_linked_sources_missing_text_or_blocker: 0
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u02/yd_105/seif_3/grounding-ledger.yaml
   catalog_files:
@@ -148,6 +158,14 @@ validation:
     accepted_source_forms: []
     runtime_pilots: []
     rejection_artifacts: []
+  commentary_source_chain:
+    linked_source_selection: xlog/evidence/smicha86/u02/yd_105/seif_3/linked-source-selection.yaml
+    selected_linked_sources: 65
+    skipped_linked_sources_with_reasons: 15
+    direct_non_mcp_source_retrieval_count: 0
+    selected_missing_fetched_text_or_blocker: 0
+    first_pass_claims_without_outcome: 0
+    first_pass_rules_without_outcome: 0
 github:
   pr_url: https://github.com/BrainyBlaze/mistaber/pull/38
   discussion_url: null
@@ -167,6 +185,17 @@ traceability:
   public_predicate_grounding_coverage: 14/14
   high_confidence_canonical_reuse: 100%
   rule_to_source_and_provenance_coverage: 100%
+  commentary_source_chain_complete: true
+  second_pass_outcome_complete: true
+  selected_linked_sources_count: 65
+  skipped_linked_sources_count: 15
+  selected_linked_sources_missing_text_or_blocker: 0
+  direct_non_mcp_source_count: 0
+  public_predicate_coverage_complete: true
+  rule_source_coverage_complete: true
+  scenario_validation_status: pass
+  first_pass_outcomes_complete: true
+  ready_for_human_review_after_second_pass: true
 gates:
   V1_source_fetch: pass
   V1a_commentary_source_chain: pass
@@ -177,3 +206,36 @@ gates:
   V5_regression: pass
   V6_review_package: pass
   V7_human_verdict: pending_human_verdict
+readiness_gates:
+  V1_source_gate:
+    status: pass
+    evidence: source-fetch-log.yaml, source-claims.yaml
+  V1a_commentary_source_chain_gate:
+    status: pass
+    selected_linked_sources_count: 65
+    skipped_linked_sources_count: 15
+    direct_http_used: false
+  V2_ontology_grounding_gate:
+    status: pass
+    evidence: grounding-ledger.yaml
+  V3_static_xlog_gate:
+    status: pass
+    evidence: explain/*.json
+  V3a_second_pass_reencoding_gate:
+    status: pass
+    evidence: second-pass-outcomes.yaml
+  V4_runtime_scenario_gate:
+    status: pass
+    evidence: qa-run.yaml, transcripts/*.run.txt
+  V5_provenance_gate:
+    status: pass
+    evidence: provenance scenario and source_claim facts
+  V6_epistemic_boundary_gate:
+    status: pass
+    evidence: no epistemic literals used
+  V7_human_review_gate:
+    status: ready_for_human_review
+    evidence: review/pr-body.md
+  V8_merge_validation_gate:
+    status: not_run_until_human_approval
+    evidence: blocked by awaiting-human state
