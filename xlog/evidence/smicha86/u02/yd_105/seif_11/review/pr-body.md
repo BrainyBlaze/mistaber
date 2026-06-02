@@ -2,41 +2,66 @@
 - Slice id: `smicha86_u02_s105_seif_11`
 - Branch: `encode/smicha86/u02/yd-105/seif-11`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
+- Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_11/evidence-manifest.yaml`
 
 ## Human Reviewer Request
 Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:11` after commentary/upstream source-chain expansion and mandatory second-pass re-encoding.
 All source material was fetched through Sefaria MCP.
 
-## Second-Pass Source Chain
+## Source-Chain Expansion
+- Parsed existing source links: `xlog/evidence/smicha86/u02/yd_105/seif_11/sources/seif-links.json`
 - Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_11/linked-source-selection.yaml`
-- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_11/second-pass-outcomes.yaml`
 - Selected linked sources: 15; skipped linked sources: 6
 - Selected families include Taz, Yad Avraham, Shakh/Siftei Kohen, Shulchan Arukh YD 91:6, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, and Pri Megadim.
+- Direct HTTP source retrieval: 0; manual/copied source retrieval: 0
+- Source claim refresh: 20 claims and 23 rule-support links in `source-claims.yaml`
+- Second-pass outcomes: 3 first-pass claims and 6 first-pass rules covered; uncovered first-pass claims/rules: 0
+- Ontology grounding rerun: 14/14 public predicate decisions reused canonical predicates with high confidence.
 
 ## What Changed In The Second Pass
-- Preserved the first-pass lower fatty issur, upper kelipah, and Rema no-position custom branches.
-- Added Kaf HaChayim's lean upper-issur kelipah exception under the Rema-side custom.
+- Preserved lower fatty issur, upper kelipah, and Rema no-position custom branches.
+- Refined the Rema no-position branch with a lean upper-issur kelipah exception.
 - Added Kaf HaChayim's doubtful-tereifah significant-loss/mitzvah leniency, permitting reliance on kelipah with added leniency factors.
-- Isolated linked source/provenance facts in `smicha86_u02_s105_seif_11_sources.xlog`.
+- Kept the upstream YD 91:6 fatty-transfer cross-reference in the source chain.
+- Source-chain facts are isolated in `smicha86_u02_s105_seif_11_sources.xlog` with one source-chain support rule.
 
 ## Evidence Files
+- Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_11/linked-source-selection.yaml`
 - Source fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_11/source-fetch-log.yaml`
 - Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_11/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_11/second-pass-outcomes.yaml`
 - Grounding ledger: `xlog/evidence/smicha86/u02/yd_105/seif_11/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_11/validation-report.md`
+- QA run: `xlog/evidence/smicha86/u02/yd_105/seif_11/qa-run.yaml`
 - XLOG program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.xlog`
 - Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_105/seif_11/*.xlog`
+- Run transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_11/transcripts/*.run.txt`
+- Explain JSON: `xlog/evidence/smicha86/u02/yd_105/seif_11/explain/*.json`
 
-## Validation Scenarios
-| Scenario | Purpose | Run evidence |
-| --- | --- | --- |
-| positive | Lower fatty salted issur requires sixty and is forbidden without it. | `transcripts/positive.run.txt` |
-| negative | Lean upper issur remains kelipah-only and does not trigger Rema sixty. | `transcripts/negative.run.txt` |
-| boundary | Lower fatty has-sixty boundary and safek/loss kelipah leniency. | `transcripts/boundary.run.txt` |
-| conflict | Mechaber upper kelipah and Rema no-position custom conflict. | `transcripts/conflict.run.txt` |
-| provenance | Source claims and support facts are queryable from the source-chain module. | `transcripts/provenance.run.txt` |
+## Machine Validation
+| Scenario | Output rows | Status |
+| --- | ---: | --- |
+| positive | 6 | pass |
+| negative | 4 | pass |
+| boundary | 8 | pass |
+| conflict | 6 | pass |
+| provenance | 43 | pass |
+
+Validation used real `xlog run` and `xlog explain --format json` scenario execution with `--memory-mb 16`.
+Regression scenarios for YD 87:1 through YD 87:11 and YD 105:1 through YD 105:10 passed.
+
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -57,4 +82,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
+Allowed verdicts: `approved`, `changes_requested`, `domain_escalation_required`.
