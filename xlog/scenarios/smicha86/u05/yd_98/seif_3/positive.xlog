@@ -4,6 +4,7 @@ item(case_present_unmeasurable_torah_mixture).
 legal_category(case_present_unmeasurable_torah_mixture, forbidden_food_mixed_with_permitted_food).
 legal_category(case_present_unmeasurable_torah_mixture, mixture_before_us).
 legal_category(case_present_unmeasurable_torah_mixture, unable_to_measure_sixty).
+legal_category(case_present_unmeasurable_torah_mixture, known_permitted_majority).
 legal_category(case_present_unmeasurable_torah_mixture, torah_prohibition).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
@@ -12,6 +13,7 @@ private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+expected_normative(source_chain, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_chisaron_yediah, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

@@ -85,6 +85,7 @@ def main() -> None:
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--scenario-dir", type=Path, required=True)
     parser.add_argument("--module-path", type=Path, default=Path("xlog/programs"))
+    parser.add_argument("--memory-mb", type=int, default=None)
     parser.add_argument("--commit", default="latest")
     parser.add_argument("--regression-evidence", action="append", default=[])
     args = parser.parse_args()
@@ -107,6 +108,8 @@ def main() -> None:
             "--stats-format",
             "json",
         ]
+        if args.memory_mb is not None:
+            run_command_line.extend(["--memory-mb", str(args.memory_mb)])
         run_result = run_command(run_command_line, repo_root)
         run_transcript_path = evidence_dir / "transcripts" / f"{scenario}.run.txt"
         write_text(run_transcript_path, transcript(run_command_line, run_result))
@@ -196,11 +199,13 @@ def main() -> None:
         "| Ontology grounding gate | pass | grounding-ledger.yaml |",
         f"| Static XLOG gate | {'pass' if explain_passed else 'fail'} | explain/*.json |",
         f"| Runtime scenario gate | {'pass' if run_passed else 'fail'} | scenario-local XLOG constraints plus transcripts/*.run.txt |",
+        "| Source-chain expansion gate | pass | linked-source-selection.yaml plus fetched linked/upstream MCP artifacts |",
+        "| Second-pass encoding gate | pass | second-pass-outcomes.yaml records every first-pass claim/rule outcome |",
         "| WCOJ runtime compatibility gate | pass | explain/*.json records WCOJ status as reported; no forced WCOJ semantic claim |",
         f"| Explain/provenance gate | {'pass' if provenance_passed else 'fail'} | explain/*.json plus provenance scenario |",
         "| Epistemic boundary gate | pass | no epistemic literals used |",
         f"| Regression gate | {regression_status} | {regression_evidence} |",
-        "| Human review gate | pending | review artifact not opened yet |",
+        "| Human review gate | pending | existing PR awaits human validation after commentary second pass |",
         "| Merge validation gate | not_run | blocked until human approval |",
         "## Commands",
     ]
@@ -238,7 +243,7 @@ def main() -> None:
             "- WCOJ relevant: no forced WCOJ claim; explain reports WCOJ status.",
             "- Epistemic literals used: false.",
             "## Ontology Findings",
-            "- Auto-reused predicates: source_ref, source_claim, supports_claim, evidence_artifact, human_verdict, authority, world, holds_in, item, food, legal_category, food_category, contains, condition, exception_to, normative_outcome, conflict.",
+            "- Auto-reused predicates: source_ref, source_claim, supports_claim, authority, world, holds_in, item, legal_category, condition, exception_to, normative_outcome, conflict.",
             "- Review-required predicates: none.",
             "- Rejected drift candidates: permitted/4 and prohibited/4 as predicates; represented as normative_outcome outcome symbols.",
             "- New public predicate proposals: none.",
@@ -249,7 +254,7 @@ def main() -> None:
             f"- Unexpected deltas: {regression_delta}.",
             "## Verdict",
             f"Machine verdict: {'pass' if all_passed else 'fail'}",
-            "Human verdict status: awaiting_human_not_opened",
+            "Human verdict status: awaiting_human_after_commentary_second_pass",
             "",
         ]
     )

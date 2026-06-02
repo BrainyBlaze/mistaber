@@ -1,23 +1,23 @@
 slice_id: smicha86_u05_s98_seif_3
-generated_at: '2026-05-26T20:12:58Z'
+generated_at: '2026-06-02T16:46:43Z'
+second_pass: true
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
+  language_reference: /home/dev/projects/xlog/docs/language-reference.md
   atom_examples:
     - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_2.xlog
     - xlog/scenarios/smicha86/u05/yd_98/seif_2/*.xlog
     - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_1.xlog
-  rule_subgraph:
-    - xlog/evidence/smicha86/u05/yd_98/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u05/yd_98/seif_1/explain/*.json
-  explanations:
-    - xlog/evidence/smicha86/u05/yd_98/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u05/yd_98/seif_1/explain/*.json
+  source_chain_artifacts:
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/linked-source-selection.yaml
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/source-fetch-log.yaml
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/source-claims.yaml
 predicate_decisions:
   - intent_id: intent_source_provenance
-    intent: "Identify the Sefaria source reference and normalized source claims for YD 98:3."
+    intent: "Identify direct, commentary, and upstream Sefaria source references and normalized source claims for YD 98:3."
     proposed_name: source_provenance
     proposed_arity: mixed
     selected_canonical: source_ref, source_claim, supports_claim
@@ -31,20 +31,20 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u05/yd_98/seif_3/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent the Mechaber present-mixture prohibition context."
+    intent: "Represent Mechaber, commentary, and source-chain authority contexts without modal syntax."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
     selected_arity: mixed
     decision: auto_reuse
-    score: 0.93
-    runner_up_delta: 0.18
+    score: 0.95
+    runner_up_delta: 0.2
     high_confidence_auto_reuse: true
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify forbidden/permitted mixtures as spilled, before us, measurable, unable to measure, Torah prohibition, or rabbinic prohibition."
+    intent: "Classify present, spilled, accidental-unknown, global-ignorance, measurable, Torah, and rabbinic mixture cases."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -57,8 +57,21 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.xlog
       - xlog/scenarios/smicha86/u05/yd_98/seif_3/*.xlog
     review_required: false
+  - intent_id: intent_claim_conditions
+    intent: "Record source-level applicability conditions such as chisaron yediah, spill boundary, halacha-not-practice, and fixed-measure cases."
+    proposed_name: claim_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.2
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.xlog
+    review_required: false
   - intent_id: intent_normative_outcome
-    intent: "Emit prohibition outcomes for present unmeasurable mixture cases."
+    intent: "Emit prohibition and bounded boundary outcomes for present-unmeasurable and commentary-specific cases."
     proposed_name: legal_result
     proposed_arity: 4
     selected_canonical: normative_outcome
@@ -72,14 +85,14 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u05/yd_98/seif_3/*.xlog
     review_required: false
   - intent_id: intent_exception_and_conflict
-    intent: "Represent the boundary between prior spilled-mixture leniency and present unmeasurable prohibition."
-    proposed_name: spill_present_boundary
+    intent: "Represent spill-vs-present, accidental-unknown, and global-ignorance boundaries among source claims."
+    proposed_name: source_boundary
     proposed_arity: mixed
-    selected_canonical: condition, exception_to, conflict
+    selected_canonical: exception_to, conflict
     selected_arity: mixed
     decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.12
+    score: 0.93
+    runner_up_delta: 0.17
     high_confidence_auto_reuse: true
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.xlog
@@ -111,6 +124,12 @@ private_helpers:
   - name: actual_exception
     arity: 2
     scope: scenario_local
+  - name: expected_ref
+    arity: 1
+    scope: scenario_local
+  - name: actual_ref
+    arity: 1
+    scope: scenario_local
   - name: expected_claim
     arity: 1
     scope: scenario_local
@@ -123,5 +142,25 @@ private_helpers:
   - name: actual_support
     arity: 2
     scope: scenario_local
+coverage:
+  public_predicates_used:
+    - source_ref
+    - source_claim
+    - supports_claim
+    - authority
+    - world
+    - holds_in
+    - item
+    - legal_category
+    - condition
+    - exception_to
+    - normative_outcome
+    - conflict
+  public_predicates_grounded: 12
+  public_predicates_total: 12
+  public_predicate_grounding_coverage: 1.0
+  high_confidence_canonical_reuse: 1.0
 notes:
-  - "No public predicate was introduced; legal results are represented as normative_outcome outcome symbols."
+  - "No public predicate was introduced in the commentary second pass."
+  - "Outcome symbols carry legal distinctions; they are not public predicate drift."
+  - "Scenario helper predicates remain private and local to validation files."

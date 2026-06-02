@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 17,
+    "statements": 19,
     "cache_hits": 0,
-    "cache_misses": 17
+    "cache_misses": 19
   },
   "ast": {
-    "rules": 9,
+    "rules": 11,
     "queries": 1,
     "prob_queries": 0
   },
@@ -78,46 +78,64 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:fe395f8fb324157b",
-      "head": "legal_category(case_present_unmeasurable_torah_mixture, torah_prohibition)",
+      "rule_id": "rule:source:4:83f22a2d384df655",
+      "head": "legal_category(case_present_unmeasurable_torah_mixture, known_permitted_majority)",
       "source_kind": "source",
       "source_span": "rule_index:4",
+      "generation_trace_hash": "83f22a2d384df655",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:fe395f8fb324157b",
+      "head": "legal_category(case_present_unmeasurable_torah_mixture, torah_prohibition)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
       "generation_trace_hash": "fe395f8fb324157b",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:2d015ae579679681",
+      "rule_id": "rule:source:6:2d015ae579679681",
       "head": "expected_normative(mechaber, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
+      "source_span": "rule_index:6",
       "generation_trace_hash": "2d015ae579679681",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:c0397aac5ecb52aa",
+      "rule_id": "rule:source:7:61ce860b865e7833",
+      "head": "expected_normative(source_chain, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_chisaron_yediah, claim_yd_98_3_shakh_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "61ce860b865e7833",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:c0397aac5ecb52aa",
       "head": "actual_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:8",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:0c883b52d0f09f1e",
+      "rule_id": "rule:source:9:0c883b52d0f09f1e",
       "head": "missing_expected(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:9",
       "generation_trace_hash": "0c883b52d0f09f1e",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:a5fa9ffa626742dc",
+      "rule_id": "rule:source:10:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:10",
       "generation_trace_hash": "a5fa9ffa626742dc",
       "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []

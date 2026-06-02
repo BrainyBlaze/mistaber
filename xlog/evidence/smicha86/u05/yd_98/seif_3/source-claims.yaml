@@ -1,22 +1,25 @@
 slice_id: smicha86_u05_s98_seif_3
-generated_at: '2026-05-26T20:12:58Z'
+generated_at: '2026-06-02T16:46:43Z'
+second_pass: true
 claims:
   - id: claim_yd_98_3_spill_exception_limits_prior_leniencies
     source_ref: ref_yd_98_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:3"
-    source_span: "The prior ruling applies when the mixture spilled."
+    source_span: "The prior spilled-mixture ruling applies only when the mixture spilled."
     normalized_claim: "YD 98:2 spilled-mixture leniencies apply only when the mixture spilled."
     claim_role: spill_scope_limit_for_prior_leniency
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_98_3_spill_exception_limits_prior_leniencies
   - id: claim_yd_98_3_present_unmeasurable_mixture_forbidden
     source_ref: ref_yd_98_3
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:3"
-    source_span: "When forbidden food is mixed with permitted food before us and cannot be measured, the mixture is forbidden."
+    source_span: "A forbidden/permitted mixture that is before us and cannot be measured is forbidden."
     normalized_claim: "A forbidden/permitted mixture that is before us and cannot be measured is forbidden."
     claim_role: present_unmeasurable_mixture_prohibition
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_98_3_present_unmeasurable_mixture_forbids
   - id: claim_yd_98_3_rabbinic_prohibition_still_forbidden
@@ -26,6 +29,147 @@ claims:
     normalized_claim: "The present-unmeasurable prohibition applies even when the underlying prohibition is rabbinic."
     claim_role: rabbinic_present_unmeasurable_prohibition
     certainty: direct
+    second_pass_outcome: refined
     rules:
       - rule_yd_98_3_rabbinic_present_unmeasurable_forbids
+  - id: claim_yd_98_3_tur_present_before_us_boundary
+    source_ref: ref_tur_yd_98
+    sefaria_ref: "Tur, Yoreh De'ah 98"
+    source_span: "Tur distinguishes not-before-us spilled mixtures from present unmeasurable mixtures, even where the prohibition is rabbinic."
+    normalized_claim: "Tur preserves the boundary: spilled/not-before-us cases can be lenient, but present unmeasurable cases are not lenient even for rabbinic prohibitions."
+    claim_role: upstream_present_before_us_boundary
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+  - id: claim_yd_98_3_beit_yosef_rashba_ran_standardization
+    source_ref: ref_beit_yosef_yd_98
+    sefaria_ref: "Beit Yosef, Yoreh De'ah 98"
+    source_span: "Beit Yosef reports Rashba and Ran that present unmeasurable cases are stringent because measures must be standardized."
+    normalized_claim: "Beit Yosef reports Rashba and Ran: present unmeasurable cases are stringent because otherwise each person would estimate measures subjectively."
+    claim_role: upstream_standardized_measure_reason
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+      - rule_yd_98_3_standardized_measure_reason
+  - id: claim_yd_98_3_shakh_chisaron_yediah_not_safek
+    source_ref: ref_shakh_yd_98_9_1
+    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:9:1"
+    source_span: "Shakh says the doubt depends on lack of knowledge and is not called a safek, unlike an accidental spill."
+    normalized_claim: "Shakh explains that lack of measurement knowledge is not a valid safek; the spill case differs because the doubt arose accidentally."
+    claim_role: source_chain_chisaron_yediah_not_safek
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+      - rule_yd_98_3_source_chain_rabbinic_present_forbids
+      - rule_yd_98_3_standardized_measure_reason
+  - id: claim_yd_98_3_baer_hetev_chisaron_yediah_summary
+    source_ref: ref_baer_hetev_yd_98_10
+    sefaria_ref: "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:10"
+    source_span: "Baer Hetev summarizes Shakh's lack-of-knowledge rule and Taz's distinction for global lack of expertise."
+    normalized_claim: "Baer Hetev summarizes Shakh and Taz: present lack of measurement knowledge is stringent, with a disputed global-ignorance boundary."
+    claim_role: source_chain_summary
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+  - id: claim_yd_98_3_kaf_hachayim_no_broad_global_leniency
+    source_ref: ref_kaf_hachayim_yd_98_43_1
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:43:1"
+    source_span: "Kaf HaChayim cites Shakh, Pri Chadash, and others and says the cited authorities imply no global-ignorance distinction."
+    normalized_claim: "Kaf HaChayim sides with Shakh and Pri Chadash that the present-unmeasurable rule does not broadly distinguish global ignorance for leniency."
+    claim_role: source_chain_no_broad_global_leniency
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_standardized_measure_reason
+      - rule_yd_98_3_kaf_no_global_leniency
+  - id: claim_yd_98_3_gra_rabbinic_still_forbidden
+    source_ref: ref_gra_yd_98_12
+    sefaria_ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:12"
+    source_span: "Gra anchors the rule to Talmudic/Ran sources and notes the case remains forbidden although rabbinic."
+    normalized_claim: "Gra anchors the seif to rabbinic cases and still treats present unmeasurable mixtures as forbidden."
+    claim_role: source_chain_rabbinic_stringency
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_rabbinic_present_forbids
+  - id: claim_yd_98_3_beer_hagolah_spill_acarai_boundary
+    source_ref: ref_beer_hagolah_yd_98_9
+    sefaria_ref: "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:9"
+    source_span: "Be'er HaGolah cites Tur in the name of Rashba and Ran: accidental spill differs from knowledge-defect doubt."
+    normalized_claim: "Be'er HaGolah cites Tur, Rashba, and Ran for the distinction between accidental spill leniency and knowledge-defect stringency."
+    claim_role: source_chain_spill_acarai_boundary
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+  - id: claim_yd_98_3_pitchei_accidental_unknown_boundary
+    source_ref: ref_pitchei_teshuva_yd_98_8
+    sefaria_ref: "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:8"
+    source_span: "Pitchei Teshuva records an accidental unknown-amount rabbinic case that resembles a spill, but not as practical ruling."
+    normalized_claim: "Pitchei Teshuva records an accidental minor/non-Jew unknown-amount rabbinic case that can resemble a spill, but only as halacha and not practice."
+    claim_role: source_chain_accidental_unknown_boundary
+    certainty: commentary_chain_boundary
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_pitchei_accidental_unknown_boundary
+  - id: claim_yd_98_3_peri_megadim_taz_taxonomy
+    source_ref: ref_peri_megadim_mz_yd_98_6_1_2
+    sefaria_ref: "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:6:1-2"
+    source_span: "Peri Megadim preserves Taz's two kinds of lack-of-expertise analysis."
+    normalized_claim: "Peri Megadim preserves Taz's taxonomy between individual lack of expertise, global lack of expertise, and kachal-like fixed-measure cases."
+    claim_role: source_chain_taz_taxonomy
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_taz_chisaron_taxonomy
+  - id: claim_yd_98_3_peri_megadim_shakh_two_reasons
+    source_ref: ref_peri_megadim_sd_yd_98_9_1
+    sefaria_ref: "Peri Megadim on Yoreh De'ah, Siftei Da'at 98:9:1"
+    source_span: "Peri Megadim notes Shakh's two reasons and cross-references Taz."
+    normalized_claim: "Peri Megadim notes that Shakh gives two reasons and cross-references Taz's analysis."
+    claim_role: source_chain_shakh_reasons_cross_reference
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_peri_megadim_shakh_reasons
+  - id: claim_yd_98_3_kereti_chisaron_yediah_not_safek
+    source_ref: ref_kereti_yd_98_11
+    sefaria_ref: "Kereti on Shulchan Arukh, Yoreh De'ah 98:11"
+    source_span: "Kereti states that inability to assess the measure is lack of knowledge and not a safek."
+    normalized_claim: "Kereti states that inability to assess the measure is a lack-of-knowledge doubt and is not treated as a safek."
+    claim_role: source_chain_chisaron_yediah_not_safek_confirmation
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_source_chain_present_unmeasurable_forbids
+  - id: claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable
+    source_ref: ref_nekudot_hakesef_yd_98_2
+    sefaria_ref: "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "Nekudot HaKesef distinguishes a truly unmeasurable amount from a case that is legally checkable though custom is stringent."
+    normalized_claim: "Nekudot HaKesef distinguishes a truly unmeasurable amount from a legally checkable case where practice is only stringent."
+    claim_role: source_chain_checkable_boundary
+    certainty: commentary_chain
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_taz_chisaron_taxonomy
+  - id: claim_yd_98_3_taz_two_chisaron_boundaries
+    source_ref: ref_taz_yd_98_6
+    sefaria_ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:6"
+    source_span: "Taz distinguishes individual lack of expertise from global lack of expertise and kachal-like fixed-measure cases."
+    normalized_claim: "Taz distinguishes individual lack of expertise from global lack of expertise and from fixed-measure kachal cases."
+    claim_role: source_chain_taz_global_boundary
+    certainty: commentary_chain_boundary
+    second_pass_outcome: added
+    rules:
+      - rule_yd_98_3_taz_chisaron_taxonomy
 open_questions: []
+integrity:
+  direct_non_mcp_source_retrieval_count: 0
+  selected_sources_missing_fetched_text_or_blocker: 0
+  first_pass_claims_without_second_pass_outcome: 0
+  public_predicate_grounding_coverage: 1.0
+  rule_to_source_coverage: 1.0

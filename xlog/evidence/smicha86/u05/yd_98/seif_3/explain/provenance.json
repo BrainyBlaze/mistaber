@@ -1,12 +1,12 @@
 {
   "parse": {
-    "statements": 27,
+    "statements": 81,
     "cache_hits": 0,
-    "cache_misses": 27
+    "cache_misses": 81
   },
   "ast": {
-    "rules": 12,
-    "queries": 2,
+    "rules": 59,
+    "queries": 3,
     "prob_queries": 0
   },
   "stratification": {
@@ -15,7 +15,7 @@
   },
   "rir": {
     "status": "ok",
-    "sccs": 16
+    "sccs": 24
   },
   "optimizer": {
     "status": "ok",
@@ -38,109 +38,532 @@
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:a7e335c793b7af6c",
-      "head": "expected_claim(claim_yd_98_3_spill_exception_limits_prior_leniencies)",
+      "rule_id": "rule:source:0:dd99baaffbe846cf",
+      "head": "expected_ref(ref_yd_98_3)",
       "source_kind": "source",
       "source_span": "rule_index:0",
+      "generation_trace_hash": "dd99baaffbe846cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:e6dd83d5580e0282",
+      "head": "expected_ref(ref_taz_yd_98_6)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "e6dd83d5580e0282",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:b1e8da8689dbd537",
+      "head": "expected_ref(ref_shakh_yd_98_9_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "b1e8da8689dbd537",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:ae6af807a664af7b",
+      "head": "expected_ref(ref_baer_hetev_yd_98_10)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "ae6af807a664af7b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:d162cd4796cf4c8b",
+      "head": "expected_ref(ref_kaf_hachayim_yd_98_43_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "d162cd4796cf4c8b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:0dfe3b60a6f95a40",
+      "head": "expected_ref(ref_gra_yd_98_12)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "0dfe3b60a6f95a40",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:65d79d3680d0a013",
+      "head": "expected_ref(ref_beer_hagolah_yd_98_9)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "65d79d3680d0a013",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:82ed97408023acb6",
+      "head": "expected_ref(ref_pitchei_teshuva_yd_98_8)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "82ed97408023acb6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:9880ae5307249c43",
+      "head": "expected_ref(ref_peri_megadim_mz_yd_98_6_1_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "9880ae5307249c43",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:2fa15b9fe60575ef",
+      "head": "expected_ref(ref_peri_megadim_sd_yd_98_9_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "2fa15b9fe60575ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:8a374aeca21a687f",
+      "head": "expected_ref(ref_kereti_yd_98_11)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "8a374aeca21a687f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:ed52308533012607",
+      "head": "expected_ref(ref_nekudot_hakesef_yd_98_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "ed52308533012607",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:16fbc5bcc4e63e89",
+      "head": "expected_ref(ref_tur_yd_98)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "16fbc5bcc4e63e89",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:63c4d7440a9c39dd",
+      "head": "expected_ref(ref_beit_yosef_yd_98)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "63c4d7440a9c39dd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:433c51434536eebb",
+      "head": "actual_ref(Ref)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "433c51434536eebb",
+      "support_relation_ids": ["source_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c794ae097fda6103",
+      "head": "missing_ref(Ref)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c794ae097fda6103",
+      "support_relation_ids": ["actual_ref", "expected_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:261e8c16b327d958",
+      "head": "unexpected_ref(Ref)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "261e8c16b327d958",
+      "support_relation_ids": ["actual_ref", "expected_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:a7e335c793b7af6c",
+      "head": "expected_claim(claim_yd_98_3_spill_exception_limits_prior_leniencies)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
       "generation_trace_hash": "a7e335c793b7af6c",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:397eb367d5fd88a1",
+      "rule_id": "rule:source:18:397eb367d5fd88a1",
       "head": "expected_claim(claim_yd_98_3_present_unmeasurable_mixture_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:1",
+      "source_span": "rule_index:18",
       "generation_trace_hash": "397eb367d5fd88a1",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:369e4670fde0b90f",
+      "rule_id": "rule:source:19:369e4670fde0b90f",
       "head": "expected_claim(claim_yd_98_3_rabbinic_prohibition_still_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:2",
+      "source_span": "rule_index:19",
       "generation_trace_hash": "369e4670fde0b90f",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:db91b9b1d4a90c21",
+      "rule_id": "rule:source:20:0aefb69f7ff77599",
+      "head": "expected_claim(claim_yd_98_3_tur_present_before_us_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "0aefb69f7ff77599",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:3798a8aaef9dfce3",
+      "head": "expected_claim(claim_yd_98_3_beit_yosef_rashba_ran_standardization)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "3798a8aaef9dfce3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:64ff5c9e681f3337",
+      "head": "expected_claim(claim_yd_98_3_shakh_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "64ff5c9e681f3337",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:976b816826b6a75f",
+      "head": "expected_claim(claim_yd_98_3_baer_hetev_chisaron_yediah_summary)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "976b816826b6a75f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:11bb41b2ef993b78",
+      "head": "expected_claim(claim_yd_98_3_kaf_hachayim_no_broad_global_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "11bb41b2ef993b78",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:fd9c0c48d3e96848",
+      "head": "expected_claim(claim_yd_98_3_gra_rabbinic_still_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "fd9c0c48d3e96848",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:d9071dfd57a5485f",
+      "head": "expected_claim(claim_yd_98_3_beer_hagolah_spill_acarai_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "d9071dfd57a5485f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:2975f8947ee6dd63",
+      "head": "expected_claim(claim_yd_98_3_pitchei_accidental_unknown_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "2975f8947ee6dd63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:900605233df39045",
+      "head": "expected_claim(claim_yd_98_3_peri_megadim_taz_taxonomy)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "900605233df39045",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:b909528d9720863c",
+      "head": "expected_claim(claim_yd_98_3_peri_megadim_shakh_two_reasons)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "b909528d9720863c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:f15f72389fc177ec",
+      "head": "expected_claim(claim_yd_98_3_kereti_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "f15f72389fc177ec",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:84599a8da8ba886f",
+      "head": "expected_claim(claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "84599a8da8ba886f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:1fa83df5b90ab125",
+      "head": "expected_claim(claim_yd_98_3_taz_two_chisaron_boundaries)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "1fa83df5b90ab125",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:8a8d5c31167d8b1b",
       "head": "actual_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:3",
-      "generation_trace_hash": "db91b9b1d4a90c21",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "8a8d5c31167d8b1b",
       "support_relation_ids": ["source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:501319082174c573",
+      "rule_id": "rule:source:34:501319082174c573",
       "head": "missing_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:4",
+      "source_span": "rule_index:34",
       "generation_trace_hash": "501319082174c573",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:4f6e3cf4b82ca288",
+      "rule_id": "rule:source:35:4f6e3cf4b82ca288",
       "head": "unexpected_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
+      "source_span": "rule_index:35",
       "generation_trace_hash": "4f6e3cf4b82ca288",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:afd34d58c84ca0e0",
+      "rule_id": "rule:source:36:afd34d58c84ca0e0",
       "head": "expected_support(rule_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_spill_exception_limits_prior_leniencies)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:36",
       "generation_trace_hash": "afd34d58c84ca0e0",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:78012d82918de248",
+      "rule_id": "rule:source:37:78012d82918de248",
       "head": "expected_support(rule_yd_98_3_present_unmeasurable_mixture_forbids, claim_yd_98_3_present_unmeasurable_mixture_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:37",
       "generation_trace_hash": "78012d82918de248",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:606149dc5050fc22",
+      "rule_id": "rule:source:38:606149dc5050fc22",
       "head": "expected_support(rule_yd_98_3_rabbinic_present_unmeasurable_forbids, claim_yd_98_3_rabbinic_prohibition_still_forbidden)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:38",
       "generation_trace_hash": "606149dc5050fc22",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:c5aae15398d1fdd1",
+      "rule_id": "rule:source:39:f240f04d0d261bcd",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_tur_present_before_us_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "f240f04d0d261bcd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:5fec03fcdfcce46f",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beit_yosef_rashba_ran_standardization)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "5fec03fcdfcce46f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:1dae7c4a8b9d6b23",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "1dae7c4a8b9d6b23",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:3a88982f30c2467b",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_baer_hetev_chisaron_yediah_summary)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "3a88982f30c2467b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:aa584da086aaee63",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beer_hagolah_spill_acarai_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "aa584da086aaee63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:5fff0ba00d2e1188",
+      "head": "expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_kereti_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "5fff0ba00d2e1188",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:cb1620d8a634df64",
+      "head": "expected_support(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_gra_rabbinic_still_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "cb1620d8a634df64",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:c9df7926fc114ac3",
+      "head": "expected_support(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "c9df7926fc114ac3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:fe660b31685b327c",
+      "head": "expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_beit_yosef_rashba_ran_standardization)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "fe660b31685b327c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:ef22f7b8122319e8",
+      "head": "expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_shakh_chisaron_yediah_not_safek)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "ef22f7b8122319e8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:167e01d8234315a7",
+      "head": "expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "167e01d8234315a7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:d7c80aab8325c9de",
+      "head": "expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_taz_two_chisaron_boundaries)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "d7c80aab8325c9de",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:51:1234335fa24c6472",
+      "head": "expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_peri_megadim_taz_taxonomy)",
+      "source_kind": "source",
+      "source_span": "rule_index:51",
+      "generation_trace_hash": "1234335fa24c6472",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:52:7b93042d4be941b2",
+      "head": "expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable)",
+      "source_kind": "source",
+      "source_span": "rule_index:52",
+      "generation_trace_hash": "7b93042d4be941b2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:53:e936372694931862",
+      "head": "expected_support(rule_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_pitchei_accidental_unknown_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:53",
+      "generation_trace_hash": "e936372694931862",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:54:eaae70567f0aede1",
+      "head": "expected_support(rule_yd_98_3_peri_megadim_shakh_reasons, claim_yd_98_3_peri_megadim_shakh_two_reasons)",
+      "source_kind": "source",
+      "source_span": "rule_index:54",
+      "generation_trace_hash": "eaae70567f0aede1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:55:65b079a6a0b07548",
+      "head": "expected_support(rule_yd_98_3_kaf_no_global_leniency, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:55",
+      "generation_trace_hash": "65b079a6a0b07548",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:56:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:56",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:763a75bfaaf0df2e",
+      "rule_id": "rule:source:57:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:57",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:6c6a74236ade7bb1",
+      "rule_id": "rule:source:58:6c6a74236ade7bb1",
       "head": "unexpected_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
+      "source_span": "rule_index:58",
       "generation_trace_hash": "6c6a74236ade7bb1",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
@@ -149,17 +572,25 @@
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:source_claim(Claim, ref_yd_98_3, Text)",
-      "query": "source_claim(Claim, ref_yd_98_3, Text)",
+      "query_id": "query:source:0:source_ref(Ref, Display)",
+      "query": "source_ref(Ref, Display)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []
     },
     {
-      "query_id": "query:source:1:supports_claim(Rule, Claim)",
-      "query": "supports_claim(Rule, Claim)",
+      "query_id": "query:source:1:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
       "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
       "rule_ids": [],
       "source_facts": [],
       "rejected_alternatives": []

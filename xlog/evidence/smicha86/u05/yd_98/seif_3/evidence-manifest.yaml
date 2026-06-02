@@ -1,18 +1,40 @@
 slice_id: smicha86_u05_s98_seif_3
 branch: encode/smicha86/u05/yd-98/seif-3
 commit: latest_branch_revision
-generated_at: '2026-05-26T20:12:58Z'
+generated_at: '2026-06-02T16:52:39Z'
+second_pass: true
 
 source:
+  required_connector: Sefaria MCP
   fetch_log: xlog/evidence/smicha86/u05/yd_98/seif_3/source-fetch-log.yaml
+  linked_source_selection: xlog/evidence/smicha86/u05/yd_98/seif_3/linked-source-selection.yaml
   source_claims: xlog/evidence/smicha86/u05/yd_98/seif_3/source-claims.yaml
+  second_pass_outcomes: xlog/evidence/smicha86/u05/yd_98/seif_3/second-pass-outcomes.yaml
   source_artifacts:
     - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/ref-clarify.json
     - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/siman-text.json
     - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/seif-text.json
     - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/seif-translations.json
     - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/seif-links.json
-  source_basis_note: "YD 98:3 source text and translations were fetched through Sefaria MCP tools over the Sefaria MCP SSE endpoint."
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_de_ah_98_6.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_de_ah_98_9_1.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/ba_er_hetev_on_shulchan_arukh_yoreh_de_ah_98_10.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_de_ah_98_43_1.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_de_ah_98_12.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/be_er_hagolah_on_shulchan_arukh_yoreh_de_ah_98_9.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/pitchei_teshuva_on_shulchan_arukh_yoreh_de_ah_98_8.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/peri_megadim_on_yoreh_de_ah_mishbezot_zahav_98_6_1_2.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/peri_megadim_on_yoreh_de_ah_siftei_da_at_98_9_1.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/kereti_on_shulchan_arukh_yoreh_de_ah_98_11.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/linked/nekudot_hakesef_on_shulchan_arukh_yoreh_de_ah_98_2.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/upstream/tur_yoreh_de_ah_98.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_3/sources/upstream/beit_yosef_yoreh_de_ah_98.json
+  source_basis_note: "Direct seif text, selected linked commentary, and upstream Tur/Beit Yosef texts were fetched through Sefaria MCP only; selected sources are tied to concrete source_claim ids."
+  integrity:
+    direct_non_mcp_source_retrieval_count: 0
+    selected_link_count: 11
+    selected_upstream_count: 2
+    selected_sources_missing_fetched_text_or_blocker: 0
 
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u05/yd_98/seif_3/grounding-ledger.yaml
@@ -21,6 +43,8 @@ ontology:
     - xlog/ontology/aliases.yaml
     - xlog/ontology/drift-policy.yaml
   ontology_deltas: []
+  public_predicate_grounding_coverage: 1.0
+  high_confidence_canonical_reuse: 1.0
 
 xlog:
   programs:
@@ -35,6 +59,11 @@ xlog:
     review_only: true
     qa_set: xlog/evidence/smicha86/u05/yd_98/seif_3/qa-set.yaml
   machine_oracle: scenario-local XLOG constraints
+  second_pass_outcomes:
+    first_pass_claims_without_second_pass_outcome: 0
+    first_pass_rules_without_second_pass_outcome: 0
+    rule_to_source_coverage: 1.0
+    rule_to_provenance_coverage: 1.0
 
 validation:
   validation_model: real_xlog_scenarios_only
@@ -73,6 +102,17 @@ validation:
     accepted_source_forms: []
     runtime_pilots: []
     rejection_artifacts: []
+
+readiness_gates:
+  V1_source_chain_selection: pass
+  V1a_source_fetch_integrity: pass
+  V2_second_pass_claim_outcomes: pass
+  V3_ontology_grounding: pass
+  V3a_canonical_predicate_reuse: pass
+  V4_xlog_static_and_runtime: pass
+  V5_explain_and_provenance: pass
+  V6_regression: pass
+  V7_human_review_readiness: pass
 
 github:
   pr_url: https://github.com/BrainyBlaze/mistaber/pull/94

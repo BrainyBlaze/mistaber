@@ -21,21 +21,103 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_98_3, "Shulchan Arukh, Yoreh De'ah 98:3").
+source_ref(ref_taz_yd_98_6, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:6").
+source_ref(ref_shakh_yd_98_9_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:9:1").
+source_ref(ref_baer_hetev_yd_98_10, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:10").
+source_ref(ref_kaf_hachayim_yd_98_43_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:43:1").
+source_ref(ref_gra_yd_98_12, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:12").
+source_ref(ref_beer_hagolah_yd_98_9, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:9").
+source_ref(ref_pitchei_teshuva_yd_98_8, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:8").
+source_ref(ref_peri_megadim_mz_yd_98_6_1_2, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:6:1-2").
+source_ref(ref_peri_megadim_sd_yd_98_9_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 98:9:1").
+source_ref(ref_kereti_yd_98_11, "Kereti on Shulchan Arukh, Yoreh De'ah 98:11").
+source_ref(ref_nekudot_hakesef_yd_98_2, "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:2").
+source_ref(ref_tur_yd_98, "Tur, Yoreh De'ah 98").
+source_ref(ref_beit_yosef_yd_98, "Beit Yosef, Yoreh De'ah 98").
 
 source_claim(claim_yd_98_3_spill_exception_limits_prior_leniencies, ref_yd_98_3, "YD 98:2 spilled-mixture leniencies apply only when the mixture spilled.").
 source_claim(claim_yd_98_3_present_unmeasurable_mixture_forbidden, ref_yd_98_3, "A forbidden/permitted mixture that is before us and cannot be measured is forbidden.").
 source_claim(claim_yd_98_3_rabbinic_prohibition_still_forbidden, ref_yd_98_3, "The present-unmeasurable prohibition applies even when the underlying prohibition is rabbinic.").
+source_claim(claim_yd_98_3_tur_present_before_us_boundary, ref_tur_yd_98, "Tur preserves the boundary: spilled/not-before-us cases can be lenient, but present unmeasurable cases are not lenient even for rabbinic prohibitions.").
+source_claim(claim_yd_98_3_beit_yosef_rashba_ran_standardization, ref_beit_yosef_yd_98, "Beit Yosef reports Rashba and Ran: present unmeasurable cases are stringent because otherwise each person would estimate measures subjectively.").
+source_claim(claim_yd_98_3_shakh_chisaron_yediah_not_safek, ref_shakh_yd_98_9_1, "Shakh explains that lack of measurement knowledge is not a valid safek; the spill case differs because the doubt arose accidentally.").
+source_claim(claim_yd_98_3_baer_hetev_chisaron_yediah_summary, ref_baer_hetev_yd_98_10, "Baer Hetev summarizes Shakh and Taz: present lack of measurement knowledge is stringent, with a disputed global-ignorance boundary.").
+source_claim(claim_yd_98_3_kaf_hachayim_no_broad_global_leniency, ref_kaf_hachayim_yd_98_43_1, "Kaf HaChayim sides with Shakh and Pri Chadash that the present-unmeasurable rule does not broadly distinguish global ignorance for leniency.").
+source_claim(claim_yd_98_3_gra_rabbinic_still_forbidden, ref_gra_yd_98_12, "Gra anchors the seif to rabbinic cases and still treats present unmeasurable mixtures as forbidden.").
+source_claim(claim_yd_98_3_beer_hagolah_spill_acarai_boundary, ref_beer_hagolah_yd_98_9, "Be'er HaGolah cites Tur, Rashba, and Ran for the distinction between accidental spill leniency and knowledge-defect stringency.").
+source_claim(claim_yd_98_3_pitchei_accidental_unknown_boundary, ref_pitchei_teshuva_yd_98_8, "Pitchei Teshuva records an accidental minor/non-Jew unknown-amount rabbinic case that can resemble a spill, but only as halacha and not practice.").
+source_claim(claim_yd_98_3_peri_megadim_taz_taxonomy, ref_peri_megadim_mz_yd_98_6_1_2, "Peri Megadim preserves Taz's taxonomy between individual lack of expertise, global lack of expertise, and kachal-like fixed-measure cases.").
+source_claim(claim_yd_98_3_peri_megadim_shakh_two_reasons, ref_peri_megadim_sd_yd_98_9_1, "Peri Megadim notes that Shakh gives two reasons and cross-references Taz's analysis.").
+source_claim(claim_yd_98_3_kereti_chisaron_yediah_not_safek, ref_kereti_yd_98_11, "Kereti states that inability to assess the measure is a lack-of-knowledge doubt and is not treated as a safek.").
+source_claim(claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable, ref_nekudot_hakesef_yd_98_2, "Nekudot HaKesef distinguishes a truly unmeasurable amount from a legally checkable case where practice is only stringent.").
+source_claim(claim_yd_98_3_taz_two_chisaron_boundaries, ref_taz_yd_98_6, "Taz distinguishes individual lack of expertise from global lack of expertise and from fixed-measure kachal cases.").
 
 supports_claim(rule_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_spill_exception_limits_prior_leniencies).
 supports_claim(rule_yd_98_3_present_unmeasurable_mixture_forbids, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
 supports_claim(rule_yd_98_3_rabbinic_present_unmeasurable_forbids, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_tur_present_before_us_boundary).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_baer_hetev_chisaron_yediah_summary).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beer_hagolah_spill_acarai_boundary).
+supports_claim(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_kereti_chisaron_yediah_not_safek).
+supports_claim(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_gra_rabbinic_still_forbidden).
+supports_claim(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+supports_claim(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+supports_claim(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+supports_claim(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
+supports_claim(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_taz_two_chisaron_boundaries).
+supports_claim(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_peri_megadim_taz_taxonomy).
+supports_claim(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable).
+supports_claim(rule_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_pitchei_accidental_unknown_boundary).
+supports_claim(rule_yd_98_3_peri_megadim_shakh_reasons, claim_yd_98_3_peri_megadim_shakh_two_reasons).
+supports_claim(rule_yd_98_3_kaf_no_global_leniency, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
 
 authority(mechaber).
+authority(tur).
+authority(beit_yosef).
+authority(rashba).
+authority(ran).
+authority(shakh).
+authority(taz).
+authority(baer_hetev).
+authority(kaf_hachayim).
+authority(gra).
+authority(beer_hagolah).
+authority(pitchei_teshuva).
+authority(peri_megadim).
+authority(kereti).
+authority(nekudot_hakesef).
+
 world(mechaber).
+world(source_chain).
+world(shakh).
+world(taz).
+world(kaf_hachayim).
+world(pitchei_teshuva).
 
 holds_in(mechaber, mechaber, claim_yd_98_3_spill_exception_limits_prior_leniencies).
 holds_in(mechaber, mechaber, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
 holds_in(mechaber, mechaber, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+holds_in(source_chain, tur, claim_yd_98_3_tur_present_before_us_boundary).
+holds_in(source_chain, beit_yosef, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+holds_in(source_chain, rashba, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+holds_in(source_chain, ran, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+holds_in(source_chain, shakh, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+holds_in(source_chain, baer_hetev, claim_yd_98_3_baer_hetev_chisaron_yediah_summary).
+holds_in(source_chain, kaf_hachayim, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
+holds_in(source_chain, gra, claim_yd_98_3_gra_rabbinic_still_forbidden).
+holds_in(source_chain, beer_hagolah, claim_yd_98_3_beer_hagolah_spill_acarai_boundary).
+holds_in(source_chain, pitchei_teshuva, claim_yd_98_3_pitchei_accidental_unknown_boundary).
+holds_in(source_chain, peri_megadim, claim_yd_98_3_peri_megadim_taz_taxonomy).
+holds_in(source_chain, peri_megadim, claim_yd_98_3_peri_megadim_shakh_two_reasons).
+holds_in(source_chain, kereti, claim_yd_98_3_kereti_chisaron_yediah_not_safek).
+holds_in(source_chain, nekudot_hakesef, claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable).
+holds_in(source_chain, taz, claim_yd_98_3_taz_two_chisaron_boundaries).
+holds_in(shakh, shakh, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+holds_in(taz, taz, claim_yd_98_3_taz_two_chisaron_boundaries).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
+holds_in(pitchei_teshuva, pitchei_teshuva, claim_yd_98_3_pitchei_accidental_unknown_boundary).
 
 condition(claim_yd_98_3_spill_exception_limits_prior_leniencies, spilled_unmeasurable).
 condition(claim_yd_98_3_present_unmeasurable_mixture_forbidden, forbidden_food_mixed_with_permitted_food).
@@ -45,9 +127,30 @@ condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, forbidden_food_mix
 condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, mixture_before_us).
 condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, unable_to_measure_sixty).
 condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, rabbinic_prohibition).
+condition(claim_yd_98_3_tur_present_before_us_boundary, present_not_spilled).
+condition(claim_yd_98_3_tur_present_before_us_boundary, rabbinic_prohibition).
+condition(claim_yd_98_3_beit_yosef_rashba_ran_standardization, standardized_measures).
+condition(claim_yd_98_3_shakh_chisaron_yediah_not_safek, chisaron_yediah).
+condition(claim_yd_98_3_shakh_chisaron_yediah_not_safek, known_permitted_majority).
+condition(claim_yd_98_3_baer_hetev_chisaron_yediah_summary, chisaron_yediah).
+condition(claim_yd_98_3_kaf_hachayim_no_broad_global_leniency, global_measurement_ignorance_claim).
+condition(claim_yd_98_3_gra_rabbinic_still_forbidden, rabbinic_prohibition).
+condition(claim_yd_98_3_beer_hagolah_spill_acarai_boundary, accidental_spill_only).
+condition(claim_yd_98_3_pitchei_accidental_unknown_boundary, accidental_external_actor_unknown_amount).
+condition(claim_yd_98_3_pitchei_accidental_unknown_boundary, halacha_not_practice).
+condition(claim_yd_98_3_pitchei_accidental_unknown_boundary, custom_no_gentile_tasting).
+condition(claim_yd_98_3_peri_megadim_taz_taxonomy, global_measurement_ignorance_claim).
+condition(claim_yd_98_3_peri_megadim_shakh_two_reasons, shakh_two_reasons).
+condition(claim_yd_98_3_kereti_chisaron_yediah_not_safek, chisaron_yediah).
+condition(claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable, legally_checkable_boundary).
+condition(claim_yd_98_3_taz_two_chisaron_boundaries, global_measurement_ignorance_claim).
+condition(claim_yd_98_3_taz_two_chisaron_boundaries, fixed_measure_boundary).
 
 exception_to(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+exception_to(claim_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
 conflict(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden, spill_vs_present_unmeasurable_boundary).
+conflict(claim_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_shakh_chisaron_yediah_not_safek, accidental_unknown_amount_boundary).
+conflict(claim_yd_98_3_taz_two_chisaron_boundaries, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency, global_chisaron_yediah_boundary).
 
 normative_outcome(mechaber, Case, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden) :-
   legal_category(Case, forbidden_food_mixed_with_permitted_food),
@@ -58,4 +161,38 @@ normative_outcome(mechaber, Case, forbidden_even_rabbinic_present_unmeasurable, 
   legal_category(Case, forbidden_food_mixed_with_permitted_food),
   legal_category(Case, mixture_before_us),
   legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, rabbinic_prohibition).
+
+normative_outcome(source_chain, Case, forbidden_present_unmeasurable_chisaron_yediah, claim_yd_98_3_shakh_chisaron_yediah_not_safek) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, mixture_before_us),
+  legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, known_permitted_majority).
+
+normative_outcome(source_chain, Case, forbidden_even_rabbinic_chisaron_yediah, claim_yd_98_3_gra_rabbinic_still_forbidden) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, mixture_before_us),
+  legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, rabbinic_prohibition),
+  legal_category(Case, known_permitted_majority).
+
+normative_outcome(kaf_hachayim, Case, forbidden_global_chisaron_yediah_when_measure_required, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, mixture_before_us),
+  legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, global_measurement_ignorance_claim),
+  legal_category(Case, measurement_standard_required).
+
+normative_outcome(pitchei_teshuva, Case, boundary_accidental_unknown_rabbinic_treated_like_spill_halacha_not_practice, claim_yd_98_3_pitchei_accidental_unknown_boundary) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, accidental_external_actor_unknown_amount),
+  legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, known_permitted_majority),
+  legal_category(Case, rabbinic_prohibition),
+  legal_category(Case, not_obligated_to_know_amount).
+
+normative_outcome(taz, Case, possible_leniency_only_for_global_uncertainty_without_fixed_measure, claim_yd_98_3_taz_two_chisaron_boundaries) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, global_measurement_ignorance_claim),
+  legal_category(Case, no_fixed_measurement_standard),
   legal_category(Case, rabbinic_prohibition).

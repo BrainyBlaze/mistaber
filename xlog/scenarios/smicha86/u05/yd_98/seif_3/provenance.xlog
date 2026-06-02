@@ -1,5 +1,9 @@
 use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.
 
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred unexpected_ref(symbol).
 private pred expected_claim(symbol).
 private pred actual_claim(symbol).
 private pred missing_claim(symbol).
@@ -9,12 +13,51 @@ private pred actual_support(symbol, symbol).
 private pred missing_support(symbol, symbol).
 private pred unexpected_support(symbol, symbol).
 
+expected_ref(ref_yd_98_3).
+expected_ref(ref_taz_yd_98_6).
+expected_ref(ref_shakh_yd_98_9_1).
+expected_ref(ref_baer_hetev_yd_98_10).
+expected_ref(ref_kaf_hachayim_yd_98_43_1).
+expected_ref(ref_gra_yd_98_12).
+expected_ref(ref_beer_hagolah_yd_98_9).
+expected_ref(ref_pitchei_teshuva_yd_98_8).
+expected_ref(ref_peri_megadim_mz_yd_98_6_1_2).
+expected_ref(ref_peri_megadim_sd_yd_98_9_1).
+expected_ref(ref_kereti_yd_98_11).
+expected_ref(ref_nekudot_hakesef_yd_98_2).
+expected_ref(ref_tur_yd_98).
+expected_ref(ref_beit_yosef_yd_98).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Display).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+unexpected_ref(Ref) :-
+  actual_ref(Ref),
+  not expected_ref(Ref).
+
 expected_claim(claim_yd_98_3_spill_exception_limits_prior_leniencies).
 expected_claim(claim_yd_98_3_present_unmeasurable_mixture_forbidden).
 expected_claim(claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+expected_claim(claim_yd_98_3_tur_present_before_us_boundary).
+expected_claim(claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+expected_claim(claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+expected_claim(claim_yd_98_3_baer_hetev_chisaron_yediah_summary).
+expected_claim(claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
+expected_claim(claim_yd_98_3_gra_rabbinic_still_forbidden).
+expected_claim(claim_yd_98_3_beer_hagolah_spill_acarai_boundary).
+expected_claim(claim_yd_98_3_pitchei_accidental_unknown_boundary).
+expected_claim(claim_yd_98_3_peri_megadim_taz_taxonomy).
+expected_claim(claim_yd_98_3_peri_megadim_shakh_two_reasons).
+expected_claim(claim_yd_98_3_kereti_chisaron_yediah_not_safek).
+expected_claim(claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable).
+expected_claim(claim_yd_98_3_taz_two_chisaron_boundaries).
 
 actual_claim(Claim) :-
-  source_claim(Claim, ref_yd_98_3, _).
+  source_claim(Claim, Ref, Text).
 
 missing_claim(Claim) :-
   expected_claim(Claim),
@@ -27,6 +70,23 @@ unexpected_claim(Claim) :-
 expected_support(rule_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_spill_exception_limits_prior_leniencies).
 expected_support(rule_yd_98_3_present_unmeasurable_mixture_forbids, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
 expected_support(rule_yd_98_3_rabbinic_present_unmeasurable_forbids, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_tur_present_before_us_boundary).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_baer_hetev_chisaron_yediah_summary).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_beer_hagolah_spill_acarai_boundary).
+expected_support(rule_yd_98_3_source_chain_present_unmeasurable_forbids, claim_yd_98_3_kereti_chisaron_yediah_not_safek).
+expected_support(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_gra_rabbinic_still_forbidden).
+expected_support(rule_yd_98_3_source_chain_rabbinic_present_forbids, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_beit_yosef_rashba_ran_standardization).
+expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_shakh_chisaron_yediah_not_safek).
+expected_support(rule_yd_98_3_standardized_measure_reason, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
+expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_taz_two_chisaron_boundaries).
+expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_peri_megadim_taz_taxonomy).
+expected_support(rule_yd_98_3_taz_chisaron_taxonomy, claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable).
+expected_support(rule_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_pitchei_accidental_unknown_boundary).
+expected_support(rule_yd_98_3_peri_megadim_shakh_reasons, claim_yd_98_3_peri_megadim_shakh_two_reasons).
+expected_support(rule_yd_98_3_kaf_no_global_leniency, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency).
 
 actual_support(Rule, Claim) :-
   supports_claim(Rule, Claim).
@@ -39,10 +99,13 @@ unexpected_support(Rule, Claim) :-
   actual_support(Rule, Claim),
   not expected_support(Rule, Claim).
 
+:- missing_ref(Ref).
+:- unexpected_ref(Ref).
 :- missing_claim(Claim).
 :- unexpected_claim(Claim).
 :- missing_support(Rule, Claim).
 :- unexpected_support(Rule, Claim).
 
-?- source_claim(Claim, ref_yd_98_3, Text).
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
 ?- supports_claim(Rule, Claim).

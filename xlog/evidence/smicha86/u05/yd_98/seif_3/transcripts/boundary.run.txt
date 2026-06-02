@@ -1,15 +1,24 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_3/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_3/boundary.xlog --module-path xlog/programs --stats --stats-format json --memory-mb 16
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+--------------------------------------------+----------------------------------------------+------------------------------------------------------+
-| computed_0 | c0                                         | computed_2                                   | computed_3                                           |
-+------------+--------------------------------------------+----------------------------------------------+------------------------------------------------------+
-| mechaber   | case_present_unmeasurable_rabbinic_mixture | forbidden_present_unmeasurable_mixture       | claim_yd_98_3_present_unmeasurable_mixture_forbidden |
-| mechaber   | case_present_unmeasurable_rabbinic_mixture | forbidden_even_rabbinic_present_unmeasurable | claim_yd_98_3_rabbinic_prohibition_still_forbidden   |
-+------------+--------------------------------------------+----------------------------------------------+------------------------------------------------------+
++-----------------+-------------------------------------------------+------------------------------------------------------------------------------+------------------------------------------------------+
+| computed_0      | c0                                              | computed_2                                                                   | computed_3                                           |
++-----------------+-------------------------------------------------+------------------------------------------------------------------------------+------------------------------------------------------+
+| mechaber        | case_present_unmeasurable_rabbinic_mixture      | forbidden_present_unmeasurable_mixture                                       | claim_yd_98_3_present_unmeasurable_mixture_forbidden |
+| mechaber        | case_present_unmeasurable_rabbinic_mixture      | forbidden_even_rabbinic_present_unmeasurable                                 | claim_yd_98_3_rabbinic_prohibition_still_forbidden   |
+| mechaber        | case_global_measurement_standard_required       | forbidden_present_unmeasurable_mixture                                       | claim_yd_98_3_present_unmeasurable_mixture_forbidden |
+| mechaber        | case_global_measurement_standard_required       | forbidden_even_rabbinic_present_unmeasurable                                 | claim_yd_98_3_rabbinic_prohibition_still_forbidden   |
+| source_chain    | case_present_unmeasurable_rabbinic_mixture      | forbidden_present_unmeasurable_chisaron_yediah                               | claim_yd_98_3_shakh_chisaron_yediah_not_safek        |
+| source_chain    | case_present_unmeasurable_rabbinic_mixture      | forbidden_even_rabbinic_chisaron_yediah                                      | claim_yd_98_3_gra_rabbinic_still_forbidden           |
+| source_chain    | case_global_measurement_standard_required       | forbidden_present_unmeasurable_chisaron_yediah                               | claim_yd_98_3_shakh_chisaron_yediah_not_safek        |
+| source_chain    | case_global_measurement_standard_required       | forbidden_even_rabbinic_chisaron_yediah                                      | claim_yd_98_3_gra_rabbinic_still_forbidden           |
+| pitchei_teshuva | case_accidental_external_actor_unknown_rabbinic | boundary_accidental_unknown_rabbinic_treated_like_spill_halacha_not_practice | claim_yd_98_3_pitchei_accidental_unknown_boundary    |
+| kaf_hachayim    | case_global_measurement_standard_required       | forbidden_global_chisaron_yediah_when_measure_required                       | claim_yd_98_3_kaf_hachayim_no_broad_global_leniency  |
+| taz             | case_taz_global_without_fixed_measure           | possible_leniency_only_for_global_uncertainty_without_fixed_measure          | claim_yd_98_3_taz_two_chisaron_boundaries            |
++-----------------+-------------------------------------------------+------------------------------------------------------------------------------+------------------------------------------------------+
 
 [stderr]
-{"total_ms":1018,"strata":[{"stratum":0,"rules":37,"recursive":false,"iterations":1,"duration_ms":915,"ops":[{"op":"scan","calls":42,"duration_ms":5},{"op":"filter","calls":7,"duration_ms":2},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":5,"duration_ms":1},{"op":"union","calls":37,"duration_ms":903}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":103,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":101}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 23 interned (1581 bytes)
+{"total_ms":13607,"strata":[{"stratum":0,"rules":174,"recursive":false,"iterations":1,"duration_ms":13363,"ops":[{"op":"filter","calls":31,"duration_ms":25},{"op":"join","calls":24,"duration_ms":19},{"op":"union","calls":174,"duration_ms":13227},{"op":"scan","calls":198,"duration_ms":72},{"op":"project","calls":7,"duration_ms":9}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":244,"ops":[{"op":"scan","calls":8,"duration_ms":3},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2},{"op":"diff","calls":2,"duration_ms":238}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":11}
+Symbols: 122 interned (8728 bytes)

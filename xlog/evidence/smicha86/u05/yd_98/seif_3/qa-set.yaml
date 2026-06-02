@@ -1,47 +1,86 @@
 slice_id: smicha86_u05_s98_seif_3
-generated_at: '2026-05-26T20:12:58Z'
+generated_at: '2026-06-02T16:46:43Z'
 validation_model: "real_xlog_scenarios_only"
 machine_validation_implemented_in: "scenario-local XLOG constraints"
 expected_outputs_are_review_evidence_only: true
+second_pass: true
 
 scenarios:
   - id: positive
     file: xlog/scenarios/smicha86/u05/yd_98/seif_3/positive.xlog
-    purpose: "A present forbidden/permitted mixture that cannot be measured is forbidden."
+    purpose: "Present Torah-prohibition mixture before us with known majority but unknown sixty is forbidden directly and through Shakh/source-chain reasoning."
     source_claims:
       - claim_yd_98_3_present_unmeasurable_mixture_forbidden
+      - claim_yd_98_3_shakh_chisaron_yediah_not_safek
+    expected_output_rows: 2
     expected_outputs:
       - "normative_outcome(mechaber, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden)"
+      - "normative_outcome(source_chain, case_present_unmeasurable_torah_mixture, forbidden_present_unmeasurable_chisaron_yediah, claim_yd_98_3_shakh_chisaron_yediah_not_safek)"
   - id: negative
     file: xlog/scenarios/smicha86/u05/yd_98/seif_3/negative.xlog
-    purpose: "A spilled same-type known-majority case is outside this seif's present-before-us prohibition."
+    purpose: "A spilled same-type known-majority case remains outside this seif's present-before-us prohibition."
     source_claims: []
+    expected_output_rows: 0
     expected_outputs: []
   - id: boundary
     file: xlog/scenarios/smicha86/u05/yd_98/seif_3/boundary.xlog
-    purpose: "Rabbinic prohibitions remain forbidden when present and unmeasurable, while a measurable present mixture is outside this rule."
+    purpose: "Rabbinic present-unmeasurable stringency, measurable-case exclusion, Pitchei accidental unknown boundary, Kaf global-ignorance boundary, and Taz taxonomy."
     source_claims:
       - claim_yd_98_3_present_unmeasurable_mixture_forbidden
       - claim_yd_98_3_rabbinic_prohibition_still_forbidden
+      - claim_yd_98_3_shakh_chisaron_yediah_not_safek
+      - claim_yd_98_3_gra_rabbinic_still_forbidden
+      - claim_yd_98_3_pitchei_accidental_unknown_boundary
+      - claim_yd_98_3_kaf_hachayim_no_broad_global_leniency
+      - claim_yd_98_3_taz_two_chisaron_boundaries
+    expected_output_rows: 11
     expected_outputs:
       - "normative_outcome(mechaber, case_present_unmeasurable_rabbinic_mixture, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden)"
       - "normative_outcome(mechaber, case_present_unmeasurable_rabbinic_mixture, forbidden_even_rabbinic_present_unmeasurable, claim_yd_98_3_rabbinic_prohibition_still_forbidden)"
+      - "normative_outcome(source_chain, case_present_unmeasurable_rabbinic_mixture, forbidden_present_unmeasurable_chisaron_yediah, claim_yd_98_3_shakh_chisaron_yediah_not_safek)"
+      - "normative_outcome(source_chain, case_present_unmeasurable_rabbinic_mixture, forbidden_even_rabbinic_chisaron_yediah, claim_yd_98_3_gra_rabbinic_still_forbidden)"
+      - "normative_outcome(pitchei_teshuva, case_accidental_external_actor_unknown_rabbinic, boundary_accidental_unknown_rabbinic_treated_like_spill_halacha_not_practice, claim_yd_98_3_pitchei_accidental_unknown_boundary)"
+      - "normative_outcome(kaf_hachayim, case_global_measurement_standard_required, forbidden_global_chisaron_yediah_when_measure_required, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency)"
+      - "normative_outcome(taz, case_taz_global_without_fixed_measure, possible_leniency_only_for_global_uncertainty_without_fixed_measure, claim_yd_98_3_taz_two_chisaron_boundaries)"
   - id: conflict
     file: xlog/scenarios/smicha86/u05/yd_98/seif_3/conflict.xlog
-    purpose: "The source-level boundary distinguishes prior spilled-mixture leniency from present unmeasurable prohibition."
+    purpose: "Source-level boundaries distinguish spilled leniency, accidental unknown amount, and Taz/Kaf global-ignorance tension."
     source_claims:
       - claim_yd_98_3_spill_exception_limits_prior_leniencies
       - claim_yd_98_3_present_unmeasurable_mixture_forbidden
+      - claim_yd_98_3_pitchei_accidental_unknown_boundary
+      - claim_yd_98_3_shakh_chisaron_yediah_not_safek
+      - claim_yd_98_3_taz_two_chisaron_boundaries
+      - claim_yd_98_3_kaf_hachayim_no_broad_global_leniency
+    expected_output_rows: 5
     expected_outputs:
       - "conflict(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden, spill_vs_present_unmeasurable_boundary)"
+      - "conflict(claim_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_shakh_chisaron_yediah_not_safek, accidental_unknown_amount_boundary)"
+      - "conflict(claim_yd_98_3_taz_two_chisaron_boundaries, claim_yd_98_3_kaf_hachayim_no_broad_global_leniency, global_chisaron_yediah_boundary)"
       - "exception_to(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden)"
+      - "exception_to(claim_yd_98_3_pitchei_accidental_unknown_boundary, claim_yd_98_3_shakh_chisaron_yediah_not_safek)"
   - id: provenance
     file: xlog/scenarios/smicha86/u05/yd_98/seif_3/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
+    purpose: "All direct, selected linked, and upstream source refs, source claims, and rule-support facts are queryable."
     source_claims:
       - claim_yd_98_3_spill_exception_limits_prior_leniencies
       - claim_yd_98_3_present_unmeasurable_mixture_forbidden
       - claim_yd_98_3_rabbinic_prohibition_still_forbidden
+      - claim_yd_98_3_tur_present_before_us_boundary
+      - claim_yd_98_3_beit_yosef_rashba_ran_standardization
+      - claim_yd_98_3_shakh_chisaron_yediah_not_safek
+      - claim_yd_98_3_baer_hetev_chisaron_yediah_summary
+      - claim_yd_98_3_kaf_hachayim_no_broad_global_leniency
+      - claim_yd_98_3_gra_rabbinic_still_forbidden
+      - claim_yd_98_3_beer_hagolah_spill_acarai_boundary
+      - claim_yd_98_3_pitchei_accidental_unknown_boundary
+      - claim_yd_98_3_peri_megadim_taz_taxonomy
+      - claim_yd_98_3_peri_megadim_shakh_two_reasons
+      - claim_yd_98_3_kereti_chisaron_yediah_not_safek
+      - claim_yd_98_3_nekudot_true_unmeasurable_vs_checkable
+      - claim_yd_98_3_taz_two_chisaron_boundaries
+    expected_output_rows: 50
     expected_outputs:
-      - "source_claim(<claim>, ref_yd_98_3, _)"
-      - "supports_claim(<rule>, <claim>)"
+      - "14 source_ref rows"
+      - "16 source_claim rows"
+      - "20 supports_claim rows"
