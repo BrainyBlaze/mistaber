@@ -2,8 +2,8 @@
 
 - Slice id: `smicha86_u01_s87_seif_4`
 - Branch: `encode/smicha86/u01/yd-87/seif-4`
-- Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human_after_source_chain_validation`
+- Commit for review: `current PR head after this evidence refresh`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u01/yd_87/seif_4/evidence-manifest.yaml`
 
@@ -131,6 +131,8 @@ Scenario files encode expected behavior with XLOG constraints; the validator doe
 - Regression evidence: `xlog/evidence/smicha86/u01/yd_87/seif_4/regression/seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u01/yd_87/seif_4/regression/seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u01/yd_87/seif_4/regression/seif_3/qa-run.yaml`
 - Final artifact manifest: `xlog/evidence/smicha86/u01/yd_87/seif_4/evidence-manifest.yaml`
 
+Direct scenario rows: positive 1, negative 2, boundary 8, conflict 4, provenance 41.
+
 ## Reviewer Checklist
 
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -158,5 +160,6 @@ human_verdict:
 
 Allowed verdicts:
 
+- `approved`
 - `changes_requested`
 - `domain_escalation_required`
