@@ -59,7 +59,7 @@ No public predicates were added; the encoding reused `source_ref`, `source_claim
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_97/seif_3/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_97/seif_3/explain/*.json`
 - Direct scenario rows: positive 5, negative 0, boundary 9, conflict 5, provenance 28.
-- Source refs: `39`; Source claims: 14; Supports: 14.
+- Source refs: 39. Source claims: 14. Supports: 14. Selected linked sources: 26. Selected upstream sources: 12. Skipped linked sources: 1.
 - Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_97/seif_3/second-pass-outcomes.yaml`
 - Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s97_seif_3 --evidence-dir xlog/evidence/smicha86/u04/yd_97/seif_3 --scenario-dir xlog/scenarios/smicha86/u04/yd_97/seif_3 --module-path xlog/programs --memory-mb 16`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_97/seif_3/evidence-manifest.yaml`

@@ -1,11 +1,17 @@
 slice_id: smicha86_u04_s97_seif_3
-generated_at: '2026-06-02T13:38:25+00:00'
+generated_at: '2026-06-02T14:55:36+00:00'
 source_chain_expansion_required: true
 semantic_decomposition_rerun: true
 ontology_grounding_rerun: true
 selected_source_selection_refs: 26
 upstream_artifacts: 12
 skipped_refs_after_fetch: 0
+skipped_linked_sources: 1
+selected_linked_sources_missing_fetched_text_or_blocker: 0
+skipped_linked_sources_missing_reason: 0
+source_ref_fact_count: 39
+source_claim_fact_count: 14
+supports_claim_fact_count: 14
 direct_claims: 5
 source_chain_claims: 9
 program_artifact: xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.xlog
@@ -24,7 +30,29 @@ first_pass_claims:
     outcome: preserved
   - id: claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
     outcome: preserved
+first_pass_claim_outcomes:
+  - id: claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
+    outcome: refined
+  - id: claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
+    outcome: refined
+  - id: claim_yd_97_3_large_open_oven_permits_with_milk
+    outcome: refined
+  - id: claim_yd_97_3_covered_roast_permits_even_narrow_oven
+    outcome: preserved
+  - id: claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+    outcome: preserved
 first_pass_rules:
+  - id: rule_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
+    outcome: refined
+  - id: rule_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
+    outcome: refined
+  - id: rule_yd_97_3_large_open_oven_permits_with_milk
+    outcome: refined
+  - id: rule_yd_97_3_covered_roast_permits_even_narrow_oven
+    outcome: preserved
+  - id: rule_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+    outcome: preserved
+first_pass_rule_outcomes:
   - id: rule_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
     outcome: refined
   - id: rule_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
@@ -51,6 +79,12 @@ scenario_refresh:
   boundary: Large open oven, covered items, no-oven boundary, and twelve-esronim dispute rows are expected.
   conflict: Primary exception, lchatchila-bedieved, and floor-cavity dispute rows are expected.
   provenance: All direct and source-chain claims plus rule-support facts are expected.
+  memory_mb: 16
+  positive_rows: 5
+  negative_rows: 0
+  boundary_rows: 9
+  conflict_rows: 5
+  provenance_rows: 28
 gate:
   first_pass_claims_without_second_pass_outcome: 0
   first_pass_rules_without_second_pass_outcome: 0
@@ -58,4 +92,5 @@ gate:
   high_confidence_canonical_reuse: 100
   rule_to_source_coverage: 100
   rule_to_provenance_coverage: 100
+  scenario_pass_rate_percent: 100
   status: pass
