@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s94_seif_9`
 - Branch: `encode/smicha86/u04/yd-94/seif-9`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_9/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -40,7 +40,7 @@ Every first-pass claim and rule was reviewed after linked commentary and upstrea
 - `refined`: the hot-honey permission remains, but is bounded to honey cooked in a same-day meat pan and hot-poured into a same-day dairy vessel.
 - `refined`: the nat-bar-nat rationale now explicitly depends on secondary permitted taste in a clean-vessel context.
 - `split`: source-chain boundary rules were added for actual meat-milk baseline, nat-bar-nat clean-vessel scope, noten-taam-lifgam honey/mead rationale, and hot-iruy/receiving-vessel status.
-- `rejected`: none.
+- rejected: none.
 - `escalated`: none.
 
 No public predicates were added; the encoding reused the canonical `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `item`, `legal_category`, `condition`, `normative_outcome`, and `conflict` surfaces. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_94/seif_9/second-pass-outcomes.yaml`.
@@ -59,6 +59,8 @@ No public predicates were added; the encoding reused the canonical `source_ref`,
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_9/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_9/explain/*.json`
 - Direct scenario rows: positive 1, negative 0, boundary 5, conflict 0, provenance 38.
+- Source refs: `26`; Source claims: 6; Supports: 6.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s94_seif_9 --evidence-dir xlog/evidence/smicha86/u04/yd_94/seif_9 --scenario-dir xlog/scenarios/smicha86/u04/yd_94/seif_9 --module-path xlog/programs --memory-mb 16`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_9/evidence-manifest.yaml`
 
 ## Reviewer Checklist
@@ -82,7 +84,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+- approved
+- changes_requested
+- rejected
+- domain_escalation_required
