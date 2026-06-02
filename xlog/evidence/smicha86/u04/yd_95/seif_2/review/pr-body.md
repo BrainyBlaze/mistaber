@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_2`
 - Branch: `encode/smicha86/u04/yd-95/seif-2`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_2/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -26,7 +26,7 @@ Every first-pass claim and rule was reviewed after linked commentary and upstrea
 - `refined`: Rema lchatchila stringency and bedieved permission are separated as distinct custom outcomes.
 - `refined`: opposite-vessel placement, only-placed-on-vessel, and not-ben-yomo permissions remain distinct boundary cases.
 - `refined`: sharp-food absorbed-taste stringency and minor-spice exclusion are preserved through the charif source chain.
-- `rejected`: none.
+- rejected: none.
 - `escalated`: none.
 
 No public predicates were added; the encoding reused canonical source, authority, case-category, condition, outcome, and conflict predicates. Full outcome ledger: `xlog/evidence/smicha86/u04/yd_95/seif_2/second-pass-outcomes.yaml`.
@@ -45,6 +45,8 @@ No public predicates were added; the encoding reused canonical source, authority
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_2/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_2/explain/*.json`
 - Direct scenario rows: positive 1, negative 1, boundary 11, conflict 2, provenance 128.
+- Source refs: `94`; Source claims: 17; Supports: 18.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_2 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_2 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_2 --module-path xlog/programs --memory-mb 16`
 
 ## Required Verdict
 ```yaml
@@ -55,4 +57,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `approved`, `changes_requested`, `rejected`, `domain_escalation_required`.
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
