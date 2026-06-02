@@ -1,32 +1,65 @@
 slice_id: smicha86_u03_s92_seif_2
-generated_at: '2026-06-01T07:08:00+00:00'
-status: source_chain_expanded
-first_pass_preserved:
-- claim_yd_92_2_no_milk_taste_all_permitted
-- claim_yd_92_2_milk_taste_piece_forbidden
-- claim_yd_92_2_rema_piece_sixty_or_all_forbidden
-- claim_yd_92_2_pot_sixty_against_piece_rest_permitted
-- claim_yd_92_2_stirred_or_covered_all_joins
-- claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
-- claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
-- claim_yd_92_2_rema_stir_effective_only_immediate
+generated_at: '2026-06-02T11:34:41+00:00'
+status: source_chain_expanded_and_second_pass_validated
+first_pass_claims:
+  - claim_yd_92_2_no_milk_taste_all_permitted
+  - claim_yd_92_2_milk_taste_piece_forbidden
+  - claim_yd_92_2_rema_piece_sixty_or_all_forbidden
+  - claim_yd_92_2_pot_sixty_against_piece_rest_permitted
+  - claim_yd_92_2_stirred_or_covered_all_joins
+  - claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
+  - claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
+  - claim_yd_92_2_rema_stir_effective_only_immediate
+first_pass_claim_outcomes:
+  claim_yd_92_2_no_milk_taste_all_permitted: preserved
+  claim_yd_92_2_milk_taste_piece_forbidden: preserved
+  claim_yd_92_2_rema_piece_sixty_or_all_forbidden: preserved
+  claim_yd_92_2_pot_sixty_against_piece_rest_permitted: refined
+  claim_yd_92_2_stirred_or_covered_all_joins: refined
+  claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted: refined
+  claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty: refined
+  claim_yd_92_2_rema_stir_effective_only_immediate: refined
+first_pass_rule_outcomes:
+  rule_yd_92_2_no_milk_taste_all_permitted: preserved
+  rule_yd_92_2_milk_taste_piece_forbidden: preserved
+  rule_yd_92_2_rema_piece_sixty_required: preserved
+  rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden: preserved
+  rule_yd_92_2_pot_sixty_against_piece_rest_permitted: refined
+  rule_yd_92_2_stirred_begin_end_all_joins: refined
+  rule_yd_92_2_covered_fall_to_end_all_joins: refined
+  rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted: refined
+  rule_yd_92_2_rema_immediate_stir_or_cover_all_joins: refined
+  rule_yd_92_2_unknown_mix_milk_taste_forbidden: refined
+  rule_yd_92_2_unknown_mix_no_milk_taste_permitted: refined
+  rule_yd_92_2_unknown_no_taster_measure_sixty: refined
+  rule_yd_92_2_rema_late_stir_not_effective: refined
 added_source_chain_claims:
-- claim_yd_92_2_drop_on_piece_outside_liquid_context
-- claim_yd_92_2_partial_piece_in_liquid_boundary
-- claim_yd_92_2_current_practice_sixty_not_taste
-- claim_yd_92_2_immediate_stir_cover_boundary
-- claim_yd_92_2_unknown_or_soup_mixing_boundary
-- claim_yd_92_2_chullin_rambam_tur_source_chain
+  - claim_yd_92_2_drop_on_piece_outside_liquid_context
+  - claim_yd_92_2_partial_piece_in_liquid_boundary
+  - claim_yd_92_2_current_practice_sixty_not_taste
+  - claim_yd_92_2_immediate_stir_cover_boundary
+  - claim_yd_92_2_unknown_or_soup_mixing_boundary
+  - claim_yd_92_2_chullin_rambam_tur_source_chain
+selected_source_artifact_claim_count: 80
 semantic_deltas:
-- Taz frames the first affected-piece law as a drop landing on a piece outside the liquid.
-- Taz/Nekudot HaKesef preserve the stricter boundary for a piece partly in the liquid.
-- Shakh/Kaf HaChayim/Rema shift practical validation from gentile tasting to sixty.
-- Rema/Tur/Gra/Shakh delimit stirring and covering by immediacy.
-- The soup or unknown-piece clause is separated as a mixing-before-assessment boundary.
-- Chullin, Rambam, Semag, Tur, Raavad, and Maggid Mishneh are recorded as the upstream source chain.
+  - Taz frames the first affected-piece law as a drop landing on a piece outside the liquid.
+  - Taz/Nekudot HaKesef preserve the stricter boundary for a piece partly in the liquid.
+  - Shakh/Kaf HaChayim/Rema shift practical validation from gentile tasting to sixty.
+  - Rema/Tur/Gra/Shakh delimit stirring and covering by immediacy.
+  - The soup or unknown-piece clause is separated as a mixing-before-assessment boundary.
+  - Chullin, Rambam, Semag, Tur, Raavad, and Maggid Mishneh are recorded as the upstream source chain.
 scenario_changes:
-- positive.xlog preserves the no-milk-taste permission case.
-- negative.xlog preserves the affected-piece-forbidden and Rema all-forbidden case.
-- boundary.xlog now tests source-chain contexts for outside-liquid, partly-in-liquid, current practice, immediate stir, and unknown-piece mixing.
-- conflict.xlog now includes both the late-stir dispute and the late-stir effectiveness boundary.
-- provenance.xlog imports the source module and checks the expanded source claims and rule support.
+  - positive.xlog preserves the no-milk-taste permission case.
+  - negative.xlog preserves the affected-piece-forbidden and Rema all-forbidden case.
+  - boundary.xlog tests source-chain contexts for outside-liquid, partly-in-liquid, current practice, immediate stir, and unknown-piece mixing.
+  - conflict.xlog includes both the late-stir dispute and the late-stir effectiveness boundary.
+  - provenance.xlog imports the source module and checks all expanded source claims and rule support.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  selected_sources_without_claims: 0
+  source_claim_facts: 94
+  supports_claim_facts: 99
+  provenance_expected_claims: 94
+  provenance_expected_supports: 99
+  status: pass

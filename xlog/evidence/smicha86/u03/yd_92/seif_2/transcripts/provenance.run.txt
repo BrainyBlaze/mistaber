@@ -1,4 +1,4 @@
-$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog --module-path xlog/programs --memory-mb 128 --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
@@ -103,30 +103,110 @@ __xlog_query_1
 | linked_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_3   | Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 92:3   |
 +------------------------------------------------------------+-------------------------------------------------------+
 __xlog_query_2
-+-----------------------------------------------------+--------------------------------------------------------------+
-| c0                                                  | c1                                                           |
-+-----------------------------------------------------+--------------------------------------------------------------+
-| rule_yd_92_2_no_milk_taste_all_permitted            | claim_yd_92_2_no_milk_taste_all_permitted                    |
-| rule_yd_92_2_milk_taste_piece_forbidden             | claim_yd_92_2_milk_taste_piece_forbidden                     |
-| rule_yd_92_2_rema_piece_sixty_required              | claim_yd_92_2_rema_piece_sixty_or_all_forbidden              |
-| rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden   | claim_yd_92_2_rema_piece_sixty_or_all_forbidden              |
-| rule_yd_92_2_pot_sixty_against_piece_rest_permitted | claim_yd_92_2_pot_sixty_against_piece_rest_permitted         |
-| rule_yd_92_2_stirred_begin_end_all_joins            | claim_yd_92_2_stirred_or_covered_all_joins                   |
-| rule_yd_92_2_covered_fall_to_end_all_joins          | claim_yd_92_2_stirred_or_covered_all_joins                   |
-| rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted |
-| rule_yd_92_2_rema_immediate_stir_or_cover_all_joins | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted |
-| rule_yd_92_2_unknown_mix_milk_taste_forbidden       | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
-| rule_yd_92_2_unknown_mix_no_milk_taste_permitted    | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
-| rule_yd_92_2_unknown_no_taster_measure_sixty        | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
-| rule_yd_92_2_rema_late_stir_not_effective           | claim_yd_92_2_rema_stir_effective_only_immediate             |
-| rule_yd_92_2_drop_outside_liquid_context            | claim_yd_92_2_drop_on_piece_outside_liquid_context           |
-| rule_yd_92_2_partial_piece_in_liquid_boundary       | claim_yd_92_2_partial_piece_in_liquid_boundary               |
-| rule_yd_92_2_current_practice_sixty_not_taste       | claim_yd_92_2_current_practice_sixty_not_taste               |
-| rule_yd_92_2_immediate_stir_cover_boundary          | claim_yd_92_2_immediate_stir_cover_boundary                  |
-| rule_yd_92_2_unknown_or_soup_mixing_boundary        | claim_yd_92_2_unknown_or_soup_mixing_boundary                |
-| rule_yd_92_2_chullin_rambam_tur_source_chain        | claim_yd_92_2_chullin_rambam_tur_source_chain                |
-+-----------------------------------------------------+--------------------------------------------------------------+
++-------------------------------------------------------------------------------+-------------------------------------------------------------------+
+| c0                                                                            | c1                                                                |
++-------------------------------------------------------------------------------+-------------------------------------------------------------------+
+| rule_yd_92_2_no_milk_taste_all_permitted                                      | claim_yd_92_2_no_milk_taste_all_permitted                         |
+| rule_yd_92_2_milk_taste_piece_forbidden                                       | claim_yd_92_2_milk_taste_piece_forbidden                          |
+| rule_yd_92_2_rema_piece_sixty_required                                        | claim_yd_92_2_rema_piece_sixty_or_all_forbidden                   |
+| rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden                             | claim_yd_92_2_rema_piece_sixty_or_all_forbidden                   |
+| rule_yd_92_2_pot_sixty_against_piece_rest_permitted                           | claim_yd_92_2_pot_sixty_against_piece_rest_permitted              |
+| rule_yd_92_2_stirred_begin_end_all_joins                                      | claim_yd_92_2_stirred_or_covered_all_joins                        |
+| rule_yd_92_2_covered_fall_to_end_all_joins                                    | claim_yd_92_2_stirred_or_covered_all_joins                        |
+| rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted                           | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted      |
+| rule_yd_92_2_rema_immediate_stir_or_cover_all_joins                           | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted      |
+| rule_yd_92_2_unknown_mix_milk_taste_forbidden                                 | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty         |
+| rule_yd_92_2_unknown_mix_no_milk_taste_permitted                              | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty         |
+| rule_yd_92_2_unknown_no_taster_measure_sixty                                  | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty         |
+| rule_yd_92_2_rema_late_stir_not_effective                                     | claim_yd_92_2_rema_stir_effective_only_immediate                  |
+| rule_yd_92_2_drop_outside_liquid_context                                      | claim_yd_92_2_drop_on_piece_outside_liquid_context                |
+| rule_yd_92_2_partial_piece_in_liquid_boundary                                 | claim_yd_92_2_partial_piece_in_liquid_boundary                    |
+| rule_yd_92_2_current_practice_sixty_not_taste                                 | claim_yd_92_2_current_practice_sixty_not_taste                    |
+| rule_yd_92_2_immediate_stir_cover_boundary                                    | claim_yd_92_2_immediate_stir_cover_boundary                       |
+| rule_yd_92_2_unknown_or_soup_mixing_boundary                                  | claim_yd_92_2_unknown_or_soup_mixing_boundary                     |
+| rule_yd_92_2_chullin_rambam_tur_source_chain                                  | claim_yd_92_2_chullin_rambam_tur_source_chain                     |
+| rule_yd_92_2_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_2       | claim_yd_92_2_turei_zahav_on_shulchan_arukh_yoreh_deah_92_2       |
+| rule_yd_92_2_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_3       | claim_yd_92_2_turei_zahav_on_shulchan_arukh_yoreh_deah_92_3       |
+| rule_yd_92_2_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_4       | claim_yd_92_2_turei_zahav_on_shulchan_arukh_yoreh_deah_92_4       |
+| rule_yd_92_2_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_5       | claim_yd_92_2_turei_zahav_on_shulchan_arukh_yoreh_deah_92_5       |
+| rule_yd_92_2_source_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_92_6       | claim_yd_92_2_turei_zahav_on_shulchan_arukh_yoreh_deah_92_6       |
+| rule_yd_92_2_source_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_92_1       | claim_yd_92_2_yad_avraham_on_shulchan_arukh_yoreh_deah_92_1       |
+| rule_yd_92_2_source_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_92_2       | claim_yd_92_2_yad_avraham_on_shulchan_arukh_yoreh_deah_92_2       |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_3_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_3_1    |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_4_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_4_1    |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_5_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_5_1    |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_6_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_6_1    |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_7_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_7_1    |
+| rule_yd_92_2_source_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_8_1    | claim_yd_92_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_92_8_1    |
+| rule_yd_92_2_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_3        | claim_yd_92_2_baer_hetev_on_shulchan_arukh_yoreh_deah_92_3        |
+| rule_yd_92_2_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_4        | claim_yd_92_2_baer_hetev_on_shulchan_arukh_yoreh_deah_92_4        |
+| rule_yd_92_2_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_5        | claim_yd_92_2_baer_hetev_on_shulchan_arukh_yoreh_deah_92_5        |
+| rule_yd_92_2_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_6        | claim_yd_92_2_baer_hetev_on_shulchan_arukh_yoreh_deah_92_6        |
+| rule_yd_92_2_source_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_92_7        | claim_yd_92_2_baer_hetev_on_shulchan_arukh_yoreh_deah_92_7        |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_4_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_4_1    |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_5_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_5_1    |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_6_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_6_1    |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_7_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_7_1    |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_8_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_8_1    |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_10_1   | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_10_1   |
+| rule_yd_92_2_source_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_9_1    | claim_yd_92_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_92_9_1    |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_5        | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_5        |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_6        | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_6        |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_7        | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_7        |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_8        | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_8        |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_9        | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_9        |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_10       | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_10       |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_11       | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_11       |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_12       | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_12       |
+| rule_yd_92_2_source_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_92_13       | claim_yd_92_2_beur_hagra_on_shulchan_arukh_yoreh_deah_92_13       |
+| rule_yd_92_2_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_3      | claim_yd_92_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_3      |
+| rule_yd_92_2_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_4      | claim_yd_92_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_4      |
+| rule_yd_92_2_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_5      | claim_yd_92_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_5      |
+| rule_yd_92_2_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_6      | claim_yd_92_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_6      |
+| rule_yd_92_2_source_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_7      | claim_yd_92_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_92_7      |
+| rule_yd_92_2_source_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_1   | claim_yd_92_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_92_1   |
+| rule_yd_92_2_source_chain_chullin_108a_2                                      | claim_yd_92_2_chullin_108a_2                                      |
+| rule_yd_92_2_source_chain_mishneh_torah_forbidden_foods_9_8                   | claim_yd_92_2_mishneh_torah_forbidden_foods_9_8                   |
+| rule_yd_92_2_source_chain_mishneh_torah_forbidden_foods_9_10                  | claim_yd_92_2_mishneh_torah_forbidden_foods_9_10                  |
+| rule_yd_92_2_source_chain_sefer_mitzvot_gadol_negative_commandments_148       | claim_yd_92_2_sefer_mitzvot_gadol_negative_commandments_148       |
+| rule_yd_92_2_source_chain_chullin_108b_11                                     | claim_yd_92_2_chullin_108b_11                                     |
+| rule_yd_92_2_source_chain_chullin_108b_13                                     | claim_yd_92_2_chullin_108b_13                                     |
+| rule_yd_92_2_source_chain_chullin_108b_14                                     | claim_yd_92_2_chullin_108b_14                                     |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_2_1_2 | claim_yd_92_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_2_1_2 |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_3_1   | claim_yd_92_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_3_1   |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_4_1   | claim_yd_92_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_4_1   |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_5_1   | claim_yd_92_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_5_1   |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_6_1_3 | claim_yd_92_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_92_6_1_3 |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_3_1       | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_3_1       |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_4_1       | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_4_1       |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_5_1       | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_5_1       |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_6_1       | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_6_1       |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_7_1       | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_7_1       |
+| rule_yd_92_2_source_chain_peri_megadim_on_yoreh_deah_siftei_daat_92_8_1_3     | claim_yd_92_2_peri_megadim_on_yoreh_deah_siftei_daat_92_8_1_3     |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_4            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_4            |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_5            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_5            |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_6            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_6            |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_7            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_7            |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_8            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_8            |
+| rule_yd_92_2_source_chain_kereti_on_shulchan_arukh_yoreh_deah_92_9            | claim_yd_92_2_kereti_on_shulchan_arukh_yoreh_deah_92_9            |
+| rule_yd_92_2_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_4            | claim_yd_92_2_peleti_on_shulchan_arukh_yoreh_deah_92_4            |
+| rule_yd_92_2_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_5            | claim_yd_92_2_peleti_on_shulchan_arukh_yoreh_deah_92_5            |
+| rule_yd_92_2_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_6            | claim_yd_92_2_peleti_on_shulchan_arukh_yoreh_deah_92_6            |
+| rule_yd_92_2_source_chain_peleti_on_shulchan_arukh_yoreh_deah_92_7            | claim_yd_92_2_peleti_on_shulchan_arukh_yoreh_deah_92_7            |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_1 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_1 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_2 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_2 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_3 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_3 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_4 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_4 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_5 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_5 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_6 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_6 |
+| rule_yd_92_2_source_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_7 | claim_yd_92_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_92_7 |
+| rule_yd_92_2_source_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_3   | claim_yd_92_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_3   |
+| rule_yd_92_2_source_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_4   | claim_yd_92_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_92_4   |
+| rule_yd_92_2_source_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_1   | claim_yd_92_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_1   |
+| rule_yd_92_2_source_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_2   | claim_yd_92_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_2   |
+| rule_yd_92_2_source_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_3   | claim_yd_92_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_92_3   |
++-------------------------------------------------------------------------------+-------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":6031,"strata":[{"stratum":0,"rules":227,"recursive":false,"iterations":1,"duration_ms":5938,"ops":[{"op":"filter","calls":48,"duration_ms":1},{"op":"join","calls":29,"duration_ms":0},{"op":"union","calls":227,"duration_ms":5872},{"op":"scan","calls":256,"duration_ms":45},{"op":"project","calls":20,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":92,"ops":[{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":89},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":128,"output_rows":109}
-Symbols: 263 interned (20142 bytes)
+{"total_ms":10292,"strata":[{"stratum":0,"rules":547,"recursive":false,"iterations":1,"duration_ms":10233,"ops":[{"op":"union","calls":547,"duration_ms":10160},{"op":"join","calls":29,"duration_ms":0},{"op":"scan","calls":576,"duration_ms":57},{"op":"project","calls":20,"duration_ms":0},{"op":"filter","calls":48,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":58,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":55},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":189}
+Symbols: 503 interned (47864 bytes)
