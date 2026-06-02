@@ -2,64 +2,64 @@
 - Slice id: `smicha86_u02_s91_seif_3`
 - Branch: `encode/smicha86/u02/yd-91/seif-3`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_3/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:3` after linked source-chain expansion.
-All source material was fetched through Sefaria MCP; direct HTTP retrieval and manual transcription were not used.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:3` after linked commentary/upstream source-chain expansion.
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires final validation after approval.
 
-## Second-Pass Source Chain
+## Source-Chain Expansion
 - Selected linked sources: 11
 - Skipped linked sources: 3
+- Selected source families: Shakh/Siftei Kohen, Chullin, Ba'er Hetev, Kaf HaChayim, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, and Kereti.
 - Selection artifact: `xlog/evidence/smicha86/u02/yd_91/seif_3/linked-source-selection.yaml`
 - Fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_3/source-fetch-log.yaml`
+- Direct HTTP retrieval: 0
+- Manual/copied source text: 0
+- Selected linked sources missing fetched text or blocker: 0
 
-## Legal Claim Table
-| Claim id | Role | Claim summary |
-| --- | --- | --- |
-| `claim_yd_91_3_meat_touched_bread_forbidden_with_cheese` | rule | Care must be taken that meat not touch bread; if meat touches the bread, the bread is forbidden to eat with cheese. |
-| `claim_yd_91_3_cheese_touched_bread_forbidden_with_meat` | rule | Care must be taken that cheese not touch bread; if cheese touches the bread, the bread is forbidden to eat with meat. |
-| `claim_yd_91_3_talmud_washing_no_kelipah_origin` | upstream_source | The upstream Talmudic cold-contact source requires washing but not kelipah. |
-| `claim_yd_91_3_wet_contact_condition` | boundary | The bread-contact restriction applies specifically when at least one side is moist; ordinary dry contact is not the same concern. |
-| `claim_yd_91_3_bread_contact_requires_washing_or_scraping` | remediation_boundary | Bread that absorbed meat or cheese contact may need washing, scraping, or peeling depending on whether the contact was on a hard outer surface or soft interior. |
-| `claim_yd_91_3_soft_or_roast_absorption_stricter` | exception | Soft bread contact or roast gravy absorbed into bread is stricter; ordinary washing may not suffice before eating it with the opposite food. |
-| `claim_yd_91_3_raw_meat_blood_contact_requires_scraping` | blood_boundary | Raw meat or blood contact with bread requires scraping or peeling of the contact place before eating with cheese. |
+## Second-Pass Encoding
+- Source claims: 18
+- XLOG `supports_claim` facts: 21
+- First-pass claims with explicit second-pass outcomes: 2/2
+- First-pass rules with explicit second-pass outcomes: 4/4
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- New public predicate proposals: none
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.xlog`
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3_sources.xlog`
-- `xlog/scenarios/smicha86/u02/yd_91/seif_3/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_91/seif_3/**`
-- `xlog/goal-ledger.yaml`
+What changed in the second pass:
+- Preserved the meat-bread and cheese-bread pairing restrictions.
+- Added the wet-contact condition and dry-contact no-cross-pairing boundary.
+- Added bread washing/scraping remediation for hard-surface contact.
+- Added stricter handling for soft bread or roast absorption.
+- Added raw-meat blood-contact scraping/peeling.
+- Isolated source-chain facts in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3_sources.xlog`.
 
-Source facts are isolated in the `_sources.xlog` module; the normative module keeps only authority/world/condition/exception/normative rules.
-
-## Validation Scenarios
-| Scenario | Purpose | Run evidence |
-| --- | --- | --- |
-| positive | Moist meat-bread contact produces avoidance and cheese-pairing prohibition. | `transcripts/positive.run.txt` |
-| negative | Both-dry bread contact receives the dry boundary. | `transcripts/negative.run.txt` |
-| boundary | Hard-surface cheese-bread contact supports washing/scraping remediation. | `transcripts/boundary.run.txt` |
-| conflict | Soft/roast absorption, raw-meat blood contact, and Talmudic washing source are queryable. | `transcripts/conflict.run.txt` |
-| provenance | Selected source-chain claims and support facts are queryable from the source module. | `transcripts/provenance.run.txt` |
+## Evidence Files
+- Source claims: `xlog/evidence/smicha86/u02/yd_91/seif_3/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_3/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_91/seif_3/grounding-ledger.yaml`
+- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_3/validation-report.md`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_3_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_91/seif_3/*.xlog`
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_3/validation-report.md`
+- Runner: `python xlog/tools/run_xlog_slice_validation.py ... --memory-mb 16`
+- Scenario rows: positive 3, negative 1, boundary 3, conflict 6, provenance 39
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_3/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_3/explain/*.json`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_3/evidence-manifest.yaml`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_3/explain/*.json`
 
-## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source chain.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0/0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
@@ -76,5 +76,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`
