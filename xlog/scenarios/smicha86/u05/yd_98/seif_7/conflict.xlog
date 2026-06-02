@@ -1,19 +1,31 @@
 use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_7.
 
-item(case_egg_with_blood_drop_no_recorded_dispute).
-legal_category(case_egg_with_blood_drop_no_recorded_dispute, egg_with_blood_drop).
-legal_category(case_egg_with_blood_drop_no_recorded_dispute, cooked_with_other_eggs).
-legal_category(case_egg_with_blood_drop_no_recorded_dispute, other_eggs_have_sixty_one_measure).
+item(case_egg_with_chick_general_dish_threshold_dispute).
+legal_category(case_egg_with_chick_general_dish_threshold_dispute, egg_with_chick).
+legal_category(case_egg_with_chick_general_dish_threshold_dispute, cooked_in_permitted_dish).
+legal_category(case_egg_with_chick_general_dish_threshold_dispute, permitted_dish_has_sixty_measure).
+legal_category(case_egg_with_chick_general_dish_threshold_dispute, stricter_creature_status_view).
 
+private pred expected_conflict(symbol, symbol, symbol).
 private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_98_7_source_chain_general_dish_sixty_suffices, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, dish_threshold_authority_dispute).
+expected_conflict(claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, claim_yd_98_7_source_chain_general_dish_sixty_suffices, dish_threshold_authority_dispute).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  actual_conflict(ClaimA, ClaimB, Reason).
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
 
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- conflict(ClaimA, ClaimB, Reason).

@@ -1,16 +1,24 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_7/provenance.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
-| c0                                                           | c2                                                                                                            |
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
-| claim_yd_98_7_egg_with_chick_requires_sixty_one_measure      | An egg containing a chick cooked with other eggs requires a sixty-one measure against its emitted taste.      |
-| claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure | An egg containing a blood drop cooked with other eggs requires a sixty-one measure against its emitted taste. |
-| claim_yd_98_7_sixty_one_measure_nullifies_emission           | The sixty-one egg measure is the nullification threshold for the forbidden egg emission.                      |
-| claim_yd_98_7_less_than_sixty_one_measure_insufficient       | Less than a sixty-one measure is insufficient to nullify the forbidden egg emission.                          |
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
++--------------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c1                             | c2                                                                                                                                  |
++--------------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_98_7_egg_with_chick_requires_sixty_one_measure      | ref_yd_98_7                    | An egg containing a chick cooked with other eggs requires a sixty-one measure against its emitted taste.                            |
+| claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure | ref_yd_98_7                    | An egg containing a blood drop cooked with other eggs requires a sixty-one measure against its emitted taste.                       |
+| claim_yd_98_7_sixty_one_measure_nullifies_emission           | ref_yd_98_7                    | The sixty-one egg measure is the nullification threshold for the forbidden egg emission.                                            |
+| claim_yd_98_7_less_than_sixty_one_measure_insufficient       | ref_yd_98_7                    | Less than a sixty-one measure is insufficient to nullify the forbidden egg emission.                                                |
+| claim_yd_98_7_source_chain_yd86_cross_reference              | ref_yd_98_7_taz_98_10          | YD 98:7 is scoped through the fuller YD 86:5 egg mixture rules.                                                                     |
+| claim_yd_98_7_source_chain_talmud_sixty_one_basis            | ref_yd_98_7_chullin_98a_9      | The source chain treats sixty as insufficient and sixty-one as the permitted threshold for a forbidden egg cooked with eggs.        |
+| claim_yd_98_7_source_chain_emission_not_self                 | ref_yd_98_7_shakh_98_24        | The seif nullifies the forbidden egg's emitted taste, not the forbidden egg itself when it is not recognized.                       |
+| claim_yd_98_7_source_chain_egg_size_extra_measure            | ref_yd_98_7_tur_98             | The extra egg is added because eggs vary in size, so a forbidden egg cooked with other eggs needs the extra egg-measure.            |
+| claim_yd_98_7_source_chain_general_dish_sixty_suffices       | ref_yd_98_7_sa_yd_86_5         | Under the Mechaber and egg-size rationale, an egg cooked into a general permitted dish is nullified by sixty rather than sixty-one. |
+| claim_yd_98_7_source_chain_dry_mixture_deferred              | ref_yd_98_7_beit_yosef_98      | The dry-mixture case is not resolved locally in YD 98:7 and is deferred to the later dry-mixture siman.                             |
+| claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one  | ref_yd_98_7_kaf_hachayim_86_47 | The Rambam/stricter creature-status view requires sixty-one for a chick egg even in a general dish.                                 |
+| claim_yd_98_7_source_chain_practical_egg_handling            | ref_yd_98_7_semag_neg_132      | Semag supplies linked codifier background and practical handling for cooked eggs when one contains chick or blood.                  |
++--------------------------------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
 +---------------------------------------------------+--------------------------------------------------------------+
 | c0                                                | c1                                                           |
@@ -19,8 +27,16 @@ __xlog_query_1
 | rule_yd_98_7_blood_drop_egg_requires_sixty_one    | claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure |
 | rule_yd_98_7_sixty_one_measure_nullifies_emission | claim_yd_98_7_sixty_one_measure_nullifies_emission           |
 | rule_yd_98_7_less_than_sixty_one_insufficient     | claim_yd_98_7_less_than_sixty_one_measure_insufficient       |
+| rule_yd_98_7_source_chain_yd86_cross_reference    | claim_yd_98_7_source_chain_yd86_cross_reference              |
+| rule_yd_98_7_source_chain_talmud_sixty_one_basis  | claim_yd_98_7_source_chain_talmud_sixty_one_basis            |
+| rule_yd_98_7_source_chain_emission_not_self       | claim_yd_98_7_source_chain_emission_not_self                 |
+| rule_yd_98_7_source_chain_egg_size_extra_measure  | claim_yd_98_7_source_chain_egg_size_extra_measure            |
+| rule_yd_98_7_source_chain_general_dish_sixty      | claim_yd_98_7_source_chain_general_dish_sixty_suffices       |
+| rule_yd_98_7_source_chain_dry_mixture_deferred    | claim_yd_98_7_source_chain_dry_mixture_deferred              |
+| rule_yd_98_7_source_chain_stricter_dish_sixty_one | claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one  |
+| rule_yd_98_7_source_chain_practical_egg_handling  | claim_yd_98_7_source_chain_practical_egg_handling            |
 +---------------------------------------------------+--------------------------------------------------------------+
 
 [stderr]
-{"total_ms":911,"strata":[{"stratum":0,"rules":41,"recursive":false,"iterations":1,"duration_ms":830,"ops":[{"op":"scan","calls":53,"duration_ms":5},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":12,"duration_ms":0},{"op":"union","calls":41,"duration_ms":821},{"op":"filter","calls":20,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":80,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":78}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
-Symbols: 23 interned (1734 bytes)
+{"total_ms":13193,"strata":[{"stratum":0,"rules":175,"recursive":false,"iterations":1,"duration_ms":12838,"ops":[{"op":"project","calls":18,"duration_ms":2},{"op":"union","calls":175,"duration_ms":12745},{"op":"filter","calls":48,"duration_ms":7},{"op":"scan","calls":206,"duration_ms":70},{"op":"join","calls":31,"duration_ms":4}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":355,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":342},{"op":"scan","calls":16,"duration_ms":5},{"op":"project","calls":8,"duration_ms":3},{"op":"union","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":24}
+Symbols: 118 interned (8014 bytes)

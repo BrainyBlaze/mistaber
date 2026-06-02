@@ -1,40 +1,317 @@
 slice_id: smicha86_u05_s98_seif_7
-generated_at: '2026-05-26T21:51:36Z'
+generated_at: '2026-06-02T22:29:23+00:00'
 claims:
-  - id: claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
-    source_ref: ref_yd_98_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
-    source_span: "An egg containing a chick that was cooked with other eggs requires sixty-one to nullify its emission."
-    normalized_claim: "An egg containing a chick cooked with other eggs requires a sixty-one measure against its emitted taste."
-    claim_role: chick_egg_sixty_one_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_7_chick_egg_requires_sixty_one
-  - id: claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
-    source_ref: ref_yd_98_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
-    source_span: "An egg containing a drop of blood that was cooked with other eggs requires sixty-one to nullify its emission."
-    normalized_claim: "An egg containing a blood drop cooked with other eggs requires a sixty-one measure against its emitted taste."
-    claim_role: blood_drop_egg_sixty_one_measurement
-    certainty: direct
-    rules:
-      - rule_yd_98_7_blood_drop_egg_requires_sixty_one
-  - id: claim_yd_98_7_sixty_one_measure_nullifies_emission
-    source_ref: ref_yd_98_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
-    source_span: "The sixty-one measure is needed to nullify the egg's emitted forbidden taste."
-    normalized_claim: "The sixty-one egg measure is the nullification threshold for the forbidden egg emission."
-    claim_role: exact_sixty_one_boundary
-    certainty: direct
-    rules:
-      - rule_yd_98_7_sixty_one_measure_nullifies_emission
-  - id: claim_yd_98_7_less_than_sixty_one_measure_insufficient
-    source_ref: ref_yd_98_7
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
-    source_span: "Because sixty-one is required for nullification, fewer than sixty-one does not satisfy the stated measure."
-    normalized_claim: "Less than a sixty-one measure is insufficient to nullify the forbidden egg emission."
-    claim_role: below_threshold_boundary
-    certainty: directly_implied
-    rules:
-      - rule_yd_98_7_less_than_sixty_one_insufficient
+- id: claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+  source_ref: ref_yd_98_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:7
+  source_span: An egg containing a chick that was cooked with other eggs requires
+    sixty-one to nullify its emission.
+  normalized_claim: An egg containing a chick cooked with other eggs requires a
+    sixty-one measure against its emitted taste.
+  claim_role: chick_egg_sixty_one_measurement
+  certainty: direct
+  rules:
+  - rule_yd_98_7_chick_egg_requires_sixty_one
+  second_pass_outcome: refined
+  second_pass_note: Preserved as the direct Mechaber rule and scoped by commentary
+    to emitted taste from a forbidden egg cooked with other eggs.
+- id: claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+  source_ref: ref_yd_98_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:7
+  source_span: An egg containing a drop of blood that was cooked with other eggs
+    requires sixty-one to nullify its emission.
+  normalized_claim: An egg containing a blood drop cooked with other eggs requires
+    a sixty-one measure against its emitted taste.
+  claim_role: blood_drop_egg_sixty_one_measurement
+  certainty: direct
+  rules:
+  - rule_yd_98_7_blood_drop_egg_requires_sixty_one
+  second_pass_outcome: refined
+  second_pass_note: Preserved as the direct Mechaber rule and linked to the Tosafot/Gra
+    blood-drop source chain.
+- id: claim_yd_98_7_sixty_one_measure_nullifies_emission
+  source_ref: ref_yd_98_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:7
+  source_span: The sixty-one measure is needed to nullify the egg's emitted forbidden
+    taste.
+  normalized_claim: The sixty-one egg measure is the nullification threshold for
+    the forbidden egg emission.
+  claim_role: exact_sixty_one_boundary
+  certainty: direct
+  rules:
+  - rule_yd_98_7_sixty_one_measure_nullifies_emission
+  second_pass_outcome: refined
+  second_pass_note: Commentary confirms this nullifies emitted taste, not the forbidden
+    egg itself when it is unrecognized.
+- id: claim_yd_98_7_less_than_sixty_one_measure_insufficient
+  source_ref: ref_yd_98_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:7
+  source_span: Because sixty-one is required for nullification, fewer than sixty-one
+    does not satisfy the stated measure.
+  normalized_claim: Less than a sixty-one measure is insufficient to nullify the
+    forbidden egg emission.
+  claim_role: below_threshold_boundary
+  certainty: directly_implied
+  rules:
+  - rule_yd_98_7_less_than_sixty_one_insufficient
+  second_pass_outcome: refined
+  second_pass_note: Chullin and Rambam explicitly distinguish sixty as prohibited
+    from sixty-one as permitted.
+- id: claim_yd_98_7_source_chain_yd86_cross_reference
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:10
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:71:1
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:16
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: YD 98:7 is scoped through the fuller egg-mixture rules in YD
+    86:5.
+  claim_role: yd86_cross_reference_scope
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_yd86_cross_reference
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_talmud_sixty_one_basis
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Chullin 97b:10
+  - Chullin 98a:9
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:27
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:28
+  - Mishneh Torah, Forbidden Foods 15:19
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: The Talmudic and codifier chain treats sixty as insufficient
+    and sixty-one as the permitted threshold for a forbidden egg cooked with eggs.
+  claim_role: talmudic_sixty_one_basis
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_talmud_sixty_one_basis
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_emission_not_self
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:24:1
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:17
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:29
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:24:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: The seif nullifies the forbidden egg's emitted taste, not the
+    forbidden egg itself when it remains unrecognized.
+  claim_role: emission_not_self_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_emission_not_self
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_egg_size_extra_measure
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Tur, Yoreh De'ah 98
+  - Beit Yosef, Yoreh De'ah 98
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:20
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:10:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: The extra egg is added because eggs vary in size, so a forbidden
+    egg cooked with other eggs needs the extra egg-measure.
+  claim_role: egg_size_extra_measure
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_egg_size_extra_measure
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_general_dish_sixty_suffices
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Tur, Yoreh De'ah 98
+  - Shulchan Arukh, Yoreh De'ah 86:5
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 86:47:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Under the Mechaber and egg-size rationale, an egg cooked into
+    a general permitted dish is nullified by sixty rather than sixty-one.
+  claim_role: general_dish_sixty_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_general_dish_sixty
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_dry_mixture_deferred
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Tur, Yoreh De'ah 98
+  - Beit Yosef, Yoreh De'ah 98
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: The dry-mixture case is not resolved locally in YD 98:7 and
+    is deferred to the later dry-mixture siman.
+  claim_role: dry_mixture_scope_boundary
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_dry_mixture_deferred
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Mishneh Torah, Forbidden Foods 15:19
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 86:47:1
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: The Rambam/stricter creature-status view requires sixty-one
+    for a chick egg even in a general dish, creating a threshold dispute with the
+    Mechaber/egg-size view.
+  claim_role: stricter_dish_threshold_view
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_stricter_dish_sixty_one
+  second_pass_outcome: added
+- id: claim_yd_98_7_source_chain_practical_egg_handling
+  source_ref: multiple_source_chain_refs
+  sefaria_ref:
+  - Sefer Mitzvot Gadol, Negative Commandments 132
+  - Sefer Mitzvot Gadol, Negative Commandments 141
+  source_span: Expanded commentary/upstream source-chain claim; see linked-source-selection.yaml
+    and fetched JSON artifacts.
+  normalized_claim: Semag supplies linked codifier background and practical handling
+    for cooked eggs when one contains chick or blood.
+  claim_role: practical_egg_handling_background
+  certainty: commentary_or_upstream
+  rules:
+  - rule_yd_98_7_source_chain_practical_egg_handling
+  second_pass_outcome: added
+first_pass_rule_outcomes:
+- rule_id: rule_yd_98_7_chick_egg_requires_sixty_one
+  claim_id: claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+  second_pass_outcome: refined
+  note: Preserved as the direct Mechaber rule and scoped by commentary to emitted
+    taste from a forbidden egg cooked with other eggs.
+- rule_id: rule_yd_98_7_blood_drop_egg_requires_sixty_one
+  claim_id: claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+  second_pass_outcome: refined
+  note: Preserved as the direct Mechaber rule and linked to the Tosafot/Gra blood-drop
+    source chain.
+- rule_id: rule_yd_98_7_sixty_one_measure_nullifies_emission
+  claim_id: claim_yd_98_7_sixty_one_measure_nullifies_emission
+  second_pass_outcome: refined
+  note: Commentary confirms this nullifies emitted taste, not the forbidden egg itself
+    when it is unrecognized.
+- rule_id: rule_yd_98_7_less_than_sixty_one_insufficient
+  claim_id: claim_yd_98_7_less_than_sixty_one_measure_insufficient
+  second_pass_outcome: refined
+  note: Chullin and Rambam explicitly distinguish sixty as prohibited from sixty-one
+    as permitted.
+source_refs:
+- ref_id: ref_yd_98_7
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:7
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/seif-text.json
+  used_for_claims:
+  - claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+  - claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+  - claim_yd_98_7_sixty_one_measure_nullifies_emission
+  - claim_yd_98_7_less_than_sixty_one_measure_insufficient
+- ref_id: ref_yd_98_7_source_chain_01
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:10
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_98_10.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_yd86_cross_reference
+- ref_id: ref_yd_98_7_source_chain_02
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:24:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_98_24_1.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_emission_not_self
+- ref_id: ref_yd_98_7_source_chain_03
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:17
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_98_17.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_emission_not_self
+- ref_id: ref_yd_98_7_source_chain_04
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:71:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_98_71_1.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_yd86_cross_reference
+- ref_id: ref_yd_98_7_source_chain_05
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:27
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_27.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_talmud_sixty_one_basis
+- ref_id: ref_yd_98_7_source_chain_06
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:28
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_28.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_talmud_sixty_one_basis
+- ref_id: ref_yd_98_7_source_chain_07
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:29
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_98_29.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_emission_not_self
+- ref_id: ref_yd_98_7_source_chain_08
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:16
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_98_16.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_yd86_cross_reference
+- ref_id: ref_yd_98_7_source_chain_09
+  sefaria_ref: Chullin 97b:10
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/chullin_97b_10.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_talmud_sixty_one_basis
+- ref_id: ref_yd_98_7_source_chain_10
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:19
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/mishneh_torah_forbidden_foods_15_19.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_talmud_sixty_one_basis
+  - claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one
+- ref_id: ref_yd_98_7_source_chain_11
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 141
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/sefer_mitzvot_gadol_negative_commandments_141.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_practical_egg_handling
+- ref_id: ref_yd_98_7_source_chain_12
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 86:5
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/shulchan_arukh_yoreh_deah_86_5.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_general_dish_sixty_suffices
+- ref_id: ref_yd_98_7_source_chain_13
+  sefaria_ref: Chullin 98a:9
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/chullin_98a_9.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_talmud_sixty_one_basis
+- ref_id: ref_yd_98_7_source_chain_14
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 132
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/sefer_mitzvot_gadol_negative_commandments_132.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_practical_egg_handling
+- ref_id: ref_yd_98_7_source_chain_15
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:10:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/peri_megadim_on_yoreh_deah_mishbezot_zahav_98_10_1.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_egg_size_extra_measure
+- ref_id: ref_yd_98_7_source_chain_16
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 98:24:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_98_24_1.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_emission_not_self
+- ref_id: ref_yd_98_7_source_chain_17
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 98:20
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_98_20.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_egg_size_extra_measure
+- ref_id: ref_yd_98_7_source_chain_18
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 86:47:1
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_86_47_1.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_general_dish_sixty_suffices
+  - claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one
+- ref_id: ref_yd_98_7_source_chain_19
+  sefaria_ref: Tur, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/upstream/tur_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_egg_size_extra_measure
+  - claim_yd_98_7_source_chain_general_dish_sixty_suffices
+  - claim_yd_98_7_source_chain_dry_mixture_deferred
+- ref_id: ref_yd_98_7_source_chain_20
+  sefaria_ref: Beit Yosef, Yoreh De'ah 98
+  fetched_text_artifact: xlog/evidence/smicha86/u05/yd_98/seif_7/sources/upstream/beit_yosef_yoreh_deah_98.json
+  used_for_claims:
+  - claim_yd_98_7_source_chain_egg_size_extra_measure
+  - claim_yd_98_7_source_chain_dry_mixture_deferred
 open_questions: []

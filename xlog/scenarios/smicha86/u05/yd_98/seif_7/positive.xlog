@@ -4,11 +4,13 @@ item(case_egg_with_chick_cooked_with_other_eggs).
 legal_category(case_egg_with_chick_cooked_with_other_eggs, egg_with_chick).
 legal_category(case_egg_with_chick_cooked_with_other_eggs, cooked_with_other_eggs).
 legal_category(case_egg_with_chick_cooked_with_other_eggs, other_eggs_have_sixty_one_measure).
+legal_category(case_egg_with_chick_cooked_with_other_eggs, eggs_vary_in_size).
 
 item(case_egg_with_blood_drop_cooked_with_other_eggs).
 legal_category(case_egg_with_blood_drop_cooked_with_other_eggs, egg_with_blood_drop).
 legal_category(case_egg_with_blood_drop_cooked_with_other_eggs, cooked_with_other_eggs).
 legal_category(case_egg_with_blood_drop_cooked_with_other_eggs, other_eggs_have_sixty_one_measure).
+legal_category(case_egg_with_blood_drop_cooked_with_other_eggs, eggs_vary_in_size).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -19,6 +21,8 @@ expected_normative(mechaber, case_egg_with_chick_cooked_with_other_eggs, require
 expected_normative(mechaber, case_egg_with_blood_drop_cooked_with_other_eggs, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure).
 expected_normative(mechaber, case_egg_with_chick_cooked_with_other_eggs, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission).
 expected_normative(mechaber, case_egg_with_blood_drop_cooked_with_other_eggs, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission).
+expected_normative(source_chain, case_egg_with_chick_cooked_with_other_eggs, egg_size_uncertainty_requires_extra_egg_measure, claim_yd_98_7_source_chain_egg_size_extra_measure).
+expected_normative(source_chain, case_egg_with_blood_drop_cooked_with_other_eggs, egg_size_uncertainty_requires_extra_egg_measure, claim_yd_98_7_source_chain_egg_size_extra_measure).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

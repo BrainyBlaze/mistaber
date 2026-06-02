@@ -21,24 +21,118 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_98_7, "Shulchan Arukh, Yoreh De'ah 98:7").
+source_ref(ref_yd_98_7_taz_98_10, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:10").
+source_ref(ref_yd_98_7_shakh_98_24, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:24:1").
+source_ref(ref_yd_98_7_baer_hetev_98_17, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:17").
+source_ref(ref_yd_98_7_kaf_hachayim_98_71, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:71:1").
+source_ref(ref_yd_98_7_gra_98_27, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:27").
+source_ref(ref_yd_98_7_gra_98_28, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:28").
+source_ref(ref_yd_98_7_gra_98_29, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:29").
+source_ref(ref_yd_98_7_beer_hagolah_98_16, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:16").
+source_ref(ref_yd_98_7_chullin_97b_10, "Chullin 97b:10").
+source_ref(ref_yd_98_7_rambam_maachalot_15_19, "Mishneh Torah, Forbidden Foods 15:19").
+source_ref(ref_yd_98_7_semag_neg_141, "Sefer Mitzvot Gadol, Negative Commandments 141").
+source_ref(ref_yd_98_7_sa_yd_86_5, "Shulchan Arukh, Yoreh De'ah 86:5").
+source_ref(ref_yd_98_7_chullin_98a_9, "Chullin 98a:9").
+source_ref(ref_yd_98_7_semag_neg_132, "Sefer Mitzvot Gadol, Negative Commandments 132").
+source_ref(ref_yd_98_7_pm_mz_98_10, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:10:1").
+source_ref(ref_yd_98_7_pm_sd_98_24, "Peri Megadim on Yoreh De'ah, Siftei Da'at 98:24:1").
+source_ref(ref_yd_98_7_kereti_98_20, "Kereti on Shulchan Arukh, Yoreh De'ah 98:20").
+source_ref(ref_yd_98_7_kaf_hachayim_86_47, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 86:47:1").
+source_ref(ref_yd_98_7_tur_98, "Tur, Yoreh De'ah 98").
+source_ref(ref_yd_98_7_beit_yosef_98, "Beit Yosef, Yoreh De'ah 98").
 
 source_claim(claim_yd_98_7_egg_with_chick_requires_sixty_one_measure, ref_yd_98_7, "An egg containing a chick cooked with other eggs requires a sixty-one measure against its emitted taste.").
 source_claim(claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure, ref_yd_98_7, "An egg containing a blood drop cooked with other eggs requires a sixty-one measure against its emitted taste.").
 source_claim(claim_yd_98_7_sixty_one_measure_nullifies_emission, ref_yd_98_7, "The sixty-one egg measure is the nullification threshold for the forbidden egg emission.").
 source_claim(claim_yd_98_7_less_than_sixty_one_measure_insufficient, ref_yd_98_7, "Less than a sixty-one measure is insufficient to nullify the forbidden egg emission.").
+source_claim(claim_yd_98_7_source_chain_yd86_cross_reference, ref_yd_98_7_taz_98_10, "YD 98:7 is scoped through the fuller YD 86:5 egg mixture rules.").
+source_claim(claim_yd_98_7_source_chain_talmud_sixty_one_basis, ref_yd_98_7_chullin_98a_9, "The source chain treats sixty as insufficient and sixty-one as the permitted threshold for a forbidden egg cooked with eggs.").
+source_claim(claim_yd_98_7_source_chain_emission_not_self, ref_yd_98_7_shakh_98_24, "The seif nullifies the forbidden egg's emitted taste, not the forbidden egg itself when it is not recognized.").
+source_claim(claim_yd_98_7_source_chain_egg_size_extra_measure, ref_yd_98_7_tur_98, "The extra egg is added because eggs vary in size, so a forbidden egg cooked with other eggs needs the extra egg-measure.").
+source_claim(claim_yd_98_7_source_chain_general_dish_sixty_suffices, ref_yd_98_7_sa_yd_86_5, "Under the Mechaber and egg-size rationale, an egg cooked into a general permitted dish is nullified by sixty rather than sixty-one.").
+source_claim(claim_yd_98_7_source_chain_dry_mixture_deferred, ref_yd_98_7_beit_yosef_98, "The dry-mixture case is not resolved locally in YD 98:7 and is deferred to the later dry-mixture siman.").
+source_claim(claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, ref_yd_98_7_kaf_hachayim_86_47, "The Rambam/stricter creature-status view requires sixty-one for a chick egg even in a general dish.").
+source_claim(claim_yd_98_7_source_chain_practical_egg_handling, ref_yd_98_7_semag_neg_132, "Semag supplies linked codifier background and practical handling for cooked eggs when one contains chick or blood.").
 
 supports_claim(rule_yd_98_7_chick_egg_requires_sixty_one, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure).
 supports_claim(rule_yd_98_7_blood_drop_egg_requires_sixty_one, claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure).
 supports_claim(rule_yd_98_7_sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission).
 supports_claim(rule_yd_98_7_less_than_sixty_one_insufficient, claim_yd_98_7_less_than_sixty_one_measure_insufficient).
+supports_claim(rule_yd_98_7_source_chain_yd86_cross_reference, claim_yd_98_7_source_chain_yd86_cross_reference).
+supports_claim(rule_yd_98_7_source_chain_talmud_sixty_one_basis, claim_yd_98_7_source_chain_talmud_sixty_one_basis).
+supports_claim(rule_yd_98_7_source_chain_emission_not_self, claim_yd_98_7_source_chain_emission_not_self).
+supports_claim(rule_yd_98_7_source_chain_egg_size_extra_measure, claim_yd_98_7_source_chain_egg_size_extra_measure).
+supports_claim(rule_yd_98_7_source_chain_general_dish_sixty, claim_yd_98_7_source_chain_general_dish_sixty_suffices).
+supports_claim(rule_yd_98_7_source_chain_dry_mixture_deferred, claim_yd_98_7_source_chain_dry_mixture_deferred).
+supports_claim(rule_yd_98_7_source_chain_stricter_dish_sixty_one, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one).
+supports_claim(rule_yd_98_7_source_chain_practical_egg_handling, claim_yd_98_7_source_chain_practical_egg_handling).
 
 authority(mechaber).
+authority(source_chain).
+authority(bavli).
+authority(rambam).
+authority(tur).
+authority(beit_yosef).
+authority(taz).
+authority(shakh).
+authority(baer_hetev).
+authority(kaf_hachayim).
+authority(gra).
+authority(beer_hagolah).
+authority(semag).
+authority(peri_megadim).
+authority(kereti).
 world(mechaber).
+world(source_chain).
+world(bavli).
+world(rambam).
+world(tur).
+world(beit_yosef).
+world(taz).
+world(shakh).
+world(baer_hetev).
+world(kaf_hachayim).
+world(gra).
+world(beer_hagolah).
+world(semag).
+world(peri_megadim).
+world(kereti).
 
 holds_in(mechaber, mechaber, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure).
 holds_in(mechaber, mechaber, claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure).
 holds_in(mechaber, mechaber, claim_yd_98_7_sixty_one_measure_nullifies_emission).
 holds_in(mechaber, mechaber, claim_yd_98_7_less_than_sixty_one_measure_insufficient).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_yd86_cross_reference).
+holds_in(taz, taz, claim_yd_98_7_source_chain_yd86_cross_reference).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_98_7_source_chain_yd86_cross_reference).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_98_7_source_chain_yd86_cross_reference).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_talmud_sixty_one_basis).
+holds_in(bavli, bavli, claim_yd_98_7_source_chain_talmud_sixty_one_basis).
+holds_in(rambam, rambam, claim_yd_98_7_source_chain_talmud_sixty_one_basis).
+holds_in(gra, gra, claim_yd_98_7_source_chain_talmud_sixty_one_basis).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_emission_not_self).
+holds_in(shakh, shakh, claim_yd_98_7_source_chain_emission_not_self).
+holds_in(baer_hetev, baer_hetev, claim_yd_98_7_source_chain_emission_not_self).
+holds_in(gra, gra, claim_yd_98_7_source_chain_emission_not_self).
+holds_in(peri_megadim, peri_megadim, claim_yd_98_7_source_chain_emission_not_self).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_egg_size_extra_measure).
+holds_in(tur, tur, claim_yd_98_7_source_chain_egg_size_extra_measure).
+holds_in(beit_yosef, beit_yosef, claim_yd_98_7_source_chain_egg_size_extra_measure).
+holds_in(kereti, kereti, claim_yd_98_7_source_chain_egg_size_extra_measure).
+holds_in(peri_megadim, peri_megadim, claim_yd_98_7_source_chain_egg_size_extra_measure).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_general_dish_sixty_suffices).
+holds_in(tur, tur, claim_yd_98_7_source_chain_general_dish_sixty_suffices).
+holds_in(mechaber, mechaber, claim_yd_98_7_source_chain_general_dish_sixty_suffices).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_98_7_source_chain_general_dish_sixty_suffices).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_dry_mixture_deferred).
+holds_in(tur, tur, claim_yd_98_7_source_chain_dry_mixture_deferred).
+holds_in(beit_yosef, beit_yosef, claim_yd_98_7_source_chain_dry_mixture_deferred).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one).
+holds_in(rambam, rambam, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one).
+holds_in(source_chain, source_chain, claim_yd_98_7_source_chain_practical_egg_handling).
+holds_in(semag, semag, claim_yd_98_7_source_chain_practical_egg_handling).
 
 condition(claim_yd_98_7_egg_with_chick_requires_sixty_one_measure, egg_with_chick).
 condition(claim_yd_98_7_egg_with_chick_requires_sixty_one_measure, cooked_with_other_eggs).
@@ -48,6 +142,20 @@ condition(claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure, cooked_w
 condition(claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure, other_eggs_have_sixty_one_measure).
 condition(claim_yd_98_7_sixty_one_measure_nullifies_emission, other_eggs_have_sixty_one_measure).
 condition(claim_yd_98_7_less_than_sixty_one_measure_insufficient, other_eggs_have_fewer_than_sixty_one_measure).
+condition(claim_yd_98_7_source_chain_yd86_cross_reference, yd86_egg_rule_cross_reference).
+condition(claim_yd_98_7_source_chain_talmud_sixty_one_basis, cooked_with_other_eggs).
+condition(claim_yd_98_7_source_chain_talmud_sixty_one_basis, other_eggs_have_sixty_measure).
+condition(claim_yd_98_7_source_chain_emission_not_self, forbidden_egg_unrecognized).
+condition(claim_yd_98_7_source_chain_egg_size_extra_measure, eggs_vary_in_size).
+condition(claim_yd_98_7_source_chain_general_dish_sixty_suffices, cooked_in_permitted_dish).
+condition(claim_yd_98_7_source_chain_general_dish_sixty_suffices, permitted_dish_has_sixty_measure).
+condition(claim_yd_98_7_source_chain_dry_mixture_deferred, dry_egg_mixture).
+condition(claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, cooked_in_permitted_dish).
+condition(claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, stricter_creature_status_view).
+condition(claim_yd_98_7_source_chain_practical_egg_handling, cooked_egg_batch_practical_handling).
+
+conflict(claim_yd_98_7_source_chain_general_dish_sixty_suffices, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, dish_threshold_authority_dispute).
+conflict(claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one, claim_yd_98_7_source_chain_general_dish_sixty_suffices, dish_threshold_authority_dispute).
 
 normative_outcome(mechaber, Case, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure) :-
   legal_category(Case, egg_with_chick),
@@ -78,3 +186,55 @@ normative_outcome(mechaber, Case, less_than_sixty_one_measure_insufficient, clai
   legal_category(Case, egg_with_blood_drop),
   legal_category(Case, cooked_with_other_eggs),
   legal_category(Case, other_eggs_have_fewer_than_sixty_one_measure).
+
+normative_outcome(source_chain, Case, yd86_egg_rule_cross_reference_controls_scope, claim_yd_98_7_source_chain_yd86_cross_reference) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, yd86_egg_rule_cross_reference).
+
+normative_outcome(source_chain, Case, yd86_egg_rule_cross_reference_controls_scope, claim_yd_98_7_source_chain_yd86_cross_reference) :-
+  legal_category(Case, egg_with_blood_drop),
+  legal_category(Case, yd86_egg_rule_cross_reference).
+
+normative_outcome(source_chain, Case, sixty_egg_measure_insufficient_for_forbidden_egg, claim_yd_98_7_source_chain_talmud_sixty_one_basis) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, cooked_with_other_eggs),
+  legal_category(Case, other_eggs_have_sixty_measure).
+
+normative_outcome(source_chain, Case, sixty_egg_measure_insufficient_for_forbidden_egg, claim_yd_98_7_source_chain_talmud_sixty_one_basis) :-
+  legal_category(Case, egg_with_blood_drop),
+  legal_category(Case, cooked_with_other_eggs),
+  legal_category(Case, other_eggs_have_sixty_measure).
+
+normative_outcome(source_chain, Case, forbidden_egg_self_not_nullified_by_sixty_one, claim_yd_98_7_source_chain_emission_not_self) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, forbidden_egg_unrecognized).
+
+normative_outcome(source_chain, Case, egg_size_uncertainty_requires_extra_egg_measure, claim_yd_98_7_source_chain_egg_size_extra_measure) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, cooked_with_other_eggs),
+  legal_category(Case, other_eggs_have_sixty_one_measure),
+  legal_category(Case, eggs_vary_in_size).
+
+normative_outcome(source_chain, Case, egg_size_uncertainty_requires_extra_egg_measure, claim_yd_98_7_source_chain_egg_size_extra_measure) :-
+  legal_category(Case, egg_with_blood_drop),
+  legal_category(Case, cooked_with_other_eggs),
+  legal_category(Case, other_eggs_have_sixty_one_measure),
+  legal_category(Case, eggs_vary_in_size).
+
+normative_outcome(source_chain, Case, general_dish_sixty_suffices_for_emission, claim_yd_98_7_source_chain_general_dish_sixty_suffices) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, cooked_in_permitted_dish),
+  legal_category(Case, permitted_dish_has_sixty_measure).
+
+normative_outcome(source_chain, Case, general_dish_sixty_suffices_for_emission, claim_yd_98_7_source_chain_general_dish_sixty_suffices) :-
+  legal_category(Case, egg_with_blood_drop),
+  legal_category(Case, cooked_in_permitted_dish),
+  legal_category(Case, permitted_dish_has_sixty_measure).
+
+normative_outcome(source_chain, Case, dry_mixture_rule_deferred_to_later_siman, claim_yd_98_7_source_chain_dry_mixture_deferred) :-
+  legal_category(Case, dry_egg_mixture).
+
+normative_outcome(kaf_hachayim, Case, stricter_view_requires_sixty_one_in_dish, claim_yd_98_7_source_chain_stricter_dish_requires_sixty_one) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, cooked_in_permitted_dish),
+  legal_category(Case, stricter_creature_status_view).
