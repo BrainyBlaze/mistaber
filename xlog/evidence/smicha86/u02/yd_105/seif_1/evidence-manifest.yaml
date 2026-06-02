@@ -1,5 +1,5 @@
 slice_id: smicha86_u02_s105_seif_1
-generated_at: '2026-06-02T09:02:46+00:00'
+generated_at: '2026-06-02T19:33:07+00:00'
 iteration: second_pass_commentary_expanded
 source_contract:
   required_connector: Sefaria MCP
@@ -45,3 +45,65 @@ traceability:
   human_verdict_complete: false
   commentary_source_chain_complete: true
   second_pass_outcome_complete: true
+  selected_linked_sources_count: 91
+  skipped_linked_sources_count: 21
+  selected_linked_sources_missing_text_or_blocker: 0
+  direct_non_mcp_source_count: 0
+  public_predicate_coverage_complete: true
+  rule_source_coverage_complete: true
+  scenario_validation_status: pass
+  first_pass_outcomes_complete: true
+  ready_for_human_review_after_second_pass: true
+source:
+  source_basis_note: Direct seif plus selected commentary/upstream source-chain texts
+    fetched through Sefaria MCP.
+  source_integrity:
+    all_sources_from_sefaria_mcp: true
+    direct_http_used: false
+    manual_transcription_used: false
+    selected_linked_sources_count: 91
+    skipped_linked_sources_count: 21
+    fetched_but_skipped_sources_count: 0
+    selected_linked_sources_missing_text_or_blocker: 0
+validation:
+  commentary_source_chain:
+    linked_source_selection: xlog/evidence/smicha86/u02/yd_105/seif_1/linked-source-selection.yaml
+    selected_linked_sources: 91
+    skipped_linked_sources_with_reasons: 21
+    direct_non_mcp_source_retrieval_count: 0
+    selected_missing_fetched_text_or_blocker: 0
+    first_pass_claims_without_outcome: 0
+    first_pass_rules_without_outcome: 0
+readiness_gates:
+  V1_source_gate:
+    status: pass
+    evidence: source-fetch-log.yaml, source-claims.yaml
+  V1a_commentary_source_chain_gate:
+    status: pass
+    selected_linked_sources_count: 91
+    skipped_linked_sources_count: 21
+    direct_http_used: false
+  V2_ontology_grounding_gate:
+    status: pass
+    evidence: grounding-ledger.yaml
+  V3_static_xlog_gate:
+    status: pass
+    evidence: explain/*.json
+  V3a_second_pass_reencoding_gate:
+    status: pass
+    evidence: second-pass-outcomes.yaml
+  V4_runtime_scenario_gate:
+    status: pass
+    evidence: qa-run.yaml, transcripts/*.run.txt
+  V5_provenance_gate:
+    status: pass
+    evidence: provenance scenario and source_claim facts
+  V6_epistemic_boundary_gate:
+    status: pass
+    evidence: no epistemic literals used
+  V7_human_review_gate:
+    status: ready_for_human_review
+    evidence: review/pr-body.md
+  V8_merge_validation_gate:
+    status: not_run_until_human_approval
+    evidence: blocked by awaiting-human state
