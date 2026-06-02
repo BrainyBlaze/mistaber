@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_3`
 - Branch: `encode/smicha86/u04/yd-95/seif-3`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_3/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -32,6 +32,10 @@ Included direct text, Taz, Yad Ephraim, Yad Avraham, Shakh, Ba'er Hetev, Kaf HaC
 - Validation report: `xlog/evidence/smicha86/u04/yd_95/seif_3/validation-report.md`
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_3/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_3/explain/*.json`
+- Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_95/seif_3/second-pass-outcomes.yaml`
+- Direct scenario rows: positive 1, negative 1, boundary 10, conflict 4, provenance 157.
+- Source refs: `122`; Source claims: 16; Supports: 19.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_3 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_3 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_3 --module-path xlog/programs --memory-mb 16`
 
 ## Required Verdict
 ```yaml
@@ -42,4 +46,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts: `changes_requested`, `domain_escalation_required`.
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
