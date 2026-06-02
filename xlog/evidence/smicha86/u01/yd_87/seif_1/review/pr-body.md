@@ -2,7 +2,7 @@
 
 - Slice id: `smicha86_u01_s87_seif_1`
 - Branch: `codex/xlog-goal-bundle`
-- Commit for review: `latest branch revision`
+- Commit for review: `current PR head after this evidence refresh`
 - Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u01/yd_87/seif_1/evidence-manifest.yaml`
 
@@ -57,6 +57,8 @@ No new public predicates were introduced. The ontology grounding ledger was reru
 | provenance | 41 | pass |
 
 Both `xlog run` and `xlog explain --format json` passed for every scenario. Full transcripts and explain JSON are under `xlog/evidence/smicha86/u01/yd_87/seif_1/`.
+
+Direct scenario rows: positive 3, negative 0, boundary 11, conflict 4, provenance 41.
 
 ## Human Validation Checklist
 
