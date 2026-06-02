@@ -2,49 +2,48 @@
 - Slice id: `smicha86_u03_s93_seif_1`
 - Branch: `encode/smicha86/u03/yd-93/seif-1`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_93/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 93:1` after the second-pass source-chain expansion.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP; direct HTTP and manual transcription were not used.
+Please validate whether the expanded second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 93:1` together with the selected seif-linked commentaries and upstream source-chain sources.
+All source text used for claims was fetched through Sefaria MCP; direct HTTP and manual transcription remain disabled.
 
-## Sources From Sefaria MCP
-| Source set | MCP evidence file | Notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 93:1` | `xlog/evidence/smicha86/u03/yd_93/seif_1/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | direct first-pass claims |
-| `Shulchan Arukh, Yoreh De'ah 93:1` | `xlog/evidence/smicha86/u03/yd_93/seif_1/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| Direct linked commentaries and upstream refs | `xlog/evidence/smicha86/u03/yd_93/seif_1/sources/linked/` | 90 selected refs fetched; 2 cross-siman quoting links skipped with reasons | source-chain claims |
-| Link triage and second-pass ledger | `xlog/evidence/smicha86/u03/yd_93/seif_1/linked-source-selection.yaml` | Taz, Tur, Shakh, Rivash, Ba'er Hetev, Kaf HaChayim, Rambam, Gra, Be'er HaGolah, Pitchei Teshuva, Chullin, Semag, Peri Megadim, Kereti, Peleti, RAE, Ben Ish Hai, Nekudot HaKesef | all claims |
+## Source-Chain Expansion
+- Parsed `sources/seif-links.json`: 92 linked refs.
+- Selected linked refs fetched through Sefaria MCP: 90.
+- Added upstream sources fetched through Sefaria MCP: `Zevachim 96b:13`, `Chullin 97a:4`, `Mishneh Torah, Forbidden Foods 9:11`, `Teshuvot HaRivash 126`, and `Sefer Mitzvot Gadol, Negative Commandments 131`.
+- Skipped linked refs: 2 cross-siman quoting links with recorded reasons.
+- Added source module: `xlog/programs/corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1_sources.xlog`.
+- Direct `source_ref`, `source_claim`, and `supports_claim` facts live in the source module; the main law module keeps law rules and source-chain outcomes.
+- Added five second-pass source-chain claims covering absorbed taste/measure, non-ben-yomo reuse, lid cleanability custom, steam heat-threshold, and hot-lid/cold-pot kelipah boundaries.
 
-## Second-Pass Source Chain
-- Selected linked refs: `90`; upstream linked refs: `5`; skipped refs: `2`.
-- Added five source-chain claims for absorbed taste/measure, non-ben-yomo reuse, lid cleanability custom, steam heat-threshold, and hot-lid/cold-pot kelipah boundaries.
-- Source facts live in `xlog/programs/corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1_sources.xlog`; the main law module contains law rules and source-chain outcomes only.
+## Evidence Files
+| Artifact | Path |
+| --- | --- |
+| Source fetch log | `xlog/evidence/smicha86/u03/yd_93/seif_1/source-fetch-log.yaml` |
+| Linked source selection | `xlog/evidence/smicha86/u03/yd_93/seif_1/linked-source-selection.yaml` |
+| Source claims | `xlog/evidence/smicha86/u03/yd_93/seif_1/source-claims.yaml` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u03/yd_93/seif_1/second-pass-outcomes.yaml` |
+| Ontology grounding ledger | `xlog/evidence/smicha86/u03/yd_93/seif_1/grounding-ledger.yaml` |
+| QA set | `xlog/evidence/smicha86/u03/yd_93/seif_1/qa-set.yaml` |
+| QA run | `xlog/evidence/smicha86/u03/yd_93/seif_1/qa-run.yaml` |
+| Validation report | `xlog/evidence/smicha86/u03/yd_93/seif_1/validation-report.md` |
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_93_1_meat_pot_not_for_milk` | `Shulchan Arukh, Yoreh De'ah 93:1` | A pot in which meat was cooked may not be used to cook milk. | initial_utensil_prohibition | no |
-| `claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste` | `Shulchan Arukh, Yoreh De'ah 93:1` | If milk was cooked in a meat pot within twenty-four hours, the cooked food is forbidden because the pot giv... | ben_yomo_absorbed_taste_rule | no |
-| `claim_yd_93_1_rema_measure_against_entire_pot` | `Shulchan Arukh, Yoreh De'ah 93:1` | Rema says the required measure is against the entire pot. | measurement_gloss | no |
-| `claim_yd_93_1_after_24h_food_permitted_bad_taste` | `Shulchan Arukh, Yoreh De'ah 93:1` | If twenty-four hours passed before cooking in the meat pot, the taste is detrimental and the cooked food is... | non_ben_yomo_food_permission | no |
-| `claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk` | `Shulchan Arukh, Yoreh De'ah 93:1` | Even after twenty-four hours, the pot may not be used to cook either meat or milk. | utensil_reuse_restriction | no |
-| `claim_yd_93_1_rema_other_foods_permitted` | `Shulchan Arukh, Yoreh De'ah 93:1` | Rema permits cooking other foods in the pot. | other_food_permission | no |
-| `claim_yd_93_1_lid_same_as_pot` | `Shulchan Arukh, Yoreh De'ah 93:1` | The rule of a pot lid is like the rule of the pot itself. | lid_equivalence_rule | no |
-| `claim_yd_93_1_lid_non_ben_yomo_custom_stringency` | `Shulchan Arukh, Yoreh De'ah 93:1` | Some are stringent with a non-ben-yomo lid and treat it as if it were ben-yomo; Rema records that as a cust... | custom_stringency | no |
-| `claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency` | `Shulchan Arukh, Yoreh De'ah 93:1` | Where there is another basis for leniency, Shabbat need, or loss, a non-ben-yomo lid may be permitted like ... | custom_stringency_exception | no |
-| `claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food` | `Shulchan Arukh, Yoreh De'ah 93:1` | If a hot lid from a meat pot is placed on a dairy pot and both are hot with food present, both are forbidden. | hot_lid_transfer_rule | no |
-| `claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates` | `Shulchan Arukh, Yoreh De'ah 93:1` | If the lid is cold and the pot hot, both are forbidden when steam begins under the lid because the lower it... | lower_dominates_steam_rule | no |
-| `claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah` | `Shulchan Arukh, Yoreh De'ah 93:1` | If the lid is hot and the pot cold, everything is permitted, except the food requires kelipah when kelipah ... | hot_upper_cold_lower_boundary | no |
-| `claim_yd_93_1_empty_pot_lid_contact_permitted` | `Shulchan Arukh, Yoreh De'ah 93:1` | If there is no food in the pot, everything is permitted because it is like two pots touching. | empty_pot_contact_permission | no |
-| `claim_yd_93_1_source_chain_ben_yomo_taste_measure_boundary` | `Chullin 97a:4` | Chullin, Zevachim, Rambam, Shakh, Gra, and related commentaries anchor the within-twenty-four-hour meat-pot... | source_chain_absorbed_taste_measure_boundary | no |
-| `claim_yd_93_1_source_chain_non_ben_yomo_reuse_boundary` | `Tur, Yoreh De'ah 93:1` | Tur, Rivash, Shakh, Gra, and later commentaries distinguish after-twenty-four-hour detrimental taste, which... | source_chain_non_ben_yomo_reuse_boundary | no |
-| `claim_yd_93_1_source_chain_lid_custom_cleanability_boundary` | `Turei Zahav on Shulchan Arukh, Yoreh De'ah 93:2` | Taz, Shakh, Baer Hetev, Pitchei Teshuva, Kaf HaChayim, and Ben Ish Hai refine the non-ben-yomo lid stringen... | source_chain_lid_custom_cleanability_boundary | no |
-| `claim_yd_93_1_source_chain_steam_hand_solderet_boundary` | `Siftei Kohen on Shulchan Arukh, Yoreh De'ah 93:5:1` | Shakh, Peri Megadim, Baer Hetev, and Kaf HaChayim clarify that the cold-lid on hot-pot prohibition depends ... | source_chain_steam_heat_threshold_boundary | no |
-| `claim_yd_93_1_source_chain_hot_cold_lid_kelipah_boundary` | `Siftei Kohen on Shulchan Arukh, Yoreh De'ah 93:6:1` | Shakh, Issur VeHeter, Baer Hetev, Gra, Pitchei Teshuva, and later sources distinguish a hot lid on a cold p... | source_chain_hot_cold_lid_kelipah_boundary | no |
+## Second-Pass Claim Summary
+| Claim group | Count | Evidence |
+| --- | ---: | --- |
+| Direct YD 93:1 claims with explicit second-pass outcome | 13 | `source-claims.yaml`, `second-pass-outcomes.yaml` |
+| Source-chain claims added | 5 | `source-claims.yaml`, `linked-source-selection.yaml` |
+| Source refs queryable in provenance | 91 | source module and provenance transcript |
+| Source claims | 18 | source module and provenance scenario |
+| Supports | 20 | source module and provenance scenario |
+
+- Source claims: 18.
+- Supports: 20.
+
+Every first-pass claim and direct rule support is explicitly marked `refined` or `preserved` in `second-pass-outcomes.yaml`; none are silently reused.
+No new public predicates were introduced. The grounding ledger records canonical reuse for source-chain semantics and zero public predicate proposals.
 
 ## XLOG Encoding Summary
 Changed files:
@@ -52,32 +51,30 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1_sources.xlog`
 - `xlog/scenarios/smicha86/u03/yd_93/seif_1/*.xlog`
 - `xlog/evidence/smicha86/u03/yd_93/seif_1/**`
-- `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The scenario files encode expected behavior with XLOG constraints; no transcript/string-substring oracle is used in place of real scenario constraints.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Output rows | Run evidence |
-| --- | --- | --- | --- | --- |
-| positive | Within-24-hours meat-pot/dairy cooking prohibition and whole-pot measure. | XLOG constraints in scenario | 3 | `transcripts/positive.run.txt` |
-| negative | Non-ben-yomo food permission with pot restriction and other-food permission. | XLOG constraints in scenario | 4 | `transcripts/negative.run.txt` |
-| boundary | Lid equivalence, custom stringency, need/loss leniency, hot/cold transfer, kelipah, empty-pot, and source-chain boundaries. | XLOG constraints in scenario | 16 | `transcripts/boundary.run.txt` |
-| conflict | Confirms no unsupported conflict rows are emitted. | XLOG constraints in scenario | 0 | `transcripts/conflict.run.txt` |
-| provenance | Source refs, source claims, and rule-support facts are queryable. | XLOG constraints in scenario | 129 | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Output rows | Run evidence |
+| --- | --- | ---: | --- |
+| positive | Within-24-hours meat-pot/dairy cooking prohibition and whole-pot measure. | 3 | `transcripts/positive.run.txt` |
+| negative | Non-ben-yomo food permission with pot restriction and other-food permission. | 4 | `transcripts/negative.run.txt` |
+| boundary | Lid equivalence, custom stringency, need/loss leniency, hot/cold transfer, kelipah, empty-pot, and source-chain boundaries. | 16 | `transcripts/boundary.run.txt` |
+| conflict | Confirms no unsupported conflict rows are emitted. | 0 | `transcripts/conflict.run.txt` |
+| provenance | Source refs, source claims, and support facts are queryable from the source module. | 129 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u03/yd_93/seif_1/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u03/yd_93/seif_1/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u03/yd_93/seif_1/explain/*.json`
-- Regression evidence: 42 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_93/seif_1/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u03/yd_93/seif_1/evidence-manifest.yaml`
+- `xlog run` and `xlog explain --format json` exited 0 for all five slice scenarios.
+- Official validator: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u03_s93_seif_1 --evidence-dir xlog/evidence/smicha86/u03/yd_93/seif_1 --scenario-dir xlog/scenarios/smicha86/u03/yd_93/seif_1 --module-path xlog/programs --memory-mb 16`.
+- Validation report: `xlog/evidence/smicha86/u03/yd_93/seif_1/validation-report.md`.
+- Regression evidence: 42 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_93/seif_1/regression/`.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source and source-chain expansion.
+- [ ] Selected source-chain refs are sufficient and came through Sefaria MCP.
+- [ ] Direct and source-chain claims match the cited source artifacts.
+- [ ] Second-pass refined outcomes are acceptable.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority worlds, source-chain review world, and boundary cases are faithful.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.
@@ -95,7 +92,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+- approved
+- changes_requested
+- rejected
+- domain_escalation_required
