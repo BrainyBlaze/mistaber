@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s97_seif_2`
 - Branch: `encode/smicha86/u04/yd-97/seif-2`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_97/seif_2/evidence-manifest.yaml`
 
@@ -39,8 +39,8 @@ Every first-pass claim and rule was reviewed after source-chain expansion:
 - `preserved`: internal white-hot heating remains the full ordinary permit boundary.
 - `refined`: the general smeared-oven prohibition now records visible-fat/internal-heating reasoning, sixty/netilah dispute, and partial-heating bedieved boundary.
 - `refined`: the bukhya rule now records the inside-coals/internal-heating requirement from Tur/Taz/Kaf HaChayim/Peri Megadim.
-- `rejected`: none.
-- `escalated`: none.
+- rejected: none.
+- escalated: none.
 
 No public predicates were added; the encoding reused `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `legal_category`, `condition`, `exception_to`, `normative_outcome`, and `conflict`.
 
@@ -67,6 +67,9 @@ The scenario files encode expected behavior with XLOG constraints; the validator
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_97/seif_2/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_97/seif_2/explain/*.json`
 - Direct scenario rows: positive 4, negative 0, boundary 8, conflict 4, provenance 20.
+- Source refs: `28`; Source claims: 10; Supports: 10.
+- Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_97/seif_2/second-pass-outcomes.yaml`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s97_seif_2 --evidence-dir xlog/evidence/smicha86/u04/yd_97/seif_2 --scenario-dir xlog/scenarios/smicha86/u04/yd_97/seif_2 --module-path xlog/programs --memory-mb 16`
 - Regression evidence: 65 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_97/seif_2/regression/`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_97/seif_2/evidence-manifest.yaml`
 
@@ -91,8 +94,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
