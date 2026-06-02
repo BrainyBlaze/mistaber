@@ -2,72 +2,65 @@
 - Slice id: `smicha86_u02_s91_seif_4`
 - Branch: `encode/smicha86/u02/yd-91/seif-4`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_91/seif_4/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:4` after linked source-chain expansion.
-All source material was fetched through Sefaria MCP; direct HTTP retrieval and manual transcription were not used.
+Please validate whether the second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 91:4` after linked commentary/upstream source-chain expansion.
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires final validation after approval.
 
-## Second-Pass Source Chain
+## Source-Chain Expansion
 - Selected linked sources: 65
 - Skipped linked sources: 19
+- Selected source families: Taz/Turei Zahav, Yad Ephraim, Yad Avraham, Shakh/Siftei Kohen, Pesachim, Shulchan Arukh 105, Rambam/Mishneh Torah, Chullin, Ba'er Hetev, Semag, Nazir, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti/Peleti, Rabbi Akiva Eiger, Arukh HaShulchan, and Nekudot HaKesef.
 - Selection artifact: `xlog/evidence/smicha86/u02/yd_91/seif_4/linked-source-selection.yaml`
 - Fetch log: `xlog/evidence/smicha86/u02/yd_91/seif_4/source-fetch-log.yaml`
+- Direct HTTP retrieval: 0
+- Manual/copied source text: 0
+- Selected linked sources missing fetched text or blocker: 0
 
-## Legal Claim Table
-| Claim id | Role | Claim summary |
-| --- | --- | --- |
-| `claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden` | rule | Hot meat and milk mixed together, and even cold meat into hot milk or cold milk into hot meat, are entirely forbidden because the lower item prevails. |
-| `claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling` | boundary | When hot milk falls on cold meat, or hot meat falls into cold milk, the meat is peeled, the remaining meat is permitted, and the milk is entirely permitted. |
-| `claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved` | exception | Rema states that where the meat required peeling, if it was not peeled and was cooked that way, it is permitted after the fact. |
-| `claim_yd_91_4_both_cold_requires_rinsing_then_permitted` | boundary | If meat and milk fell into one another while both were cold, the meat is rinsed and they are permitted. |
-| `claim_yd_91_4_tataah_gavar_origin` | upstream_source | The hot-cold rule is grounded in the sugya where Shmuel holds that the lower item prevails. |
-| `claim_yd_91_4_talmud_hot_cold_kelipah_rinse_ladder` | upstream_source | The Talmudic ladder treats hot into hot and cold into hot as forbidden, hot into cold as requiring peeling, and cold into cold as requiring rinsing. |
-| `claim_yd_91_4_rambam_hot_cold_codification` | upstream_halakhah | Rambam codifies the same hot-hot, cold-into-hot, hot-into-cold, and cold-cold distinctions for meat and milk. |
-| `claim_yd_91_4_kli_rishon_heat_threshold` | boundary | The heat-transfer rule is bounded by kli rishon heat; a kli sheni does not create the same full prohibition. |
-| `claim_yd_91_4_dry_or_absorbed_scope_caveat` | scope_caveat | The strongest all-forbidden result is most straightforward where liquid or sauce transfers taste; dry solid or absorbed-prohibition cases can have narrower kelipah or netilat-makom treatment. |
-| `claim_yd_91_4_hot_upper_kelipah_absorption` | boundary | When the lower item is cold it cools the hot upper, but a small absorption occurs before cooling, so kelipah is required. |
-| `claim_yd_91_4_irui_hot_upper_kelipah_boundary` | boundary | Hot pouring onto a cold lower item remains a kelipah case, including iruy where the stream was interrupted or not interrupted according to the cited discussion. |
-| `claim_yd_91_4_kelipah_bedieved_sixty_dispute` | dispute | Rema's after-the-fact leniency is disputed: some require sixty against the forbidden peel, while others distinguish an unrecognizable or blended peel from a recognizable peel. |
-| `claim_yd_91_4_both_cold_rinse_not_kelipah` | boundary | Cold meat and cheese contact requires rinsing but not kelipah. |
-| `claim_yd_91_4_unrinsed_cold_cooked_sixty_caveat` | caveat | A stricter caveat records that if a cold-contact item was not rinsed and was later cooked, sixty may be required. |
-| `claim_yd_91_4_kelipah_measure_definition` | measurement | The kelipah measure is a substantial peel that can be removed as one layer. |
+## Second-Pass Encoding
+- Source claims: 80
+- XLOG `supports_claim` facts: 88
+- First-pass claims with explicit second-pass outcomes: 4/4
+- First-pass rules with explicit second-pass outcomes: 8/8
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- New public predicate proposals: none
 
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog`
-- `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4_sources.xlog`
-- `xlog/scenarios/smicha86/u02/yd_91/seif_4/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_91/seif_4/**`
-- `xlog/goal-ledger.yaml`
+What changed in the second pass:
+- Preserved hot/hot and lower-hot full-prohibition rules.
+- Preserved hot-upper/cold-lower kelipah treatment and Rema bedieved peeling leniency.
+- Preserved cold/cold rinsing and permission after rinsing.
+- Added tataah gavar source grounding and Talmud/Rambam hot-cold ladder.
+- Added kli-rishon/kli-sheni heat thresholds and dry/absorbed versus liquid/pot scope caveats.
+- Added iruy boundary, kelipah-sixty disputes, unrinsed-cold cooked caveat, and kelipah-measure definition.
+- Isolated source-chain facts in `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4_sources.xlog`.
 
-Source facts are isolated in the `_sources.xlog` module; the normative module keeps only authority/world/condition/exception/conflict/normative rules.
-
-## Validation Scenarios
-| Scenario | Purpose | Run evidence |
-| --- | --- | --- |
-| positive | Both-hot and cold-into-hot cases include Talmud/Rambam/kli-rishon/liquid scope grounding. | `transcripts/positive.run.txt` |
-| negative | Both-cold contact remains rinse-and-permit, with Chullin/Rambam no-kelipah grounding. | `transcripts/negative.run.txt` |
-| boundary | Hot-upper kelipah, iruy, kli-sheni, dry-solid, and kelipah-measure boundaries are queryable. | `transcripts/boundary.run.txt` |
-| conflict | Rema bedieved leniency is exposed alongside sixty/recognizable-kelipah and unrinsed-cold caveats. | `transcripts/conflict.run.txt` |
-| provenance | Selected source-chain claims and support facts are queryable from the source module. | `transcripts/provenance.run.txt` |
+## Evidence Files
+- Source claims: `xlog/evidence/smicha86/u02/yd_91/seif_4/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_91/seif_4/second-pass-outcomes.yaml`
+- Grounding ledger: `xlog/evidence/smicha86/u02/yd_91/seif_4/grounding-ledger.yaml`
+- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_4/validation-report.md`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.xlog`
+- Source-chain program: `xlog/programs/corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_91/seif_4/*.xlog`
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u02/yd_91/seif_4/validation-report.md`
+- Runner: `python xlog/tools/run_xlog_slice_validation.py ... --memory-mb 16`
+- Scenario rows: positive 7, negative 4, boundary 11, conflict 13, provenance 168
 - `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_91/seif_4/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_4/explain/*.json`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_91/seif_4/evidence-manifest.yaml`
+- `xlog explain --format json` evidence: `xlog/evidence/smicha86/u02/yd_91/seif_4/explain/*.json`
 
-## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source chain.
-- [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
-- [ ] Ontology reuse is acceptable.
-- [ ] Validation scenarios cover the meaningful cases.
-- [ ] Evidence links are complete.
+## Production Gates
+- Direct non-MCP source retrieval count: 0
+- Selected linked sources missing fetched text or blocker: 0
+- First-pass claims/rules without second-pass outcome: 0/0
+- Public predicate grounding coverage: 100%
+- High-confidence canonical reuse: 100%
+- Rule-to-source and rule-to-provenance coverage: 100%
+- Scenario pass rate before human review: 100%
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates: green
 
 ## Required Verdict
 Paste one verdict block in a PR comment:
@@ -84,5 +77,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`
