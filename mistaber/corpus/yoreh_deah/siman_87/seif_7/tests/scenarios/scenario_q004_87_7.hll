@@ -1,0 +1,18 @@
+% scenario_q004_87_7.hll
+% Q-87-7-004 (machloket): Ben pekuah cooked in milk — d'oraita in ashk_ah (AH §28).
+% Expected: ashk_ah asserts issur(achiila, d_oraita) via r_ben_pekua_doraita_ashk_ah.
+% Source: AH YD 87:28, Nodeh BiYehuda Tinyana §36
+
+food(bp_animal).
+food_type(bp_animal, beheima).
+food_part_type(bp_animal, ben_pekua).
+food(milk_bp).
+food_type(milk_bp, chalav).
+mixture(m4).
+contains(m4, bp_animal).
+contains(m4, milk_bp).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_shlil/1)
+@show(is_basar_for_bb/1)

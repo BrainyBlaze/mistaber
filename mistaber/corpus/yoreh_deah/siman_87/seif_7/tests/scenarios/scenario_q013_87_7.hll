@@ -1,0 +1,25 @@
+% scenario_q013_87_7.hll
+% Q-87-7-013 (boundary): Moach vs etzem — explicit moach gives d'oraita; plain bone gives d'rabanan.
+% Two foods in same mixture to demonstrate the sharp distinction.
+% Expected: moach_e → is_moach → beheima → d'oraita; plain_bone → d'rabanan only.
+% Source: SA YD 87:7, Shach §22, AH §29
+
+food(moach_e).
+food_part_type(moach_e, moach).
+food(plain_bone).
+food_type(plain_bone, non_basar_behema_part).
+food_part_type(plain_bone, atzamot).
+food(milk_13).
+food_type(milk_13, chalav).
+mixture(m13a).
+contains(m13a, moach_e).
+contains(m13a, milk_13).
+mixture(m13b).
+contains(m13b, plain_bone).
+contains(m13b, milk_13).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_moach/1)
+@show(is_beheima_chalav_mixture/1)
+@show(is_non_basar_part_chalav_mixture/1)

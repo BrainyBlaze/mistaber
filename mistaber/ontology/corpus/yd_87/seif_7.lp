@@ -17,6 +17,8 @@
 
 % Encoding note: ED-87-7-004c: Hollow bone + marrow: moach (marrow) = basar mamash = d'oraita (AH 29). If bone usually_has_marrow(B) in dairy dish, safek whether marrow dissolved. AH: safek d'oraita l'chumra. Machloket: Minchat Yaakov responsa 16 (machmir) vs Belei Yosef responsa 99 (meikel, lo machzikinun issura). PMG sides with machmir. Encoded via usually_has_marrow(F) to is_marrow_safek_doraita(M) to asserts with safek annotation.
 
+% Encoding note: ED-87-7-004b: Special skins override heter hanaah -- safek d'oraita l'chumra applies. not is_special_skin_chalav_mixture guards against contradictory heter+issur holds for same mixture.
+
 % Encoding note: ED-87-7-006: Bone hardness distinction for bitul (shishim). AH YD 87:29: soft bone (rakhim) in dairy requires 60x bitul bedieved; hard bone (kashim) alone does not require shishim bedieved. Both bone types have d'rabanan issur (no distinction in issur level). Encoded via bone_texture sort (kashim/rakhim), mixture_has_soft_bone helper, and requires_shishim_bitul predicate asserted in ashk_ah world. SA 87:7 does not address bitul -- this is AH's own ruling (ken nire li). Not encoded in mechaber/rema as neither addresses bitul for bones. Alternative rejected: splitting atzamot enum into atzamot_kashim/atzamot_rakhim would break existing tests and conflate issur-level and bitul-level distinctions.
 
 % Encoding note: ED-87-7-005: Moach () as explicit food_part_type. AH YD 87:29: moach = basar mamash = d'oraita for basar bechalav. When moach is explicitly declared as food entity (food_part_type moach), food_type(F, beheima) is derived -> d'oraita via is_beheima_chalav_mixture. Distinct from usually_has_marrow (safek case -- bone may contain dissolved moach). Two separate encoding paths: explicit moach -> direct d'oraita; hollow bone -> safek d'oraita via is_marrow_safek_doraita. Alternative rejected: OWA-based derives() would create inconsistency with rest of corpus using asserts() pattern.
@@ -189,8 +191,8 @@ asserts_rule(mechaber, issur(achiila, M, d_rabanan), r_non_basar_part_issur_achi
 asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
 asserts_rule(mechaber, issur(bishul, M, d_rabanan), r_non_basar_part_issur_bishul) :- is_non_basar_part_chalav_mixture(M).
 %!trace_rule {"r_non_basar_part_heter_hanaah: asserts derived"}
-asserts(mechaber, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
-asserts_rule(mechaber, heter(hanaah, M), r_non_basar_part_heter_hanaah) :- is_non_basar_part_chalav_mixture(M).
+asserts(mechaber, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_non_basar_part_heter_hanaah) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 %!trace_rule {"r_special_skin_issur_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
 asserts_rule(mechaber, issur(achiila, M, d_oraita), r_special_skin_issur_achiila) :- is_special_skin_chalav_mixture(M).
@@ -207,8 +209,8 @@ asserts_rule(rema, issur(achiila, M, d_rabanan), r_non_basar_part_issur_achiila_
 asserts(rema, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
 asserts_rule(rema, issur(bishul, M, d_rabanan), r_non_basar_part_issur_bishul_rema) :- is_non_basar_part_chalav_mixture(M).
 %!trace_rule {"r_non_basar_part_heter_hanaah_rema: asserts derived"}
-asserts(rema, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
-asserts_rule(rema, heter(hanaah, M), r_non_basar_part_heter_hanaah_rema) :- is_non_basar_part_chalav_mixture(M).
+asserts(rema, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
+asserts_rule(rema, heter(hanaah, M), r_non_basar_part_heter_hanaah_rema) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 %!trace_rule {"r_special_skin_issur_achiila_rema: asserts derived"}
 asserts(rema, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
 asserts_rule(rema, issur(achiila, M, d_oraita), r_special_skin_issur_achiila_rema) :- is_special_skin_chalav_mixture(M).
@@ -228,8 +230,8 @@ asserts_rule(ashk_ah, issur(achiila, M, d_rabanan), r_non_basar_part_issur_achii
 asserts(ashk_ah, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
 asserts_rule(ashk_ah, issur(bishul, M, d_rabanan), r_non_basar_part_issur_bishul_ashk_ah) :- is_non_basar_part_chalav_mixture(M).
 %!trace_rule {"r_non_basar_part_heter_hanaah_ashk_ah: asserts derived"}
-asserts(ashk_ah, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
-asserts_rule(ashk_ah, heter(hanaah, M), r_non_basar_part_heter_hanaah_ashk_ah) :- is_non_basar_part_chalav_mixture(M).
+asserts(ashk_ah, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
+asserts_rule(ashk_ah, heter(hanaah, M), r_non_basar_part_heter_hanaah_ashk_ah) :- is_non_basar_part_chalav_mixture(M), not is_special_skin_chalav_mixture(M).
 %!trace_rule {"r_special_skin_issur_achiila_ashk_ah: asserts derived"}
 asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
 asserts_rule(ashk_ah, issur(achiila, M, d_oraita), r_special_skin_issur_achiila_ashk_ah) :- is_special_skin_chalav_mixture(M).

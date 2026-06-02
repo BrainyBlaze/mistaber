@@ -1,0 +1,27 @@
+% scenario_q014_87_7.hll
+% Q-87-7-014 (boundary): Kashe vs rakh bones — same d'rabanan issur, different bitul threshold (AH §29).
+% Expected: both have d'rabanan issur; only rakh triggers requires_shishim_bitul in ashk_ah.
+% Source: PMG SD 87:22:1, AH YD 87:29
+
+food(rakh_bone).
+food_type(rakh_bone, non_basar_behema_part).
+food_part_type(rakh_bone, atzamot).
+bone_texture(rakh_bone, rakhim).
+food(kashe_bone).
+food_type(kashe_bone, non_basar_behema_part).
+food_part_type(kashe_bone, atzamot).
+bone_texture(kashe_bone, kashim).
+food(milk_14).
+food_type(milk_14, chalav).
+mixture(m14a).
+contains(m14a, rakh_bone).
+contains(m14a, milk_14).
+mixture(m14b).
+contains(m14b, kashe_bone).
+contains(m14b, milk_14).
+
+@show(holds/2)
+@show(asserts/2)
+@show(mixture_has_soft_bone/1)
+@show(requires_shishim_bitul/1)
+@show(is_non_basar_part_chalav_mixture/1)

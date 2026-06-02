@@ -1,0 +1,27 @@
+% scenario_q015_87_7.hll
+% Q-87-7-015 (safek): Special skin + milk — safek extends to hanaah per PMG SD 87:22:2.
+% Expected: issur(achiila, d_oraita) AND issur(hanaah, d_oraita) both asserted by mechaber.
+% Contrast: shilya/gidin/atzamot have heter(hanaah); special skins do not.
+% Source: PMG SD 87:22:2, PT §15
+
+food(or_tachat_alya_f).
+food_type(or_tachat_alya_f, non_basar_behema_part).
+food_part_type(or_tachat_alya_f, or_tachat_alya).
+food(milk_15).
+food_type(milk_15, chalav).
+mixture(m15).
+contains(m15, or_tachat_alya_f).
+contains(m15, milk_15).
+
+food(shilya_15).
+food_type(shilya_15, non_basar_behema_part).
+food_part_type(shilya_15, shilya).
+mixture(m15b).
+contains(m15b, shilya_15).
+contains(m15b, milk_15).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_special_skin/1)
+@show(is_special_skin_chalav_mixture/1)
+@show(is_non_basar_part_chalav_mixture/1)

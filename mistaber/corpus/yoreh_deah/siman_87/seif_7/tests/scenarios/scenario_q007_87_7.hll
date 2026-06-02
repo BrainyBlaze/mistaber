@@ -1,0 +1,18 @@
+% scenario_q007_87_7.hll
+% Q-87-7-007 (positive): Explicit moach as food entity in dairy dish — d'oraita without safek.
+% Expected: is_moach fired; food_type(beheima) derived; issur(achiila, d_oraita) without safek path.
+% Source: AH YD 87:29 (moach = basar mamash)
+
+food(moach_f).
+food_part_type(moach_f, moach).
+food(cream_f).
+food_type(cream_f, chalav).
+mixture(m7).
+contains(m7, moach_f).
+contains(m7, cream_f).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_moach/1)
+@show(is_basar_for_bb/1)
+@show(is_beheima_chalav_mixture/1)

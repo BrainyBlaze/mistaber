@@ -1,0 +1,20 @@
+% scenario_q010_87_7.hll
+% Q-87-7-010 (negative): Hard non-hollow bone (no marrow) in dairy — no safek d'oraita from moach.
+% Expected: NO is_hollow_bone_mixture, NO is_marrow_safek_doraita; only d'rabanan.
+% Source: AH YD 87:29 (hollow bone reasoning requires is_hollow_bone marker)
+
+food(hard_closed_bone).
+food_type(hard_closed_bone, non_basar_behema_part).
+food_part_type(hard_closed_bone, atzamot).
+bone_texture(hard_closed_bone, kashim).
+food(milk_hb).
+food_type(milk_hb, chalav).
+mixture(m10).
+contains(m10, hard_closed_bone).
+contains(m10, milk_hb).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_hollow_bone_mixture/1)
+@show(is_marrow_safek_doraita/1)
+@show(is_non_basar_part_chalav_mixture/1)

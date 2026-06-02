@@ -1,0 +1,18 @@
+% scenario_q011_87_7.hll
+% Q-87-7-011 (positive/inheritance): Shlil in ashk_mb world — d'oraita via world inheritance.
+% Rema left no gloss; Mechaber's ruling passes to Ashkenazi posek via world graph.
+% Expected: holds(issur(achiila, m11, d_oraita), ashk_mb) via inheritance chain.
+% Source: SA YD 87:7
+
+food(shlil_mb).
+food_type(shlil_mb, beheima).
+food_part_type(shlil_mb, shlil).
+food(milk_mb).
+food_type(milk_mb, chalav).
+mixture(m11).
+contains(m11, shlil_mb).
+contains(m11, milk_mb).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)

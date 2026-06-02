@@ -1,0 +1,21 @@
+% scenario_q006_87_7.hll
+% Q-87-7-006 (safek): Hollow bone + usually_has_marrow in dairy — safek d'oraita (AH §29).
+% Expected: is_hollow_bone_mixture + is_marrow_safek_doraita; issur(achiila, d_oraita) asserted.
+% Machloket: MY §16 (machmir) vs BYY §99 (meikel).
+% Source: AH YD 87:29, PMG SD 87:22:1, MY §16, BYY §99
+
+food(hollow_femur).
+food_type(hollow_femur, non_basar_behema_part).
+food_part_type(hollow_femur, atzamot).
+is_hollow_bone(hollow_femur).
+usually_has_marrow(hollow_femur).
+food(butter_f).
+food_type(butter_f, chalav).
+mixture(m6).
+contains(m6, hollow_femur).
+contains(m6, butter_f).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_hollow_bone_mixture/1)
+@show(is_marrow_safek_doraita/1)
