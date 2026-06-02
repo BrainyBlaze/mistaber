@@ -1,92 +1,79 @@
 # Mistaber XLOG Human Validation PR
+
 - Slice id: `smicha86_u02_s105_seif_9`
 - Branch: `encode/smicha86/u02/yd-105/seif-9`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u02/yd_105/seif_9/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 105:9`.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP.
+Please validate whether the second-pass XLOG encoding faithfully represents `Shulchan Arukh, Yoreh De'ah 105:9` after commentary and upstream source-chain expansion.
 
-## Sources From Sefaria MCP
-| Source ref | MCP evidence file | Version or language notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 105:9` | `xlog/evidence/smicha86/u02/yd_105/seif_9/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | `claim_yd_105_9_meliah_like_hot_kelipah`, `claim_yd_105_9_actual_chelev_requires_sixty`, `claim_yd_105_9_other_pieces_require_individual_sixty`, `claim_yd_105_9_touch_uncertainty_rules`, `claim_yd_105_9_rema_all_meliah_sixty_custom`, `claim_yd_105_9_rema_nonfat_issur_kelipah_exception` |
-| `Shulchan Arukh, Yoreh De'ah 105:9` | `xlog/evidence/smicha86/u02/yd_105/seif_9/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| `Shulchan Arukh, Yoreh De'ah 105:9` | `xlog/evidence/smicha86/u02/yd_105/seif_9/sources/seif-links.json` | Commentary and link inventory | same |
+Approval is semantic approval of the law encoding at the commit listed above; merge still requires post-review machine validation.
 
-## Second-Pass Source Chain
+## Second-Pass Source-Chain Expansion
+This update expands the source chain for `Shulchan Arukh, Yoreh De'ah 105:9`, reruns source-claim decomposition, reruns ontology grounding, refreshes XLOG scenarios, and records second-pass outcomes for every first-pass claim and rule.
+
+- Parsed existing `sources/seif-links.json`.
+- Selected 142 relevant linked sources after major-source triage; skipped 21 with reasons in `linked-source-selection.yaml`.
+- Fetched selected linked texts only through Sefaria MCP; direct HTTP/manual source retrieval count is 0.
+- Updated source claims to 148 total source claims with 154 rule-support links.
+- Recorded second-pass outcomes for 6 first-pass claims and 12 first-pass rules; missing second-pass outcomes: 0.
+- Public predicate grounding coverage is 14/14 with high-confidence canonical reuse complete.
+
+Selected source families include Shulchan Arukh cross-references, Taz, Yad Avraham, Shakh, Chullin, Pesachim, Rambam/Mishneh Torah, Sefer Mitzvot Gadol, Ba'er Hetev, Kaf HaChayim, Beur HaGra, Be'er HaGolah, Pitchei Teshuva, Pri Megadim, Kereti, R. Akiva Eiger, Arukh HaShulchan, and Nekudot HaKesef.
+
+## What Changed In The Second Pass
+- Salting to an inedible-because-of-salt level is encoded as hot enough to require kelipah.
+- Actual chelev salted with meat is encoded as requiring sixty against the chelev.
+- Other pieces salted together require individual sixty and do not combine without gravy.
+- Touch uncertainty is represented with separate outcomes for possible touch to all pieces and known-one-touched majority cases.
+- Rema's custom to measure salting with sixty like cooking is represented as an authority custom.
+- Rema's non-fatty prohibition exception, including chametz on Pesach, remains kelipah-only.
+- Source-chain facts are isolated in `smicha86_u02_s105_seif_9_sources.xlog` with one source-chain provenance support rule so normative scenario evaluation stays separate from source-chain provenance output.
+
+## Evidence Files
 - Linked source selection: `xlog/evidence/smicha86/u02/yd_105/seif_9/linked-source-selection.yaml`
-- Second-pass outcome ledger: `xlog/evidence/smicha86/u02/yd_105/seif_9/second-pass-outcomes.yaml`
-- Selected linked sources: 142; skipped linked sources: 21
-- Mandatory re-encoding status: source-chain-expanded, with source claims and provenance scenario refreshed.
-
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_105_9_meliah_like_hot_kelipah` | `YD 105:9` | Salted food inedible because of salt is treated as hot and forbids kelipah. | rule | no |
-| `claim_yd_105_9_actual_chelev_requires_sixty` | `YD 105:9` | Actual chelev salted with meat requires sixty against the chelev. | boundary | no |
-| `claim_yd_105_9_other_pieces_require_individual_sixty` | `YD 105:9` | Other pieces salted together each require individual sixty and do not combine without gravy. | rule | no |
-| `claim_yd_105_9_touch_uncertainty_rules` | `YD 105:9` | Unknown possible touch to all pieces forbids all; known one touched but unknown which permits all by majority. | boundary | no |
-| `claim_yd_105_9_rema_all_meliah_sixty_custom` | `YD 105:9` | Rema records the custom to measure salting with sixty like cooking when fattiness status is uncertain. | authority_custom | no |
-| `claim_yd_105_9_rema_nonfat_issur_kelipah_exception` | `YD 105:9` | Rema excludes non-fatty prohibitions such as chametz on Pesach from the salting-sixty custom; kelipah suffices. | exception | no |
-
-## XLOG Encoding Summary
-Changed files:
-- `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.xlog`
-- `xlog/scenarios/smicha86/u02/yd_105/seif_9/*.xlog`
-- `xlog/evidence/smicha86/u02/yd_105/seif_9/**`
-- `xlog/goal-ledger.yaml`
-
-Public predicates used:
-| Predicate | Arity | Canonical catalog entry | Grounding decision | Evidence |
-| --- | --- | --- | --- | --- |
-| `source_ref` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `source_claim` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `supports_claim` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `authority` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `world` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `holds_in` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `item` | 1 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `legal_category` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `condition` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `exception_to` | 2 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `normative_outcome` | 4 | yes | auto_reuse | `grounding-ledger.yaml` |
-| `conflict` | 3 | yes | auto_reuse | `grounding-ledger.yaml` |
-
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
-
-## Ontology Grounding
-Grounding ledger:
-- `xlog/evidence/smicha86/u02/yd_105/seif_9/grounding-ledger.yaml`
-
-New public ontology deltas: none.
-
-## Validation Scenarios
-| Scenario | Purpose | Validation model | Run evidence |
-| --- | --- | --- | --- |
-| positive | Salting-as-hot kelipah and actual-chelev sixty requirements. | XLOG constraints in scenario | `transcripts/positive.run.txt` |
-| negative | Non-fatty chametz-on-Pesach salting requires only kelipah and not the Rema sixty custom. | XLOG constraints in scenario | `transcripts/negative.run.txt` |
-| boundary | Individual-sixty and touch-uncertainty boundaries for other salted pieces. | XLOG constraints in scenario | `transcripts/boundary.run.txt` |
-| conflict | Mechaber individual-sixty/no-combination and Rema total-sixty custom are represented as a conflict. | XLOG constraints in scenario | `transcripts/conflict.run.txt` |
-| provenance | Source claims and rule-support facts are queryable. | XLOG constraints in scenario | `transcripts/provenance.run.txt` |
-
-## Machine Validation Evidence
+- Source fetch log: `xlog/evidence/smicha86/u02/yd_105/seif_9/source-fetch-log.yaml`
+- Source claims: `xlog/evidence/smicha86/u02/yd_105/seif_9/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u02/yd_105/seif_9/second-pass-outcomes.yaml`
+- Ontology grounding: `xlog/evidence/smicha86/u02/yd_105/seif_9/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u02/yd_105/seif_9/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_9/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u02/yd_105/seif_9/explain/*.json`
-- Regression evidence: `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_8/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_9/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_10/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_87_seif_11/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_1/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_2/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_3/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_4/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_5/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_6/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_7/qa-run.yaml`, `xlog/evidence/smicha86/u02/yd_105/seif_9/regression/yd_105_seif_8/qa-run.yaml`
-- Final artifact manifest: `xlog/evidence/smicha86/u02/yd_105/seif_9/evidence-manifest.yaml`
+- QA run: `xlog/evidence/smicha86/u02/yd_105/seif_9/qa-run.yaml`
+- XLOG program: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.xlog`
+- Source-chain XLOG module: `xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9_sources.xlog`
+- Scenarios: `xlog/scenarios/smicha86/u02/yd_105/seif_9/*.xlog`
+- Run transcripts: `xlog/evidence/smicha86/u02/yd_105/seif_9/transcripts/*.run.txt`
+- Explain JSON: `xlog/evidence/smicha86/u02/yd_105/seif_9/explain/*.json`
+
+## Machine Validation
+Real XLOG validation was rerun with `xlog/tools/run_xlog_slice_validation.py --memory-mb 16`.
+
+| Scenario | Rows | Status |
+| --- | ---: | --- |
+| positive | 4 | pass |
+| negative | 1 | pass |
+| boundary | 5 | pass |
+| conflict | 7 | pass |
+| provenance | 302 | pass |
+
+Regression rerun: YD 87:1 through YD 87:11, YD 105:1, YD 105:2, YD 105:3, YD 105:4, YD 105:5, YD 105:6, YD 105:7, and YD 105:8 all passed.
+
+## Production Gates
+- Direct non-MCP source retrieval count: 0.
+- Selected linked sources missing fetched text or blocker: 0.
+- First-pass claims/rules without second-pass outcome: 0.
+- Public predicate grounding coverage: 100%.
+- High-confidence canonical reuse: 100%.
+- Rule-to-source and rule-to-provenance coverage: 100%.
+- Scenario pass rate before human review: 100%.
+- V1, V1a, V2, V3, V3a, V4, V5, V6, and V7 readiness gates are green or pending only on human verdict.
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source.
+- [ ] Legal claims match the cited source chain.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority, dispute, custom, and exception handling are faithful where relevant.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.
@@ -106,5 +93,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`
