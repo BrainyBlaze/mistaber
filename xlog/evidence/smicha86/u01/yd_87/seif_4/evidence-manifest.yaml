@@ -1,7 +1,7 @@
 slice_id: smicha86_u01_s87_seif_4
 branch: encode/smicha86/u01/yd-87/seif-4
 commit: latest_branch_revision
-generated_at: '2026-05-31T10:41:52Z'
+generated_at: '2026-06-02T18:40:04+00:00'
 source:
   fetch_log: xlog/evidence/smicha86/u01/yd_87/seif_4/source-fetch-log.yaml
   source_claims: xlog/evidence/smicha86/u01/yd_87/seif_4/source-claims.yaml
@@ -26,6 +26,30 @@ source:
   - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_87_8_1.json
   - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_87_5.json
   linked_source_selection: xlog/evidence/smicha86/u01/yd_87/seif_4/linked-source-selection.yaml
+  linked_source_artifacts:
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_87_5.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_87_7_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_87_8_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_29_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_30_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_31_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_32_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_33_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_34_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_87_36_1.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_87_9.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_87_10.json
+  - xlog/evidence/smicha86/u01/yd_87/seif_4/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_87_7.json
+  source_basis_note: Direct seif plus selected commentary/upstream source-chain texts
+    fetched through Sefaria MCP.
+  source_integrity:
+    all_sources_from_sefaria_mcp: true
+    direct_http_used: false
+    manual_transcription_used: false
+    selected_linked_sources_count: 13
+    skipped_linked_sources_count: 19
+    fetched_but_skipped_sources_count: 1
+    selected_linked_sources_missing_text_or_blocker: 0
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u01/yd_87/seif_4/grounding-ledger.yaml
   catalog_files:
@@ -47,6 +71,7 @@ xlog:
     qa_set: xlog/evidence/smicha86/u01/yd_87/seif_4/qa-set.yaml
   machine_oracle: scenario-local XLOG constraints
   second_pass_outcomes: xlog/evidence/smicha86/u01/yd_87/seif_4/second-pass-outcomes.yaml
+  second_pass_reencoding: true
 validation:
   validation_model: real_xlog_scenarios_only
   qa_set: xlog/evidence/smicha86/u01/yd_87/seif_4/qa-set.yaml
@@ -108,3 +133,45 @@ traceability:
   human_verdict_complete: false
   commentary_source_chain_complete: true
   second_pass_outcome_complete: true
+  selected_linked_sources_count: 13
+  skipped_linked_sources_count: 19
+  selected_linked_sources_missing_text_or_blocker: 0
+  direct_non_mcp_source_count: 0
+  public_predicate_coverage_complete: true
+  rule_source_coverage_complete: true
+  scenario_validation_status: pass
+  first_pass_outcomes_complete: true
+  ready_for_human_review_after_second_pass: true
+readiness_gates:
+  V1_source_gate:
+    status: pass
+    evidence: source-fetch-log.yaml, source-claims.yaml
+  V1a_commentary_source_chain_gate:
+    status: pass
+    selected_linked_sources_count: 13
+    skipped_linked_sources_count: 19
+    direct_http_used: false
+  V2_ontology_grounding_gate:
+    status: pass
+    evidence: grounding-ledger.yaml
+  V3_static_xlog_gate:
+    status: pass
+    evidence: explain/*.json
+  V3a_second_pass_reencoding_gate:
+    status: pass
+    evidence: second-pass-outcomes.yaml
+  V4_runtime_scenario_gate:
+    status: pass
+    evidence: qa-run.yaml, transcripts/*.run.txt
+  V5_provenance_gate:
+    status: pass
+    evidence: provenance scenario and source_claim facts
+  V6_epistemic_boundary_gate:
+    status: pass
+    evidence: no epistemic literals used
+  V7_human_review_gate:
+    status: ready_for_human_review
+    evidence: review/pr-body.md
+  V8_merge_validation_gate:
+    status: not_run_until_human_approval
+    evidence: blocked by awaiting-human state
