@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s95_seif_7`
 - Branch: `encode/smicha86/u04/yd-95/seif-7`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_95/seif_7/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -49,7 +49,6 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_7.xlog`
 - `xlog/scenarios/smicha86/u04/yd_95/seif_7/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_95/seif_7/**`
-- `xlog/goal-ledger.yaml`
 
 The program uses existing canonical predicates: `source_ref`, `source_claim`, `supports_claim`, `authority`, `world`, `holds_in`, `legal_category`, `condition`, `exception_to`, `conflict`, and `normative_outcome`. No new public predicate proposal was introduced.
 
@@ -68,6 +67,8 @@ The program uses existing canonical predicates: `source_ref`, `source_claim`, `s
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_95/seif_7/transcripts/*.run.txt`
 - `xlog explain --format json` evidence: `xlog/evidence/smicha86/u04/yd_95/seif_7/explain/*.json`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_95/seif_7/evidence-manifest.yaml`
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s95_seif_7 --evidence-dir xlog/evidence/smicha86/u04/yd_95/seif_7 --scenario-dir xlog/scenarios/smicha86/u04/yd_95/seif_7 --module-path xlog/programs --memory-mb 16`
+- Source refs: 27. Source claims: 10. Supports: 10. Selected linked sources: 13. Skipped linked sources: 0.
 
 ## Reviewer Checklist
 - [ ] Source references are sufficient and came through Sefaria MCP.
@@ -89,7 +90,4 @@ human_verdict:
   reviewer: "<github-handle>"
   reviewed_at: "<iso8601>"
 ```
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
