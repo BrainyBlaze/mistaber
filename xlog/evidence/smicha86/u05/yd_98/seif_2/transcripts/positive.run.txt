@@ -1,16 +1,18 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json --memory-mb 16
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
-| computed_0 | c0                                                 | computed_2                                               | computed_3                                               |
-+------------+----------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
-| mechaber   | case_same_species_spilled_known_permitted_majority | permitted_by_known_majority_same_species                 | claim_yd_98_2_same_species_known_majority_permitted      |
-| mechaber   | case_mixed_species_same_type_majority_spilled      | view_unlike_species_as_absent                            | claim_yd_98_2_mixed_species_same_type_majority_permitted |
-| mechaber   | case_mixed_species_same_type_majority_spilled      | permitted_by_same_species_majority_after_removing_unlike | claim_yd_98_2_mixed_species_same_type_majority_permitted |
-+------------+----------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
++--------------+----------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------+
+| computed_0   | c0                                                 | computed_2                                                | computed_3                                               |
++--------------+----------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------+
+| mechaber     | case_same_species_spilled_known_permitted_majority | permitted_by_known_majority_same_species                  | claim_yd_98_2_same_species_known_majority_permitted      |
+| mechaber     | case_mixed_species_same_type_majority_spilled      | view_unlike_species_as_absent                             | claim_yd_98_2_mixed_species_same_type_majority_permitted |
+| mechaber     | case_mixed_species_same_type_majority_spilled      | permitted_by_same_species_majority_after_removing_unlike  | claim_yd_98_2_mixed_species_same_type_majority_permitted |
+| source_chain | case_same_species_spilled_known_permitted_majority | source_chain_same_species_known_majority_safek_derabbanan | claim_yd_98_2_source_chain_rt_safek_derabbanan_deoraita  |
+| taz          | case_mixed_species_same_type_majority_spilled      | taz_permitted_mixed_species_by_removing_unlike            | claim_yd_98_2_source_chain_mixed_species_taz_leniency    |
++--------------+----------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------+
 
 [stderr]
-{"total_ms":1719,"strata":[{"stratum":0,"rules":61,"recursive":false,"iterations":1,"duration_ms":1612,"ops":[{"op":"filter","calls":25,"duration_ms":10},{"op":"join","calls":18,"duration_ms":4},{"op":"scan","calls":79,"duration_ms":11},{"op":"project","calls":7,"duration_ms":1},{"op":"union","calls":61,"duration_ms":1580}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":106,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":104},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 42 interned (3103 bytes)
+{"total_ms":14047,"strata":[{"stratum":0,"rules":221,"recursive":false,"iterations":1,"duration_ms":13973,"ops":[{"op":"union","calls":221,"duration_ms":13810},{"op":"scan","calls":265,"duration_ms":81},{"op":"filter","calls":59,"duration_ms":49},{"op":"project","calls":15,"duration_ms":6},{"op":"join","calls":44,"duration_ms":16}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":74,"ops":[{"op":"diff","calls":2,"duration_ms":72},{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":5}
+Symbols: 256 interned (20320 bytes)

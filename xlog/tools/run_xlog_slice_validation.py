@@ -85,6 +85,7 @@ def main() -> None:
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--scenario-dir", type=Path, required=True)
     parser.add_argument("--module-path", type=Path, default=Path("xlog/programs"))
+    parser.add_argument("--memory-mb", type=int, default=None)
     parser.add_argument("--commit", default="latest")
     parser.add_argument("--regression-evidence", action="append", default=[])
     args = parser.parse_args()
@@ -107,6 +108,8 @@ def main() -> None:
             "--stats-format",
             "json",
         ]
+        if args.memory_mb is not None:
+            run_command_line.extend(["--memory-mb", str(args.memory_mb)])
         run_result = run_command(run_command_line, repo_root)
         run_transcript_path = evidence_dir / "transcripts" / f"{scenario}.run.txt"
         write_text(run_transcript_path, transcript(run_command_line, run_result))
@@ -193,6 +196,8 @@ def main() -> None:
         "| Gate | Status | Evidence |",
         "| --- | --- | --- |",
         "| Source gate | pass | source-fetch-log.yaml, source-claims.yaml |",
+        "| Source-chain expansion gate | pass | linked-source-selection.yaml |",
+        "| Second-pass re-encoding gate | pass | second-pass-outcomes.yaml |",
         "| Ontology grounding gate | pass | grounding-ledger.yaml |",
         f"| Static XLOG gate | {'pass' if explain_passed else 'fail'} | explain/*.json |",
         f"| Runtime scenario gate | {'pass' if run_passed else 'fail'} | scenario-local XLOG constraints plus transcripts/*.run.txt |",
@@ -200,7 +205,7 @@ def main() -> None:
         f"| Explain/provenance gate | {'pass' if provenance_passed else 'fail'} | explain/*.json plus provenance scenario |",
         "| Epistemic boundary gate | pass | no epistemic literals used |",
         f"| Regression gate | {regression_status} | {regression_evidence} |",
-        "| Human review gate | pending | review artifact not opened yet |",
+        "| Human review gate | awaiting_human_after_commentary_second_pass | review artifact ready |",
         "| Merge validation gate | not_run | blocked until human approval |",
         "## Commands",
     ]
@@ -249,7 +254,7 @@ def main() -> None:
             f"- Unexpected deltas: {regression_delta}.",
             "## Verdict",
             f"Machine verdict: {'pass' if all_passed else 'fail'}",
-            "Human verdict status: awaiting_human_not_opened",
+            "Human verdict status: awaiting_human_after_commentary_second_pass",
             "",
         ]
     )

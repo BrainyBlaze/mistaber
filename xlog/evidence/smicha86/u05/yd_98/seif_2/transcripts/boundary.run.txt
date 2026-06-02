@@ -1,17 +1,27 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json --memory-mb 16
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-------------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------+
-| computed_0 | c0                                                    | computed_2                                       | computed_3                                                   |
-+------------+-------------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------+
-| mechaber   | case_same_species_spilled_unknown_permitted_majority  | forbidden_without_known_majority_same_species    | claim_yd_98_2_same_species_no_known_majority_forbidden       |
-| mechaber   | case_unlike_species_spilled_known_permitted_majority  | forbidden_unlike_species_without_sixty_certainty | claim_yd_98_2_unlike_species_spilled_forbidden_even_majority |
-| rema       | case_same_name_different_taste_spilled_known_majority | classified_same_species_by_name                  | claim_yd_98_2_rema_same_species_by_name_not_taste            |
-| rema       | case_same_name_different_taste_spilled_known_majority | taste_difference_ignored_for_same_species        | claim_yd_98_2_rema_same_species_by_name_not_taste            |
-+------------+-------------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------+
++--------------+-------------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+| computed_0   | c0                                                    | computed_2                                                    | computed_3                                                    |
++--------------+-------------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+| mechaber     | case_same_species_spilled_unknown_permitted_majority  | forbidden_without_known_majority_same_species                 | claim_yd_98_2_same_species_no_known_majority_forbidden        |
+| mechaber     | case_unlike_species_spilled_known_permitted_majority  | forbidden_unlike_species_without_sixty_certainty              | claim_yd_98_2_unlike_species_spilled_forbidden_even_majority  |
+| mechaber     | case_unlike_species_spilled_rabbinic_known_majority   | forbidden_unlike_species_without_sixty_certainty              | claim_yd_98_2_unlike_species_spilled_forbidden_even_majority  |
+| mechaber     | case_mixed_species_shakh_boundary                     | view_unlike_species_as_absent                                 | claim_yd_98_2_mixed_species_same_type_majority_permitted      |
+| mechaber     | case_mixed_species_shakh_boundary                     | permitted_by_same_species_majority_after_removing_unlike      | claim_yd_98_2_mixed_species_same_type_majority_permitted      |
+| source_chain | case_same_species_spilled_unknown_permitted_majority  | source_chain_same_species_unknown_majority_safek_deoraita     | claim_yd_98_2_source_chain_shakh_torah_rabbinic_framework     |
+| source_chain | case_unlike_species_spilled_known_permitted_majority  | source_chain_unlike_species_requires_sixty_or_taste_certainty | claim_yd_98_2_source_chain_rt_safek_derabbanan_deoraita       |
+| source_chain | case_same_name_different_taste_spilled_known_majority | source_chain_rema_name_controls_same_species                  | claim_yd_98_2_source_chain_rema_name_classification_tension   |
+| source_chain | case_unlike_species_spilled_rabbinic_known_majority   | unlike_species_rabbinic_spill_doubt_lenient                   | claim_yd_98_2_source_chain_unlike_species_derabbanan_boundary |
+| source_chain | case_current_under_sixty_after_spill                  | forbidden_current_under_sixty_taste_after_spill               | claim_yd_98_2_source_chain_present_under_sixty_boundary       |
+| rema         | case_same_name_different_taste_spilled_known_majority | classified_same_species_by_name                               | claim_yd_98_2_rema_same_species_by_name_not_taste             |
+| rema         | case_same_name_different_taste_spilled_known_majority | taste_difference_ignored_for_same_species                     | claim_yd_98_2_rema_same_species_by_name_not_taste             |
+| taz          | case_mixed_species_shakh_boundary                     | taz_permitted_mixed_species_by_removing_unlike                | claim_yd_98_2_source_chain_mixed_species_taz_leniency         |
+| shakh        | case_mixed_species_shakh_boundary                     | shakh_forbids_unlike_component_in_mixed_spill                 | claim_yd_98_2_source_chain_mixed_species_shakh_stringency     |
++--------------+-------------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1593,"strata":[{"stratum":0,"rules":68,"recursive":false,"iterations":1,"duration_ms":1492,"ops":[{"op":"project","calls":7,"duration_ms":1},{"op":"scan","calls":86,"duration_ms":8},{"op":"union","calls":68,"duration_ms":1470},{"op":"filter","calls":25,"duration_ms":7},{"op":"join","calls":18,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":100,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":98},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
-Symbols: 43 interned (3193 bytes)
+{"total_ms":5217,"strata":[{"stratum":0,"rules":254,"recursive":false,"iterations":1,"duration_ms":5136,"ops":[{"op":"filter","calls":59,"duration_ms":18},{"op":"project","calls":15,"duration_ms":3},{"op":"union","calls":254,"duration_ms":5065},{"op":"scan","calls":298,"duration_ms":29},{"op":"join","calls":44,"duration_ms":12}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":80,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":79},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":14}
+Symbols: 260 interned (20614 bytes)
