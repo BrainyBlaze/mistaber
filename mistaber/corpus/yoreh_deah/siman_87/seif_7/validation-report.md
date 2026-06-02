@@ -70,12 +70,9 @@ validated_at: "2026-05-28T10:00:00+00:00"
    No encoding change needed.
 
 ## Artifacts
-- qa-set-YD-87-7.yaml: 15 questions, approved 2026-05-28
-- qa-run-YD-87-7.yaml: 15 run entries with atoms + traces
-- qa-translation-YD-87-7.yaml: 15 natural language translations
-- qa-review-YD-87-7.yaml: all 15 pass verdicts
-- tests/scenario_q001_87_7.hll through scenario_q015_87_7.hll
+- qa-set.yaml: 15 questions, approved 2026-05-28
+- qa-run.yaml: 15 run entries with atoms + traces
+- qa-translation.yaml: 15 natural language translations
+- qa-review.yaml: all 15 pass verdicts
+- tests/scenarios/scenario_q001_87_7.hll through scenario_q015_87_7.hll
 - tests/test_yd_87_7.py (smoke test)
-- qa-runs/q001_full.json through q015_full.json
-- qa-runs/q001_atoms.json through q015_atoms.json
-- qa-runs/q001_traces.txt through q015_traces.txt
