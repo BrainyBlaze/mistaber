@@ -1,22 +1,46 @@
 slice_id: smicha86_u03_s92_seif_5
-generated_at: '2026-06-01T08:07:33Z'
-selected_linked_refs: 65
-skipped_linked_refs: 2
-source_chain_claims_added:
-- claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain
-- claim_yd_92_5_taz_food_vs_pot_boundary_chain
-- claim_yd_92_5_commentaries_empty_wall_old_pot_boundary
-- claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary
-source_chain_outputs_added:
-- outer_drop_spread_uncertainty_chain_confirmed
-- food_permission_not_unbounded_pot_permission
-- old_pot_empty_wall_boundary_confirmed_by_commentaries
-- new_pot_cross_reference_exception_confirmed
-source_module: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5_sources.xlog
-main_program: xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.xlog
-validation_model: real_xlog_scenarios_only
-notes:
-- Direct source_ref/source_claim/supports_claim facts moved into isolated source module.
-- Main XLOG module retains law rules and source-chain normative outcomes only.
-- Boundary and provenance scenarios were refreshed for commentary cross-references,
-  old/new pot boundaries, cooling/no-touching limits, and provenance.
+generated_at: '2026-06-02T11:55:48+00:00'
+status: source_chain_expanded_and_second_pass_validated
+first_pass_claims:
+  - claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop
+  - claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured
+  - claim_yd_92_5_empty_wall_old_pot_cooling_remedy
+  - claim_yd_92_5_rema_new_pot_only_sixty_against_drop
+first_pass_claim_outcomes:
+  claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop: preserved
+  claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured: refined
+  claim_yd_92_5_empty_wall_old_pot_cooling_remedy: refined
+  claim_yd_92_5_rema_new_pot_only_sixty_against_drop: refined
+first_pass_rule_outcomes:
+  rule_yd_92_5_opposite_food_spreads_inward: preserved
+  rule_yd_92_5_opposite_food_sixty_against_drop: preserved
+  rule_yd_92_5_empty_wall_old_pot_wall_forbidden: refined
+  rule_yd_92_5_hot_pouring_through_forbidden_wall_forbids_food: refined
+  rule_yd_92_5_leave_until_cool_remedy: refined
+  rule_yd_92_5_rema_new_pot_only_sixty_against_drop: refined
+added_source_chain_claims:
+  - claim_yd_92_5_shakh_gra_outer_drop_uncertainty_chain
+  - claim_yd_92_5_taz_food_vs_pot_boundary_chain
+  - claim_yd_92_5_commentaries_empty_wall_old_pot_boundary
+  - claim_yd_92_5_shakh_gra_new_pot_cross_ref_boundary
+selected_source_artifact_claim_count: 65
+semantic_deltas:
+  - Adds Shakh/Gra uncertainty grounding for the outside-pot drop opposite food.
+  - Separates food permission from unrestricted pot-wall permission.
+  - Preserves the old-pot empty-wall cooling/no-touching/no-pouring boundary through direct commentaries.
+  - Preserves the Rema new-pot exception as a bounded cross-reference, not a general old-pot leniency.
+scenario_changes:
+  - positive.xlog preserves the opposite-food sixty-against-drop case and new-pot exception.
+  - negative.xlog preserves old-pot empty-wall and hot-pouring prohibitions.
+  - boundary.xlog tests cooling, food-versus-pot, new-pot, and source-chain boundaries.
+  - conflict.xlog preserves no forced dispute output for this slice.
+  - provenance.xlog imports the isolated source module and checks all expanded source claims and supports.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  selected_sources_without_claims: 0
+  source_claim_facts: 73
+  supports_claim_facts: 75
+  provenance_expected_claims: 73
+  provenance_expected_supports: 75
+  status: pass
