@@ -2,40 +2,47 @@
 - Slice id: `smicha86_u04_s94_seif_1`
 - Branch: `encode/smicha86/u04/yd-94/seif-1`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
-- Related discussion: none
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_1/evidence-manifest.yaml`
 
 ## Human Reviewer Request
-Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:1` after the second-pass source-chain expansion.
-Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
-All source material was fetched through Sefaria MCP; direct HTTP and manual transcription were not used.
+Please validate whether the expanded second-pass XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 94:1` together with the selected seif-linked commentaries and upstream source-chain sources.
+All source text used for claims was fetched through Sefaria MCP; direct HTTP and manual transcription remain disabled.
 
-## Sources From Sefaria MCP
-| Source set | MCP evidence file | Notes | Used for claim ids |
-| --- | --- | --- | --- |
-| `Shulchan Arukh, Yoreh De'ah 94:1` | `xlog/evidence/smicha86/u04/yd_94/seif_1/sources/seif-text.json` | Hebrew: Ashlei Ravrevei, Lemberg 1888 | direct first-pass claims |
-| `Shulchan Arukh, Yoreh De'ah 94:1` | `xlog/evidence/smicha86/u04/yd_94/seif_1/sources/seif-translations.json` | English translations listed for reviewer aid | same |
-| Direct linked commentaries and linked halakhah | `xlog/evidence/smicha86/u04/yd_94/seif_1/sources/linked/` | 58 selected refs fetched; 4 quoting/modern links skipped with reasons | source-chain claims |
-| Link triage and second-pass ledger | `xlog/evidence/smicha86/u04/yd_94/seif_1/linked-source-selection.yaml` | Taz, Tur, Yad Avraham, Shakh, YD 98, Ba'er Hetev, Kaf HaChayim, Gra, Be'er HaGolah, Pitchei Teshuva, Peri Megadim, Kereti, Peleti, RAE, Mateh Yehonatan, Ben Ish Hai, Nekudot HaKesef, and Zevachim | all claims |
+## Source-Chain Expansion
+- Selected linked refs fetched through Sefaria MCP: 58.
+- Added upstream source fetched through Sefaria MCP: `Zevachim 96b:13`.
+- Skipped linked refs: 4 quoting or modern practical-summary links with recorded reasons.
+- Added source module: `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1_sources.xlog`.
+- Direct `source_ref`, `source_claim`, and `supports_claim` facts live in the source module; the main law module keeps law rules and source-chain outcomes.
+- Added five second-pass source-chain claims covering inserted-part extent, ben-yomo first-utensil use, metal heat-transfer dispute, first-opinion custom, and known-absorption taste/sixty measurement.
 
-## Second-Pass Source Chain
-- Selected linked refs: `58`; upstream refs: `1`; skipped refs: `4`.
-- Added five source-chain claims for inserted-part extent, ben-yomo first-utensil use, metal heat-transfer dispute, first-opinion custom, and known-absorption taste/sixty measurement.
-- Source facts live in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1_sources.xlog`; the main law module contains law rules and source-chain outcomes only.
+## Evidence Files
+| Artifact | Path |
+| --- | --- |
+| Source fetch log | `xlog/evidence/smicha86/u04/yd_94/seif_1/source-fetch-log.yaml` |
+| Linked source selection | `xlog/evidence/smicha86/u04/yd_94/seif_1/linked-source-selection.yaml` |
+| Source claims | `xlog/evidence/smicha86/u04/yd_94/seif_1/source-claims.yaml` |
+| Second-pass outcomes | `xlog/evidence/smicha86/u04/yd_94/seif_1/second-pass-outcomes.yaml` |
+| Ontology grounding ledger | `xlog/evidence/smicha86/u04/yd_94/seif_1/grounding-ledger.yaml` |
+| QA set | `xlog/evidence/smicha86/u04/yd_94/seif_1/qa-set.yaml` |
+| QA run | `xlog/evidence/smicha86/u04/yd_94/seif_1/qa-run.yaml` |
+| Validation report | `xlog/evidence/smicha86/u04/yd_94/seif_1/validation-report.md` |
 
-## Legal Claim Table
-| Claim id | Source ref | Claim summary | Encoding role | Needs escalation |
-| --- | --- | --- | --- | --- |
-| `claim_yd_94_1_spoon_inserted_measure_inserted_part` | `Shulchan Arukh, Yoreh De'ah 94:1` | Opposite-kind spoon insertion is measured against the inserted spoon part. | inserted_part_measure_rule | no |
-| `claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use` | `Shulchan Arukh, Yoreh De'ah 94:1` | Ben-yomo means used in a first utensil within twenty-four hours. | ben_yomo_condition | no |
-| `claim_yd_94_1_metal_spoon_whole_spoon_view` | `Shulchan Arukh, Yoreh De'ah 94:1` | Some say a metal spoon is measured entirely because part-heating heats the whole. | metal_spoon_stringent_view | no |
-| `claim_yd_94_1_first_opinion_primary_custom` | `Shulchan Arukh, Yoreh De'ah 94:1` | Rema says the first opinion is primary and customary. | custom_prefers_inserted_part | no |
-| `claim_yd_94_1_source_chain_inserted_part_extent_boundary` | `Siftei Kohen on Shulchan Arukh, Yoreh De'ah 94:1:1` | Major commentaries refine what counts as the inserted part, including known extent, default spoon-head estimate, and pot/food/vapor-space boundaries. | source_chain_inserted_part_extent_boundary | no |
-| `claim_yd_94_1_source_chain_ben_yomo_kli_rishon_boundary` | `Siftei Kohen on Shulchan Arukh, Yoreh De'ah 94:2:1` | Taz, Shakh, later commentaries, and Nekudot HaKesef bound ben-yomo to dairy/meat use in a first utensil within twenty-four hours, with water-use and heat-threshold distinctions. | source_chain_ben_yomo_kli_rishon_boundary | no |
-| `claim_yd_94_1_source_chain_metal_heat_dispute_boundary` | `Zevachim 96b:13` | Tur, Gra/Zevachim, Shakh, Peri Megadim, Kereti/Peleti, and others preserve the metal-spoon dispute while limiting whether absorbed taste travels through the whole utensil. | source_chain_metal_heat_dispute_boundary | no |
-| `claim_yd_94_1_source_chain_first_opinion_custom_boundary` | `Ben Ish Hai, Halachot 2nd Year, Korach 6:1` | Shakh, Baer Hetev, Kaf HaChayim, and Ben Ish Hai record that custom follows the first opinion while later practice may be stricter for metal absent significant loss. | source_chain_first_opinion_custom_boundary | no |
-| `claim_yd_94_1_source_chain_known_absorption_measure_boundary` | `Shulchan Arukh, Yoreh De'ah 98` | YD 98 and commentaries anchor the spoon case in the taste-or-sixty framework, distinguishing known absorbed amount from unknown emitted amount. | source_chain_known_absorption_measure_boundary | no |
+## Second-Pass Claim Summary
+| Claim group | Count | Evidence |
+| --- | ---: | --- |
+| Direct YD 94:1 claims with explicit second-pass outcome | 4 | `source-claims.yaml`, `second-pass-outcomes.yaml` |
+| Source-chain claims added | 5 | `source-claims.yaml`, `linked-source-selection.yaml` |
+| Source refs queryable in provenance | 60 | source module and provenance transcript |
+| Source claims | 9 | source module and provenance scenario |
+| Supports | 11 | source module and provenance scenario |
+
+- Source claims: 9.
+- Supports: 11.
+
+Every first-pass claim and direct rule support is explicitly marked `refined` in `second-pass-outcomes.yaml`; none are silently reused.
+No new public predicates were introduced. The grounding ledger records canonical reuse for source-chain semantics and zero public predicate proposals.
 
 ## XLOG Encoding Summary
 Changed files:
@@ -43,32 +50,30 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1_sources.xlog`
 - `xlog/scenarios/smicha86/u04/yd_94/seif_1/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_94/seif_1/**`
-- `xlog/goal-ledger.yaml`
 
-Encoded formulas and rules are in `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1.xlog`.
-The scenario files encode expected behavior with XLOG constraints; the validator records `xlog run` and `xlog explain` status.
+The scenario files encode expected behavior with XLOG constraints; no transcript/string-substring oracle is used in place of real scenario constraints.
 
 ## Validation Scenarios
-| Scenario | Purpose | Validation model | Output rows | Run evidence |
-| --- | --- | --- | --- | --- |
-| positive | Ben-yomo spoon insertion emits inserted-part measure and ben-yomo condition rows. | XLOG constraints in scenario | 2 | `transcripts/positive.run.txt` |
-| negative | Not-ben-yomo insertion emits no inserted-part or whole-spoon measure rows. | XLOG constraints in scenario | 0 | `transcripts/negative.run.txt` |
-| boundary | Metal-spoon yesh-omrim view, Rema custom preference, and five source-chain boundaries are represented without a whole-spoon custom row. | XLOG constraints in scenario | 12 | `transcripts/boundary.run.txt` |
-| conflict | Records the authority dispute between the whole-metal-spoon view and the custom-followed first opinion. | XLOG constraints in scenario | 2 | `transcripts/conflict.run.txt` |
-| provenance | Source refs, source claims, and rule-support facts are queryable. | XLOG constraints in scenario | 80 | `transcripts/provenance.run.txt` |
+| Scenario | Purpose | Output rows | Run evidence |
+| --- | --- | ---: | --- |
+| positive | Ben-yomo spoon insertion emits inserted-part measure and ben-yomo condition rows. | 2 | `transcripts/positive.run.txt` |
+| negative | Not-ben-yomo insertion emits no inserted-part or whole-spoon measure rows. | 0 | `transcripts/negative.run.txt` |
+| boundary | Metal-spoon yesh-omrim view, Rema custom preference, and five source-chain boundaries are represented without a whole-spoon custom row. | 12 | `transcripts/boundary.run.txt` |
+| conflict | Records the authority dispute between the whole-metal-spoon view and the custom-followed first opinion. | 2 | `transcripts/conflict.run.txt` |
+| provenance | Source refs, source claims, and support facts are queryable from the source module. | 80 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
-- Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_1/validation-report.md`
-- `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_1/transcripts/*.run.txt`
-- `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_1/explain/*.json`
-- Regression evidence: 43 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_94/seif_1/regression/`
-- Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_1/evidence-manifest.yaml`
+- `xlog run` and `xlog explain --format json` exited 0 for all five slice scenarios.
+- Official validator: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s94_seif_1 --evidence-dir xlog/evidence/smicha86/u04/yd_94/seif_1 --scenario-dir xlog/scenarios/smicha86/u04/yd_94/seif_1 --module-path xlog/programs --memory-mb 16`.
+- Validation report: `xlog/evidence/smicha86/u04/yd_94/seif_1/validation-report.md`.
+- Regression evidence: 43 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u04/yd_94/seif_1/regression/`.
 
 ## Reviewer Checklist
-- [ ] Source references are sufficient and came through Sefaria MCP.
-- [ ] Legal claims match the cited source and source-chain expansion.
+- [ ] Selected source-chain refs are sufficient and came through Sefaria MCP.
+- [ ] Direct and source-chain claims match the cited source artifacts.
+- [ ] Second-pass refined outcomes are acceptable.
 - [ ] XLOG rules encode the claims without adding unsupported assumptions.
-- [ ] Authority, dispute, and exception handling are faithful where relevant.
+- [ ] Authority worlds, source-chain review world, and boundary cases are faithful.
 - [ ] Ontology reuse is acceptable.
 - [ ] Validation scenarios cover the meaningful cases.
 - [ ] Evidence links are complete.
@@ -86,7 +91,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+- approved
+- changes_requested
+- rejected
+- domain_escalation_required
