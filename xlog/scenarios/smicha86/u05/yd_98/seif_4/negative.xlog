@@ -9,6 +9,15 @@ item(case_salted_utensil_not_fire_absorption).
 legal_category(case_salted_utensil_not_fire_absorption, permitted_food_cooked_in_forbidden_pot).
 legal_category(case_salted_utensil_not_fire_absorption, salting_absorption).
 
+item(case_forbidden_fat_without_sixty_can_be_floated).
+legal_category(case_forbidden_fat_without_sixty_can_be_floated, forbidden_fat_fell_into_food).
+legal_category(case_forbidden_fat_without_sixty_can_be_floated, removable_by_cold_water).
+
+item(case_irui_absorption_not_whole_pot).
+legal_category(case_irui_absorption_not_whole_pot, permitted_food_cooked_in_forbidden_pot).
+legal_category(case_irui_absorption_not_whole_pot, irui_absorption).
+legal_category(case_irui_absorption_not_whole_pot, utensil_absorbed_issur).
+
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
@@ -18,6 +27,15 @@ actual_normative(World, case_non_ben_yomo_forbidden_pot, Outcome, Claim) :-
 actual_normative(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim) :-
   normative_outcome(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim).
 
+actual_normative(World, case_forbidden_fat_without_sixty_can_be_floated, removable_fat_must_be_removed, Claim) :-
+  normative_outcome(World, case_forbidden_fat_without_sixty_can_be_floated, removable_fat_must_be_removed, Claim).
+
+actual_normative(World, case_forbidden_fat_without_sixty_can_be_floated, cold_water_removal_only_after_sixty, Claim) :-
+  normative_outcome(World, case_forbidden_fat_without_sixty_can_be_floated, cold_water_removal_only_after_sixty, Claim).
+
+actual_normative(World, case_irui_absorption_not_whole_pot, requires_sixty_against_whole_pot, Claim) :-
+  normative_outcome(World, case_irui_absorption_not_whole_pot, requires_sixty_against_whole_pot, Claim).
+
 unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim).
 
@@ -25,3 +43,5 @@ unexpected_normative(World, Item, Outcome, Claim) :-
 
 ?- normative_outcome(World, case_non_ben_yomo_forbidden_pot, Outcome, Claim).
 ?- normative_outcome(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim).
+?- normative_outcome(World, case_forbidden_fat_without_sixty_can_be_floated, Outcome, Claim).
+?- normative_outcome(World, case_irui_absorption_not_whole_pot, requires_sixty_against_whole_pot, Claim).
