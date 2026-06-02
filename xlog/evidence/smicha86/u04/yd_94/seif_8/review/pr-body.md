@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s94_seif_8`
 - Branch: `encode/smicha86/u04/yd-94/seif-8`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_94/seif_8/evidence-manifest.yaml`
 
@@ -35,7 +35,6 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_8_sources.xlog`
 - `xlog/scenarios/smicha86/u04/yd_94/seif_8/*.xlog`
 - `xlog/evidence/smicha86/u04/yd_94/seif_8/**`
-- `xlog/goal-ledger.yaml`
 
 The source facts are isolated in `_sources.xlog`. The main program contains the law and source-chain boundary rules. Scenario files encode expectations with XLOG constraints; there is no separate script oracle for legal correctness.
 
@@ -53,6 +52,8 @@ The source facts are isolated in `_sources.xlog`. The main program contains the 
 - `xlog run` transcripts: `xlog/evidence/smicha86/u04/yd_94/seif_8/transcripts/*.run.txt`
 - `xlog explain` evidence: `xlog/evidence/smicha86/u04/yd_94/seif_8/explain/*.json`
 - Second-pass outcomes: `xlog/evidence/smicha86/u04/yd_94/seif_8/second-pass-outcomes.yaml`
+- Source refs: `31`; Source claims: 7; Supports: 7.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s94_seif_8 --evidence-dir xlog/evidence/smicha86/u04/yd_94/seif_8 --scenario-dir xlog/scenarios/smicha86/u04/yd_94/seif_8 --module-path xlog/programs --memory-mb 16`
 - Final artifact manifest: `xlog/evidence/smicha86/u04/yd_94/seif_8/evidence-manifest.yaml`
 
 ## Reviewer Checklist
@@ -77,7 +78,7 @@ human_verdict:
 ```
 
 Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+- approved
+- changes_requested
+- rejected
+- domain_escalation_required
