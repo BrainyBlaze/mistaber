@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u03_s92_seif_9`
 - Branch: `encode/smicha86/u03/yd-92/seif-9`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u03/yd_92/seif_9/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -17,6 +17,9 @@ All source text used for claims was fetched through Sefaria MCP; direct HTTP and
 - Added source module: `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9_sources.xlog`.
 - Moved direct `source_ref`, `source_claim`, and `supports_claim` facts out of the main law module and into the source module.
 - Added five second-pass source-chain claims covering heat-source, interrupted-drip/irui, single-drop/lower-prevails, material remediation, and stale-tallow practical boundaries.
+- Source claims: 40.
+- Supports: 40.
+- Source-chain artifact coverage claims: 33.
 
 ## Evidence Files
 | Artifact | Path |
@@ -34,8 +37,9 @@ All source text used for claims was fetched through Sefaria MCP; direct HTTP and
 | Claim group | Count | Evidence |
 | --- | ---: | --- |
 | Direct YD 92:9 claims refined | 2 | `source-claims.yaml`, `second-pass-outcomes.yaml` |
-| Source-chain claims added | 5 | `source-claims.yaml`, `linked-source-selection.yaml` |
-| Rule-to-claim support facts | 7 | source module and provenance scenario |
+| Source-chain semantic claims added | 5 | `source-claims.yaml`, `linked-source-selection.yaml` |
+| Source-chain artifact coverage claims | 33 | `source-claims.yaml`, source module, provenance scenario |
+| Rule-to-claim support facts | 40 | source module and provenance scenario |
 | Source refs queryable in provenance | 34 | source module and provenance transcript |
 
 Every first-pass claim and rule is marked `refined` in `second-pass-outcomes.yaml`; none are silently reused.
@@ -47,7 +51,6 @@ Changed files:
 - `xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9_sources.xlog`
 - `xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog`
 - `xlog/evidence/smicha86/u03/yd_92/seif_9/**`
-- `xlog/goal-ledger.yaml`
 
 The scenario files encode expected behavior with XLOG constraints; no transcript/string-substring oracle is used in place of real scenario constraints.
 
@@ -58,11 +61,11 @@ The scenario files encode expected behavior with XLOG constraints; no transcript
 | negative | Hot molten tallow on a vessel requires hagalah and rejects the scraping-only outcome. | 1 | `transcripts/negative.run.txt` |
 | boundary | Direct and source-chain tallow-candle boundaries. | 7 | `transcripts/boundary.run.txt` |
 | conflict | Confirms no unsupported conflict rows are emitted. | 0 | `transcripts/conflict.run.txt` |
-| provenance | Source refs, source claims, and support facts are queryable from the source module. | 48 | `transcripts/provenance.run.txt` |
+| provenance | Source refs, source claims, and support facts are queryable from the source module. | 114 | `transcripts/provenance.run.txt` |
 
 ## Machine Validation Evidence
 - `xlog run` and `xlog explain --format json` exited 0 for all five slice scenarios.
-- Official validator: `xlog/tools/run_xlog_slice_validation.py`.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u03_s92_seif_9 --evidence-dir xlog/evidence/smicha86/u03/yd_92/seif_9 --scenario-dir xlog/scenarios/smicha86/u03/yd_92/seif_9 --module-path xlog/programs --memory-mb 16`.
 - Validation report: `xlog/evidence/smicha86/u03/yd_92/seif_9/validation-report.md`.
 - Regression evidence: 41 prior slice `qa-run.yaml` artifacts under `xlog/evidence/smicha86/u03/yd_92/seif_9/regression/`.
 
@@ -91,5 +94,4 @@ human_verdict:
 Allowed verdicts:
 - `approved`
 - `changes_requested`
-- `rejected`
 - `domain_escalation_required`

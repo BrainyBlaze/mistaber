@@ -1,5 +1,5 @@
 slice_id: smicha86_u03_s92_seif_9
-generated_at: '2026-06-01T09:58:00Z'
+generated_at: '2026-06-02T12:26:38+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -16,7 +16,8 @@ search_surfaces:
   - xlog/evidence/smicha86/u03/yd_92/seif_7/explain/*.json
 predicate_decisions:
 - intent_id: intent_source_provenance
-  intent: "Identify exact Sefaria source references and normalized direct plus source-chain claims for this slice."
+  intent: Identify exact Sefaria source references and normalized direct plus source-chain
+    claims for this slice.
   proposed_name: source_provenance
   proposed_arity: mixed
   selected_canonical: source_ref, source_claim, supports_claim
@@ -31,7 +32,8 @@ predicate_decisions:
   - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9_sources.xlog
   review_required: false
 - intent_id: intent_authority_world
-  intent: "Represent the Mechaber legal voice and source-chain review voice in the existing reasoning-world model."
+  intent: Represent the Mechaber legal voice and source-chain review voice in the
+    existing reasoning-world model.
   proposed_name: authority_context
   proposed_arity: mixed
   selected_canonical: authority, world, holds_in
@@ -44,7 +46,9 @@ predicate_decisions:
   - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.xlog
   review_required: false
 - intent_id: intent_case_classification
-  intent: "Classify vessel-contact, tallow-candle, hot-molten, source-chain, heat-source, interrupted-drip, material-remediation, and stale-tallow cases using existing category facts."
+  intent: Classify vessel-contact, tallow-candle, hot-molten, source-chain, heat-source,
+    interrupted-drip, material-remediation, and stale-tallow cases using existing
+    category facts.
   proposed_name: case_category
   proposed_arity: 2
   selected_canonical: legal_category
@@ -58,7 +62,8 @@ predicate_decisions:
   - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
   review_required: false
 - intent_id: intent_normative_outcome
-  intent: "Emit scraping-only, hagalah-required, and source-chain boundary confirmation outcomes."
+  intent: Emit scraping-only, hagalah-required, and source-chain boundary confirmation
+    outcomes.
   proposed_name: legal_result
   proposed_arity: 4
   selected_canonical: normative_outcome
@@ -72,7 +77,9 @@ predicate_decisions:
   - xlog/scenarios/smicha86/u03/yd_92/seif_9/*.xlog
   review_required: false
 - intent_id: intent_source_conditions
-  intent: "Record tallow candle, wax-like form, hot molten tallow, vessel contact, heat-source, interrupted-drip, single-drop, material-remediation, and stale-tallow conditions without adding public predicates."
+  intent: Record tallow candle, wax-like form, hot molten tallow, vessel contact,
+    heat-source, interrupted-drip, single-drop, material-remediation, and stale-tallow
+    conditions without adding public predicates.
   proposed_name: law_condition
   proposed_arity: 2
   selected_canonical: condition
@@ -117,8 +124,34 @@ private_helpers:
   arity: 2
   scope: scenario_local
 summary:
-  public_predicate_grounding_coverage: "12/12"
+  public_predicate_grounding_coverage: 100%
   high_confidence_auto_reuse_complete: true
   unreviewed_public_predicates: []
   source_chain_grounding_rerun: true
   new_public_predicates_added: 0
+status: rerun_after_source_chain_expansion
+rerun_reason: commentary_source_chain_expansion
+ontology_reuse:
+  public_predicate_grounding_coverage: 100%
+  new_public_predicates: []
+  review_required_predicates: []
+  canonical_reuse_confidence: high
+source_chain_expansion:
+  selected_linked_sources: 28
+  selected_upstream_sources: 5
+  skipped_linked_sources: 0
+  selected_source_artifact_claim_count: 33
+  semantic_source_chain_claim_count: 5
+  source_ref_count: 34
+  source_claim_fact_count: 40
+  supports_claim_fact_count: 40
+  provenance_expected_claim_count: 40
+  provenance_expected_support_count: 40
+  validation_rows:
+    positive: 1
+    negative: 1
+    boundary: 7
+    conflict: 0
+    provenance: 114
+new_public_predicates: []
+review_required_predicates: []
