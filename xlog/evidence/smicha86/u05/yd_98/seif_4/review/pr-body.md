@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u05_s98_seif_4`
 - Branch: `encode/smicha86/u05/yd-98/seif-4`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting-human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u05/yd_98/seif_4/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -24,7 +24,8 @@ Approval is semantic approval of the law encoding at the commit listed above; me
 ## Evidence Files
 - Source selection: `xlog/evidence/smicha86/u05/yd_98/seif_4/linked-source-selection.yaml`
 - Fetch log: `xlog/evidence/smicha86/u05/yd_98/seif_4/source-fetch-log.yaml`
-- Source claims and second-pass outcomes: `xlog/evidence/smicha86/u05/yd_98/seif_4/source-claims.yaml`
+- Source claims: `xlog/evidence/smicha86/u05/yd_98/seif_4/source-claims.yaml`
+- Second-pass outcomes: `xlog/evidence/smicha86/u05/yd_98/seif_4/second-pass-outcomes.yaml`
 - Grounding ledger: `xlog/evidence/smicha86/u05/yd_98/seif_4/grounding-ledger.yaml`
 - Validation report: `xlog/evidence/smicha86/u05/yd_98/seif_4/validation-report.md`
 - Final manifest: `xlog/evidence/smicha86/u05/yd_98/seif_4/evidence-manifest.yaml`
@@ -41,6 +42,8 @@ Approval is semantic approval of the law encoding at the commit listed above; me
 ## Machine Validation Evidence
 - `xlog run` transcripts: `xlog/evidence/smicha86/u05/yd_98/seif_4/transcripts/*.run.txt`
 - `xlog explain --format json` evidence: `xlog/evidence/smicha86/u05/yd_98/seif_4/explain/*.json`
+- Commentary source-chain gate: `linked-source-selection.yaml` plus `sources/linked/*.json`
+- Second-pass re-encoding gate: `second-pass-outcomes.yaml`
 - Regression evidence: `xlog/evidence/smicha86/u05/yd_98/seif_4/regression-summary.yaml`
 
 ## Reviewer Checklist
