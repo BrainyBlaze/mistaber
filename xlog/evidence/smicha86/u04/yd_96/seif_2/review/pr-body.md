@@ -2,7 +2,7 @@
 - Slice id: `smicha86_u04_s96_seif_2`
 - Branch: `encode/smicha86/u04/yd-96/seif-2`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `awaiting_human`
+- Lifecycle state: `awaiting_human_after_commentary_second_pass`
 - Evidence manifest: `xlog/evidence/smicha86/u04/yd_96/seif_2/evidence-manifest.yaml`
 
 ## Human Reviewer Request
@@ -47,14 +47,16 @@ Approval is semantic approval of the law encoding at the commit listed above; me
 | provenance | First-pass and second-pass source claims and rule-support facts are queryable. | XLOG constraints |
 
 ## Machine Validation Evidence
-- `xlog run` and `xlog explain --format json` were run for all five checked-in scenarios with `--module-path xlog/programs --memory-mb 128`.
+- `xlog run` and `xlog explain --format json` were run for all five checked-in scenarios with `--module-path xlog/programs --memory-mb 16`.
+- Validator command: `python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u04_s96_seif_2 --evidence-dir xlog/evidence/smicha86/u04/yd_96/seif_2 --scenario-dir xlog/scenarios/smicha86/u04/yd_96/seif_2 --module-path xlog/programs --memory-mb 16`
 - Machine status: `pass`
 - Scenario output rows: positive 1, negative 1, boundary 14, conflict 10, provenance 26.
+- Source refs: 22. Source claims: 14. Supports: 14. Selected linked sources: 32. Skipped linked sources: 1.
 - Human semantic verdict remains pending.
 
 ## Reviewer Checklist
 - [ ] Selected linked and upstream sources are sufficient.
-- [ ] First-pass claims marked `preserved`, `refined`, `split`, `rejected`, or `escalated` are classified correctly.
+- [ ] First-pass claims marked preserved, refined, split, rejected, or escalated are classified correctly.
 - [ ] New source-chain claims match the fetched commentary/upstream sources.
 - [ ] XLOG rules encode the claims without unsupported assumptions.
 - [ ] Authority worlds, exceptions, conflicts, and boundary cases are faithful.
@@ -72,8 +74,4 @@ human_verdict:
   reviewed_at: "<iso8601>"
 ```
 
-Allowed verdicts:
-- `approved`
-- `changes_requested`
-- `rejected`
-- `domain_escalation_required`
+Allowed verdicts: approved, changes_requested, rejected, domain_escalation_required.
