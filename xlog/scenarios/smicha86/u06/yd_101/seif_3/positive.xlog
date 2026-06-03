@@ -1,22 +1,38 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3_schema.
 use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.
 
 item(case_feathered_chicken_mixed).
 legal_category(case_feathered_chicken_mixed, feathered_chicken).
+legal_category(case_feathered_chicken_mixed, feathers_present).
 legal_category(case_feathered_chicken_mixed, mixed_with_others).
-legal_category(case_feathered_chicken_mixed, not_fit_as_is_for_guests).
+legal_category(case_feathered_chicken_mixed, known_at_mixture).
 
 item(case_plucked_after_mixture).
-legal_category(case_plucked_after_mixture, feathered_chicken).
-legal_category(case_plucked_after_mixture, mixed_with_others).
+legal_category(case_plucked_after_mixture, feathered_at_mixture).
+legal_category(case_plucked_after_mixture, known_at_mixture).
+legal_category(case_plucked_after_mixture, prepared_after_mixture).
 legal_category(case_plucked_after_mixture, plucked_after_mixture).
 
-item(case_uncooked_presentable_candidate).
-legal_category(case_uncooked_presentable_candidate, presentable_candidate).
-legal_category(case_uncooked_presentable_candidate, uncooked).
+item(case_uncooked_sephardi_piece).
+legal_category(case_uncooked_sephardi_piece, presentable_candidate).
+legal_category(case_uncooked_sephardi_piece, uncooked).
+legal_category(case_uncooked_sephardi_piece, raw_piece).
+legal_category(case_uncooked_sephardi_piece, local_cooked_required).
+legal_category(case_uncooked_sephardi_piece, sephardi_custom).
+legal_category(case_uncooked_sephardi_piece, mechaber_condition_missing).
 
 item(case_poultry_head).
 legal_category(case_poultry_head, poultry_head).
 legal_category(case_poultry_head, low_importance).
+
+item(case_unskinned_lamb).
+legal_category(case_unskinned_lamb, whole_lamb).
+legal_category(case_unskinned_lamb, unskinned_lamb).
+
+item(case_goose_feet_unscorched).
+legal_category(case_goose_feet_unscorched, goose_feet).
+legal_category(case_goose_feet_unscorched, unscorched_skin).
+
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -24,23 +40,32 @@ private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_feathered_chicken_mixed, feathered_chicken_nullified_not_presentable, claim_yd_101_3_feathered_chicken_nullified).
-expected_normative(mechaber, case_plucked_after_mixture, feathered_chicken_nullified_not_presentable, claim_yd_101_3_feathered_chicken_nullified).
+expected_normative(rema, case_feathered_chicken_mixed, rema_major_act_missing_nullified, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken).
+expected_normative(source_chain, case_feathered_chicken_mixed, feathered_chicken_not_counted_item, claim_yd_101_3_source_chain_feathered_not_counted_item).
 expected_normative(mechaber, case_plucked_after_mixture, post_mixture_plucking_still_nullified, claim_yd_101_3_plucked_after_mixture_still_nullified).
-expected_normative(mechaber, case_uncooked_presentable_candidate, uncooked_piece_not_presentable, claim_yd_101_3_presentable_status_requires_cooked).
+expected_normative(source_chain, case_plucked_after_mixture, post_mixture_preparation_does_not_revive_status, claim_yd_101_3_source_chain_post_mixture_preparation_no_revival).
+expected_normative(mechaber, case_uncooked_sephardi_piece, uncooked_piece_not_presentable, claim_yd_101_3_presentable_status_requires_cooked).
+expected_normative(mechaber, case_uncooked_sephardi_piece, missing_mechaber_condition_nullified, claim_yd_101_3_source_chain_cooked_small_unfeathered_conditions).
+expected_normative(sephardi_psak, case_uncooked_sephardi_piece, raw_piece_nullified_where_cooked_custom_required, claim_yd_101_3_source_chain_raw_piece_status_dispute).
 expected_normative(rema, case_poultry_head, poultry_head_nullified_not_important, claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified).
+expected_normative(mechaber, case_unskinned_lamb, whole_lamb_not_presentable, claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable).
+expected_normative(rema, case_unskinned_lamb, rema_major_act_missing_nullified, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken).
+expected_normative(ashkenazi_custom, case_unskinned_lamb, unskinned_lamb_nullified_even_under_rema, claim_yd_101_3_source_chain_unskinned_lamb_nullified_even_rema).
+expected_normative(rema, case_goose_feet_unscorched, rema_major_act_missing_nullified, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken).
+expected_normative(source_chain, case_goose_feet_unscorched, goose_feet_unscorched_skin_nullified, claim_yd_101_3_source_chain_goose_feet_unscorched_nullified).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+actual_normative(World, Case, Outcome, Claim) :-
+  normative_outcome(World, Case, Outcome, Claim).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+missing_expected(World, Case, Outcome, Claim) :-
+  expected_normative(World, Case, Outcome, Claim),
+  not actual_normative(World, Case, Outcome, Claim).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+unexpected_normative(World, Case, Outcome, Claim) :-
+  actual_normative(World, Case, Outcome, Claim),
+  not expected_normative(World, Case, Outcome, Claim).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected(World, Case, Outcome, Claim).
+:- unexpected_normative(World, Case, Outcome, Claim).
 
-?- normative_outcome(World, Item, Outcome, Claim).
+?- normative_outcome(World, Case, Outcome, Claim).
