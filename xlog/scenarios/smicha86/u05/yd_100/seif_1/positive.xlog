@@ -22,6 +22,66 @@ legal_category(case_whole_gid_hanasheh_on_kaf, kaf_femur_location).
 legal_category(case_whole_gid_hanasheh_on_kaf, four_fingerbreadths_width).
 legal_category(case_whole_gid_hanasheh_on_kaf, whole_item).
 
+item(case_definite_beriah_rabbinic_status).
+legal_category(case_definite_beriah_rabbinic_status, definite_beriah).
+legal_category(case_definite_beriah_rabbinic_status, rabbinic_importance_status).
+
+item(case_classic_ant_source_chain).
+legal_category(case_classic_ant_source_chain, classic_beriah_example).
+legal_category(case_classic_ant_source_chain, had_life).
+legal_category(case_classic_ant_source_chain, originally_forbidden).
+legal_category(case_classic_ant_source_chain, whole_item).
+legal_category(case_classic_ant_source_chain, name_changes_if_divided).
+legal_category(case_classic_ant_source_chain, mixed_with_thousand_heter).
+
+item(case_gid_eiver_life_status).
+legal_category(case_gid_eiver_life_status, gid_or_eiver).
+legal_category(case_gid_eiver_life_status, had_life_derived_from_living_body).
+
+item(case_eiver_cut_while_convulsing).
+legal_category(case_eiver_cut_while_convulsing, kosher_bird_eiver).
+legal_category(case_eiver_cut_while_convulsing, cut_while_convulsing_after_shechita).
+legal_category(case_eiver_cut_while_convulsing, eiver_min_hachai_status).
+legal_category(case_eiver_cut_while_convulsing, whole_item).
+
+item(case_egg_with_chick).
+legal_category(case_egg_with_chick, egg_with_chick).
+legal_category(case_egg_with_chick, whole_item).
+legal_category(case_egg_with_chick, originally_forbidden).
+
+item(case_normal_cooking_loss).
+legal_category(case_normal_cooking_loss, normal_cooking_loss).
+legal_category(case_normal_cooking_loss, form_preserved).
+
+item(case_detestable_insect).
+legal_category(case_detestable_insect, detestable_insect).
+legal_category(case_detestable_insect, whole_item).
+legal_category(case_detestable_insect, originally_forbidden).
+
+item(case_gid_kaf_limitation).
+legal_category(case_gid_kaf_limitation, gid_hanasheh).
+legal_category(case_gid_kaf_limitation, kaf_femur_location).
+
+item(case_large_ox_gid_width).
+legal_category(case_large_ox_gid_width, gid_hanasheh).
+legal_category(case_large_ox_gid_width, large_ox).
+legal_category(case_large_ox_gid_width, four_fingerbreadths_width).
+
+item(case_small_sheep_gid_width).
+legal_category(case_small_sheep_gid_width, gid_hanasheh).
+legal_category(case_small_sheep_gid_width, small_sheep).
+legal_category(case_small_sheep_gid_width, two_fingerbreadths_width).
+
+item(case_tur_sauce_sixty).
+legal_category(case_tur_sauce_sixty, cooked_with_beriah).
+legal_category(case_tur_sauce_sixty, sauce).
+legal_category(case_tur_sauce_sixty, sixty_against_beriah).
+
+item(case_tur_unrecognized_solids).
+legal_category(case_tur_unrecognized_solids, cooked_with_beriah).
+legal_category(case_tur_unrecognized_solids, beriah_unrecognized).
+legal_category(case_tur_unrecognized_solids, solids_mix).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -30,6 +90,19 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_whole_ant_in_thousand, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
 expected_normative(mechaber, case_whole_unclean_bird_in_thousand, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
 expected_normative(rema, case_whole_gid_hanasheh_on_kaf, gid_hanasheh_whole_kaf_counts_as_beriah, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+expected_normative(talmud, case_whole_gid_hanasheh_on_kaf, gid_hanasheh_prohibition_limited_to_kaf, claim_yd_100_1_source_chain_gid_kaf_only).
+expected_normative(taz, case_definite_beriah_rabbinic_status, beriah_non_nullification_is_rabbinic_importance_status, claim_yd_100_1_source_chain_rabbinic_importance_status).
+expected_normative(tur, case_classic_ant_source_chain, classic_beriah_example_not_nullified, claim_yd_100_1_source_chain_classic_examples).
+expected_normative(shakh, case_gid_eiver_life_status, gid_and_eiver_have_life_status_for_beriah, claim_yd_100_1_source_chain_gid_eiver_have_life_status).
+expected_normative(kaf_hachayim, case_eiver_cut_while_convulsing, eiver_cut_while_convulsing_counts_as_beriah, claim_yd_100_1_source_chain_eiver_convulsing_counts).
+expected_normative(kaf_hachayim, case_egg_with_chick, egg_with_chick_counts_as_beriah_following_shulchan_arukh, claim_yd_100_1_source_chain_egg_with_chick_counts).
+expected_normative(kaf_hachayim, case_normal_cooking_loss, normal_cooking_loss_still_counts_as_whole, claim_yd_100_1_source_chain_normal_cooking_loss_still_whole).
+expected_normative(kaf_hachayim, case_detestable_insect, detestable_insect_still_beriah, claim_yd_100_1_source_chain_detestable_insect_still_beriah).
+expected_normative(talmud, case_gid_kaf_limitation, gid_hanasheh_prohibition_limited_to_kaf, claim_yd_100_1_source_chain_gid_kaf_only).
+expected_normative(taz, case_large_ox_gid_width, large_ox_kaf_gid_measure_is_four_fingerbreadths, claim_yd_100_1_source_chain_gid_width_by_animal_size).
+expected_normative(taz, case_small_sheep_gid_width, small_sheep_kaf_gid_measure_is_two_fingerbreadths, claim_yd_100_1_source_chain_gid_width_by_animal_size).
+expected_normative(tur, case_tur_sauce_sixty, tur_sauce_permitted_with_sixty_against_beriah_taste, claim_yd_100_1_source_chain_tur_sauce_by_sixty).
+expected_normative(tur, case_tur_unrecognized_solids, tur_solids_forbidden_when_beriah_unrecognized_even_thousand, claim_yd_100_1_source_chain_tur_sauce_by_sixty).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

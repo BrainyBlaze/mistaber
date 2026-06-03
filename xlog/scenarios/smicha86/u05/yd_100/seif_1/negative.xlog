@@ -19,20 +19,31 @@ legal_category(case_gid_without_kaf_location, gid_hanasheh).
 legal_category(case_gid_without_kaf_location, four_fingerbreadths_width).
 legal_category(case_gid_without_kaf_location, whole_item).
 
-item(case_gid_on_kaf_not_whole).
-legal_category(case_gid_on_kaf_not_whole, gid_hanasheh).
-legal_category(case_gid_on_kaf_not_whole, kaf_femur_location).
-legal_category(case_gid_on_kaf_not_whole, four_fingerbreadths_width).
+item(case_gid_not_whole_without_kaf_marker).
+legal_category(case_gid_not_whole_without_kaf_marker, gid_hanasheh).
+legal_category(case_gid_not_whole_without_kaf_marker, four_fingerbreadths_width).
 
+item(case_safek_without_rabbinic_uncertainty).
+legal_category(case_safek_without_rabbinic_uncertainty, safek_beriah).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim).
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
 
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

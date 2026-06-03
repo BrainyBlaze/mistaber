@@ -1,17 +1,15 @@
 use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
 
-item(case_known_mixture_after_addition_inquiry).
-legal_category(case_known_mixture_after_addition_inquiry, mixture_known_before_added_heter).
-legal_category(case_known_mixture_after_addition_inquiry, added_heter_after_knowledge).
-legal_category(case_known_mixture_after_addition_inquiry, yesh_omrim_context).
-legal_category(case_known_mixture_after_addition_inquiry, accepted_custom_context).
-
 private pred expected_conflict(symbol, symbol, symbol).
 private pred actual_conflict(symbol, symbol, symbol).
 private pred missing_expected_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_conflict(claim_yd_99_5_yesh_omrim_known_before_addition_blocks, claim_yd_99_5_rema_no_inquiry_custom, known_mixture_inquiry_custom_dispute).
+expected_conflict(claim_yd_99_5_yesh_omrim_known_before_addition_blocks, claim_yd_99_5_source_chain_shakh_no_known_timing_distinction, known_mixture_shakh_dispute).
+expected_conflict(claim_yd_99_5_source_chain_legal_mistake_shogeg, claim_yd_99_5_source_chain_deoraita_shogeg_strict_view, deoraita_shogeg_penalty_dispute).
+expected_conflict(claim_yd_99_5_source_chain_beneficiary_knowledge_acceptance_required, claim_yd_99_5_source_chain_future_buyers_forbidden, beneficiary_knowledge_scope_dispute).
+expected_conflict(claim_yd_99_5_source_chain_rashba_rabbinic_fell_addition_permitted, claim_yd_99_5_source_chain_rosh_rabbinic_fell_addition_forbidden, rabbinic_issur_addition_dispute).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).

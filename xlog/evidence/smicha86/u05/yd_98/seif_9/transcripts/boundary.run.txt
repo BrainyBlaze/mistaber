@@ -1,16 +1,31 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_9/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_9/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------------------+-----------------------------------------------+-------------------------------------------------------+
-| computed_0 | c0                                           | computed_2                                    | computed_3                                            |
-+------------+----------------------------------------------+-----------------------------------------------+-------------------------------------------------------+
-| mechaber   | case_exact_fifty_nine_with_two_issurim       | each_issur_joins_with_heter_to_nullify_fellow | claim_yd_98_9_single_pot_two_issurim_mutually_nullify |
-| mechaber   | case_exact_fifty_nine_with_two_issurim       | mutual_nullification_permits_mixture          | claim_yd_98_9_single_pot_mutual_nullification_permits |
-| mechaber   | case_exact_twenty_nine_thirty_accidental_mix | accidental_cross_pot_mixture_permitted        | claim_yd_98_9_accidental_cross_pot_mixture_permitted  |
-+------------+----------------------------------------------+-----------------------------------------------+-------------------------------------------------------+
++-----------------+-------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------------+
+| computed_0      | c0                                              | computed_2                                                    | computed_3                                                          |
++-----------------+-------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------------+
+| mechaber        | case_exact_fifty_nine_with_two_distinct_issurim | each_issur_joins_with_heter_to_nullify_fellow                 | claim_yd_98_9_single_pot_two_issurim_mutually_nullify               |
+| mechaber        | case_exact_fifty_nine_with_two_distinct_issurim | mutual_nullification_permits_mixture                          | claim_yd_98_9_single_pot_mutual_nullification_permits               |
+| mechaber        | case_exact_cross_pot_no_chanan                  | accidental_cross_pot_mixture_permitted_under_no_chanan        | claim_yd_98_9_accidental_cross_pot_mixture_permitted                |
+| source_chain    | case_exact_fifty_nine_with_two_distinct_issurim | issurim_mutually_nullify_when_taste_power_absent              | claim_yd_98_9_source_chain_orlah_zevachim_rosh_basis                |
+| source_chain    | case_same_issur_name_no_mutual_nullification    | same_issur_name_requires_sixty_against_both                   | claim_yd_98_9_source_chain_same_issur_name_no_mutual_nullification  |
+| source_chain    | case_dry_mixture_no_mutual_nullification        | dry_mixture_no_mutual_issur_nullification                     | claim_yd_98_9_source_chain_dry_mixture_no_mutual_nullification      |
+| source_chain    | case_cross_pot_girsa_twenty_nine                | cross_pot_girsa_twenty_nine_more_novel                        | claim_yd_98_9_source_chain_girsa_twenty_nine_more_novel             |
+| source_chain    | case_intentional_cross_pot_mixing               | intentional_mixing_deferred_to_yd_99_5                        | claim_yd_98_9_source_chain_intentional_mixing_deferred_yd99         |
+| source_chain    | case_meat_cheese_one_removed                    | remaining_meat_cheese_taste_is_heter_taste                    | claim_yd_98_9_source_chain_meat_cheese_one_removed_permitted        |
+| source_chain    | case_ordinary_issur_one_removed                 | ordinary_remaining_issur_forbids_after_fellow_removed         | claim_yd_98_9_source_chain_ordinary_issur_one_removed_forbids       |
+| source_chain    | case_preprohibited_meat_cheese_falls            | preprohibited_meat_cheese_requires_one_hundred_twenty         | claim_yd_98_9_source_chain_preprohibited_meat_cheese_needs_120      |
+| source_chain    | case_sequential_meat_cheese                     | sequential_meat_cheese_tastes_forbid                          | claim_yd_98_9_source_chain_sequential_meat_cheese_forbidden         |
+| source_chain    | case_liver_and_forbidden_fat                    | nonabsorbing_liver_boundary_prohibits_mixture                 | claim_yd_98_9_source_chain_liver_nonabsorbing_boundary              |
+| source_chain    | case_absorbed_blood_fat_spoons                  | absorbed_spoons_do_not_mutually_nullify                       | claim_yd_98_9_source_chain_absorbed_spoons_boundary                 |
+| source_chain    | case_blended_issur_spill                        | blended_issur_spill_remains_permitted                         | claim_yd_98_9_source_chain_blended_spill_permitted                  |
+| source_chain    | case_solid_issur_not_removed_spill              | solid_issur_not_removed_spill_forbidden                       | claim_yd_98_9_source_chain_solid_spill_forbidden                    |
+| rema_practice   | case_exact_cross_pot_rema_chanan                | cross_pot_mixture_prohibited_by_chanan                        | claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice |
+| shakh_exception | case_cross_pot_before_known                     | accidental_cross_pot_permitted_before_original_mixtures_known | claim_yd_98_9_source_chain_cross_pot_before_known_exception         |
++-----------------+-------------------------------------------------+---------------------------------------------------------------+---------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1323,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":1230,"ops":[{"op":"filter","calls":16,"duration_ms":4},{"op":"project","calls":4,"duration_ms":1},{"op":"join","calls":12,"duration_ms":2},{"op":"scan","calls":71,"duration_ms":7},{"op":"union","calls":59,"duration_ms":1213}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":92,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":90},{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 36 interned (2666 bytes)
+{"total_ms":37647,"strata":[{"stratum":0,"rules":227,"recursive":false,"iterations":1,"duration_ms":37054,"ops":[{"op":"filter","calls":89,"duration_ms":137},{"op":"join","calls":68,"duration_ms":86},{"op":"project","calls":21,"duration_ms":33},{"op":"scan","calls":295,"duration_ms":199},{"op":"union","calls":227,"duration_ms":36585}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":593,"ops":[{"op":"project","calls":4,"duration_ms":4},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":580},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":7}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":18}
+Symbols: 191 interned (14469 bytes)

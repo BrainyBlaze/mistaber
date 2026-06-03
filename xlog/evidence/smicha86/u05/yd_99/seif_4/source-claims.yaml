@@ -1,40 +1,210 @@
 slice_id: smicha86_u05_s99_seif_4
-generated_at: '2026-05-27T00:35:26Z'
+generated_at: '2026-06-03T01:30:35+00:00'
 claims:
-  - id: claim_yd_99_4_measure_sauce_sediment_pieces
-    source_ref: ref_yd_99_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:4"
-    source_span: "Measure in the sauce, sediment, and pieces."
-    normalized_claim: "Nullification measurement includes the sauce, the fine sediment gathered at the bottom of the pot, and the pieces."
-    claim_role: measure_present_components
-    certainty: direct
-    rules:
-      - rule_yd_99_4_measure_sauce_sediment_pieces
-  - id: claim_yd_99_4_present_state_measurement_after_reduction
-    source_ref: ref_yd_99_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:4"
-    source_span: "Measure the permitted and forbidden matter as it comes before us, even if the permitted matter was initially greater and was diminished through cooking and absorbed into the pot."
-    normalized_claim: "For a different-kind mixture, the permitted and forbidden sides are measured as they are presently before us, even when the permitted side was larger earlier but diminished during cooking."
-    claim_role: present_state_measurement_for_different_kind_mixture
-    certainty: direct
-    rules:
-      - rule_yd_99_4_present_state_measurement_after_reduction
-  - id: claim_yd_99_4_same_kind_pot_wall_absorption_counts
-    source_ref: ref_yd_99_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:4"
-    source_span: "If it is same-kind, measure also what the pot absorbed and what stands in the pot walls, estimating it well and seeing it as if it were present."
-    normalized_claim: "For a same-kind mixture, the measurement also includes what remains absorbed in the pot walls, estimated carefully and treated as if present."
-    claim_role: same_kind_pot_wall_absorption_counts_by_estimate
-    certainty: direct
-    rules:
-      - rule_yd_99_4_same_kind_pot_wall_absorption_counts
-  - id: claim_yd_99_4_fire_loss_excluded_from_measurement
-    source_ref: ref_yd_99_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:4"
-    source_span: "What was consumed and lost because of the fire does not join, because it is entirely gone."
-    normalized_claim: "Matter that was consumed or lost by the fire is excluded from the nullification measure because it is gone entirely."
-    claim_role: fire_loss_excluded_from_measurement
-    certainty: direct
-    rules:
-      - rule_yd_99_4_fire_loss_excluded_from_measurement
+- id: claim_yd_99_4_measure_sauce_sediment_pieces
+  source_ref: ref_yd_99_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:4
+  source_span: Sauce/gravy, pot sediment, and pieces present in the mixture join nullification
+    measurement.
+  normalized_claim: Sauce/gravy, pot sediment, and pieces present in the mixture join
+    nullification measurement.
+  claim_role: measure_sauce_sediment_pieces
+  certainty: direct
+  rules:
+  - rule_yd_99_4_measure_sauce_sediment_pieces
+- id: claim_yd_99_4_present_state_measurement_after_reduction
+  source_ref: ref_yd_99_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:4
+  source_span: Different-kind mixtures are measured as they appear now after cooking
+    reduction or absorption.
+  normalized_claim: Different-kind mixtures are measured as they appear now after
+    cooking reduction or absorption.
+  claim_role: present_state_measurement_after_reduction
+  certainty: direct
+  rules:
+  - rule_yd_99_4_present_state_measurement_after_reduction
+- id: claim_yd_99_4_same_kind_pot_wall_absorption_counts
+  source_ref: ref_yd_99_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:4
+  source_span: In same-kind mixtures, pot-wall absorption remaining in the pot can
+    be counted by careful estimate.
+  normalized_claim: In same-kind mixtures, pot-wall absorption remaining in the pot
+    can be counted by careful estimate.
+  claim_role: same_kind_pot_wall_absorption_counts
+  certainty: direct
+  rules:
+  - rule_yd_99_4_same_kind_pot_wall_absorption_counts
+- id: claim_yd_99_4_fire_loss_excluded_from_measurement
+  source_ref: ref_yd_99_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:4
+  source_span: Matter consumed by fire and gone is excluded from nullification measurement.
+  normalized_claim: Matter consumed by fire and gone is excluded from nullification
+    measurement.
+  claim_role: fire_loss_excluded_from_measurement
+  certainty: direct
+  rules:
+  - rule_yd_99_4_fire_loss_excluded_from_measurement
+- id: claim_yd_99_4_source_chain_kefah_definition
+  source_ref: ref_yd_99_4_taz_3
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 99:3
+  source_span: Kefah is the fine meat and spice sediment collected at the bottom of
+    the pot.
+  normalized_claim: Kefah is the fine meat and spice sediment collected at the bottom
+    of the pot.
+  claim_role: kefah_definition
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_kefah_definition
+- id: claim_yd_99_4_source_chain_talmud_pot_absorbed_basis
+  source_ref: ref_yd_99_4_chullin_97b
+  sefaria_ref: Chullin 97b:7
+  source_span: The sugya measures with sauce, sediment, pieces, and pot, with one
+    version explaining pot as what it absorbed.
+  normalized_claim: The sugya measures with sauce, sediment, pieces, and pot, with
+    one version explaining pot as what it absorbed.
+  claim_role: talmud_pot_absorbed_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_talmud_pot_absorbed_basis
+- id: claim_yd_99_4_source_chain_rambam_estimate_basis
+  source_ref: ref_yd_99_4_rambam_15_24
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:24
+  source_span: Rambam measures all prohibitions with pot contents and what the pot
+    absorbed after the issur fell, by estimate, excluding fire loss.
+  normalized_claim: Rambam measures all prohibitions with pot contents and what the
+    pot absorbed after the issur fell, by estimate, excluding fire loss.
+  claim_role: rambam_estimate_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_rambam_estimate_basis
+- id: claim_yd_99_4_source_chain_no_pot_wall_estimate_practice
+  source_ref: ref_yd_99_4_kaf_22
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:22:1
+  source_span: Later practice does not rely on pot-wall estimates even for same-kind
+    mixtures because the absorbed amount cannot be known.
+  normalized_claim: Later practice does not rely on pot-wall estimates even for same-kind
+    mixtures because the absorbed amount cannot be known.
+  claim_role: no_pot_wall_estimate_practice
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_no_pot_wall_estimate_practice
+- id: claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate
+  source_ref: ref_yd_99_4_peri_mz_4
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 99:4:1-3
+  source_span: In pressing need or major loss, same-kind pot absorption may be estimated
+    when initial sixty was known, excluding fire loss.
+  normalized_claim: In pressing need or major loss, same-kind pot absorption may be
+    estimated when initial sixty was known, excluding fire loss.
+  claim_role: pressing_need_same_kind_pot_wall_estimate
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate
+- id: claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah
+  source_ref: ref_yd_99_4_kaf_23
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:23:1
+  source_span: For ordinary nonmelting issur with unknown fall-time amount, current
+    sixty suffices and we do not presume a prior larger issur.
+  normalized_claim: For ordinary nonmelting issur with unknown fall-time amount, current
+    sixty suffices and we do not presume a prior larger issur.
+  claim_role: current_sixty_unknown_fall_no_chazakah
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah
+- id: claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict
+  source_ref: ref_yd_99_4_kaf_24
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:24:1
+  source_span: Soft or easily melting issur with unknown fall-time amount remains
+    prohibited despite current sixty.
+  normalized_claim: Soft or easily melting issur with unknown fall-time amount remains
+    prohibited despite current sixty.
+  claim_role: soft_melting_unknown_fall_strict
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_soft_melting_unknown_fall_strict
+- id: claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional
+  source_ref: ref_yd_99_4_kaf_25
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:25:1
+  source_span: Known initial sixty permits presuming proportional diminution when
+    the current issur cannot be measured.
+  normalized_claim: Known initial sixty permits presuming proportional diminution
+    when the current issur cannot be measured.
+  claim_role: known_initial_sixty_presumed_proportional
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_known_initial_sixty_presumed_proportional
+- id: claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit
+  source_ref: ref_yd_99_4_kaf_26
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:26:1
+  source_span: Initial absence of sixty is not rescued by later issur shrinkage.
+  normalized_claim: Initial absence of sixty is not rescued by later issur shrinkage.
+  claim_role: initial_no_sixty_later_shrink_not_permit
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit
+- id: claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits
+  source_ref: ref_yd_99_4_kaf_27
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:27:1
+  source_span: If heter shrank more than issur and no current sixty remains, the mixture
+    is prohibited despite initial sixty.
+  normalized_claim: If heter shrank more than issur and no current sixty remains,
+    the mixture is prohibited despite initial sixty.
+  claim_role: current_no_sixty_after_heter_excess_shrink_prohibits
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits
+- id: claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden
+  source_ref: ref_yd_99_4_kaf_28
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:28:1
+  source_span: A pot becomes forbidden when it absorbs from a mixture after the mixture
+    lacks current sixty and becomes forbidden.
+  normalized_claim: A pot becomes forbidden when it absorbs from a mixture after the
+    mixture lacks current sixty and becomes forbidden.
+  claim_role: pot_absorbs_after_forbidden_becomes_forbidden
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden
+- id: claim_yd_99_4_source_chain_vapor_loss_subtracted
+  source_ref: ref_yd_99_4_pitchei_2
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 99:2
+  source_span: Vapor rising from the food is missing from the food and is subtracted
+    from sixty measurement.
+  normalized_claim: Vapor rising from the food is missing from the food and is subtracted
+    from sixty measurement.
+  claim_role: vapor_loss_subtracted
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_vapor_loss_subtracted
+- id: claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure
+  source_ref: ref_yd_99_4_yad_4
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:4
+  source_span: If the issur certainly shrank through cooking while its taste remains
+    in the pot, it is not measured only as currently present.
+  normalized_claim: If the issur certainly shrank through cooking while its taste
+    remains in the pot, it is not measured only as currently present.
+  claim_role: certain_issur_shrinkage_uses_initial_measure
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure
+- id: claim_yd_99_4_source_chain_swollen_issur_current_measure
+  source_ref: ref_yd_99_4_yad_4
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:4
+  source_span: If the issur itself swelled through cooking, it is measured as it appears
+    now.
+  normalized_claim: If the issur itself swelled through cooking, it is measured as
+    it appears now.
+  claim_role: swollen_issur_current_measure
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_swollen_issur_current_measure
+- id: claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient
+  source_ref: ref_yd_99_4_yad_4
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:4
+  source_span: A spill-created doubt about sixty against the swollen issur amount
+    is lenient because the swelling concern is rabbinic.
+  normalized_claim: A spill-created doubt about sixty against the swollen issur amount
+    is lenient because the swelling concern is rabbinic.
+  claim_role: swelled_issur_spill_doubt_lenient
+  certainty: source_chain
+  rules:
+  - rule_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient
 open_questions: []

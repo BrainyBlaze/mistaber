@@ -19,6 +19,51 @@ legal_category(case_small_quantity_use_vessel, small_issur_absorbed).
 legal_category(case_small_quantity_use_vessel, sometimes_used_with_small_quantity).
 legal_category(case_small_quantity_use_vessel, taste_risk_decree).
 
+item(case_rashba_abundant_cold_trace).
+legal_category(case_rashba_abundant_cold_trace, rashba_context).
+legal_category(case_rashba_abundant_cold_trace, cold_use_absorption).
+legal_category(case_rashba_abundant_cold_trace, small_issur_absorbed).
+legal_category(case_rashba_abundant_cold_trace, normally_used_with_abundant_heter).
+legal_category(case_rashba_abundant_cold_trace, impossible_to_impart_taste).
+
+item(case_taz_non_pogem_torah_abundant).
+legal_category(case_taz_non_pogem_torah_abundant, taz_context).
+legal_category(case_taz_non_pogem_torah_abundant, non_pogem_torah_issur).
+legal_category(case_taz_non_pogem_torah_abundant, small_issur_absorbed).
+legal_category(case_taz_non_pogem_torah_abundant, normally_used_with_abundant_heter).
+
+item(case_taz_pogem_abundant).
+legal_category(case_taz_pogem_abundant, taz_context).
+legal_category(case_taz_pogem_abundant, absorbed_issur_pogem).
+legal_category(case_taz_pogem_abundant, small_issur_absorbed).
+legal_category(case_taz_pogem_abundant, normally_used_with_abundant_heter).
+legal_category(case_taz_pogem_abundant, impossible_to_impart_taste).
+
+item(case_yad_non_ben_yomo_pogem).
+legal_category(case_yad_non_ben_yomo_pogem, yad_avraham_context).
+legal_category(case_yad_non_ben_yomo_pogem, non_ben_yomo).
+legal_category(case_yad_non_ben_yomo_pogem, absorbed_issur_pogem).
+legal_category(case_yad_non_ben_yomo_pogem, trace_issur_absorbed).
+
+item(case_kaf_ben_yomo_abundant).
+legal_category(case_kaf_ben_yomo_abundant, kosher_vessel).
+legal_category(case_kaf_ben_yomo_abundant, small_issur_absorbed).
+legal_category(case_kaf_ben_yomo_abundant, normally_used_with_abundant_heter).
+legal_category(case_kaf_ben_yomo_abundant, impossible_to_impart_taste).
+legal_category(case_kaf_ben_yomo_abundant, kaf_practice_context).
+legal_category(case_kaf_ben_yomo_abundant, ben_yomo).
+legal_category(case_kaf_ben_yomo_abundant, lechatchilah_use).
+
+item(case_kaf_meat_or_milk_vessel).
+legal_category(case_kaf_meat_or_milk_vessel, kaf_practice_context).
+legal_category(case_kaf_meat_or_milk_vessel, kosher_meat_or_milk_vessel).
+
+item(case_beit_yosef_uncommon_small_use).
+legal_category(case_beit_yosef_uncommon_small_use, beit_yosef_context).
+legal_category(case_beit_yosef_uncommon_small_use, not_common_small_use).
+legal_category(case_beit_yosef_uncommon_small_use, normally_used_with_abundant_heter).
+legal_category(case_beit_yosef_uncommon_small_use, impossible_to_impart_taste).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -27,6 +72,15 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 expected_normative(mechaber, case_abundant_use_vessel, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted).
 expected_normative(mechaber, case_trace_absorption_ben_yomo_pot, lchatchila_use_permitted_even_ben_yomo_trace_absorption, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
 expected_normative(mechaber, case_small_quantity_use_vessel, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+expected_normative(rashba, case_rashba_abundant_cold_trace, rashba_trace_absorption_abundant_use_permitted, claim_yd_99_7_source_chain_rashba_abundant_trace_basis).
+expected_normative(taz, case_taz_non_pogem_torah_abundant, non_pogem_torah_trace_absorption_forbidden_without_hechsher, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict).
+expected_normative(taz, case_taz_pogem_abundant, pogem_trace_absorption_abundant_use_permitted, claim_yd_99_7_source_chain_taz_pogem_trace_permitted).
+expected_normative(yad_avraham, case_yad_non_ben_yomo_pogem, non_ben_yomo_pogem_trace_absorption_permitted, claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem).
+expected_normative(mechaber, case_kaf_ben_yomo_abundant, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted).
+expected_normative(kaf_hachayim, case_kaf_ben_yomo_abundant, maran_rema_baseline_permits_abundant_trace_absorption, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+expected_normative(kaf_hachayim, case_kaf_ben_yomo_abundant, avoid_ben_yomo_lchatchilah_due_to_stringent_views, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+expected_normative(kaf_hachayim, case_kaf_meat_or_milk_vessel, kosher_meat_or_milk_vessel_included, claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel).
+expected_normative(beit_yosef, case_beit_yosef_uncommon_small_use, uncommon_small_use_not_decreed_and_abundant_use_permitted, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
