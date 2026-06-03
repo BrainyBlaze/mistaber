@@ -2,18 +2,47 @@ use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_1.
 
 item(case_doubtful_presentability_biblical).
 legal_category(case_doubtful_presentability_biblical, doubtful_presentability).
+legal_category(case_doubtful_presentability_biblical, objective_presentability_doubt).
 legal_category(case_doubtful_presentability_biblical, biblical_prohibition).
-legal_category(case_doubtful_presentability_biblical, mixed_with_thousand_heter).
+
+item(case_definite_presentable_doubt_forbidden).
+legal_category(case_definite_presentable_doubt_forbidden, definite_presentability).
+legal_category(case_definite_presentable_doubt_forbidden, doubt_if_forbidden).
+
+item(case_nonpresentable_benefit_piece).
+legal_category(case_nonpresentable_benefit_piece, nonpresentable_piece).
+legal_category(case_nonpresentable_benefit_piece, benefit_prohibited).
+legal_category(case_nonpresentable_benefit_piece, dry_in_dry_mixture).
+
+item(case_absorbed_taste_only_piece).
+legal_category(case_absorbed_taste_only_piece, absorbed_taste_only).
+legal_category(case_absorbed_taste_only_piece, taste_caused_prohibition).
+
+item(case_benefit_piece_eating_still_forbidden).
+legal_category(case_benefit_piece_eating_still_forbidden, presentable_piece).
+legal_category(case_benefit_piece_eating_still_forbidden, benefit_prohibited).
+legal_category(case_benefit_piece_eating_still_forbidden, self_prohibited_piece).
+legal_category(case_benefit_piece_eating_still_forbidden, mixed_with_thousand_heter).
+legal_category(case_benefit_piece_eating_still_forbidden, nullification_would_not_permit_eating).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_actual(symbol, symbol, symbol, symbol).
 
 expected_normative(rema, case_doubtful_presentability_biblical, doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+expected_normative(source_chain, case_doubtful_presentability_biblical, doubt_presentability_lenient_because_nonnullification_rabbinic, claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason).
+expected_normative(source_chain, case_definite_presentable_doubt_forbidden, definite_presentable_piece_doubt_forbidden_not_nullified, claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden).
+expected_normative(source_chain, case_nonpresentable_benefit_piece, nonpresentable_benefit_prohibited_piece_nullified, claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified).
+expected_normative(source_chain, case_absorbed_taste_only_piece, absorbed_taste_piece_not_presentable_nonnullification, claim_yd_101_1_source_chain_self_prohibition_required).
+expected_normative(source_chain, case_benefit_piece_eating_still_forbidden, presentable_piece_decree_requires_nullification_permits_eating, claim_yd_101_1_source_chain_nullification_must_permit_eating).
 
-forbidden_normative(mechaber, case_doubtful_presentability_biblical, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+forbidden_normative(rema, case_definite_presentable_doubt_forbidden, doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+forbidden_normative(mechaber, case_nonpresentable_benefit_piece, benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+forbidden_normative(mechaber, case_absorbed_taste_only_piece, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+forbidden_normative(mechaber, case_benefit_piece_eating_still_forbidden, benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -26,9 +55,12 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+forbidden_actual(World, Item, Outcome, Claim) :-
+  forbidden_normative(World, Item, Outcome, Claim),
+  actual_normative(World, Item, Outcome, Claim).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
+:- forbidden_actual(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,49 +1,345 @@
 slice_id: smicha86_u06_s101_seif_1
-generated_at: '2026-05-27T04:29:24Z'
+generated_at: '2026-06-03T07:03:12+00:00'
 claims:
-  - id: claim_yd_101_1_presentable_piece_not_nullified_even_thousand
-    source_ref: ref_yd_101_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:1"
-    source_span: "A piece fit to honor is treated like a beriah; even in one thousand it is not nullified."
-    normalized_claim: "A piece fit to be served honorably has beriah-like status and is not nullified even in a mixture of one thousand times permitted matter."
-    claim_role: presentable_piece_not_nullified
-    certainty: direct
-    rules:
-      - rule_yd_101_1_presentable_piece_not_nullified_even_thousand
-  - id: claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
-    source_ref: ref_yd_101_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:1"
-    source_span: "Even if the piece is forbidden for benefit, because if it were nullified it would be permitted and fit to honor."
-    normalized_claim: "A benefit-prohibited presentable piece is still not nullified because nullification would make it permitted and fit for honorable serving."
-    claim_role: benefit_prohibited_presentable_piece
-    certainty: direct
-    rules:
-      - rule_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
-  - id: claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
-    source_ref: ref_yd_101_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:1"
-    source_span: "Rema: even if it is only rabbinically forbidden, it is not nullified."
-    normalized_claim: "Rema holds that even a rabbinically forbidden presentable piece is not nullified."
-    claim_role: rema_rabbinic_presentable_piece
-    certainty: direct
-    rules:
-      - rule_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
-  - id: claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
-    source_ref: ref_yd_101_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:1"
-    source_span: "Rema: if it is doubtful whether the piece is fit to honor, we follow leniency, even if the prohibition is biblical."
-    normalized_claim: "Rema holds that doubt whether a piece is fit for honorable serving is treated leniently, even for a biblical prohibition."
-    claim_role: rema_doubtful_presentability_leniency
-    certainty: direct
-    rules:
-      - rule_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
-  - id: claim_yd_101_1_scope_requires_presentable_piece
-    source_ref: ref_yd_101_1
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:1"
-    source_span: "The seif's subject is a piece fit to be served honorably."
-    normalized_claim: "The seif's non-nullification rule is scoped to a piece that is fit for honorable serving."
-    claim_role: application_conditions
-    certainty: direct
-    rules:
-      - rule_yd_101_1_scope_presentable_piece
+- id: claim_yd_101_1_presentable_piece_not_nullified_even_thousand
+  source_ref: ref_yd_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: A self-prohibited piece fit to be served honorably is not nullified
+    even in a thousand when nullification would permit eating.
+  claim_role: presentable_piece_not_nullified
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_101_1_presentable_piece_not_nullified_even_thousand
+- id: claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
+  source_ref: ref_yd_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: A benefit-prohibited presentable piece is still not nullified
+    when nullification would permit eating and fit it for honorable service.
+  claim_role: benefit_prohibited_presentable_piece
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
+- id: claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
+  source_ref: ref_yd_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: Rema holds that even a rabbinically forbidden presentable piece
+    is not nullified.
+  claim_role: rema_rabbinic_presentable_piece
+  certainty: direct
+  rules:
+  - rule_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
+- id: claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
+  source_ref: ref_yd_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: Rema holds that objective doubt whether a piece is fit for honorable
+    serving is treated leniently, even for a biblical prohibition.
+  claim_role: rema_doubtful_presentability_leniency
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
+- id: claim_yd_101_1_scope_requires_presentable_piece
+  source_ref: ref_yd_101_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: The seif's non-nullification rule is scoped to a piece that is
+    fit for honorable serving.
+  claim_role: application_conditions
+  certainty: direct
+  rules:
+  - rule_yd_101_1_scope_presentable_piece
+- id: claim_yd_101_1_source_chain_honored_guest_standard
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:1:1
+  normalized_claim: Presentability means fit to serve honorably before important guests,
+    following the Chullin source for a piece honored before guests.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_honored_guest_standard
+- id: claim_yd_101_1_source_chain_piece_itself_not_taste
+  source_ref: ref_yd_101_1_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: 'Tur and Kaf HaChayim distinguish the important piece itself from
+    its taste: the piece is not nullified, but taste is nullified in sixty.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_taste_nullified_in_sixty
+- id: claim_yd_101_1_source_chain_self_prohibition_required
+  source_ref: ref_yd_101_1_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: Tur limits presentable-piece non-nullification to a piece prohibited
+    by its own status, not one prohibited only because it absorbed forbidden taste.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_absorbed_taste_not_hrl
+- id: claim_yd_101_1_source_chain_remove_piece_then_measure_sixty
+  source_ref: ref_yd_101_1_mishneh_torah_forbidden_foods_16_5
+  sefaria_ref: Mishneh Torah, Forbidden Foods 16:5
+  normalized_claim: Rambam records that the presentable forbidden piece must be removed,
+    and then the remainder is measured for sixty.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_remove_piece_then_measure_sixty
+- id: claim_yd_101_1_source_chain_benefit_sale_to_non_jew
+  source_ref: ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:1:1
+  normalized_claim: Shakh, Baer Hetev, and Kaf HaChayim allow selling a benefit-prohibited
+    presentable-piece mixture to a non-Jew excluding the forbidden value, when resale
+    to a Jew is not a concern.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value
+- id: claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:5:1
+  normalized_claim: Kaf HaChayim records that if the piece is not fit to be served
+    honorably, even a benefit-prohibited piece is nullified as ordinary dry-in-dry
+    mixture.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified
+- id: claim_yd_101_1_source_chain_nullification_must_permit_eating
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:6:1
+  normalized_claim: Kaf HaChayim limits the presentable-piece decree to a case where
+    nullification would make the item permitted for eating.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_nullification_must_permit_eating
+- id: claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason
+  source_ref: ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:2:1
+  normalized_claim: 'Shakh, Taz, and Kaf HaChayim explain Rema''s leniency: presentable-piece
+    non-nullification is rabbinic, so objective doubt about presentability is lenient.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason
+- id: claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden
+  source_ref: ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:2:1
+  normalized_claim: Shakh and Kaf HaChayim distinguish Rema's leniency from a definite
+    presentable piece whose prohibition is doubtful; that case is not nullified.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified
+- id: claim_yd_101_1_source_chain_knowledge_gap_not_doubt
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:9:1
+  normalized_claim: Kaf HaChayim says Rema's doubt is not a mere lack of the rabbi's
+    knowledge; it must be an objective doubt about the piece at the time of mixture.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_knowledge_gap_not_doubt
+- id: claim_yd_101_1_source_chain_time_place_standard
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:9:1
+  normalized_claim: Kaf HaChayim and the later examples judge presentability by local
+    time and place, even if another place would treat the item as presentable.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_presentability_by_time_place
+- id: claim_yd_101_1_source_chain_crushed_piece_boundary
+  source_ref: ref_yd_101_1_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: Tur records that a presentable piece crushed or cut accidentally
+    is nullified, while intentional cutting to nullify is forbidden to the person
+    who cut it.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_accidentally_crushed_piece_nullified
+  - rule_yd_101_1_source_chain_intentional_cutting_forbidden
+- id: claim_yd_101_1_source_chain_chullin_source_attribution
+  source_ref: ref_yd_101_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: Be'er HaGolah attributes the presentable-piece rule to the Chullin
+    sugya of a nevelah piece.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_101_1_source_chain_chullin_attribution
+- id: claim_yd_101_1_chain_chullin_100a_3
+  source_ref: ref_yd_101_1_chullin_100a_3
+  sefaria_ref: Chullin 100a:3
+  normalized_claim: 'Chullin 100a:3 supports this source-chain claim: The sugya gives
+    the presentable-piece rationale: a piece fit to be honored before guests is not
+    ordinary majority-nullified.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_honored_guest_standard
+- id: claim_yd_101_1_chain_tur_yoreh_deah_101_1
+  source_ref: ref_yd_101_1_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: 'Tur, Yoreh De''ah 101:1 supports this source-chain claim: Tur
+    supplies the major boundaries: taste in sixty, self-prohibition, and accidental
+    versus intentional cutting.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_taste_nullified_in_sixty
+  - rule_yd_101_1_source_chain_absorbed_taste_not_hrl
+  - rule_yd_101_1_source_chain_accidentally_crushed_piece_nullified
+  - rule_yd_101_1_source_chain_intentional_cutting_forbidden
+- id: claim_yd_101_1_chain_mishneh_torah_forbidden_foods_16_5
+  source_ref: ref_yd_101_1_mishneh_torah_forbidden_foods_16_5
+  sefaria_ref: Mishneh Torah, Forbidden Foods 16:5
+  normalized_claim: 'Mishneh Torah, Forbidden Foods 16:5 supports this source-chain
+    claim: Rambam requires lifting the presentable forbidden piece and then measuring
+    the remainder for sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_remove_piece_then_measure_sixty
+- id: claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1
+  source_ref: ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:1:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:1:1 supports
+    this source-chain claim: Shakh explains benefit-prohibited presentable pieces
+    and permits sale to a non-Jew excluding the forbidden value.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value
+- id: claim_yd_101_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1
+  source_ref: ref_yd_101_1_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 101:1 supports this
+    source-chain claim: Baer Hetev repeats Shakh''s benefit-prohibited sale boundary.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:1:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:1:1 supports
+    this source-chain claim: Kaf HaChayim defines presentability as fit for honorable
+    service before important guests.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_honored_guest_standard
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:3:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:3:1 supports
+    this source-chain claim: Kaf HaChayim states that only the piece itself is not
+    nullified; its taste is nullified in sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_taste_nullified_in_sixty
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:4:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:4:1 supports
+    this source-chain claim: Kaf HaChayim records the benefit-prohibited mixture and
+    non-Jew sale boundary.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:5:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:5:1 supports
+    this source-chain claim: Kaf HaChayim states that a nonpresentable benefit-prohibited
+    piece is nullified as dry-in-dry.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:6:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:6:1 supports
+    this source-chain claim: Kaf HaChayim limits presentable-piece status to cases
+    where nullification would permit eating.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_nullification_must_permit_eating
+- id: claim_yd_101_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2
+  source_ref: ref_yd_101_1_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 101:2 supports this
+    source-chain claim: Taz explains that doubt about presentability is lenient because
+    this non-nullification is rabbinic.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason
+- id: claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1
+  source_ref: ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:2:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:2:1 supports
+    this source-chain claim: Shakh distinguishes objective doubt about presentability
+    from a definite presentable piece whose prohibition is doubtful.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason
+  - rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:7:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:7:1 supports
+    this source-chain claim: Kaf HaChayim repeats Shakh''s objective doubt leniency
+    and definite-presentable/doubt-forbidden boundary.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason
+  - rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:9:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:9:1 supports
+    this source-chain claim: Kaf HaChayim limits doubt to objective uncertainty at
+    mixture time and judges presentability by local time and place.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_knowledge_gap_not_doubt
+  - rule_yd_101_1_source_chain_presentability_by_time_place
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:10:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:10:1 supports
+    this source-chain claim: Kaf HaChayim applies doubtful presentability to small
+    cheeses versus presentable large cheeses.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_presentability_by_time_place
+- id: claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1
+  source_ref: ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:11:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:11:1 supports
+    this source-chain claim: Kaf HaChayim says butter-piece presentability depends
+    on time and place.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_presentability_by_time_place
+- id: claim_yd_101_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1
+  source_ref: ref_yd_101_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 101:1 supports
+    this source-chain claim: Be''er HaGolah gives the Chullin source attribution for
+    the presentable-piece rule.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_101_1_source_chain_chullin_attribution
 open_questions: []

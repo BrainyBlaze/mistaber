@@ -1,14 +1,18 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_1/conflict.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+------------------------------------+----------------------------------+--------------------------------------------+
-| computed_0 | c0                                 | computed_2                       | computed_3                                 |
-+------------+------------------------------------+----------------------------------+--------------------------------------------+
-| mechaber   | case_wheat_grain_with_thousand_mix | not_beriah_due_lacks_life_status | claim_yd_100_1_beriah_requires_life_status |
-+------------+------------------------------------+----------------------------------+--------------------------------------------+
++----------------------------------------------------------------------+--------------------------------------------------------+-------------------------------------------------+
+| c0                                                                   | c1                                                     | c2                                              |
++----------------------------------------------------------------------+--------------------------------------------------------+-------------------------------------------------+
+| claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute   | claim_yd_100_1_beriah_requires_original_prohibition    | fruit_born_insect_original_prohibition_dispute  |
+| claim_yd_100_1_source_chain_egg_with_chick_counts                    | claim_yd_100_1_source_chain_egg_with_blood_not_beriah  | egg_chick_vs_blood_status_boundary              |
+| claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute          | claim_yd_100_1_source_chain_gid_eiver_have_life_status | eiver_min_hachai_size_dispute                   |
+| claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute | claim_yd_100_1_source_chain_later_issur_excluded       | kosher_bird_later_issur_original_status_dispute |
+| claim_yd_100_1_source_chain_life_condition_scope_dispute             | claim_yd_100_1_beriah_requires_life_status             | cumulative_condition_scope_dispute              |
++----------------------------------------------------------------------+--------------------------------------------------------+-------------------------------------------------+
 
 [stderr]
-{"total_ms":1172,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":1168,"ops":[{"op":"filter","calls":16,"duration_ms":8},{"op":"join","calls":11,"duration_ms":1},{"op":"project","calls":5,"duration_ms":0},{"op":"scan","calls":62,"duration_ms":8},{"op":"union","calls":51,"duration_ms":1147}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":3,"ops":[{"op":"diff","calls":2,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 37 interned (2641 bytes)
+{"total_ms":22548,"strata":[{"stratum":0,"rules":703,"recursive":false,"iterations":1,"duration_ms":22466,"ops":[{"op":"join","calls":54,"duration_ms":6},{"op":"scan","calls":757,"duration_ms":120},{"op":"project","calls":34,"duration_ms":3},{"op":"union","calls":703,"duration_ms":22305},{"op":"filter","calls":88,"duration_ms":9}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":81,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":79}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":5}
+Symbols: 601 interned (65404 bytes)

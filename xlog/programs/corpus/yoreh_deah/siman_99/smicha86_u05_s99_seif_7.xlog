@@ -18,23 +18,167 @@ pred legal_category(item, category).
 pred condition(source_claim, symbol).
 pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_99_7, "Shulchan Arukh, Yoreh De'ah 99:7").
+source_ref(ref_yd_99_7_taz_15, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 99:15").
+source_ref(ref_yd_99_7_yad_avraham_11, "Yad Avraham on Shulchan Arukh, Yoreh Deah 99:11").
+source_ref(ref_yd_99_7_shakh_23, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:23:1").
+source_ref(ref_yd_99_7_baer_hetev_18, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 99:18").
+source_ref(ref_yd_99_7_kaf_72, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:72:1").
+source_ref(ref_yd_99_7_kaf_73, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:73:1").
+source_ref(ref_yd_99_7_gra_17, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:17").
+source_ref(ref_yd_99_7_gra_18, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:18").
+source_ref(ref_yd_99_7_beer_hagolah_15, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 99:15").
+source_ref(ref_yd_99_7_pitchei_teshuva_8, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 99:8").
+source_ref(ref_yd_99_7_peri_mz_15, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 99:15:1-10").
+source_ref(ref_yd_99_7_peri_sd_23, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:23:1").
+source_ref(ref_yd_99_7_mateh_yehonatan_7, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 99:7").
+source_ref(ref_yd_122_5, "Shulchan Arukh, Yoreh De'ah 122:5").
+source_ref(ref_yd_122_links, "Sefaria links for Shulchan Arukh, Yoreh De'ah 122:5").
+source_ref(ref_yd_122_tur, "Tur, Yoreh De'ah 122").
+source_ref(ref_yd_122_beit_yosef, "Beit Yosef, Yoreh De'ah 122").
+source_ref(ref_yd_122_taz_3, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 122:3").
+source_ref(ref_yd_122_shakh_3, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 122:3").
+source_ref(ref_yd_122_baer_hetev_3, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 122:3").
+source_ref(ref_yd_122_gra_15, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 122:15").
+source_ref(ref_yd_122_gra_16, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 122:16").
+source_ref(ref_yd_122_beer_hagolah_5, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 122:5").
+source_ref(ref_yd_122_arukh_hashulchan_10, "Arukh HaShulchan, Yoreh De'ah 122:10").
+source_ref(ref_avodah_zarah_33b, "Avodah Zarah 33b").
+source_ref(ref_pesachim_30a, "Pesachim 30a").
 
-source_claim(claim_yd_99_7_abundant_use_vessel_permitted, ref_yd_99_7, "A kosher utensil that absorbed a small amount of issur may be used initially when that utensil is normally used with abundant heter, because the absorbed issur cannot impart taste.").
-source_claim(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, ref_yd_99_7, "A pot, jug, or similar vessel that absorbed only a trace of issur may be used initially even when ben yomo, because the trace cannot impart taste.").
-source_claim(claim_yd_99_7_small_quantity_use_vessel_forbidden, ref_yd_99_7, "A utensil that is sometimes used with a small amount may not be used even with abundant heter after absorbing issur, because of the decree that one may use it with a small amount and the issur will impart taste.").
+source_claim(claim_yd_99_7_abundant_use_vessel_permitted, ref_yd_99_7, "A kosher utensil that absorbed a small amount of issur may be used initially when its normal use is with abundant heter, because the absorbed issur cannot impart taste.").
+source_claim(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, ref_yd_99_7, "A pot, jug, or similar vessel with only trace issur absorption may be used initially even when ben yomo because the trace cannot impart taste.").
+source_claim(claim_yd_99_7_small_quantity_use_vessel_forbidden, ref_yd_99_7, "A utensil sometimes used with a small quantity, such as a bowl, may not be used even with abundant heter because of the decree that one may use it with too small a quantity and impart taste.").
+source_claim(claim_yd_99_7_source_chain_rashba_abundant_trace_basis, ref_yd_122_beit_yosef, "Rashba derives the abundant-use leniency from Avodah Zarah: a cold vessel absorbs only a trace, and abundant permitted use cannot receive taste from it.").
+source_claim(claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis, ref_avodah_zarah_33b, "Avodah Zarah permits beer in old gentile wine vessels and treats accidental wine use as incidental, forming the source-chain basis for not decreeing against uncommon small use.").
+source_claim(claim_yd_99_7_source_chain_pesachim_small_use_decree, ref_pesachim_30a, "Pesachim's pot decree shows that when a utensil's ordinary use can trigger the prohibited taste concern, use is forbidden despite the present planned use.").
+source_claim(claim_yd_99_7_source_chain_parallel_122_formulation, ref_yd_122_5, "The parallel rule in YD 122:5 states that abundant-use vessels are permitted, but small-use vessels are forbidden because initial nullification is forbidden even for trace absorbed issur.").
+source_claim(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, ref_yd_122_tur, "Tur rejects Rashba's abundant-use leniency by comparing it to the decree against non-ben-yomo pots lest one use a ben-yomo pot.").
+source_claim(claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, ref_yd_122_beit_yosef, "Beit Yosef answers Tur that Rashba's case is different because small-quantity use is not common for that utensil, and uncommon use is not decreed.").
+source_claim(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, ref_yd_99_7_taz_15, "Taz concludes that the abundant-use leniency should not be relied on for non-pogem Torah issur; it applies only where the absorbed issur is pogem or otherwise cannot produce a taste concern.").
+source_claim(claim_yd_99_7_source_chain_taz_pogem_trace_permitted, ref_yd_99_7_taz_15, "Taz preserves leniency where the absorbed trace is pogem, because even small use would not produce prohibited taste.").
+source_claim(claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem, ref_yd_99_7_yad_avraham_11, "Yad Avraham reads the practical rule like Taz: the primary permission is where trace issur is joined with non-ben-yomo or pogem status.").
+source_claim(claim_yd_99_7_source_chain_shakh_99_crossref_122, ref_yd_99_7_shakh_23, "Shakh on YD 99:7 states that the entire seif is duplicated in YD 122:5 and is explained there.").
+source_claim(claim_yd_99_7_source_chain_baer_hetev_99_taz_stringency, ref_yd_99_7_baer_hetev_18, "Ba'er Hetev on YD 99:7 records Taz's disagreement with the broad leniency and the Bach/Lvush stringency, pointing to YD 122:5.").
+source_claim(claim_yd_99_7_source_chain_shakh_122_stringency_reference, ref_yd_122_shakh_3, "Shakh records that Raah and Tur objected to the abundant-use leniency and that Bach ruled stringently.").
+source_claim(claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, ref_yd_122_baer_hetev_3, "Ba'er Hetev records that halakhah does not follow the broad leniency except for pogem issur, following Taz.").
+source_claim(claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel, ref_yd_99_7_kaf_72, "Kaf HaChayim reads the seif as referring to any kosher utensil, whether meat or milk, not only a meat utensil.").
+source_claim(claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, ref_yd_99_7_kaf_73, "Kaf HaChayim rules that because Maran and Rema permit, that is the baseline practice; nevertheless one should initially avoid using the vessel while ben yomo, bedieved it is permitted, and total stringency is praiseworthy.").
+source_claim(claim_yd_99_7_source_chain_gra_defends_rashba_abundant, ref_yd_99_7_gra_17, "Gra defends Rashba's abundant-use logic from Avodah Zarah and Terumot and distinguishes wine-in-wine from the ordinary trace-absorption case.").
+source_claim(claim_yd_99_7_source_chain_gra_small_quantity_decree, ref_yd_99_7_gra_18, "Gra explains the small-quantity utensil prohibition through the Pesachim decree: when the utensil is used in the amount that can prohibit, it is forbidden in all cases.").
+source_claim(claim_yd_99_7_source_chain_beer_hagolah_source_attribution, ref_yd_99_7_beer_hagolah_15, "Be'er HaGolah attributes the seif to Rivash in the name of Raavad and to Tur 122 in the name of Rashba.").
+source_claim(claim_yd_99_7_source_chain_pitchei_teshuva_responsa_pointer, ref_yd_99_7_pitchei_teshuva_8, "Pitchei Teshuva points to Sha'ar Naftali responsa on the absorbed-trace issue without changing the seif's local rule.").
+source_claim(claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict, ref_yd_99_7_peri_mz_15, "Peri Megadim explains Taz's distinction and leaves the practical law in doubt or stringency for non-pogem Torah issur, while allowing pogem or rabbinic-side room to be lenient.").
+source_claim(claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency, ref_yd_99_7_peri_sd_23, "Peri Megadim on Shakh directs the reader to YD 122 and states that Taz's stringent ruling controls there.").
+source_claim(claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, ref_yd_99_7_mateh_yehonatan_7, "Mateh Yehonatan defends Rashba: a vessel whose normal use is abundant is not suspected for small-quantity use.").
+source_claim(claim_yd_99_7_source_chain_122_links_selected, ref_yd_122_links, "The YD 122:5 link map identifies the direct parallel commentaries used for the cross-siman source-chain expansion.").
+source_claim(claim_yd_99_7_source_chain_taz_122_halacha_not_broad, ref_yd_122_taz_3, "Taz on YD 122:5 states that the broad abundant-use leniency is not accepted for practical halakhah, referring back to YD 99:7.").
+source_claim(claim_yd_99_7_source_chain_gra_122_defends_abundant, ref_yd_122_gra_15, "Gra on YD 122:5 again defends Rashba's abundant-use rule from Avodah Zarah and Terumot, including trace issur that cannot impart taste.").
+source_claim(claim_yd_99_7_source_chain_gra_122_small_use_forbidden, ref_yd_122_gra_16, "Gra on YD 122:5 again anchors the small-use utensil prohibition in the Pesachim decree and the bowl case.").
+source_claim(claim_yd_99_7_source_chain_beer_hagolah_122_crossref, ref_yd_122_beer_hagolah_5, "Be'er HaGolah on YD 122:5 cross-references his source attribution back to YD 99:7.").
+source_claim(claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension, ref_yd_122_arukh_hashulchan_10, "Arukh HaShulchan explains that Tur's analogy does not force a decree from one utensil type to another when small use is not that utensil's normal use.").
 
 supports_claim(rule_yd_99_7_abundant_use_vessel_permitted, claim_yd_99_7_abundant_use_vessel_permitted).
 supports_claim(rule_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
 supports_claim(rule_yd_99_7_small_quantity_use_vessel_forbidden, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+supports_claim(rule_yd_99_7_source_chain_rashba_abundant_trace_basis, claim_yd_99_7_source_chain_rashba_abundant_trace_basis).
+supports_claim(rule_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis, claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis).
+supports_claim(rule_yd_99_7_source_chain_pesachim_small_use_decree, claim_yd_99_7_source_chain_pesachim_small_use_decree).
+supports_claim(rule_yd_99_7_source_chain_parallel_122_formulation, claim_yd_99_7_source_chain_parallel_122_formulation).
+supports_claim(rule_yd_99_7_source_chain_tur_rejects_abundant_leniency, claim_yd_99_7_source_chain_tur_rejects_abundant_leniency).
+supports_claim(rule_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use).
+supports_claim(rule_yd_99_7_source_chain_taz_non_pogem_torah_strict, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict).
+supports_claim(rule_yd_99_7_source_chain_taz_pogem_trace_permitted, claim_yd_99_7_source_chain_taz_pogem_trace_permitted).
+supports_claim(rule_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem, claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem).
+supports_claim(rule_yd_99_7_source_chain_shakh_99_crossref_122, claim_yd_99_7_source_chain_shakh_99_crossref_122).
+supports_claim(rule_yd_99_7_source_chain_baer_hetev_99_taz_stringency, claim_yd_99_7_source_chain_baer_hetev_99_taz_stringency).
+supports_claim(rule_yd_99_7_source_chain_shakh_122_stringency_reference, claim_yd_99_7_source_chain_shakh_122_stringency_reference).
+supports_claim(rule_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency).
+supports_claim(rule_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel, claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel).
+supports_claim(rule_yd_99_7_source_chain_kaf_baseline_permits, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+supports_claim(rule_yd_99_7_source_chain_kaf_avoid_ben_yomo_lchatchilah, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+supports_claim(rule_yd_99_7_source_chain_kaf_bedieved_permitted, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+supports_claim(rule_yd_99_7_source_chain_gra_defends_rashba_abundant, claim_yd_99_7_source_chain_gra_defends_rashba_abundant).
+supports_claim(rule_yd_99_7_source_chain_gra_small_quantity_decree, claim_yd_99_7_source_chain_gra_small_quantity_decree).
+supports_claim(rule_yd_99_7_source_chain_beer_hagolah_source_attribution, claim_yd_99_7_source_chain_beer_hagolah_source_attribution).
+supports_claim(rule_yd_99_7_source_chain_pitchei_teshuva_responsa_pointer, claim_yd_99_7_source_chain_pitchei_teshuva_responsa_pointer).
+supports_claim(rule_yd_99_7_source_chain_peri_megadim_non_pogem_strict, claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict).
+supports_claim(rule_yd_99_7_source_chain_peri_sd_shakh_taz_stringency, claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency).
+supports_claim(rule_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba).
+supports_claim(rule_yd_99_7_source_chain_122_links_selected, claim_yd_99_7_source_chain_122_links_selected).
+supports_claim(rule_yd_99_7_source_chain_taz_122_halacha_not_broad, claim_yd_99_7_source_chain_taz_122_halacha_not_broad).
+supports_claim(rule_yd_99_7_source_chain_gra_122_defends_abundant, claim_yd_99_7_source_chain_gra_122_defends_abundant).
+supports_claim(rule_yd_99_7_source_chain_gra_122_small_use_forbidden, claim_yd_99_7_source_chain_gra_122_small_use_forbidden).
+supports_claim(rule_yd_99_7_source_chain_beer_hagolah_122_crossref, claim_yd_99_7_source_chain_beer_hagolah_122_crossref).
+supports_claim(rule_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension, claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension).
 
 authority(mechaber).
+authority(rashba).
+authority(talmud).
+authority(tur).
+authority(beit_yosef).
+authority(taz).
+authority(yad_avraham).
+authority(shakh).
+authority(baer_hetev).
+authority(kaf_hachayim).
+authority(beur_hagra).
+authority(beer_hagolah).
+authority(pitchei_teshuva).
+authority(peri_megadim).
+authority(mateh_yehonatan).
+authority(arukh_hashulchan).
+
 world(mechaber).
+world(rashba).
+world(talmud).
+world(tur).
+world(beit_yosef).
+world(taz).
+world(yad_avraham).
+world(shakh).
+world(baer_hetev).
+world(kaf_hachayim).
+world(beur_hagra).
+world(beer_hagolah).
+world(pitchei_teshuva).
+world(peri_megadim).
+world(mateh_yehonatan).
+world(arukh_hashulchan).
 
 holds_in(mechaber, mechaber, claim_yd_99_7_abundant_use_vessel_permitted).
 holds_in(mechaber, mechaber, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
 holds_in(mechaber, mechaber, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+holds_in(rashba, rashba, claim_yd_99_7_source_chain_rashba_abundant_trace_basis).
+holds_in(talmud, talmud, claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis).
+holds_in(talmud, talmud, claim_yd_99_7_source_chain_pesachim_small_use_decree).
+holds_in(mechaber, mechaber, claim_yd_99_7_source_chain_parallel_122_formulation).
+holds_in(tur, tur, claim_yd_99_7_source_chain_tur_rejects_abundant_leniency).
+holds_in(beit_yosef, beit_yosef, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use).
+holds_in(taz, taz, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict).
+holds_in(taz, taz, claim_yd_99_7_source_chain_taz_pogem_trace_permitted).
+holds_in(yad_avraham, yad_avraham, claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem).
+holds_in(shakh, shakh, claim_yd_99_7_source_chain_shakh_99_crossref_122).
+holds_in(baer_hetev, baer_hetev, claim_yd_99_7_source_chain_baer_hetev_99_taz_stringency).
+holds_in(shakh, shakh, claim_yd_99_7_source_chain_shakh_122_stringency_reference).
+holds_in(baer_hetev, baer_hetev, claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo).
+holds_in(beur_hagra, beur_hagra, claim_yd_99_7_source_chain_gra_defends_rashba_abundant).
+holds_in(beur_hagra, beur_hagra, claim_yd_99_7_source_chain_gra_small_quantity_decree).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_99_7_source_chain_beer_hagolah_source_attribution).
+holds_in(pitchei_teshuva, pitchei_teshuva, claim_yd_99_7_source_chain_pitchei_teshuva_responsa_pointer).
+holds_in(peri_megadim, peri_megadim, claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict).
+holds_in(peri_megadim, peri_megadim, claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba).
+holds_in(mechaber, mechaber, claim_yd_99_7_source_chain_122_links_selected).
+holds_in(taz, taz, claim_yd_99_7_source_chain_taz_122_halacha_not_broad).
+holds_in(beur_hagra, beur_hagra, claim_yd_99_7_source_chain_gra_122_defends_abundant).
+holds_in(beur_hagra, beur_hagra, claim_yd_99_7_source_chain_gra_122_small_use_forbidden).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_99_7_source_chain_beer_hagolah_122_crossref).
+holds_in(arukh_hashulchan, arukh_hashulchan, claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension).
 
 condition(claim_yd_99_7_abundant_use_vessel_permitted, kosher_vessel).
 condition(claim_yd_99_7_abundant_use_vessel_permitted, small_issur_absorbed).
@@ -49,8 +193,57 @@ condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, kosher_vessel).
 condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, small_issur_absorbed).
 condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, sometimes_used_with_small_quantity).
 condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, taste_risk_decree).
+condition(claim_yd_99_7_source_chain_rashba_abundant_trace_basis, rashba_context).
+condition(claim_yd_99_7_source_chain_rashba_abundant_trace_basis, cold_use_absorption).
+condition(claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis, cold_wine_vessel).
+condition(claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis, beer_or_water_use).
+condition(claim_yd_99_7_source_chain_pesachim_small_use_decree, pesachim_decree_context).
+condition(claim_yd_99_7_source_chain_parallel_122_formulation, parallel_yd_122_context).
+condition(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, tur_context).
+condition(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, decree_extension_to_abundant_vessel).
+condition(claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, beit_yosef_context).
+condition(claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, not_common_small_use).
+condition(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, taz_context).
+condition(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, non_pogem_torah_issur).
+condition(claim_yd_99_7_source_chain_taz_pogem_trace_permitted, taz_context).
+condition(claim_yd_99_7_source_chain_taz_pogem_trace_permitted, absorbed_issur_pogem).
+condition(claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem, yad_avraham_context).
+condition(claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem, non_ben_yomo).
+condition(claim_yd_99_7_source_chain_shakh_99_crossref_122, shakh_context).
+condition(claim_yd_99_7_source_chain_shakh_99_crossref_122, cross_reference_yd_122_5).
+condition(claim_yd_99_7_source_chain_baer_hetev_99_taz_stringency, baer_hetev_context).
+condition(claim_yd_99_7_source_chain_baer_hetev_99_taz_stringency, taz_stringency_recorded).
+condition(claim_yd_99_7_source_chain_shakh_122_stringency_reference, shakh_context).
+condition(claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, baer_hetev_context).
+condition(claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel, kosher_meat_or_milk_vessel).
+condition(claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, kaf_practice_context).
+condition(claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, avoid_ben_yomo_lchatchilah).
+condition(claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, bedieved_permitted).
+condition(claim_yd_99_7_source_chain_gra_defends_rashba_abundant, beur_hagra_context).
+condition(claim_yd_99_7_source_chain_gra_small_quantity_decree, beur_hagra_context).
+condition(claim_yd_99_7_source_chain_beer_hagolah_source_attribution, source_attribution).
+condition(claim_yd_99_7_source_chain_pitchei_teshuva_responsa_pointer, responsa_pointer).
+condition(claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict, peri_megadim_context).
+condition(claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency, peri_megadim_context).
+condition(claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, mateh_yehonatan_context).
+condition(claim_yd_99_7_source_chain_122_links_selected, source_chain_link_map).
+condition(claim_yd_99_7_source_chain_taz_122_halacha_not_broad, taz_context).
+condition(claim_yd_99_7_source_chain_gra_122_defends_abundant, beur_hagra_context).
+condition(claim_yd_99_7_source_chain_gra_122_small_use_forbidden, beur_hagra_context).
+condition(claim_yd_99_7_source_chain_beer_hagolah_122_crossref, source_attribution).
+condition(claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension, arukh_hashulchan_context).
 
-exception_to(claim_yd_99_7_small_quantity_use_vessel_forbidden, claim_yd_99_7_abundant_use_vessel_permitted).
+exception_to(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, claim_yd_99_7_abundant_use_vessel_permitted).
+exception_to(claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
+exception_to(claim_yd_99_7_source_chain_taz_pogem_trace_permitted, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict).
+exception_to(claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, claim_yd_99_7_source_chain_tur_rejects_abundant_leniency).
+exception_to(claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension, claim_yd_99_7_source_chain_tur_rejects_abundant_leniency).
+
+conflict(claim_yd_99_7_abundant_use_vessel_permitted, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, non_pogem_torah_abundant_use_dispute).
+conflict(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, abundant_use_decree_scope_dispute).
+conflict(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, claim_yd_99_7_source_chain_gra_defends_rashba_abundant, taz_gra_rashba_scope_dispute).
+conflict(claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, practice_stringency_vs_maran_rema_baseline).
+conflict(claim_yd_99_7_source_chain_shakh_122_stringency_reference, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, rishonim_objection_vs_rashba_defense).
 
 normative_outcome(mechaber, Case, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted) :-
   legal_category(Case, kosher_vessel),
@@ -70,3 +263,146 @@ normative_outcome(mechaber, Case, use_forbidden_due_small_quantity_taste_risk, c
   legal_category(Case, small_issur_absorbed),
   legal_category(Case, sometimes_used_with_small_quantity),
   legal_category(Case, taste_risk_decree).
+
+normative_outcome(rashba, Case, rashba_trace_absorption_abundant_use_permitted, claim_yd_99_7_source_chain_rashba_abundant_trace_basis) :-
+  legal_category(Case, rashba_context),
+  legal_category(Case, cold_use_absorption),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(talmud, Case, beer_or_water_use_in_old_wine_vessel_permitted, claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis) :-
+  legal_category(Case, cold_wine_vessel),
+  legal_category(Case, beer_or_water_use),
+  legal_category(Case, incidental_wine_use_only).
+
+normative_outcome(talmud, Case, small_use_decree_forbids_when_taste_risk_normal, claim_yd_99_7_source_chain_pesachim_small_use_decree) :-
+  legal_category(Case, pesachim_decree_context),
+  legal_category(Case, sometimes_used_with_small_quantity),
+  legal_category(Case, taste_risk_decree).
+
+normative_outcome(mechaber, Case, parallel_122_abundant_trace_use_permitted, claim_yd_99_7_source_chain_parallel_122_formulation) :-
+  legal_category(Case, parallel_yd_122_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(mechaber, Case, parallel_122_small_use_forbidden_even_absorbed_trace, claim_yd_99_7_source_chain_parallel_122_formulation) :-
+  legal_category(Case, parallel_yd_122_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, sometimes_used_with_small_quantity),
+  legal_category(Case, taste_risk_decree).
+
+normative_outcome(tur, Case, tur_abundant_use_forbidden_by_decree_extension, claim_yd_99_7_source_chain_tur_rejects_abundant_leniency) :-
+  legal_category(Case, tur_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, decree_extension_to_abundant_vessel).
+
+normative_outcome(beit_yosef, Case, uncommon_small_use_not_decreed_and_abundant_use_permitted, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use) :-
+  legal_category(Case, beit_yosef_context),
+  legal_category(Case, not_common_small_use),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(taz, Case, non_pogem_torah_trace_absorption_forbidden_without_hechsher, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict) :-
+  legal_category(Case, taz_context),
+  legal_category(Case, non_pogem_torah_issur),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter).
+
+normative_outcome(taz, Case, pogem_trace_absorption_abundant_use_permitted, claim_yd_99_7_source_chain_taz_pogem_trace_permitted) :-
+  legal_category(Case, taz_context),
+  legal_category(Case, absorbed_issur_pogem),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(yad_avraham, Case, non_ben_yomo_pogem_trace_absorption_permitted, claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem) :-
+  legal_category(Case, yad_avraham_context),
+  legal_category(Case, non_ben_yomo),
+  legal_category(Case, absorbed_issur_pogem),
+  legal_category(Case, trace_issur_absorbed).
+
+normative_outcome(shakh, Case, raah_tur_bach_stringency_recorded, claim_yd_99_7_source_chain_shakh_122_stringency_reference) :-
+  legal_category(Case, shakh_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, stringency_authorities_context).
+
+normative_outcome(baer_hetev, Case, non_pogem_trace_absorption_stringent_except_pogem, claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency) :-
+  legal_category(Case, baer_hetev_context),
+  legal_category(Case, non_pogem_torah_issur),
+  legal_category(Case, small_issur_absorbed).
+
+normative_outcome(kaf_hachayim, Case, kosher_meat_or_milk_vessel_included, claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel) :-
+  legal_category(Case, kaf_practice_context),
+  legal_category(Case, kosher_meat_or_milk_vessel).
+
+normative_outcome(kaf_hachayim, Case, maran_rema_baseline_permits_abundant_trace_absorption, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo) :-
+  legal_category(Case, kaf_practice_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(kaf_hachayim, Case, avoid_ben_yomo_lchatchilah_due_to_stringent_views, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo) :-
+  legal_category(Case, kaf_practice_context),
+  legal_category(Case, ben_yomo),
+  legal_category(Case, lechatchilah_use),
+  legal_category(Case, normally_used_with_abundant_heter).
+
+normative_outcome(kaf_hachayim, Case, bedieved_use_permitted_after_abundant_trace_absorption, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo) :-
+  legal_category(Case, kaf_practice_context),
+  legal_category(Case, used_bedieved),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(beur_hagra, Case, gra_abundant_trace_absorption_permitted, claim_yd_99_7_source_chain_gra_defends_rashba_abundant) :-
+  legal_category(Case, beur_hagra_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(beur_hagra, Case, gra_small_quantity_use_forbidden_by_decree, claim_yd_99_7_source_chain_gra_small_quantity_decree) :-
+  legal_category(Case, beur_hagra_context),
+  legal_category(Case, sometimes_used_with_small_quantity),
+  legal_category(Case, taste_risk_decree).
+
+normative_outcome(peri_megadim, Case, practical_doubt_or_stringency_for_non_pogem_torah_issur, claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict) :-
+  legal_category(Case, peri_megadim_context),
+  legal_category(Case, non_pogem_torah_issur),
+  legal_category(Case, small_issur_absorbed).
+
+normative_outcome(peri_megadim, Case, shakh_taz_stringency_followed_in_parallel_122, claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency) :-
+  legal_category(Case, peri_megadim_context),
+  legal_category(Case, shakh_context),
+  legal_category(Case, taz_context),
+  legal_category(Case, parallel_yd_122_context).
+
+normative_outcome(mateh_yehonatan, Case, abundant_vessel_not_suspected_for_small_use, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba) :-
+  legal_category(Case, mateh_yehonatan_context),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, not_common_small_use).
+
+normative_outcome(taz, Case, broad_abundant_use_leniency_not_practical_halakhah, claim_yd_99_7_source_chain_taz_122_halacha_not_broad) :-
+  legal_category(Case, taz_context),
+  legal_category(Case, parallel_yd_122_context),
+  legal_category(Case, non_pogem_torah_issur).
+
+normative_outcome(beur_hagra, Case, gra_122_abundant_trace_absorption_permitted, claim_yd_99_7_source_chain_gra_122_defends_abundant) :-
+  legal_category(Case, beur_hagra_context),
+  legal_category(Case, parallel_yd_122_context),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(beur_hagra, Case, gra_122_small_use_forbidden_even_trace, claim_yd_99_7_source_chain_gra_122_small_use_forbidden) :-
+  legal_category(Case, beur_hagra_context),
+  legal_category(Case, parallel_yd_122_context),
+  legal_category(Case, sometimes_used_with_small_quantity),
+  legal_category(Case, taste_risk_decree).
+
+normative_outcome(arukh_hashulchan, Case, no_decree_from_abundant_vessel_to_different_small_use_vessel, claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension) :-
+  legal_category(Case, arukh_hashulchan_context),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, not_common_small_use).

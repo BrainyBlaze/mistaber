@@ -18,15 +18,116 @@ pred legal_category(item, category).
 pred condition(source_claim, symbol).
 pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_100_2, "Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:7").
+source_ref(ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:8").
+source_ref(ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:14").
+source_ref(ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:15").
+source_ref(ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:16").
+source_ref(ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:17").
+source_ref(ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:18").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:22:1").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:23:1").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:24:1").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:25:1").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:26:1").
+source_ref(ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:27:1").
+source_ref(ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_10, "Kereti on Shulchan Arukh, Yoreh De'ah 100:10").
+source_ref(ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_11, "Kereti on Shulchan Arukh, Yoreh De'ah 100:11").
+source_ref(ref_yd_100_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_5, "Peleti on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_6, "Peleti on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:4:1").
+source_ref(ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:5:1").
+source_ref(ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:7:1").
+source_ref(ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:8:1").
+source_ref(ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:9:1").
+source_ref(ref_yd_100_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:7:1").
+source_ref(ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:8:1").
+source_ref(ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:9:1").
+source_ref(ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_2_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 103:1").
+source_ref(ref_yd_100_2_chullin_100a_1, "Chullin 100a:1").
+source_ref(ref_yd_100_2_chullin_92b_11, "Chullin 92b:11").
+source_ref(ref_yd_100_2_chullin_96b_7, "Chullin 96b:7").
+source_ref(ref_yd_100_2_chullin_97b_10, "Chullin 97b:10").
+source_ref(ref_yd_100_2_chullin_99b_11, "Chullin 99b:11").
+source_ref(ref_yd_100_2_mishneh_torah_forbidden_foods_15_17, "Mishneh Torah, Forbidden Foods 15:17").
+source_ref(ref_yd_100_2_mishneh_torah_forbidden_foods_16_6, "Mishneh Torah, Forbidden Foods 16:6").
+source_ref(ref_yd_100_2_sefer_mitzvot_gadol_negative_commandments_139, "Sefer Mitzvot Gadol, Negative Commandments 139").
+source_ref(ref_yd_100_2_shulchan_arukh_yoreh_deah_65_9, "Shulchan Arukh, Yoreh De'ah 65:9").
+source_ref(ref_yd_100_2_tur_yoreh_deah_100, "Tur, Yoreh De'ah 100").
 
-source_claim(claim_yd_100_2_unrecognized_beriah_forbids_pieces, ref_yd_100_2, "When a beriah was cooked with permitted food and cannot be recognized, all pieces are forbidden, while broth/liquid is judged by whether taste was imparted.").
+source_claim(claim_yd_100_2_unrecognized_beriah_forbids_pieces, ref_yd_100_2, "When a beriah was cooked with permitted food and cannot be recognized, all solid pieces are forbidden, while the broth is judged by taste.").
 source_claim(claim_yd_100_2_recognized_beriah_removed_requires_sixty, ref_yd_100_2, "When the cooked beriah is recognizable, it must be removed, and the remaining pieces and broth require sixty against the beriah.").
 source_claim(claim_yd_100_2_gid_hanasheh_taste_exception, ref_yd_100_2, "Gid hanasheh is excepted from taste-based prohibition because sinews do not impart prohibiting taste.").
-source_claim(claim_yd_100_2_gid_fat_requires_sixty, ref_yd_100_2, "The fat of gid hanasheh does prohibit by taste, and broth is permitted only with sixty against that fat.").
+source_claim(claim_yd_100_2_gid_fat_requires_sixty, ref_yd_100_2, "The fat of gid hanasheh prohibits by taste, and broth is permitted only with sixty against that fat.").
 source_claim(claim_yd_100_2_thigh_with_gid_recognition_outcomes, ref_yd_100_2, "For a thigh cooked with its gid, recognized gid is removed and the rest is permitted with sixty against gid fat; unrecognized gid forbids all pieces, while broth is permitted only with sixty against the fat.").
-source_claim(claim_yd_100_2_dissolved_gid_requires_sixty, ref_yd_100_2, "When gid hanasheh has dissolved and is not recognizable, the mixture also requires sixty against the gid itself.").
+source_claim(claim_yd_100_2_dissolved_gid_requires_sixty, ref_yd_100_2, "When gid hanasheh has dissolved and is not recognizable, the mixture requires sixty against the gid itself.").
+source_claim(claim_yd_100_2_source_chain_tur_beriah_mixture, ref_yd_100_2_chullin_100a_1, "Tur and the Bavli/Rambam chain preserve the seif's distinction: unrecognized beriah forbids all solids even in a thousand, but broth and recognized-beriah cases are governed by taste and sixty.").
+source_claim(claim_yd_100_2_source_chain_broth_filtering_and_sixty, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1, "Shakh, Kaf HaChayim, and Peri Megadim explain that broth taste for a beriah is assessed through filtering; large missing beriah is presumed dissolved, but a small missing beriah may have passed through the strainer.").
+source_claim(claim_yd_100_2_source_chain_detestable_beriah_broth_exception, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1, "Shakh and Kaf HaChayim limit the sixty-for-beriah-taste rule to taste-forbidding beriyot such as an impure bird, excluding ants and similarly repulsive insects whose taste is pagum.").
+source_claim(claim_yd_100_2_source_chain_gid_no_taste, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6, "Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7, "The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_source_chain_thigh_gid_recognition, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16, "Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.").
+source_claim(claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8, "Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4, "Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra, ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3, "Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_source_chain_attached_gid_fat_leniency, ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_5, "Peleti, Kereti, Kaf HaChayim, and Pri Megadim record a lenient side because gid fat is rabbinic and some authorities do not extend attached-issur severity to it; Kaf HaChayim also notes that Mechaber does not distinguish attached from unattached here.").
+source_claim(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, ref_yd_100_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3, "Pitchei Teshuva records the Chavot Yair/Fanim Meirot discussion: a flea or small insect lost in hot liquid that cannot be filtered is treated strictly, with dispute over whether its pagum status should have allowed leniency.").
+source_claim(claim_yd_100_2_source_chain_gid_source_attribution, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5, "Be'er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur identify the Bavli and halakhic source chain for gid hanasheh, its no-taste body, its fat/tendrils, and the seif's mixture cases.").
+source_claim(claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Be'er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur identify the Bavli and halakhic source chain for gid hanasheh, its no-taste body, its fat/tendrils, and the seif's mixture cases.").
+source_claim(claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:7 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8, ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:8 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:14 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:15 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:16 supports this source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.").
+source_claim(claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:17 supports this source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.").
+source_claim(claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18, ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:18 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:22:1 supports this source-chain claim: Shakh, Kaf HaChayim, and Peri Megadim explain that broth taste for a beriah is assessed through filtering; large missing beriah is presumed dissolved, but a small missing beriah may have passed through the strainer.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:23:1 supports this source-chain claim: Shakh and Kaf HaChayim limit the sixty-for-beriah-taste rule to taste-forbidding beriyot such as an impure bird, excluding ants and similarly repulsive insects whose taste is pagum.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:24:1 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:25:1 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:26:1 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1, ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:27:1 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_10, ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_10, "Kereti on Shulchan Arukh, Yoreh De'ah 100:10 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_11, ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_11, "Kereti on Shulchan Arukh, Yoreh De'ah 100:11 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_5, "Peleti on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Peleti, Kereti, Kaf HaChayim, and Pri Megadim record a lenient side because gid fat is rabbinic and some authorities do not extend attached-issur severity to it; Kaf HaChayim also notes that Mechaber does not distinguish attached from unattached here.").
+source_claim(claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_6, "Peleti on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1, ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:4:1 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1, ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:5:1 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1, ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:7:1 supports this source-chain claim: Shakh, Kaf HaChayim, and Peri Megadim explain that broth taste for a beriah is assessed through filtering; large missing beriah is presumed dissolved, but a small missing beriah may have passed through the strainer.").
+source_claim(claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1, ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:8:1 supports this source-chain claim: Peleti, Kereti, Kaf HaChayim, and Pri Megadim record a lenient side because gid fat is rabbinic and some authorities do not extend attached-issur severity to it; Kaf HaChayim also notes that Mechaber does not distinguish attached from unattached here.").
+source_claim(claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1, ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:9:1 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Pitchei Teshuva records the Chavot Yair/Fanim Meirot discussion: a flea or small insect lost in hot liquid that cannot be filtered is treated strictly, with dispute over whether its pagum status should have allowed leniency.").
+source_claim(claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1, ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:7:1 supports this source-chain claim: Shakh and Kaf HaChayim limit the sixty-for-beriah-taste rule to taste-forbidding beriyot such as an impure bird, excluding ants and similarly repulsive insects whose taste is pagum.").
+source_claim(claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1, ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:8:1 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1, ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:9:1 supports this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries hold that dissolved unrecognizable gid loses beriah importance but still requires sixty against its substance because the Torah prohibited the gid itself.").
+source_claim(claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one piece: the attached piece needs sixty against the fat or the pot needs sixty against the whole attached piece.").
+source_claim(claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency when dissolved gid spilled and sixty status is unknown but a majority of heter is certain; the leniency does not cover a known absence of sixty.").
+source_claim(claim_yd_100_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1, ref_yd_100_2_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 103:1 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_chullin_100a_1, ref_yd_100_2_chullin_100a_1, "Chullin 100a:1 supports this source-chain claim: Tur and the Bavli/Rambam chain preserve the seif's distinction: unrecognized beriah forbids all solids even in a thousand, but broth and recognized-beriah cases are governed by taste and sixty.").
+source_claim(claim_yd_100_2_chain_chullin_92b_11, ref_yd_100_2_chullin_92b_11, "Chullin 92b:11 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_chullin_96b_7, ref_yd_100_2_chullin_96b_7, "Chullin 96b:7 supports this source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.").
+source_claim(claim_yd_100_2_chain_chullin_97b_10, ref_yd_100_2_chullin_97b_10, "Chullin 97b:10 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_chullin_99b_11, ref_yd_100_2_chullin_99b_11, "Chullin 99b:11 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_mishneh_torah_forbidden_foods_15_17, ref_yd_100_2_mishneh_torah_forbidden_foods_15_17, "Mishneh Torah, Forbidden Foods 15:17 supports this source-chain claim: The source chain distinguishes gid itself from its fat and tendrils, which do impart taste and require sixty; the gid fat is not counted in the sixty.").
+source_claim(claim_yd_100_2_chain_mishneh_torah_forbidden_foods_16_6, ref_yd_100_2_mishneh_torah_forbidden_foods_16_6, "Mishneh Torah, Forbidden Foods 16:6 supports this source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.").
+source_claim(claim_yd_100_2_chain_sefer_mitzvot_gadol_negative_commandments_139, ref_yd_100_2_sefer_mitzvot_gadol_negative_commandments_139, "Sefer Mitzvot Gadol, Negative Commandments 139 supports this source-chain claim: Be'er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur identify the Bavli and halakhic source chain for gid hanasheh, its no-taste body, its fat/tendrils, and the seif's mixture cases.").
+source_claim(claim_yd_100_2_chain_shulchan_arukh_yoreh_deah_65_9, ref_yd_100_2_shulchan_arukh_yoreh_deah_65_9, "Shulchan Arukh, Yoreh De'ah 65:9 supports this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and does not prohibit by emitted taste.").
+source_claim(claim_yd_100_2_chain_tur_yoreh_deah_100, ref_yd_100_2_tur_yoreh_deah_100, "Tur, Yoreh De'ah 100 supports this source-chain claim: Tur and the Bavli/Rambam chain preserve the seif's distinction: unrecognized beriah forbids all solids even in a thousand, but broth and recognized-beriah cases are governed by taste and sixty.").
 
 supports_claim(rule_yd_100_2_unrecognized_beriah_pieces_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
 supports_claim(rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
@@ -34,15 +135,154 @@ supports_claim(rule_yd_100_2_recognized_beriah_removed, claim_yd_100_2_recognize
 supports_claim(rule_yd_100_2_recognized_beriah_sixty_required, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
 supports_claim(rule_yd_100_2_gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception).
 supports_claim(rule_yd_100_2_gid_fat_requires_sixty_for_broth, claim_yd_100_2_gid_fat_requires_sixty).
+supports_claim(rule_yd_100_2_gid_fat_broth_forbidden_without_sixty, claim_yd_100_2_gid_fat_requires_sixty).
 supports_claim(rule_yd_100_2_thigh_gid_recognized_removed, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 supports_claim(rule_yd_100_2_thigh_gid_recognized_rest_permitted, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 supports_claim(rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 supports_claim(rule_yd_100_2_thigh_gid_broth_permitted_with_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 supports_claim(rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 supports_claim(rule_yd_100_2_dissolved_gid_requires_sixty, claim_yd_100_2_dissolved_gid_requires_sixty).
+supports_claim(rule_yd_100_2_source_chain_tur_unrecognized_beriah_even_thousand, claim_yd_100_2_source_chain_tur_beriah_mixture).
+supports_claim(rule_yd_100_2_source_chain_beriah_broth_sixty_required, claim_yd_100_2_source_chain_tur_beriah_mixture).
+supports_claim(rule_yd_100_2_source_chain_broth_by_filtering, claim_yd_100_2_source_chain_broth_filtering_and_sixty).
+supports_claim(rule_yd_100_2_source_chain_large_missing_beriah_presumed_dissolved, claim_yd_100_2_source_chain_broth_filtering_and_sixty).
+supports_claim(rule_yd_100_2_source_chain_small_missing_beriah_still_forbidden, claim_yd_100_2_source_chain_broth_filtering_and_sixty).
+supports_claim(rule_yd_100_2_source_chain_detestable_beriah_broth_no_sixty, claim_yd_100_2_source_chain_detestable_beriah_broth_exception).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_source_chain_gid_no_taste).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste).
+supports_claim(rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste, claim_yd_100_2_source_chain_thigh_gid_recognition).
+supports_claim(rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces, claim_yd_100_2_source_chain_thigh_gid_recognition).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra).
+supports_claim(rule_yd_100_2_source_chain_peleti_attached_gid_fat_lenient, claim_yd_100_2_source_chain_attached_gid_fat_leniency).
+supports_claim(rule_yd_100_2_source_chain_mechaber_no_attached_fat_distinction, claim_yd_100_2_source_chain_attached_gid_fat_leniency).
+supports_claim(rule_yd_100_2_source_chain_flea_lost_hot_liquid_forbidden, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid).
+supports_claim(rule_yd_100_2_source_chain_detestable_insect_broth_dispute_recorded, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid).
+supports_claim(rule_yd_100_2_source_chain_source_attribution, claim_yd_100_2_source_chain_gid_source_attribution).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_2_source_chain_source_attribution, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15).
+supports_claim(rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16).
+supports_claim(rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16).
+supports_claim(rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17).
+supports_claim(rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18).
+supports_claim(rule_yd_100_2_source_chain_broth_by_filtering, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1).
+supports_claim(rule_yd_100_2_source_chain_large_missing_beriah_presumed_dissolved, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1).
+supports_claim(rule_yd_100_2_source_chain_small_missing_beriah_still_forbidden, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1).
+supports_claim(rule_yd_100_2_source_chain_detestable_beriah_broth_no_sixty, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_10).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_10).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_11).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_11).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_2_source_chain_peleti_attached_gid_fat_lenient, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_2_source_chain_mechaber_no_attached_fat_distinction, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1).
+supports_claim(rule_yd_100_2_source_chain_broth_by_filtering, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1).
+supports_claim(rule_yd_100_2_source_chain_large_missing_beriah_presumed_dissolved, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1).
+supports_claim(rule_yd_100_2_source_chain_small_missing_beriah_still_forbidden, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1).
+supports_claim(rule_yd_100_2_source_chain_peleti_attached_gid_fat_lenient, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1).
+supports_claim(rule_yd_100_2_source_chain_mechaber_no_attached_fat_distinction, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1).
+supports_claim(rule_yd_100_2_source_chain_flea_lost_hot_liquid_forbidden, claim_yd_100_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_2_source_chain_detestable_insect_broth_dispute_recorded, claim_yd_100_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_2_source_chain_detestable_beriah_broth_no_sixty, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1).
+supports_claim(rule_yd_100_2_source_chain_tur_unrecognized_beriah_even_thousand, claim_yd_100_2_chain_chullin_100a_1).
+supports_claim(rule_yd_100_2_source_chain_beriah_broth_sixty_required, claim_yd_100_2_chain_chullin_100a_1).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_chullin_92b_11).
+supports_claim(rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste, claim_yd_100_2_chain_chullin_96b_7).
+supports_claim(rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces, claim_yd_100_2_chain_chullin_96b_7).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_chullin_97b_10).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_chullin_97b_10).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_chullin_99b_11).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_15_17).
+supports_claim(rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_15_17).
+supports_claim(rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_16_6).
+supports_claim(rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_16_6).
+supports_claim(rule_yd_100_2_source_chain_source_attribution, claim_yd_100_2_chain_sefer_mitzvot_gadol_negative_commandments_139).
+supports_claim(rule_yd_100_2_source_chain_gid_self_no_taste, claim_yd_100_2_chain_shulchan_arukh_yoreh_deah_65_9).
+supports_claim(rule_yd_100_2_source_chain_tur_unrecognized_beriah_even_thousand, claim_yd_100_2_chain_tur_yoreh_deah_100).
+supports_claim(rule_yd_100_2_source_chain_beriah_broth_sixty_required, claim_yd_100_2_chain_tur_yoreh_deah_100).
 
+authority(baer_hetev).
+authority(beer_hagolah).
+authority(beur_hagra).
+authority(kaf_hachayim).
+authority(kereti).
+authority(mateh_yehonatan).
 authority(mechaber).
+authority(peleti).
+authority(peri_megadim).
+authority(pitchei_teshuva).
+authority(rambam).
+authority(rema).
+authority(semag).
+authority(shakh).
+authority(source_chain).
+authority(talmud).
+authority(taz).
+authority(tur).
+authority(yad_avraham).
+world(baer_hetev).
+world(beer_hagolah).
+world(beur_hagra).
+world(kaf_hachayim).
+world(kereti).
+world(mateh_yehonatan).
 world(mechaber).
+world(peleti).
+world(peri_megadim).
+world(pitchei_teshuva).
+world(rambam).
+world(rema).
+world(semag).
+world(shakh).
+world(source_chain).
+world(talmud).
+world(taz).
+world(tur).
+world(yad_avraham).
 
 holds_in(mechaber, mechaber, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
 holds_in(mechaber, mechaber, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
@@ -50,6 +290,62 @@ holds_in(mechaber, mechaber, claim_yd_100_2_gid_hanasheh_taste_exception).
 holds_in(mechaber, mechaber, claim_yd_100_2_gid_fat_requires_sixty).
 holds_in(mechaber, mechaber, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
 holds_in(mechaber, mechaber, claim_yd_100_2_dissolved_gid_requires_sixty).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_tur_beriah_mixture).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_broth_filtering_and_sixty).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_detestable_beriah_broth_exception).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_gid_no_taste).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_thigh_gid_recognition).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_attached_gid_fat_leniency).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid).
+holds_in(source_chain, source_chain, claim_yd_100_2_source_chain_gid_source_attribution).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1).
+holds_in(kereti, kereti, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_10).
+holds_in(kereti, kereti, claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_11).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(peleti, peleti, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(peleti, peleti, claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1).
+holds_in(pitchei_teshuva, pitchei_teshuva, claim_yd_100_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(shakh, shakh, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1).
+holds_in(shakh, shakh, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1).
+holds_in(shakh, shakh, claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1).
+holds_in(taz, taz, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(taz, taz, claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(yad_avraham, yad_avraham, claim_yd_100_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1).
+holds_in(talmud, talmud, claim_yd_100_2_chain_chullin_100a_1).
+holds_in(talmud, talmud, claim_yd_100_2_chain_chullin_92b_11).
+holds_in(talmud, talmud, claim_yd_100_2_chain_chullin_96b_7).
+holds_in(talmud, talmud, claim_yd_100_2_chain_chullin_97b_10).
+holds_in(talmud, talmud, claim_yd_100_2_chain_chullin_99b_11).
+holds_in(rambam, rambam, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_15_17).
+holds_in(rambam, rambam, claim_yd_100_2_chain_mishneh_torah_forbidden_foods_16_6).
+holds_in(semag, semag, claim_yd_100_2_chain_sefer_mitzvot_gadol_negative_commandments_139).
+holds_in(mechaber, mechaber, claim_yd_100_2_chain_shulchan_arukh_yoreh_deah_65_9).
+holds_in(tur, tur, claim_yd_100_2_chain_tur_yoreh_deah_100).
 
 condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, beriah_candidate).
 condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, cooked_with_heter).
@@ -58,24 +354,68 @@ condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, broth_absorbed_tast
 condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, beriah_candidate).
 condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, cooked_with_heter).
 condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, recognizable).
+condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, sixty_against_beriah).
 condition(claim_yd_100_2_gid_hanasheh_taste_exception, gid_hanasheh).
 condition(claim_yd_100_2_gid_hanasheh_taste_exception, cooked_with_heter).
 condition(claim_yd_100_2_gid_hanasheh_taste_exception, sinew_no_taste).
 condition(claim_yd_100_2_gid_fat_requires_sixty, gid_fat).
 condition(claim_yd_100_2_gid_fat_requires_sixty, broth).
-condition(claim_yd_100_2_gid_fat_requires_sixty, lacks_sixty_against_gid_fat).
+condition(claim_yd_100_2_gid_fat_requires_sixty, sixty_against_gid_fat).
 condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, thigh_cooked_with_gid).
 condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, gid_hanasheh).
 condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, recognizable).
 condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, not_recognizable).
-condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, has_sixty_against_gid_fat).
-condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, lacks_sixty_against_gid_fat).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, sixty_against_gid_fat).
 condition(claim_yd_100_2_dissolved_gid_requires_sixty, gid_hanasheh).
 condition(claim_yd_100_2_dissolved_gid_requires_sixty, dissolved).
 condition(claim_yd_100_2_dissolved_gid_requires_sixty, not_recognizable).
+condition(claim_yd_100_2_dissolved_gid_requires_sixty, sixty_against_gid).
+condition(claim_yd_100_2_source_chain_tur_beriah_mixture, beriah_candidate).
+condition(claim_yd_100_2_source_chain_tur_beriah_mixture, cooked_with_heter).
+condition(claim_yd_100_2_source_chain_tur_beriah_mixture, recognition_status).
+condition(claim_yd_100_2_source_chain_tur_beriah_mixture, sixty_against_beriah_taste).
+condition(claim_yd_100_2_source_chain_broth_filtering_and_sixty, broth).
+condition(claim_yd_100_2_source_chain_broth_filtering_and_sixty, filtered).
+condition(claim_yd_100_2_source_chain_broth_filtering_and_sixty, large_beriah).
+condition(claim_yd_100_2_source_chain_broth_filtering_and_sixty, small_beriah).
+condition(claim_yd_100_2_source_chain_broth_filtering_and_sixty, not_found_after_filtering).
+condition(claim_yd_100_2_source_chain_detestable_beriah_broth_exception, detestable_beriah).
+condition(claim_yd_100_2_source_chain_detestable_beriah_broth_exception, pagum_taste).
+condition(claim_yd_100_2_source_chain_detestable_beriah_broth_exception, impure_bird_beriah).
+condition(claim_yd_100_2_source_chain_gid_no_taste, gid_hanasheh).
+condition(claim_yd_100_2_source_chain_gid_no_taste, sinew_no_taste).
+condition(claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste, gid_fat).
+condition(claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste, gid_tendrils).
+condition(claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste, broth).
+condition(claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste, not_counted_in_sixty).
+condition(claim_yd_100_2_source_chain_thigh_gid_recognition, thigh_cooked_with_gid).
+condition(claim_yd_100_2_source_chain_thigh_gid_recognition, recognizable).
+condition(claim_yd_100_2_source_chain_thigh_gid_recognition, not_recognizable).
+condition(claim_yd_100_2_source_chain_thigh_gid_recognition, beriah_importance).
+condition(claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, dissolved).
+condition(claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, not_recognizable).
+condition(claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, known_lacks_sixty_against_gid).
+condition(claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, torah_prohibited_substance).
+condition(claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, sixty_status_unknown_after_spill).
+condition(claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, majority_heter).
+condition(claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, known_lacks_sixty_against_gid).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra, attached_gid_fat).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra, attached_piece_lacks_sixty_against_fat).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra, rema_issur_davuk).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_leniency, attached_gid_fat).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_leniency, rabbinic_gid_fat).
+condition(claim_yd_100_2_source_chain_attached_gid_fat_leniency, mechaber_no_issur_davuk_distinction).
+condition(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, flea_beriah).
+condition(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, lost_in_hot_liquid).
+condition(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, cannot_filter).
+condition(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, detestable_insect_dispute).
+condition(claim_yd_100_2_source_chain_gid_source_attribution, source_attribution).
 
 exception_to(claim_yd_100_2_gid_hanasheh_taste_exception, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
-exception_to(claim_yd_100_2_gid_fat_requires_sixty, claim_yd_100_2_gid_hanasheh_taste_exception).
+exception_to(claim_yd_100_2_source_chain_detestable_beriah_broth_exception, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+conflict(claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra, claim_yd_100_2_source_chain_attached_gid_fat_leniency, attached_gid_fat_davuk_dispute).
+conflict(claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty, spilled_safek_vs_known_sixty_deficiency).
+conflict(claim_yd_100_2_source_chain_flea_lost_in_hot_liquid, claim_yd_100_2_source_chain_detestable_beriah_broth_exception, detestable_insect_pagum_dispute).
 
 normative_outcome(mechaber, Case, all_pieces_forbidden_due_unrecognized_beriah, claim_yd_100_2_unrecognized_beriah_forbids_pieces) :-
   legal_category(Case, beriah_candidate),
@@ -86,7 +426,8 @@ normative_outcome(mechaber, Case, broth_forbidden_due_beriah_taste, claim_yd_100
   legal_category(Case, beriah_candidate),
   legal_category(Case, cooked_with_heter),
   legal_category(Case, not_recognizable),
-  legal_category(Case, broth_absorbed_taste).
+  legal_category(Case, broth_absorbed_taste),
+  legal_category(Case, taste_forbidding_beriah).
 
 normative_outcome(mechaber, Case, remove_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty) :-
   legal_category(Case, beriah_candidate),
@@ -144,3 +485,106 @@ normative_outcome(mechaber, Case, requires_sixty_against_dissolved_gid, claim_yd
   legal_category(Case, gid_hanasheh),
   legal_category(Case, dissolved),
   legal_category(Case, not_recognizable).
+
+normative_outcome(source_chain, Case, broth_requires_sixty_against_beriah_taste, claim_yd_100_2_source_chain_tur_beriah_mixture) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, broth_absorbed_taste),
+  legal_category(Case, taste_forbidding_beriah).
+
+normative_outcome(source_chain, Case, broth_not_forbidden_by_detestable_beriah_taste, claim_yd_100_2_source_chain_detestable_beriah_broth_exception) :-
+  legal_category(Case, detestable_beriah),
+  legal_category(Case, pagum_taste),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(source_chain, Case, large_beriah_absence_presumed_dissolved_after_filtering, claim_yd_100_2_source_chain_broth_filtering_and_sixty) :-
+  legal_category(Case, large_beriah),
+  legal_category(Case, filtered),
+  legal_category(Case, not_found_after_filtering).
+
+normative_outcome(source_chain, Case, small_beriah_absence_still_forbidden_after_filtering, claim_yd_100_2_source_chain_broth_filtering_and_sixty) :-
+  legal_category(Case, small_beriah),
+  legal_category(Case, filtered),
+  legal_category(Case, not_found_after_filtering).
+
+normative_outcome(source_chain, Case, pieces_join_for_sixty_in_dry_mixture, claim_yd_100_2_source_chain_broth_filtering_and_sixty) :-
+  legal_category(Case, dry_mixture),
+  legal_category(Case, pieces_join_for_sixty).
+
+normative_outcome(source_chain, Case, gid_self_does_not_emit_forbidding_taste, claim_yd_100_2_source_chain_gid_no_taste) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, sinew_no_taste).
+
+normative_outcome(source_chain, Case, gid_fat_or_tendrils_forbid_by_taste, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste) :-
+  legal_category(Case, gid_fat),
+  legal_category(Case, broth).
+
+normative_outcome(source_chain, Case, gid_fat_or_tendrils_forbid_by_taste, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste) :-
+  legal_category(Case, gid_tendrils),
+  legal_category(Case, broth).
+
+normative_outcome(source_chain, Case, gid_fat_not_counted_in_sixty, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste) :-
+  legal_category(Case, gid_fat),
+  legal_category(Case, broth),
+  legal_category(Case, lacks_sixty_against_gid_fat).
+
+normative_outcome(source_chain, Case, recognized_gid_rest_permitted_without_gid_taste, claim_yd_100_2_source_chain_thigh_gid_recognition) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, recognizable),
+  legal_category(Case, has_sixty_against_gid_fat).
+
+normative_outcome(source_chain, Case, unrecognized_gid_all_forbidden_as_beriah_even_without_taste, claim_yd_100_2_source_chain_thigh_gid_recognition) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(source_chain, Case, dissolved_gid_requires_sixty_despite_no_taste, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, dissolved),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(source_chain, Case, dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, dissolved),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, known_lacks_sixty_against_gid).
+
+normative_outcome(source_chain, Case, dissolved_gid_spilled_sixty_safek_permitted, claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, dissolved),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, sixty_status_unknown_after_spill),
+  legal_category(Case, majority_heter).
+
+normative_outcome(rema, Case, attached_gid_fat_requires_sixty_in_attached_piece, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra) :-
+  legal_category(Case, attached_gid_fat),
+  legal_category(Case, gid_fat),
+  legal_category(Case, rema_issur_davuk).
+
+normative_outcome(rema, Case, attached_gid_fat_requires_sixty_against_entire_piece, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra) :-
+  legal_category(Case, attached_gid_fat),
+  legal_category(Case, gid_fat),
+  legal_category(Case, attached_piece_lacks_sixty_against_fat),
+  legal_category(Case, rema_issur_davuk).
+
+normative_outcome(peleti, Case, attached_gid_fat_no_davuk_leniency, claim_yd_100_2_source_chain_attached_gid_fat_leniency) :-
+  legal_category(Case, attached_gid_fat),
+  legal_category(Case, gid_fat),
+  legal_category(Case, rabbinic_gid_fat).
+
+normative_outcome(mechaber, Case, attached_gid_fat_measured_against_fat_only, claim_yd_100_2_source_chain_attached_gid_fat_leniency) :-
+  legal_category(Case, attached_gid_fat),
+  legal_category(Case, gid_fat),
+  legal_category(Case, mechaber_no_issur_davuk_distinction).
+
+normative_outcome(pitchei_teshuva, Case, flea_lost_in_hot_liquid_broth_forbidden, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid) :-
+  legal_category(Case, flea_beriah),
+  legal_category(Case, lost_in_hot_liquid),
+  legal_category(Case, cannot_filter).
+
+normative_outcome(source_chain, Case, detestable_insect_broth_dispute_recorded, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid) :-
+  legal_category(Case, flea_beriah),
+  legal_category(Case, detestable_insect_dispute).

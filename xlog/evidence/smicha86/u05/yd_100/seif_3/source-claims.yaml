@@ -1,22 +1,208 @@
 slice_id: smicha86_u05_s100_seif_3
-generated_at: '2026-05-27T03:34:04Z'
+generated_at: '2026-06-03T06:28:39+00:00'
 claims:
-  - id: claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
-    source_ref: ref_yd_100_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:3"
-    source_span: "A pot of soup into which a beriah fell and was lost: everything is forbidden."
-    normalized_claim: "When a beriah falls into a pot of soup and is lost/unfindable there, the whole contents are forbidden."
-    claim_role: lost_beriah_soup_pot_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_3_lost_beriah_soup_forbids_all
-  - id: claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
-    source_ref: ref_yd_100_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:3"
-    source_span: "A pot of soup; a beriah fell there; it was lost."
-    normalized_claim: "The seif's outcome is scoped to a soup-pot case with a beriah that fell in and became lost/unrecognizable."
-    claim_role: application_conditions
-    certainty: direct
-    rules:
-      - rule_yd_100_3_scope_soup_pot_fallen_lost_beriah
+- id: claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
+  source_ref: ref_yd_100_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:3
+  normalized_claim: When a beriah falls into a pot of soup and is lost there in a
+    way that cannot be resolved by filtering or inspection, the whole contents are
+    forbidden.
+  claim_role: lost_beriah_soup_pot_outcome
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_100_3_lost_beriah_soup_forbids_all
+- id: claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
+  source_ref: ref_yd_100_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:3
+  normalized_claim: The seif applies to a soup-pot case where a whole beriah fell
+    in and became lost or unrecognizable.
+  claim_role: application_conditions
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_100_3_scope_soup_pot_fallen_lost_beriah
+- id: claim_yd_100_3_source_chain_filtering_possible_permits
+  source_ref: ref_yd_100_3_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:5
+  normalized_claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify that
+    the seif forbids everything only when the mixture cannot be permitted by filtering;
+    if filtering can resolve the beriah, the soup is not automatically forbidden.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_not_filterable_scope
+  - rule_yd_100_3_source_chain_filtering_possible_permits
+- id: claim_yd_100_3_source_chain_poured_checked_portion
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:29:1
+  normalized_claim: Kaf HaChayim records that if a small portion of the soup was poured
+    off and checked with no beriah found, that portion is permitted because the beriah
+    is presumed to remain in the pot.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_poured_checked_portion_permitted
+- id: claim_yd_100_3_source_chain_large_beriah_filtering
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:30:1
+  normalized_claim: Kaf HaChayim records that when the missing beriah was certainly
+    large enough not to pass through the strainer, absence after filtering shows it
+    dissolved and the soup is permitted by filtering.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_large_beriah_absent_after_filtering_permitted
+- id: claim_yd_100_3_source_chain_small_beriah_filtering
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:31:1
+  normalized_claim: Kaf HaChayim and Peri Megadim warn that a very small beriah not
+    found after filtering still forbids the food because it may have passed through
+    the strainer holes.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden
+- id: claim_yd_100_3_source_chain_flea_pagum_not_filterable
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:32:1
+  normalized_claim: Kaf HaChayim records that a flea that jumped into food remains
+    forbidden when it is lost in hot liquid and cannot be filtered or checked, even
+    though the insect is pagum, because beriah importance remains.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_flea_lost_not_filterable_forbidden
+  - rule_yd_100_3_source_chain_pagum_beriah_still_forbidden_when_lost
+- id: claim_yd_100_3_source_chain_whole_unrecognized_condition
+  source_ref: ref_yd_100_3_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:19
+  normalized_claim: 'Gra frames the seif as the same rule as unrecognized whole beriah:
+    the item must still be a whole beriah that is not recognizable.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_whole_unrecognized_condition
+- id: claim_yd_100_3_source_chain_rashba_source_attribution
+  source_ref: ref_yd_100_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:9
+  normalized_claim: Be'er HaGolah attributes the seif's lost-beriah-in-soup rule to
+    a responsum of Rashba.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_3_source_chain_rashba_attribution
+- id: claim_yd_100_3_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5
+  source_ref: ref_yd_100_3_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:5
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 100:5 supports this
+    source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify
+    that the seif forbids everything only when the mixture cannot be permitted by
+    filtering; if filtering can resolve the beriah, the soup is not automatically
+    forbidden.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_not_filterable_scope
+  - rule_yd_100_3_source_chain_filtering_possible_permits
+- id: claim_yd_100_3_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9
+  source_ref: ref_yd_100_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:9
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:9 supports
+    this source-chain claim: Be''er HaGolah attributes the seif''s lost-beriah-in-soup
+    rule to a responsum of Rashba.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_rashba_attribution
+- id: claim_yd_100_3_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19
+  source_ref: ref_yd_100_3_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:19
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:19 supports this
+    source-chain claim: Gra frames the seif as the same rule as unrecognized whole
+    beriah: the item must still be a whole beriah that is not recognizable.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_whole_unrecognized_condition
+- id: claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:28:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:28:1 supports
+    this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify
+    that the seif forbids everything only when the mixture cannot be permitted by
+    filtering; if filtering can resolve the beriah, the soup is not automatically
+    forbidden.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_not_filterable_scope
+  - rule_yd_100_3_source_chain_filtering_possible_permits
+- id: claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:29:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:29:1 supports
+    this source-chain claim: Kaf HaChayim records that if a small portion of the soup
+    was poured off and checked with no beriah found, that portion is permitted because
+    the beriah is presumed to remain in the pot.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_poured_checked_portion_permitted
+- id: claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:30:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:30:1 supports
+    this source-chain claim: Kaf HaChayim records that when the missing beriah was
+    certainly large enough not to pass through the strainer, absence after filtering
+    shows it dissolved and the soup is permitted by filtering.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_large_beriah_absent_after_filtering_permitted
+- id: claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:31:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:31:1 supports
+    this source-chain claim: Kaf HaChayim and Peri Megadim warn that a very small
+    beriah not found after filtering still forbids the food because it may have passed
+    through the strainer holes.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden
+- id: claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1
+  source_ref: ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:32:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:32:1 supports
+    this source-chain claim: Kaf HaChayim records that a flea that jumped into food
+    remains forbidden when it is lost in hot liquid and cannot be filtered or checked,
+    even though the insect is pagum, because beriah importance remains.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_flea_lost_not_filterable_forbidden
+  - rule_yd_100_3_source_chain_pagum_beriah_still_forbidden_when_lost
+- id: claim_yd_100_3_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1
+  source_ref: ref_yd_100_3_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 100:10:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 100:10:1 supports
+    this source-chain claim: Kaf HaChayim and Peri Megadim warn that a very small
+    beriah not found after filtering still forbids the food because it may have passed
+    through the strainer holes.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden
+- id: claim_yd_100_3_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1
+  source_ref: ref_yd_100_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:10:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 100:10:1 supports
+    this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify
+    that the seif forbids everything only when the mixture cannot be permitted by
+    filtering; if filtering can resolve the beriah, the soup is not automatically
+    forbidden.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_3_source_chain_not_filterable_scope
+  - rule_yd_100_3_source_chain_filtering_possible_permits
 open_questions: []

@@ -18,31 +18,512 @@ pred legal_category(item, category).
 pred condition(source_claim, symbol).
 pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_100_1, "Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:10").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:11").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:12").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:13").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:7").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:8").
+source_ref(ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:9").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:10:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:11:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:12:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:13:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:14:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:15:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:16:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:17:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:18:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:19:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:1:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:20:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:21:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:2:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:3:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:4:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:5:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:6:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:7:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:8:1").
+source_ref(ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:9:1").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_1, "Kereti on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_2, "Kereti on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_3, "Kereti on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_4, "Kereti on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_5, "Kereti on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_6, "Kereti on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_7, "Kereti on Shulchan Arukh, Yoreh De'ah 100:7").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_8, "Kereti on Shulchan Arukh, Yoreh De'ah 100:8").
+source_ref(ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_9, "Kereti on Shulchan Arukh, Yoreh De'ah 100:9").
+source_ref(ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_1, "Peleti on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_2, "Peleti on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_3, "Peleti on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_4, "Peleti on Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:1:1-12").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:2:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:3:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:1:1-2").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:2:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:3:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:4:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:5:1").
+source_ref(ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:6:1-2").
+source_ref(ref_yd_100_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:1:1").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:2:1").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:3:1").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:4:1").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:5:1").
+source_ref(ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:6:1").
+source_ref(ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:1").
+source_ref(ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:2").
+source_ref(ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:1").
+source_ref(ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:2").
+source_ref(ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:3").
+source_ref(ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:4").
+source_ref(ref_yd_100_1_chullin_96a_11, "Chullin 96a:11").
+source_ref(ref_yd_100_1_makkot_17a_6, "Makkot 17a:6").
+source_ref(ref_yd_100_1_mishneh_torah_forbidden_foods_15_17, "Mishneh Torah, Forbidden Foods 15:17").
+source_ref(ref_yd_100_1_mishneh_torah_forbidden_foods_16_6, "Mishneh Torah, Forbidden Foods 16:6").
+source_ref(ref_yd_100_1_mishneh_torah_forbidden_foods_2_21, "Mishneh Torah, Forbidden Foods 2:21").
+source_ref(ref_yd_100_1_mishneh_torah_forbidden_foods_8_2, "Mishneh Torah, Forbidden Foods 8:2").
+source_ref(ref_yd_100_1_sefer_mitzvot_gadol_negative_commandments_132, "Sefer Mitzvot Gadol, Negative Commandments 132").
+source_ref(ref_yd_100_1_shevuot_21b_14, "Shevuot 21b:14").
+source_ref(ref_yd_100_1_tur_yoreh_deah_100_1, "Tur, Yoreh De'ah 100:1").
 
-source_claim(claim_yd_100_1_beriah_not_nullified_even_thousand, ref_yd_100_1, "A whole beriah that meets the seif's beriah criteria is not nullified even in a mixture of one thousand times permitted matter.").
+source_claim(claim_yd_100_1_beriah_not_nullified_even_thousand, ref_yd_100_1, "A whole beriah that meets the seif criteria is not nullified even in a mixture of one thousand times permitted matter.").
 source_claim(claim_yd_100_1_beriah_requires_life_status, ref_yd_100_1, "Beriah status requires a thing that had life; a forbidden wheat grain is excluded from beriah status.").
 source_claim(claim_yd_100_1_beriah_requires_original_prohibition, ref_yd_100_1, "Beriah status requires original prohibition from creation; a kosher bird that later became neveilah and an ox sentenced to stoning are excluded.").
-source_claim(claim_yd_100_1_beriah_requires_name_preserving_wholeness, ref_yd_100_1, "Beriah status requires a whole item whose identity-name would be lost if divided; forbidden fat is excluded.").
+source_claim(claim_yd_100_1_beriah_requires_name_preserving_wholeness, ref_yd_100_1, "Beriah status requires that if the item is divided, its identity-name is lost; forbidden fat is excluded because divided pieces are still called fat.").
+source_claim(claim_yd_100_1_beriah_requires_actual_wholeness, ref_yd_100_1, "The item must also be actually whole; a damaged, crushed, or cut item is excluded even if its type would otherwise be a beriah.").
 source_claim(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, ref_yd_100_1, "Rema holds that the main gid hanasheh on the kaf of the femur, about four fingerbreadths wide, counts as a beriah when whole.").
+source_claim(claim_yd_100_1_source_chain_rabbinic_importance_status, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1, "Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_source_chain_safek_beriah_lenient, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1, "Because beriah importance is rabbinic, a safek whether the item is a beriah or another non-nullified important item is treated leniently.").
+source_claim(claim_yd_100_1_source_chain_classic_examples, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1, "The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_source_chain_gid_eiver_have_life_status, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3, "Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_source_chain_forbidden_wheat_excluded, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2, "Makkot and the commentaries exclude a forbidden wheat grain even when originally forbidden, because it lacks living-creature status.").
+source_claim(claim_yd_100_1_source_chain_later_issur_excluded, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7, "A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_source_chain_eiver_convulsing_counts, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1, "Kaf HaChayim and Peri Megadim distinguish a limb cut while the bird is still convulsing after shechitah, which retains eiver-min-hachai status and can count as a beriah.").
+source_claim(claim_yd_100_1_source_chain_stoned_ox_excluded, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1, "A stoned ox is not a beriah for this rule because the stoning prohibition is a later prohibition, even though the animal previously had eiver-min-hachai potential.").
+source_claim(claim_yd_100_1_source_chain_chelev_excluded, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10, "Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_source_chain_missing_limb_excluded, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11, "Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_source_chain_normal_cooking_loss_still_whole, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1, "Kaf HaChayim and Peri Megadim hold that ordinary small loss through cooking, when the form remains, still counts as whole for beriah.").
+source_claim(claim_yd_100_1_source_chain_body_spine_head_loss_excluded, ref_yd_100_1, "If the body, spine, or head is diminished, the item is permitted as not a beriah even if most remains whole.").
+source_claim(claim_yd_100_1_source_chain_egg_with_blood_not_beriah, ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1, "Shakh, Baer Hetev, Kaf HaChayim, and Kereti exclude an egg that only contains blood; it is batel and is not a beriah.").
+source_claim(claim_yd_100_1_source_chain_egg_with_chick_counts, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1, "Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_source_chain_spoiled_egg_permitted, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1, "Kaf HaChayim permits a cooked egg with chick or blood when the inside is spoiled and imparts a pagum taste, without needing beriah nullification.").
+source_claim(claim_yd_100_1_source_chain_detestable_insect_still_beriah, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1, "Kaf HaChayim and Peri Megadim treat detestable flies, ants, and lice as beriah despite their repulsive taste because the Torah prohibition applies to the creature.").
+source_claim(claim_yd_100_1_source_chain_gid_kaf_only, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12, "Chullin, Rambam, Gra, and Kaf HaChayim limit the Torah gid hanasheh to the inner gid on the kaf of the femur.").
+source_claim(claim_yd_100_1_source_chain_gid_width_by_animal_size, ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2, "Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_source_chain_tur_sauce_by_sixty, ref_yd_100_1_mishneh_torah_forbidden_foods_15_17, "Tur states that an unrecognized beriah keeps the solid mixture forbidden even in one thousand, while the sauce depends on taste and is permitted with sixty against the beriah.").
+source_claim(claim_yd_100_1_source_chain_gid_taste_and_fat, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5, "Tur distinguishes gid hanasheh itself, which does not prohibit by taste, from its rabbinically prohibited fat, which requires sixty to permit the sauce.").
+source_claim(claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1, "Kaf HaChayim, Peleti, Mateh Yehonatan, and Pitchei Teshuva record dispute over eiver min hachai beriah status when the limb or its meat is less than a kezayit.").
+source_claim(claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1, "Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4, "Peleti, Mateh Yehonatan, and Yad Avraham record a dispute whether prior eiver-min-hachai status should make later kosher-bird neveilah or related cases count as originally forbidden.").
+source_claim(claim_yd_100_1_source_chain_life_condition_scope_dispute, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6, "Gra records a source-chain dispute over whether all three or four Shulchan Arukh conditions are required, while the seif rules leniently by requiring the cumulative conditions.").
+source_claim(claim_yd_100_1_source_chain_source_attribution, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4, "Be'er HaGolah and Gra identify the Bavli and Rishonim source attributions for the seif's examples and criteria.").
+source_claim(claim_yd_100_1_source_chain_contextual_support, ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1, "This selected source supplies contextual support for the YD 100:1 beriah criteria without adding an independent executable outcome beyond the encoded clusters.").
+source_claim(claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Kereti exclude an egg that only contains blood; it is batel and is not a beriah.").
+source_claim(claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Makkot and the commentaries exclude a forbidden wheat grain even when originally forbidden, because it lacks living-creature status.").
+source_claim(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Be'er HaGolah and Gra identify the Bavli and Rishonim source attributions for the seif's examples and criteria.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:10 supports this source-chain claim: Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:11 supports this source-chain claim: Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:12 supports this source-chain claim: Chullin, Rambam, Gra, and Kaf HaChayim limit the Torah gid hanasheh to the inner gid on the kaf of the femur.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:13 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Gra records a source-chain dispute over whether all three or four Shulchan Arukh conditions are required, while the seif rules leniently by requiring the cumulative conditions.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:7 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:8 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9, ref_yd_100_1_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:9 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:10:1 supports this source-chain claim: Makkot and the commentaries exclude a forbidden wheat grain even when originally forbidden, because it lacks living-creature status.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:11:1 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:12:1 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:13:1 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:14:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim distinguish a limb cut while the bird is still convulsing after shechitah, which retains eiver-min-hachai status and can count as a beriah.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:15:1 supports this source-chain claim: A stoned ox is not a beriah for this rule because the stoning prohibition is a later prohibition, even though the animal previously had eiver-min-hachai potential.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:16:1 supports this source-chain claim: Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:17:1 supports this source-chain claim: Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:18:1 supports this source-chain claim: Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:19:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim hold that ordinary small loss through cooking, when the form remains, still counts as whole for beriah.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:1:1 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:20:1 supports this source-chain claim: Chullin, Rambam, Gra, and Kaf HaChayim limit the Torah gid hanasheh to the inner gid on the kaf of the femur.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:21:1 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:2:1 supports this source-chain claim: Because beriah importance is rabbinic, a safek whether the item is a beriah or another non-nullified important item is treated leniently.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:3:1 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:4:1 supports this source-chain claim: Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:5:1 supports this source-chain claim: Kaf HaChayim, Peleti, Mateh Yehonatan, and Pitchei Teshuva record dispute over eiver min hachai beriah status when the limb or its meat is less than a kezayit.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:6:1 supports this source-chain claim: Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:7:1 supports this source-chain claim: Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:8:1 supports this source-chain claim: Kaf HaChayim permits a cooked egg with chick or blood when the inside is spoiled and imparts a pagum taste, without needing beriah nullification.").
+source_claim(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1, ref_yd_100_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:9:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim treat detestable flies, ants, and lice as beriah despite their repulsive taste because the Torah prohibition applies to the creature.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_1, "Kereti on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_2, "Kereti on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_3, "Kereti on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Kereti exclude an egg that only contains blood; it is batel and is not a beriah.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_4, "Kereti on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_5, "Kereti on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_6, "Kereti on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_7, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_7, "Kereti on Shulchan Arukh, Yoreh De'ah 100:7 supports this source-chain claim: A stoned ox is not a beriah for this rule because the stoning prohibition is a later prohibition, even though the animal previously had eiver-min-hachai potential.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_8, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_8, "Kereti on Shulchan Arukh, Yoreh De'ah 100:8 supports this source-chain claim: Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_9, ref_yd_100_1_kereti_on_shulchan_arukh_yoreh_deah_100_9, "Kereti on Shulchan Arukh, Yoreh De'ah 100:9 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Kaf HaChayim, Peleti, Mateh Yehonatan, and Pitchei Teshuva record dispute over eiver min hachai beriah status when the limb or its meat is less than a kezayit.").
+source_claim(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Peleti, Mateh Yehonatan, and Yad Avraham record a dispute whether prior eiver-min-hachai status should make later kosher-bird neveilah or related cases count as originally forbidden.").
+source_claim(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_1_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Tur distinguishes gid hanasheh itself, which does not prohibit by taste, from its rabbinically prohibited fat, which requires sixty to permit the sauce.").
+source_claim(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_1, "Peleti on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_2, "Peleti on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_3, "Peleti on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Kaf HaChayim, Peleti, Mateh Yehonatan, and Pitchei Teshuva record dispute over eiver min hachai beriah status when the limb or its meat is less than a kezayit.").
+source_claim(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_peleti_on_shulchan_arukh_yoreh_deah_100_4, "Peleti on Shulchan Arukh, Yoreh De'ah 100:4 supports this source-chain claim: Peleti, Mateh Yehonatan, and Yad Avraham record a dispute whether prior eiver-min-hachai status should make later kosher-bird neveilah or related cases count as originally forbidden.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12, ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:1:1-12 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:2:1 supports this source-chain claim: This selected source supplies contextual support for the YD 100:1 beriah criteria without adding an independent executable outcome beyond the encoded clusters.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:3:1 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:1:1-2 supports this source-chain claim: Kaf HaChayim and Peri Megadim treat detestable flies, ants, and lice as beriah despite their repulsive taste because the Torah prohibition applies to the creature.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:2:1 supports this source-chain claim: Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:3:1 supports this source-chain claim: Gra records a source-chain dispute over whether all three or four Shulchan Arukh conditions are required, while the seif rules leniently by requiring the cumulative conditions.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:4:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim distinguish a limb cut while the bird is still convulsing after shechitah, which retains eiver-min-hachai status and can count as a beriah.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:5:1 supports this source-chain claim: Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2, ref_yd_100_1_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:6:1-2 supports this source-chain claim: Kaf HaChayim and Peri Megadim hold that ordinary small loss through cooking, when the form remains, still counts as whole for beriah.").
+source_claim(claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Pitchei Teshuva, Kaf HaChayim, Peleti, Kereti, and Mateh Yehonatan record a dispute whether insects that grew in fruit and became forbidden only after separating are originally forbidden enough to be a beriah.").
+source_claim(claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2, "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Kaf HaChayim, Peleti, Mateh Yehonatan, and Pitchei Teshuva record dispute over eiver min hachai beriah status when the limb or its meat is less than a kezayit.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:1:1 supports this source-chain claim: Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:2:1 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Kereti exclude an egg that only contains blood; it is batel and is not a beriah.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:3:1 supports this source-chain claim: Makkot and the commentaries exclude a forbidden wheat grain even when originally forbidden, because it lacks living-creature status.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:4:1 supports this source-chain claim: A kosher bird that later became neveilah or tereifah is excluded because the present issur did not exist from creation.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:5:1 supports this source-chain claim: Chelev is excluded because divided pieces are still called chelev and the beriah name-loss condition is absent.").
+source_claim(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1, ref_yd_100_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:6:1 supports this source-chain claim: Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:1 supports this source-chain claim: Taz, Kereti, Peleti, Peri Megadim, and Kaf HaChayim frame beriah non-nullification as rabbinic importance, while the underlying Torah issur otherwise nullifies like other issurim.").
+source_claim(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:2 supports this source-chain claim: Rashba/Ramban/Ran as cited by Shakh, Taz, Gra, Kaf HaChayim, and Peri Megadim exclude an item that is crushed, cut, or missing even a non-vital limb.").
+source_claim(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:3 supports this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peri Megadim, and Gra qualify the Rema's four-fingerbreadth measure by animal size: large ox four, sheep about two, kid or lamb less than thumb width.").
+source_claim(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1, ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:1 supports this source-chain claim: Shakh, Kaf HaChayim, Peri Megadim, and Yad Avraham explain that gid hanasheh and eiver min hachai count as having life status because they come from a living body.").
+source_claim(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2, ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:2 supports this source-chain claim: Kaf HaChayim records that later authorities follow Shulchan Arukh that an egg with a chick counts as a beriah, despite noted dissent or uncertainty.").
+source_claim(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3, ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:3 supports this source-chain claim: Peleti, Mateh Yehonatan, and Yad Avraham record a dispute whether prior eiver-min-hachai status should make later kosher-bird neveilah or related cases count as originally forbidden.").
+source_claim(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4, ref_yd_100_1_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4, "Yad Avraham on Shulchan Arukh, Yoreh Deah 100:4 supports this source-chain claim: A stoned ox is not a beriah for this rule because the stoning prohibition is a later prohibition, even though the animal previously had eiver-min-hachai potential.").
+source_claim(claim_yd_100_1_chain_chullin_96a_11, ref_yd_100_1_chullin_96a_11, "Chullin 96a:11 supports this source-chain claim: Chullin, Rambam, Gra, and Kaf HaChayim limit the Torah gid hanasheh to the inner gid on the kaf of the femur.").
+source_claim(claim_yd_100_1_chain_makkot_17a_6, ref_yd_100_1_makkot_17a_6, "Makkot 17a:6 supports this source-chain claim: Makkot and the commentaries exclude a forbidden wheat grain even when originally forbidden, because it lacks living-creature status.").
+source_claim(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_15_17, ref_yd_100_1_mishneh_torah_forbidden_foods_15_17, "Mishneh Torah, Forbidden Foods 15:17 supports this source-chain claim: Tur states that an unrecognized beriah keeps the solid mixture forbidden even in one thousand, while the sauce depends on taste and is permitted with sixty against the beriah.").
+source_claim(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_16_6, ref_yd_100_1_mishneh_torah_forbidden_foods_16_6, "Mishneh Torah, Forbidden Foods 16:6 supports this source-chain claim: Tur states that an unrecognized beriah keeps the solid mixture forbidden even in one thousand, while the sauce depends on taste and is permitted with sixty against the beriah.").
+source_claim(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_2_21, ref_yd_100_1_mishneh_torah_forbidden_foods_2_21, "Mishneh Torah, Forbidden Foods 2:21 supports this source-chain claim: Kaf HaChayim and Peri Megadim treat detestable flies, ants, and lice as beriah despite their repulsive taste because the Torah prohibition applies to the creature.").
+source_claim(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_8_2, ref_yd_100_1_mishneh_torah_forbidden_foods_8_2, "Mishneh Torah, Forbidden Foods 8:2 supports this source-chain claim: Chullin, Rambam, Gra, and Kaf HaChayim limit the Torah gid hanasheh to the inner gid on the kaf of the femur.").
+source_claim(claim_yd_100_1_chain_sefer_mitzvot_gadol_negative_commandments_132, ref_yd_100_1_sefer_mitzvot_gadol_negative_commandments_132, "Sefer Mitzvot Gadol, Negative Commandments 132 supports this source-chain claim: Kaf HaChayim and Peri Megadim treat detestable flies, ants, and lice as beriah despite their repulsive taste because the Torah prohibition applies to the creature.").
+source_claim(claim_yd_100_1_chain_shevuot_21b_14, ref_yd_100_1_shevuot_21b_14, "Shevuot 21b:14 supports this source-chain claim: The source chain anchors the seif examples: ant, impure bird, gid hanasheh, limb from a living animal, and egg with chick are the classic beriah cases when whole and otherwise qualified.").
+source_claim(claim_yd_100_1_chain_tur_yoreh_deah_100_1, ref_yd_100_1_tur_yoreh_deah_100_1, "Tur, Yoreh De'ah 100:1 supports this source-chain claim: Tur states that an unrecognized beriah keeps the solid mixture forbidden even in one thousand, while the sauce depends on taste and is permitted with sixty against the beriah.").
 
 supports_claim(rule_yd_100_1_beriah_not_nullified_even_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
 supports_claim(rule_yd_100_1_beriah_requires_life_status, claim_yd_100_1_beriah_requires_life_status).
 supports_claim(rule_yd_100_1_beriah_requires_original_prohibition, claim_yd_100_1_beriah_requires_original_prohibition).
 supports_claim(rule_yd_100_1_beriah_requires_name_preserving_wholeness, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+supports_claim(rule_yd_100_1_beriah_requires_actual_wholeness, claim_yd_100_1_beriah_requires_actual_wholeness).
 supports_claim(rule_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_source_chain_rabbinic_importance_status).
+supports_claim(rule_yd_100_1_source_chain_safek_beriah_lenient, claim_yd_100_1_source_chain_safek_beriah_lenient).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_source_chain_classic_examples).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_source_chain_gid_eiver_have_life_status).
+supports_claim(rule_yd_100_1_source_chain_wheat_excluded, claim_yd_100_1_source_chain_forbidden_wheat_excluded).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_source_chain_later_issur_excluded).
+supports_claim(rule_yd_100_1_source_chain_eiver_convulsing_counts, claim_yd_100_1_source_chain_eiver_convulsing_counts).
+supports_claim(rule_yd_100_1_source_chain_stoned_ox_excluded, claim_yd_100_1_source_chain_stoned_ox_excluded).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_source_chain_chelev_excluded).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_source_chain_missing_limb_excluded).
+supports_claim(rule_yd_100_1_source_chain_normal_cooking_loss_still_whole, claim_yd_100_1_source_chain_normal_cooking_loss_still_whole).
+supports_claim(rule_yd_100_1_source_chain_body_spine_head_loss_excluded, claim_yd_100_1_source_chain_body_spine_head_loss_excluded).
+supports_claim(rule_yd_100_1_source_chain_egg_with_blood_not_beriah, claim_yd_100_1_source_chain_egg_with_blood_not_beriah).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_source_chain_egg_with_chick_counts).
+supports_claim(rule_yd_100_1_source_chain_spoiled_egg_permitted, claim_yd_100_1_source_chain_spoiled_egg_permitted).
+supports_claim(rule_yd_100_1_source_chain_detestable_insect_still_beriah, claim_yd_100_1_source_chain_detestable_insect_still_beriah).
+supports_claim(rule_yd_100_1_source_chain_gid_kaf_only, claim_yd_100_1_source_chain_gid_kaf_only).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_source_chain_gid_width_by_animal_size).
+supports_claim(rule_yd_100_1_source_chain_tur_sauce_by_sixty, claim_yd_100_1_source_chain_tur_sauce_by_sixty).
+supports_claim(rule_yd_100_1_source_chain_gid_taste_and_fat, claim_yd_100_1_source_chain_gid_taste_and_fat).
+supports_claim(rule_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute).
+supports_claim(rule_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute).
+supports_claim(rule_yd_100_1_source_chain_life_condition_scope_dispute, claim_yd_100_1_source_chain_life_condition_scope_dispute).
+supports_claim(rule_yd_100_1_source_chain_source_attribution, claim_yd_100_1_source_chain_source_attribution).
+supports_claim(rule_yd_100_1_source_chain_contextual_support, claim_yd_100_1_source_chain_contextual_support).
+supports_claim(rule_yd_100_1_source_chain_egg_with_blood_not_beriah, claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_wheat_excluded, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_source_attribution, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11).
+supports_claim(rule_yd_100_1_source_chain_gid_kaf_only, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_1_source_chain_life_condition_scope_dispute, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9).
+supports_claim(rule_yd_100_1_source_chain_wheat_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1).
+supports_claim(rule_yd_100_1_source_chain_eiver_convulsing_counts, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1).
+supports_claim(rule_yd_100_1_source_chain_stoned_ox_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1).
+supports_claim(rule_yd_100_1_source_chain_normal_cooking_loss_still_whole, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1).
+supports_claim(rule_yd_100_1_source_chain_gid_kaf_only, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1).
+supports_claim(rule_yd_100_1_source_chain_safek_beriah_lenient, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1).
+supports_claim(rule_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1).
+supports_claim(rule_yd_100_1_source_chain_spoiled_egg_permitted, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1).
+supports_claim(rule_yd_100_1_source_chain_detestable_insect_still_beriah, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_egg_with_blood_not_beriah, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_1_source_chain_stoned_ox_excluded, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_7).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_8).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_9).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_gid_taste_and_fat, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12).
+supports_claim(rule_yd_100_1_source_chain_contextual_support, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1).
+supports_claim(rule_yd_100_1_source_chain_detestable_insect_still_beriah, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1).
+supports_claim(rule_yd_100_1_source_chain_life_condition_scope_dispute, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1).
+supports_claim(rule_yd_100_1_source_chain_eiver_convulsing_counts, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1).
+supports_claim(rule_yd_100_1_source_chain_normal_cooking_loss_still_whole, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2).
+supports_claim(rule_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1).
+supports_claim(rule_yd_100_1_source_chain_egg_with_blood_not_beriah, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1).
+supports_claim(rule_yd_100_1_source_chain_wheat_excluded, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1).
+supports_claim(rule_yd_100_1_source_chain_later_issur_excluded, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1).
+supports_claim(rule_yd_100_1_source_chain_chelev_excluded, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1).
+supports_claim(rule_yd_100_1_source_chain_rabbinic_importance_status, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_missing_limb_excluded, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_gid_width_by_animal_size, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_gid_eiver_have_life_status, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1).
+supports_claim(rule_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2).
+supports_claim(rule_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3).
+supports_claim(rule_yd_100_1_source_chain_stoned_ox_excluded, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4).
+supports_claim(rule_yd_100_1_source_chain_gid_kaf_only, claim_yd_100_1_chain_chullin_96a_11).
+supports_claim(rule_yd_100_1_source_chain_wheat_excluded, claim_yd_100_1_chain_makkot_17a_6).
+supports_claim(rule_yd_100_1_source_chain_tur_sauce_by_sixty, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_15_17).
+supports_claim(rule_yd_100_1_source_chain_tur_sauce_by_sixty, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_16_6).
+supports_claim(rule_yd_100_1_source_chain_detestable_insect_still_beriah, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_2_21).
+supports_claim(rule_yd_100_1_source_chain_gid_kaf_only, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_8_2).
+supports_claim(rule_yd_100_1_source_chain_detestable_insect_still_beriah, claim_yd_100_1_chain_sefer_mitzvot_gadol_negative_commandments_132).
+supports_claim(rule_yd_100_1_source_chain_classic_examples, claim_yd_100_1_chain_shevuot_21b_14).
+supports_claim(rule_yd_100_1_source_chain_tur_sauce_by_sixty, claim_yd_100_1_chain_tur_yoreh_deah_100_1).
 
+authority(baer_hetev).
+authority(beer_hagolah).
+authority(beur_hagra).
+authority(kaf_hachayim).
+authority(kereti).
+authority(mateh_yehonatan).
 authority(mechaber).
+authority(peleti).
+authority(peri_megadim).
+authority(pitchei_teshuva).
+authority(rambam).
 authority(rema).
+authority(semag).
+authority(shakh).
+authority(talmud).
+authority(taz).
+authority(tur).
+authority(yad_avraham).
+authority(source_chain).
+
+world(baer_hetev).
+world(beer_hagolah).
+world(beur_hagra).
+world(kaf_hachayim).
+world(kereti).
+world(mateh_yehonatan).
 world(mechaber).
+world(peleti).
+world(peri_megadim).
+world(pitchei_teshuva).
+world(rambam).
 world(rema).
+world(semag).
+world(shakh).
+world(talmud).
+world(taz).
+world(tur).
+world(yad_avraham).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_100_1_beriah_not_nullified_even_thousand).
 holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_life_status).
 holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_original_prohibition).
 holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_actual_wholeness).
 holds_in(rema, rema, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_rabbinic_importance_status).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_safek_beriah_lenient).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_classic_examples).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_gid_eiver_have_life_status).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_forbidden_wheat_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_later_issur_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_eiver_convulsing_counts).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_stoned_ox_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_chelev_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_missing_limb_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_normal_cooking_loss_still_whole).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_body_spine_head_loss_excluded).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_egg_with_blood_not_beriah).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_egg_with_chick_counts).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_spoiled_egg_permitted).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_detestable_insect_still_beriah).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_gid_kaf_only).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_gid_width_by_animal_size).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_tur_sauce_by_sixty).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_gid_taste_and_fat).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_life_condition_scope_dispute).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_source_attribution).
+holds_in(source_chain, source_chain, claim_yd_100_1_source_chain_contextual_support).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_7).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_8).
+holds_in(kereti, kereti, claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_9).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(peleti, peleti, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(peleti, peleti, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(peleti, peleti, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(peleti, peleti, claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2).
+holds_in(pitchei_teshuva, pitchei_teshuva, claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(pitchei_teshuva, pitchei_teshuva, claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1).
+holds_in(shakh, shakh, claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1).
+holds_in(taz, taz, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(taz, taz, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(taz, taz, claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(yad_avraham, yad_avraham, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1).
+holds_in(yad_avraham, yad_avraham, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2).
+holds_in(yad_avraham, yad_avraham, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3).
+holds_in(yad_avraham, yad_avraham, claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4).
+holds_in(talmud, talmud, claim_yd_100_1_chain_chullin_96a_11).
+holds_in(talmud, talmud, claim_yd_100_1_chain_makkot_17a_6).
+holds_in(rambam, rambam, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_15_17).
+holds_in(rambam, rambam, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_16_6).
+holds_in(rambam, rambam, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_2_21).
+holds_in(rambam, rambam, claim_yd_100_1_chain_mishneh_torah_forbidden_foods_8_2).
+holds_in(semag, semag, claim_yd_100_1_chain_sefer_mitzvot_gadol_negative_commandments_132).
+holds_in(talmud, talmud, claim_yd_100_1_chain_shevuot_21b_14).
+holds_in(tur, tur, claim_yd_100_1_chain_tur_yoreh_deah_100_1).
 
 condition(claim_yd_100_1_beriah_not_nullified_even_thousand, beriah_candidate).
 condition(claim_yd_100_1_beriah_not_nullified_even_thousand, had_life).
@@ -53,14 +534,162 @@ condition(claim_yd_100_1_beriah_not_nullified_even_thousand, mixed_with_thousand
 condition(claim_yd_100_1_beriah_requires_life_status, lacks_life_status).
 condition(claim_yd_100_1_beriah_requires_original_prohibition, not_originally_forbidden).
 condition(claim_yd_100_1_beriah_requires_name_preserving_wholeness, not_name_preserving_whole_item).
+condition(claim_yd_100_1_beriah_requires_actual_wholeness, not_actually_whole).
 condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, gid_hanasheh).
 condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, kaf_femur_location).
 condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, four_fingerbreadths_width).
 condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, whole_item).
+condition(claim_yd_100_1_source_chain_rabbinic_importance_status, definite_beriah).
+condition(claim_yd_100_1_source_chain_rabbinic_importance_status, rabbinic_importance_status).
+condition(claim_yd_100_1_source_chain_safek_beriah_lenient, safek_beriah).
+condition(claim_yd_100_1_source_chain_safek_beriah_lenient, rabbinic_uncertainty).
+condition(claim_yd_100_1_source_chain_classic_examples, classic_beriah_example).
+condition(claim_yd_100_1_source_chain_gid_eiver_have_life_status, gid_or_eiver).
+condition(claim_yd_100_1_source_chain_gid_eiver_have_life_status, had_life_derived_from_living_body).
+condition(claim_yd_100_1_source_chain_forbidden_wheat_excluded, forbidden_wheat).
+condition(claim_yd_100_1_source_chain_forbidden_wheat_excluded, lacks_life_status).
+condition(claim_yd_100_1_source_chain_later_issur_excluded, kosher_species_later_prohibited).
+condition(claim_yd_100_1_source_chain_later_issur_excluded, not_originally_forbidden).
+condition(claim_yd_100_1_source_chain_eiver_convulsing_counts, cut_while_convulsing_after_shechita).
+condition(claim_yd_100_1_source_chain_eiver_convulsing_counts, eiver_min_hachai_status).
+condition(claim_yd_100_1_source_chain_stoned_ox_excluded, stoned_ox).
+condition(claim_yd_100_1_source_chain_stoned_ox_excluded, not_originally_forbidden).
+condition(claim_yd_100_1_source_chain_chelev_excluded, chelev).
+condition(claim_yd_100_1_source_chain_chelev_excluded, name_remains_if_divided).
+condition(claim_yd_100_1_source_chain_missing_limb_excluded, missing_limb).
+condition(claim_yd_100_1_source_chain_missing_limb_excluded, nonvital_limb_missing).
+condition(claim_yd_100_1_source_chain_normal_cooking_loss_still_whole, normal_cooking_loss).
+condition(claim_yd_100_1_source_chain_normal_cooking_loss_still_whole, form_preserved).
+condition(claim_yd_100_1_source_chain_body_spine_head_loss_excluded, body_spine_or_head_loss).
+condition(claim_yd_100_1_source_chain_body_spine_head_loss_excluded, form_diminished).
+condition(claim_yd_100_1_source_chain_egg_with_blood_not_beriah, egg_with_blood).
+condition(claim_yd_100_1_source_chain_egg_with_chick_counts, egg_with_chick).
+condition(claim_yd_100_1_source_chain_spoiled_egg_permitted, egg_spoiled_inside).
+condition(claim_yd_100_1_source_chain_spoiled_egg_permitted, taste_pogem).
+condition(claim_yd_100_1_source_chain_detestable_insect_still_beriah, detestable_insect).
+condition(claim_yd_100_1_source_chain_detestable_insect_still_beriah, whole_item).
+condition(claim_yd_100_1_source_chain_gid_kaf_only, gid_hanasheh).
+condition(claim_yd_100_1_source_chain_gid_kaf_only, kaf_femur_location).
+condition(claim_yd_100_1_source_chain_gid_width_by_animal_size, gid_hanasheh).
+condition(claim_yd_100_1_source_chain_gid_width_by_animal_size, animal_size_dependent_width).
+condition(claim_yd_100_1_source_chain_tur_sauce_by_sixty, cooked_with_beriah).
+condition(claim_yd_100_1_source_chain_tur_sauce_by_sixty, sixty_against_beriah).
+condition(claim_yd_100_1_source_chain_gid_taste_and_fat, gid_hanasheh).
+condition(claim_yd_100_1_source_chain_gid_taste_and_fat, gid_fat_requires_sixty).
+condition(claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, eiver_min_hachai).
+condition(claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, less_than_kezayit).
+condition(claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, fruit_born_insect).
+condition(claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, original_prohibition_dispute).
+condition(claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, kosher_bird_later_prohibited).
+condition(claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, original_prohibition_dispute).
+condition(claim_yd_100_1_source_chain_life_condition_scope_dispute, life_condition_scope_dispute).
+condition(claim_yd_100_1_source_chain_source_attribution, source_attribution).
+condition(claim_yd_100_1_source_chain_contextual_support, contextual_source_support).
+condition(claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_1, egg_blood_not_beriah).
+condition(claim_yd_100_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_2, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_1, classic_examples).
+condition(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_2, wheat_excluded).
+condition(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_3, gid_eiver_life_status).
+condition(claim_yd_100_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_4, source_attribution).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_1, classic_examples).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_10, chelev_excluded).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_11, missing_limb_excluded).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_12, gid_kaf_only).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_13, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_2, classic_examples).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_3, classic_examples).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_4, classic_examples).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_5, classic_examples).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_6, life_condition_dispute).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_7, later_issur_excluded).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_8, later_issur_excluded).
+condition(claim_yd_100_1_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_9, later_issur_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_10_1, wheat_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_11_1, later_issur_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_12_1, later_issur_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_13_1, later_issur_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_14_1, eiver_convulsing_counts).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_15_1, stoned_ox_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_16_1, chelev_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_17_1, missing_limb_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_18_1, missing_limb_excluded).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_19_1, normal_cooking_loss).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_1_1, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_20_1, gid_kaf_only).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_21_1, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_2_1, safek_beriah_lenient).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_3_1, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_4_1, gid_eiver_life_status).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_5_1, eiver_less_than_kezayit_dispute).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_6_1, gid_eiver_life_status).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_7_1, egg_chick_counts).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_8_1, spoiled_egg_permitted).
+condition(claim_yd_100_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_9_1, detestable_insect_still_beriah).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_1, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_2, egg_chick_counts).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_3, egg_blood_not_beriah).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_4, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_5, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_6, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_7, stoned_ox_excluded).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_8, chelev_excluded).
+condition(claim_yd_100_1_chain_kereti_on_shulchan_arukh_yoreh_deah_100_9, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_1, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_2, eiver_less_than_kezayit_dispute).
+condition(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_3, egg_chick_counts).
+condition(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_4, kosher_bird_original_prohibition_dispute).
+condition(claim_yd_100_1_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_5, gid_taste_and_fat).
+condition(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_1, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_2, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_3, eiver_less_than_kezayit_dispute).
+condition(claim_yd_100_1_chain_peleti_on_shulchan_arukh_yoreh_deah_100_4, kosher_bird_original_prohibition_dispute).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_1_1_12, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_2_1, contextual_support).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_3_1, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_1_1_2, detestable_insect_still_beriah).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_2_1, egg_chick_counts).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_3_1, life_condition_dispute).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_4_1, eiver_convulsing_counts).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_5_1, chelev_excluded).
+condition(claim_yd_100_1_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_6_1_2, normal_cooking_loss).
+condition(claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_1, fruit_ant_dispute).
+condition(claim_yd_100_1_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_2, eiver_less_than_kezayit_dispute).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_1_1, gid_eiver_life_status).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_2_1, egg_blood_not_beriah).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_3_1, wheat_excluded).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_4_1, later_issur_excluded).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_5_1, chelev_excluded).
+condition(claim_yd_100_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_6_1, missing_limb_excluded).
+condition(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_1, rabbinic_importance_status).
+condition(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_2, missing_limb_excluded).
+condition(claim_yd_100_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_3, gid_width_by_animal_size).
+condition(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_1, gid_eiver_life_status).
+condition(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_2, egg_chick_counts).
+condition(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_3, kosher_bird_original_prohibition_dispute).
+condition(claim_yd_100_1_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_100_4, stoned_ox_excluded).
+condition(claim_yd_100_1_chain_chullin_96a_11, gid_kaf_only).
+condition(claim_yd_100_1_chain_makkot_17a_6, wheat_excluded).
+condition(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_15_17, tur_sauce_by_sixty).
+condition(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_16_6, tur_sauce_by_sixty).
+condition(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_2_21, detestable_insect_still_beriah).
+condition(claim_yd_100_1_chain_mishneh_torah_forbidden_foods_8_2, gid_kaf_only).
+condition(claim_yd_100_1_chain_sefer_mitzvot_gadol_negative_commandments_132, detestable_insect_still_beriah).
+condition(claim_yd_100_1_chain_shevuot_21b_14, classic_examples).
+condition(claim_yd_100_1_chain_tur_yoreh_deah_100_1, tur_sauce_by_sixty).
 
 exception_to(claim_yd_100_1_beriah_requires_life_status, claim_yd_100_1_beriah_not_nullified_even_thousand).
 exception_to(claim_yd_100_1_beriah_requires_original_prohibition, claim_yd_100_1_beriah_not_nullified_even_thousand).
 exception_to(claim_yd_100_1_beriah_requires_name_preserving_wholeness, claim_yd_100_1_beriah_not_nullified_even_thousand).
+exception_to(claim_yd_100_1_beriah_requires_actual_wholeness, claim_yd_100_1_beriah_not_nullified_even_thousand).
+exception_to(claim_yd_100_1_source_chain_safek_beriah_lenient, claim_yd_100_1_source_chain_rabbinic_importance_status).
+exception_to(claim_yd_100_1_source_chain_eiver_convulsing_counts, claim_yd_100_1_source_chain_later_issur_excluded).
+exception_to(claim_yd_100_1_source_chain_normal_cooking_loss_still_whole, claim_yd_100_1_source_chain_missing_limb_excluded).
+
+conflict(claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_beriah_requires_original_prohibition, fruit_born_insect_original_prohibition_dispute).
+conflict(claim_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_source_chain_egg_with_blood_not_beriah, egg_chick_vs_blood_status_boundary).
+conflict(claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_source_chain_gid_eiver_have_life_status, eiver_min_hachai_size_dispute).
+conflict(claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_source_chain_later_issur_excluded, kosher_bird_later_issur_original_status_dispute).
+conflict(claim_yd_100_1_source_chain_life_condition_scope_dispute, claim_yd_100_1_beriah_requires_life_status, cumulative_condition_scope_dispute).
 
 normative_outcome(mechaber, Case, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand) :-
   legal_category(Case, beriah_candidate),
@@ -82,8 +711,138 @@ normative_outcome(mechaber, Case, not_beriah_due_not_name_preserving_whole_item,
   legal_category(Case, beriah_candidate),
   legal_category(Case, not_name_preserving_whole_item).
 
+normative_outcome(mechaber, Case, not_beriah_due_not_actually_whole, claim_yd_100_1_beriah_requires_actual_wholeness) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, not_actually_whole).
+
 normative_outcome(rema, Case, gid_hanasheh_whole_kaf_counts_as_beriah, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts) :-
   legal_category(Case, gid_hanasheh),
   legal_category(Case, kaf_femur_location),
   legal_category(Case, four_fingerbreadths_width),
   legal_category(Case, whole_item).
+
+normative_outcome(taz, Case, beriah_non_nullification_is_rabbinic_importance_status, claim_yd_100_1_source_chain_rabbinic_importance_status) :-
+  legal_category(Case, definite_beriah),
+  legal_category(Case, rabbinic_importance_status).
+
+normative_outcome(kaf_hachayim, Case, safek_beriah_lenient_due_rabbinic_status, claim_yd_100_1_source_chain_safek_beriah_lenient) :-
+  legal_category(Case, safek_beriah),
+  legal_category(Case, rabbinic_uncertainty).
+
+normative_outcome(tur, Case, classic_beriah_example_not_nullified, claim_yd_100_1_source_chain_classic_examples) :-
+  legal_category(Case, classic_beriah_example),
+  legal_category(Case, had_life),
+  legal_category(Case, originally_forbidden),
+  legal_category(Case, whole_item),
+  legal_category(Case, name_changes_if_divided),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(shakh, Case, gid_and_eiver_have_life_status_for_beriah, claim_yd_100_1_source_chain_gid_eiver_have_life_status) :-
+  legal_category(Case, gid_or_eiver),
+  legal_category(Case, had_life_derived_from_living_body).
+
+normative_outcome(shakh, Case, wheat_excluded_even_originally_forbidden_due_no_life, claim_yd_100_1_source_chain_forbidden_wheat_excluded) :-
+  legal_category(Case, forbidden_wheat),
+  legal_category(Case, lacks_life_status),
+  legal_category(Case, originally_forbidden).
+
+normative_outcome(shakh, Case, later_neveilah_or_tereifah_excluded_due_not_originally_forbidden, claim_yd_100_1_source_chain_later_issur_excluded) :-
+  legal_category(Case, kosher_species_later_prohibited),
+  legal_category(Case, not_originally_forbidden).
+
+normative_outcome(kaf_hachayim, Case, eiver_cut_while_convulsing_counts_as_beriah, claim_yd_100_1_source_chain_eiver_convulsing_counts) :-
+  legal_category(Case, kosher_bird_eiver),
+  legal_category(Case, cut_while_convulsing_after_shechita),
+  legal_category(Case, eiver_min_hachai_status),
+  legal_category(Case, whole_item).
+
+normative_outcome(kaf_hachayim, Case, stoned_ox_not_beriah_due_later_issur, claim_yd_100_1_source_chain_stoned_ox_excluded) :-
+  legal_category(Case, stoned_ox),
+  legal_category(Case, not_originally_forbidden).
+
+normative_outcome(shakh, Case, chelev_not_beriah_because_name_remains, claim_yd_100_1_source_chain_chelev_excluded) :-
+  legal_category(Case, chelev),
+  legal_category(Case, name_remains_if_divided).
+
+normative_outcome(shakh, Case, missing_limb_even_nonvital_not_beriah, claim_yd_100_1_source_chain_missing_limb_excluded) :-
+  legal_category(Case, missing_limb),
+  legal_category(Case, nonvital_limb_missing).
+
+normative_outcome(kaf_hachayim, Case, normal_cooking_loss_still_counts_as_whole, claim_yd_100_1_source_chain_normal_cooking_loss_still_whole) :-
+  legal_category(Case, normal_cooking_loss),
+  legal_category(Case, form_preserved).
+
+normative_outcome(kaf_hachayim, Case, body_spine_or_head_loss_not_beriah, claim_yd_100_1_source_chain_body_spine_head_loss_excluded) :-
+  legal_category(Case, body_spine_or_head_loss),
+  legal_category(Case, form_diminished).
+
+normative_outcome(shakh, Case, egg_with_blood_is_not_beriah, claim_yd_100_1_source_chain_egg_with_blood_not_beriah) :-
+  legal_category(Case, egg_with_blood).
+
+normative_outcome(kaf_hachayim, Case, egg_with_chick_counts_as_beriah_following_shulchan_arukh, claim_yd_100_1_source_chain_egg_with_chick_counts) :-
+  legal_category(Case, egg_with_chick),
+  legal_category(Case, whole_item),
+  legal_category(Case, originally_forbidden).
+
+normative_outcome(kaf_hachayim, Case, spoiled_egg_permitted_without_beriah_bittul, claim_yd_100_1_source_chain_spoiled_egg_permitted) :-
+  legal_category(Case, egg_spoiled_inside),
+  legal_category(Case, taste_pogem).
+
+normative_outcome(kaf_hachayim, Case, detestable_insect_still_beriah, claim_yd_100_1_source_chain_detestable_insect_still_beriah) :-
+  legal_category(Case, detestable_insect),
+  legal_category(Case, whole_item),
+  legal_category(Case, originally_forbidden).
+
+normative_outcome(talmud, Case, gid_hanasheh_prohibition_limited_to_kaf, claim_yd_100_1_source_chain_gid_kaf_only) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, kaf_femur_location).
+
+normative_outcome(talmud, Case, gid_outside_kaf_not_the_forbidden_kaf_gid, claim_yd_100_1_source_chain_gid_kaf_only) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, outside_kaf_location).
+
+normative_outcome(taz, Case, large_ox_kaf_gid_measure_is_four_fingerbreadths, claim_yd_100_1_source_chain_gid_width_by_animal_size) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, large_ox),
+  legal_category(Case, four_fingerbreadths_width).
+
+normative_outcome(taz, Case, small_sheep_kaf_gid_measure_is_two_fingerbreadths, claim_yd_100_1_source_chain_gid_width_by_animal_size) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, small_sheep),
+  legal_category(Case, two_fingerbreadths_width).
+
+normative_outcome(taz, Case, kid_or_lamb_gid_measure_less_than_thumb_width, claim_yd_100_1_source_chain_gid_width_by_animal_size) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, kid_or_lamb),
+  legal_category(Case, less_than_thumb_width).
+
+normative_outcome(taz, Case, large_ox_two_fingerbreadths_insufficient_for_kaf_measure, claim_yd_100_1_source_chain_gid_width_by_animal_size) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, large_ox),
+  legal_category(Case, two_fingerbreadths_width).
+
+normative_outcome(tur, Case, tur_sauce_permitted_with_sixty_against_beriah_taste, claim_yd_100_1_source_chain_tur_sauce_by_sixty) :-
+  legal_category(Case, cooked_with_beriah),
+  legal_category(Case, sauce),
+  legal_category(Case, sixty_against_beriah).
+
+normative_outcome(tur, Case, tur_solids_forbidden_when_beriah_unrecognized_even_thousand, claim_yd_100_1_source_chain_tur_sauce_by_sixty) :-
+  legal_category(Case, cooked_with_beriah),
+  legal_category(Case, beriah_unrecognized),
+  legal_category(Case, solids_mix).
+
+normative_outcome(tur, Case, gid_fat_requires_sixty_though_gid_itself_no_taste, claim_yd_100_1_source_chain_gid_taste_and_fat) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, gid_fat_requires_sixty).
+
+normative_outcome(pitchei_teshuva, Case, eiver_less_than_kezayit_beriah_status_disputed, claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute) :-
+  legal_category(Case, eiver_min_hachai),
+  legal_category(Case, less_than_kezayit).
+
+normative_outcome(pitchei_teshuva, Case, fruit_born_insect_original_prohibition_disputed, claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute) :-
+  legal_category(Case, fruit_born_insect),
+  legal_category(Case, original_prohibition_dispute).
+
+normative_outcome(yad_avraham, Case, kosher_bird_original_prohibition_status_disputed, claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute) :-
+  legal_category(Case, kosher_bird_later_prohibited),
+  legal_category(Case, original_prohibition_dispute).

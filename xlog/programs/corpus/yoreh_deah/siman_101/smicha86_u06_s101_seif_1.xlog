@@ -18,60 +18,267 @@ pred legal_category(item, category).
 pred condition(source_claim, symbol).
 pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_101_1, "Shulchan Arukh, Yoreh De'ah 101:1").
+source_ref(ref_yd_101_1_chullin_100a_3, "Chullin 100a:3").
+source_ref(ref_yd_101_1_tur_yoreh_deah_101_1, "Tur, Yoreh De'ah 101:1").
+source_ref(ref_yd_101_1_mishneh_torah_forbidden_foods_16_5, "Mishneh Torah, Forbidden Foods 16:5").
+source_ref(ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:1:1").
+source_ref(ref_yd_101_1_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:1:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:3:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:4:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:5:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:6:1").
+source_ref(ref_yd_101_1_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:2").
+source_ref(ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:2:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:7:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:9:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:10:1").
+source_ref(ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:11:1").
+source_ref(ref_yd_101_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:1").
 
-source_claim(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, ref_yd_101_1, "A piece fit to be served honorably has beriah-like status and is not nullified even in a mixture of one thousand times permitted matter.").
-source_claim(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, ref_yd_101_1, "A benefit-prohibited presentable piece is still not nullified because nullification would make it permitted and fit for honorable serving.").
+source_claim(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, ref_yd_101_1, "A self-prohibited piece fit to be served honorably is not nullified even in a thousand when nullification would permit eating.").
+source_claim(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, ref_yd_101_1, "A benefit-prohibited presentable piece is still not nullified when nullification would permit eating and fit it for honorable service.").
 source_claim(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, ref_yd_101_1, "Rema holds that even a rabbinically forbidden presentable piece is not nullified.").
-source_claim(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, ref_yd_101_1, "Rema holds that doubt whether a piece is fit for honorable serving is treated leniently, even for a biblical prohibition.").
+source_claim(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, ref_yd_101_1, "Rema holds that objective doubt whether a piece is fit for honorable serving is treated leniently, even for a biblical prohibition.").
 source_claim(claim_yd_101_1_scope_requires_presentable_piece, ref_yd_101_1, "The seif's non-nullification rule is scoped to a piece that is fit for honorable serving.").
+source_claim(claim_yd_101_1_source_chain_honored_guest_standard, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1, "Presentability means fit to serve honorably before important guests, following the Chullin source for a piece honored before guests.").
+source_claim(claim_yd_101_1_source_chain_piece_itself_not_taste, ref_yd_101_1_tur_yoreh_deah_101_1, "Tur and Kaf HaChayim distinguish the important piece itself from its taste: the piece is not nullified, but taste is nullified in sixty.").
+source_claim(claim_yd_101_1_source_chain_self_prohibition_required, ref_yd_101_1_tur_yoreh_deah_101_1, "Tur limits presentable-piece non-nullification to a piece prohibited by its own status, not one prohibited only because it absorbed forbidden taste.").
+source_claim(claim_yd_101_1_source_chain_remove_piece_then_measure_sixty, ref_yd_101_1_mishneh_torah_forbidden_foods_16_5, "Rambam records that the presentable forbidden piece must be removed, and then the remainder is measured for sixty.").
+source_claim(claim_yd_101_1_source_chain_benefit_sale_to_non_jew, ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1, "Shakh, Baer Hetev, and Kaf HaChayim allow selling a benefit-prohibited presentable-piece mixture to a non-Jew excluding the forbidden value, when resale to a Jew is not a concern.").
+source_claim(claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1, "Kaf HaChayim records that if the piece is not fit to be served honorably, even a benefit-prohibited piece is nullified as ordinary dry-in-dry mixture.").
+source_claim(claim_yd_101_1_source_chain_nullification_must_permit_eating, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1, "Kaf HaChayim limits the presentable-piece decree to a case where nullification would make the item permitted for eating.").
+source_claim(claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1, "Shakh, Taz, and Kaf HaChayim explain Rema's leniency: presentable-piece non-nullification is rabbinic, so objective doubt about presentability is lenient.").
+source_claim(claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden, ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1, "Shakh and Kaf HaChayim distinguish Rema's leniency from a definite presentable piece whose prohibition is doubtful; that case is not nullified.").
+source_claim(claim_yd_101_1_source_chain_knowledge_gap_not_doubt, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1, "Kaf HaChayim says Rema's doubt is not a mere lack of the rabbi's knowledge; it must be an objective doubt about the piece at the time of mixture.").
+source_claim(claim_yd_101_1_source_chain_time_place_standard, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1, "Kaf HaChayim and the later examples judge presentability by local time and place, even if another place would treat the item as presentable.").
+source_claim(claim_yd_101_1_source_chain_crushed_piece_boundary, ref_yd_101_1_tur_yoreh_deah_101_1, "Tur records that a presentable piece crushed or cut accidentally is nullified, while intentional cutting to nullify is forbidden to the person who cut it.").
+source_claim(claim_yd_101_1_source_chain_chullin_source_attribution, ref_yd_101_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1, "Be'er HaGolah attributes the presentable-piece rule to the Chullin sugya of a nevelah piece.").
+source_claim(claim_yd_101_1_chain_chullin_100a_3, ref_yd_101_1_chullin_100a_3, "Chullin 100a:3 supports this source-chain claim: The sugya gives the presentable-piece rationale: a piece fit to be honored before guests is not ordinary majority-nullified.").
+source_claim(claim_yd_101_1_chain_tur_yoreh_deah_101_1, ref_yd_101_1_tur_yoreh_deah_101_1, "Tur, Yoreh De'ah 101:1 supports this source-chain claim: Tur supplies the major boundaries: taste in sixty, self-prohibition, and accidental versus intentional cutting.").
+source_claim(claim_yd_101_1_chain_mishneh_torah_forbidden_foods_16_5, ref_yd_101_1_mishneh_torah_forbidden_foods_16_5, "Mishneh Torah, Forbidden Foods 16:5 supports this source-chain claim: Rambam requires lifting the presentable forbidden piece and then measuring the remainder for sixty.").
+source_claim(claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1, ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:1:1 supports this source-chain claim: Shakh explains benefit-prohibited presentable pieces and permits sale to a non-Jew excluding the forbidden value.").
+source_claim(claim_yd_101_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1, ref_yd_101_1_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:1 supports this source-chain claim: Baer Hetev repeats Shakh's benefit-prohibited sale boundary.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:1:1 supports this source-chain claim: Kaf HaChayim defines presentability as fit for honorable service before important guests.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:3:1 supports this source-chain claim: Kaf HaChayim states that only the piece itself is not nullified; its taste is nullified in sixty.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:4:1 supports this source-chain claim: Kaf HaChayim records the benefit-prohibited mixture and non-Jew sale boundary.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:5:1 supports this source-chain claim: Kaf HaChayim states that a nonpresentable benefit-prohibited piece is nullified as dry-in-dry.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:6:1 supports this source-chain claim: Kaf HaChayim limits presentable-piece status to cases where nullification would permit eating.").
+source_claim(claim_yd_101_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2, ref_yd_101_1_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:2 supports this source-chain claim: Taz explains that doubt about presentability is lenient because this non-nullification is rabbinic.").
+source_claim(claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1, ref_yd_101_1_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:2:1 supports this source-chain claim: Shakh distinguishes objective doubt about presentability from a definite presentable piece whose prohibition is doubtful.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:7:1 supports this source-chain claim: Kaf HaChayim repeats Shakh's objective doubt leniency and definite-presentable/doubt-forbidden boundary.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:9:1 supports this source-chain claim: Kaf HaChayim limits doubt to objective uncertainty at mixture time and judges presentability by local time and place.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:10:1 supports this source-chain claim: Kaf HaChayim applies doubtful presentability to small cheeses versus presentable large cheeses.").
+source_claim(claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1, ref_yd_101_1_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:11:1 supports this source-chain claim: Kaf HaChayim says butter-piece presentability depends on time and place.").
+source_claim(claim_yd_101_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1, ref_yd_101_1_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:1 supports this source-chain claim: Be'er HaGolah gives the Chullin source attribution for the presentable-piece rule.").
 
 supports_claim(rule_yd_101_1_presentable_piece_not_nullified_even_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
 supports_claim(rule_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
 supports_claim(rule_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
 supports_claim(rule_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
 supports_claim(rule_yd_101_1_scope_presentable_piece, claim_yd_101_1_scope_requires_presentable_piece).
+supports_claim(rule_yd_101_1_source_chain_honored_guest_standard, claim_yd_101_1_source_chain_honored_guest_standard).
+supports_claim(rule_yd_101_1_source_chain_taste_nullified_in_sixty, claim_yd_101_1_source_chain_piece_itself_not_taste).
+supports_claim(rule_yd_101_1_source_chain_absorbed_taste_not_hrl, claim_yd_101_1_source_chain_self_prohibition_required).
+supports_claim(rule_yd_101_1_source_chain_remove_piece_then_measure_sixty, claim_yd_101_1_source_chain_remove_piece_then_measure_sixty).
+supports_claim(rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value, claim_yd_101_1_source_chain_benefit_sale_to_non_jew).
+supports_claim(rule_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified).
+supports_claim(rule_yd_101_1_source_chain_nullification_must_permit_eating, claim_yd_101_1_source_chain_nullification_must_permit_eating).
+supports_claim(rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason).
+supports_claim(rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified, claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden).
+supports_claim(rule_yd_101_1_source_chain_knowledge_gap_not_doubt, claim_yd_101_1_source_chain_knowledge_gap_not_doubt).
+supports_claim(rule_yd_101_1_source_chain_presentability_by_time_place, claim_yd_101_1_source_chain_time_place_standard).
+supports_claim(rule_yd_101_1_source_chain_accidentally_crushed_piece_nullified, claim_yd_101_1_source_chain_crushed_piece_boundary).
+supports_claim(rule_yd_101_1_source_chain_intentional_cutting_forbidden, claim_yd_101_1_source_chain_crushed_piece_boundary).
+supports_claim(rule_yd_101_1_source_chain_chullin_attribution, claim_yd_101_1_source_chain_chullin_source_attribution).
+supports_claim(rule_yd_101_1_source_chain_honored_guest_standard, claim_yd_101_1_chain_chullin_100a_3).
+supports_claim(rule_yd_101_1_source_chain_taste_nullified_in_sixty, claim_yd_101_1_chain_tur_yoreh_deah_101_1).
+supports_claim(rule_yd_101_1_source_chain_absorbed_taste_not_hrl, claim_yd_101_1_chain_tur_yoreh_deah_101_1).
+supports_claim(rule_yd_101_1_source_chain_accidentally_crushed_piece_nullified, claim_yd_101_1_chain_tur_yoreh_deah_101_1).
+supports_claim(rule_yd_101_1_source_chain_intentional_cutting_forbidden, claim_yd_101_1_chain_tur_yoreh_deah_101_1).
+supports_claim(rule_yd_101_1_source_chain_remove_piece_then_measure_sixty, claim_yd_101_1_chain_mishneh_torah_forbidden_foods_16_5).
+supports_claim(rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value, claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1).
+supports_claim(rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value, claim_yd_101_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1).
+supports_claim(rule_yd_101_1_source_chain_honored_guest_standard, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1).
+supports_claim(rule_yd_101_1_source_chain_taste_nullified_in_sixty, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1).
+supports_claim(rule_yd_101_1_source_chain_sale_to_non_jew_excluding_forbidden_value, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1).
+supports_claim(rule_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1).
+supports_claim(rule_yd_101_1_source_chain_nullification_must_permit_eating, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1).
+supports_claim(rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, claim_yd_101_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2).
+supports_claim(rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1).
+supports_claim(rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified, claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1).
+supports_claim(rule_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1).
+supports_claim(rule_yd_101_1_source_chain_definite_presentable_doubt_forbidden_not_nullified, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1).
+supports_claim(rule_yd_101_1_source_chain_knowledge_gap_not_doubt, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1).
+supports_claim(rule_yd_101_1_source_chain_presentability_by_time_place, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1).
+supports_claim(rule_yd_101_1_source_chain_presentability_by_time_place, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1).
+supports_claim(rule_yd_101_1_source_chain_presentability_by_time_place, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1).
+supports_claim(rule_yd_101_1_source_chain_chullin_attribution, claim_yd_101_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1).
 
+authority(baer_hetev).
+authority(beer_hagolah).
+authority(kaf_hachayim).
 authority(mechaber).
 authority(rema).
+authority(shakh).
+authority(source_chain).
+authority(taz).
+world(baer_hetev).
+world(beer_hagolah).
+world(kaf_hachayim).
 world(mechaber).
 world(rema).
+world(shakh).
+world(source_chain).
+world(taz).
 
 holds_in(mechaber, mechaber, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
 holds_in(mechaber, mechaber, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
 holds_in(mechaber, mechaber, claim_yd_101_1_scope_requires_presentable_piece).
 holds_in(rema, rema, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
 holds_in(rema, rema, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_honored_guest_standard).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_piece_itself_not_taste).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_self_prohibition_required).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_remove_piece_then_measure_sixty).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_benefit_sale_to_non_jew).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_nullification_must_permit_eating).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_knowledge_gap_not_doubt).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_time_place_standard).
+holds_in(source_chain, source_chain, claim_yd_101_1_source_chain_crushed_piece_boundary).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_101_1_source_chain_chullin_source_attribution).
+holds_in(source_chain, source_chain, claim_yd_101_1_chain_chullin_100a_3).
+holds_in(source_chain, source_chain, claim_yd_101_1_chain_tur_yoreh_deah_101_1).
+holds_in(source_chain, source_chain, claim_yd_101_1_chain_mishneh_torah_forbidden_foods_16_5).
+holds_in(shakh, shakh, claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_1_1).
+holds_in(baer_hetev, baer_hetev, claim_yd_101_1_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_1_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_3_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_4_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_5_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_6_1).
+holds_in(taz, taz, claim_yd_101_1_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_2).
+holds_in(shakh, shakh, claim_yd_101_1_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_2_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_7_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_9_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_10_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_101_1_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_11_1).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_101_1_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_1).
 
 condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, presentable_piece).
+condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, self_prohibited_piece).
 condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, mixed_with_thousand_heter).
+condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, nullification_would_permit_eating).
+condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, biblical_prohibition).
 condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, presentable_piece).
 condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, benefit_prohibited).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, self_prohibited_piece).
 condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, mixed_with_thousand_heter).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, nullification_would_permit_eating).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, biblical_prohibition).
 condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, presentable_piece).
 condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, rabbinic_prohibition).
+condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, self_prohibited_piece).
 condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, mixed_with_thousand_heter).
+condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, nullification_would_permit_eating).
 condition(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, doubtful_presentability).
+condition(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, objective_presentability_doubt).
 condition(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, biblical_prohibition).
 condition(claim_yd_101_1_scope_requires_presentable_piece, presentable_piece).
+condition(claim_yd_101_1_source_chain_honored_guest_standard, honored_guest_standard).
+condition(claim_yd_101_1_source_chain_piece_itself_not_taste, taste_diffused).
+condition(claim_yd_101_1_source_chain_piece_itself_not_taste, sixty_against_taste).
+condition(claim_yd_101_1_source_chain_self_prohibition_required, absorbed_taste_only).
+condition(claim_yd_101_1_source_chain_self_prohibition_required, taste_caused_prohibition).
+condition(claim_yd_101_1_source_chain_remove_piece_then_measure_sixty, removed_forbidden_piece).
+condition(claim_yd_101_1_source_chain_remove_piece_then_measure_sixty, remainder_has_sixty).
+condition(claim_yd_101_1_source_chain_benefit_sale_to_non_jew, sale_to_non_jew_excluding_forbidden_value).
+condition(claim_yd_101_1_source_chain_benefit_sale_to_non_jew, no_resale_risk_to_jews).
+condition(claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, nonpresentable_piece).
+condition(claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, benefit_prohibited).
+condition(claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, dry_in_dry_mixture).
+condition(claim_yd_101_1_source_chain_nullification_must_permit_eating, nullification_would_not_permit_eating).
+condition(claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason, objective_presentability_doubt).
+condition(claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden, definite_presentability).
+condition(claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden, doubt_if_forbidden).
+condition(claim_yd_101_1_source_chain_knowledge_gap_not_doubt, knowledge_gap_about_presentability).
+condition(claim_yd_101_1_source_chain_time_place_standard, local_time_place_standard).
+condition(claim_yd_101_1_source_chain_crushed_piece_boundary, accidentally_crushed).
+condition(claim_yd_101_1_source_chain_crushed_piece_boundary, intentionally_cut_to_nullify).
+condition(claim_yd_101_1_source_chain_chullin_source_attribution, source_attribution).
 
-exception_to(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+exception_to(claim_yd_101_1_source_chain_piece_itself_not_taste, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+exception_to(claim_yd_101_1_source_chain_self_prohibition_required, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+exception_to(claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+exception_to(claim_yd_101_1_source_chain_nullification_must_permit_eating, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+exception_to(claim_yd_101_1_source_chain_knowledge_gap_not_doubt, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+conflict(claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, doubt_object_boundary).
+conflict(claim_yd_101_1_source_chain_crushed_piece_boundary, claim_yd_101_1_presentable_piece_not_nullified_even_thousand, crushed_piece_boundary).
 
 normative_outcome(mechaber, Case, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand) :-
   legal_category(Case, presentable_piece),
-  legal_category(Case, mixed_with_thousand_heter).
-
+  legal_category(Case, self_prohibited_piece),
+  legal_category(Case, mixed_with_thousand_heter),
+  legal_category(Case, nullification_would_permit_eating),
+  legal_category(Case, biblical_prohibition).
 normative_outcome(mechaber, Case, benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified) :-
   legal_category(Case, presentable_piece),
   legal_category(Case, benefit_prohibited),
-  legal_category(Case, mixed_with_thousand_heter).
-
+  legal_category(Case, self_prohibited_piece),
+  legal_category(Case, mixed_with_thousand_heter),
+  legal_category(Case, nullification_would_permit_eating),
+  legal_category(Case, biblical_prohibition).
 normative_outcome(rema, Case, rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified) :-
   legal_category(Case, presentable_piece),
   legal_category(Case, rabbinic_prohibition),
-  legal_category(Case, mixed_with_thousand_heter).
-
+  legal_category(Case, self_prohibited_piece),
+  legal_category(Case, mixed_with_thousand_heter),
+  legal_category(Case, nullification_would_permit_eating).
 normative_outcome(rema, Case, doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical) :-
   legal_category(Case, doubtful_presentability),
+  legal_category(Case, objective_presentability_doubt),
   legal_category(Case, biblical_prohibition).
+normative_outcome(source_chain, Case, presentability_depends_on_honored_guest_service, claim_yd_101_1_source_chain_honored_guest_standard) :-
+  legal_category(Case, honored_guest_standard).
+normative_outcome(source_chain, Case, presentable_piece_taste_nullified_in_sixty, claim_yd_101_1_source_chain_piece_itself_not_taste) :-
+  legal_category(Case, taste_diffused),
+  legal_category(Case, sixty_against_taste).
+normative_outcome(source_chain, Case, absorbed_taste_piece_not_presentable_nonnullification, claim_yd_101_1_source_chain_self_prohibition_required) :-
+  legal_category(Case, absorbed_taste_only),
+  legal_category(Case, taste_caused_prohibition).
+normative_outcome(source_chain, Case, remove_presentable_piece_then_measure_remainder_sixty, claim_yd_101_1_source_chain_remove_piece_then_measure_sixty) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, removed_forbidden_piece),
+  legal_category(Case, remainder_has_sixty).
+normative_outcome(source_chain, Case, benefit_prohibited_mixture_sale_to_non_jew_excluding_forbidden_value_permitted, claim_yd_101_1_source_chain_benefit_sale_to_non_jew) :-
+  legal_category(Case, benefit_prohibited),
+  legal_category(Case, sale_to_non_jew_excluding_forbidden_value),
+  legal_category(Case, no_resale_risk_to_jews).
+normative_outcome(source_chain, Case, nonpresentable_benefit_prohibited_piece_nullified, claim_yd_101_1_source_chain_nonpresentable_benefit_piece_nullified) :-
+  legal_category(Case, nonpresentable_piece),
+  legal_category(Case, benefit_prohibited),
+  legal_category(Case, dry_in_dry_mixture).
+normative_outcome(source_chain, Case, presentable_piece_decree_requires_nullification_permits_eating, claim_yd_101_1_source_chain_nullification_must_permit_eating) :-
+  legal_category(Case, nullification_would_not_permit_eating).
+normative_outcome(source_chain, Case, doubt_presentability_lenient_because_nonnullification_rabbinic, claim_yd_101_1_source_chain_doubt_presentability_rabbinic_reason) :-
+  legal_category(Case, doubtful_presentability),
+  legal_category(Case, objective_presentability_doubt).
+normative_outcome(source_chain, Case, definite_presentable_piece_doubt_forbidden_not_nullified, claim_yd_101_1_source_chain_definite_presentable_doubt_forbidden) :-
+  legal_category(Case, definite_presentability),
+  legal_category(Case, doubt_if_forbidden).
+normative_outcome(source_chain, Case, knowledge_gap_not_valid_presentability_doubt, claim_yd_101_1_source_chain_knowledge_gap_not_doubt) :-
+  legal_category(Case, knowledge_gap_about_presentability).
+normative_outcome(source_chain, Case, presentability_judged_by_local_time_and_place, claim_yd_101_1_source_chain_time_place_standard) :-
+  legal_category(Case, local_time_place_standard).
+normative_outcome(source_chain, Case, accidentally_crushed_presentable_piece_nullified, claim_yd_101_1_source_chain_crushed_piece_boundary) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, accidentally_crushed).
+normative_outcome(source_chain, Case, intentional_cutting_to_nullify_forbidden_to_cutter, claim_yd_101_1_source_chain_crushed_piece_boundary) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, intentionally_cut_to_nullify).
