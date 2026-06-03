@@ -315,11 +315,11 @@ update_checkpoint("corpus-prep", status="in_progress")
 # Submit for review with artifacts
 update_checkpoint("corpus-prep",
     status="pending_review",
-    artifacts={
-        "report": ".mistaber-artifacts/corpus-report-YD-87-3.md",
-        "sources": ".mistaber-artifacts/corpus-sources-YD-87-3.yaml",
-        "chain": ".mistaber-artifacts/corpus-chain-YD-87-3.mermaid",
-    }
+    artifacts=[
+        {"path": ".mistaber-artifacts/corpus-report-YD-87-3.md", "type": "markdown", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-sources-YD-87-3.yaml", "type": "yaml", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-chain-YD-87-3.mermaid", "type": "mermaid", "size": 0},
+    ]
 )
 
 # Log a Sefaria fetch

@@ -1,0 +1,10 @@
+% Q002 — Граница: настоящий мей-халав + бехема = де-Рабанан
+% Ожидается: d_rabanan; is_nasiyovei_chalav_mixture НЕ выводится
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(mei_ch). food_type(mei_ch, mei_chalav_thin).
+mixture(m2). contains(m2, beef). contains(m2, mei_ch). cooked_together(m2).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(asserts/2)

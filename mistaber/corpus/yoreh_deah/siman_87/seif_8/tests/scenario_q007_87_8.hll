@@ -1,0 +1,10 @@
+% Q007 — Граница: дикий зверь (чая) + нсиювей = де-Рабанан
+% Ожидается: d_rabanan; heter(hanaah); d_oraita = пусто
+
+food(deer). food_type(deer, chaya). min_of(deer).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m7). contains(m7, deer). contains(m7, nas). cooked_together(m7).
+
+@show(is_nasiyovei_chaya_mixture/1)
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)

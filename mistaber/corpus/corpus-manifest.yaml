@@ -529,6 +529,82 @@ encoded_seifim:
           - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenarios/scenario_q015_87_7.hll
           - tests/engine/test_tech_health_yd_87_7.py
 
+      seif_8:
+        file: yd_87/seif_8.lp
+        base_file: yd_87/base.lp
+        description: "Nasiyovei d'chalva — distinct from mei chalav; d'oraita status with beheima"
+        status: complete
+        artifact_path: "mistaber/corpus/yoreh_deah/siman_87/seif_8/"
+        rules_count: 20
+        makor_count: 59
+        worlds:
+          - base
+          - mechaber
+          - rema
+          - shach
+        validation_status: passed
+        tests_passed: 30
+        tests_total: 30
+        qa_questions: 15
+        qa_questions_passed: 15
+        encoded_date: "2026-06-03"
+        completion_date: "2026-06-03"
+        commit_hash: null  # filled after commit
+        session_id: "c2bac3a7-1736-492f-9ece-3a0e14842635"
+        reviewer: RNekhoda
+        key_rulings:
+          - "Nasiyovei d'chalva (whey pressed from cheese curd) ≠ mei chalav — d'oraita with beheima"
+          - "Yesh mi she'omer = Rosh (Chullin 8:51:2); BY 87:7 transmits Rosh's words"
+          - "Three d'oraita prohibitions: bishul, achiila, hanaah (incl. hefsed meruba)"
+          - "PMG SD 87:23: hanaah forbidden even hefsed meruba"
+          - "Machloket: Tosafot/Behag/Pri Chadash hold d'rabanan for nasiyovei"
+          - "Boundary: of/chaya + nasiyovei = d'rabanan (not d'oraita)"
+          - "Marit ayin for of+nasiyovei: Rema exempts; Shach disputes (yd:87:8)"
+          - "True mei chalav (post-cooking residual water) = d'rabanan (seif_6)"
+        machloket:
+          - id: nasiyovei_doraita_vs_derabanan
+            dispute: rosh_mechaber vs tosafot_behag_pri_chadash
+            mechaber_rema: d_oraita
+            tosafot_behag_pri_chadash: d_rabanan
+            practical_ruling: "PMG SD 87:23 follows Mechaber"
+          - id: of_nasiyovei_marit_ayin
+            dispute: shach vs rema
+            shach: issur_bishul_d_rabanan
+            rema: of_exempt_nasiyovei
+            source: "Shach yd:87:8 + SA yd:100:6"
+        encoding_decisions:
+          total: 4
+          definitive: 3
+          probable: 1
+          debatable: 0
+          ids: [ED-87-8-001, ED-87-8-002, ED-87-8-003, ED-87-8-004]
+        new_predicates:
+          - nasiyovei_d_chalva
+          - mixture_has_nasiyovei
+          - is_nasiyovei_chalav_mixture
+          - is_nasiyovei_of_mixture
+          - is_nasiyovei_chaya_mixture
+          - rema_of_exempt_nasiyovei
+        encoding_fixes:
+          - rule: r_nasiyovei_issur_achiila/bishul
+            change: "Removed torah() from makor — Shemot 23:19 is general BB source, not direct source for Rosh's nasiyovei ruling"
+            detected_in: review HA-5
+          - rule: is_derech_bishul_default
+            change: "Added default is_derech_bishul rule for is_nasiyovei_chalav_mixture (mirrors seif_1 default for beheima)"
+            detected_in: validate phase
+        artifacts:
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/corpus-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/corpus-sources.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/corpus-chain.mermaid
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/encoding-decisions.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/encoding-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/encoding-mapping.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/validation-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/review-package.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/qa-set.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/tests/scenario_pos_87_8.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_8/tests/test_yd_87_8.py
+
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
     siman: 89
@@ -569,14 +645,14 @@ encoded_seifim:
 
 progress:
   total_simanim_started: 2
-  total_seifim_encoded: 8  # YD 87:1-7 + YD 89:1
-  total_rules: 149  # 9 + 19 + 32 + 6 + 5 + 46 + 20 + 12 (seif_5 updated: 3→5 with minhag layer)
-  total_makor: 117  # 20 + 9 + 12 + 5 + 7 + 18 + 25 + 26 (seif_5: 5→7)
-  last_updated: "2026-05-24"
+  total_seifim_encoded: 9  # YD 87:1-8 + YD 89:1
+  total_rules: 169  # 149 + 20 (seif_8)
+  total_makor: 176  # 117 + 59 (seif_8)
+  last_updated: "2026-06-03"
 
 next_targets:
-  - ref: "YD 87:8"
-    topic: "Basar bechalav — additional details (seif 8)"
+  - ref: "YD 87:9"
+    topic: "Basar bechalav — rennet/queijo rules (seif 9)"
     priority: medium
     notes: "Natural continuation of YD 87 series"
   - ref: "YD 89:2"

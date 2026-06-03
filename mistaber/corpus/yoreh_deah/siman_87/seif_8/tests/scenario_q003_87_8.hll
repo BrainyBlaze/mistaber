@@ -1,0 +1,15 @@
+% Q003 — Махлокет: annotation Тосафот/Бахаг присутствует на r_nasiyovei_issur_achiila
+%
+% Ожидается (проверяется в pytest через engine.analyze() + фильтрация):
+%   annotation(mechaber, r_nasiyovei_issur_achiila, machloket_tosafot_behag_pri_chadash_derabanan_bilvad)
+%
+% Примечание: @show(annotation/3) НЕ используется — выводит 56+ записей из всего
+% корпуса (seif_6 smoked/thermal/zachar, seif_7 safek-skin и др.), не относящихся
+% к этому сценарию. Фильтрация в pytest: atoms where 'nasiyovei' in a.
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m3). contains(m3, beef). contains(m3, nas). cooked_together(m3).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_derech_bishul/1)

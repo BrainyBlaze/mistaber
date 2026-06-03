@@ -1,0 +1,29 @@
+% Q015 — Марит айн: нсиювей + эоф
+%
+% Нсиювей визуально напоминает молочный продукт. Смесь эоф+нсиювей выглядит
+% как курица в молочном соусе → вопрос марит айн.
+%
+% Ожидается:
+%   requires_maras_ayin_marker(m15, nasiyovei_d_chalva) — визуальная неоднозначность
+%   asserts(rema, rema_of_exempt_nasiyovei(m15))        — Рема: эоф освобождён
+%   asserts(shach, issur(bishul, m15, d_rabanan))        — Шах: марит айн запрет
+%   dispute(shach, rema, of_nasiyovei_marit_ayin)        — дискуссия закодирована
+%
+% Источники: Рема yd:87:4, Шах yd:87:8, SA yd:100:6
+
+food(chicken). food_type(chicken, of). min_of(chicken).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m15). contains(m15, chicken). contains(m15, nas). cooked_together(m15).
+
+% Визуальный маркер (общий для всех миров)
+@show(requires_maras_ayin_marker/2)
+
+% Сторона Ремы — освобождение от марит айн
+@show(rema_of_exempt_nasiyovei/1)
+
+% Сторона Шаха — запрет марит айн (bishul d_rabanan)
+% Запустить в мире shach чтобы увидеть: asserts(shach, issur(bishul, m15, d_rabanan))
+@show(asserts/2)
+
+% Дискуссия
+@show(dispute/3)

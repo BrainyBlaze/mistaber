@@ -1,0 +1,10 @@
+% Q004 — Ханаа при хефсед-мерубе: d_oraita → ханаа запрещена
+% Ожидается: asserts(mechaber, issur(hanaah, m4, d_oraita))
+% PMG SD 87:23: даже hefsed meruba не снимает запрет
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m4). contains(m4, beef). contains(m4, nas). cooked_together(m4).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)

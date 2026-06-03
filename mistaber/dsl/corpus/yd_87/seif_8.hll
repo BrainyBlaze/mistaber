@@ -1,0 +1,281 @@
+% Yoreh Deah Siman 87 Seif 8: Nasiyovei D'Chalva and Mei Chalav Boundary
+%
+% Encoded: 2026-06-02
+% Corpus: corpus-sources-YD-87-8.yaml
+%
+% SA Text (Mechaber / yesh mi she'omer = Rosh):
+%   "יש מי שאומר דנסיובי דחלבא (פי' חלב המתמצת מקפאון הגבינה) אינם בכלל
+%    מי חלב ואסור מן התורה אלא מי חלב היינו אחר שעושים הגבינה מבשלים
+%    הנסיובי והאוכל צף מלמעלה ולא נשאר בו אלא מים בעלמא זהו הנקרא מי חלב"
+%
+% Source chain: Rosh → Tur YD 87 → Beit Yosef 87:7 ("ואני אומר") → SA 87:8
+%   PMG SD 87:23: practical ruling d'oraita; hanaah forbidden even hefsed meruba
+%   Chullin 114a: Reish Lakish — mei chalav ≠ chalav for BB purposes
+%
+% Core rules:
+%   nasiyovei + beheima = d'oraita (bishul + achiila + hanaah)
+%   nasiyovei + of/chaya = d'rabanan (same boundary as regular chalav per 87:3-4)
+%   mei chalav (post-cooking residual water) = d'rabanan (seif_6.hll: mei_chalav_thin)
+%
+% Machloket: Tosafot + Behag + Pri Chadash: nasiyovei = d'rabanan.
+%   Source: Peleti sk16; PMG SD 87:23 (citing Pri Chadash siman 81:14).
+%
+% No Rema gloss on SA 87:8 — Rema agrees with Mechaber.
+% No Taz on this seif.
+
+@world(base)
+
+% ============================================================================
+% ENCODING DECISION NOTES
+% ============================================================================
+
+@encoding_note("ED-87-8-001: Event = mixture of nasiyovei d'chalva with beheima meat. Normative consequence of combining these substances (bishul or achiila or hanaah). Mirrors the is_X_chalav_mixture detection pattern from seifim 87:1-7. Alternative rejected: cheese-making act as event — SA does not prohibit producing nasiyovei, only its use with meat.")
+
+@encoding_note("ED-87-8-002: Feature = processing stage distinguishes nasiyovei from mei chalav. Nasiyovei = liquid pressed from curd BEFORE cooking and skimming. Mei chalav (mei_chalav_thin, seif_6) = liquid AFTER cooking nasiyovei and removing all food content. Encoded as a separate food_category guarded out of mixture_has_chalav, with its own detection predicate is_nasiyovei_chalav_mixture. Alternative rejected: concentration threshold — Rosh gives no quantitative measure; stage of processing is the exact criterion in BY 87:7 and SA 87:8.")
+
+@encoding_note("ED-87-8-003: Category = d'oraita (beheima+nasiyovei) in mechaber/rema worlds. Chain: Rosh → Tur YD 87 → BY 87:7 (BY transmits Rosh's own words: vekhatav alav va-ani omer = the Rosh speaking in first person, not BY's own ruling) → SA 87:8 (yesh mi she'omer = Rosh). PMG SD 87:23: hanaah assur even hefsed meruba. Machloket with Tosafot/Behag/Pri Chadash (d'rabanan) encoded via annotation(). No Rema gloss = agreement.")
+
+@encoding_note("ED-87-8-004: Boundary = only beheima+nasiyovei = d'oraita. Of/chaya+nasiyovei = d'rabanan — same logic as of/chaya+regular chalav (SA 87:3-4). SA 87:8 does not address of/chaya explicitly. Peleti sk16 uses of+nasiyovei as a d'rabanan+d'rabanan example, implicitly confirming no elevation to d'oraita for of.")
+
+% ============================================================================
+% NEW FOOD CATEGORY — NASIYOVEI D'CHALVA
+%
+% Whey/serum pressed directly from cheese curd during cheese-making.
+% Distinct from mei_chalav_thin (seif_6) which is post-cooking residual water.
+%
+% Guarded out of mixture_has_chalav (base.hll ED-87-8-002 guard extension)
+% to enable dedicated detection via is_nasiyovei_chalav_mixture below.
+% ============================================================================
+
+food_category(nasiyovei_d_chalva).  % pressed curd whey — d'oraita with beheima (SA 87:8)
+subcategory(nasiyovei_d_chalva, chalav).  % taxonomy only — does not trigger mixture_has_chalav
+
+% ============================================================================
+% VOCABULARY REGISTRATION
+% ============================================================================
+
+@declare(mixture_has_nasiyovei, [mixture], hebrew="תערובת_נסיובי", english="Mixture contains nasiyovei d'chalva (whey pressed from cheese curd — SA YD 87:8). D'oraita with beheima; d'rabanan with of/chaya.", cwa=true, derived=true)
+
+@declare(is_nasiyovei_chalav_mixture, [mixture], hebrew="תערובת_בהמה_נסיובי", english="Beheima meat with nasiyovei d'chalva — d'oraita (Rosh / Beit Yosef 87:7 / SA 87:8 / PMG SD 87:23). Boundary: beheima only; of/chaya+nasiyovei = d'rabanan.", cwa=true, derived=true)
+
+@declare(is_nasiyovei_of_mixture, [mixture], hebrew="תערובת_עוף_נסיובי", english="Poultry meat with nasiyovei d'chalva — d'rabanan. SA 87:8 is silent on of; follows 87:3 boundary: of+chalav=d'rabanan → of+nasiyovei=d'rabanan.", cwa=true, derived=true)
+
+@declare(is_nasiyovei_chaya_mixture, [mixture], hebrew="תערובת_חיה_נסיובי", english="Chaya meat with nasiyovei d'chalva — d'rabanan. Follows 87:3 boundary for chaya+chalav.", cwa=true, derived=true)
+
+% ============================================================================
+% MIXTURE DETECTION
+% ============================================================================
+
+mixture_has_nasiyovei(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, nasiyovei_d_chalva).
+
+% Beheima + nasiyovei = d'oraita (SA 87:8 / Rosh / BY 87:7)
+% Requires mixture_has_any_basar to confirm there is meat present
+is_nasiyovei_chalav_mixture(M) :-
+    mixture_has_any_basar(M),
+    mixture_has_basar(M, beheima),
+    mixture_has_nasiyovei(M).
+
+% Of + nasiyovei = d'rabanan (boundary per ED-87-8-004)
+is_nasiyovei_of_mixture(M) :-
+    mixture_has_basar(M, of),
+    mixture_has_nasiyovei(M).
+
+% Chaya + nasiyovei = d'rabanan
+is_nasiyovei_chaya_mixture(M) :-
+    mixture_has_basar(M, chaya),
+    mixture_has_nasiyovei(M).
+
+% Default derech bishul for nasiyovei mixtures:
+% Mirrors seif_1's default for is_beheima_chalav_mixture — if no cooking
+% method is declared, the base scenario (fire/heat) is assumed.
+is_derech_bishul(M) :-
+    is_nasiyovei_chalav_mixture(M),
+    not has_cooking_method(M).
+
+% ============================================================================
+% NORMATIVE RULES — MECHABER WORLD
+%
+% D'ORAITA: beheima + nasiyovei d'chalva
+% ============================================================================
+
+@rule(r_nasiyovei_issur_achiila)
+@makor([sa("yd:87:8"), beit_yosef("yd:87:7"), tur("yd:87"), rosh("chullin:8:51:2"), bab("chullin:114a")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
+% Machloket: Tosafot/Behag/Pri Chadash hold d'rabanan (Peleti sk16; PMG SD 87:23 citing PC siman 81:14)
+annotation(mechaber, r_nasiyovei_issur_achiila, sa_87_8_rosh_nasiyovei_doraita_lo_bkhlal_mei_chalav).
+annotation(mechaber, r_nasiyovei_issur_achiila, machloket_tosafot_behag_pri_chadash_derabanan_bilvad).
+
+@rule(r_nasiyovei_issur_bishul)
+@makor([sa("yd:87:8"), beit_yosef("yd:87:7"), tur("yd:87"), rosh("chullin:8:51:2"), bab("chullin:114a")])
+@madrega(d_oraita)
+asserts(mechaber, issur(bishul, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    not is_tamei_tahor_cross_mixture(M).
+annotation(mechaber, r_nasiyovei_issur_bishul, sa_87_8_bishul_doraita).
+
+@rule(r_nasiyovei_issur_hanaah)
+@makor([sa("yd:87:8"), beit_yosef("yd:87:7"), pmg("sd:87:23"), tur("yd:87"), rosh("chullin:8:51:2"), bab("chullin:114a")])
+@madrega(d_oraita)
+@encoding_note("ED-87-8-003: Hanaah issur d'oraita. PMG SD 87:23 rules explicitly: ואפילו בהפסד מרובה יש לאסור בהנאה — even hefsed meruba does not permit hanaah from nasiyovei+beheima mixture. Stricter outcome than d'rabanan BB cases where hanaah is mutar (Rema 87:1).")
+asserts(mechaber, issur(hanaah, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
+annotation(mechaber, r_nasiyovei_issur_hanaah, pmg_sd_87_23_hanaah_assur_afilu_hefsed_meruba).
+
+% ============================================================================
+% NORMATIVE RULES — REMA WORLD
+%
+% No Rema gloss on SA 87:8 → Rema agrees with Mechaber.
+% Rules encoded explicitly for provenance and source attribution.
+% ============================================================================
+
+@rule(r_nasiyovei_issur_achiila_rema)
+@makor([sa("yd:87:8"), beit_yosef("yd:87:7"), tur("yd:87"), rosh("chullin:8:51:2"), bab("chullin:114a")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
+annotation(rema, r_nasiyovei_issur_achiila_rema, no_rema_gloss_87_8_agrees_mechaber).
+
+@rule(r_nasiyovei_issur_bishul_rema)
+@makor([sa("yd:87:8"), tur("yd:87"), rosh("chullin:8:51:2"), bab("chullin:114a")])
+@madrega(d_oraita)
+asserts(rema, issur(bishul, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    not is_tamei_tahor_cross_mixture(M).
+
+@rule(r_nasiyovei_issur_hanaah_rema)
+@makor([sa("yd:87:8"), pmg("sd:87:23"), tur("yd:87")])
+@madrega(d_oraita)
+asserts(rema, issur(hanaah, M, d_oraita)) :-
+    is_nasiyovei_chalav_mixture(M),
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
+annotation(rema, r_nasiyovei_issur_hanaah_rema, no_rema_gloss_hanaah_assur_afilu_hefsed_meruba_pmg).
+
+% ============================================================================
+% NORMATIVE RULES — BOUNDARY: OF + CHAYA + NASIYOVEI (D'RABANAN)
+%
+% SA 87:8 silent on of/chaya. Follows SA 87:3-4: of/chaya + chalav = d'rabanan.
+% Peleti sk16 confirms: of + nasiyovei = d'rabanan example.
+% No Rema gloss on either — Rema agrees.
+% ============================================================================
+
+@rule(r_nasiyovei_of_issur_achiila)
+@makor([sa("yd:87:8"), sa("yd:87:3"), peleti("yd:87:16")])
+@madrega(d_rabanan)
+@encoding_note("ED-87-8-004: of+nasiyovei = d'rabanan. SA 87:8 addresses nasiyovei's status vs mei chalav but does not alter the beheima/of/chaya hierarchy. Peleti sk16 uses of+nasiyovei as d'rabanan+d'rabanan example, confirming no elevation to d'oraita.")
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_of_issur_bishul)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_of_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:3"), sa("yd:87:8")])
+asserts(mechaber, heter(hanaah, M)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_chaya_issur_achiila)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_nasiyovei_chaya_mixture(M).
+
+@rule(r_nasiyovei_chaya_issur_bishul)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_nasiyovei_chaya_mixture(M).
+
+@rule(r_nasiyovei_chaya_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:3"), sa("yd:87:8")])
+asserts(mechaber, heter(hanaah, M)) :- is_nasiyovei_chaya_mixture(M).
+
+% Rema: same as Mechaber for boundary cases (no Rema gloss on 87:8)
+@rule(r_nasiyovei_of_issur_achiila_rema)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(rema, issur(achiila, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_of_issur_bishul_rema)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(rema, issur(bishul, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_of_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:3")])
+asserts(rema, heter(hanaah, M)) :- is_nasiyovei_of_mixture(M).
+
+@rule(r_nasiyovei_chaya_issur_achiila_rema)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(rema, issur(achiila, M, d_rabanan)) :- is_nasiyovei_chaya_mixture(M).
+
+@rule(r_nasiyovei_chaya_issur_bishul_rema)
+@makor([sa("yd:87:8"), sa("yd:87:3")])
+@madrega(d_rabanan)
+asserts(rema, issur(bishul, M, d_rabanan)) :- is_nasiyovei_chaya_mixture(M).
+
+@rule(r_nasiyovei_chaya_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:3")])
+asserts(rema, heter(hanaah, M)) :- is_nasiyovei_chaya_mixture(M).
+
+% ============================================================================
+% MARIT AYIN — OF + NASIYOVEI D'CHALVA
+%
+% Нсиювей визуально напоминает молочный продукт. Смесь эоф+нсиювей внешне
+% выглядит как курица в молочном соусе (баcар-бе-халав). Это поднимает вопрос
+% марит айн вне зависимости от нормативного де-рабанан статуса из правил выше.
+%
+% Рема (принцип seif_4): эоф освобождён от запрета марит айн — аналогично
+%   r_of_rema_marit_exempt (seif_4): расширение из seif_4 охватывает бехему.
+% Шах (shach.hll, ссылается на yd:87:8): для эоф тоже есть марит айн (yd:100:6,
+%   Рашба). Шах расширяет своё постановление на эоф+нсиювей.
+%
+% Махлокет: dispute(shach, rema, of_nasiyovei_marit_ayin)
+% ============================================================================
+
+@encoding_note("ED-87-8-004: Марит айн для is_nasiyovei_of_mixture. requires_maras_ayin_marker сигнализирует визуальную неоднозначность. Рема: эоф освобождён (принцип seif_4). Шах: эоф тоже требует марит айн (yd:87:8 + yd:100:6). Параллельно dispute(shach,rema,of_beheima_marit_ayin_scope) из seif_4/shach.hll.")
+
+@declare(rema_of_exempt_nasiyovei, [mixture],
+    hebrew="פטור_עוף_נסיובי_מ_מראית_עין",
+    english="Of+nasiyovei exempt from marit ayin issur per Rema principle (consistent with seif_4 r_of_rema_marit_exempt)",
+    cwa=true, derived=true)
+
+% Визуальный маркер: нсиювей похож на молочный продукт → при подаче с эоф нужна маркировка
+requires_maras_ayin_marker(M, nasiyovei_d_chalva) :- is_nasiyovei_of_mixture(M).
+
+% Рема: эоф освобождён от запрета марит айн для нсиювей (принцип seif_4)
+@rule(r_nasiyovei_of_rema_marit_exempt)
+@makor([rema("yd:87:4"), sa("yd:87:8")])
+@madrega(d_rabanan)
+asserts(rema, rema_of_exempt_nasiyovei(M)) :- is_nasiyovei_of_mixture(M).
+annotation(rema, r_nasiyovei_of_rema_marit_exempt, of_exempt_from_nasiyovei_marit_ayin_rema_principle).
+
+% Шах: эоф+нсиювей — запрет марит айн (расширяет постановление Шаха из yd:87:8)
+@rule(r_nasiyovei_of_shach_marit_ayin)
+@makor([shach("yd:87:8"), sa("yd:100:6")])
+@madrega(d_rabanan)
+asserts(shach, issur(bishul, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
+annotation(shach, r_nasiyovei_of_shach_marit_ayin, marit_ayin_of_nasiyovei_shach_extends_87_8).
+
+% Махлокет: Шах против Ремы по вопросу марит айн для эоф+нсиювей
+dispute(shach, rema, of_nasiyovei_marit_ayin).
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(mixture_has_nasiyovei/1)
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_nasiyovei_of_mixture/1)
+@show(is_nasiyovei_chaya_mixture/1)
+@show(requires_maras_ayin_marker/2)
+@show(rema_of_exempt_nasiyovei/1)
+@show(asserts/2)

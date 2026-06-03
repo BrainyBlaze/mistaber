@@ -1,0 +1,14 @@
+% Q011 — При Хадаш: часть махлокета де-рабанан (Тосафот/Бахаг/При Хадаш)
+%
+% Ожидается (проверяется в pytest через фильтрацию):
+%   annotation(mechaber, r_nasiyovei_issur_achiila, machloket_tosafot_behag_pri_chadash_derabanan_bilvad)
+%
+% Примечание: @show(annotation/3) НЕ используется — выводит весь корпус аннотаций
+% (~56 записей). Тест корректен по содержанию; фильтрацию делает pytest.
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m11). contains(m11, beef). contains(m11, nas). cooked_together(m11).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_derech_bishul/1)

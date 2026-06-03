@@ -3160,6 +3160,51 @@ predicates:
     fact if one of the four yesh omrim chumrot was not observed'
   cwa: false
   derived: true
+- name: mixture_has_nasiyovei
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_נסיובי
+  english: Mixture contains nasiyovei d'chalva (whey pressed from cheese curd — SA
+    YD 87:8). D'oraita with beheima; d'rabanan with of/chaya.
+  cwa: true
+  derived: true
+- name: is_nasiyovei_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בהמה_נסיובי
+  english: 'Beheima meat with nasiyovei d''chalva — d''oraita (Rosh / Beit Yosef 87:7
+    / SA 87:8 / PMG SD 87:23). Boundary: beheima only; of/chaya+nasiyovei = d''rabanan.'
+  cwa: true
+  derived: true
+- name: is_nasiyovei_of_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_עוף_נסיובי
+  english: 'Poultry meat with nasiyovei d''chalva — d''rabanan. SA 87:8 is silent
+    on of; follows 87:3 boundary: of+chalav=d''rabanan → of+nasiyovei=d''rabanan.'
+  cwa: true
+  derived: true
+- name: is_nasiyovei_chaya_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חיה_נסיובי
+  english: Chaya meat with nasiyovei d'chalva — d'rabanan. Follows 87:3 boundary for
+    chaya+chalav.
+  cwa: true
+  derived: true
+- name: rema_of_exempt_nasiyovei
+  arity: 1
+  signature:
+  - mixture
+  hebrew: פטור_עוף_נסיובי_מ_מראית_עין
+  english: Of+nasiyovei exempt from marit ayin issur per Rema principle (consistent
+    with seif_4 r_of_rema_marit_exempt)
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -3185,6 +3230,7 @@ enumerations:
   - mei_chalav_thin
   - dam
   - non_basar_behema_part
+  - nasiyovei_d_chalva
   action_type:
   - achiila
   - bishul
