@@ -1,44 +1,160 @@
 slice_id: smicha86_u05_s99_seif_2
-generated_at: '2026-05-26T23:39:05Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T00:53:09+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/positive.xlog
-    purpose: "Raw neveilah bones count with heter, while previously cooked-alone neveilah bones count with issur due absorption."
-    source_claims:
-      - claim_yd_99_2_raw_neveilah_bones_join_heter
-      - claim_yd_99_2_cooked_neveilah_bones_join_issur
-    expected_outputs:
-      - "normative_outcome(mechaber, case_raw_neveilah_bones_in_heter_pot, raw_forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_2_raw_neveilah_bones_join_heter)"
-      - "normative_outcome(mechaber, case_cooked_neveilah_bones_in_heter_pot, cooked_forbidden_bones_join_issur_due_absorption, claim_yd_99_2_cooked_neveilah_bones_join_issur)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/negative.xlog
-    purpose: "Missing forbidden bones, heter-pot context, absorption, or prior cooking prevents this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/boundary.xlog
-    purpose: "Raw status remains the heter-count trigger, while prior cooking alone plus absorption remains the issur-count trigger."
-    source_claims:
-      - claim_yd_99_2_raw_neveilah_bones_join_heter
-      - claim_yd_99_2_cooked_neveilah_bones_join_issur
-    expected_outputs:
-      - "normative_outcome(mechaber, case_raw_and_absorbed_markers, raw_forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_2_raw_neveilah_bones_join_heter)"
-      - "normative_outcome(mechaber, case_cooked_alone_absorption_boundary, cooked_forbidden_bones_join_issur_due_absorption, claim_yd_99_2_cooked_neveilah_bones_join_issur)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/conflict.xlog
-    purpose: "The raw versus previously cooked distinction is factual, not an authority dispute."
-    source_claims: []
-    expected_outputs: []
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_99_2_raw_neveilah_bones_join_heter
-      - claim_yd_99_2_cooked_neveilah_bones_join_issur
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_99_2, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_2/positive.xlog
+  purpose: Direct raw and cooked-alone seif outcomes are produced.
+  source_claims:
+  - claim_yd_99_2_cooked_neveilah_bones_join_issur
+  - claim_yd_99_2_raw_neveilah_bones_join_heter
+  expected_outputs:
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(mechaber, case_raw_neveilah_bones_in_heter_pot, raw_forbidden_bones_join_heter_to_nullify_issur,
+    claim_yd_99_2_raw_neveilah_bones_join_heter)
+  - expected_normative(mechaber, case_cooked_neveilah_bones_in_heter_pot, cooked_forbidden_bones_join_issur_due_absorption,
+    claim_yd_99_2_cooked_neveilah_bones_join_issur)
+  - expected_normative(World, Item, Outcome, Claim)
+  - expected_normative(World, Item, Outcome, Claim)
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_2/negative.xlog
+  purpose: Missing bones, heter-pot, prior-cooking, absorption, known-measure, or
+    salting markers do not trigger this seif.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_2/boundary.xlog
+  purpose: Source-chain boundaries cover diminished-meat measurement, known original
+    amount, Ashkenazi chanan, other-issur cooking, salting analogs, Yad Avraham, and
+    Gra basis.
+  source_claims:
+  - claim_yd_99_2_cooked_neveilah_bones_join_issur
+  - claim_yd_99_2_raw_neveilah_bones_join_heter
+  - claim_yd_99_2_source_chain_absorbed_bones_also_join_heter
+  - claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure
+  - claim_yd_99_2_source_chain_cooked_with_other_issur_pieces
+  - claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure
+  - claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat
+  - claim_yd_99_2_source_chain_pot_absorption_basis
+  - claim_yd_99_2_source_chain_salted_alone_bones_join_issur
+  - claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption
+  - claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only
+  - claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter
+  expected_outputs:
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(mechaber, case_raw_and_absorbed_markers, raw_forbidden_bones_join_heter_to_nullify_issur,
+    claim_yd_99_2_raw_neveilah_bones_join_heter)
+  - expected_normative(mechaber, case_cooked_alone_absorption_boundary, cooked_forbidden_bones_join_issur_due_absorption,
+    claim_yd_99_2_cooked_neveilah_bones_join_issur)
+  - expected_normative(source_chain, case_cooked_alone_absorption_boundary, measure_bones_because_meat_may_have_diminished,
+    claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat)
+  - expected_normative(gra, case_cooked_alone_absorption_boundary, prior_cooking_absorption_basis,
+    claim_yd_99_2_source_chain_pot_absorption_basis)
+  - expected_normative(mateh_yehonatan, case_known_original_meat_amount, known_original_meat_measure_suffices_without_bone_measure,
+    claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure)
+  - expected_normative(mateh_yehonatan, case_ashkenazi_chanan_known_amount, known_original_meat_measure_suffices_without_bone_measure,
+    claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure)
+  - expected_normative(ashkenazi_practice, case_ashkenazi_chanan_known_amount, chanan_requires_sixty_against_absorbed_bones,
+    claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure)
+  - expected_normative(source_chain, case_cooked_with_other_issur_pieces, other_issur_cooking_makes_bones_join_issur,
+    claim_yd_99_2_source_chain_cooked_with_other_issur_pieces)
+  - expected_normative(source_chain, case_salted_neveilah_alone_with_marrow_bones,
+    salted_alone_bones_join_issur_like_cooked, claim_yd_99_2_source_chain_salted_alone_bones_join_issur)
+  - expected_normative(yad_avraham, case_salted_neveilah_alone_with_marrow_bones,
+    salted_marrow_bones_absorb_through_and_join_issur, claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption)
+  - expected_normative(yad_avraham, case_salted_nonmarrow_bone, salted_nonmarrow_bone_needs_only_peel_measure,
+    claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only)
+  - expected_normative(source_chain, case_salted_now_with_heter, salted_now_with_heter_bones_join_heter,
+    claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter)
+  - expected_normative(mechaber, case_yad_absorbed_bones_also_join_heter, cooked_forbidden_bones_join_issur_due_absorption,
+    claim_yd_99_2_cooked_neveilah_bones_join_issur)
+  - expected_normative(yad_avraham, case_yad_absorbed_bones_also_join_heter, absorbed_bones_also_join_heter_without_chanan,
+    claim_yd_99_2_source_chain_absorbed_bones_also_join_heter)
+  - expected_normative(World, Item, Outcome, Claim)
+  - expected_normative(World, Item, Outcome, Claim)
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_2/conflict.xlog
+  purpose: Named side-opinion conflicts are queryable without collapsing them into
+    one verdict.
+  source_claims:
+  - claim_yd_99_2_cooked_neveilah_bones_join_issur
+  - claim_yd_99_2_source_chain_absorbed_bones_also_join_heter
+  - claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure
+  - claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure
+  - claim_yd_99_2_source_chain_salted_alone_bones_join_issur
+  - claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only
+  expected_outputs:
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(claim_yd_99_2_cooked_neveilah_bones_join_issur, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter,
+    absorbed_bone_counting_side_opinion)
+  - expected_conflict(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure,
+    claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, known_measure_chanan_practice_dispute)
+  - expected_conflict(claim_yd_99_2_source_chain_salted_alone_bones_join_issur, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only,
+    salted_bone_absorption_scope_dispute)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_2/provenance.xlog
+  purpose: All direct and source-chain claims plus rule support facts are queryable.
+  source_claims:
+  - claim_yd_99_2_cooked_neveilah_bones_join_issur
+  - claim_yd_99_2_raw_neveilah_bones_join_heter
+  - claim_yd_99_2_source_chain_absorbed_bones_also_join_heter
+  - claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure
+  - claim_yd_99_2_source_chain_cooked_with_other_issur_pieces
+  - claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure
+  - claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat
+  - claim_yd_99_2_source_chain_pot_absorption_basis
+  - claim_yd_99_2_source_chain_salted_alone_bones_join_issur
+  - claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption
+  - claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only
+  - claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter
+  expected_outputs:
+  - expected_claim(symbol)
+  - expected_claim(symbol)
+  - expected_claim(symbol)
+  - expected_claim(claim_yd_99_2_raw_neveilah_bones_join_heter)
+  - expected_claim(claim_yd_99_2_cooked_neveilah_bones_join_issur)
+  - expected_claim(claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat)
+  - expected_claim(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure)
+  - expected_claim(claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure)
+  - expected_claim(claim_yd_99_2_source_chain_cooked_with_other_issur_pieces)
+  - expected_claim(claim_yd_99_2_source_chain_salted_alone_bones_join_issur)
+  - expected_claim(claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter)
+  - expected_claim(claim_yd_99_2_source_chain_absorbed_bones_also_join_heter)
+  - expected_claim(claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption)
+  - expected_claim(claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only)
+  - expected_claim(claim_yd_99_2_source_chain_pot_absorption_basis)
+  - expected_claim(Claim)
+  - expected_claim(Claim)
+  - expected_claim(Claim)
+  - expected_support(symbol, symbol)
+  - expected_support(symbol, symbol)
+  - expected_support(symbol, symbol)
+  - expected_support(rule_yd_99_2_raw_neveilah_bones_join_heter, claim_yd_99_2_raw_neveilah_bones_join_heter)
+  - expected_support(rule_yd_99_2_cooked_neveilah_bones_join_issur, claim_yd_99_2_cooked_neveilah_bones_join_issur)
+  - expected_support(rule_yd_99_2_source_chain_measure_bones_possible_diminished_meat,
+    claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat)
+  - expected_support(rule_yd_99_2_source_chain_known_meat_amount_no_bone_measure,
+    claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure)
+  - expected_support(rule_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure,
+    claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure)
+  - expected_support(rule_yd_99_2_source_chain_cooked_with_other_issur_pieces, claim_yd_99_2_source_chain_cooked_with_other_issur_pieces)
+  - expected_support(rule_yd_99_2_source_chain_salted_alone_bones_join_issur, claim_yd_99_2_source_chain_salted_alone_bones_join_issur)
+  - expected_support(rule_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter,
+    claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter)
+  - expected_support(rule_yd_99_2_source_chain_absorbed_bones_also_join_heter, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter)
+  - expected_support(rule_yd_99_2_source_chain_salted_marrow_bones_full_absorption,
+    claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption)
+  - expected_support(rule_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only)
+  - expected_support(rule_yd_99_2_source_chain_pot_absorption_basis, claim_yd_99_2_source_chain_pot_absorption_basis)
+  - expected_support(Rule, Claim)
+  - expected_support(Rule, Claim)
+  - expected_support(Rule, Claim)

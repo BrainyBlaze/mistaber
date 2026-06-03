@@ -1,40 +1,327 @@
 slice_id: smicha86_u05_s98_seif_9
-generated_at: '2026-05-26T22:40:33Z'
+generated_at: '2026-06-03T00:10:09+00:00'
 claims:
-  - id: claim_yd_98_9_single_pot_two_issurim_mutually_nullify
-    source_ref: ref_yd_98_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:9"
-    source_span: "In a pot with fifty-nine permitted kezayitim, one kezayit of blood and one kezayit of forbidden fat fell in; each combines with the fifty-nine permitted parts to nullify the other."
-    normalized_claim: "When blood and forbidden fat each fall as one kezayit into fifty-nine permitted kezayitim, each forbidden item joins the permitted volume to nullify its fellow."
-    claim_role: two_distinct_issurim_mutual_nullification
-    certainty: direct
-    rules:
-      - rule_yd_98_9_single_pot_each_issur_nullifies_fellow
-  - id: claim_yd_98_9_single_pot_mutual_nullification_permits
-    source_ref: ref_yd_98_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:9"
-    source_span: "Each combines with the fifty-nine permitted parts to nullify the other."
-    normalized_claim: "The single-pot mixture of fifty-nine permitted parts plus blood and forbidden fat is permitted through mutual nullification."
-    claim_role: single_pot_mutual_nullification_permission
-    certainty: direct
-    rules:
-      - rule_yd_98_9_single_pot_mutual_nullification_permits
-  - id: claim_yd_98_9_accidental_cross_pot_mixture_permitted
-    source_ref: ref_yd_98_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:9"
-    source_span: "Twenty-nine permitted kezayitim with one kezayit of forbidden fat, and thirty permitted kezayitim with one kezayit of blood, were mixed accidentally; it is permitted."
-    normalized_claim: "If a twenty-nine-plus-fat pot and a thirty-plus-blood pot are accidentally mixed, the combined mixture is permitted."
-    claim_role: accidental_cross_pot_combination_permission
-    certainty: direct
-    rules:
-      - rule_yd_98_9_accidental_cross_pot_mixture_permitted
-  - id: claim_yd_98_9_rema_meat_cheese_mutual_nullification
-    source_ref: ref_yd_98_9
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:9"
-    source_span: "Rema: all the more so with two kezayitim, one of cheese and one of meat, each nullifies the other."
-    normalized_claim: "Rema says the mutual-nullification rule applies all the more so to one kezayit of cheese and one kezayit of meat."
-    claim_role: rema_meat_cheese_mutual_nullification
-    certainty: direct
-    rules:
-      - rule_yd_98_9_rema_meat_cheese_mutual_nullification
+- id: claim_yd_98_9_single_pot_two_issurim_mutually_nullify
+  source_ref: ref_yd_98_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:9
+  source_span: blood and forbidden fat each join fifty-nine heter to nullify the other
+  normalized_claim: When blood and forbidden fat each fall as one kezayit into fifty-nine
+    permitted kezayitim, each forbidden item joins the permitted volume to nullify
+    its fellow.
+  claim_role: two_distinct_issurim_mutual_nullification_refined
+  certainty: direct
+  rules:
+  - rule_yd_98_9_single_pot_each_issur_nullifies_fellow
+  supporting_refs:
+  - Shulchan Arukh, Yoreh De'ah 98:9
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:20
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:33:1
+- id: claim_yd_98_9_single_pot_mutual_nullification_permits
+  source_ref: ref_yd_98_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:9
+  source_span: each prohibited taste is nullified in sixty
+  normalized_claim: The single-pot mixture of fifty-nine permitted parts plus blood
+    and forbidden fat is permitted through mutual nullification when the forbidden
+    tastes and names are distinct.
+  claim_role: single_pot_mutual_nullification_permission_refined
+  certainty: direct
+  rules:
+  - rule_yd_98_9_single_pot_mutual_nullification_permits
+  supporting_refs:
+  - Shulchan Arukh, Yoreh De'ah 98:9
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:83:1
+  - Peleti on Shulchan Arukh, Yoreh De'ah 98:11
+- id: claim_yd_98_9_accidental_cross_pot_mixture_permitted
+  source_ref: ref_yd_98_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:9
+  source_span: twenty-nine plus fat and thirty plus blood accidentally mixed
+  normalized_claim: The cross-pot permission is preserved only where chanan has not
+    already made each pot prohibited.
+  claim_role: accidental_cross_pot_permission_refined_by_chanan
+  certainty: direct_refined
+  rules:
+  - rule_yd_98_9_accidental_cross_pot_mixture_permitted
+  supporting_refs:
+  - Shulchan Arukh, Yoreh De'ah 98:9
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:37
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:13
+- id: claim_yd_98_9_rema_meat_cheese_mutual_nullification
+  source_ref: ref_yd_98_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 98:9
+  source_span: 'Rema: one kezayit cheese and one kezayit meat each nullify the other'
+  normalized_claim: Rema applies mutual nullification to one kezayit cheese and one
+    kezayit meat when they fall together into a heter pot.
+  claim_role: rema_meat_cheese_heter_pot_refined
+  certainty: direct_refined
+  rules:
+  - rule_yd_98_9_rema_meat_cheese_mutual_nullification
+  supporting_refs:
+  - Shulchan Arukh, Yoreh De'ah 98:9
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:22
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:90:1
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:15
+- id: claim_yd_98_9_source_chain_orlah_zevachim_rosh_basis
+  source_ref: ref_yd_98_9_beit_yosef_98_24
+  sefaria_ref: Beit Yosef, Yoreh De'ah 98:24
+  source_span: Orlah and Zevachim show issurim nullify one another
+  normalized_claim: 'Beit Yosef derives the rule from Orlah, Zevachim, and Rosh: prohibitions
+    nullify one another when each prohibited taste has lost power in sixty.'
+  claim_role: orlah_zevachim_rosh_taste_power_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_orlah_zevachim_rosh_basis
+  supporting_refs:
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:18
+  - Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 98:19
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:83:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:84:1
+  - Peleti on Shulchan Arukh, Yoreh De'ah 98:11
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:33:1
+  - Yad Avraham on Shulchan Arukh, Yoreh Deah 98:10
+  - Beit Yosef, Yoreh De'ah 98:24
+  - Mishnah Orlah 2:1
+  - Mishnah Orlah 2:2
+  - Tur, Yoreh De'ah 98
+  - Zevachim 78a
+- id: claim_yd_98_9_source_chain_same_issur_name_no_mutual_nullification
+  source_ref: ref_yd_98_9_yad_avraham_98_9
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 98:9
+  source_span: only two prohibition names use this shortcut
+  normalized_claim: Mutual nullification requires two prohibition names and different
+    tastes; same-name prohibitions require sixty against both.
+  claim_role: same_issur_name_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_same_issur_name_no_mutual_nullification
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:85:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:69:1
+  - Kereti on Shulchan Arukh, Yoreh De'ah 98:24
+  - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:10
+  - Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 98:8
+  - Yad Avraham on Shulchan Arukh, Yoreh Deah 98:9
+- id: claim_yd_98_9_source_chain_dry_mixture_no_mutual_nullification
+  source_ref: ref_yd_98_9_pitchei_98_10
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:10
+  source_span: dry-in-dry has no mutual issur nullification
+  normalized_claim: Dry mixtures do not use the issurim-mevatlin-zeh-et-zeh shortcut.
+  claim_role: dry_mixture_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_dry_mixture_no_mutual_nullification
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:85:1
+  - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:10
+- id: claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice
+  source_ref: ref_yd_98_9_taz_98_14
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:14
+  source_span: according to Rema practice each original pot became neveilah
+  normalized_claim: Under Rema practice that applies chanan to other prohibitions,
+    the cross-pot case is prohibited because each original pot became neveilah before
+    mixing.
+  claim_role: rema_practice_chanan_cross_pot_boundary
+  certainty: source_chain_conflict
+  rules:
+  - rule_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice
+  supporting_refs:
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:21
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:37
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:87:1
+  - Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 98:6
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:14:1
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:34:1
+  - Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 98:9
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:14
+- id: claim_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception
+  source_ref: ref_yd_98_9_shakh_98_34
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+  source_span: liquid-in-liquid great loss avoids chanan
+  normalized_claim: Shakh preserves a cross-pot allowance for liquid-in-liquid in
+    great loss where chanan is not applied.
+  claim_role: liquid_great_loss_chanan_exception
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception
+  supporting_refs:
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:21
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:87:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:13:1
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+- id: claim_yd_98_9_source_chain_cross_pot_before_known_exception
+  source_ref: ref_yd_98_9_shakh_98_34
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+  source_span: pots mixed before the first mixtures became known
+  normalized_claim: Shakh preserves a cross-pot allowance where the two pots mixed
+    before the original mixtures became known.
+  claim_role: before_known_chanan_exception
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_cross_pot_before_known_exception
+  supporting_refs:
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:21
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:34:1
+  - Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 98:9
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+- id: claim_yd_98_9_source_chain_intentional_mixing_deferred_yd99
+  source_ref: ref_yd_98_9_shakh_98_35
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:35:1
+  source_span: deliberate mixing is handled in YD 99:5
+  normalized_claim: The accidental cross-pot allowance does not cover deliberate mixing,
+    whose law is deferred to YD 99:5.
+  claim_role: intentional_mixing_deferred_yd99
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_intentional_mixing_deferred_yd99
+  supporting_refs:
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:38
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:88:1
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:35:1-2
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:35:1
+- id: claim_yd_98_9_source_chain_meat_cheese_heter_pot_scope
+  source_ref: ref_yd_98_9_taz_98_15
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:15
+  source_span: meat and cheese fell into vegetables in a pot
+  normalized_claim: The Rema meat-cheese case is a fall into vegetables or another
+    heter pot, not a direct meat-cheese mixture.
+  claim_role: meat_cheese_heter_pot_scope
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_meat_cheese_heter_pot_scope
+  supporting_refs:
+  - Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 98:22
+  - Beur HaGra on Shulchan Arukh, Yoreh De'ah 98:39
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:90:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+  - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:12
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:15
+- id: claim_yd_98_9_source_chain_meat_cheese_one_removed_permitted
+  source_ref: ref_yd_98_9_kaf_98_91
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:91:1
+  source_span: remaining meat-cheese taste is heter taste
+  normalized_claim: If one meat-cheese item was recognized and removed after the simultaneous
+    heter-pot fall, the remaining taste is a heter taste and the stew remains permitted.
+  claim_role: meat_cheese_one_removed_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_meat_cheese_one_removed_permitted
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:91:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:33:1
+- id: claim_yd_98_9_source_chain_ordinary_issur_one_removed_forbids
+  source_ref: ref_yd_98_9_kaf_98_91
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:91:1
+  source_span: ordinary remaining issur gives forbidden taste
+  normalized_claim: For two ordinary prohibitions, if one was recognized and removed,
+    the remaining prohibition now gives forbidden taste and forbids the mixture.
+  claim_role: ordinary_issur_one_removed_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_ordinary_issur_one_removed_forbids
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:91:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+  - Peri Megadim on Yoreh De'ah, Siftei Da'at 98:33:1
+- id: claim_yd_98_9_source_chain_preprohibited_meat_cheese_needs_120
+  source_ref: ref_yd_98_9_kaf_98_94
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:94:1
+  source_span: preprohibited meat-cheese needs 120
+  normalized_claim: Meat and cheese already prohibited together before falling into
+    heter are treated as one prohibited body and require sixty against both.
+  claim_role: preprohibited_meat_cheese_120_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_preprohibited_meat_cheese_needs_120
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:94:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+- id: claim_yd_98_9_source_chain_sequential_meat_cheese_forbidden
+  source_ref: ref_yd_98_9_kaf_98_95
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:95:1
+  source_span: sequential cheese then meat is forbidden
+  normalized_claim: Sequential cheese-then-meat falls are prohibited when the first
+    taste was absorbed before the second fall.
+  claim_role: sequential_meat_cheese_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_sequential_meat_cheese_forbidden
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:95:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+- id: claim_yd_98_9_source_chain_liver_nonabsorbing_boundary
+  source_ref: ref_yd_98_9_kaf_98_86
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:86:1
+  source_span: unroasted liver expels and does not absorb
+  normalized_claim: Unroasted liver with forbidden fat is prohibited because the liver
+    expels and does not absorb, leaving the other prohibited taste in only fifty-nine
+    parts.
+  claim_role: liver_nonabsorbing_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_liver_nonabsorbing_boundary
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:86:1
+  - Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 98:11
+- id: claim_yd_98_9_source_chain_absorbed_spoons_boundary
+  source_ref: ref_yd_98_9_kaf_98_89
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:89:1
+  source_span: perhaps one spoon emitted and the other did not
+  normalized_claim: Two spoons absorbed with blood and forbidden fat do not nullify
+    one another because perhaps one emitted and the other did not.
+  claim_role: absorbed_spoons_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_absorbed_spoons_boundary
+  supporting_refs:
+  - Arukh HaShulchan, Yoreh De'ah 99:17
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 95:37:1
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:89:1
+  - Peleti on Shulchan Arukh, Yoreh De'ah 94:4
+  - Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 98:7
+- id: claim_yd_98_9_source_chain_blended_spill_permitted
+  source_ref: ref_yd_98_9_kaf_98_92
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:92:1
+  source_span: blended issur with sixty remains permitted after spill
+  normalized_claim: A blended prohibited component that had sixty and then spilled
+    remains permitted because the spill is treated proportionally.
+  claim_role: blended_spill_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_blended_spill_permitted
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:92:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+- id: claim_yd_98_9_source_chain_solid_spill_forbidden
+  source_ref: ref_yd_98_9_kaf_98_93
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:93:1
+  source_span: solid issur not removed gives taste anew after spill
+  normalized_claim: If a solid prohibition was not removed before a spill leaves less
+    than sixty, the prohibition gives taste anew and forbids.
+  claim_role: solid_spill_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_solid_spill_forbidden
+  supporting_refs:
+  - Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 98:93:1
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:15:1-3
+- id: claim_yd_98_9_source_chain_girsa_twenty_nine_more_novel
+  source_ref: ref_yd_98_9_taz_98_13
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:13
+  source_span: twenty-nine girsa is primary and more novel
+  normalized_claim: Taz and Shakh record that twenty-nine in the first cross-pot case
+    is the more precise and more novel girsa from Rosh.
+  claim_role: cross_pot_twenty_nine_girsa
+  certainty: source_chain
+  rules:
+  - rule_yd_98_9_source_chain_girsa_twenty_nine_more_novel
+  supporting_refs:
+  - Peri Megadim on Yoreh De'ah, Mishbezot Zahav 98:13:1
+  - Siftei Kohen on Shulchan Arukh, Yoreh De'ah 98:34:1
+  - Turei Zahav on Shulchan Arukh, Yoreh De'ah 98:13
+coverage:
+  selected_sources: 53
+  selected_sources_with_claim_coverage: 53
+  selected_sources_without_claims: 0
+  direct_non_mcp_source_retrieval_count: 0
 open_questions: []

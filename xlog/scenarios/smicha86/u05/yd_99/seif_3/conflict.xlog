@@ -2,8 +2,10 @@ use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.
 
 item(case_absorbed_piece_authority_dispute).
 legal_category(case_absorbed_piece_authority_dispute, ordinary_prohibition_context).
+legal_category(case_absorbed_piece_authority_dispute, not_meat_with_milk_context).
 legal_category(case_absorbed_piece_authority_dispute, absorbed_issur_piece).
 legal_category(case_absorbed_piece_authority_dispute, nullification_count_case).
+legal_category(case_absorbed_piece_authority_dispute, post_prohibition_absorbed_issur).
 legal_category(case_absorbed_piece_authority_dispute, accepted_custom).
 legal_category(case_absorbed_piece_authority_dispute, chaticha_naasis_neveilah_all_issurim).
 
@@ -18,6 +20,8 @@ private pred unexpected_conflict(symbol, symbol, symbol).
 
 expected_normative(mechaber, case_absorbed_piece_authority_dispute, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
 expected_normative(rema, case_absorbed_piece_authority_dispute, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+expected_normative(source_chain, case_absorbed_piece_authority_dispute, absorbed_piece_itself_remains_forbidden_after_nullification, claim_yd_99_3_source_chain_piece_itself_remains_forbidden).
+expected_normative(ashkenazi_practice, case_absorbed_piece_authority_dispute, ashkenazi_practice_requires_sixty_against_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -31,6 +35,7 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   not expected_normative(World, Item, Outcome, Claim).
 
 expected_conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_piece_nullification_authority_dispute).
+expected_conflict(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, sephardi_ashkenazi_absorbed_piece_practice_dispute).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).

@@ -1,50 +1,162 @@
 slice_id: smicha86_u05_s99_seif_3
-generated_at: '2026-05-27T00:08:45Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T01:14:14+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/positive.xlog
-    purpose: "Other-prohibition absorbed-piece counting yields Mechaber's joins-heter result and Rema's accepted custom does-not-join result."
-    source_claims:
-      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
-      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
-    expected_outputs:
-      - "normative_outcome(mechaber, case_absorbed_piece_other_issur_with_rema_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
-      - "normative_outcome(rema, case_absorbed_piece_other_issur_with_rema_custom, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/negative.xlog
-    purpose: "Meat-with-milk context, missing absorbed piece, or missing nullification-count context prevents this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/boundary.xlog
-    purpose: "Mechaber's other-prohibition rule can stand without the Rema custom marker, while the custom marker adds Rema's opposing outcome."
-    source_claims:
-      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
-      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
-    expected_outputs:
-      - "normative_outcome(mechaber, case_mechaber_other_issur_without_rema_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
-      - "normative_outcome(mechaber, case_rema_other_issur_with_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
-      - "normative_outcome(rema, case_rema_other_issur_with_custom, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/conflict.xlog
-    purpose: "The source contains a Mechaber/Rema authority dispute over whether the absorbed piece joins the permitted side."
-    source_claims:
-      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
-      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
-    expected_outputs:
-      - "normative_outcome(mechaber, case_absorbed_piece_authority_dispute, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
-      - "normative_outcome(rema, case_absorbed_piece_authority_dispute, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
-      - "conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_piece_nullification_authority_dispute)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
-      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_99_3, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_3/positive.xlog
+  purpose: Direct Mechaber/Rema outcomes and source-chain measurement exceptions are
+    produced.
+  source_claims:
+  - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  - claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  - claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  - claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  - claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  expected_outputs:
+  - expected_normative(mechaber, case_absorbed_piece_other_issur_with_rema_custom,
+    absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(rema, case_absorbed_piece_other_issur_with_rema_custom, absorbed_piece_does_not_join_heter_due_cnan,
+    claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_normative(source_chain, case_absorbed_piece_other_issur_with_rema_custom,
+    absorbed_piece_itself_remains_forbidden_after_nullification, claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(ashkenazi_practice, case_absorbed_piece_other_issur_with_rema_custom,
+    ashkenazi_practice_requires_sixty_against_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_normative(mechaber, case_known_absorbed_issur_amount, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(source_chain, case_known_absorbed_issur_amount, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(source_chain, case_known_absorbed_issur_amount, known_absorbed_issur_amount_controls_measurement,
+    claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure)
+  - expected_normative(peri_megadim, case_pre_prohibition_absorbed_heter, pre_prohibition_absorbed_heter_piece_joins_without_chanan,
+    claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins)
+  - expected_normative(World, Item, Outcome, Claim),
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_3/negative.xlog
+  purpose: Meat-with-milk, missing absorbed-piece, and missing nullification markers
+    do not trigger this seif.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_3/boundary.xlog
+  purpose: Source-chain boundaries cover piece status, known/unknown absorbed amount,
+    practice split, and Peri Megadim exceptions.
+  source_claims:
+  - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  - claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  - claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  - claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+  - claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  - claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  - claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+  - claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  - claim_yd_99_3_source_chain_meat_milk_exception_basis
+  expected_outputs:
+  - expected_normative(mechaber, case_mechaber_other_issur_without_rema_custom, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(source_chain, case_mechaber_other_issur_without_rema_custom,
+    absorbed_piece_itself_remains_forbidden_after_nullification, claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(mechaber, case_rema_other_issur_with_custom, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(rema, case_rema_other_issur_with_custom, absorbed_piece_does_not_join_heter_due_cnan,
+    claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_normative(source_chain, case_rema_other_issur_with_custom, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(ashkenazi_practice, case_rema_other_issur_with_custom, ashkenazi_practice_requires_sixty_against_whole_piece,
+    claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_normative(mechaber, case_sephardi_other_issur_practice, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(source_chain, case_sephardi_other_issur_practice, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(sephardi_practice, case_sephardi_other_issur_practice, sephardi_practice_counts_absorbed_piece_with_heter,
+    claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim)
+  - expected_normative(mechaber, case_unknown_absorbed_issur_amount, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(source_chain, case_unknown_absorbed_issur_amount, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(source_chain, case_unknown_absorbed_issur_amount, unknown_absorbed_amount_requires_whole_piece_measure,
+    claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure)
+  - expected_normative(mechaber, case_spilled_doubt_after_original_sixty, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(rema, case_spilled_doubt_after_original_sixty, absorbed_piece_does_not_join_heter_due_cnan,
+    claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_normative(source_chain, case_spilled_doubt_after_original_sixty, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(ashkenazi_practice, case_spilled_doubt_after_original_sixty,
+    ashkenazi_practice_requires_sixty_against_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_normative(peri_megadim, case_spilled_doubt_after_original_sixty, spilled_doubt_lenient_due_cnan_derabbanan,
+    claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan)
+  - expected_normative(World, Item, Outcome, Claim),
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_3/conflict.xlog
+  purpose: The Mechaber/Rema and Sephardi/Ashkenazi practice disputes remain queryable
+    without collapse.
+  source_claims:
+  - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  - claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  - claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  - claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  expected_outputs:
+  - expected_normative(mechaber, case_absorbed_piece_authority_dispute, absorbed_piece_joins_heter_to_nullify_issur,
+    claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_normative(rema, case_absorbed_piece_authority_dispute, absorbed_piece_does_not_join_heter_due_cnan,
+    claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_normative(source_chain, case_absorbed_piece_authority_dispute, absorbed_piece_itself_remains_forbidden_after_nullification,
+    claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_normative(ashkenazi_practice, case_absorbed_piece_authority_dispute,
+    ashkenazi_practice_requires_sixty_against_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_normative(World, Item, Outcome, Claim),
+  - expected_conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan,
+    absorbed_piece_nullification_authority_dispute)
+  - expected_conflict(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece,
+    sephardi_ashkenazi_absorbed_piece_practice_dispute)
+  - expected_conflict(ClaimA, ClaimB, Reason),
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_3/provenance.xlog
+  purpose: All direct and source-chain claims plus rule support facts are queryable.
+  source_claims:
+  - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  - claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  - claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  - claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+  - claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  - claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  - claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+  - claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  - claim_yd_99_3_source_chain_meat_milk_exception_basis
+  - claim_yd_99_3_source_chain_rashba_reb_ephraim_basis
+  expected_outputs:
+  - expected_claim(claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_claim(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_claim(claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_claim(claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure)
+  - expected_claim(claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure)
+  - expected_claim(claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_claim(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim)
+  - expected_claim(claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan)
+  - expected_claim(claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins)
+  - expected_claim(claim_yd_99_3_source_chain_meat_milk_exception_basis)
+  - expected_claim(claim_yd_99_3_source_chain_rashba_reb_ephraim_basis)
+  - expected_support(rule_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)
+  - expected_support(rule_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)
+  - expected_support(rule_yd_99_3_source_chain_piece_itself_remains_forbidden, claim_yd_99_3_source_chain_piece_itself_remains_forbidden)
+  - expected_support(rule_yd_99_3_source_chain_known_absorbed_amount_controls_measure,
+    claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure)
+  - expected_support(rule_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure,
+    claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure)
+  - expected_support(rule_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece,
+    claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece)
+  - expected_support(rule_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim)
+  - expected_support(rule_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan,
+    claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan)
+  - expected_support(rule_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins,
+    claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins)
+  - expected_support(rule_yd_99_3_source_chain_meat_milk_exception_basis, claim_yd_99_3_source_chain_meat_milk_exception_basis)
+  - expected_support(rule_yd_99_3_source_chain_rashba_reb_ephraim_basis, claim_yd_99_3_source_chain_rashba_reb_ephraim_basis)
+  - expected_claim(Claim),
+  - expected_support(Rule, Claim),
