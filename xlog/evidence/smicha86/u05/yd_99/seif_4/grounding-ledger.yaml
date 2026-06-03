@@ -1,134 +1,99 @@
 slice_id: smicha86_u05_s99_seif_4
-generated_at: '2026-05-27T00:35:26Z'
+generated_at: '2026-06-03T01:30:35+00:00'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
   predicate_catalog: xlog/ontology/catalog.yaml
   aliases: xlog/ontology/aliases.yaml
-  atom_examples:
-    - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_2.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.xlog
-    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.xlog
-  rule_subgraph:
-    - xlog/evidence/smicha86/u05/yd_99/seif_3/explain/*.json
-    - xlog/evidence/smicha86/u05/yd_99/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u03/yd_92/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_14/explain/*.json
-  explanations:
-    - xlog/evidence/smicha86/u05/yd_99/seif_3/explain/*.json
-    - xlog/evidence/smicha86/u05/yd_99/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u03/yd_92/seif_2/explain/*.json
-    - xlog/evidence/smicha86/u02/yd_105/seif_14/explain/*.json
+  language_reference: /home/dev/projects/xlog/docs/language-reference.md
 predicate_decisions:
-  - intent_id: intent_source_provenance
-    intent: "Identify the Sefaria source reference, normalized source claims, and rule support for YD 99:4."
-    proposed_name: source_provenance
-    proposed_arity: mixed
-    selected_canonical: source_ref, source_claim, supports_claim
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 1.0
-    runner_up_delta: 1.0
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-      - xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog
-    review_required: false
-  - intent_id: intent_authority_world
-    intent: "Represent Mechaber's measurement rules for sauce, sediment, pieces, current state, pot-wall absorption, and fire loss."
-    proposed_name: authority_context
-    proposed_arity: mixed
-    selected_canonical: authority, world, holds_in
-    selected_arity: mixed
-    decision: auto_reuse
-    score: 0.94
-    runner_up_delta: 0.17
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-    review_required: false
-  - intent_id: intent_case_classification
-    intent: "Classify measurement contexts, sauce, sediment, pieces, different-kind mixtures, same-kind mixtures, pot-wall absorption, careful estimate, and fire loss."
-    proposed_name: case_category
-    proposed_arity: 2
-    selected_canonical: legal_category
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.95
-    runner_up_delta: 0.12
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-      - xlog/scenarios/smicha86/u05/yd_99/seif_4/*.xlog
-    review_required: false
-  - intent_id: intent_conditions
-    intent: "Record source-side conditions for current-state measurement, same-kind pot-wall absorption, careful estimate, and complete fire loss."
-    proposed_name: rule_condition
-    proposed_arity: 2
-    selected_canonical: condition
-    selected_arity: 2
-    decision: auto_reuse
-    score: 0.92
-    runner_up_delta: 0.13
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-    review_required: false
-  - intent_id: intent_normative_outcome
-    intent: "Emit measurement inclusion and exclusion outcomes for present components, present-state measure, pot-wall absorption, and fire loss."
-    proposed_name: legal_result
-    proposed_arity: 4
-    selected_canonical: normative_outcome
-    selected_arity: 4
-    decision: auto_reuse
-    score: 0.96
-    runner_up_delta: 0.25
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-      - xlog/scenarios/smicha86/u05/yd_99/seif_4/*.xlog
-    review_required: false
-  - intent_id: intent_no_conflict
-    intent: "Record that YD 99:4 states measurement cases without an authority dispute."
-    proposed_name: dispute_marker
-    proposed_arity: 3
-    selected_canonical: conflict
-    selected_arity: 3
-    decision: auto_reuse
-    score: 0.91
-    runner_up_delta: 0.11
-    high_confidence_auto_reuse: true
-    used_in_files:
-      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.xlog
-      - xlog/scenarios/smicha86/u05/yd_99/seif_4/conflict.xlog
-    review_required: false
+- intent_id: intent_source_provenance
+  selected_canonical: source_ref, source_claim, supports_claim
+  decision: auto_reuse
+  score: 1.0
+  high_confidence_auto_reuse: true
+  review_required: false
+- intent_id: intent_authority_world
+  selected_canonical: authority, world, holds_in
+  decision: auto_reuse
+  score: 0.94
+  high_confidence_auto_reuse: true
+  review_required: false
+- intent_id: intent_case_classification
+  selected_canonical: legal_category
+  decision: auto_reuse
+  score: 0.95
+  high_confidence_auto_reuse: true
+  review_required: false
+- intent_id: intent_conditions_and_exceptions
+  selected_canonical: condition, exception_to
+  decision: auto_reuse
+  score: 0.92
+  high_confidence_auto_reuse: true
+  review_required: false
+- intent_id: intent_normative_outcome
+  selected_canonical: normative_outcome
+  decision: auto_reuse
+  score: 0.96
+  high_confidence_auto_reuse: true
+  review_required: false
+- intent_id: intent_named_opinion_conflict
+  selected_canonical: conflict
+  decision: auto_reuse
+  score: 0.91
+  high_confidence_auto_reuse: true
+  review_required: false
+public_predicate_grounding:
+  public_predicates: &id001
+  - source_ref
+  - source_claim
+  - supports_claim
+  - authority
+  - world
+  - holds_in
+  - item
+  - legal_category
+  - condition
+  - exception_to
+  - normative_outcome
+  - conflict
+  grounded_public_predicates: *id001
+  coverage_percent: 100
+  high_confidence_canonical_reuse_percent: 100
 new_public_predicate_proposals: []
 private_helpers:
-  - name: expected_normative
-    arity: 4
-    scope: scenario_local
-  - name: actual_normative
-    arity: 4
-    scope: scenario_local
-  - name: missing_expected
-    arity: 4
-    scope: scenario_local
-  - name: unexpected_normative
-    arity: 4
-    scope: scenario_local
-  - name: expected_claim
-    arity: 1
-    scope: scenario_local
-  - name: actual_claim
-    arity: 1
-    scope: scenario_local
-  - name: expected_support
-    arity: 2
-    scope: scenario_local
-  - name: actual_support
-    arity: 2
-    scope: scenario_local
+- name: expected_normative
+  scope: scenario_local
+- name: actual_normative
+  scope: scenario_local
+- name: missing_expected
+  scope: scenario_local
+- name: unexpected_normative
+  scope: scenario_local
+- name: expected_conflict
+  scope: scenario_local
+- name: actual_conflict
+  scope: scenario_local
+- name: missing_conflict
+  scope: scenario_local
+- name: unexpected_conflict
+  scope: scenario_local
+- name: expected_claim
+  scope: scenario_local
+- name: actual_claim
+  scope: scenario_local
+- name: missing_expected_claim
+  scope: scenario_local
+- name: unexpected_claim
+  scope: scenario_local
+- name: expected_support
+  scope: scenario_local
+- name: actual_support
+  scope: scenario_local
+- name: missing_expected_support
+  scope: scenario_local
+- name: unexpected_support
+  scope: scenario_local
 notes:
-  - "No public predicate was introduced; measurement components, current-state status, same-kind pot-wall absorption, and fire loss are represented as legal_category and normative_outcome symbols."
-  - "The source contains no authority dispute; conflict is retained only as the canonical no-conflict validation surface."
+- No public predicate was introduced; source-chain distinctions use existing predicates
+  and outcome/category symbols.

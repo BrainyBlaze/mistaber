@@ -1,19 +1,25 @@
 use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_9.
 
-item(case_rema_gloss_without_dispute).
-legal_category(case_rema_gloss_without_dispute, contains_one_kezayit_meat).
-legal_category(case_rema_gloss_without_dispute, contains_one_kezayit_cheese).
-legal_category(case_rema_gloss_without_dispute, two_distinct_forbidden_items).
-
+private pred expected_conflict(symbol, symbol, symbol).
 private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
 private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_98_9_accidental_cross_pot_mixture_permitted, claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice, cross_pot_chanan_before_mixing).
+expected_conflict(claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice, claim_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception, shakh_limits_rema_practice_chanan_for_liquid_great_loss).
 
 actual_conflict(ClaimA, ClaimB, Reason) :-
   conflict(ClaimA, ClaimB, Reason).
 
-unexpected_conflict(ClaimA, ClaimB, Reason) :-
-  actual_conflict(ClaimA, ClaimB, Reason).
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
 
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
 :- unexpected_conflict(ClaimA, ClaimB, Reason).
 
 ?- conflict(ClaimA, ClaimB, Reason).

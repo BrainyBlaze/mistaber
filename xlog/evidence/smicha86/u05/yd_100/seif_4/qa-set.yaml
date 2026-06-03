@@ -1,54 +1,98 @@
 slice_id: smicha86_u05_s100_seif_4
-generated_at: '2026-05-27T04:03:12Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T06:43:27+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/positive.xlog
-    purpose: "Three worms found in cooked vegetables produce three differentiated outcomes: vegetables forbidden, filtered liquid permitted, and washed-checked meat permitted."
-    source_claims:
-      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
-      - claim_yd_100_4_filtered_cooking_liquid_permitted
-      - claim_yd_100_4_washed_checked_meat_permitted
-      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
-    expected_outputs:
-      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
-      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted)"
-      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/negative.xlog
-    purpose: "Cases missing the three-worm trigger, filtering, or checking facts do not produce YD 100:4 outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/boundary.xlog
-    purpose: "With three worms but unfiltered liquid and unchecked meat, only the cooked vegetables are forbidden."
-    source_claims:
-      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
-      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
-    expected_outputs:
-      - "normative_outcome(mechaber, case_three_worms_unfiltered_unchecked, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/conflict.xlog
-    purpose: "The seif distinguishes item outcomes and does not collapse the whole cooked context into all contents forbidden."
-    source_claims:
-      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
-      - claim_yd_100_4_filtered_cooking_liquid_permitted
-      - claim_yd_100_4_washed_checked_meat_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_three_worms_differentiated_context, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
-      - "normative_outcome(mechaber, case_three_worms_differentiated_context, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted)"
-      - "normative_outcome(mechaber, case_three_worms_differentiated_context, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
-      - claim_yd_100_4_filtered_cooking_liquid_permitted
-      - claim_yd_100_4_washed_checked_meat_permitted
-      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_100_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_4/positive.xlog
+  purpose: Three worms in cooked vegetables trigger direct vegetable/liquid/meat outcomes
+    and source-chain hidden-worm chazakah.
+  source_claims:
+  - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+  - claim_yd_100_4_filtered_cooking_liquid_permitted
+  - claim_yd_100_4_washed_checked_meat_permitted
+  - claim_yd_100_4_source_chain_three_worms_hidden_chazakah
+  expected_outputs:
+  - normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetables_forbidden_due_three_worms,
+    claim_yd_100_4_three_worms_forbid_cooked_vegetables)
+  - normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooking_liquid_permitted_after_filtering,
+    claim_yd_100_4_filtered_cooking_liquid_permitted)
+  - normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, meat_permitted_after_washing_and_checking,
+    claim_yd_100_4_washed_checked_meat_permitted)
+  - normative_outcome(source_chain, case_three_worms_cooked_vegetables_liquid_meat,
+    hidden_worm_chazakah_established, claim_yd_100_4_source_chain_three_worms_hidden_chazakah)
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_4/negative.xlog
+  purpose: Cases missing the three-worm trigger, effective filtering facts, or checking
+    facts do not produce YD 100:4 outcomes.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_4/boundary.xlog
+  purpose: Unfiltered liquid requires filtering, tiny worms that pass a filter forbid
+    liquid, and checkable nonvegetables are permitted after checking.
+  source_claims:
+  - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+  - claim_yd_100_4_source_chain_three_worms_hidden_chazakah
+  - claim_yd_100_4_source_chain_liquid_filtering_required
+  - claim_yd_100_4_source_chain_tiny_worms_escape_filter
+  - claim_yd_100_4_source_chain_checkable_nonvegetables_permitted
+  expected_outputs:
+  - normative_outcome(mechaber, case_three_worms_unfiltered_unchecked, cooked_vegetables_forbidden_due_three_worms,
+    claim_yd_100_4_three_worms_forbid_cooked_vegetables)
+  - normative_outcome(source_chain, case_three_worms_unfiltered_unchecked, hidden_worm_chazakah_established,
+    claim_yd_100_4_source_chain_three_worms_hidden_chazakah)
+  - normative_outcome(source_chain, case_three_worms_unfiltered_unchecked, liquid_requires_filtering_before_permit,
+    claim_yd_100_4_source_chain_liquid_filtering_required)
+  - normative_outcome(kaf_hachayim, case_tiny_worms_pass_filter, liquid_forbidden_when_tiny_worms_pass_filter,
+    claim_yd_100_4_source_chain_tiny_worms_escape_filter)
+  - normative_outcome(source_chain, case_checked_mushrooms_after_cooking, checkable_nonvegetable_produce_permitted_after_checking,
+    claim_yd_100_4_source_chain_checkable_nonvegetables_permitted)
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_4/conflict.xlog
+  purpose: Two-worm threshold tension is represented as Taz/source-chain threshold
+    versus Bach stringency, and liquid filterability remains separate.
+  source_claims:
+  - claim_yd_100_4_source_chain_three_not_two_threshold_main
+  - claim_yd_100_4_source_chain_bach_two_worm_stringency
+  - claim_yd_100_4_source_chain_tiny_worms_escape_filter
+  expected_outputs:
+  - normative_outcome(source_chain, case_two_worm_threshold_dispute, two_worms_not_chazakah_outside_danger,
+    claim_yd_100_4_source_chain_three_not_two_threshold_main)
+  - normative_outcome(bach, case_two_worm_threshold_dispute, bach_two_worm_stringency_forbids_cooked_vegetables,
+    claim_yd_100_4_source_chain_bach_two_worm_stringency)
+  - normative_outcome(kaf_hachayim, case_liquid_filterability_boundary, liquid_forbidden_when_tiny_worms_pass_filter,
+    claim_yd_100_4_source_chain_tiny_worms_escape_filter)
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_4/provenance.xlog
+  purpose: Direct, source-chain, selected-source claims and rule-support facts are
+    queryable.
+  source_claims:
+  - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+  - claim_yd_100_4_filtered_cooking_liquid_permitted
+  - claim_yd_100_4_washed_checked_meat_permitted
+  - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+  - claim_yd_100_4_source_chain_three_worms_hidden_chazakah
+  - claim_yd_100_4_source_chain_three_not_two_threshold_main
+  - claim_yd_100_4_source_chain_bach_two_worm_stringency
+  - claim_yd_100_4_source_chain_checkable_nonvegetables_permitted
+  - claim_yd_100_4_source_chain_liquid_filtering_required
+  - claim_yd_100_4_source_chain_tiny_worms_escape_filter
+  - claim_yd_100_4_source_chain_rashba_source_attribution
+  - claim_yd_100_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6
+  - claim_yd_100_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1
+  - claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6
+  - claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1
+  - claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1
+  - claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1
+  - claim_yd_100_4_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20
+  - claim_yd_100_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10
+  - claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1
+  - claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4
+  - claim_yd_100_4_chain_kereti_on_shulchan_arukh_yoreh_deah_100_12
+  - claim_yd_100_4_chain_peleti_on_shulchan_arukh_yoreh_deah_100_7
+  - claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

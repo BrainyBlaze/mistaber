@@ -1,32 +1,28 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.
 
-item(case_wheat_grain_with_thousand_mix).
-legal_category(case_wheat_grain_with_thousand_mix, beriah_candidate).
-legal_category(case_wheat_grain_with_thousand_mix, lacks_life_status).
-legal_category(case_wheat_grain_with_thousand_mix, originally_forbidden).
-legal_category(case_wheat_grain_with_thousand_mix, whole_item).
-legal_category(case_wheat_grain_with_thousand_mix, name_changes_if_divided).
-legal_category(case_wheat_grain_with_thousand_mix, mixed_with_thousand_heter).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
 
-private pred expected_normative(symbol, symbol, symbol, symbol).
-private pred actual_normative(symbol, symbol, symbol, symbol).
-private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_normative(symbol, symbol, symbol, symbol).
+expected_conflict(claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute, claim_yd_100_1_beriah_requires_original_prohibition, fruit_born_insect_original_prohibition_dispute).
+expected_conflict(claim_yd_100_1_source_chain_egg_with_chick_counts, claim_yd_100_1_source_chain_egg_with_blood_not_beriah, egg_chick_vs_blood_status_boundary).
+expected_conflict(claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute, claim_yd_100_1_source_chain_gid_eiver_have_life_status, eiver_min_hachai_size_dispute).
+expected_conflict(claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute, claim_yd_100_1_source_chain_later_issur_excluded, kosher_bird_later_issur_original_status_dispute).
+expected_conflict(claim_yd_100_1_source_chain_life_condition_scope_dispute, claim_yd_100_1_beriah_requires_life_status, cumulative_condition_scope_dispute).
 
-expected_normative(mechaber, case_wheat_grain_with_thousand_mix, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status).
+actual_conflict(Left, Right, Issue) :-
+  conflict(Left, Right, Issue).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+missing_expected_conflict(Left, Right, Issue) :-
+  expected_conflict(Left, Right, Issue),
+  not actual_conflict(Left, Right, Issue).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+unexpected_conflict(Left, Right, Issue) :-
+  actual_conflict(Left, Right, Issue),
+  not expected_conflict(Left, Right, Issue).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(Left, Right, Issue).
+:- unexpected_conflict(Left, Right, Issue).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-
-?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(Left, Right, Issue).

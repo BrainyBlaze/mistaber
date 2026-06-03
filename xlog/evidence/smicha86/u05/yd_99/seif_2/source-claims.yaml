@@ -1,22 +1,145 @@
 slice_id: smicha86_u05_s99_seif_2
-generated_at: '2026-05-26T23:39:05Z'
+generated_at: '2026-06-03T00:53:09+00:00'
 claims:
-  - id: claim_yd_99_2_raw_neveilah_bones_join_heter
-    source_ref: ref_yd_99_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:2"
-    source_span: "Forbidden bones join with the permitted food when the neveilah piece fell into the heter pot while raw."
-    normalized_claim: "The YD 99:1 rule that forbidden bones join the permitted food applies only when the neveilah piece was raw before falling into the heter pot."
-    claim_role: raw_neveilah_bones_join_heter_condition
-    certainty: direct
-    rules:
-      - rule_yd_99_2_raw_neveilah_bones_join_heter
-  - id: claim_yd_99_2_cooked_neveilah_bones_join_issur
-    source_ref: ref_yd_99_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:2"
-    source_span: "If it was cooked first and then fell into the heter pot, its bones join with the prohibition because they absorbed from the neveilah meat when cooked alone."
-    normalized_claim: "When the neveilah piece was cooked alone before falling into the heter pot, its bones join the prohibited side because they absorbed prohibited meat."
-    claim_role: cooked_neveilah_bones_join_issur_due_absorption
-    certainty: direct
-    rules:
-      - rule_yd_99_2_cooked_neveilah_bones_join_issur
+- id: claim_yd_99_2_raw_neveilah_bones_join_heter
+  source_ref: ref_yd_99_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:2
+  source_span: The YD 99:1 rule that forbidden bones join the permitted food applies
+    when the neveilah piece falls into the heter pot while raw.
+  normalized_claim: The YD 99:1 rule that forbidden bones join the permitted food
+    applies when the neveilah piece falls into the heter pot while raw.
+  claim_role: raw_neveilah_bones_join_heter
+  certainty: direct
+  rules:
+  - rule_yd_99_2_raw_neveilah_bones_join_heter
+- id: claim_yd_99_2_cooked_neveilah_bones_join_issur
+  source_ref: ref_yd_99_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:2
+  source_span: When the neveilah piece was cooked alone before falling into the heter
+    pot, its bones join the prohibited side because they absorbed prohibited meat.
+  normalized_claim: When the neveilah piece was cooked alone before falling into the
+    heter pot, its bones join the prohibited side because they absorbed prohibited
+    meat.
+  claim_role: cooked_neveilah_bones_join_issur
+  certainty: direct
+  rules:
+  - rule_yd_99_2_cooked_neveilah_bones_join_issur
+- id: claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat
+  source_ref: ref_yd_99_2_tur
+  sefaria_ref: Tur, Yoreh De'ah 99:1
+  source_span: Tur, Ba'er Hetev, and Kaf HaChayim explain that sixty against the remaining
+    meat alone is insufficient because some meat may have diminished and entered the
+    bones during the first cooking.
+  normalized_claim: Tur, Ba'er Hetev, and Kaf HaChayim explain that sixty against
+    the remaining meat alone is insufficient because some meat may have diminished
+    and entered the bones during the first cooking.
+  claim_role: source_chain_measure_bones_possible_diminished_meat
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_measure_bones_possible_diminished_meat
+- id: claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure
+  source_ref: ref_yd_99_2_mateh_1
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 99:1
+  source_span: Mateh Yehonatan records that if the original raw meat amount was known,
+    sixty against that known meat amount suffices without separately measuring the
+    bones under the non-chanan bone-shell analysis.
+  normalized_claim: Mateh Yehonatan records that if the original raw meat amount was
+    known, sixty against that known meat amount suffices without separately measuring
+    the bones under the non-chanan bone-shell analysis.
+  claim_role: source_chain_known_meat_amount_no_bone_measure
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_known_meat_amount_no_bone_measure
+- id: claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure
+  source_ref: ref_yd_99_2_kaf_13
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:13:1
+  source_span: Kaf HaChayim records the Ashkenazi chanan practice that still requires
+    sixty against the absorbed bones because the gravy became chanan and entered the
+    bones.
+  normalized_claim: Kaf HaChayim records the Ashkenazi chanan practice that still
+    requires sixty against the absorbed bones because the gravy became chanan and
+    entered the bones.
+  claim_role: source_chain_ashkenazi_chanan_requires_bone_measure
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure
+- id: claim_yd_99_2_source_chain_cooked_with_other_issur_pieces
+  source_ref: ref_yd_99_2_kaf_14
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:14:1
+  source_span: If the neveilah piece was first cooked with other prohibited pieces,
+    its bones join the issur count even if its own raw meat amount was seen, because
+    other issur may have entered those bones.
+  normalized_claim: If the neveilah piece was first cooked with other prohibited pieces,
+    its bones join the issur count even if its own raw meat amount was seen, because
+    other issur may have entered those bones.
+  claim_role: source_chain_cooked_with_other_issur_pieces
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_cooked_with_other_issur_pieces
+- id: claim_yd_99_2_source_chain_salted_alone_bones_join_issur
+  source_ref: ref_yd_99_2_kaf_15
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:15:1
+  source_span: 'A neveilah salted alone before falling is treated like one cooked
+    alone: salt caused its bones to absorb issur and they join the prohibited side.'
+  normalized_claim: 'A neveilah salted alone before falling is treated like one cooked
+    alone: salt caused its bones to absorb issur and they join the prohibited side.'
+  claim_role: source_chain_salted_alone_bones_join_issur
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_salted_alone_bones_join_issur
+- id: claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter
+  source_ref: ref_yd_99_2_kaf_15
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:15:1
+  source_span: If the neveilah was not salted alone first but is salted now together
+    with heter, the forbidden bones join the permitted side like the raw cooking case.
+  normalized_claim: If the neveilah was not salted alone first but is salted now together
+    with heter, the forbidden bones join the permitted side like the raw cooking case.
+  claim_role: source_chain_salted_now_with_heter_bones_join_heter
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter
+- id: claim_yd_99_2_source_chain_absorbed_bones_also_join_heter
+  source_ref: ref_yd_99_2_yad_2
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:2
+  source_span: Yad Avraham cites a side view that absorbed bones can also join the
+    permitted side under the no-chanan analysis for bone absorption.
+  normalized_claim: Yad Avraham cites a side view that absorbed bones can also join
+    the permitted side under the no-chanan analysis for bone absorption.
+  claim_role: source_chain_absorbed_bones_also_join_heter
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_absorbed_bones_also_join_heter
+- id: claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption
+  source_ref: ref_yd_99_2_yad_3
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:3
+  source_span: Yad Avraham limits full salt absorption to soft bones with marrow that
+    can absorb through and through.
+  normalized_claim: Yad Avraham limits full salt absorption to soft bones with marrow
+    that can absorb through and through.
+  claim_role: source_chain_salted_marrow_bones_full_absorption
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_salted_marrow_bones_full_absorption
+- id: claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only
+  source_ref: ref_yd_99_2_yad_3
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 99:3
+  source_span: For dry bones without marrow, Yad Avraham treats salting like a bone
+    utensil that absorbs only a peel-depth measure rather than the whole bone.
+  normalized_claim: For dry bones without marrow, Yad Avraham treats salting like
+    a bone utensil that absorbs only a peel-depth measure rather than the whole bone.
+  claim_role: source_chain_salted_nonmarrow_bone_peel_only
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only
+- id: claim_yd_99_2_source_chain_pot_absorption_basis
+  source_ref: ref_yd_99_2_gra_4
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:4
+  source_span: 'Gra grounds the cooked-alone rule in the pot-absorption sugyot: a
+    prior cooking can give taste into the vessel-like bone body.'
+  normalized_claim: 'Gra grounds the cooked-alone rule in the pot-absorption sugyot:
+    a prior cooking can give taste into the vessel-like bone body.'
+  claim_role: source_chain_pot_absorption_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_99_2_source_chain_pot_absorption_basis
 open_questions: []

@@ -3,8 +3,22 @@ use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_3.
 item(case_lost_beriah_in_soup_pot).
 legal_category(case_lost_beriah_in_soup_pot, soup_pot).
 legal_category(case_lost_beriah_in_soup_pot, beriah_candidate).
+legal_category(case_lost_beriah_in_soup_pot, whole_beriah).
 legal_category(case_lost_beriah_in_soup_pot, fell_into_pot).
 legal_category(case_lost_beriah_in_soup_pot, lost_in_mixture).
+legal_category(case_lost_beriah_in_soup_pot, not_recognizable).
+legal_category(case_lost_beriah_in_soup_pot, not_filterable).
+
+item(case_flea_lost_in_hot_food).
+legal_category(case_flea_lost_in_hot_food, soup_pot).
+legal_category(case_flea_lost_in_hot_food, flea_beriah).
+legal_category(case_flea_lost_in_hot_food, beriah_candidate).
+legal_category(case_flea_lost_in_hot_food, fell_into_pot).
+legal_category(case_flea_lost_in_hot_food, lost_in_mixture).
+legal_category(case_flea_lost_in_hot_food, not_filterable).
+legal_category(case_flea_lost_in_hot_food, cannot_filter).
+legal_category(case_flea_lost_in_hot_food, cannot_check_meat).
+legal_category(case_flea_lost_in_hot_food, pagum_taste).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
@@ -12,6 +26,12 @@ private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_lost_beriah_in_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_normative(source_chain, case_lost_beriah_in_soup_pot, lost_beriah_forbidden_when_not_filterable, claim_yd_100_3_source_chain_filtering_possible_permits).
+expected_normative(source_chain, case_lost_beriah_in_soup_pot, whole_unrecognized_beriah_condition_applies, claim_yd_100_3_source_chain_whole_unrecognized_condition).
+expected_normative(mechaber, case_flea_lost_in_hot_food, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_normative(source_chain, case_flea_lost_in_hot_food, lost_beriah_forbidden_when_not_filterable, claim_yd_100_3_source_chain_filtering_possible_permits).
+expected_normative(kaf_hachayim, case_flea_lost_in_hot_food, flea_lost_not_filterable_forbidden, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
+expected_normative(source_chain, case_flea_lost_in_hot_food, pagum_beriah_still_forbidden_when_lost, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

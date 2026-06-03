@@ -1,26 +1,30 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_4.
 
-item(case_three_worms_differentiated_context).
-legal_category(case_three_worms_differentiated_context, cooked_vegetables).
-legal_category(case_three_worms_differentiated_context, three_worms_found).
-legal_category(case_three_worms_differentiated_context, cooked_vegetable_liquid).
-legal_category(case_three_worms_differentiated_context, filtered).
-legal_category(case_three_worms_differentiated_context, meat).
-legal_category(case_three_worms_differentiated_context, washed).
-legal_category(case_three_worms_differentiated_context, checked).
-legal_category(case_three_worms_differentiated_context, whole_pot_forbidden_pressure).
+item(case_two_worm_threshold_dispute).
+legal_category(case_two_worm_threshold_dispute, cooked_vegetables).
+legal_category(case_two_worm_threshold_dispute, two_worms_found).
+legal_category(case_two_worm_threshold_dispute, not_danger_case).
+
+item(case_liquid_filterability_boundary).
+legal_category(case_liquid_filterability_boundary, cooked_vegetable_liquid).
+legal_category(case_liquid_filterability_boundary, three_worms_found).
+legal_category(case_liquid_filterability_boundary, filtered).
+legal_category(case_liquid_filterability_boundary, tiny_worms).
+legal_category(case_liquid_filterability_boundary, worms_pass_filter).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_actual(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_three_worms_differentiated_context, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
-expected_normative(mechaber, case_three_worms_differentiated_context, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted).
-expected_normative(mechaber, case_three_worms_differentiated_context, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted).
+expected_normative(source_chain, case_two_worm_threshold_dispute, two_worms_not_chazakah_outside_danger, claim_yd_100_4_source_chain_three_not_two_threshold_main).
+expected_normative(bach, case_two_worm_threshold_dispute, bach_two_worm_stringency_forbids_cooked_vegetables, claim_yd_100_4_source_chain_bach_two_worm_stringency).
+expected_normative(kaf_hachayim, case_liquid_filterability_boundary, liquid_forbidden_when_tiny_worms_pass_filter, claim_yd_100_4_source_chain_tiny_worms_escape_filter).
 
-forbidden_normative(mechaber, case_three_worms_differentiated_context, all_cooked_context_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+forbidden_normative(mechaber, case_two_worm_threshold_dispute, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+forbidden_normative(mechaber, case_liquid_filterability_boundary, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -33,9 +37,12 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+forbidden_actual(World, Item, Outcome, Claim) :-
+  forbidden_normative(World, Item, Outcome, Claim),
+  actual_normative(World, Item, Outcome, Claim).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
+:- forbidden_actual(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

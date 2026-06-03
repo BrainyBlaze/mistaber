@@ -16,51 +16,200 @@ pred holds_in(world, authority, source_claim).
 pred item(item).
 pred legal_category(item, category).
 pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_100_4, "Shulchan Arukh, Yoreh De'ah 100:4").
+source_ref(ref_yd_100_4_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:11:1").
+source_ref(ref_yd_100_4_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:6").
+source_ref(ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:33:1").
+source_ref(ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:34:1").
+source_ref(ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:35:1").
+source_ref(ref_yd_100_4_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:20").
+source_ref(ref_yd_100_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:10").
+source_ref(ref_yd_100_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:6:1").
+source_ref(ref_yd_100_4_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:11:1-4").
+source_ref(ref_yd_100_4_kereti_on_shulchan_arukh_yoreh_deah_100_12, "Kereti on Shulchan Arukh, Yoreh De'ah 100:12").
+source_ref(ref_yd_100_4_peleti_on_shulchan_arukh_yoreh_deah_100_7, "Peleti on Shulchan Arukh, Yoreh De'ah 100:7").
+source_ref(ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 84:85:1").
 
-source_claim(claim_yd_100_4_three_worms_forbid_cooked_vegetables, ref_yd_100_4, "When three worms are found in cooked vegetables, the vegetables are forbidden.").
-source_claim(claim_yd_100_4_filtered_cooking_liquid_permitted, ref_yd_100_4, "The liquid from the cooked vegetables is permitted once it is filtered.").
-source_claim(claim_yd_100_4_washed_checked_meat_permitted, ref_yd_100_4, "Meat from the same cooked context is permitted when it is washed and checked.").
-source_claim(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, ref_yd_100_4, "The seif's outcomes are scoped to the case of cooked vegetables where three worms were found.").
+source_claim(claim_yd_100_4_three_worms_forbid_cooked_vegetables, ref_yd_100_4, "When three worms are found in cooked vegetables, the vegetables are forbidden because the cooked vegetables are treated as infested.").
+source_claim(claim_yd_100_4_filtered_cooking_liquid_permitted, ref_yd_100_4, "The liquid from the cooked vegetables is permitted once filtering removes the worms.").
+source_claim(claim_yd_100_4_washed_checked_meat_permitted, ref_yd_100_4, "Meat from the same cooked context is permitted when it is washed and checked for worms.").
+source_claim(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, ref_yd_100_4, "The seif is scoped to cooked vegetables in which three worms were found, with separate treatment for liquid and meat.").
+source_claim(claim_yd_100_4_source_chain_three_worms_hidden_chazakah, ref_yd_100_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1, "Shakh, Baer Hetev, and Kaf HaChayim explain that once three worms are found, a chazakah establishes that additional hidden worms remain and are not recognizable.").
+source_claim(claim_yd_100_4_source_chain_three_not_two_threshold_main, ref_yd_100_4_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6, "Taz, Peri Megadim, Kereti, and Peleti maintain that outside danger cases the ordinary threshold is three findings, not two.").
+source_claim(claim_yd_100_4_source_chain_bach_two_worm_stringency, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1, "Bach is recorded as stricter even with two worms because some authorities treat two occurrences as a chazakah.").
+source_claim(claim_yd_100_4_source_chain_checkable_nonvegetables_permitted, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1, "Kaf HaChayim and Peri Megadim limit the seif to vegetables; other fruits and mushrooms that remain checkable after cooking are permitted after checking.").
+source_claim(claim_yd_100_4_source_chain_liquid_filtering_required, ref_yd_100_4_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20, "Gra roots the liquid rule in filtering: liquids containing insects remain prohibited until filtering resolves the concern.").
+source_claim(claim_yd_100_4_source_chain_tiny_worms_escape_filter, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1, "Kaf HaChayim records that when tiny worms pass through the strainer, the liquid is forbidden even after attempted filtering, while meat remains permitted by washing and checking.").
+source_claim(claim_yd_100_4_source_chain_rashba_source_attribution, ref_yd_100_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10, "Be'er HaGolah attributes this seif to another responsum of Rashba.").
+source_claim(claim_yd_100_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_4_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Taz corrects the two-worm reading and holds that ordinary chazakah requires three findings outside danger cases.").
+source_claim(claim_yd_100_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1, ref_yd_100_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:11:1 supports this source-chain claim: Shakh explains that three found worms establish a presumption that more hidden worms remain and are not recognizable.").
+source_claim(claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6, ref_yd_100_4_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:6 supports this source-chain claim: Baer Hetev preserves Shakh's hidden-worm chazakah and records the Bach/Taz disagreement over a two-finding chazakah.").
+source_claim(claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:33:1 supports this source-chain claim: Kaf HaChayim repeats Shakh's reason that three found worms establish remaining hidden worms.").
+source_claim(claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:34:1 supports this source-chain claim: Kaf HaChayim records Bach's two-worm stringency and the Taz/Peri Megadim ruling that the main threshold is three.").
+source_claim(claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:35:1 supports this source-chain claim: Kaf HaChayim limits the seif to vegetables and permits other fruits or mushrooms that remain checkable after cooking.").
+source_claim(claim_yd_100_4_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20, ref_yd_100_4_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:20 supports this source-chain claim: Gra roots the liquid rule in the Tosefta: liquids with insects are forbidden until filtering resolves them.").
+source_claim(claim_yd_100_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10, ref_yd_100_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:10 supports this source-chain claim: Beer HaGolah attributes the seif to another Rashba responsum.").
+source_claim(claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1, ref_yd_100_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:6:1 supports this source-chain claim: Peri Megadim explains the Taz threshold: outside danger, other prohibitions require three findings.").
+source_claim(claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4, ref_yd_100_4_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:11:1-4 supports this source-chain claim: Peri Megadim records that the vegetable restriction does not include fruits and mushrooms that can be checked after cooking.").
+source_claim(claim_yd_100_4_chain_kereti_on_shulchan_arukh_yoreh_deah_100_12, ref_yd_100_4_kereti_on_shulchan_arukh_yoreh_deah_100_12, "Kereti on Shulchan Arukh, Yoreh De'ah 100:12 supports this source-chain claim: Kereti explains that because beriah non-nullification is rabbinic here, the chazakah requires three worms.").
+source_claim(claim_yd_100_4_chain_peleti_on_shulchan_arukh_yoreh_deah_100_7, ref_yd_100_4_peleti_on_shulchan_arukh_yoreh_deah_100_7, "Peleti on Shulchan Arukh, Yoreh De'ah 100:7 supports this source-chain claim: Peleti explains that the remaining prohibition is rabbinic after bitul, so three occurrences are required for chazakah.").
+source_claim(claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1, ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 84:85:1 supports this source-chain claim: Kaf HaChayim distinguishes normal filtering from tiny worms that pass the strainer, and preserves the meat wash-and-check route.").
 
 supports_claim(rule_yd_100_4_three_worms_forbid_vegetables, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
 supports_claim(rule_yd_100_4_filtered_liquid_permitted, claim_yd_100_4_filtered_cooking_liquid_permitted).
 supports_claim(rule_yd_100_4_washed_checked_meat_permitted, claim_yd_100_4_washed_checked_meat_permitted).
 supports_claim(rule_yd_100_4_scope_cooked_vegetables_three_worms, claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+supports_claim(rule_yd_100_4_source_chain_three_worm_hidden_chazakah, claim_yd_100_4_source_chain_three_worms_hidden_chazakah).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_source_chain_three_not_two_threshold_main).
+supports_claim(rule_yd_100_4_bach_two_worm_stringency, claim_yd_100_4_source_chain_bach_two_worm_stringency).
+supports_claim(rule_yd_100_4_checkable_nonvegetable_permitted_after_checking, claim_yd_100_4_source_chain_checkable_nonvegetables_permitted).
+supports_claim(rule_yd_100_4_source_chain_liquid_filtering_required, claim_yd_100_4_source_chain_liquid_filtering_required).
+supports_claim(rule_yd_100_4_tiny_worms_filter_failure_forbids_liquid, claim_yd_100_4_source_chain_tiny_worms_escape_filter).
+supports_claim(rule_yd_100_4_source_chain_rashba_attribution, claim_yd_100_4_source_chain_rashba_source_attribution).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_4_source_chain_three_worm_hidden_chazakah, claim_yd_100_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1).
+supports_claim(rule_yd_100_4_source_chain_three_worm_hidden_chazakah, claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_4_bach_two_worm_stringency, claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6).
+supports_claim(rule_yd_100_4_source_chain_three_worm_hidden_chazakah, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1).
+supports_claim(rule_yd_100_4_bach_two_worm_stringency, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1).
+supports_claim(rule_yd_100_4_checkable_nonvegetable_permitted_after_checking, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1).
+supports_claim(rule_yd_100_4_source_chain_liquid_filtering_required, claim_yd_100_4_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20).
+supports_claim(rule_yd_100_4_source_chain_rashba_attribution, claim_yd_100_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1).
+supports_claim(rule_yd_100_4_checkable_nonvegetable_permitted_after_checking, claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_kereti_on_shulchan_arukh_yoreh_deah_100_12).
+supports_claim(rule_yd_100_4_source_chain_three_worm_threshold_main, claim_yd_100_4_chain_peleti_on_shulchan_arukh_yoreh_deah_100_7).
+supports_claim(rule_yd_100_4_tiny_worms_filter_failure_forbids_liquid, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1).
+supports_claim(rule_yd_100_4_washed_checked_meat_permitted, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1).
 
+authority(baer_hetev).
+authority(bach).
+authority(beer_hagolah).
+authority(beur_hagra).
+authority(kaf_hachayim).
+authority(kereti).
 authority(mechaber).
+authority(peleti).
+authority(peri_megadim).
+authority(shakh).
+authority(source_chain).
+authority(taz).
+world(baer_hetev).
+world(bach).
+world(beer_hagolah).
+world(beur_hagra).
+world(kaf_hachayim).
+world(kereti).
 world(mechaber).
+world(peleti).
+world(peri_megadim).
+world(shakh).
+world(source_chain).
+world(taz).
 
 holds_in(mechaber, mechaber, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
 holds_in(mechaber, mechaber, claim_yd_100_4_filtered_cooking_liquid_permitted).
 holds_in(mechaber, mechaber, claim_yd_100_4_washed_checked_meat_permitted).
 holds_in(mechaber, mechaber, claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+holds_in(source_chain, source_chain, claim_yd_100_4_source_chain_three_worms_hidden_chazakah).
+holds_in(source_chain, source_chain, claim_yd_100_4_source_chain_three_not_two_threshold_main).
+holds_in(bach, bach, claim_yd_100_4_source_chain_bach_two_worm_stringency).
+holds_in(source_chain, source_chain, claim_yd_100_4_source_chain_checkable_nonvegetables_permitted).
+holds_in(source_chain, source_chain, claim_yd_100_4_source_chain_liquid_filtering_required).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_4_source_chain_tiny_worms_escape_filter).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_4_source_chain_rashba_source_attribution).
+holds_in(taz, taz, claim_yd_100_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(shakh, shakh, claim_yd_100_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_4_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4).
+holds_in(kereti, kereti, claim_yd_100_4_chain_kereti_on_shulchan_arukh_yoreh_deah_100_12).
+holds_in(peleti, peleti, claim_yd_100_4_chain_peleti_on_shulchan_arukh_yoreh_deah_100_7).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1).
 
 condition(claim_yd_100_4_three_worms_forbid_cooked_vegetables, cooked_vegetables).
 condition(claim_yd_100_4_three_worms_forbid_cooked_vegetables, three_worms_found).
 condition(claim_yd_100_4_filtered_cooking_liquid_permitted, cooked_vegetable_liquid).
 condition(claim_yd_100_4_filtered_cooking_liquid_permitted, three_worms_found).
 condition(claim_yd_100_4_filtered_cooking_liquid_permitted, filtered).
+condition(claim_yd_100_4_filtered_cooking_liquid_permitted, filter_removes_worms).
 condition(claim_yd_100_4_washed_checked_meat_permitted, meat).
 condition(claim_yd_100_4_washed_checked_meat_permitted, three_worms_found).
 condition(claim_yd_100_4_washed_checked_meat_permitted, washed).
 condition(claim_yd_100_4_washed_checked_meat_permitted, checked).
 condition(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, cooked_vegetables).
 condition(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, three_worms_found).
+condition(claim_yd_100_4_source_chain_three_worms_hidden_chazakah, cooked_vegetables).
+condition(claim_yd_100_4_source_chain_three_worms_hidden_chazakah, three_worms_found).
+condition(claim_yd_100_4_source_chain_three_not_two_threshold_main, cooked_vegetables).
+condition(claim_yd_100_4_source_chain_three_not_two_threshold_main, two_worms_found).
+condition(claim_yd_100_4_source_chain_three_not_two_threshold_main, not_danger_case).
+condition(claim_yd_100_4_source_chain_bach_two_worm_stringency, cooked_vegetables).
+condition(claim_yd_100_4_source_chain_bach_two_worm_stringency, two_worms_found).
+condition(claim_yd_100_4_source_chain_checkable_nonvegetables_permitted, nonvegetable_produce).
+condition(claim_yd_100_4_source_chain_checkable_nonvegetables_permitted, checkable_after_cooking).
+condition(claim_yd_100_4_source_chain_checkable_nonvegetables_permitted, checked).
+condition(claim_yd_100_4_source_chain_liquid_filtering_required, cooked_vegetable_liquid).
+condition(claim_yd_100_4_source_chain_liquid_filtering_required, three_worms_found).
+condition(claim_yd_100_4_source_chain_liquid_filtering_required, not_filtered).
+condition(claim_yd_100_4_source_chain_tiny_worms_escape_filter, cooked_vegetable_liquid).
+condition(claim_yd_100_4_source_chain_tiny_worms_escape_filter, three_worms_found).
+condition(claim_yd_100_4_source_chain_tiny_worms_escape_filter, filtered).
+condition(claim_yd_100_4_source_chain_tiny_worms_escape_filter, tiny_worms).
+condition(claim_yd_100_4_source_chain_tiny_worms_escape_filter, worms_pass_filter).
+condition(claim_yd_100_4_source_chain_rashba_source_attribution, source_attribution).
+
+exception_to(claim_yd_100_4_source_chain_checkable_nonvegetables_permitted, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+exception_to(claim_yd_100_4_source_chain_tiny_worms_escape_filter, claim_yd_100_4_filtered_cooking_liquid_permitted).
+conflict(claim_yd_100_4_source_chain_three_not_two_threshold_main, claim_yd_100_4_source_chain_bach_two_worm_stringency, two_worm_chazakah_threshold).
+conflict(claim_yd_100_4_source_chain_tiny_worms_escape_filter, claim_yd_100_4_filtered_cooking_liquid_permitted, filter_effectiveness_boundary).
 
 normative_outcome(mechaber, Case, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables) :-
   legal_category(Case, cooked_vegetables),
   legal_category(Case, three_worms_found).
-
 normative_outcome(mechaber, Case, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted) :-
   legal_category(Case, cooked_vegetable_liquid),
   legal_category(Case, three_worms_found),
-  legal_category(Case, filtered).
-
+  legal_category(Case, filtered),
+  legal_category(Case, filter_removes_worms).
 normative_outcome(mechaber, Case, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted) :-
   legal_category(Case, meat),
   legal_category(Case, three_worms_found),
   legal_category(Case, washed),
   legal_category(Case, checked).
+normative_outcome(source_chain, Case, hidden_worm_chazakah_established, claim_yd_100_4_source_chain_three_worms_hidden_chazakah) :-
+  legal_category(Case, cooked_vegetables),
+  legal_category(Case, three_worms_found).
+normative_outcome(source_chain, Case, two_worms_not_chazakah_outside_danger, claim_yd_100_4_source_chain_three_not_two_threshold_main) :-
+  legal_category(Case, cooked_vegetables),
+  legal_category(Case, two_worms_found),
+  legal_category(Case, not_danger_case).
+normative_outcome(bach, Case, bach_two_worm_stringency_forbids_cooked_vegetables, claim_yd_100_4_source_chain_bach_two_worm_stringency) :-
+  legal_category(Case, cooked_vegetables),
+  legal_category(Case, two_worms_found).
+normative_outcome(source_chain, Case, checkable_nonvegetable_produce_permitted_after_checking, claim_yd_100_4_source_chain_checkable_nonvegetables_permitted) :-
+  legal_category(Case, nonvegetable_produce),
+  legal_category(Case, checkable_after_cooking),
+  legal_category(Case, checked).
+normative_outcome(source_chain, Case, liquid_requires_filtering_before_permit, claim_yd_100_4_source_chain_liquid_filtering_required) :-
+  legal_category(Case, cooked_vegetable_liquid),
+  legal_category(Case, three_worms_found),
+  legal_category(Case, not_filtered).
+normative_outcome(kaf_hachayim, Case, liquid_forbidden_when_tiny_worms_pass_filter, claim_yd_100_4_source_chain_tiny_worms_escape_filter) :-
+  legal_category(Case, cooked_vegetable_liquid),
+  legal_category(Case, three_worms_found),
+  legal_category(Case, filtered),
+  legal_category(Case, tiny_worms),
+  legal_category(Case, worms_pass_filter).
