@@ -4,22 +4,22 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 9,
+    "statements": 16,
     "cache_hits": 0,
-    "cache_misses": 9
+    "cache_misses": 16
   },
   "ast": {
-    "rules": 5,
+    "rules": 7,
     "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
     "status": "ok",
-    "strata": 1
+    "strata": 2
   },
   "rir": {
     "status": "ok",
-    "sccs": 6
+    "sccs": 10
   },
   "optimizer": {
     "status": "ok",
@@ -51,11 +51,11 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:19747aa912964cf9",
-      "head": "legal_category(case_generic_fat, fat)",
+      "rule_id": "rule:source:1:c00cc90fe1141ceb",
+      "head": "legal_category(case_generic_fat, generic_fat)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "19747aa912964cf9",
+      "generation_trace_hash": "c00cc90fe1141ceb",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
@@ -78,20 +78,38 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:704dd3dfe62b6945",
-      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "rule_id": "rule:source:4:bfa686bd08ea32d2",
+      "head": "actual_normative(World, Case, Outcome, Claim)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "704dd3dfe62b6945",
+      "generation_trace_hash": "bfa686bd08ea32d2",
       "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:d906d87869dcd7dd",
+      "head": "missing_expected(World, Case, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "d906d87869dcd7dd",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:4e2fc1dd766ec423",
+      "head": "unexpected_normative(World, Case, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "4e2fc1dd766ec423",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     }
   ]
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
-      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "query_id": "query:source:0:normative_outcome(World, Case, Outcome, Claim)",
+      "query": "normative_outcome(World, Case, Outcome, Claim)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],
