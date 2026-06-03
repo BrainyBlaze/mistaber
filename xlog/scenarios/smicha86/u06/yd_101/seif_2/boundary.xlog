@@ -1,19 +1,45 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2_schema.
 use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.
 
-item(case_meat_milk_presentable_piece).
-legal_category(case_meat_milk_presentable_piece, presentable_piece).
-legal_category(case_meat_milk_presentable_piece, meat_milk_mixture).
-legal_category(case_meat_milk_presentable_piece, intrinsic_prohibition).
+item(case_double_rabbinic_basar_bechalav).
+legal_category(case_double_rabbinic_basar_bechalav, presentable_piece).
+legal_category(case_double_rabbinic_basar_bechalav, double_rabbinic_basar_bechalav).
+
+item(case_presentable_klipah_basar_bechalav).
+legal_category(case_presentable_klipah_basar_bechalav, presentable_piece).
+legal_category(case_presentable_klipah_basar_bechalav, basar_bechalav).
+legal_category(case_presentable_klipah_basar_bechalav, klipah_itself_presentable).
+
+item(case_kedei_netilah_strict).
+legal_category(case_kedei_netilah_strict, presentable_piece).
+legal_category(case_kedei_netilah_strict, kedei_netilah_only).
+legal_category(case_kedei_netilah_strict, strict_view).
+
+item(case_kedei_netilah_lenient).
+legal_category(case_kedei_netilah_lenient, presentable_piece).
+legal_category(case_kedei_netilah_lenient, kedei_netilah_only).
+legal_category(case_kedei_netilah_lenient, not_fit_for_honorable_serving).
+
+item(case_non_intrinsic_scope).
+legal_category(case_non_intrinsic_scope, presentable_piece).
+legal_category(case_non_intrinsic_scope, non_intrinsic_prohibition).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_actual(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_meat_milk_presentable_piece, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
+expected_normative(source_chain, case_double_rabbinic_basar_bechalav, double_rabbinic_basar_bechalav_nullified, claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified).
+expected_normative(source_chain, case_presentable_klipah_basar_bechalav, presentable_klipah_basar_bechalav_not_nullified_majority_view, claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified).
+expected_normative(source_chain, case_kedei_netilah_strict, kedei_netilah_presentable_strict_view, claim_yd_101_2_source_chain_kedei_netilah_dispute).
+expected_normative(source_chain, case_kedei_netilah_lenient, kedei_netilah_nullified_when_not_presentable_lenient_view, claim_yd_101_2_source_chain_kedei_netilah_dispute).
+expected_normative(mechaber, case_non_intrinsic_scope, non_intrinsic_prohibition_excluded_from_presentable_status, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition).
 
-forbidden_normative(mechaber, case_meat_milk_presentable_piece, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
+forbidden_normative(source_chain, case_double_rabbinic_basar_bechalav, rabbinic_basar_bechalav_can_be_intrinsic_presentable_status, claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic).
+forbidden_normative(rema, case_presentable_klipah_basar_bechalav, outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified).
+forbidden_normative(mechaber, case_non_intrinsic_scope, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -26,9 +52,12 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+forbidden_actual(World, Item, Outcome, Claim) :-
+  forbidden_normative(World, Item, Outcome, Claim),
+  actual_normative(World, Item, Outcome, Claim).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
+:- forbidden_actual(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

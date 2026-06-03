@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 26,
+    "statements": 173,
     "cache_hits": 0,
-    "cache_misses": 26
+    "cache_misses": 173
   },
   "ast": {
-    "rules": 15,
-    "queries": 2,
+    "rules": 153,
+    "queries": 5,
     "prob_queries": 0
   },
   "stratification": {
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 12
+    "sccs": 19
   },
   "optimizer": {
     "status": "ok",
@@ -29,10 +29,10 @@ exit_code: 0
     "status": "reported"
   },
   "magic_sets": {
-    "status": "disabled",
+    "status": "declined",
     "adorned_predicates": [],
     "generated_predicates": [],
-    "declined_reasons": []
+    "declined_reasons": ["no bound recursive query eligible for magic_sets"]
   },
   "probability": {
     "engine": "exact_ddnnf",
@@ -87,91 +87,1333 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:14f08b2514d3a455",
-      "head": "expected_support(rule_yd_101_2_intrinsic_presentable_piece_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)",
+      "rule_id": "rule:source:5:85f4eb41ba4cc483",
+      "head": "expected_claim(claim_yd_101_2_source_chain_intrinsic_examples)",
       "source_kind": "source",
       "source_span": "rule_index:5",
+      "generation_trace_hash": "85f4eb41ba4cc483",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:fa84356a6989ea72",
+      "head": "expected_claim(claim_yd_101_2_source_chain_basar_bechalav_one_body)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "fa84356a6989ea72",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:6e13bfa0e0e7e557",
+      "head": "expected_claim(claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "6e13bfa0e0e7e557",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:b89b068989e0e10e",
+      "head": "expected_claim(claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "b89b068989e0e10e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:d342ab7d3c0ac338",
+      "head": "expected_claim(claim_yd_101_2_source_chain_absorbed_taste_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "d342ab7d3c0ac338",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:06dd04a50f566115",
+      "head": "expected_claim(claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "06dd04a50f566115",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:5297ee5ae28ff7d6",
+      "head": "expected_claim(claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "5297ee5ae28ff7d6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:3ccb481b87b4156d",
+      "head": "expected_claim(claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "3ccb481b87b4156d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:8ff2d12044802269",
+      "head": "expected_claim(claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "8ff2d12044802269",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:88b2c11b924542e0",
+      "head": "expected_claim(claim_yd_101_2_source_chain_klipah_not_presentable_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "88b2c11b924542e0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:16cf2486286951d2",
+      "head": "expected_claim(claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "16cf2486286951d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:656935c302c4c20a",
+      "head": "expected_claim(claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "656935c302c4c20a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:c4911a632c4504cb",
+      "head": "expected_claim(claim_yd_101_2_source_chain_kedei_netilah_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "c4911a632c4504cb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:c215c72ba15b4b5f",
+      "head": "expected_claim(claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "c215c72ba15b4b5f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:c2125f2ba15864d0",
+      "head": "expected_claim(claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "c2125f2ba15864d0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:7e06bebac12d328d",
+      "head": "expected_claim(claim_yd_101_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "7e06bebac12d328d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:67736297d7c0d30d",
+      "head": "expected_claim(claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "67736297d7c0d30d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:c0ae9ab11f173116",
+      "head": "expected_claim(claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "c0ae9ab11f173116",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:eb25f6a5d5a8ff0b",
+      "head": "expected_claim(claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "eb25f6a5d5a8ff0b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:991f3ec190ffa744",
+      "head": "expected_claim(claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "991f3ec190ffa744",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:62020f038c14e344",
+      "head": "expected_claim(claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "62020f038c14e344",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:61ea07038c0043cb",
+      "head": "expected_claim(claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "61ea07038c0043cb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:61edab038c03904e",
+      "head": "expected_claim(claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "61edab038c03904e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:a18bacceecf4d736",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "a18bacceecf4d736",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:ca5008c3a21510ab",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "ca5008c3a21510ab",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:c91b68be7b0d0428",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "c91b68be7b0d0428",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:f39274b3319e4a2d",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "f39274b3319e4a2d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:c64c54accf256b2a",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "c64c54accf256b2a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:6fdf90a533b5963f",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "6fdf90a533b5963f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:991e3099e93d9f7c",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "991e3099e93d9f7c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:976f4c94c1cdc331",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "976f4c94c1cdc331",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:ea4cb409837a1fc5",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "ea4cb409837a1fc5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:15eda80fe48d5ce0",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "15eda80fe48d5ce0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:11dc6ff911924cb7",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "11dc6ff911924cb7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:04e868b0a32cf353",
+      "head": "expected_claim(claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "04e868b0a32cf353",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:04e510b0a32a27f4",
+      "head": "expected_claim(claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "04e510b0a32a27f4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:04e16cb0a326db71",
+      "head": "expected_claim(claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9)",
+      "source_kind": "source",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "04e16cb0a326db71",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:42:82cc07e153162fd4",
+      "head": "expected_claim(claim_yd_101_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:42",
+      "generation_trace_hash": "82cc07e153162fd4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:43:1dc670416ebf8af1",
+      "head": "expected_claim(claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "1dc670416ebf8af1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:44:1dca14416ec2d774",
+      "head": "expected_claim(claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "1dca14416ec2d774",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:14b289f676399b30",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "14b289f676399b30",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:c4c04aeaa047f370",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6)",
+      "source_kind": "source",
+      "source_span": "rule_index:46",
+      "generation_trace_hash": "c4c04aeaa047f370",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:47:353cc4f0fb15195b",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:47",
+      "generation_trace_hash": "353cc4f0fb15195b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:48:5e7b24e5b09cb5d8",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:48",
+      "generation_trace_hash": "5e7b24e5b09cb5d8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:49:326db0df4f2d805d",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:49",
+      "generation_trace_hash": "326db0df4f2d805d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:50:dac890d7b2b489da",
+      "head": "expected_claim(claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:50",
+      "generation_trace_hash": "dac890d7b2b489da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:51:0044d2a83d54584f",
+      "head": "expected_claim(claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:51",
+      "generation_trace_hash": "0044d2a83d54584f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:52:004ed2a83d5cacd4",
+      "head": "expected_claim(claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_6)",
+      "source_kind": "source",
+      "source_span": "rule_index:52",
+      "generation_trace_hash": "004ed2a83d5cacd4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:53:004baea83d5a39d1",
+      "head": "expected_claim(claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7)",
+      "source_kind": "source",
+      "source_span": "rule_index:53",
+      "generation_trace_hash": "004baea83d5a39d1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:54:e400c1ac0d7ae074",
+      "head": "expected_claim(claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:54",
+      "generation_trace_hash": "e400c1ac0d7ae074",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:55:e3e8b9ac0d6640fb",
+      "head": "expected_claim(claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:55",
+      "generation_trace_hash": "e3e8b9ac0d6640fb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:56:f429c13748284faa",
+      "head": "expected_claim(claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:56",
+      "generation_trace_hash": "f429c13748284faa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:57:f4265d3748256fe7",
+      "head": "expected_claim(claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:57",
+      "generation_trace_hash": "f4265d3748256fe7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:58:5fa1929730bfa1d8",
+      "head": "expected_claim(claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:58",
+      "generation_trace_hash": "5fa1929730bfa1d8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:59:5fa53a9730c2f527",
+      "head": "expected_claim(claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:59",
+      "generation_trace_hash": "5fa53a9730c2f527",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:60:5fa89e9730c5d4ea",
+      "head": "expected_claim(claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:60",
+      "generation_trace_hash": "5fa89e9730c5d4ea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:61:9c76db48fb960b73",
+      "head": "expected_claim(claim_yd_101_2_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:61",
+      "generation_trace_hash": "9c76db48fb960b73",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:62:c8231093c7d9281c",
+      "head": "expected_claim(claim_yd_101_2_chain_shulchan_arukh_yoreh_deah_60_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:62",
+      "generation_trace_hash": "c8231093c7d9281c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:63:b86e2404243ba082",
+      "head": "expected_claim(claim_yd_101_2_chain_arukh_hashulchan_yoreh_deah_69_83)",
+      "source_kind": "source",
+      "source_span": "rule_index:63",
+      "generation_trace_hash": "b86e2404243ba082",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:64:b3b386ab3efa0ccf",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:64",
+      "generation_trace_hash": "b3b386ab3efa0ccf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:65:c0a93b2e6b1883b7",
+      "head": "expected_claim(claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:65",
+      "generation_trace_hash": "c0a93b2e6b1883b7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:66:5c0777c432f9c6c0",
+      "head": "expected_claim(claim_yd_101_2_chain_rashash_on_mishnah_orlah_3_1_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:66",
+      "generation_trace_hash": "5c0777c432f9c6c0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:67:70b1c46527c4e5bd",
+      "head": "expected_claim(claim_yd_101_2_chain_tur_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:67",
+      "generation_trace_hash": "70b1c46527c4e5bd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:68:b1994c50d4400ee1",
+      "head": "expected_claim(claim_yd_101_2_chain_beit_yosef_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:68",
+      "generation_trace_hash": "b1994c50d4400ee1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:69:14f08b2514d3a455",
+      "head": "expected_support(rule_yd_101_2_intrinsic_presentable_piece_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)",
+      "source_kind": "source",
+      "source_span": "rule_index:69",
       "generation_trace_hash": "14f08b2514d3a455",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:41abb53445c9753a",
+      "rule_id": "rule:source:70:41abb53445c9753a",
       "head": "expected_support(rule_yd_101_2_absorbed_taste_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
+      "source_span": "rule_index:70",
       "generation_trace_hash": "41abb53445c9753a",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:cd7e9ec70f4b8cb1",
+      "rule_id": "rule:source:71:cd7e9ec70f4b8cb1",
       "head": "expected_support(rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:71",
       "generation_trace_hash": "cd7e9ec70f4b8cb1",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:c8ef39175adb721c",
+      "rule_id": "rule:source:72:c8ef39175adb721c",
       "head": "expected_support(rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:72",
       "generation_trace_hash": "c8ef39175adb721c",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:fbd451f52a9e6eee",
+      "rule_id": "rule:source:73:fbd451f52a9e6eee",
       "head": "expected_support(rule_yd_101_2_rema_outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:73",
       "generation_trace_hash": "fbd451f52a9e6eee",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:cb96a35358f5e888",
+      "rule_id": "rule:source:74:cb96a35358f5e888",
       "head": "expected_support(rule_yd_101_2_scope_excludes_non_intrinsic_prohibition, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:74",
       "generation_trace_hash": "cb96a35358f5e888",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:11:d86cf62bdfad150b",
+      "rule_id": "rule:source:75:731465a1dabb1e92",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_source_chain_intrinsic_examples)",
+      "source_kind": "source",
+      "source_span": "rule_index:75",
+      "generation_trace_hash": "731465a1dabb1e92",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:76:77aa1f3b5ab9955c",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_source_chain_basar_bechalav_one_body)",
+      "source_kind": "source",
+      "source_span": "rule_index:76",
+      "generation_trace_hash": "77aa1f3b5ab9955c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:77:02ae789a3845a462",
+      "head": "expected_support(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic)",
+      "source_kind": "source",
+      "source_span": "rule_index:77",
+      "generation_trace_hash": "02ae789a3845a462",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:78:ada2e392775b908e",
+      "head": "expected_support(rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified, claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:78",
+      "generation_trace_hash": "ada2e392775b908e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:79:7a2e4b2f4500a102",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_source_chain_absorbed_taste_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:79",
+      "generation_trace_hash": "7a2e4b2f4500a102",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:80:cb79d2446eb49f6a",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable, claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:80",
+      "generation_trace_hash": "cb79d2446eb49f6a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:81:910ad36085aad0a6",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:81",
+      "generation_trace_hash": "910ad36085aad0a6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:82:7080ab4bcfb70177",
+      "head": "expected_support(rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable, claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:82",
+      "generation_trace_hash": "7080ab4bcfb70177",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:83:9fa89577ce2afc42",
+      "head": "expected_support(rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified, claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:83",
+      "generation_trace_hash": "9fa89577ce2afc42",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:84:d45350e8083f4112",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:84",
+      "generation_trace_hash": "d45350e8083f4112",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:85:490223580de27b7e",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_source_chain_klipah_not_presentable_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:85",
+      "generation_trace_hash": "490223580de27b7e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:86:f4cde6bfd3a90780",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:86",
+      "generation_trace_hash": "f4cde6bfd3a90780",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:87:789a3bc0b1388f52",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute, claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:87",
+      "generation_trace_hash": "789a3bc0b1388f52",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:88:3f05f3d6e5ae7c3d",
+      "head": "expected_support(rule_yd_101_2_source_chain_kedei_netilah_strict_view, claim_yd_101_2_source_chain_kedei_netilah_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:88",
+      "generation_trace_hash": "3f05f3d6e5ae7c3d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:89:ff4bc127c0737365",
+      "head": "expected_support(rule_yd_101_2_source_chain_kedei_netilah_lenient_view, claim_yd_101_2_source_chain_kedei_netilah_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:89",
+      "generation_trace_hash": "ff4bc127c0737365",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:90:c3427dfaea25aa7d",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:90",
+      "generation_trace_hash": "c3427dfaea25aa7d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:91:d9b02f7ec6f3b066",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:91",
+      "generation_trace_hash": "d9b02f7ec6f3b066",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:92:7094b1c3d4d3928b",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:92",
+      "generation_trace_hash": "7094b1c3d4d3928b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:93:2b6320699dd7c593",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:93",
+      "generation_trace_hash": "2b6320699dd7c593",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:94:6eeecb47bb5424a4",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:94",
+      "generation_trace_hash": "6eeecb47bb5424a4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:95:659888ecbe585e02",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:95",
+      "generation_trace_hash": "659888ecbe585e02",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:96:0e7973030cf59b2a",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:96",
+      "generation_trace_hash": "0e7973030cf59b2a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:97:088c225b7e8174e6",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:97",
+      "generation_trace_hash": "088c225b7e8174e6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:98:96449aa942c1506d",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:98",
+      "generation_trace_hash": "96449aa942c1506d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:99:5331b8fba8d0b0d4",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:99",
+      "generation_trace_hash": "5331b8fba8d0b0d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:100:e979537e705a90ad",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:100",
+      "generation_trace_hash": "e979537e705a90ad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:101:85c510765c6176c5",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:101",
+      "generation_trace_hash": "85c510765c6176c5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:102:c085180a020e7955",
+      "head": "expected_support(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:102",
+      "generation_trace_hash": "c085180a020e7955",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:103:d1b8a9bbe93284ad",
+      "head": "expected_support(rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:103",
+      "generation_trace_hash": "d1b8a9bbe93284ad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:104:fb850f7edd75e01a",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:104",
+      "generation_trace_hash": "fb850f7edd75e01a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:105:da7d9e5902adf551",
+      "head": "expected_support(rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:105",
+      "generation_trace_hash": "da7d9e5902adf551",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:106:f34913c8e1ca52e4",
+      "head": "expected_support(rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:106",
+      "generation_trace_hash": "f34913c8e1ca52e4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:107:7c587d81479cdffe",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:107",
+      "generation_trace_hash": "7c587d81479cdffe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:108:ce77d5c25070ba38",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:108",
+      "generation_trace_hash": "ce77d5c25070ba38",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:109:9c7ae9a572014b36",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:109",
+      "generation_trace_hash": "9c7ae9a572014b36",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:110:05ce60e7aac4c6d2",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:110",
+      "generation_trace_hash": "05ce60e7aac4c6d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:111:ed29cf6d34e99d68",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:111",
+      "generation_trace_hash": "ed29cf6d34e99d68",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:112:725ae73e544784dd",
+      "head": "expected_support(rule_yd_101_2_source_chain_kedei_netilah_strict_view, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:112",
+      "generation_trace_hash": "725ae73e544784dd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:113:f8d09097827131e5",
+      "head": "expected_support(rule_yd_101_2_source_chain_kedei_netilah_lenient_view, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:113",
+      "generation_trace_hash": "f8d09097827131e5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:114:200fd2c82877020e",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7)",
+      "source_kind": "source",
+      "source_span": "rule_index:114",
+      "generation_trace_hash": "200fd2c82877020e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:115:203bb2c8289c0699",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8)",
+      "source_kind": "source",
+      "source_span": "rule_index:115",
+      "generation_trace_hash": "203bb2c8289c0699",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:116:2789e732c10c67b3",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9)",
+      "source_kind": "source",
+      "source_span": "rule_index:116",
+      "generation_trace_hash": "2789e732c10c67b3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:117:d960efc34fd6b916",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:117",
+      "generation_trace_hash": "d960efc34fd6b916",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:118:2e996294527091be",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:118",
+      "generation_trace_hash": "2e996294527091be",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:119:ef1772cfcdeb0af1",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable, claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:119",
+      "generation_trace_hash": "ef1772cfcdeb0af1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:120:79a0fcefd09cda85",
+      "head": "expected_support(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:120",
+      "generation_trace_hash": "79a0fcefd09cda85",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:121:93ad09e27d109500",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6)",
+      "source_kind": "source",
+      "source_span": "rule_index:121",
+      "generation_trace_hash": "93ad09e27d109500",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:122:e332e6948b7e3ec5",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:122",
+      "generation_trace_hash": "e332e6948b7e3ec5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:123:8cb7936b1729e4c5",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:123",
+      "generation_trace_hash": "8cb7936b1729e4c5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:124:2c316e320edf3b1e",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:124",
+      "generation_trace_hash": "2c316e320edf3b1e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:125:bd16b378925e7ca4",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:125",
+      "generation_trace_hash": "bd16b378925e7ca4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:126:8040fd6112932abf",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:126",
+      "generation_trace_hash": "8040fd6112932abf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:127:363939dd7f9485aa",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_6)",
+      "source_kind": "source",
+      "source_span": "rule_index:127",
+      "generation_trace_hash": "363939dd7f9485aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:128:90b35b0943d5d613",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified, claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7)",
+      "source_kind": "source",
+      "source_span": "rule_index:128",
+      "generation_trace_hash": "90b35b0943d5d613",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:129:45a7b2b392689409",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute, claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7)",
+      "source_kind": "source",
+      "source_span": "rule_index:129",
+      "generation_trace_hash": "45a7b2b392689409",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:130:e8b2cf51daf6ec24",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:130",
+      "generation_trace_hash": "e8b2cf51daf6ec24",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:131:4c6a347043559a93",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute, claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:131",
+      "generation_trace_hash": "4c6a347043559a93",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:132:64ae24e8db4971ef",
+      "head": "expected_support(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:132",
+      "generation_trace_hash": "64ae24e8db4971ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:133:94578731c41215f5",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:133",
+      "generation_trace_hash": "94578731c41215f5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:134:53d6656acb3e35e6",
+      "head": "expected_support(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3)",
+      "source_kind": "source",
+      "source_span": "rule_index:134",
+      "generation_trace_hash": "53d6656acb3e35e6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:135:ac1ff5789c261ad0",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4)",
+      "source_kind": "source",
+      "source_span": "rule_index:135",
+      "generation_trace_hash": "ac1ff5789c261ad0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:136:3e619e11bcee9eb2",
+      "head": "expected_support(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute, claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5)",
+      "source_kind": "source",
+      "source_span": "rule_index:136",
+      "generation_trace_hash": "3e619e11bcee9eb2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:137:d8625871cfd2bf43",
+      "head": "expected_support(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable, claim_yd_101_2_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:137",
+      "generation_trace_hash": "d8625871cfd2bf43",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:138:9644bacb221f3c0f",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_shulchan_arukh_yoreh_deah_60_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:138",
+      "generation_trace_hash": "9644bacb221f3c0f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:139:2f994a85b1b7d7b3",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_arukh_hashulchan_yoreh_deah_69_83)",
+      "source_kind": "source",
+      "source_span": "rule_index:139",
+      "generation_trace_hash": "2f994a85b1b7d7b3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:140:222241079b7a7414",
+      "head": "expected_support(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:140",
+      "generation_trace_hash": "222241079b7a7414",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:141:07d6b89b86086115",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:141",
+      "generation_trace_hash": "07d6b89b86086115",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:142:7f455f51d0c3bb8e",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_rashash_on_mishnah_orlah_3_1_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:142",
+      "generation_trace_hash": "7f455f51d0c3bb8e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:143:ec430f584b6e825e",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_tur_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:143",
+      "generation_trace_hash": "ec430f584b6e825e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:144:ecb201a3e22f9c5f",
+      "head": "expected_support(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_tur_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:144",
+      "generation_trace_hash": "ecb201a3e22f9c5f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:145:dbfddef590d69da0",
+      "head": "expected_support(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beit_yosef_yoreh_deah_101_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:145",
+      "generation_trace_hash": "dbfddef590d69da0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:146:8a8d5c31167d8b1b",
       "head": "actual_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:11",
-      "generation_trace_hash": "d86cf62bdfad150b",
+      "source_span": "rule_index:146",
+      "generation_trace_hash": "8a8d5c31167d8b1b",
       "support_relation_ids": ["source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:12:c5aae15398d1fdd1",
+      "rule_id": "rule:source:147:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:12",
+      "source_span": "rule_index:147",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:13:501319082174c573",
+      "rule_id": "rule:source:148:f8df725be448cfa6",
+      "head": "support_count(Claim, count(Rule))",
+      "source_kind": "source",
+      "source_span": "rule_index:148",
+      "generation_trace_hash": "f8df725be448cfa6",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:149:fc565b5dee7e6596",
+      "head": "source_dependency_closure(ClaimA, ClaimB)",
+      "source_kind": "source",
+      "source_span": "rule_index:149",
+      "generation_trace_hash": "fc565b5dee7e6596",
+      "support_relation_ids": ["source_dependency"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:150:0495ed29f31cf6d8",
+      "head": "source_dependency_closure(ClaimA, ClaimC)",
+      "source_kind": "source",
+      "source_span": "rule_index:150",
+      "generation_trace_hash": "0495ed29f31cf6d8",
+      "support_relation_ids": ["source_dependency", "source_dependency_closure"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:151:501319082174c573",
       "head": "missing_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:13",
+      "source_span": "rule_index:151",
       "generation_trace_hash": "501319082174c573",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:14:763a75bfaaf0df2e",
+      "rule_id": "rule:source:152:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:14",
+      "source_span": "rule_index:152",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
       "counterexample_relation_ids": []
@@ -192,6 +1434,30 @@ exit_code: 0
       "query": "supports_claim(Rule, Claim)",
       "answer_relation": "__xlog_query_1",
       "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:support_count(Claim, Count)",
+      "query": "support_count(Claim, Count)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": ["rule:source:148:f8df725be448cfa6"],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:4:source_dependency_closure(ClaimA, ClaimB)",
+      "query": "source_dependency_closure(ClaimA, ClaimB)",
+      "answer_relation": "__xlog_query_4",
+      "rule_ids": ["rule:source:149:fc565b5dee7e6596", "rule:source:150:0495ed29f31cf6d8"],
       "source_facts": [],
       "rejected_alternatives": []
     }

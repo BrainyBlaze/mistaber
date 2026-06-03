@@ -1,50 +1,720 @@
 slice_id: smicha86_u06_s101_seif_2
-generated_at: '2026-05-27T04:54:24Z'
+generated_at: '2026-06-03T10:27:17+00:00'
 claims:
-  - id: claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
-    source_ref: ref_yd_101_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:2"
-    source_span: "The presentable-piece rule applies only when the piece is forbidden by its own nature, such as neveilah or meat with milk."
-    normalized_claim: "A piece has presentable-piece status only when its prohibition is intrinsic to the piece itself."
-    claim_role: intrinsic_prohibition_condition
-    certainty: direct
-    rules:
-      - rule_yd_101_2_intrinsic_presentable_piece_status
-  - id: claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
-    source_ref: ref_yd_101_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:2"
-    source_span: "If it became forbidden because it absorbed forbidden taste and lacked sixty to nullify it, even according to the view that the piece itself becomes forbidden, it does not have presentable-piece law."
-    normalized_claim: "A piece forbidden only by absorbed forbidden taste lacks presentable-piece status even when there was not sixty-to-one nullification and even under the piece-becomes-forbidden view."
-    claim_role: absorbed_taste_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_2_absorbed_taste_lacks_presentable_status
-      - rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view
-  - id: claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
-    source_ref: ref_yd_101_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:2"
-    source_span: "Rema: even an unsalted piece is nullified because its prohibition is not from itself but from absorbed blood."
-    normalized_claim: "Rema holds that an unsalted piece is nullified because the prohibition comes from absorbed blood rather than the piece itself."
-    claim_role: rema_absorbed_blood_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
-  - id: claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
-    source_ref: ref_yd_101_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:2"
-    source_span: "Rema: any piece forbidden only to the depth of peeling is nullified because the peel is not fit for honorable serving."
-    normalized_claim: "Rema holds that an outer-layer-only prohibition is nullified because the forbidden layer is not fit for honorable serving."
-    claim_role: rema_outer_layer_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_2_rema_outer_layer_only_prohibition_nullified
-  - id: claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
-    source_ref: ref_yd_101_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:2"
-    source_span: "The seif contrasts intrinsic prohibition with absorbed or layer-only prohibition."
-    normalized_claim: "The seif narrows presentable-piece non-nullification by excluding non-intrinsic prohibitions."
-    claim_role: application_scope
-    certainty: direct
-    rules:
-      - rule_yd_101_2_scope_excludes_non_intrinsic_prohibition
+- id: claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
+  source_ref: ref_yd_101_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: A presentable piece has non-nullification status only when its
+    prohibition is intrinsic to the piece itself.
+  claim_role: intrinsic_prohibition_condition
+  certainty: direct_refined_by_source_chain
+  rules:
+  - rule_yd_101_2_intrinsic_presentable_piece_status
+  second_pass_disposition: refined
+  second_pass_outcome: kept as the Mechaber base rule and narrowed by source-chain
+    examples and exclusions
+- id: claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
+  source_ref: ref_yd_101_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: A piece forbidden only by absorbed forbidden taste lacks presentable-piece
+    status even without sixty and even under the piece-becomes-forbidden view.
+  claim_role: absorbed_taste_exclusion
+  certainty: direct_refined_by_source_chain
+  rules:
+  - rule_yd_101_2_absorbed_taste_lacks_presentable_status
+  - rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view
+  second_pass_disposition: split
+  second_pass_outcome: split into absorbed-taste, chaticha-naaseit-neveilah, and absorbed
+    meat-and-milk propagation boundaries
+- id: claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
+  source_ref: ref_yd_101_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: Rema holds that an unsalted piece is nullified because its prohibition
+    is absorbed blood, not intrinsic piece prohibition.
+  claim_role: rema_absorbed_blood_exclusion
+  certainty: direct_refined_by_source_chain
+  rules:
+  - rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
+  second_pass_disposition: refined
+  second_pass_outcome: preserved and reinforced with Kaf HaChayim, Peri Megadim, and
+    Arukh HaShulchan cross-reference sources
+- id: claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
+  source_ref: ref_yd_101_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: Rema holds that an outer-layer-only prohibition is nullified where
+    the forbidden layer is not fit for honorable serving.
+  claim_role: rema_outer_layer_exclusion
+  certainty: direct_refined_by_source_chain
+  rules:
+  - rule_yd_101_2_rema_outer_layer_only_prohibition_nullified
+  second_pass_disposition: split
+  second_pass_outcome: split between nonpresentable klipah nullification and the later
+    dispute over a presentable forbidden layer
+- id: claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
+  source_ref: ref_yd_101_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: The seif narrows presentable-piece non-nullification by excluding
+    prohibitions that are only absorbed, blood-based, or layer-only.
+  claim_role: application_scope
+  certainty: direct_refined_by_source_chain
+  rules:
+  - rule_yd_101_2_scope_excludes_non_intrinsic_prohibition
+  second_pass_disposition: refined
+  second_pass_outcome: preserved as a source-chain scope rule with explicit non-intrinsic
+    categories
+- id: claim_yd_101_2_source_chain_intrinsic_examples
+  source_ref: ref_yd_101_2_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: Tur and the seif identify neveilah and meat with milk as the intrinsic-prohibition
+    examples for presentable-piece status.
+  claim_role: intrinsic_examples
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_source_chain_basar_bechalav_one_body
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:3:1
+  normalized_claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim explain
+    that meat and milk become one intrinsic body because each component was permitted
+    alone and the combination creates the prohibition.
+  claim_role: basar_bechalav_intrinsic_body
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:14:1
+  normalized_claim: Kaf HaChayim and Peri Megadim record that even rabbinic meat-and-milk
+    combinations can count as intrinsic meat-and-milk for presentable-piece status.
+  claim_role: rabbinic_basar_bechalav_intrinsic
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+- id: claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:15:1
+  normalized_claim: Kaf HaChayim records a boundary that double-rabbinic meat-and-milk
+    is nullified according to all.
+  claim_role: double_rabbinic_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+- id: claim_yd_101_2_source_chain_absorbed_taste_not_presentable
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:4:1
+  normalized_claim: Shakh, Taz, Beer HaGolah, Kaf HaChayim, Peri Megadim, and Rashash
+    explain that absorbed prohibition is not itself fit for honorable serving.
+  claim_role: absorbed_taste_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:19:1
+  normalized_claim: Later authorities distinguish intrinsic meat-and-milk from other
+    pieces that merely absorbed meat-and-milk taste; the propagated absorbed taste
+    is not presentable-piece status.
+  claim_role: absorbed_basar_bechalav_propagation
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+- id: claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:16:1
+  normalized_claim: 'Kaf HaChayim, Kereti, Nekudot HaKesef, and Peri Megadim preserve
+    a cheese boundary: cheese made as a prohibited body from sufficient treifah milk
+    or by the non-Jewish-cheese decree can have presentable-piece status.'
+  claim_role: cheese_intrinsic_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable
+- id: claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:17:1
+  normalized_claim: 'Kaf HaChayim distinguishes cheese made by a Jew from gentile
+    milk not milked for cheesemaking: it is not born in prohibition and the possible
+    impure milk is not fit for honorable serving.'
+  claim_role: gentile_milk_cheese_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+- id: claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:20:1
+  normalized_claim: Kaf HaChayim, Peri Megadim, and Arukh HaShulchan explain that
+    an unsalted piece is nullified because the prohibition is absorbed blood and the
+    blood is not fit for honorable serving.
+  claim_role: absorbed_blood_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_source_chain_klipah_not_presentable_nullified
+  source_ref: ref_yd_101_2_kereti_on_shulchan_arukh_yoreh_deah_101_6
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 101:6
+  normalized_claim: Rema's outer-layer rule is preserved where the forbidden klipah
+    itself is not fit for honorable serving.
+  claim_role: klipah_nonpresentable_boundary
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_klipah_not_presentable_nullified
+- id: claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:6:1
+  normalized_claim: Shakh, Kaf HaChayim, and Peri Megadim record the stricter view
+    that if the forbidden layer itself is presentable, especially in meat-and-milk,
+    it is not nullified.
+  claim_role: klipah_presentable_majority
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+- id: claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+  source_ref: ref_yd_101_2_peleti_on_shulchan_arukh_yoreh_deah_101_4
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 101:4
+  normalized_claim: Peleti and Mateh Yehonatan preserve a lenient dispute over whether
+    a layer-only prohibition should receive presentable-piece non-nullification.
+  claim_role: klipah_presentable_dispute
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+- id: claim_yd_101_2_source_chain_kedei_netilah_dispute
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:22:1
+  normalized_claim: 'Kaf HaChayim records a further dispute over a prohibition extending
+    to kedei netilah: some treat it as presentable-piece status, while Chochmat Adam
+    nullifies it if not fit for honorable serving.'
+  claim_role: kedei_netilah_dispute
+  certainty: source_chain
+  rules:
+  - rule_yd_101_2_source_chain_kedei_netilah_strict_view
+  - rule_yd_101_2_source_chain_kedei_netilah_lenient_view
+- id: claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 101:3 supports this
+    source-chain claim: basar bechalav becomes one intrinsic body'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4
+  source_ref: ref_yd_101_2_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:4
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 101:4 supports this
+    source-chain claim: absorbed taste is not presentable-piece status and cheese
+    cases require boundaries'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/turei_zahav_on_shulchan_arukh_yoreh_deah_101_4.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2
+  source_ref: ref_yd_101_2_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 101:2
+  normalized_claim: 'Yad Avraham on Shulchan Arukh, Yoreh Deah 101:2 supports this
+    source-chain claim: outer-layer prohibition can arise intrinsically but remains
+    a layer-boundary case'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/yad_avraham_on_shulchan_arukh_yoreh_deah_101_2.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_not_presentable_nullified
+- id: claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:3:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:3:1 supports
+    this source-chain claim: meat and milk combine into one prohibited body'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:4:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:4:1 supports
+    this source-chain claim: absorbed prohibition is not fit for honorable serving'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:5:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:5:1 supports
+    this source-chain claim: unsalted-piece rule points back to the absorbed-blood
+    treatment'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1
+  source_ref: ref_yd_101_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:6:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 101:6:1 supports
+    this source-chain claim: presentable klipah can be non-nullified according to
+    the strict layer view'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+- id: claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 101:3 supports this
+    source-chain claim: repeats Taz''s meat-and-milk one-body rationale'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4
+  source_ref: ref_yd_101_2_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:4
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 101:4 supports this
+    source-chain claim: absorbed taste and cheese-boundary discussion'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_101_4.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5
+  source_ref: ref_yd_101_2_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:5
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 101:5 supports this
+    source-chain claim: summarizes the klipah strict/lenient split'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/baer_hetev_on_shulchan_arukh_yoreh_deah_101_5.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:12:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:12:1 supports
+    this source-chain claim: neveilah remains presentable even if lean or died naturally'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:13:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:13:1 supports
+    this source-chain claim: meat-and-milk one-body rationale'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:14:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:14:1 supports
+    this source-chain claim: rabbinic meat-and-milk can count as intrinsic'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1.json
+  rules:
+  - rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:15:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:15:1 supports
+    this source-chain claim: double-rabbinic meat-and-milk nullification boundary'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1.json
+  rules:
+  - rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:16:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:16:1 supports
+    this source-chain claim: treifah-milk and non-Jewish cheese can be presentable
+    status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1.json
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:17:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:17:1 supports
+    this source-chain claim: Jew-made cheese from gentile milk not born in prohibition
+    nullifies'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1.json
+  rules:
+  - rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:18:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:18:1 supports
+    this source-chain claim: absorbed taste lacks presentable-piece status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:19:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:19:1 supports
+    this source-chain claim: absorbed meat-and-milk taste does not propagate presentable
+    status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:20:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:20:1 supports
+    this source-chain claim: unsalted meat is absorbed blood, not intrinsic prohibition'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:21:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:21:1 supports
+    this source-chain claim: presentable klipah majority strict view and Peleti leniency'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  - rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:22:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 101:22:1 supports
+    this source-chain claim: kedei-netilah strict and lenient views'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1.json
+  rules:
+  - rule_yd_101_2_source_chain_kedei_netilah_strict_view
+  - rule_yd_101_2_source_chain_kedei_netilah_lenient_view
+- id: claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7
+  source_ref: ref_yd_101_2_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 101:7
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 101:7 supports this
+    source-chain claim: Talmudic limitation to enumerated intrinsic cases'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_101_7.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8
+  source_ref: ref_yd_101_2_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 101:8
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 101:8 supports this
+    source-chain claim: neveilah source attribution'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_101_8.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9
+  source_ref: ref_yd_101_2_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 101:9
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 101:9 supports this
+    source-chain claim: meat-and-milk source attribution'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/beur_hagra_on_shulchan_arukh_yoreh_deah_101_9.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 101:3 supports
+    this source-chain claim: Rosh, Rashba, Ran, and other authorities support absorbed-prohibition
+    boundary'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2
+  source_ref: ref_yd_101_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: 'Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 101:2 supports
+    this source-chain claim: neveilah remains presentable even with weakness or death'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 101:3 supports
+    this source-chain claim: case where meat-and-milk is absorbed into dough is nullified
+    as absorbed prohibition'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 101:3:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Mishbezot Zahav 101:3:1 supports
+    this source-chain claim: rabbinic meat-and-milk status and one-body rationale'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1.json
+  rules:
+  - rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 101:4:1-6
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Mishbezot Zahav 101:4:1-6 supports
+    this source-chain claim: cheese, maamid, and absorbed-prohibition boundaries'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6.json
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 101:3:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 101:3:1 supports
+    this source-chain claim: meat-and-milk one-body rule'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_101_3_1.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 101:4:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 101:4:1 supports
+    this source-chain claim: absorbed meat-and-milk propagation does not create presentable
+    status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_101_4_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 101:5:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 101:5:1 supports
+    this source-chain claim: unsalted piece was not a separate prohibited body before
+    mixture'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_101_5_1.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1
+  source_ref: ref_yd_101_2_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 101:6:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 101:6:1 supports
+    this source-chain claim: strict klipah view in meat-and-milk'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peri_megadim_on_yoreh_deah_siftei_daat_101_6_1.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+- id: claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_5
+  source_ref: ref_yd_101_2_kereti_on_shulchan_arukh_yoreh_deah_101_5
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 101:5
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 101:5 supports this source-chain
+    claim: cheese from treifah milk and non-Jewish cheese decree boundaries'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_101_5.json
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+- id: claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_6
+  source_ref: ref_yd_101_2_kereti_on_shulchan_arukh_yoreh_deah_101_6
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 101:6
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 101:6 supports this source-chain
+    claim: nonpresentable klipah nullifies'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_101_6.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_not_presentable_nullified
+- id: claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7
+  source_ref: ref_yd_101_2_kereti_on_shulchan_arukh_yoreh_deah_101_7
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 101:7
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 101:7 supports this source-chain
+    claim: presentable klipah strict view with Peleti leniency noted'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/kereti_on_shulchan_arukh_yoreh_deah_101_7.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  - rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+- id: claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_peleti_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Peleti on Shulchan Arukh, Yoreh De''ah 101:3 supports this source-chain
+    claim: cheese and maamid boundary analysis'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peleti_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+- id: claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_4
+  source_ref: ref_yd_101_2_peleti_on_shulchan_arukh_yoreh_deah_101_4
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 101:4
+  normalized_claim: 'Peleti on Shulchan Arukh, Yoreh De''ah 101:4 supports this source-chain
+    claim: lenient klipah dispute'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/peleti_on_shulchan_arukh_yoreh_deah_101_4.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+- id: claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2
+  source_ref: ref_yd_101_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 101:2
+  normalized_claim: 'Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De''ah 101:2 supports
+    this source-chain claim: rabbinic meat-and-milk can still be presentable-piece
+    status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2.json
+  rules:
+  - rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+- id: claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De''ah 101:3 supports
+    this source-chain claim: maamid with nevelah stomach is not necessarily intrinsic
+    meat-and-milk'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3
+  source_ref: ref_yd_101_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 101:3
+  normalized_claim: 'Mateh Yehonatan on Shulchan Arukh, Yoreh De''ah 101:3 supports
+    this source-chain claim: meat-and-milk mixture and benefit/identification boundaries'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3.json
+  rules:
+  - rule_yd_101_2_source_chain_basar_bechalav_one_body
+- id: claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4
+  source_ref: ref_yd_101_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 101:4
+  normalized_claim: 'Mateh Yehonatan on Shulchan Arukh, Yoreh De''ah 101:4 supports
+    this source-chain claim: unsalted-neveilah and presentability-before-Jews discussion'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5
+  source_ref: ref_yd_101_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 101:5
+  normalized_claim: 'Mateh Yehonatan on Shulchan Arukh, Yoreh De''ah 101:5 supports
+    this source-chain claim: Rema''s klipah leniency against stricter layer views'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5.json
+  rules:
+  - rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+- id: claim_yd_101_2_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1
+  source_ref: ref_yd_101_2_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 101:1
+  normalized_claim: 'Nekudot HaKesef on Shulchan Arukh, Yoreh De''ah 101:1 supports
+    this source-chain claim: rejects Taz''s broad absorbed-cheese leniency and supports
+    cheese born in prohibition as intrinsic'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/linked/nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1.json
+  rules:
+  - rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+- id: claim_yd_101_2_chain_shulchan_arukh_yoreh_deah_60_1
+  source_ref: ref_yd_101_2_shulchan_arukh_yoreh_deah_60_1
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 60:1
+  normalized_claim: 'Shulchan Arukh, Yoreh De''ah 60:1 supports this source-chain
+    claim: cross-ref for animal fed forbidden substances versus intrinsic piece prohibition'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/shulchan_arukh_yoreh_deah_60_1.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+- id: claim_yd_101_2_chain_arukh_hashulchan_yoreh_deah_69_83
+  source_ref: ref_yd_101_2_arukh_hashulchan_yoreh_deah_69_83
+  sefaria_ref: Arukh HaShulchan, Yoreh De'ah 69:83
+  normalized_claim: 'Arukh HaShulchan, Yoreh De''ah 69:83 supports this source-chain
+    claim: unsalted piece nullifies because blood is absorbed and not presentable'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/arukh_hashulchan_yoreh_deah_69_83.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 69:229:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 69:229:1 supports
+    this source-chain claim: absorbed blood is not honorable-serving status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1.json
+  rules:
+  - rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+- id: claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1
+  source_ref: ref_yd_101_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 105:109:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 105:109:1 supports
+    this source-chain claim: absorbed milk in pieces is not presentable-piece status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_rashash_on_mishnah_orlah_3_1_1
+  source_ref: ref_yd_101_2_rashash_on_mishnah_orlah_3_1_1
+  sefaria_ref: Rashash on Mishnah Orlah 3:1:1
+  normalized_claim: 'Rashash on Mishnah Orlah 3:1:1 supports this source-chain claim:
+    cross-domain absorption analogy distinguishing absorbed value from the item itself'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/rashash_on_mishnah_orlah_3_1_1.json
+  rules:
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_tur_yoreh_deah_101_1
+  source_ref: ref_yd_101_2_tur_yoreh_deah_101_1
+  sefaria_ref: Tur, Yoreh De'ah 101:1
+  normalized_claim: 'Tur, Yoreh De''ah 101:1 supports this source-chain claim: upstream
+    source for intrinsic prohibition and absorbed-taste exclusion'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/tur_yoreh_deah_101_1.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
+  - rule_yd_101_2_source_chain_absorbed_taste_not_presentable
+- id: claim_yd_101_2_chain_beit_yosef_yoreh_deah_101_1
+  source_ref: ref_yd_101_2_beit_yosef_yoreh_deah_101_1
+  sefaria_ref: Beit Yosef, Yoreh De'ah 101:1
+  normalized_claim: 'Beit Yosef, Yoreh De''ah 101:1 supports this source-chain claim:
+    upstream sugya and posek chain for presentable-piece status'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  text_artifact: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/evidence/smicha86/u06/yd_101/seif_2/sources/upstream/beit_yosef_yoreh_deah_101_1.json
+  rules:
+  - rule_yd_101_2_source_chain_intrinsic_examples
 open_questions: []
