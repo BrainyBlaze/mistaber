@@ -1,22 +1,128 @@
 slice_id: smicha86_u05_s99_seif_3
-generated_at: '2026-05-27T00:08:45Z'
+generated_at: '2026-06-03T01:14:14+00:00'
 claims:
-  - id: claim_yd_99_3_mechaber_absorbed_piece_joins_heter
-    source_ref: ref_yd_99_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:3"
-    source_span: "In other prohibitions besides meat with milk, a piece that absorbed prohibition joins to nullify the prohibition."
-    normalized_claim: "For non-meat-and-milk prohibitions, Mechaber counts a piece that absorbed issur together with the permitted side for nullifying the original prohibition."
-    claim_role: mechaber_absorbed_piece_joins_heter_for_other_issurim
-    certainty: direct
-    rules:
-      - rule_yd_99_3_mechaber_absorbed_piece_joins_heter
-  - id: claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
-    source_ref: ref_yd_99_3
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:3"
-    source_span: "Rema says the practice is not so, because we hold that in all prohibitions chaticha naasis neveilah applies."
-    normalized_claim: "Rema's accepted custom does not count the absorbed piece with the permitted side, because chaticha naasis neveilah applies in all prohibitions."
-    claim_role: rema_custom_cnan_blocks_absorbed_piece_joining_heter
-    certainty: direct
-    rules:
-      - rule_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+- id: claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  source_ref: ref_yd_99_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:3
+  source_span: In other prohibitions besides meat with milk, a piece that absorbed
+    prohibition joins to nullify the prohibition.
+  normalized_claim: For other prohibitions outside meat with milk, Mechaber counts
+    the absorbed permitted piece with the permitted side to nullify the original absorbed
+    prohibition.
+  claim_role: mechaber_absorbed_piece_joins_heter_for_other_issurim
+  certainty: direct
+  rules:
+  - rule_yd_99_3_mechaber_absorbed_piece_joins_heter
+- id: claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  source_ref: ref_yd_99_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 99:3
+  source_span: Rema says the practice is not so, because in all prohibitions chaticha
+    naasis neveilah applies.
+  normalized_claim: Rema's accepted custom does not count the absorbed piece with
+    heter because chanan applies in all prohibitions.
+  claim_role: rema_custom_cnan_blocks_absorbed_piece_joining_heter
+  certainty: direct
+  rules:
+  - rule_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+- id: claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  source_ref: ref_yd_99_3_shakh_4
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:4:1
+  source_span: The absorbed piece joins to nullify, but the piece itself remains forbidden
+    because the issur in it is not fully expelled.
+  normalized_claim: Even when Mechaber counts the absorbed piece into sixty, the piece
+    itself remains forbidden.
+  claim_role: absorbed_piece_itself_remains_forbidden_after_nullification
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_piece_itself_remains_forbidden
+- id: claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  source_ref: ref_yd_99_3_kaf_17
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:17:1
+  source_span: If the absorbed issur amount is known, the rest of the piece joins
+    the heter to nullify that absorbed amount.
+  normalized_claim: Known absorbed issur is measured against that known amount, with
+    the remaining permitted body joining the heter side.
+  claim_role: known_absorbed_issur_amount_controls_measurement
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+- id: claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+  source_ref: ref_yd_99_3_kaf_17
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:17:1
+  source_span: Where the absorbed measure is unknown, the whole piece is treated as
+    the measurement problem.
+  normalized_claim: Unknown absorbed amount requires measuring against the whole piece
+    or its possible absorption scope.
+  claim_role: unknown_absorbed_amount_requires_whole_piece_measure
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+- id: claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  source_ref: ref_yd_99_3_kaf_18
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:18:1
+  source_span: The Rema practice requires sixty against the whole piece, and the piece
+    itself remains forbidden.
+  normalized_claim: Ashkenazi practice requires sixty against the whole absorbed piece
+    under chanan in all prohibitions.
+  claim_role: ashkenazi_practice_requires_sixty_against_whole_piece
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+- id: claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  source_ref: ref_yd_99_3_kaf_19
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:19:1
+  source_span: Ashkenazim follow chanan in all prohibitions, but Sephardim follow
+    Shulchan Arukh and apply chanan only to meat with milk.
+  normalized_claim: Sephardi practice follows Mechaber's no-chanan rule for other
+    prohibitions.
+  claim_role: sephardi_practice_counts_absorbed_piece_with_heter
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+- id: claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+  source_ref: ref_yd_99_3_peri_4
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 99:4:1
+  source_span: Where there was sixty with the absorbed piece against the issur and
+    a later spill creates doubt whether there is sixty against the piece, the doubt
+    is lenient because chanan in other prohibitions is rabbinic.
+  normalized_claim: A spill-created doubt after original sixty is treated leniently
+    because chanan in other prohibitions is rabbinic.
+  claim_role: spilled_doubt_lenient_due_cnan_derabbanan
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+- id: claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  source_ref: ref_yd_99_3_peri_5
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 99:5:1-3
+  source_span: Absorption that occurred while still permitted, such as chametz before
+    its prohibition time or onions cut with a dairy knife before meat, can join and
+    does not trigger chanan.
+  normalized_claim: Pre-prohibition absorbed heter can join the heter side without
+    triggering Rema's chanan rule.
+  claim_role: pre_prohibition_absorbed_heter_piece_joins_without_chanan
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+- id: claim_yd_99_3_source_chain_meat_milk_exception_basis
+  source_ref: ref_yd_99_3_sa_92
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 92
+  source_span: Shulchan Arukh limits chanan to meat with milk while Rema records the
+    custom to apply it to all prohibitions.
+  normalized_claim: YD 92 supplies the meat-with-milk exception and Rema's all-prohibitions
+    chanan background for YD 99:3.
+  claim_role: meat_milk_exception_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_meat_milk_exception_basis
+- id: claim_yd_99_3_source_chain_rashba_reb_ephraim_basis
+  source_ref: ref_yd_99_3_beer_hagolah_5
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 99:5
+  source_span: Be'er HaGolah cites Rashba responsum 494 and Rabbenu Ephraim as the
+    source basis.
+  normalized_claim: The Mechaber-side source basis is identified as Rashba responsum
+    494 and Rabbenu Ephraim.
+  claim_role: rashba_reb_ephraim_source_basis
+  certainty: source_chain
+  rules:
+  - rule_yd_99_3_source_chain_rashba_reb_ephraim_basis
 open_questions: []
