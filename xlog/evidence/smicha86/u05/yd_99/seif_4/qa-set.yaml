@@ -1,46 +1,172 @@
 slice_id: smicha86_u05_s99_seif_4
-generated_at: '2026-05-27T00:35:26Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T01:30:35+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/positive.xlog
-    purpose: "Sauce, sediment, and pieces count in the measurement; same-kind pot-wall absorption counts by estimate."
-    source_claims:
-      - claim_yd_99_4_measure_sauce_sediment_pieces
-      - claim_yd_99_4_same_kind_pot_wall_absorption_counts
-    expected_outputs:
-      - "normative_outcome(mechaber, case_present_components, sauce_sediment_pieces_count_in_measurement, claim_yd_99_4_measure_sauce_sediment_pieces)"
-      - "normative_outcome(mechaber, case_same_kind_pot_wall_absorption, pot_wall_absorption_counts_by_estimate, claim_yd_99_4_same_kind_pot_wall_absorption_counts)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/negative.xlog
-    purpose: "Missing measurement context, different-kind pot-wall absorption, or same-kind absorption without estimate prevents this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/boundary.xlog
-    purpose: "Diminished heter is measured as presently before us; matter lost by fire is excluded."
-    source_claims:
-      - claim_yd_99_4_present_state_measurement_after_reduction
-      - claim_yd_99_4_fire_loss_excluded_from_measurement
-    expected_outputs:
-      - "normative_outcome(mechaber, case_diminished_different_kind_present_state, measure_as_present_before_us, claim_yd_99_4_present_state_measurement_after_reduction)"
-      - "normative_outcome(mechaber, case_fire_loss_excluded, fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/conflict.xlog
-    purpose: "The seif states measurement cases without an authority dispute."
-    source_claims: []
-    expected_outputs: []
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_99_4_measure_sauce_sediment_pieces
-      - claim_yd_99_4_present_state_measurement_after_reduction
-      - claim_yd_99_4_same_kind_pot_wall_absorption_counts
-      - claim_yd_99_4_fire_loss_excluded_from_measurement
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_99_4, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_4/positive.xlog
+  purpose: Direct component and same-kind rules plus current-sixty and vapor source-chain
+    cases are produced.
+  source_claims:
+  - claim_yd_99_4_measure_sauce_sediment_pieces
+  - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+  - claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah
+  - claim_yd_99_4_source_chain_vapor_loss_subtracted
+  expected_outputs:
+  - expected_normative(mechaber, case_present_components, sauce_sediment_pieces_count_in_measurement,
+    claim_yd_99_4_measure_sauce_sediment_pieces)
+  - expected_normative(mechaber, case_same_kind_pot_wall_absorption, pot_wall_absorption_counts_by_estimate,
+    claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_normative(source_chain, case_current_sixty_unknown_fall_amount, current_sixty_suffices_when_fall_amount_unknown,
+    claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah)
+  - expected_normative(source_chain, case_vapor_loss_measurement, vapor_loss_subtracted_from_sixty_measurement,
+    claim_yd_99_4_source_chain_vapor_loss_subtracted)
+  - expected_normative(World, Item, Outcome, Claim),
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_4/negative.xlog
+  purpose: Missing context, wrong mixture type, and missing estimate markers do not
+    trigger this seif.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_4/boundary.xlog
+  purpose: Source-chain boundaries cover pot estimates, shrinkage, swelling, vapor,
+    and current/initial sixty distinctions.
+  source_claims:
+  - claim_yd_99_4_measure_sauce_sediment_pieces
+  - claim_yd_99_4_present_state_measurement_after_reduction
+  - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+  - claim_yd_99_4_fire_loss_excluded_from_measurement
+  - claim_yd_99_4_source_chain_talmud_pot_absorbed_basis
+  - claim_yd_99_4_source_chain_rambam_estimate_basis
+  - claim_yd_99_4_source_chain_no_pot_wall_estimate_practice
+  - claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate
+  - claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah
+  - claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict
+  - claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional
+  - claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit
+  - claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits
+  - claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden
+  - claim_yd_99_4_source_chain_vapor_loss_subtracted
+  - claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure
+  - claim_yd_99_4_source_chain_swollen_issur_current_measure
+  - claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient
+  expected_outputs:
+  - expected_normative(mechaber, case_diminished_different_kind_present_state, measure_as_present_before_us,
+    claim_yd_99_4_present_state_measurement_after_reduction)
+  - expected_normative(mechaber, case_fire_loss_excluded, fire_loss_excluded_from_measurement,
+    claim_yd_99_4_fire_loss_excluded_from_measurement)
+  - expected_normative(mechaber, case_later_practice_no_pot_wall_estimate, pot_wall_absorption_counts_by_estimate,
+    claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_normative(later_practice, case_later_practice_no_pot_wall_estimate, measure_only_present_food_without_pot_wall_estimate,
+    claim_yd_99_4_source_chain_no_pot_wall_estimate_practice)
+  - expected_normative(mechaber, case_pressing_need_same_kind_estimate, pot_wall_absorption_counts_by_estimate,
+    claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_normative(peri_megadim, case_pressing_need_same_kind_estimate, pressing_need_same_kind_pot_wall_estimate_may_join,
+    claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate)
+  - expected_normative(source_chain, case_soft_melting_unknown_fall_amount, soft_melting_issur_unknown_fall_remains_prohibited,
+    claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict)
+  - expected_normative(source_chain, case_known_initial_sixty_no_current_issur, known_initial_sixty_presumes_proportional_diminution,
+    claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional)
+  - expected_normative(source_chain, case_initial_no_sixty_later_shrink, initial_no_sixty_not_rescued_by_later_shrinkage,
+    claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit)
+  - expected_normative(source_chain, case_current_no_sixty_after_heter_shrink, current_no_sixty_after_heter_shrink_prohibits,
+    claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits)
+  - expected_normative(source_chain, case_pot_absorbs_after_forbidden, pot_becomes_forbidden_after_absorbing_prohibited_mixture,
+    claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden)
+  - expected_normative(yad_avraham, case_certain_issur_shrank_taste_remains, certain_issur_shrinkage_uses_initial_issur_measure,
+    claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure)
+  - expected_normative(yad_avraham, case_swelled_issur_spill_doubt, swollen_issur_measured_as_current,
+    claim_yd_99_4_source_chain_swollen_issur_current_measure)
+  - expected_normative(yad_avraham, case_swelled_issur_spill_doubt, spill_doubt_against_swelled_issur_lenient,
+    claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient)
+  - expected_normative(World, Item, Outcome, Claim),
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_4/conflict.xlog
+  purpose: The direct same-kind pot-wall estimate and later-practice no-estimate position
+    remain queryable as a dispute.
+  source_claims:
+  - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+  - claim_yd_99_4_source_chain_no_pot_wall_estimate_practice
+  expected_outputs:
+  - expected_normative(mechaber, case_pot_wall_estimate_dispute, pot_wall_absorption_counts_by_estimate,
+    claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_normative(later_practice, case_pot_wall_estimate_dispute, measure_only_present_food_without_pot_wall_estimate,
+    claim_yd_99_4_source_chain_no_pot_wall_estimate_practice)
+  - expected_conflict(claim_yd_99_4_same_kind_pot_wall_absorption_counts, claim_yd_99_4_source_chain_no_pot_wall_estimate_practice,
+    pot_wall_estimate_practice_dispute)
+  - expected_normative(World, Item, Outcome, Claim),
+  - expected_conflict(ClaimA, ClaimB, Reason),
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog
+  purpose: All direct and source-chain claims plus rule support facts are queryable.
+  source_claims:
+  - claim_yd_99_4_measure_sauce_sediment_pieces
+  - claim_yd_99_4_present_state_measurement_after_reduction
+  - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+  - claim_yd_99_4_fire_loss_excluded_from_measurement
+  - claim_yd_99_4_source_chain_kefah_definition
+  - claim_yd_99_4_source_chain_talmud_pot_absorbed_basis
+  - claim_yd_99_4_source_chain_rambam_estimate_basis
+  - claim_yd_99_4_source_chain_no_pot_wall_estimate_practice
+  - claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate
+  - claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah
+  - claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict
+  - claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional
+  - claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit
+  - claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits
+  - claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden
+  - claim_yd_99_4_source_chain_vapor_loss_subtracted
+  - claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure
+  - claim_yd_99_4_source_chain_swollen_issur_current_measure
+  - claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient
+  expected_outputs:
+  - expected_claim(claim_yd_99_4_measure_sauce_sediment_pieces)
+  - expected_claim(claim_yd_99_4_present_state_measurement_after_reduction)
+  - expected_claim(claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_claim(claim_yd_99_4_fire_loss_excluded_from_measurement)
+  - expected_claim(claim_yd_99_4_source_chain_kefah_definition)
+  - expected_claim(claim_yd_99_4_source_chain_talmud_pot_absorbed_basis)
+  - expected_claim(claim_yd_99_4_source_chain_rambam_estimate_basis)
+  - expected_claim(claim_yd_99_4_source_chain_no_pot_wall_estimate_practice)
+  - expected_claim(claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate)
+  - expected_claim(claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah)
+  - expected_claim(claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict)
+  - expected_claim(claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional)
+  - expected_claim(claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit)
+  - expected_claim(claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits)
+  - expected_claim(claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden)
+  - expected_claim(claim_yd_99_4_source_chain_vapor_loss_subtracted)
+  - expected_claim(claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure)
+  - expected_claim(claim_yd_99_4_source_chain_swollen_issur_current_measure)
+  - expected_claim(claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient)
+  - expected_support(rule_yd_99_4_measure_sauce_sediment_pieces, claim_yd_99_4_measure_sauce_sediment_pieces)
+  - expected_support(rule_yd_99_4_present_state_measurement_after_reduction, claim_yd_99_4_present_state_measurement_after_reduction)
+  - expected_support(rule_yd_99_4_same_kind_pot_wall_absorption_counts, claim_yd_99_4_same_kind_pot_wall_absorption_counts)
+  - expected_support(rule_yd_99_4_fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement)
+  - expected_support(rule_yd_99_4_source_chain_kefah_definition, claim_yd_99_4_source_chain_kefah_definition)
+  - expected_support(rule_yd_99_4_source_chain_talmud_pot_absorbed_basis, claim_yd_99_4_source_chain_talmud_pot_absorbed_basis)
+  - expected_support(rule_yd_99_4_source_chain_rambam_estimate_basis, claim_yd_99_4_source_chain_rambam_estimate_basis)
+  - expected_support(rule_yd_99_4_source_chain_no_pot_wall_estimate_practice, claim_yd_99_4_source_chain_no_pot_wall_estimate_practice)
+  - expected_support(rule_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate,
+    claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate)
+  - expected_support(rule_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah,
+    claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah)
+  - expected_support(rule_yd_99_4_source_chain_soft_melting_unknown_fall_strict, claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict)
+  - expected_support(rule_yd_99_4_source_chain_known_initial_sixty_presumed_proportional,
+    claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional)
+  - expected_support(rule_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit,
+    claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit)
+  - expected_support(rule_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits,
+    claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits)
+  - expected_support(rule_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden,
+    claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden)
+  - expected_support(rule_yd_99_4_source_chain_vapor_loss_subtracted, claim_yd_99_4_source_chain_vapor_loss_subtracted)
+  - expected_support(rule_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure,
+    claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure)
+  - expected_support(rule_yd_99_4_source_chain_swollen_issur_current_measure, claim_yd_99_4_source_chain_swollen_issur_current_measure)
+  - expected_support(rule_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient,
+    claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient)
+  - expected_claim(Claim),
+  - expected_support(Rule, Claim),
