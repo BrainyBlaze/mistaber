@@ -17,7 +17,7 @@
 
 % Encoding note: ED-87-8-004: of+nasiyovei = d'rabanan. SA 87:8 addresses nasiyovei's status vs mei chalav but does not alter the beheima/of/chaya hierarchy. Peleti sk16 uses of+nasiyovei as d'rabanan+d'rabanan example, confirming no elevation to d'oraita.
 
-% Encoding note: ED-87-8-004:    is_nasiyovei_of_mixture. requires_maras_ayin_marker   --        ().         ( seif_4). : rema_of_exempt_nasiyovei  rema-.   -- annotation    + dispute()  .      .
+% Encoding note: ED-87-8-004: Marit ayin for is_nasiyovei_of_mixture. requires_maras_ayin_marker NOT used -- world-less global predicate contradicts Rema exemption in same seif. Shach world not introduced (consistent with seif_4 pattern). Rema: rema_of_exempt_nasiyovei asserted in rema-world. Shach position: annotation on Rema rule + dispute(shach,rema,of_nasiyovei_marit_ayin) structural fact. Dispute fully expressed without global predicate.
 
 rule(r_nasiyovei_issur_achiila).
 scope(r_nasiyovei_issur_achiila, base).

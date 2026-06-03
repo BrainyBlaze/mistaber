@@ -1,0 +1,21 @@
+% scenario_neg_87_8.hll
+% Negative test 1: true mei chalav (mei_chalav_thin) with beheima = d'rabanan only
+%
+% Expected: asserts(mechaber, issur(achiila, m2, d_rabanan))
+%           NOT: asserts(mechaber, issur(achiila, m2, d_oraita))
+
+food(beef_chunk).
+food_type(beef_chunk, beheima).
+min_of(beef_chunk).
+
+food(true_mei_chalav).
+food_type(true_mei_chalav, mei_chalav_thin).  % Post-cooking residual water = d'rabanan
+
+mixture(m2).
+contains(m2, beef_chunk).
+contains(m2, true_mei_chalav).
+cooked_together(m2).
+
+@show(is_mei_chalav_mixture/1)
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)
