@@ -1,52 +1,88 @@
 slice_id: smicha86_u05_s98_seif_9
-generated_at: '2026-05-26T22:43:41Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T00:10:09+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_9/positive.xlog
-    purpose: "Single-pot blood and forbidden-fat mutual nullification, accidental cross-pot mixing, and Rema's meat/cheese gloss produce the source outcomes."
-    source_claims:
-      - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
-      - claim_yd_98_9_single_pot_mutual_nullification_permits
-      - claim_yd_98_9_accidental_cross_pot_mixture_permitted
-      - claim_yd_98_9_rema_meat_cheese_mutual_nullification
-    expected_outputs:
-      - "normative_outcome(mechaber, case_single_pot_blood_and_forbidden_fat_with_fifty_nine, each_issur_joins_with_heter_to_nullify_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify)"
-      - "normative_outcome(mechaber, case_single_pot_blood_and_forbidden_fat_with_fifty_nine, mutual_nullification_permits_mixture, claim_yd_98_9_single_pot_mutual_nullification_permits)"
-      - "normative_outcome(mechaber, case_accidental_cross_pot_blood_and_fat, accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted)"
-      - "normative_outcome(rema, case_rema_meat_and_cheese_pair, meat_cheese_mutual_nullification_applies, claim_yd_98_9_rema_meat_cheese_mutual_nullification)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_9/negative.xlog
-    purpose: "A single issur, fewer than fifty-nine permitted parts, deliberate cross-pot mixing, and meat without cheese do not trigger this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_9/boundary.xlog
-    purpose: "Exact fifty-nine with two issurim satisfies the single-pot case, and exact twenty-nine/thirty accidental mixing satisfies the cross-pot case."
-    source_claims:
-      - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
-      - claim_yd_98_9_single_pot_mutual_nullification_permits
-      - claim_yd_98_9_accidental_cross_pot_mixture_permitted
-    expected_outputs:
-      - "normative_outcome(mechaber, case_exact_fifty_nine_with_two_issurim, each_issur_joins_with_heter_to_nullify_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify)"
-      - "normative_outcome(mechaber, case_exact_fifty_nine_with_two_issurim, mutual_nullification_permits_mixture, claim_yd_98_9_single_pot_mutual_nullification_permits)"
-      - "normative_outcome(mechaber, case_exact_twenty_nine_thirty_accidental_mix, accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_9/conflict.xlog
-    purpose: "The Rema gloss is not encoded as an authority conflict."
-    source_claims: []
-    expected_outputs: []
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_98/seif_9/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
-      - claim_yd_98_9_single_pot_mutual_nullification_permits
-      - claim_yd_98_9_accidental_cross_pot_mixture_permitted
-      - claim_yd_98_9_rema_meat_cheese_mutual_nullification
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_98_9, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_9/positive.xlog
+  purpose: Single-pot direct permission, source-chain basis, Shakh liquid exception,
+    and scoped Rema meat-cheese heter-pot case.
+  source_claims:
+  - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
+  - claim_yd_98_9_single_pot_mutual_nullification_permits
+  - claim_yd_98_9_accidental_cross_pot_mixture_permitted
+  - claim_yd_98_9_rema_meat_cheese_mutual_nullification
+  - claim_yd_98_9_source_chain_orlah_zevachim_rosh_basis
+  expected_outputs:
+  - 6 normative_outcome rows
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_9/negative.xlog
+  purpose: Underspecified or out-of-scope cases produce no local outcome.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_9/boundary.xlog
+  purpose: Exact fifty-nine, same-name, dry, no-chanan, chanan, before-known, intentional,
+    meat-cheese, liver, spoon, spill, and girsa boundaries.
+  source_claims:
+  - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
+  - claim_yd_98_9_single_pot_mutual_nullification_permits
+  - claim_yd_98_9_accidental_cross_pot_mixture_permitted
+  - claim_yd_98_9_rema_meat_cheese_mutual_nullification
+  - claim_yd_98_9_source_chain_orlah_zevachim_rosh_basis
+  - claim_yd_98_9_source_chain_same_issur_name_no_mutual_nullification
+  - claim_yd_98_9_source_chain_dry_mixture_no_mutual_nullification
+  - claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice
+  - claim_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception
+  - claim_yd_98_9_source_chain_cross_pot_before_known_exception
+  - claim_yd_98_9_source_chain_intentional_mixing_deferred_yd99
+  - claim_yd_98_9_source_chain_meat_cheese_heter_pot_scope
+  - claim_yd_98_9_source_chain_meat_cheese_one_removed_permitted
+  - claim_yd_98_9_source_chain_ordinary_issur_one_removed_forbids
+  - claim_yd_98_9_source_chain_preprohibited_meat_cheese_needs_120
+  - claim_yd_98_9_source_chain_sequential_meat_cheese_forbidden
+  - claim_yd_98_9_source_chain_liver_nonabsorbing_boundary
+  - claim_yd_98_9_source_chain_absorbed_spoons_boundary
+  - claim_yd_98_9_source_chain_blended_spill_permitted
+  - claim_yd_98_9_source_chain_solid_spill_forbidden
+  - claim_yd_98_9_source_chain_girsa_twenty_nine_more_novel
+  expected_outputs:
+  - 18 normative_outcome rows
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_9/conflict.xlog
+  purpose: Cross-pot chanan conflict and Shakh exception relation.
+  source_claims:
+  - claim_yd_98_9_accidental_cross_pot_mixture_permitted
+  - claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice
+  - claim_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception
+  expected_outputs:
+  - 2 conflict rows
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_98/seif_9/provenance.xlog
+  purpose: Every source claim and support edge is queryable.
+  source_claims:
+  - claim_yd_98_9_single_pot_two_issurim_mutually_nullify
+  - claim_yd_98_9_single_pot_mutual_nullification_permits
+  - claim_yd_98_9_accidental_cross_pot_mixture_permitted
+  - claim_yd_98_9_rema_meat_cheese_mutual_nullification
+  - claim_yd_98_9_source_chain_orlah_zevachim_rosh_basis
+  - claim_yd_98_9_source_chain_same_issur_name_no_mutual_nullification
+  - claim_yd_98_9_source_chain_dry_mixture_no_mutual_nullification
+  - claim_yd_98_9_source_chain_cross_pot_chanan_prohibits_rema_practice
+  - claim_yd_98_9_source_chain_cross_pot_liquid_great_loss_exception
+  - claim_yd_98_9_source_chain_cross_pot_before_known_exception
+  - claim_yd_98_9_source_chain_intentional_mixing_deferred_yd99
+  - claim_yd_98_9_source_chain_meat_cheese_heter_pot_scope
+  - claim_yd_98_9_source_chain_meat_cheese_one_removed_permitted
+  - claim_yd_98_9_source_chain_ordinary_issur_one_removed_forbids
+  - claim_yd_98_9_source_chain_preprohibited_meat_cheese_needs_120
+  - claim_yd_98_9_source_chain_sequential_meat_cheese_forbidden
+  - claim_yd_98_9_source_chain_liver_nonabsorbing_boundary
+  - claim_yd_98_9_source_chain_absorbed_spoons_boundary
+  - claim_yd_98_9_source_chain_blended_spill_permitted
+  - claim_yd_98_9_source_chain_solid_spill_forbidden
+  - claim_yd_98_9_source_chain_girsa_twenty_nine_more_novel
+  expected_outputs:
+  - 21 source_claim rows
+  - 21 supports_claim rows
