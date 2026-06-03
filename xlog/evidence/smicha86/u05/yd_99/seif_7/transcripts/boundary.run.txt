@@ -1,18 +1,32 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_7/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_7/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-----------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
-| computed_0 | c0                                      | computed_2                                              | computed_3                                                 |
-+------------+-----------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
-| mechaber   | case_regular_abundant_vessel_lchatchila | lchatchila_use_permitted_for_abundant_heter_vessel      | claim_yd_99_7_abundant_use_vessel_permitted                |
-| mechaber   | case_trace_absorption_not_ben_yomo      | lchatchila_use_permitted_for_abundant_heter_vessel      | claim_yd_99_7_abundant_use_vessel_permitted                |
-| mechaber   | case_trace_absorption_ben_yomo          | lchatchila_use_permitted_even_ben_yomo_trace_absorption | claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted |
-| mechaber   | case_bowl_current_abundant_use          | use_forbidden_due_small_quantity_taste_risk             | claim_yd_99_7_small_quantity_use_vessel_forbidden          |
-| mechaber   | case_bowl_current_small_use             | use_forbidden_due_small_quantity_taste_risk             | claim_yd_99_7_small_quantity_use_vessel_forbidden          |
-+------------+-----------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
++------------------+------------------------------------------+--------------------------------------------------------------+--------------------------------------------------------------------------+
+| computed_0       | c0                                       | computed_2                                                   | computed_3                                                               |
++------------------+------------------------------------------+--------------------------------------------------------------+--------------------------------------------------------------------------+
+| talmud           | case_avodah_zarah_beer_vessel            | beer_or_water_use_in_old_wine_vessel_permitted               | claim_yd_99_7_source_chain_avodah_zarah_beer_vessel_basis                |
+| talmud           | case_pesachim_small_use_decree           | small_use_decree_forbids_when_taste_risk_normal              | claim_yd_99_7_source_chain_pesachim_small_use_decree                     |
+| mechaber         | case_parallel_122_abundant               | parallel_122_abundant_trace_use_permitted                    | claim_yd_99_7_source_chain_parallel_122_formulation                      |
+| mechaber         | case_parallel_122_small_use              | parallel_122_small_use_forbidden_even_absorbed_trace         | claim_yd_99_7_source_chain_parallel_122_formulation                      |
+| mechaber         | case_gra_122_abundant                    | parallel_122_abundant_trace_use_permitted                    | claim_yd_99_7_source_chain_parallel_122_formulation                      |
+| tur              | case_tur_decree_extension                | tur_abundant_use_forbidden_by_decree_extension               | claim_yd_99_7_source_chain_tur_rejects_abundant_leniency                 |
+| beur_hagra       | case_gra_abundant                        | gra_abundant_trace_absorption_permitted                      | claim_yd_99_7_source_chain_gra_defends_rashba_abundant                   |
+| beur_hagra       | case_gra_small_quantity                  | gra_small_quantity_use_forbidden_by_decree                   | claim_yd_99_7_source_chain_gra_small_quantity_decree                     |
+| beur_hagra       | case_gra_122_abundant                    | gra_abundant_trace_absorption_permitted                      | claim_yd_99_7_source_chain_gra_defends_rashba_abundant                   |
+| beur_hagra       | case_gra_122_abundant                    | gra_122_abundant_trace_absorption_permitted                  | claim_yd_99_7_source_chain_gra_122_defends_abundant                      |
+| beur_hagra       | case_gra_122_small_use                   | gra_small_quantity_use_forbidden_by_decree                   | claim_yd_99_7_source_chain_gra_small_quantity_decree                     |
+| beur_hagra       | case_gra_122_small_use                   | gra_122_small_use_forbidden_even_trace                       | claim_yd_99_7_source_chain_gra_122_small_use_forbidden                   |
+| peri_megadim     | case_pm_non_pogem                        | practical_doubt_or_stringency_for_non_pogem_torah_issur      | claim_yd_99_7_source_chain_peri_megadim_non_pogem_strict                 |
+| peri_megadim     | case_pm_sd_parallel                      | shakh_taz_stringency_followed_in_parallel_122                | claim_yd_99_7_source_chain_peri_sd_shakh_taz_stringency                  |
+| mateh_yehonatan  | case_mateh_uncommon_small_use            | abundant_vessel_not_suspected_for_small_use                  | claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba                |
+| taz              | case_taz_122_stringency                  | broad_abundant_use_leniency_not_practical_halakhah           | claim_yd_99_7_source_chain_taz_122_halacha_not_broad                     |
+| arukh_hashulchan | case_arukh_hashulchan_uncommon_small_use | no_decree_from_abundant_vessel_to_different_small_use_vessel | claim_yd_99_7_source_chain_arukh_hashulchan_rejects_tur_decree_extension |
+| shakh            | case_shakh_stringency_record             | raah_tur_bach_stringency_recorded                            | claim_yd_99_7_source_chain_shakh_122_stringency_reference                |
+| baer_hetev       | case_baer_hetev_non_pogem                | non_pogem_trace_absorption_stringent_except_pogem            | claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency               |
++------------------+------------------------------------------+--------------------------------------------------------------+--------------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1403,"strata":[{"stratum":0,"rules":64,"recursive":false,"iterations":1,"duration_ms":1304,"ops":[{"op":"filter","calls":13,"duration_ms":3},{"op":"join","calls":10,"duration_ms":2},{"op":"project","calls":3,"duration_ms":0},{"op":"scan","calls":74,"duration_ms":8},{"op":"union","calls":64,"duration_ms":1287}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":99,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":97},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
-Symbols: 31 interned (2301 bytes)
+{"total_ms":8580,"strata":[{"stratum":0,"rules":338,"recursive":false,"iterations":1,"duration_ms":8478,"ops":[{"op":"union","calls":338,"duration_ms":8363},{"op":"project","calls":28,"duration_ms":4},{"op":"join","calls":78,"duration_ms":16},{"op":"scan","calls":416,"duration_ms":49},{"op":"filter","calls":106,"duration_ms":33}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":101,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":99},{"op":"scan","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":19}
+Symbols: 257 interned (19548 bytes)

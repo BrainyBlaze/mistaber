@@ -1,31 +1,28 @@
 use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_7.
 
-item(case_small_quantity_decree_even_abundant).
-legal_category(case_small_quantity_decree_even_abundant, kosher_vessel).
-legal_category(case_small_quantity_decree_even_abundant, small_issur_absorbed).
-legal_category(case_small_quantity_decree_even_abundant, sometimes_used_with_small_quantity).
-legal_category(case_small_quantity_decree_even_abundant, current_use_abundant_heter).
-legal_category(case_small_quantity_decree_even_abundant, taste_risk_decree).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
 
-private pred expected_normative(symbol, symbol, symbol, symbol).
-private pred actual_normative(symbol, symbol, symbol, symbol).
-private pred missing_expected(symbol, symbol, symbol, symbol).
-private pred unexpected_normative(symbol, symbol, symbol, symbol).
+expected_conflict(claim_yd_99_7_abundant_use_vessel_permitted, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, non_pogem_torah_abundant_use_dispute).
+expected_conflict(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, abundant_use_decree_scope_dispute).
+expected_conflict(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, claim_yd_99_7_source_chain_gra_defends_rashba_abundant, taz_gra_rashba_scope_dispute).
+expected_conflict(claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, practice_stringency_vs_maran_rema_baseline).
+expected_conflict(claim_yd_99_7_source_chain_shakh_122_stringency_reference, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, rishonim_objection_vs_rashba_defense).
 
-expected_normative(mechaber, case_small_quantity_decree_even_abundant, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+missing_expected(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+:- missing_expected(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-
-?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).
