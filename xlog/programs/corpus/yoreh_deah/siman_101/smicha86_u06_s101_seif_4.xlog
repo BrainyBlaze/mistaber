@@ -1,51 +1,36 @@
-domain source_ref: symbol.
-domain source_claim: symbol.
-domain rule_id: symbol.
-domain authority: symbol.
-domain world: symbol.
-domain item: symbol.
-domain category: symbol.
-domain outcome: symbol.
+#pragma magic_sets = auto
 
-pred source_ref(source_ref, symbol).
-pred source_claim(source_claim, source_ref, symbol).
-pred supports_claim(rule_id, source_claim).
-pred authority(authority).
-pred world(world).
-pred holds_in(world, authority, source_claim).
-pred item(item).
-pred legal_category(item, category).
-pred condition(source_claim, symbol).
-pred exception_to(source_claim, source_claim).
-pred normative_outcome(world, item, outcome, source_claim).
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_4_schema.
 
-source_ref(ref_yd_101_4, "Shulchan Arukh, Yoreh De'ah 101:4").
+pred case_condition(symbol, symbol).
+pred normative_outcome(symbol, symbol, symbol, symbol).
 
-source_claim(claim_yd_101_4_small_intestine_fat_not_presentable, ref_yd_101_4, "Mechaber treats small-intestine fat as lacking presentable-piece status.").
-source_claim(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, ref_yd_101_4, "Rema treats goose-fat skin as presentable and therefore not nullified.").
-
-supports_claim(rule_yd_101_4_small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable).
-supports_claim(rule_yd_101_4_rema_goose_fat_skin_not_nullified, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
-supports_claim(exception_yd_101_4_goose_fat_skin_presentability, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
-
-authority(mechaber).
-authority(rema).
-world(mechaber).
-world(rema).
-
-holds_in(mechaber, mechaber, claim_yd_101_4_small_intestine_fat_not_presentable).
-holds_in(rema, rema, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
-
-condition(claim_yd_101_4_small_intestine_fat_not_presentable, small_intestine_fat).
-condition(claim_yd_101_4_small_intestine_fat_not_presentable, not_fit_for_honorable_serving).
-condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, goose_fat_skin).
-condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, fit_for_honorable_serving).
-condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, not_nullified).
-
-exception_to(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, claim_yd_101_4_small_intestine_fat_not_presentable).
-
+case_condition(Case, Category) :-
+  item(Case),
+  legal_category(Case, Category).
 normative_outcome(mechaber, Case, small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable) :-
-  legal_category(Case, small_intestine_fat).
-
+  case_condition(Case, small_intestine_fat).
 normative_outcome(rema, Case, goose_fat_skin_not_nullified_presentable, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified) :-
-  legal_category(Case, goose_fat_skin).
+  case_condition(Case, goose_fat_skin).
+normative_outcome(local_posek, Case, calf_hedra_kanta_locally_presentable, claim_yd_101_4_source_chain_hedra_kanta_local_importance) :-
+  case_condition(Case, calf_hedra_kanta),
+  case_condition(Case, locally_honored).
+normative_outcome(local_posek, Case, calf_hedra_kanta_not_locally_presentable, claim_yd_101_4_source_chain_hedra_kanta_local_importance) :-
+  case_condition(Case, calf_hedra_kanta),
+  case_condition(Case, not_locally_honored).
+normative_outcome(local_posek, Case, goose_skin_not_nullified_by_local_importance, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary) :-
+  case_condition(Case, goose_fat_skin),
+  case_condition(Case, locally_honored).
+normative_outcome(local_posek, Case, goose_skin_nullified_when_not_locally_important, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary) :-
+  case_condition(Case, goose_fat_skin),
+  case_condition(Case, not_locally_honored).
+normative_outcome(local_posek, Case, goose_skin_doubt_nullified_leniently, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary) :-
+  case_condition(Case, goose_fat_skin),
+  case_condition(Case, local_importance_doubt).
+normative_outcome(taz_stringency, Case, cut_goose_skin_remains_presentable, claim_yd_101_4_source_chain_cut_goose_skin_authority_split) :-
+  case_condition(Case, goose_fat_skin),
+  case_condition(Case, cut_or_fried_pieces).
+normative_outcome(shakh_nekudot_leniency, Case, cut_goose_skin_pieces_nullified_not_individually_honored, claim_yd_101_4_source_chain_cut_goose_skin_authority_split) :-
+  case_condition(Case, goose_fat_skin),
+  case_condition(Case, cut_or_fried_pieces),
+  case_condition(Case, not_individually_honored).

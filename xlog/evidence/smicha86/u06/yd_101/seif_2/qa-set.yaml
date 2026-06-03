@@ -1,53 +1,287 @@
 slice_id: smicha86_u06_s101_seif_2
-generated_at: '2026-05-27T04:54:24Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T10:27:17+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_2/positive.xlog
-    purpose: "Intrinsic presentable pieces keep presentable-piece status, while absorbed-taste, unsalted, and outer-layer cases produce their source-backed nullification outcomes."
-    source_claims:
-      - claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
-      - claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
-      - claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
-      - claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
-    expected_outputs:
-      - "normative_outcome(mechaber, case_intrinsic_neveilah_presentable_piece, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)"
-      - "normative_outcome(mechaber, case_absorbed_taste_without_sixty, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)"
-      - "normative_outcome(rema, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_as_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood)"
-      - "normative_outcome(rema, case_outer_layer_only_piece, outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_2/negative.xlog
-    purpose: "A merely presentable item without intrinsic or named non-intrinsic prohibition facts produces no YD 101:2 outcome."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_2/boundary.xlog
-    purpose: "Meat-with-milk is treated as an intrinsic prohibition example for presentable-piece status."
-    source_claims:
-      - claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
-    expected_outputs:
-      - "normative_outcome(mechaber, case_meat_milk_presentable_piece, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_2/conflict.xlog
-    purpose: "An absorbed-taste case remains excluded from presentable-piece status even under the piece-becomes-forbidden view."
-    source_claims:
-      - claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
-      - claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
-    expected_outputs:
-      - "normative_outcome(mechaber, case_absorbed_taste_piece_becomes_forbidden_view, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)"
-      - "normative_outcome(mechaber, case_absorbed_taste_piece_becomes_forbidden_view, absorbed_taste_piece_nullified_even_under_piece_becomes_forbidden_view, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_2/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
-      - claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
-      - claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
-      - claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
-      - claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_101_2, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/scenarios/smicha86/u06/yd_101/seif_2/positive.xlog
+  purpose: Intrinsic, absorbed, unsalted, klipah, cheese, and meat-and-milk positive
+    outcomes.
+  source_claims:
+  - claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
+  - claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
+  - claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
+  - claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
+  - claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
+  - claim_yd_101_2_source_chain_intrinsic_examples
+  - claim_yd_101_2_source_chain_basar_bechalav_one_body
+  - claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+  - claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+  - claim_yd_101_2_source_chain_absorbed_taste_not_presentable
+  - claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+  - claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+  - claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+  expected_outputs:
+  - normative_outcome(mechaber, case_intrinsic_neveilah_presentable_piece, intrinsic_presentable_piece_has_presentable_status,
+    claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)
+  - normative_outcome(source_chain, case_intrinsic_neveilah_presentable_piece, neveilah_and_basar_bechalav_are_intrinsic_examples,
+    claim_yd_101_2_source_chain_intrinsic_examples)
+  - normative_outcome(mechaber, case_basar_bechalav_presentable_piece, intrinsic_presentable_piece_has_presentable_status,
+    claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)
+  - normative_outcome(source_chain, case_basar_bechalav_presentable_piece, basar_bechalav_combination_is_one_intrinsic_body,
+    claim_yd_101_2_source_chain_basar_bechalav_one_body)
+  - normative_outcome(source_chain, case_rabbinic_basar_bechalav_presentable, rabbinic_basar_bechalav_can_be_intrinsic_presentable_status,
+    claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic)
+  - normative_outcome(mechaber, case_absorbed_taste_without_sixty, absorbed_taste_piece_lacks_presentable_status,
+    claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)
+  - normative_outcome(mechaber, case_absorbed_taste_without_sixty, absorbed_taste_piece_nullified_even_under_piece_becomes_forbidden_view,
+    claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)
+  - normative_outcome(source_chain, case_absorbed_taste_without_sixty, absorbed_prohibition_not_fit_for_honorable_serving,
+    claim_yd_101_2_source_chain_absorbed_taste_not_presentable)
+  - normative_outcome(source_chain, case_absorbed_basar_bechalav_spread, absorbed_basar_bechalav_taste_does_not_propagate_presentable_status,
+    claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable)
+  - normative_outcome(rema, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_as_absorbed_blood,
+    claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood)
+  - normative_outcome(source_chain, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_because_blood_is_absorbed,
+    claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood)
+  - normative_outcome(rema, case_outer_layer_only_piece, outer_layer_only_prohibition_nullified,
+    claim_yd_101_2_rema_outer_layer_only_prohibition_nullified)
+  - normative_outcome(source_chain, case_outer_layer_only_piece, nonpresentable_klipah_nullified,
+    claim_yd_101_2_source_chain_klipah_not_presentable_nullified)
+  - normative_outcome(source_chain, case_cheese_from_treifah_milk, cheese_from_treifah_milk_presentable_not_nullified,
+    claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)
+  - normative_outcome(source_chain, case_jew_made_cheese_from_gentile_milk, jew_made_cheese_from_gentile_milk_nullified,
+    claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified)
+- id: negative
+  file: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/scenarios/smicha86/u06/yd_101/seif_2/negative.xlog
+  purpose: Missing intrinsic or triggering boundary categories produces no YD 101:2
+    outcome.
+  source_claims: []
+  expected_outputs:
+  - no normative_outcome rows
+- id: boundary
+  file: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/scenarios/smicha86/u06/yd_101/seif_2/boundary.xlog
+  purpose: Double-rabbinic meat-and-milk, presentable klipah, kedei-netilah, and non-intrinsic
+    boundaries.
+  source_claims:
+  - claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+  - claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+  - claim_yd_101_2_source_chain_absorbed_taste_not_presentable
+  - claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+  - claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+  - claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+  - claim_yd_101_2_source_chain_klipah_not_presentable_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+  - claim_yd_101_2_source_chain_kedei_netilah_dispute
+  expected_outputs:
+  - normative_outcome(source_chain, case_double_rabbinic_basar_bechalav, double_rabbinic_basar_bechalav_nullified,
+    claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified)
+  - normative_outcome(source_chain, case_presentable_klipah_basar_bechalav, presentable_klipah_basar_bechalav_not_nullified_majority_view,
+    claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified)
+  - normative_outcome(source_chain, case_kedei_netilah_strict, kedei_netilah_presentable_strict_view,
+    claim_yd_101_2_source_chain_kedei_netilah_dispute)
+  - normative_outcome(source_chain, case_kedei_netilah_lenient, kedei_netilah_nullified_when_not_presentable_lenient_view,
+    claim_yd_101_2_source_chain_kedei_netilah_dispute)
+  - normative_outcome(mechaber, case_non_intrinsic_scope, non_intrinsic_prohibition_excluded_from_presentable_status,
+    claim_yd_101_2_scope_excludes_non_intrinsic_prohibition)
+- id: conflict
+  file: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/scenarios/smicha86/u06/yd_101/seif_2/conflict.xlog
+  purpose: Klipah authority split and non-Jewish cheese-decree case.
+  source_claims:
+  - claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+  - claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+  - claim_yd_101_2_source_chain_klipah_not_presentable_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+  expected_outputs:
+  - normative_outcome(source_chain, case_klipah_authority_split, presentable_klipah_basar_bechalav_not_nullified_majority_view,
+    claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified)
+  - normative_outcome(source_chain, case_klipah_authority_split, presentable_klipah_lenient_dispute,
+    claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute)
+  - normative_outcome(source_chain, case_non_jewish_cheese_decree, non_jewish_cheese_decree_presentable_not_nullified,
+    claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)
+- id: provenance
+  file: /home/dev/projects/mistaber/.worktrees/xlog-goal-bundle/xlog/scenarios/smicha86/u06/yd_101/seif_2/provenance.xlog
+  purpose: Direct, source-chain, selected-source claims and rule-support facts are
+    queryable.
+  source_claims:
+  - claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status
+  - claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty
+  - claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood
+  - claim_yd_101_2_rema_outer_layer_only_prohibition_nullified
+  - claim_yd_101_2_scope_excludes_non_intrinsic_prohibition
+  - claim_yd_101_2_source_chain_intrinsic_examples
+  - claim_yd_101_2_source_chain_basar_bechalav_one_body
+  - claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic
+  - claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified
+  - claim_yd_101_2_source_chain_absorbed_taste_not_presentable
+  - claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable
+  - claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable
+  - claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified
+  - claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood
+  - claim_yd_101_2_source_chain_klipah_not_presentable_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified
+  - claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute
+  - claim_yd_101_2_source_chain_kedei_netilah_dispute
+  - claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4
+  - claim_yd_101_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2
+  - claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1
+  - claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1
+  - claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1
+  - claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1
+  - claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4
+  - claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1
+  - claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7
+  - claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8
+  - claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9
+  - claim_yd_101_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2
+  - claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1
+  - claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1
+  - claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_5
+  - claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_6
+  - claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7
+  - claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_4
+  - claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2
+  - claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3
+  - claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4
+  - claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5
+  - claim_yd_101_2_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1
+  - claim_yd_101_2_chain_shulchan_arukh_yoreh_deah_60_1
+  - claim_yd_101_2_chain_arukh_hashulchan_yoreh_deah_69_83
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1
+  - claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1
+  - claim_yd_101_2_chain_rashash_on_mishnah_orlah_3_1_1
+  - claim_yd_101_2_chain_tur_yoreh_deah_101_1
+  - claim_yd_101_2_chain_beit_yosef_yoreh_deah_101_1
+  expected_outputs:
+  - supports_claim(rule_yd_101_2_intrinsic_presentable_piece_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)
+  - supports_claim(rule_yd_101_2_absorbed_taste_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)
+  - supports_claim(rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view,
+    claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty)
+  - supports_claim(rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood)
+  - supports_claim(rule_yd_101_2_rema_outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified)
+  - supports_claim(rule_yd_101_2_scope_excludes_non_intrinsic_prohibition, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_source_chain_intrinsic_examples)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_source_chain_basar_bechalav_one_body)
+  - supports_claim(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic)
+  - supports_claim(rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified,
+    claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_source_chain_absorbed_taste_not_presentable)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable,
+    claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)
+  - supports_claim(rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable,
+    claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable)
+  - supports_claim(rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified,
+    claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_source_chain_klipah_not_presentable_nullified)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute,
+    claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute)
+  - supports_claim(rule_yd_101_2_source_chain_kedei_netilah_strict_view, claim_yd_101_2_source_chain_kedei_netilah_dispute)
+  - supports_claim(rule_yd_101_2_source_chain_kedei_netilah_lenient_view, claim_yd_101_2_source_chain_kedei_netilah_dispute)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_4)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_101_2)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_3_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_4_1)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_5_1)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_6_1)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_4)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_5)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_12_1)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_13_1)
+  - supports_claim(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_14_1)
+  - supports_claim(rule_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_15_1)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1)
+  - supports_claim(rule_yd_101_2_source_chain_non_jewish_cheese_decree_presentable,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_16_1)
+  - supports_claim(rule_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_17_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_18_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_19_1)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_20_1)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute,
+    claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_21_1)
+  - supports_claim(rule_yd_101_2_source_chain_kedei_netilah_strict_view, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1)
+  - supports_claim(rule_yd_101_2_source_chain_kedei_netilah_lenient_view, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_22_1)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_7)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_8)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_9)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_2)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable,
+    claim_yd_101_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_3_1)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_101_4_1_6)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_3_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable,
+    claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_4_1)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_5_1)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_101_6_1)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_5)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_not_presentable_nullified, claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_6)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_majority_not_nullified,
+    claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute,
+    claim_yd_101_2_chain_kereti_on_shulchan_arukh_yoreh_deah_101_7)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute,
+    claim_yd_101_2_chain_peleti_on_shulchan_arukh_yoreh_deah_101_4)
+  - supports_claim(rule_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic, claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_2)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_rabbi_akiva_eiger_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_basar_bechalav_one_body, claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_3)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_4)
+  - supports_claim(rule_yd_101_2_source_chain_klipah_presentable_lenient_dispute,
+    claim_yd_101_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_101_5)
+  - supports_claim(rule_yd_101_2_source_chain_cheese_from_treifah_milk_presentable,
+    claim_yd_101_2_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_1)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_shulchan_arukh_yoreh_deah_60_1)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_arukh_hashulchan_yoreh_deah_69_83)
+  - supports_claim(rule_yd_101_2_source_chain_unsalted_piece_absorbed_blood, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_69_229_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_105_109_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_rashash_on_mishnah_orlah_3_1_1)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_tur_yoreh_deah_101_1)
+  - supports_claim(rule_yd_101_2_source_chain_absorbed_taste_not_presentable, claim_yd_101_2_chain_tur_yoreh_deah_101_1)
+  - supports_claim(rule_yd_101_2_source_chain_intrinsic_examples, claim_yd_101_2_chain_beit_yosef_yoreh_deah_101_1)

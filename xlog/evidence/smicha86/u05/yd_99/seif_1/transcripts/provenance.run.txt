@@ -1,30 +1,62 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
-| c0                                                        | c1          | c2                                                                                                                                               |
-+-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
-| claim_yd_99_1_forbidden_bones_join_heter                  | ref_yd_99_1 | When a neveilah piece with meat and bones falls into a heter pot, the forbidden bones join the permitted mixture to nullify the prohibited meat. |
-| claim_yd_99_1_permitted_bones_join_heter                  | ref_yd_99_1 | Permitted bones in the mixture join the permitted food for nullification.                                                                        |
-| claim_yd_99_1_forbidden_marrow_joins_issur                | ref_yd_99_1 | Marrow inside forbidden bones counts with the prohibited component rather than with the permitted food.                                          |
-| claim_yd_99_1_pot_body_joins_neither                      | ref_yd_99_1 | The pot body is excluded from both the prohibited and permitted sides of the nullification count.                                                |
-| claim_yd_99_1_rema_stringent_forbidden_bones_not_join     | ref_yd_99_1 | Rema records a stringent position that forbidden bones should not join the permitted food to nullify the prohibition.                            |
-| claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join | ref_yd_99_1 | In significant loss, Rema allows relying on the lenient view that counts forbidden bones with the permitted food.                                |
-+-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
++-----------------------------------------------------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                              | c1                      | c2                                                                                                                                                                                                   |
++-----------------------------------------------------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_99_1_forbidden_bones_join_heter                        | ref_yd_99_1             | When a raw neveilah piece with meat and bones falls into a heter pot, the forbidden bone shell joins the permitted mixture to nullify the prohibited meat.                                           |
+| claim_yd_99_1_permitted_bones_join_heter                        | ref_yd_99_1             | Permitted bones in the mixture join the permitted food for nullification.                                                                                                                            |
+| claim_yd_99_1_forbidden_marrow_joins_issur                      | ref_yd_99_1             | Marrow inside forbidden bones counts with the prohibited component rather than with the permitted food.                                                                                              |
+| claim_yd_99_1_pot_body_joins_neither                            | ref_yd_99_1             | The current pot body is excluded from both the prohibited and permitted sides of the nullification count.                                                                                            |
+| claim_yd_99_1_rema_stringent_forbidden_bones_not_join           | ref_yd_99_1             | Rema records a stringent position that forbidden bones should not join the permitted food to nullify the prohibition.                                                                                |
+| claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join       | ref_yd_99_1             | In significant loss, Rema allows relying on the lenient view that counts forbidden bones with the permitted food because that is the primary law.                                                    |
+| claim_yd_99_1_source_chain_yerushalmi_shell_basis               | ref_yd_99_1_beit_yosef  | Beit Yosef grounds the lenient bone-shell rule in Yerushalmi Orlah and Terumot: non-food refuse or shells of issur can raise the permitted side when the shell itself is not the edible prohibition. |
+| claim_yd_99_1_source_chain_tur_first_view_bones_join_issur      | ref_yd_99_1_tur         | Tur records an initial view that forbidden bones join the prohibited meat to require sixty against them.                                                                                             |
+| claim_yd_99_1_source_chain_cooked_alone_bones_join_issur        | ref_yd_99_1_tur         | Tur limits the bone-shell leniency to a raw/current fall; if the neveilah was cooked alone first, its bones absorbed from the prohibited meat and join the issur count.                              |
+| claim_yd_99_1_source_chain_soft_bones_join_issur                | ref_yd_99_1_shakh_1     | Shakh and Kaf HaChayim distinguish soft bones with marrow or moisture: their moisture exits and they count with the prohibition rather than with the permitted food.                                 |
+| claim_yd_99_1_source_chain_dry_bones_shells_join_heter          | ref_yd_99_1_shakh_1     | Dry forbidden bones and comparable non-food shells that lack prohibited substance can join the permitted side.                                                                                       |
+| claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable     | ref_yd_99_1_taz_1       | Taz and Shakh explain that a forbidden bone shell is like a kasherable utensil, so it does not become chatikhah naasit neveilah merely because it was attached to prohibited meat.                   |
+| claim_yd_99_1_source_chain_rema_stringency_bones_join_neither   | ref_yd_99_1_shakh_2     | Shakh explains Rema's stringent view as counting forbidden bones neither with heter nor with issur, while permitted bones still join heter.                                                          |
+| claim_yd_99_1_source_chain_current_pot_body_only                | ref_yd_99_1_taz_2       | Taz reads the pot-body exclusion as the current pot in which issur and heter are now cooked, not as a pot that was already prohibited earlier.                                                       |
+| claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur   | ref_yd_99_1_kaf_10      | If the pot had already become prohibited before later bones or heter entered, later-added bones cannot join heter to rescue the mixture.                                                             |
+| claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither | ref_yd_99_1_kaf_7       | Kaf HaChayim records Ashkenazi practice that egg shells and pottery shards in the pot join neither the prohibited nor the permitted side.                                                            |
+| claim_yd_99_1_source_chain_closed_bone_marrow_measure           | ref_yd_99_1_kaf_9       | A closed forbidden bone with marrow is measured against the whole marrow or cavity when the marrow may have dissolved into the food.                                                                 |
+| claim_yd_99_1_source_chain_sephardi_mechaber_no_loss            | ref_yd_99_1_kaf_11      | Kaf HaChayim records Sephardi practice as following Mechaber's lenient rule even without a loss context.                                                                                             |
+| claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded       | ref_yd_99_1_yad_avraham | Yad Avraham excludes limb-from-living-animal bones from joining heter because those bones are part of the punishable issur body.                                                                     |
+| claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate   | ref_yd_99_1_pitchei     | Pitchei Teshuva cites the opposing Teivat Goma view that limb-from-living-animal bones can join heter for emitted taste even though the bone itself joins the issur body in its intact form.         |
+| claim_yd_99_1_source_chain_unlike_kind_limitation               | ref_yd_99_1_peri_sd_2   | Peri Megadim records the RiV limitation that in unlike-kind mixtures without a taste check, forbidden bones should not be counted with heter.                                                        |
+| claim_yd_99_1_source_chain_peleti_attached_bone_scope           | ref_yd_99_1_peleti_2    | Peleti reads the loss-context discussion as scoped to a bone not attached to the neveilah meat, because an attached bone raises an issur-davuk concern.                                              |
++-----------------------------------------------------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 __xlog_query_1
-+----------------------------------------------------------+-----------------------------------------------------------+
-| c0                                                       | c1                                                        |
-+----------------------------------------------------------+-----------------------------------------------------------+
-| rule_yd_99_1_forbidden_bones_join_heter                  | claim_yd_99_1_forbidden_bones_join_heter                  |
-| rule_yd_99_1_permitted_bones_join_heter                  | claim_yd_99_1_permitted_bones_join_heter                  |
-| rule_yd_99_1_forbidden_marrow_joins_issur                | claim_yd_99_1_forbidden_marrow_joins_issur                |
-| rule_yd_99_1_pot_body_joins_neither                      | claim_yd_99_1_pot_body_joins_neither                      |
-| rule_yd_99_1_rema_stringent_forbidden_bones_not_join     | claim_yd_99_1_rema_stringent_forbidden_bones_not_join     |
-| rule_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join | claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join |
-+----------------------------------------------------------+-----------------------------------------------------------+
++----------------------------------------------------------------+-----------------------------------------------------------------+
+| c0                                                             | c1                                                              |
++----------------------------------------------------------------+-----------------------------------------------------------------+
+| rule_yd_99_1_forbidden_bones_join_heter                        | claim_yd_99_1_forbidden_bones_join_heter                        |
+| rule_yd_99_1_permitted_bones_join_heter                        | claim_yd_99_1_permitted_bones_join_heter                        |
+| rule_yd_99_1_forbidden_marrow_joins_issur                      | claim_yd_99_1_forbidden_marrow_joins_issur                      |
+| rule_yd_99_1_pot_body_joins_neither                            | claim_yd_99_1_pot_body_joins_neither                            |
+| rule_yd_99_1_rema_stringent_forbidden_bones_not_join           | claim_yd_99_1_rema_stringent_forbidden_bones_not_join           |
+| rule_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join       | claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join       |
+| rule_yd_99_1_source_chain_yerushalmi_shell_basis               | claim_yd_99_1_source_chain_yerushalmi_shell_basis               |
+| rule_yd_99_1_source_chain_tur_first_view_bones_join_issur      | claim_yd_99_1_source_chain_tur_first_view_bones_join_issur      |
+| rule_yd_99_1_source_chain_cooked_alone_bones_join_issur        | claim_yd_99_1_source_chain_cooked_alone_bones_join_issur        |
+| rule_yd_99_1_source_chain_soft_bones_join_issur                | claim_yd_99_1_source_chain_soft_bones_join_issur                |
+| rule_yd_99_1_source_chain_dry_bones_shells_join_heter          | claim_yd_99_1_source_chain_dry_bones_shells_join_heter          |
+| rule_yd_99_1_source_chain_bone_shell_not_chanan_kasherable     | claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable     |
+| rule_yd_99_1_source_chain_rema_stringency_bones_join_neither   | claim_yd_99_1_source_chain_rema_stringency_bones_join_neither   |
+| rule_yd_99_1_source_chain_current_pot_body_only                | claim_yd_99_1_source_chain_current_pot_body_only                |
+| rule_yd_99_1_source_chain_preprohibited_pot_body_joins_issur   | claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur   |
+| rule_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither | claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither |
+| rule_yd_99_1_source_chain_closed_bone_marrow_measure           | claim_yd_99_1_source_chain_closed_bone_marrow_measure           |
+| rule_yd_99_1_source_chain_sephardi_mechaber_no_loss            | claim_yd_99_1_source_chain_sephardi_mechaber_no_loss            |
+| rule_yd_99_1_source_chain_ever_min_hachai_bones_excluded       | claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded       |
+| rule_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate   | claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate   |
+| rule_yd_99_1_source_chain_unlike_kind_limitation               | claim_yd_99_1_source_chain_unlike_kind_limitation               |
+| rule_yd_99_1_source_chain_peleti_attached_bone_scope           | claim_yd_99_1_source_chain_peleti_attached_bone_scope           |
++----------------------------------------------------------------+-----------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1244,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":1157,"ops":[{"op":"join","calls":7,"duration_ms":0},{"op":"scan","calls":66,"duration_ms":7},{"op":"union","calls":59,"duration_ms":1145},{"op":"filter","calls":13,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":86,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":84},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
-Symbols: 35 interned (2616 bytes)
+{"total_ms":12754,"strata":[{"stratum":0,"rules":212,"recursive":false,"iterations":1,"duration_ms":12509,"ops":[{"op":"scan","calls":249,"duration_ms":72},{"op":"join","calls":37,"duration_ms":3},{"op":"union","calls":212,"duration_ms":12415},{"op":"project","calls":22,"duration_ms":2},{"op":"filter","calls":58,"duration_ms":6}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":245,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":4},{"op":"project","calls":8,"duration_ms":2},{"op":"diff","calls":4,"duration_ms":236}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":44}
+Symbols: 172 interned (13318 bytes)

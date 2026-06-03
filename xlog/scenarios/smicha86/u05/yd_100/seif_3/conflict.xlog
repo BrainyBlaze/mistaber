@@ -1,18 +1,45 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_3.
 
-item(case_lost_beriah_high_ratio_soup_pot).
-legal_category(case_lost_beriah_high_ratio_soup_pot, soup_pot).
-legal_category(case_lost_beriah_high_ratio_soup_pot, beriah_candidate).
-legal_category(case_lost_beriah_high_ratio_soup_pot, fell_into_pot).
-legal_category(case_lost_beriah_high_ratio_soup_pot, lost_in_mixture).
-legal_category(case_lost_beriah_high_ratio_soup_pot, high_ratio_heter).
+item(case_small_beriah_thick_soup).
+legal_category(case_small_beriah_thick_soup, soup_pot).
+legal_category(case_small_beriah_thick_soup, beriah_candidate).
+legal_category(case_small_beriah_thick_soup, whole_beriah).
+legal_category(case_small_beriah_thick_soup, fell_into_pot).
+legal_category(case_small_beriah_thick_soup, lost_in_mixture).
+legal_category(case_small_beriah_thick_soup, not_recognizable).
+legal_category(case_small_beriah_thick_soup, not_filterable).
+legal_category(case_small_beriah_thick_soup, small_beriah).
+
+item(case_large_beriah_filtering_tension).
+legal_category(case_large_beriah_filtering_tension, soup_pot).
+legal_category(case_large_beriah_filtering_tension, beriah_candidate).
+legal_category(case_large_beriah_filtering_tension, large_beriah).
+legal_category(case_large_beriah_filtering_tension, fell_into_pot).
+legal_category(case_large_beriah_filtering_tension, lost_in_mixture).
+legal_category(case_large_beriah_filtering_tension, filtered).
+legal_category(case_large_beriah_filtering_tension, not_found_after_filtering).
+legal_category(case_large_beriah_filtering_tension, filterable).
+
+item(case_pagum_flea_tension).
+legal_category(case_pagum_flea_tension, flea_beriah).
+legal_category(case_pagum_flea_tension, beriah_candidate).
+legal_category(case_pagum_flea_tension, lost_in_mixture).
+legal_category(case_pagum_flea_tension, cannot_filter).
+legal_category(case_pagum_flea_tension, cannot_check_meat).
+legal_category(case_pagum_flea_tension, pagum_taste).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_lost_beriah_high_ratio_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_normative(mechaber, case_small_beriah_thick_soup, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_normative(source_chain, case_small_beriah_thick_soup, lost_beriah_forbidden_when_not_filterable, claim_yd_100_3_source_chain_filtering_possible_permits).
+expected_normative(source_chain, case_small_beriah_thick_soup, whole_unrecognized_beriah_condition_applies, claim_yd_100_3_source_chain_whole_unrecognized_condition).
+expected_normative(source_chain, case_large_beriah_filtering_tension, filtering_possible_permits_soup, claim_yd_100_3_source_chain_filtering_possible_permits).
+expected_normative(kaf_hachayim, case_large_beriah_filtering_tension, large_beriah_absent_after_filtering_permitted, claim_yd_100_3_source_chain_large_beriah_filtering).
+expected_normative(kaf_hachayim, case_pagum_flea_tension, flea_lost_not_filterable_forbidden, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
+expected_normative(source_chain, case_pagum_flea_tension, pagum_beriah_still_forbidden_when_lost, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

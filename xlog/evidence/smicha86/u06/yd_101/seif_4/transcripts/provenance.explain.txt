@@ -4,13 +4,13 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 28,
+    "statements": 68,
     "cache_hits": 0,
-    "cache_misses": 28
+    "cache_misses": 68
   },
   "ast": {
-    "rules": 12,
-    "queries": 3,
+    "rules": 48,
+    "queries": 5,
     "prob_queries": 0
   },
   "stratification": {
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 18
+    "sccs": 19
   },
   "optimizer": {
     "status": "ok",
@@ -29,10 +29,10 @@ exit_code: 0
     "status": "reported"
   },
   "magic_sets": {
-    "status": "disabled",
+    "status": "declined",
     "adorned_predicates": [],
     "generated_predicates": [],
-    "declined_reasons": []
+    "declined_reasons": ["no bound recursive query eligible for magic_sets"]
   },
   "probability": {
     "engine": "exact_ddnnf",
@@ -60,93 +60,417 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:f0dc1cd9dda6d126",
-      "head": "expected_support(rule_yd_101_4_small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable)",
+      "rule_id": "rule:source:2:6ba542ca62fe9a27",
+      "head": "expected_claim(claim_yd_101_4_source_chain_hedra_kanta_local_importance)",
       "source_kind": "source",
       "source_span": "rule_index:2",
+      "generation_trace_hash": "6ba542ca62fe9a27",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:a38bd3d05fa054c3",
+      "head": "expected_claim(claim_yd_101_4_source_chain_goose_skin_local_posek_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "a38bd3d05fa054c3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:06af46b8de6f8b17",
+      "head": "expected_claim(claim_yd_101_4_source_chain_cut_goose_skin_authority_split)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "06af46b8de6f8b17",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:08cb78b7facb5243",
+      "head": "expected_claim(claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_9)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "08cb78b7facb5243",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:7812de9f007f80db",
+      "head": "expected_claim(claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_10)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "7812de9f007f80db",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:643624f53f32ac47",
+      "head": "expected_claim(claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_12_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "643624f53f32ac47",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:657848fa66462372",
+      "head": "expected_claim(claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_13_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "657848fa66462372",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:20be9795fc279bcb",
+      "head": "expected_claim(claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_11)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "20be9795fc279bcb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:20c8b795fc3026b0",
+      "head": "expected_claim(claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_12)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "20c8b795fc3026b0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:b76fec5fd2b3a0d8",
+      "head": "expected_claim(claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_41_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "b76fec5fd2b3a0d8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:5e3454468b5c9faf",
+      "head": "expected_claim(claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_42_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "5e3454468b5c9faf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:33bd5851d4cb74da",
+      "head": "expected_claim(claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_43_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "33bd5851d4cb74da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:f0ffe502ad1f8aa1",
+      "head": "expected_claim(claim_yd_101_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_8)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "f0ffe502ad1f8aa1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:9b54f39004cd9540",
+      "head": "expected_claim(claim_yd_101_4_chain_kereti_on_shulchan_arukh_yoreh_deah_101_11)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "9b54f39004cd9540",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:8be2ebf3df8aa102",
+      "head": "expected_claim(claim_yd_101_4_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "8be2ebf3df8aa102",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:f0dc1cd9dda6d126",
+      "head": "expected_support(rule_yd_101_4_small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
       "generation_trace_hash": "f0dc1cd9dda6d126",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:fdf48ad77ca0c966",
+      "rule_id": "rule:source:18:fdf48ad77ca0c966",
       "head": "expected_support(rule_yd_101_4_rema_goose_fat_skin_not_nullified, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified)",
       "source_kind": "source",
-      "source_span": "rule_index:3",
+      "source_span": "rule_index:18",
       "generation_trace_hash": "fdf48ad77ca0c966",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:7bf1332a23db1784",
+      "rule_id": "rule:source:19:7bf1332a23db1784",
       "head": "expected_support(exception_yd_101_4_goose_fat_skin_presentability, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified)",
       "source_kind": "source",
-      "source_span": "rule_index:4",
+      "source_span": "rule_index:19",
       "generation_trace_hash": "7bf1332a23db1784",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:8607b090d2a9d493",
-      "head": "expected_exception(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, claim_yd_101_4_small_intestine_fat_not_presentable)",
+      "rule_id": "rule:source:20:ec8c721583cacddc",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_locally_important, claim_yd_101_4_source_chain_hedra_kanta_local_importance)",
       "source_kind": "source",
-      "source_span": "rule_index:5",
-      "generation_trace_hash": "8607b090d2a9d493",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "ec8c721583cacddc",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:e392c0f7d0612181",
+      "rule_id": "rule:source:21:8c02650aff9df0e6",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_not_locally_important, claim_yd_101_4_source_chain_hedra_kanta_local_importance)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "8c02650aff9df0e6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:3dd87514c24b8c0a",
+      "head": "expected_support(conflict_yd_101_4_hedra_kanta_local_importance, claim_yd_101_4_source_chain_hedra_kanta_local_importance)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "3dd87514c24b8c0a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:a57d6db1e3069026",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_locally_important, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "a57d6db1e3069026",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:a1ecc4ba8a83a6f4",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_not_locally_important, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "a1ecc4ba8a83a6f4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:9a70f340757bc681",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_doubt_lenient, claim_yd_101_4_source_chain_goose_skin_local_posek_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "9a70f340757bc681",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:2c58cc877770f985",
+      "head": "expected_support(rule_yd_101_4_source_chain_taz_cut_goose_skin_presentable, claim_yd_101_4_source_chain_cut_goose_skin_authority_split)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "2c58cc877770f985",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:be3da94d745032ab",
+      "head": "expected_support(rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified, claim_yd_101_4_source_chain_cut_goose_skin_authority_split)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "be3da94d745032ab",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:ebbcd9613e1c9ee6",
+      "head": "expected_support(conflict_yd_101_4_cut_goose_skin_authority_split, claim_yd_101_4_source_chain_cut_goose_skin_authority_split)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "ebbcd9613e1c9ee6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:ec1c513470eddcb2",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_locally_important, claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_9)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "ec1c513470eddcb2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:6ae0c50c978e5e69",
+      "head": "expected_support(rule_yd_101_4_source_chain_taz_cut_goose_skin_presentable, claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_10)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "6ae0c50c978e5e69",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:5a975880c8882b76",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_locally_important, claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_12_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "5a975880c8882b76",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:4389f585d77678d7",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_locally_important, claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_13_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "4389f585d77678d7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:913a4760f2fe55c6",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_locally_important, claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_11)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "913a4760f2fe55c6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:5ebec4672f4d546e",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_doubt_lenient, claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_12)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "5ebec4672f4d546e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:f81f194d1ac36d7d",
+      "head": "expected_support(rule_yd_101_4_source_chain_calf_hedra_locally_important, claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_41_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "f81f194d1ac36d7d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:52f85905e2b539a1",
+      "head": "expected_support(rule_yd_101_4_source_chain_goose_skin_doubt_lenient, claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_42_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "52f85905e2b539a1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:39ac2c40ec5d174e",
+      "head": "expected_support(rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified, claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_43_1)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "39ac2c40ec5d174e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:5b1102a0ff3c0689",
+      "head": "expected_support(exception_yd_101_4_goose_fat_skin_presentability, claim_yd_101_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_8)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "5b1102a0ff3c0689",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:e92a839f88a42fb4",
+      "head": "expected_support(rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified, claim_yd_101_4_chain_kereti_on_shulchan_arukh_yoreh_deah_101_11)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "e92a839f88a42fb4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:fa04bfb1bba7886e",
+      "head": "expected_support(rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified, claim_yd_101_4_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_2)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "fa04bfb1bba7886e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:41:8a8d5c31167d8b1b",
       "head": "actual_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:6",
-      "generation_trace_hash": "e392c0f7d0612181",
+      "source_span": "rule_index:41",
+      "generation_trace_hash": "8a8d5c31167d8b1b",
       "support_relation_ids": ["source_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:c5aae15398d1fdd1",
+      "rule_id": "rule:source:42:c5aae15398d1fdd1",
       "head": "actual_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:42",
       "generation_trace_hash": "c5aae15398d1fdd1",
       "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:e2b674cf41e1cb3d",
-      "head": "actual_exception(Claim, BaseClaim)",
+      "rule_id": "rule:source:43:f8df725be448cfa6",
+      "head": "support_count(Claim, count(Rule))",
       "source_kind": "source",
-      "source_span": "rule_index:8",
-      "generation_trace_hash": "e2b674cf41e1cb3d",
-      "support_relation_ids": ["exception_to"],
+      "source_span": "rule_index:43",
+      "generation_trace_hash": "f8df725be448cfa6",
+      "support_relation_ids": ["supports_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:501319082174c573",
+      "rule_id": "rule:source:44:fc565b5dee7e6596",
+      "head": "source_dependency_closure(ClaimA, ClaimB)",
+      "source_kind": "source",
+      "source_span": "rule_index:44",
+      "generation_trace_hash": "fc565b5dee7e6596",
+      "support_relation_ids": ["source_dependency"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:45:0495ed29f31cf6d8",
+      "head": "source_dependency_closure(ClaimA, ClaimC)",
+      "source_kind": "source",
+      "source_span": "rule_index:45",
+      "generation_trace_hash": "0495ed29f31cf6d8",
+      "support_relation_ids": ["source_dependency", "source_dependency_closure"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:46:501319082174c573",
       "head": "missing_claim(Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:46",
       "generation_trace_hash": "501319082174c573",
       "support_relation_ids": ["actual_claim", "expected_claim"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:763a75bfaaf0df2e",
+      "rule_id": "rule:source:47:763a75bfaaf0df2e",
       "head": "missing_support(Rule, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
+      "source_span": "rule_index:47",
       "generation_trace_hash": "763a75bfaaf0df2e",
       "support_relation_ids": ["actual_support", "expected_support"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:11:244e378f46d512f5",
-      "head": "missing_exception(Claim, BaseClaim)",
-      "source_kind": "source",
-      "source_span": "rule_index:11",
-      "generation_trace_hash": "244e378f46d512f5",
-      "support_relation_ids": ["actual_exception", "expected_exception"],
       "counterexample_relation_ids": []
     }
   ]
@@ -169,10 +493,26 @@ exit_code: 0
       "rejected_alternatives": []
     },
     {
-      "query_id": "query:source:2:exception_to(Claim, BaseClaim)",
-      "query": "exception_to(Claim, BaseClaim)",
+      "query_id": "query:source:2:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
       "answer_relation": "__xlog_query_2",
       "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:support_count(Claim, Count)",
+      "query": "support_count(Claim, Count)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": ["rule:source:43:f8df725be448cfa6"],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:4:source_dependency_closure(ClaimA, ClaimB)",
+      "query": "source_dependency_closure(ClaimA, ClaimB)",
+      "answer_relation": "__xlog_query_4",
+      "rule_ids": ["rule:source:44:fc565b5dee7e6596", "rule:source:45:0495ed29f31cf6d8"],
       "source_facts": [],
       "rejected_alternatives": []
     }

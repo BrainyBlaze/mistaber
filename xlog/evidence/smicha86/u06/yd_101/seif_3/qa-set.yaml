@@ -1,57 +1,31 @@
 slice_id: smicha86_u06_s101_seif_3
-generated_at: '2026-05-27T05:19:27Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T11:23:04+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_3/positive.xlog
-    purpose: "Feathered chicken, post-mixture plucking, uncooked pieces, and low-importance Rema cases produce their source-backed nullification or non-presentability outcomes."
-    source_claims:
-      - claim_yd_101_3_feathered_chicken_nullified
-      - claim_yd_101_3_plucked_after_mixture_still_nullified
-      - claim_yd_101_3_presentable_status_requires_cooked
-      - claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified
-    expected_outputs:
-      - "normative_outcome(mechaber, case_feathered_chicken_mixed, feathered_chicken_nullified_not_presentable, claim_yd_101_3_feathered_chicken_nullified)"
-      - "normative_outcome(mechaber, case_plucked_after_mixture, post_mixture_plucking_still_nullified, claim_yd_101_3_plucked_after_mixture_still_nullified)"
-      - "normative_outcome(mechaber, case_uncooked_presentable_candidate, uncooked_piece_not_presentable, claim_yd_101_3_presentable_status_requires_cooked)"
-      - "normative_outcome(rema, case_poultry_head, poultry_head_nullified_not_important, claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_3/negative.xlog
-    purpose: "A generic item without source-backed preparation or importance facts produces no YD 101:3 outcome."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_3/boundary.xlog
-    purpose: "Rema treats scorched head or feet as presentable even when unsalted."
-    source_claims:
-      - claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted
-    expected_outputs:
-      - "normative_outcome(rema, case_scorched_unsalted_feet, scorched_head_or_feet_presentable_even_unsalted, claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_3/conflict.xlog
-    purpose: "Whole lamb has a Mechaber exclusion and a Rema custom non-nullification outcome, with the source conflict recorded."
-    source_claims:
-      - claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable
-      - claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken
-    expected_outputs:
-      - "normative_outcome(mechaber, case_whole_lamb, whole_lamb_not_presentable, claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable)"
-      - "normative_outcome(rema, case_whole_lamb, whole_lamb_not_nullified_under_custom, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken)"
-      - "conflict(claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken, whole_lamb_presentability)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u06/yd_101/seif_3/provenance.xlog
-    purpose: "Source claims, rule-support facts, and the recorded conflict are queryable."
-    source_claims:
-      - claim_yd_101_3_feathered_chicken_nullified
-      - claim_yd_101_3_plucked_after_mixture_still_nullified
-      - claim_yd_101_3_presentable_status_requires_cooked
-      - claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable
-      - claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken
-      - claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted
-      - claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_101_3, _)"
-      - "supports_claim(<rule>, <claim>)"
-      - "conflict(<claim>, <claim>, whole_lamb_presentability)"
+- id: positive
+  file: xlog/scenarios/smicha86/u06/yd_101/seif_3/positive.xlog
+  purpose: Feathered chicken, post-mixture preparation, uncooked Sephardi custom,
+    low-importance poultry head, unskinned lamb, and unscorched goose feet produce
+    source-backed outcomes.
+  expected_row_count: 14
+- id: negative
+  file: xlog/scenarios/smicha86/u06/yd_101/seif_3/negative.xlog
+  purpose: A generic item without source-backed categories produces no YD 101:3 outcome.
+  expected_row_count: 0
+- id: boundary
+  file: xlog/scenarios/smicha86/u06/yd_101/seif_3/boundary.xlog
+  purpose: Preparation timing, post-plucking authority split, scorched hooves, animal
+    tongue, and local animal-head importance boundaries execute.
+  expected_row_count: 8
+- id: conflict
+  file: xlog/scenarios/smicha86/u06/yd_101/seif_3/conflict.xlog
+  purpose: Whole lamb and raw-piece presentability disagreements produce parallel
+    world outcomes and queryable conflict facts.
+  expected_row_count: 7
+- id: provenance
+  file: xlog/scenarios/smicha86/u06/yd_101/seif_3/provenance.xlog
+  purpose: Source claims, supports, authority holdings, support counts, and recursive
+    source dependencies are queryable.
+  expected_row_count: 313

@@ -1,23 +1,189 @@
 slice_id: smicha86_u06_s101_seif_4
-generated_at: '2026-05-27T05:50:15Z'
+generated_at: '2026-06-03T11:38:04+00:00'
 claims:
-  - id: claim_yd_101_4_small_intestine_fat_not_presentable
-    source_ref: ref_yd_101_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:4"
-    source_span: "The fat of the small intestine is not fit for honorable serving."
-    normalized_claim: "Mechaber treats small-intestine fat as lacking presentable-piece status."
-    claim_role: small_intestine_fat_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_4_small_intestine_fat_not_presentable
-  - id: claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified
-    source_ref: ref_yd_101_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:4"
-    source_span: "Rema: goose-fat skin is considered fit for honorable serving and is not nullified."
-    normalized_claim: "Rema treats goose-fat skin as presentable and therefore not nullified."
-    claim_role: rema_goose_fat_skin_exception
-    certainty: direct
-    rules:
-      - rule_yd_101_4_rema_goose_fat_skin_not_nullified
-      - exception_yd_101_4_goose_fat_skin_presentability
+- id: claim_yd_101_4_small_intestine_fat_not_presentable
+  source_ref: ref_yd_101_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:4
+  source_span: Mechaber treats small-intestine fat as lacking presentable-piece status.
+  normalized_claim: Mechaber treats small-intestine fat as lacking presentable-piece
+    status.
+  claim_role: small_intestine_fat_exclusion
+  certainty: direct
+  rules:
+  - rule_yd_101_4_small_intestine_fat_not_presentable
+- id: claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified
+  source_ref: ref_yd_101_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:4
+  source_span: Rema treats goose-fat skin as presentable and therefore not nullified.
+  normalized_claim: Rema treats goose-fat skin as presentable and therefore not nullified.
+  claim_role: rema_goose_fat_skin_exception
+  certainty: direct
+  rules:
+  - rule_yd_101_4_rema_goose_fat_skin_not_nullified
+  - exception_yd_101_4_goose_fat_skin_presentability
+- id: claim_yd_101_4_source_chain_hedra_kanta_local_importance
+  source_ref: ref_yd_101_4_turei_zahav_on_shulchan_arukh_yoreh_deah_101_9
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:9
+  source_span: Taz, Shakh, Ba'er Hetev, and Kaf HaChayim record that calf hedera de-kanta
+    can be important by local practice even though ordinary small-intestine fat is
+    not presentable.
+  normalized_claim: Taz, Shakh, Ba'er Hetev, and Kaf HaChayim record that calf hedera
+    de-kanta can be important by local practice even though ordinary small-intestine
+    fat is not presentable.
+  claim_role: local_time_small_intestine_fat_boundary
+  certainty: linked_source_chain
+  rules:
+  - rule_yd_101_4_source_chain_calf_hedra_locally_important
+  - rule_yd_101_4_source_chain_calf_hedra_not_locally_important
+  - conflict_yd_101_4_hedra_kanta_local_importance
+- id: claim_yd_101_4_source_chain_goose_skin_local_posek_boundary
+  source_ref: ref_yd_101_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_13_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:13:1
+  source_span: 'Shakh and Kaf HaChayim qualify goose-fat skin by place and time: if
+    locally important it is not nullified, if not locally important it is nullified,
+    and doubt is treated leniently.'
+  normalized_claim: 'Shakh and Kaf HaChayim qualify goose-fat skin by place and time:
+    if locally important it is not nullified, if not locally important it is nullified,
+    and doubt is treated leniently.'
+  claim_role: goose_skin_local_posek_boundary
+  certainty: linked_source_chain
+  rules:
+  - rule_yd_101_4_source_chain_goose_skin_locally_important
+  - rule_yd_101_4_source_chain_goose_skin_not_locally_important
+  - rule_yd_101_4_source_chain_goose_skin_doubt_lenient
+- id: claim_yd_101_4_source_chain_cut_goose_skin_authority_split
+  source_ref: ref_yd_101_4_turei_zahav_on_shulchan_arukh_yoreh_deah_101_10
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:10
+  source_span: Taz is stringent that cut or fried goose-fat skin remains presentable,
+    while Nekudot HaKesef, Kereti, and later authorities are lenient because no single
+    small piece is honored on its own.
+  normalized_claim: Taz is stringent that cut or fried goose-fat skin remains presentable,
+    while Nekudot HaKesef, Kereti, and later authorities are lenient because no single
+    small piece is honored on its own.
+  claim_role: cut_goose_skin_authority_split
+  certainty: linked_source_chain
+  rules:
+  - rule_yd_101_4_source_chain_taz_cut_goose_skin_presentable
+  - rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified
+  - conflict_yd_101_4_cut_goose_skin_authority_split
+- id: claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_9
+  source_ref: ref_yd_101_4_turei_zahav_on_shulchan_arukh_yoreh_deah_101_9
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:9
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_hedra_kanta_local_importance.
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:9 supports the
+    second-pass rule family rule_yd_101_4_source_chain_calf_hedra_locally_important.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_calf_hedra_locally_important
+- id: claim_yd_101_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_10
+  source_ref: ref_yd_101_4_turei_zahav_on_shulchan_arukh_yoreh_deah_101_10
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:10
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_cut_goose_skin_authority_split.
+  normalized_claim: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:10 supports the
+    second-pass rule family rule_yd_101_4_source_chain_taz_cut_goose_skin_presentable.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_taz_cut_goose_skin_presentable
+- id: claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_12_1
+  source_ref: ref_yd_101_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_12_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:12:1
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_hedra_kanta_local_importance.
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:12:1 supports
+    the second-pass rule family rule_yd_101_4_source_chain_calf_hedra_locally_important.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_calf_hedra_locally_important
+- id: claim_yd_101_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_13_1
+  source_ref: ref_yd_101_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_13_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:13:1
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_goose_skin_local_posek_boundary.
+  normalized_claim: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:13:1 supports
+    the second-pass rule family rule_yd_101_4_source_chain_goose_skin_locally_important.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_goose_skin_locally_important
+- id: claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_11
+  source_ref: ref_yd_101_4_baer_hetev_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:11
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_hedra_kanta_local_importance.
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:11 supports the
+    second-pass rule family rule_yd_101_4_source_chain_calf_hedra_locally_important.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_calf_hedra_locally_important
+- id: claim_yd_101_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_12
+  source_ref: ref_yd_101_4_baer_hetev_on_shulchan_arukh_yoreh_deah_101_12
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:12
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_goose_skin_local_posek_boundary.
+  normalized_claim: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 101:12 supports the
+    second-pass rule family rule_yd_101_4_source_chain_goose_skin_doubt_lenient.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_goose_skin_doubt_lenient
+- id: claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_41_1
+  source_ref: ref_yd_101_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_41_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:41:1
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_hedra_kanta_local_importance.
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:41:1 supports
+    the second-pass rule family rule_yd_101_4_source_chain_calf_hedra_locally_important.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_calf_hedra_locally_important
+- id: claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_42_1
+  source_ref: ref_yd_101_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_42_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:42:1
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_goose_skin_local_posek_boundary.
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:42:1 supports
+    the second-pass rule family rule_yd_101_4_source_chain_goose_skin_doubt_lenient.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_goose_skin_doubt_lenient
+- id: claim_yd_101_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_43_1
+  source_ref: ref_yd_101_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_43_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:43:1
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_cut_goose_skin_authority_split.
+  normalized_claim: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:43:1 supports
+    the second-pass rule family rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified
+- id: claim_yd_101_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_8
+  source_ref: ref_yd_101_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_8
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:8
+  source_span: Fetched linked commentary selected for claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified.
+  normalized_claim: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 101:8 supports the
+    second-pass rule family exception_yd_101_4_goose_fat_skin_presentability.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - exception_yd_101_4_goose_fat_skin_presentability
+- id: claim_yd_101_4_chain_kereti_on_shulchan_arukh_yoreh_deah_101_11
+  source_ref: ref_yd_101_4_kereti_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 101:11
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_cut_goose_skin_authority_split.
+  normalized_claim: Kereti on Shulchan Arukh, Yoreh De'ah 101:11 supports the second-pass
+    rule family rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified
+- id: claim_yd_101_4_chain_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_2
+  source_ref: ref_yd_101_4_nekudot_hakesef_on_shulchan_arukh_yoreh_deah_101_2
+  sefaria_ref: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 101:2
+  source_span: Fetched linked commentary selected for claim_yd_101_4_source_chain_cut_goose_skin_authority_split.
+  normalized_claim: Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah 101:2 supports
+    the second-pass rule family rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified.
+  claim_role: selected_linked_source_support
+  certainty: linked_source
+  rules:
+  - rule_yd_101_4_source_chain_nekudot_cut_goose_skin_nullified
 open_questions: []

@@ -1,34 +1,57 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3_schema.
 use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.
 
-item(case_scorched_unsalted_feet).
-legal_category(case_scorched_unsalted_feet, head_or_feet).
-legal_category(case_scorched_unsalted_feet, scorched_from_hair).
-legal_category(case_scorched_unsalted_feet, unsalted).
+item(case_known_after_plucked).
+legal_category(case_known_after_plucked, known_after_preparation).
+legal_category(case_known_after_plucked, presentable_now).
+
+item(case_plucked_entrails_unopened).
+legal_category(case_plucked_entrails_unopened, feathers_removed_before_discovery).
+legal_category(case_plucked_entrails_unopened, entrails_unopened).
+
+item(case_scorched_unsalted_feet_hooves).
+legal_category(case_scorched_unsalted_feet_hooves, head_or_feet).
+legal_category(case_scorched_unsalted_feet_hooves, scorched_from_hair).
+legal_category(case_scorched_unsalted_feet_hooves, unsalted).
+legal_category(case_scorched_unsalted_feet_hooves, hooves_uncut).
+legal_category(case_scorched_unsalted_feet_hooves, sephardi_custom).
+
+item(case_ox_tongue).
+legal_category(case_ox_tongue, animal_part).
+legal_category(case_ox_tongue, tongue).
+legal_category(case_ox_tongue, locally_honored).
+
+item(case_local_animal_head).
+legal_category(case_local_animal_head, animal_head).
+legal_category(case_local_animal_head, not_locally_honored).
+
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
-private pred forbidden_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(rema, case_scorched_unsalted_feet, scorched_head_or_feet_presentable_even_unsalted, claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted).
+expected_normative(source_chain, case_known_after_plucked, known_after_preparation_now_presentable_not_nullified, claim_yd_101_3_source_chain_known_after_preparation_not_nullified).
+expected_normative(rema, case_plucked_entrails_unopened, post_plucked_entrails_not_major_missing_act, claim_yd_101_3_source_chain_plucked_entrails_authority_split).
+expected_normative(sephardi_psak, case_plucked_entrails_unopened, post_plucked_entrails_still_nullified_under_mechaber, claim_yd_101_3_source_chain_plucked_entrails_authority_split).
+expected_normative(rema, case_scorched_unsalted_feet_hooves, scorched_head_or_feet_presentable_even_unsalted, claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted).
+expected_normative(rema, case_scorched_unsalted_feet_hooves, scorched_feet_with_uncut_hooves_presentable, claim_yd_101_3_source_chain_scorched_feet_hooves_minor_under_rema).
+expected_normative(sephardi_psak, case_scorched_unsalted_feet_hooves, scorched_feet_with_uncut_hooves_nullified_under_mechaber, claim_yd_101_3_source_chain_scorched_feet_hooves_minor_under_rema).
+expected_normative(source_chain, case_ox_tongue, animal_tongue_or_calf_head_presentable_by_local_honor, claim_yd_101_3_source_chain_animal_head_tongue_local_importance).
+expected_normative(source_chain, case_local_animal_head, animal_head_nullified_where_not_locally_honored, claim_yd_101_3_source_chain_animal_head_tongue_local_importance).
 
-forbidden_normative(rema, case_scorched_unsalted_feet, poultry_head_nullified_not_important, claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified).
+actual_normative(World, Case, Outcome, Claim) :-
+  normative_outcome(World, Case, Outcome, Claim).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+missing_expected(World, Case, Outcome, Claim) :-
+  expected_normative(World, Case, Outcome, Claim),
+  not actual_normative(World, Case, Outcome, Claim).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+unexpected_normative(World, Case, Outcome, Claim) :-
+  actual_normative(World, Case, Outcome, Claim),
+  not expected_normative(World, Case, Outcome, Claim).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+:- missing_expected(World, Case, Outcome, Claim).
+:- unexpected_normative(World, Case, Outcome, Claim).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
-
-?- normative_outcome(World, Item, Outcome, Claim).
+?- normative_outcome(World, Case, Outcome, Claim).

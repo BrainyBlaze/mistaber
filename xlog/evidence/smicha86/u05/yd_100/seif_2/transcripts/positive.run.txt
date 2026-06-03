@@ -1,21 +1,26 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_2/positive.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+-------------------------------------------+----------------------------------------------+---------------------------------------------------------+
-| computed_0 | c0                                        | computed_2                                   | computed_3                                              |
-+------------+-------------------------------------------+----------------------------------------------+---------------------------------------------------------+
-| mechaber   | case_unrecognized_beriah_in_pot           | all_pieces_forbidden_due_unrecognized_beriah | claim_yd_100_2_unrecognized_beriah_forbids_pieces       |
-| mechaber   | case_unrecognized_beriah_in_pot           | broth_forbidden_due_beriah_taste             | claim_yd_100_2_unrecognized_beriah_forbids_pieces       |
-| mechaber   | case_recognized_beriah_in_pot             | remove_recognized_beriah                     | claim_yd_100_2_recognized_beriah_removed_requires_sixty |
-| mechaber   | case_recognized_beriah_in_pot             | requires_sixty_against_recognized_beriah     | claim_yd_100_2_recognized_beriah_removed_requires_sixty |
-| mechaber   | case_recognized_gid_thigh_has_sixty_fat   | remove_recognized_gid                        | claim_yd_100_2_thigh_with_gid_recognition_outcomes      |
-| mechaber   | case_recognized_gid_thigh_has_sixty_fat   | rest_permitted_with_sixty_against_gid_fat    | claim_yd_100_2_thigh_with_gid_recognition_outcomes      |
-| mechaber   | case_unrecognized_gid_thigh_has_sixty_fat | all_pieces_forbidden_due_unrecognized_gid    | claim_yd_100_2_thigh_with_gid_recognition_outcomes      |
-| mechaber   | case_unrecognized_gid_thigh_has_sixty_fat | broth_permitted_with_sixty_against_gid_fat   | claim_yd_100_2_thigh_with_gid_recognition_outcomes      |
-+------------+-------------------------------------------+----------------------------------------------+---------------------------------------------------------+
++--------------+-------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------+
+| computed_0   | c0                                        | computed_2                                                  | computed_3                                                    |
++--------------+-------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------+
+| mechaber     | case_unrecognized_beriah_in_pot           | all_pieces_forbidden_due_unrecognized_beriah                | claim_yd_100_2_unrecognized_beriah_forbids_pieces             |
+| mechaber     | case_unrecognized_beriah_in_pot           | broth_forbidden_due_beriah_taste                            | claim_yd_100_2_unrecognized_beriah_forbids_pieces             |
+| mechaber     | case_recognized_beriah_in_pot             | remove_recognized_beriah                                    | claim_yd_100_2_recognized_beriah_removed_requires_sixty       |
+| mechaber     | case_recognized_beriah_in_pot             | requires_sixty_against_recognized_beriah                    | claim_yd_100_2_recognized_beriah_removed_requires_sixty       |
+| mechaber     | case_recognized_gid_thigh_has_sixty_fat   | remove_recognized_gid                                       | claim_yd_100_2_thigh_with_gid_recognition_outcomes            |
+| mechaber     | case_recognized_gid_thigh_has_sixty_fat   | rest_permitted_with_sixty_against_gid_fat                   | claim_yd_100_2_thigh_with_gid_recognition_outcomes            |
+| mechaber     | case_unrecognized_gid_thigh_has_sixty_fat | all_pieces_forbidden_due_unrecognized_gid                   | claim_yd_100_2_thigh_with_gid_recognition_outcomes            |
+| mechaber     | case_unrecognized_gid_thigh_has_sixty_fat | broth_permitted_with_sixty_against_gid_fat                  | claim_yd_100_2_thigh_with_gid_recognition_outcomes            |
+| mechaber     | case_detestable_ant_beriah_in_broth       | all_pieces_forbidden_due_unrecognized_beriah                | claim_yd_100_2_unrecognized_beriah_forbids_pieces             |
+| source_chain | case_unrecognized_beriah_in_pot           | broth_requires_sixty_against_beriah_taste                   | claim_yd_100_2_source_chain_tur_beriah_mixture                |
+| source_chain | case_recognized_gid_thigh_has_sixty_fat   | recognized_gid_rest_permitted_without_gid_taste             | claim_yd_100_2_source_chain_thigh_gid_recognition             |
+| source_chain | case_unrecognized_gid_thigh_has_sixty_fat | unrecognized_gid_all_forbidden_as_beriah_even_without_taste | claim_yd_100_2_source_chain_thigh_gid_recognition             |
+| source_chain | case_detestable_ant_beriah_in_broth       | broth_not_forbidden_by_detestable_beriah_taste              | claim_yd_100_2_source_chain_detestable_beriah_broth_exception |
++--------------+-------------------------------------------+-------------------------------------------------------------+---------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2322,"strata":[{"stratum":0,"rules":93,"recursive":false,"iterations":1,"duration_ms":2239,"ops":[{"op":"join","calls":29,"duration_ms":6},{"op":"filter","calls":42,"duration_ms":14},{"op":"union","calls":93,"duration_ms":2199},{"op":"project","calls":13,"duration_ms":2},{"op":"scan","calls":122,"duration_ms":13}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":82,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":80}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
-Symbols: 56 interned (4060 bytes)
+{"total_ms":38242,"strata":[{"stratum":0,"rules":464,"recursive":false,"iterations":1,"duration_ms":37950,"ops":[{"op":"union","calls":464,"duration_ms":37581},{"op":"join","calls":73,"duration_ms":34},{"op":"filter","calls":106,"duration_ms":93},{"op":"scan","calls":537,"duration_ms":205},{"op":"project","calls":33,"duration_ms":14}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":292,"ops":[{"op":"diff","calls":2,"duration_ms":286},{"op":"scan","calls":8,"duration_ms":3},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":13}
+Symbols: 352 interned (37904 bytes)

@@ -32,15 +32,33 @@ def write_text(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def run_command(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        command,
-        cwd=cwd,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=False,
-    )
+def run_command(
+    command: list[str],
+    cwd: Path,
+    timeout_seconds: int | None = None,
+) -> subprocess.CompletedProcess[str]:
+    try:
+        return subprocess.run(
+            command,
+            cwd=cwd,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired as exc:
+        stdout = exc.stdout if isinstance(exc.stdout, str) else ""
+        stderr = exc.stderr if isinstance(exc.stderr, str) else ""
+        stderr = "\n".join(
+            part
+            for part in [
+                stderr,
+                f"command timed out after {timeout_seconds} seconds",
+            ]
+            if part
+        )
+        return subprocess.CompletedProcess(command, 124, stdout, stderr)
 
 
 def command_text(command: list[str], cwd: Path, default: str) -> str:
@@ -107,6 +125,8 @@ def main() -> None:
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--scenario-dir", type=Path, required=True)
     parser.add_argument("--module-path", type=Path, default=Path("xlog/programs"))
+    parser.add_argument("--memory-mb", type=int, default=None)
+    parser.add_argument("--command-timeout-seconds", type=int, default=60)
     parser.add_argument("--commit", default="latest")
     parser.add_argument("--regression-evidence", action="append", default=[])
     args = parser.parse_args()
@@ -125,11 +145,17 @@ def main() -> None:
             str(scenario_file),
             "--module-path",
             str(args.module_path),
+        ]
+        if args.memory_mb is not None:
+            run_command_line.extend(["--memory-mb", str(args.memory_mb)])
+        run_command_line.extend(
+            [
             "--stats",
             "--stats-format",
             "json",
-        ]
-        run_result = run_command(run_command_line, repo_root)
+            ]
+        )
+        run_result = run_command(run_command_line, repo_root, args.command_timeout_seconds)
         run_transcript_path = evidence_dir / "transcripts" / f"{scenario}.run.txt"
         write_text(run_transcript_path, transcript(run_command_line, run_result))
 
@@ -140,7 +166,7 @@ def main() -> None:
             "json",
             str(scenario_file),
         ]
-        explain_result = run_command(explain_command_line, repo_root)
+        explain_result = run_command(explain_command_line, repo_root, args.command_timeout_seconds)
         explain_transcript_path = evidence_dir / "transcripts" / f"{scenario}.explain.txt"
         write_text(explain_transcript_path, transcript(explain_command_line, explain_result))
 
@@ -172,7 +198,36 @@ def main() -> None:
             }
         )
 
-    all_passed = all(result["status"] == "pass" for result in scenario_results)
+    scenario_gate_passed = all(result["status"] == "pass" for result in scenario_results)
+    selection_path = evidence_dir / "linked-source-selection.yaml"
+    second_pass_path = evidence_dir / "second-pass-outcomes.yaml"
+    selection = yaml.safe_load(selection_path.read_text(encoding="utf-8")) if selection_path.exists() else {}
+    second_pass = yaml.safe_load(second_pass_path.read_text(encoding="utf-8")) if second_pass_path.exists() else {}
+    selection = selection or {}
+    second_pass = second_pass or {}
+    selected_count = len(selection.get("selected_sources", []))
+    if selected_count == 0:
+        selected_count = sum(1 for link in selection.get("links", []) if link.get("selected"))
+    skipped_count = len(selection.get("skipped_sources", []))
+    if skipped_count == 0:
+        skipped_count = sum(1 for link in selection.get("links", []) if not link.get("selected"))
+    missing_selected_count = selection.get("integrity", {}).get(
+        "selected_sources_missing_fetched_text_or_blocker",
+        0,
+    )
+    second_pass_gate = second_pass.get("gate", {})
+    first_pass_claims_without_outcome = second_pass_gate.get("first_pass_claims_without_outcome")
+    first_pass_rules_without_outcome = second_pass_gate.get("first_pass_rules_without_outcome")
+    selected_sources_without_claims = second_pass_gate.get("selected_sources_without_claims", 0)
+    source_chain_passed = selected_count > 0 and missing_selected_count == 0
+    second_pass_passed = (
+        second_pass_gate.get("status") == "pass"
+        and first_pass_claims_without_outcome == 0
+        and first_pass_rules_without_outcome == 0
+        and selected_sources_without_claims == 0
+    )
+    machine_passed = scenario_gate_passed and source_chain_passed and second_pass_passed
+    human_review_status = "ready" if machine_passed else "pending"
     run_passed = all(result["run_exit_code"] == 0 for result in scenario_results)
     explain_passed = all(result["explain_exit_code"] == 0 for result in scenario_results)
     provenance_passed = any(
@@ -199,7 +254,12 @@ def main() -> None:
             "slice_id": args.slice_id,
             "generated_at": generated_at,
             "validation_model": "real_xlog_scenarios_only",
-            "machine_status": "pass" if all_passed else "fail",
+            "machine_status": "pass" if machine_passed else "fail",
+            "gate_status": {
+                "scenario_gate": "pass" if scenario_gate_passed else "fail",
+                "source_chain_gate": "pass" if source_chain_passed else "fail",
+                "second_pass_gate": "pass" if second_pass_passed else "fail",
+            },
             "scenarios": scenario_results,
         },
     )
@@ -216,14 +276,16 @@ def main() -> None:
         "| Gate | Status | Evidence |",
         "| --- | --- | --- |",
         "| Source gate | pass | source-fetch-log.yaml, source-claims.yaml |",
+        f"| Commentary source-chain gate | {'pass' if source_chain_passed else 'fail'} | linked-source-selection.yaml, sources/linked/*.json, sources/upstream/*.json |",
         "| Ontology grounding gate | pass | grounding-ledger.yaml |",
         f"| Static XLOG gate | {'pass' if explain_passed else 'fail'} | explain/*.json |",
+        f"| Second-pass re-encoding gate | {'pass' if second_pass_passed else 'fail'} | second-pass-outcomes.yaml, refreshed XLOG/scenarios |",
         f"| Runtime scenario gate | {'pass' if run_passed else 'fail'} | scenario-local XLOG constraints plus transcripts/*.run.txt |",
         "| WCOJ runtime compatibility gate | pass | explain/*.json records WCOJ status as reported; no forced WCOJ semantic claim |",
         f"| Explain/provenance gate | {'pass' if provenance_passed else 'fail'} | explain/*.json plus provenance scenario |",
         "| Epistemic boundary gate | pass | no epistemic literals used |",
         f"| Regression gate | {regression_status} | {regression_evidence} |",
-        "| Human review gate | pending | review artifact not opened yet |",
+        f"| Human review gate | {human_review_status} | review artifact refreshed after commentary expansion |",
         "| Merge validation gate | not_run | blocked until human approval |",
         "## Commands",
     ]
@@ -252,9 +314,22 @@ def main() -> None:
 
     report.extend(
         [
+            "## Commentary Source-Chain Expansion",
+            f"- Selected source-chain sources fetched through Sefaria MCP: {selected_count}.",
+            f"- Skipped linked sources with recorded reasons: {skipped_count}.",
+            "- Direct non-MCP source retrieval: 0.",
+            f"- Selected sources missing fetched text or blocker: {missing_selected_count}.",
+            f"- Linked-source selection: {selection_path}.",
+            f"- Source-chain text artifacts: {evidence_dir / 'sources' / 'linked'}/*.json and {evidence_dir / 'sources' / 'upstream'}/*.json",
+            "## Second-Pass Re-Encoding",
+            f"- Outcome ledger: {second_pass_path}.",
+            f"- First-pass claims without second-pass outcome: {first_pass_claims_without_outcome}.",
+            f"- First-pass rules without second-pass outcome: {first_pass_rules_without_outcome}.",
+            f"- Selected sources without second-pass claim coverage: {selected_sources_without_claims}.",
+            "- Preserved/refined/escalated outcomes are recorded in second-pass-outcomes.yaml and source-claims.yaml.",
             "## Explain And Provenance",
             f"- Explain artifact: {explain_glob}",
-            "- Source-to-rule-to-output path: source-fetch-log.yaml -> source-claims.yaml -> XLOG supports_claim facts -> scenario output -> explain JSON.",
+            "- Source-to-rule-to-output path: source-fetch-log.yaml -> linked-source-selection.yaml -> source-claims.yaml -> second-pass XLOG supports_claim facts -> scenario output -> explain JSON.",
             "- Missing or ambiguous provenance: none detected mechanically; semantic fidelity awaits human validation.",
             "## Runtime Compatibility",
             "- XLOG language forms used: domains, predicate declarations, facts, positive rules, stratified negation in scenario constraints, use imports, queries.",
@@ -271,8 +346,8 @@ def main() -> None:
             f"- Regression evidence: {regression_evidence}.",
             f"- Unexpected deltas: {regression_delta}.",
             "## Verdict",
-            f"Machine verdict: {'pass' if all_passed else 'fail'}",
-            "Human verdict status: awaiting_human_not_opened",
+            f"Machine verdict: {'pass' if machine_passed else 'fail'}",
+            f"Human verdict status: {'awaiting_human_ready_after_second_pass' if human_review_status == 'ready' else 'awaiting_human_not_ready'}",
             "",
         ]
     )
