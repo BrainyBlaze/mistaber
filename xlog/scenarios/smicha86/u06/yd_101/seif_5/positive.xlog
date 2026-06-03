@@ -1,3 +1,4 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5_schema.
 use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5.
 
 item(case_gizzard).
@@ -6,6 +7,12 @@ legal_category(case_gizzard, gizzard).
 item(case_other_innards).
 legal_category(case_other_innards, other_innards).
 
+item(case_chicken_gizzard).
+legal_category(case_chicken_gizzard, chicken_gizzard).
+
+item(case_fatty_goose_liver).
+legal_category(case_fatty_goose_liver, fatty_goose_liver).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -13,19 +20,21 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_gizzard, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable).
 expected_normative(mechaber, case_other_innards, other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable).
+expected_normative(taz, case_chicken_gizzard, chicken_gizzard_not_presentable, claim_yd_101_5_chicken_gizzard_not_presentable).
+expected_normative(taz_stringency, case_fatty_goose_liver, fatty_goose_liver_presentable_not_nullified, claim_yd_101_5_fatty_goose_liver_presentable).
 
-actual_normative(World, Item, Outcome, Claim) :-
-  normative_outcome(World, Item, Outcome, Claim).
+actual_normative(World, Case, Outcome, Claim) :-
+  normative_outcome(World, Case, Outcome, Claim).
 
-missing_expected(World, Item, Outcome, Claim) :-
-  expected_normative(World, Item, Outcome, Claim),
-  not actual_normative(World, Item, Outcome, Claim).
+missing_expected(World, Case, Outcome, Claim) :-
+  expected_normative(World, Case, Outcome, Claim),
+  not actual_normative(World, Case, Outcome, Claim).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
-  actual_normative(World, Item, Outcome, Claim),
-  not expected_normative(World, Item, Outcome, Claim).
+unexpected_normative(World, Case, Outcome, Claim) :-
+  actual_normative(World, Case, Outcome, Claim),
+  not expected_normative(World, Case, Outcome, Claim).
 
-:- missing_expected(World, Item, Outcome, Claim).
-:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected(World, Case, Outcome, Claim).
+:- unexpected_normative(World, Case, Outcome, Claim).
 
-?- normative_outcome(World, Item, Outcome, Claim).
+?- normative_outcome(World, Case, Outcome, Claim).

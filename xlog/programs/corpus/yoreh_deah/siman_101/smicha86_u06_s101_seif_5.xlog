@@ -1,44 +1,72 @@
-domain source_ref: symbol.
-domain source_claim: symbol.
-domain rule_id: symbol.
-domain authority: symbol.
-domain world: symbol.
-domain item: symbol.
-domain category: symbol.
-domain outcome: symbol.
+#pragma magic_sets = auto
 
-pred source_ref(source_ref, symbol).
-pred source_claim(source_claim, source_ref, symbol).
-pred supports_claim(rule_id, source_claim).
-pred authority(authority).
-pred world(world).
-pred holds_in(world, authority, source_claim).
-pred item(item).
-pred legal_category(item, category).
-pred condition(source_claim, symbol).
-pred normative_outcome(world, item, outcome, source_claim).
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5_schema.
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5_sources.
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5_authorities.
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_5_taxonomy.
 
-source_ref(ref_yd_101_5, "Shulchan Arukh, Yoreh De'ah 101:5").
+pred case_condition(symbol, symbol).
+pred normative_outcome(symbol, symbol, symbol, symbol).
 
-source_claim(claim_yd_101_5_gizzard_not_presentable, ref_yd_101_5, "Mechaber treats a gizzard as lacking presentable-piece status.").
-source_claim(claim_yd_101_5_other_innards_not_presentable, ref_yd_101_5, "Mechaber treats other innards as lacking presentable-piece status.").
-
-supports_claim(rule_yd_101_5_gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable).
-supports_claim(rule_yd_101_5_other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable).
-
-authority(mechaber).
-world(mechaber).
-
-holds_in(mechaber, mechaber, claim_yd_101_5_gizzard_not_presentable).
-holds_in(mechaber, mechaber, claim_yd_101_5_other_innards_not_presentable).
-
-condition(claim_yd_101_5_gizzard_not_presentable, gizzard).
-condition(claim_yd_101_5_gizzard_not_presentable, not_fit_for_honorable_serving).
-condition(claim_yd_101_5_other_innards_not_presentable, other_innards).
-condition(claim_yd_101_5_other_innards_not_presentable, not_fit_for_honorable_serving).
+case_condition(Case, Category) :-
+  item(Case),
+  legal_category(Case, Category).
 
 normative_outcome(mechaber, Case, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable) :-
-  legal_category(Case, gizzard).
+  case_condition(Case, gizzard).
 
 normative_outcome(mechaber, Case, other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable) :-
-  legal_category(Case, other_innards).
+  case_condition(Case, other_innards).
+
+normative_outcome(taz, Case, chicken_gizzard_not_presentable, claim_yd_101_5_chicken_gizzard_not_presentable) :-
+  case_condition(Case, chicken_gizzard).
+
+normative_outcome(local_posek, Case, goose_gizzard_locally_presentable_not_nullified, claim_yd_101_5_goose_gizzard_locally_presentable) :-
+  case_condition(Case, goose_gizzard),
+  case_condition(Case, locally_honored).
+
+normative_outcome(local_posek, Case, goose_gizzard_not_locally_presentable, claim_yd_101_5_goose_gizzard_not_locally_presentable) :-
+  case_condition(Case, goose_gizzard),
+  case_condition(Case, not_locally_honored).
+
+normative_outcome(taz_stringency, Case, goose_breast_remains_presentable_currently_honored, claim_yd_101_5_taz_goose_breast_currently_presentable) :-
+  case_condition(Case, goose_breast_meat),
+  case_condition(Case, skinned),
+  case_condition(Case, currently_honored).
+
+normative_outcome(pri_chadash_leniency, Case, goose_breast_skinned_leniently_nullified, claim_yd_101_5_pri_chadash_goose_breast_lenient) :-
+  case_condition(Case, goose_breast_meat),
+  case_condition(Case, skinned),
+  case_condition(Case, not_served_to_guests).
+
+normative_outcome(bechor_shor_stringency, Case, goose_breast_skinned_strictly_presentable, claim_yd_101_5_bechor_shor_goose_breast_strict) :-
+  case_condition(Case, goose_breast_meat),
+  case_condition(Case, skinned),
+  case_condition(Case, currently_honored).
+
+normative_outcome(peri_megadim_loss_boundary, Case, goose_breast_major_loss_leniency_available, claim_yd_101_5_peri_megadim_major_loss_goose_breast_lenient) :-
+  case_condition(Case, goose_breast_meat),
+  case_condition(Case, skinned),
+  case_condition(Case, not_served_to_guests),
+  case_condition(Case, major_loss).
+
+normative_outcome(taz_stringency, Case, fatty_goose_liver_presentable_not_nullified, claim_yd_101_5_fatty_goose_liver_presentable) :-
+  case_condition(Case, fatty_goose_liver).
+
+normative_outcome(kaf_hachayim, Case, stuffed_kerkeshta_not_presentable_by_filling, claim_yd_101_5_stuffed_kerkeshta_not_presentable) :-
+  case_condition(Case, kerkeshta),
+  case_condition(Case, stuffed).
+
+normative_outcome(kaf_hachayim, Case, empty_chalcholet_future_repair_not_presentable, claim_yd_101_5_empty_chalcholet_future_repair_not_presentable) :-
+  case_condition(Case, chalcholet),
+  case_condition(Case, empty),
+  case_condition(Case, future_repair_needed).
+
+normative_outcome(kaf_hachayim, Case, hindquarter_missing_nikur_not_presentable_major_action, claim_yd_101_5_hindquarter_missing_nikur_not_presentable) :-
+  case_condition(Case, hindquarter),
+  case_condition(Case, missing_nikur),
+  case_condition(Case, major_action_missing).
+
+normative_outcome(peri_megadim_loss_boundary, Case, overfat_goose_requires_rendering_not_presentable, claim_yd_101_5_overfat_goose_requires_rendering_not_presentable) :-
+  case_condition(Case, overfat_goose),
+  case_condition(Case, requires_rendering).

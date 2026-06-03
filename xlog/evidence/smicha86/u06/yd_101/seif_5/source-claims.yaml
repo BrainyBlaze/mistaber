@@ -1,22 +1,115 @@
 slice_id: smicha86_u06_s101_seif_5
-generated_at: '2026-05-27T06:17:47Z'
+generated_at: '2026-06-03T12:15:00+00:00'
 claims:
-  - id: claim_yd_101_5_gizzard_not_presentable
-    source_ref: ref_yd_101_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:5"
-    source_span: "The gizzard is not fit for honorable serving."
-    normalized_claim: "Mechaber treats a gizzard as lacking presentable-piece status."
-    claim_role: gizzard_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_5_gizzard_not_presentable
-  - id: claim_yd_101_5_other_innards_not_presentable
-    source_ref: ref_yd_101_5
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:5"
-    source_span: "The other innards or large intestine are not fit for honorable serving."
-    normalized_claim: "Mechaber treats other innards as lacking presentable-piece status."
-    claim_role: other_innards_exclusion
-    certainty: direct
-    rules:
-      - rule_yd_101_5_other_innards_not_presentable
+- id: claim_yd_101_5_gizzard_not_presentable
+  source_ref: ref_yd_101_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:5
+  normalized_claim: Mechaber treats a gizzard as not fit for honorable serving.
+  claim_role: gizzard_exclusion
+  certainty: direct
+  rules: [rule_yd_101_5_gizzard_not_presentable]
+- id: claim_yd_101_5_other_innards_not_presentable
+  source_ref: ref_yd_101_5
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 101:5
+  normalized_claim: Mechaber treats other innards as not fit for honorable serving.
+  claim_role: other_innards_exclusion
+  certainty: direct
+  rules: [rule_yd_101_5_other_innards_not_presentable]
+- id: claim_yd_101_5_chicken_gizzard_not_presentable
+  source_ref: ref_yd_101_5_turei_zahav_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:11
+  normalized_claim: Taz and Baer Hetev infer that chicken gizzard remains not presentable even where goose gizzard is locally honored.
+  claim_role: chicken_gizzard_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_chicken_gizzard_not_presentable]
+- id: claim_yd_101_5_goose_gizzard_locally_presentable
+  source_ref: ref_yd_101_5_turei_zahav_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:11
+  normalized_claim: Goose gizzard can be treated as presentable where place and time make it guest-worthy.
+  claim_role: goose_gizzard_local_exception
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_goose_gizzard_locally_honored, conflict_yd_101_5_goose_gizzard_mechaber_vs_source_chain]
+- id: claim_yd_101_5_goose_gizzard_not_locally_presentable
+  source_ref: ref_yd_101_5_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_14_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 101:14:1
+  normalized_claim: Shakh keeps goose-gizzard importance dependent on place and time rather than automatic.
+  claim_role: goose_gizzard_place_time_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_goose_gizzard_not_locally_honored]
+- id: claim_yd_101_5_taz_goose_breast_currently_presentable
+  source_ref: ref_yd_101_5_turei_zahav_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:11
+  normalized_claim: Taz treats skinned goose breast meat as presentable if it is currently fit to serve to guests.
+  claim_role: goose_breast_taz_stringency
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_taz_goose_breast_current_honor, conflict_yd_101_5_goose_breast_authority_split]
+- id: claim_yd_101_5_pri_chadash_goose_breast_lenient
+  source_ref: ref_yd_101_5_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_6
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 101:6
+  normalized_claim: Pitchei Teshuva records Pri Chadash as lenient on the skinned goose-breast case.
+  claim_role: goose_breast_lenient_authority
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_pri_chadash_goose_breast_lenient, conflict_yd_101_5_goose_breast_authority_split]
+- id: claim_yd_101_5_bechor_shor_goose_breast_strict
+  source_ref: ref_yd_101_5_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_6
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 101:6
+  normalized_claim: Pitchei Teshuva records Bechor Shor as stringent like Taz on the skinned goose-breast case.
+  claim_role: goose_breast_strict_authority
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_bechor_shor_goose_breast_strict, conflict_yd_101_5_goose_breast_authority_split]
+- id: claim_yd_101_5_peri_megadim_major_loss_goose_breast_lenient
+  source_ref: ref_yd_101_5_peri_megadim_mishbezot_zahav_101_11_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 101:11:1
+  normalized_claim: Peri Megadim leaves room to side leniently in major-loss settings for skinned goose breast not served to guests.
+  claim_role: goose_breast_major_loss_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_peri_megadim_goose_breast_major_loss_lenient]
+- id: claim_yd_101_5_fatty_goose_liver_presentable
+  source_ref: ref_yd_101_5_turei_zahav_on_shulchan_arukh_yoreh_deah_101_11
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 101:11
+  normalized_claim: Levush as cited by Taz and later authorities treats fatty white goose livers as presentable and not nullified.
+  claim_role: fatty_goose_liver_importance
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_fatty_goose_liver_presentable]
+- id: claim_yd_101_5_stuffed_kerkeshta_not_presentable
+  source_ref: ref_yd_101_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_45_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:45:1
+  normalized_claim: Kaf HaChayim treats stuffed kerkeshta as not presentable by virtue of filling when the treif innard itself lacks honor status.
+  claim_role: stuffed_innards_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_stuffed_kerkeshta_not_presentable]
+- id: claim_yd_101_5_empty_chalcholet_future_repair_not_presentable
+  source_ref: ref_yd_101_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_46_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:46:1
+  normalized_claim: Kaf HaChayim treats empty chalcholet intended for later filling as not yet fit for honorable serving.
+  claim_role: future_repair_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_empty_chalcholet_future_repair_not_presentable]
+- id: claim_yd_101_5_hindquarter_missing_nikur_not_presentable
+  source_ref: ref_yd_101_5_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_47_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 101:47:1
+  normalized_claim: Kaf HaChayim records that hindquarters lacking nikur are not presentable because a major action is still missing.
+  claim_role: major_action_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_hindquarter_missing_nikur_not_presentable]
+- id: claim_yd_101_5_overfat_goose_requires_rendering_not_presentable
+  source_ref: ref_yd_101_5_peri_megadim_mishbezot_zahav_101_11_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 101:11:1
+  normalized_claim: Peri Megadim distinguishes overfat geese fit only by rendering and therefore not presently guest-worthy.
+  claim_role: rendering_boundary
+  certainty: commentary_derived
+  rules: [rule_yd_101_5_overfat_goose_requires_rendering_not_presentable]
+selected_source_claim_ids:
+- claim_yd_101_5_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_101_11
+- claim_yd_101_5_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_101_14_1
+- claim_yd_101_5_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_101_13
+- claim_yd_101_5_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_44_1
+- claim_yd_101_5_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_45_1
+- claim_yd_101_5_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_46_1
+- claim_yd_101_5_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_101_47_1
+- claim_yd_101_5_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_101_15
+- claim_yd_101_5_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_101_9
+- claim_yd_101_5_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_101_6
+- claim_yd_101_5_chain_peri_megadim_mishbezot_zahav_101_11_1
+- claim_yd_101_5_chain_peri_megadim_siftei_daat_101_14_1
 open_questions: []

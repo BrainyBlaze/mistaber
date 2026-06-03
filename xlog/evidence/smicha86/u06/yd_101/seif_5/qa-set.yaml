@@ -1,37 +1,48 @@
 slice_id: smicha86_u06_s101_seif_5
 validation_model: real_xlog_scenarios_only
 scenarios:
-  - name: positive
-    path: xlog/scenarios/smicha86/u06/yd_101/seif_5/positive.xlog
-    expected_outputs:
-      normative_outcome:
-        - [mechaber, case_gizzard, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
-        - [mechaber, case_other_innards, other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable]
-  - name: negative
-    path: xlog/scenarios/smicha86/u06/yd_101/seif_5/negative.xlog
-    expected_outputs:
-      normative_outcome: []
-  - name: boundary
-    path: xlog/scenarios/smicha86/u06/yd_101/seif_5/boundary.xlog
-    expected_outputs:
-      normative_outcome:
-        - [mechaber, case_gizzard_presentable_candidate, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
-  - name: conflict
-    path: xlog/scenarios/smicha86/u06/yd_101/seif_5/conflict.xlog
-    expected_outputs:
-      normative_outcome:
-        - [mechaber, case_gizzard_with_presentable_piece_pressure, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
-    forbidden_outputs:
-      normative_outcome:
-        - [mechaber, case_gizzard_with_presentable_piece_pressure, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand]
-  - name: provenance
-    path: xlog/scenarios/smicha86/u06/yd_101/seif_5/provenance.xlog
-    expected_outputs:
-      source_claim:
-        - claim_yd_101_5_gizzard_not_presentable
-        - claim_yd_101_5_other_innards_not_presentable
-      supports_claim:
-        - [rule_yd_101_5_gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
-        - [rule_yd_101_5_other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable]
+- name: positive
+  path: xlog/scenarios/smicha86/u06/yd_101/seif_5/positive.xlog
+  expected_outputs:
+    normative_outcome:
+    - [mechaber, case_gizzard, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
+    - [mechaber, case_other_innards, other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable]
+    - [taz, case_chicken_gizzard, chicken_gizzard_not_presentable, claim_yd_101_5_chicken_gizzard_not_presentable]
+    - [taz_stringency, case_fatty_goose_liver, fatty_goose_liver_presentable_not_nullified, claim_yd_101_5_fatty_goose_liver_presentable]
+- name: negative
+  path: xlog/scenarios/smicha86/u06/yd_101/seif_5/negative.xlog
+  expected_outputs:
+    normative_outcome: []
+- name: boundary
+  path: xlog/scenarios/smicha86/u06/yd_101/seif_5/boundary.xlog
+  expected_outputs:
+    normative_outcome:
+    - [local_posek, case_goose_gizzard_not_locally_honored, goose_gizzard_not_locally_presentable, claim_yd_101_5_goose_gizzard_not_locally_presentable]
+    - [kaf_hachayim, case_stuffed_kerkeshta, stuffed_kerkeshta_not_presentable_by_filling, claim_yd_101_5_stuffed_kerkeshta_not_presentable]
+    - [kaf_hachayim, case_empty_chalcholet_future_fill, empty_chalcholet_future_repair_not_presentable, claim_yd_101_5_empty_chalcholet_future_repair_not_presentable]
+    - [kaf_hachayim, case_hindquarter_missing_nikur, hindquarter_missing_nikur_not_presentable_major_action, claim_yd_101_5_hindquarter_missing_nikur_not_presentable]
+    - [peri_megadim_loss_boundary, case_overfat_goose_requires_rendering, overfat_goose_requires_rendering_not_presentable, claim_yd_101_5_overfat_goose_requires_rendering_not_presentable]
+- name: conflict
+  path: xlog/scenarios/smicha86/u06/yd_101/seif_5/conflict.xlog
+  expected_outputs:
+    normative_outcome:
+    - [mechaber, case_goose_gizzard_locally_honored, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable]
+    - [local_posek, case_goose_gizzard_locally_honored, goose_gizzard_locally_presentable_not_nullified, claim_yd_101_5_goose_gizzard_locally_presentable]
+    - [taz_stringency, case_skinned_goose_breast_dispute, goose_breast_remains_presentable_currently_honored, claim_yd_101_5_taz_goose_breast_currently_presentable]
+    - [pri_chadash_leniency, case_skinned_goose_breast_dispute, goose_breast_skinned_leniently_nullified, claim_yd_101_5_pri_chadash_goose_breast_lenient]
+    - [bechor_shor_stringency, case_skinned_goose_breast_dispute, goose_breast_skinned_strictly_presentable, claim_yd_101_5_bechor_shor_goose_breast_strict]
+    - [peri_megadim_loss_boundary, case_skinned_goose_breast_dispute, goose_breast_major_loss_leniency_available, claim_yd_101_5_peri_megadim_major_loss_goose_breast_lenient]
+    conflict:
+    - [claim_yd_101_5_goose_gizzard_locally_presentable, claim_yd_101_5_gizzard_not_presentable, goose_gizzard_place_time_exception]
+    - [claim_yd_101_5_taz_goose_breast_currently_presentable, claim_yd_101_5_pri_chadash_goose_breast_lenient, goose_breast_authority_split]
+    - [claim_yd_101_5_bechor_shor_goose_breast_strict, claim_yd_101_5_pri_chadash_goose_breast_lenient, goose_breast_authority_split]
+    - [claim_yd_101_5_taz_goose_breast_currently_presentable, claim_yd_101_5_peri_megadim_major_loss_goose_breast_lenient, goose_breast_major_loss_boundary]
+- name: provenance
+  path: xlog/scenarios/smicha86/u06/yd_101/seif_5/provenance.xlog
+  expected_outputs:
+    source_claim_count: 26
+    supports_claim_count: 45
 notes:
-  - "The conflict scenario is a pressure test against over-extending presentable-piece non-nullification to a source-excluded gizzard case; the source itself contains no authority dispute."
+- Scenario-local constraints enforce exact normative_outcome rows for positive, boundary,
+  and conflict scenarios.
+- The conflict scenario also constrains the four explicit source-chain conflict rows.
