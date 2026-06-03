@@ -1,15 +1,27 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_2/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+---------------------------------------+--------------------------------------------------+------------------------------------------------+
-| computed_0 | c0                                    | computed_2                                       | computed_3                                     |
-+------------+---------------------------------------+--------------------------------------------------+------------------------------------------------+
-| mechaber   | case_raw_and_absorbed_markers         | raw_forbidden_bones_join_heter_to_nullify_issur  | claim_yd_99_2_raw_neveilah_bones_join_heter    |
-| mechaber   | case_cooked_alone_absorption_boundary | cooked_forbidden_bones_join_issur_due_absorption | claim_yd_99_2_cooked_neveilah_bones_join_issur |
-+------------+---------------------------------------+--------------------------------------------------+------------------------------------------------+
++--------------------+----------------------------------------------+-----------------------------------------------------------+-------------------------------------------------------------------+
+| computed_0         | c0                                           | computed_2                                                | computed_3                                                        |
++--------------------+----------------------------------------------+-----------------------------------------------------------+-------------------------------------------------------------------+
+| mechaber           | case_raw_and_absorbed_markers                | raw_forbidden_bones_join_heter_to_nullify_issur           | claim_yd_99_2_raw_neveilah_bones_join_heter                       |
+| mechaber           | case_cooked_alone_absorption_boundary        | cooked_forbidden_bones_join_issur_due_absorption          | claim_yd_99_2_cooked_neveilah_bones_join_issur                    |
+| mechaber           | case_yad_absorbed_bones_also_join_heter      | cooked_forbidden_bones_join_issur_due_absorption          | claim_yd_99_2_cooked_neveilah_bones_join_issur                    |
+| source_chain       | case_cooked_alone_absorption_boundary        | measure_bones_because_meat_may_have_diminished            | claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat |
+| source_chain       | case_cooked_with_other_issur_pieces          | other_issur_cooking_makes_bones_join_issur                | claim_yd_99_2_source_chain_cooked_with_other_issur_pieces         |
+| source_chain       | case_salted_neveilah_alone_with_marrow_bones | salted_alone_bones_join_issur_like_cooked                 | claim_yd_99_2_source_chain_salted_alone_bones_join_issur          |
+| source_chain       | case_salted_now_with_heter                   | salted_now_with_heter_bones_join_heter                    | claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter |
+| gra                | case_cooked_alone_absorption_boundary        | prior_cooking_absorption_basis                            | claim_yd_99_2_source_chain_pot_absorption_basis                   |
+| mateh_yehonatan    | case_known_original_meat_amount              | known_original_meat_measure_suffices_without_bone_measure | claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure      |
+| mateh_yehonatan    | case_ashkenazi_chanan_known_amount           | known_original_meat_measure_suffices_without_bone_measure | claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure      |
+| ashkenazi_practice | case_ashkenazi_chanan_known_amount           | chanan_requires_sixty_against_absorbed_bones              | claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure |
+| yad_avraham        | case_salted_neveilah_alone_with_marrow_bones | salted_marrow_bones_absorb_through_and_join_issur         | claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption    |
+| yad_avraham        | case_salted_nonmarrow_bone                   | salted_nonmarrow_bone_needs_only_peel_measure             | claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only        |
+| yad_avraham        | case_yad_absorbed_bones_also_join_heter      | absorbed_bones_also_join_heter_without_chanan             | claim_yd_99_2_source_chain_absorbed_bones_also_join_heter         |
++--------------------+----------------------------------------------+-----------------------------------------------------------+-------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":853,"strata":[{"stratum":0,"rules":32,"recursive":false,"iterations":1,"duration_ms":778,"ops":[{"op":"filter","calls":7,"duration_ms":1},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":5,"duration_ms":1},{"op":"scan","calls":37,"duration_ms":4},{"op":"union","calls":32,"duration_ms":768}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":75,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":73},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 18 interned (1304 bytes)
+{"total_ms":3837,"strata":[{"stratum":0,"rules":160,"recursive":false,"iterations":1,"duration_ms":3770,"ops":[{"op":"filter","calls":47,"duration_ms":15},{"op":"project","calls":12,"duration_ms":4},{"op":"scan","calls":195,"duration_ms":21},{"op":"join","calls":35,"duration_ms":12},{"op":"union","calls":160,"duration_ms":3709}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":67,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":65},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":14}
+Symbols: 109 interned (8553 bytes)

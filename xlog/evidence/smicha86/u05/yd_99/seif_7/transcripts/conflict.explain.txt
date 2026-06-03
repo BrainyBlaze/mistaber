@@ -4,12 +4,12 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 18,
+    "statements": 16,
     "cache_hits": 0,
-    "cache_misses": 18
+    "cache_misses": 16
   },
   "ast": {
-    "rules": 10,
+    "rules": 8,
     "queries": 1,
     "prob_queries": 0
   },
@@ -19,7 +19,7 @@ exit_code: 0
   },
   "rir": {
     "status": "ok",
-    "sccs": 10
+    "sccs": 8
   },
   "optimizer": {
     "status": "ok",
@@ -42,101 +42,83 @@ exit_code: 0
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:2c39b886685e572b",
-      "head": "item(case_small_quantity_decree_even_abundant)",
+      "rule_id": "rule:source:0:f907be006a0d2929",
+      "head": "expected_conflict(claim_yd_99_7_abundant_use_vessel_permitted, claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, non_pogem_torah_abundant_use_dispute)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "2c39b886685e572b",
+      "generation_trace_hash": "f907be006a0d2929",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:0ea5e95261d03447",
-      "head": "legal_category(case_small_quantity_decree_even_abundant, kosher_vessel)",
+      "rule_id": "rule:source:1:7b26de1837b4046f",
+      "head": "expected_conflict(claim_yd_99_7_source_chain_tur_rejects_abundant_leniency, claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use, abundant_use_decree_scope_dispute)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "0ea5e95261d03447",
+      "generation_trace_hash": "7b26de1837b4046f",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:0a3b2b1a10322c4b",
-      "head": "legal_category(case_small_quantity_decree_even_abundant, small_issur_absorbed)",
+      "rule_id": "rule:source:2:c47d012665493a56",
+      "head": "expected_conflict(claim_yd_99_7_source_chain_taz_non_pogem_torah_strict, claim_yd_99_7_source_chain_gra_defends_rashba_abundant, taz_gra_rashba_scope_dispute)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "0a3b2b1a10322c4b",
+      "generation_trace_hash": "c47d012665493a56",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:c5d1fd7706131fc5",
-      "head": "legal_category(case_small_quantity_decree_even_abundant, sometimes_used_with_small_quantity)",
+      "rule_id": "rule:source:3:ad1f5961d77a95da",
+      "head": "expected_conflict(claim_yd_99_7_source_chain_baer_hetev_non_pogem_stringency, claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo, practice_stringency_vs_maran_rema_baseline)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "c5d1fd7706131fc5",
+      "generation_trace_hash": "ad1f5961d77a95da",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:774d076d6483f1fc",
-      "head": "legal_category(case_small_quantity_decree_even_abundant, current_use_abundant_heter)",
+      "rule_id": "rule:source:4:351160e24f89eade",
+      "head": "expected_conflict(claim_yd_99_7_source_chain_shakh_122_stringency_reference, claim_yd_99_7_source_chain_mateh_yehonatan_defends_rashba, rishonim_objection_vs_rashba_defense)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "774d076d6483f1fc",
+      "generation_trace_hash": "351160e24f89eade",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:6cdfa396ed3eb128",
-      "head": "legal_category(case_small_quantity_decree_even_abundant, taste_risk_decree)",
+      "rule_id": "rule:source:5:5107197e0f741a27",
+      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
       "source_span": "rule_index:5",
-      "generation_trace_hash": "6cdfa396ed3eb128",
-      "support_relation_ids": [],
+      "generation_trace_hash": "5107197e0f741a27",
+      "support_relation_ids": ["conflict"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:effebb373aced035",
-      "head": "expected_normative(mechaber, case_small_quantity_decree_even_abundant, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden)",
+      "rule_id": "rule:source:6:a17f9eb8bd7d9a76",
+      "head": "missing_expected(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
       "source_span": "rule_index:6",
-      "generation_trace_hash": "effebb373aced035",
-      "support_relation_ids": [],
+      "generation_trace_hash": "a17f9eb8bd7d9a76",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:c0397aac5ecb52aa",
-      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "rule_id": "rule:source:7:10c13330c2b06413",
+      "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
       "source_kind": "source",
       "source_span": "rule_index:7",
-      "generation_trace_hash": "c0397aac5ecb52aa",
-      "support_relation_ids": ["normative_outcome"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:8:0c883b52d0f09f1e",
-      "head": "missing_expected(World, Item, Outcome, Claim)",
-      "source_kind": "source",
-      "source_span": "rule_index:8",
-      "generation_trace_hash": "0c883b52d0f09f1e",
-      "support_relation_ids": ["actual_normative", "expected_normative"],
-      "counterexample_relation_ids": []
-    },
-    {
-      "rule_id": "rule:source:9:a5fa9ffa626742dc",
-      "head": "unexpected_normative(World, Item, Outcome, Claim)",
-      "source_kind": "source",
-      "source_span": "rule_index:9",
-      "generation_trace_hash": "a5fa9ffa626742dc",
-      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "generation_trace_hash": "10c13330c2b06413",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
       "counterexample_relation_ids": []
     }
   ]
 ,
   "proof_traces": [
     {
-      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
-      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "query_id": "query:source:0:conflict(ClaimA, ClaimB, Reason)",
+      "query": "conflict(ClaimA, ClaimB, Reason)",
       "answer_relation": "__xlog_query_0",
       "rule_ids": [],
       "source_facts": [],

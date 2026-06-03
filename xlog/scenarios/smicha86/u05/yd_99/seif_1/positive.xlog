@@ -1,9 +1,10 @@
 use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_1.
 
-item(case_neveilah_piece_with_forbidden_bones_in_heter_pot).
-legal_category(case_neveilah_piece_with_forbidden_bones_in_heter_pot, neveilah_piece_with_meat_and_bones).
-legal_category(case_neveilah_piece_with_forbidden_bones_in_heter_pot, falls_into_heter_pot).
-legal_category(case_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_present).
+item(case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot).
+legal_category(case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot, neveilah_piece_with_meat_and_bones).
+legal_category(case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot, raw_or_currently_fallen_piece).
+legal_category(case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot, falls_into_heter_pot).
+legal_category(case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_present).
 
 item(case_permitted_bones_in_heter_pot).
 legal_category(case_permitted_bones_in_heter_pot, permitted_bones_present).
@@ -13,9 +14,14 @@ item(case_forbidden_bone_marrow).
 legal_category(case_forbidden_bone_marrow, forbidden_bone_marrow_present).
 legal_category(case_forbidden_bone_marrow, falls_into_heter_pot).
 
-item(case_pot_body_measure).
-legal_category(case_pot_body_measure, pot_body_present).
-legal_category(case_pot_body_measure, falls_into_heter_pot).
+item(case_current_pot_body_measure).
+legal_category(case_current_pot_body_measure, current_pot_body_present).
+legal_category(case_current_pot_body_measure, falls_into_heter_pot).
+
+item(case_rema_ordinary_loss_forbidden_bones).
+legal_category(case_rema_ordinary_loss_forbidden_bones, forbidden_bones_present).
+legal_category(case_rema_ordinary_loss_forbidden_bones, falls_into_heter_pot).
+legal_category(case_rema_ordinary_loss_forbidden_bones, ordinary_loss_context).
 
 item(case_rema_significant_loss_forbidden_bones).
 legal_category(case_rema_significant_loss_forbidden_bones, forbidden_bones_present).
@@ -27,10 +33,12 @@ private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter).
+expected_normative(mechaber, case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter).
 expected_normative(mechaber, case_permitted_bones_in_heter_pot, permitted_bones_join_heter_to_nullify_issur, claim_yd_99_1_permitted_bones_join_heter).
 expected_normative(mechaber, case_forbidden_bone_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur).
-expected_normative(mechaber, case_pot_body_measure, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither).
+expected_normative(mechaber, case_current_pot_body_measure, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither).
+expected_normative(source_chain, case_current_pot_body_measure, current_pot_body_exclusion_only, claim_yd_99_1_source_chain_current_pot_body_only).
+expected_normative(rema, case_rema_ordinary_loss_forbidden_bones, forbidden_bones_join_neither_side_stringent, claim_yd_99_1_rema_stringent_forbidden_bones_not_join).
 expected_normative(rema, case_rema_significant_loss_forbidden_bones, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join).
 
 actual_normative(World, Item, Outcome, Claim) :-
