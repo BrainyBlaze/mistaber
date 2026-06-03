@@ -1,19 +1,12 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.
 
-item(case_whole_ant_boundary).
-legal_category(case_whole_ant_boundary, beriah_candidate).
-legal_category(case_whole_ant_boundary, had_life).
-legal_category(case_whole_ant_boundary, originally_forbidden).
-legal_category(case_whole_ant_boundary, whole_item).
-legal_category(case_whole_ant_boundary, name_changes_if_divided).
-legal_category(case_whole_ant_boundary, mixed_with_thousand_heter).
-
 item(case_forbidden_wheat_grain).
 legal_category(case_forbidden_wheat_grain, beriah_candidate).
 legal_category(case_forbidden_wheat_grain, lacks_life_status).
 legal_category(case_forbidden_wheat_grain, originally_forbidden).
 legal_category(case_forbidden_wheat_grain, whole_item).
 legal_category(case_forbidden_wheat_grain, mixed_with_thousand_heter).
+legal_category(case_forbidden_wheat_grain, forbidden_wheat).
 
 item(case_kosher_bird_became_neveilah).
 legal_category(case_kosher_bird_became_neveilah, beriah_candidate).
@@ -22,6 +15,7 @@ legal_category(case_kosher_bird_became_neveilah, not_originally_forbidden).
 legal_category(case_kosher_bird_became_neveilah, whole_item).
 legal_category(case_kosher_bird_became_neveilah, name_changes_if_divided).
 legal_category(case_kosher_bird_became_neveilah, mixed_with_thousand_heter).
+legal_category(case_kosher_bird_became_neveilah, kosher_species_later_prohibited).
 
 item(case_stoned_ox).
 legal_category(case_stoned_ox, beriah_candidate).
@@ -30,6 +24,7 @@ legal_category(case_stoned_ox, not_originally_forbidden).
 legal_category(case_stoned_ox, whole_item).
 legal_category(case_stoned_ox, name_changes_if_divided).
 legal_category(case_stoned_ox, mixed_with_thousand_heter).
+legal_category(case_stoned_ox, stoned_ox).
 
 item(case_forbidden_fat_piece).
 legal_category(case_forbidden_fat_piece, beriah_candidate).
@@ -37,17 +32,80 @@ legal_category(case_forbidden_fat_piece, had_life).
 legal_category(case_forbidden_fat_piece, originally_forbidden).
 legal_category(case_forbidden_fat_piece, not_name_preserving_whole_item).
 legal_category(case_forbidden_fat_piece, mixed_with_thousand_heter).
+legal_category(case_forbidden_fat_piece, chelev).
+legal_category(case_forbidden_fat_piece, name_remains_if_divided).
+
+item(case_missing_nonvital_limb).
+legal_category(case_missing_nonvital_limb, beriah_candidate).
+legal_category(case_missing_nonvital_limb, not_actually_whole).
+legal_category(case_missing_nonvital_limb, missing_limb).
+legal_category(case_missing_nonvital_limb, nonvital_limb_missing).
+
+item(case_body_spine_head_loss).
+legal_category(case_body_spine_head_loss, body_spine_or_head_loss).
+legal_category(case_body_spine_head_loss, form_diminished).
+
+item(case_egg_with_blood).
+legal_category(case_egg_with_blood, egg_with_blood).
+
+item(case_spoiled_egg).
+legal_category(case_spoiled_egg, egg_spoiled_inside).
+legal_category(case_spoiled_egg, taste_pogem).
+
+item(case_safek_beriah).
+legal_category(case_safek_beriah, safek_beriah).
+legal_category(case_safek_beriah, rabbinic_uncertainty).
+
+item(case_gid_outside_kaf).
+legal_category(case_gid_outside_kaf, gid_hanasheh).
+legal_category(case_gid_outside_kaf, outside_kaf_location).
+
+item(case_large_ox_only_two_fingers).
+legal_category(case_large_ox_only_two_fingers, gid_hanasheh).
+legal_category(case_large_ox_only_two_fingers, large_ox).
+legal_category(case_large_ox_only_two_fingers, two_fingerbreadths_width).
+
+item(case_eiver_less_than_kezayit).
+legal_category(case_eiver_less_than_kezayit, eiver_min_hachai).
+legal_category(case_eiver_less_than_kezayit, less_than_kezayit).
+
+item(case_fruit_born_insect).
+legal_category(case_fruit_born_insect, fruit_born_insect).
+legal_category(case_fruit_born_insect, original_prohibition_dispute).
+
+item(case_kosher_bird_original_status_dispute).
+legal_category(case_kosher_bird_original_status_dispute, kosher_bird_later_prohibited).
+legal_category(case_kosher_bird_original_status_dispute, original_prohibition_dispute).
+
+item(case_gid_fat_sixty).
+legal_category(case_gid_fat_sixty, gid_hanasheh).
+legal_category(case_gid_fat_sixty, gid_fat_requires_sixty).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-expected_normative(mechaber, case_whole_ant_boundary, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
 expected_normative(mechaber, case_forbidden_wheat_grain, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status).
+expected_normative(shakh, case_forbidden_wheat_grain, wheat_excluded_even_originally_forbidden_due_no_life, claim_yd_100_1_source_chain_forbidden_wheat_excluded).
 expected_normative(mechaber, case_kosher_bird_became_neveilah, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition).
+expected_normative(shakh, case_kosher_bird_became_neveilah, later_neveilah_or_tereifah_excluded_due_not_originally_forbidden, claim_yd_100_1_source_chain_later_issur_excluded).
 expected_normative(mechaber, case_stoned_ox, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition).
+expected_normative(kaf_hachayim, case_stoned_ox, stoned_ox_not_beriah_due_later_issur, claim_yd_100_1_source_chain_stoned_ox_excluded).
 expected_normative(mechaber, case_forbidden_fat_piece, not_beriah_due_not_name_preserving_whole_item, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+expected_normative(shakh, case_forbidden_fat_piece, chelev_not_beriah_because_name_remains, claim_yd_100_1_source_chain_chelev_excluded).
+expected_normative(mechaber, case_missing_nonvital_limb, not_beriah_due_not_actually_whole, claim_yd_100_1_beriah_requires_actual_wholeness).
+expected_normative(shakh, case_missing_nonvital_limb, missing_limb_even_nonvital_not_beriah, claim_yd_100_1_source_chain_missing_limb_excluded).
+expected_normative(kaf_hachayim, case_body_spine_head_loss, body_spine_or_head_loss_not_beriah, claim_yd_100_1_source_chain_body_spine_head_loss_excluded).
+expected_normative(shakh, case_egg_with_blood, egg_with_blood_is_not_beriah, claim_yd_100_1_source_chain_egg_with_blood_not_beriah).
+expected_normative(kaf_hachayim, case_spoiled_egg, spoiled_egg_permitted_without_beriah_bittul, claim_yd_100_1_source_chain_spoiled_egg_permitted).
+expected_normative(kaf_hachayim, case_safek_beriah, safek_beriah_lenient_due_rabbinic_status, claim_yd_100_1_source_chain_safek_beriah_lenient).
+expected_normative(talmud, case_gid_outside_kaf, gid_outside_kaf_not_the_forbidden_kaf_gid, claim_yd_100_1_source_chain_gid_kaf_only).
+expected_normative(taz, case_large_ox_only_two_fingers, large_ox_two_fingerbreadths_insufficient_for_kaf_measure, claim_yd_100_1_source_chain_gid_width_by_animal_size).
+expected_normative(pitchei_teshuva, case_eiver_less_than_kezayit, eiver_less_than_kezayit_beriah_status_disputed, claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute).
+expected_normative(pitchei_teshuva, case_fruit_born_insect, fruit_born_insect_original_prohibition_disputed, claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute).
+expected_normative(yad_avraham, case_kosher_bird_original_status_dispute, kosher_bird_original_prohibition_status_disputed, claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute).
+expected_normative(tur, case_gid_fat_sixty, gid_fat_requires_sixty_though_gid_itself_no_taste, claim_yd_100_1_source_chain_gid_taste_and_fat).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).

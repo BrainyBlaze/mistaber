@@ -16,33 +16,182 @@ pred holds_in(world, authority, source_claim).
 pred item(item).
 pred legal_category(item, category).
 pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_100_3, "Shulchan Arukh, Yoreh De'ah 100:3").
+source_ref(ref_yd_100_3_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:5").
+source_ref(ref_yd_100_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:9").
+source_ref(ref_yd_100_3_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:19").
+source_ref(ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:28:1").
+source_ref(ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:29:1").
+source_ref(ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:30:1").
+source_ref(ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:31:1").
+source_ref(ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:32:1").
+source_ref(ref_yd_100_3_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:10:1").
+source_ref(ref_yd_100_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:10:1").
 
-source_claim(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, ref_yd_100_3, "When a beriah falls into a pot of soup and is lost/unfindable there, the whole contents are forbidden.").
-source_claim(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, ref_yd_100_3, "The seif's outcome is scoped to a soup-pot case with a beriah that fell in and became lost/unrecognizable.").
+source_claim(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, ref_yd_100_3, "When a beriah falls into a pot of soup and is lost there in a way that cannot be resolved by filtering or inspection, the whole contents are forbidden.").
+source_claim(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, ref_yd_100_3, "The seif applies to a soup-pot case where a whole beriah fell in and became lost or unrecognizable.").
+source_claim(claim_yd_100_3_source_chain_filtering_possible_permits, ref_yd_100_3_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5, "Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify that the seif forbids everything only when the mixture cannot be permitted by filtering; if filtering can resolve the beriah, the soup is not automatically forbidden.").
+source_claim(claim_yd_100_3_source_chain_poured_checked_portion, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1, "Kaf HaChayim records that if a small portion of the soup was poured off and checked with no beriah found, that portion is permitted because the beriah is presumed to remain in the pot.").
+source_claim(claim_yd_100_3_source_chain_large_beriah_filtering, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1, "Kaf HaChayim records that when the missing beriah was certainly large enough not to pass through the strainer, absence after filtering shows it dissolved and the soup is permitted by filtering.").
+source_claim(claim_yd_100_3_source_chain_small_beriah_filtering, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1, "Kaf HaChayim and Peri Megadim warn that a very small beriah not found after filtering still forbids the food because it may have passed through the strainer holes.").
+source_claim(claim_yd_100_3_source_chain_flea_pagum_not_filterable, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1, "Kaf HaChayim records that a flea that jumped into food remains forbidden when it is lost in hot liquid and cannot be filtered or checked, even though the insect is pagum, because beriah importance remains.").
+source_claim(claim_yd_100_3_source_chain_whole_unrecognized_condition, ref_yd_100_3_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19, "Gra frames the seif as the same rule as unrecognized whole beriah: the item must still be a whole beriah that is not recognizable.").
+source_claim(claim_yd_100_3_source_chain_rashba_source_attribution, ref_yd_100_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9, "Be'er HaGolah attributes the seif's lost-beriah-in-soup rule to a responsum of Rashba.").
+source_claim(claim_yd_100_3_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5, ref_yd_100_3_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:5 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify that the seif forbids everything only when the mixture cannot be permitted by filtering; if filtering can resolve the beriah, the soup is not automatically forbidden.").
+source_claim(claim_yd_100_3_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9, ref_yd_100_3_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:9 supports this source-chain claim: Be'er HaGolah attributes the seif's lost-beriah-in-soup rule to a responsum of Rashba.").
+source_claim(claim_yd_100_3_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19, ref_yd_100_3_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:19 supports this source-chain claim: Gra frames the seif as the same rule as unrecognized whole beriah: the item must still be a whole beriah that is not recognizable.").
+source_claim(claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:28:1 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify that the seif forbids everything only when the mixture cannot be permitted by filtering; if filtering can resolve the beriah, the soup is not automatically forbidden.").
+source_claim(claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:29:1 supports this source-chain claim: Kaf HaChayim records that if a small portion of the soup was poured off and checked with no beriah found, that portion is permitted because the beriah is presumed to remain in the pot.").
+source_claim(claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:30:1 supports this source-chain claim: Kaf HaChayim records that when the missing beriah was certainly large enough not to pass through the strainer, absence after filtering shows it dissolved and the soup is permitted by filtering.").
+source_claim(claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:31:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim warn that a very small beriah not found after filtering still forbids the food because it may have passed through the strainer holes.").
+source_claim(claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1, ref_yd_100_3_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:32:1 supports this source-chain claim: Kaf HaChayim records that a flea that jumped into food remains forbidden when it is lost in hot liquid and cannot be filtered or checked, even though the insect is pagum, because beriah importance remains.").
+source_claim(claim_yd_100_3_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1, ref_yd_100_3_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1, "Peri Megadim on Yoreh De'ah, Siftei Da'at 100:10:1 supports this source-chain claim: Kaf HaChayim and Peri Megadim warn that a very small beriah not found after filtering still forbids the food because it may have passed through the strainer holes.").
+source_claim(claim_yd_100_3_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1, ref_yd_100_3_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:10:1 supports this source-chain claim: Shakh, Baer Hetev, Kaf HaChayim, and Peri Megadim clarify that the seif forbids everything only when the mixture cannot be permitted by filtering; if filtering can resolve the beriah, the soup is not automatically forbidden.").
 
 supports_claim(rule_yd_100_3_lost_beriah_soup_forbids_all, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
 supports_claim(rule_yd_100_3_scope_soup_pot_fallen_lost_beriah, claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+supports_claim(rule_yd_100_3_source_chain_not_filterable_scope, claim_yd_100_3_source_chain_filtering_possible_permits).
+supports_claim(rule_yd_100_3_source_chain_filtering_possible_permits, claim_yd_100_3_source_chain_filtering_possible_permits).
+supports_claim(rule_yd_100_3_source_chain_poured_checked_portion_permitted, claim_yd_100_3_source_chain_poured_checked_portion).
+supports_claim(rule_yd_100_3_source_chain_large_beriah_absent_after_filtering_permitted, claim_yd_100_3_source_chain_large_beriah_filtering).
+supports_claim(rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden, claim_yd_100_3_source_chain_small_beriah_filtering).
+supports_claim(rule_yd_100_3_source_chain_flea_lost_not_filterable_forbidden, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
+supports_claim(rule_yd_100_3_source_chain_pagum_beriah_still_forbidden_when_lost, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
+supports_claim(rule_yd_100_3_source_chain_whole_unrecognized_condition, claim_yd_100_3_source_chain_whole_unrecognized_condition).
+supports_claim(rule_yd_100_3_source_chain_rashba_attribution, claim_yd_100_3_source_chain_rashba_source_attribution).
+supports_claim(rule_yd_100_3_source_chain_not_filterable_scope, claim_yd_100_3_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_3_source_chain_filtering_possible_permits, claim_yd_100_3_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5).
+supports_claim(rule_yd_100_3_source_chain_rashba_attribution, claim_yd_100_3_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9).
+supports_claim(rule_yd_100_3_source_chain_whole_unrecognized_condition, claim_yd_100_3_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19).
+supports_claim(rule_yd_100_3_source_chain_not_filterable_scope, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1).
+supports_claim(rule_yd_100_3_source_chain_filtering_possible_permits, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1).
+supports_claim(rule_yd_100_3_source_chain_poured_checked_portion_permitted, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1).
+supports_claim(rule_yd_100_3_source_chain_large_beriah_absent_after_filtering_permitted, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1).
+supports_claim(rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1).
+supports_claim(rule_yd_100_3_source_chain_flea_lost_not_filterable_forbidden, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1).
+supports_claim(rule_yd_100_3_source_chain_pagum_beriah_still_forbidden_when_lost, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1).
+supports_claim(rule_yd_100_3_source_chain_small_beriah_absent_after_filtering_forbidden, claim_yd_100_3_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1).
+supports_claim(rule_yd_100_3_source_chain_not_filterable_scope, claim_yd_100_3_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1).
+supports_claim(rule_yd_100_3_source_chain_filtering_possible_permits, claim_yd_100_3_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1).
 
+authority(baer_hetev).
+authority(beer_hagolah).
+authority(beur_hagra).
+authority(kaf_hachayim).
 authority(mechaber).
+authority(peri_megadim).
+authority(shakh).
+authority(source_chain).
+world(baer_hetev).
+world(beer_hagolah).
+world(beur_hagra).
+world(kaf_hachayim).
 world(mechaber).
+world(peri_megadim).
+world(shakh).
+world(source_chain).
 
 holds_in(mechaber, mechaber, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
 holds_in(mechaber, mechaber, claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_filtering_possible_permits).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_poured_checked_portion).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_large_beriah_filtering).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_small_beriah_filtering).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_flea_pagum_not_filterable).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_whole_unrecognized_condition).
+holds_in(source_chain, source_chain, claim_yd_100_3_source_chain_rashba_source_attribution).
+holds_in(baer_hetev, baer_hetev, claim_yd_100_3_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_5).
+holds_in(beer_hagolah, beer_hagolah, claim_yd_100_3_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_9).
+holds_in(beur_hagra, beur_hagra, claim_yd_100_3_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_19).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_28_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_29_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_30_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_31_1).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_100_3_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_32_1).
+holds_in(peri_megadim, peri_megadim, claim_yd_100_3_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_10_1).
+holds_in(shakh, shakh, claim_yd_100_3_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_10_1).
 
 condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, soup_pot).
 condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, beriah_candidate).
 condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, fell_into_pot).
 condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, lost_in_mixture).
+condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, not_filterable).
 condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, soup_pot).
-condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, beriah_candidate).
-condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, fell_into_pot).
-condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, lost_in_mixture).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, whole_beriah).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, not_recognizable).
+condition(claim_yd_100_3_source_chain_filtering_possible_permits, filterable).
+condition(claim_yd_100_3_source_chain_filtering_possible_permits, not_filterable).
+condition(claim_yd_100_3_source_chain_filtering_possible_permits, soup_pot).
+condition(claim_yd_100_3_source_chain_poured_checked_portion, portion_poured).
+condition(claim_yd_100_3_source_chain_poured_checked_portion, checked_no_beriah).
+condition(claim_yd_100_3_source_chain_poured_checked_portion, remainder_in_pot).
+condition(claim_yd_100_3_source_chain_large_beriah_filtering, large_beriah).
+condition(claim_yd_100_3_source_chain_large_beriah_filtering, filtered).
+condition(claim_yd_100_3_source_chain_large_beriah_filtering, not_found_after_filtering).
+condition(claim_yd_100_3_source_chain_small_beriah_filtering, small_beriah).
+condition(claim_yd_100_3_source_chain_small_beriah_filtering, filtered).
+condition(claim_yd_100_3_source_chain_small_beriah_filtering, not_found_after_filtering).
+condition(claim_yd_100_3_source_chain_flea_pagum_not_filterable, flea_beriah).
+condition(claim_yd_100_3_source_chain_flea_pagum_not_filterable, pagum_taste).
+condition(claim_yd_100_3_source_chain_flea_pagum_not_filterable, cannot_filter).
+condition(claim_yd_100_3_source_chain_flea_pagum_not_filterable, cannot_check_meat).
+condition(claim_yd_100_3_source_chain_whole_unrecognized_condition, whole_beriah).
+condition(claim_yd_100_3_source_chain_whole_unrecognized_condition, not_recognizable).
+condition(claim_yd_100_3_source_chain_rashba_source_attribution, source_attribution).
+
+exception_to(claim_yd_100_3_source_chain_filtering_possible_permits, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+conflict(claim_yd_100_3_source_chain_large_beriah_filtering, claim_yd_100_3_source_chain_small_beriah_filtering, filter_hole_size_boundary).
+conflict(claim_yd_100_3_source_chain_flea_pagum_not_filterable, claim_yd_100_3_source_chain_filtering_possible_permits, pagum_beriah_without_filtering_boundary).
 
 normative_outcome(mechaber, Case, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all) :-
   legal_category(Case, soup_pot),
   legal_category(Case, beriah_candidate),
   legal_category(Case, fell_into_pot),
+  legal_category(Case, lost_in_mixture),
+  legal_category(Case, not_filterable).
+
+normative_outcome(source_chain, Case, lost_beriah_forbidden_when_not_filterable, claim_yd_100_3_source_chain_filtering_possible_permits) :-
+  legal_category(Case, soup_pot),
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, lost_in_mixture),
+  legal_category(Case, not_filterable).
+
+normative_outcome(source_chain, Case, filtering_possible_permits_soup, claim_yd_100_3_source_chain_filtering_possible_permits) :-
+  legal_category(Case, soup_pot),
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, lost_in_mixture),
+  legal_category(Case, filterable).
+
+normative_outcome(source_chain, Case, whole_unrecognized_beriah_condition_applies, claim_yd_100_3_source_chain_whole_unrecognized_condition) :-
+  legal_category(Case, whole_beriah),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(kaf_hachayim, Case, poured_checked_portion_permitted, claim_yd_100_3_source_chain_poured_checked_portion) :-
+  legal_category(Case, portion_poured),
+  legal_category(Case, checked_no_beriah),
+  legal_category(Case, remainder_in_pot).
+
+normative_outcome(kaf_hachayim, Case, large_beriah_absent_after_filtering_permitted, claim_yd_100_3_source_chain_large_beriah_filtering) :-
+  legal_category(Case, large_beriah),
+  legal_category(Case, filtered),
+  legal_category(Case, not_found_after_filtering).
+
+normative_outcome(source_chain, Case, small_beriah_absent_after_filtering_forbidden, claim_yd_100_3_source_chain_small_beriah_filtering) :-
+  legal_category(Case, small_beriah),
+  legal_category(Case, filtered),
+  legal_category(Case, not_found_after_filtering).
+
+normative_outcome(kaf_hachayim, Case, flea_lost_not_filterable_forbidden, claim_yd_100_3_source_chain_flea_pagum_not_filterable) :-
+  legal_category(Case, flea_beriah),
+  legal_category(Case, lost_in_mixture),
+  legal_category(Case, cannot_filter),
+  legal_category(Case, cannot_check_meat).
+
+normative_outcome(source_chain, Case, pagum_beriah_still_forbidden_when_lost, claim_yd_100_3_source_chain_flea_pagum_not_filterable) :-
+  legal_category(Case, flea_beriah),
+  legal_category(Case, pagum_taste),
   legal_category(Case, lost_in_mixture).

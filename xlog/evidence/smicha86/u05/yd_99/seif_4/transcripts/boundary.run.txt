@@ -1,15 +1,27 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_4/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_4/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------------------+-------------------------------------+---------------------------------------------------------+
-| computed_0 | c0                                           | computed_2                          | computed_3                                              |
-+------------+----------------------------------------------+-------------------------------------+---------------------------------------------------------+
-| mechaber   | case_diminished_different_kind_present_state | measure_as_present_before_us        | claim_yd_99_4_present_state_measurement_after_reduction |
-| mechaber   | case_fire_loss_excluded                      | fire_loss_excluded_from_measurement | claim_yd_99_4_fire_loss_excluded_from_measurement       |
-+------------+----------------------------------------------+-------------------------------------+---------------------------------------------------------+
++----------------+----------------------------------------------+----------------------------------------------------------+---------------------------------------------------------------------------------+
+| computed_0     | c0                                           | computed_2                                               | computed_3                                                                      |
++----------------+----------------------------------------------+----------------------------------------------------------+---------------------------------------------------------------------------------+
+| mechaber       | case_diminished_different_kind_present_state | measure_as_present_before_us                             | claim_yd_99_4_present_state_measurement_after_reduction                         |
+| mechaber       | case_fire_loss_excluded                      | fire_loss_excluded_from_measurement                      | claim_yd_99_4_fire_loss_excluded_from_measurement                               |
+| mechaber       | case_later_practice_no_pot_wall_estimate     | pot_wall_absorption_counts_by_estimate                   | claim_yd_99_4_same_kind_pot_wall_absorption_counts                              |
+| mechaber       | case_pressing_need_same_kind_estimate        | pot_wall_absorption_counts_by_estimate                   | claim_yd_99_4_same_kind_pot_wall_absorption_counts                              |
+| later_practice | case_later_practice_no_pot_wall_estimate     | measure_only_present_food_without_pot_wall_estimate      | claim_yd_99_4_source_chain_no_pot_wall_estimate_practice                        |
+| peri_megadim   | case_pressing_need_same_kind_estimate        | pressing_need_same_kind_pot_wall_estimate_may_join       | claim_yd_99_4_source_chain_pressing_need_same_kind_pot_wall_estimate            |
+| source_chain   | case_soft_melting_unknown_fall_amount        | soft_melting_issur_unknown_fall_remains_prohibited       | claim_yd_99_4_source_chain_soft_melting_unknown_fall_strict                     |
+| source_chain   | case_known_initial_sixty_no_current_issur    | known_initial_sixty_presumes_proportional_diminution     | claim_yd_99_4_source_chain_known_initial_sixty_presumed_proportional            |
+| source_chain   | case_initial_no_sixty_later_shrink           | initial_no_sixty_not_rescued_by_later_shrinkage          | claim_yd_99_4_source_chain_initial_no_sixty_later_shrink_not_permit             |
+| source_chain   | case_current_no_sixty_after_heter_shrink     | current_no_sixty_after_heter_shrink_prohibits            | claim_yd_99_4_source_chain_current_no_sixty_after_heter_excess_shrink_prohibits |
+| source_chain   | case_pot_absorbs_after_forbidden             | pot_becomes_forbidden_after_absorbing_prohibited_mixture | claim_yd_99_4_source_chain_pot_absorbs_after_forbidden_becomes_forbidden        |
+| yad_avraham    | case_certain_issur_shrank_taste_remains      | certain_issur_shrinkage_uses_initial_issur_measure       | claim_yd_99_4_source_chain_certain_issur_shrinkage_uses_initial_measure         |
+| yad_avraham    | case_swelled_issur_spill_doubt               | swollen_issur_measured_as_current                        | claim_yd_99_4_source_chain_swollen_issur_current_measure                        |
+| yad_avraham    | case_swelled_issur_spill_doubt               | spill_doubt_against_swelled_issur_lenient                | claim_yd_99_4_source_chain_swelled_issur_spill_doubt_lenient                    |
++----------------+----------------------------------------------+----------------------------------------------------------+---------------------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1009,"strata":[{"stratum":0,"rules":49,"recursive":false,"iterations":1,"duration_ms":928,"ops":[{"op":"union","calls":49,"duration_ms":912},{"op":"join","calls":12,"duration_ms":2},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":61,"duration_ms":6},{"op":"filter","calls":16,"duration_ms":5}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":81,"ops":[{"op":"diff","calls":2,"duration_ms":78},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
-Symbols: 34 interned (2400 bytes)
+{"total_ms":4182,"strata":[{"stratum":0,"rules":197,"recursive":false,"iterations":1,"duration_ms":4111,"ops":[{"op":"project","calls":16,"duration_ms":3},{"op":"join","calls":50,"duration_ms":12},{"op":"union","calls":197,"duration_ms":4044},{"op":"filter","calls":66,"duration_ms":19},{"op":"scan","calls":247,"duration_ms":25}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":70,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":68},{"op":"scan","calls":8,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":14}
+Symbols: 156 interned (12489 bytes)

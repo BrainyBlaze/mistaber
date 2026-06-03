@@ -1,14 +1,20 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_3/conflict.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_3/conflict.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+--------------------------------------+-------------------------------------------------+----------------------------------------------------+
-| computed_0 | c0                                   | computed_2                                      | computed_3                                         |
-+------------+--------------------------------------+-------------------------------------------------+----------------------------------------------------+
-| mechaber   | case_lost_beriah_high_ratio_soup_pot | all_soup_pot_contents_forbidden_due_lost_beriah | claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all |
-+------------+--------------------------------------+-------------------------------------------------+----------------------------------------------------+
++--------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------+
+| computed_0   | c0                                  | computed_2                                      | computed_3                                               |
++--------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------+
+| mechaber     | case_small_beriah_thick_soup        | all_soup_pot_contents_forbidden_due_lost_beriah | claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all       |
+| source_chain | case_small_beriah_thick_soup        | lost_beriah_forbidden_when_not_filterable       | claim_yd_100_3_source_chain_filtering_possible_permits   |
+| source_chain | case_small_beriah_thick_soup        | whole_unrecognized_beriah_condition_applies     | claim_yd_100_3_source_chain_whole_unrecognized_condition |
+| source_chain | case_large_beriah_filtering_tension | filtering_possible_permits_soup                 | claim_yd_100_3_source_chain_filtering_possible_permits   |
+| source_chain | case_pagum_flea_tension             | pagum_beriah_still_forbidden_when_lost          | claim_yd_100_3_source_chain_flea_pagum_not_filterable    |
+| kaf_hachayim | case_large_beriah_filtering_tension | large_beriah_absent_after_filtering_permitted   | claim_yd_100_3_source_chain_large_beriah_filtering       |
+| kaf_hachayim | case_pagum_flea_tension             | flea_lost_not_filterable_forbidden              | claim_yd_100_3_source_chain_flea_pagum_not_filterable    |
++--------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------+
 
 [stderr]
-{"total_ms":610,"strata":[{"stratum":0,"rules":27,"recursive":false,"iterations":1,"duration_ms":605,"ops":[{"op":"filter","calls":4,"duration_ms":1},{"op":"scan","calls":30,"duration_ms":3},{"op":"join","calls":3,"duration_ms":1},{"op":"union","calls":27,"duration_ms":598},{"op":"project","calls":1,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":4,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
-Symbols: 16 interned (1056 bytes)
+{"total_ms":3427,"strata":[{"stratum":0,"rules":163,"recursive":false,"iterations":1,"duration_ms":3355,"ops":[{"op":"project","calls":9,"duration_ms":1},{"op":"union","calls":163,"duration_ms":3315},{"op":"join","calls":22,"duration_ms":6},{"op":"filter","calls":31,"duration_ms":8},{"op":"scan","calls":185,"duration_ms":19}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":72,"ops":[{"op":"scan","calls":8,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":71},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":7}
+Symbols: 113 interned (11072 bytes)

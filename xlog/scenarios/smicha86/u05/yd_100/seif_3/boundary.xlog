@@ -1,16 +1,56 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_3.
 
+item(case_filterable_beriah_soup).
+legal_category(case_filterable_beriah_soup, soup_pot).
+legal_category(case_filterable_beriah_soup, beriah_candidate).
+legal_category(case_filterable_beriah_soup, fell_into_pot).
+legal_category(case_filterable_beriah_soup, lost_in_mixture).
+legal_category(case_filterable_beriah_soup, filterable).
+
+item(case_poured_checked_portion).
+legal_category(case_poured_checked_portion, soup_pot).
+legal_category(case_poured_checked_portion, portion_poured).
+legal_category(case_poured_checked_portion, checked_no_beriah).
+legal_category(case_poured_checked_portion, remainder_in_pot).
+
+item(case_large_beriah_filtered_absent).
+legal_category(case_large_beriah_filtered_absent, large_beriah).
+legal_category(case_large_beriah_filtered_absent, filtered).
+legal_category(case_large_beriah_filtered_absent, not_found_after_filtering).
+
+item(case_small_beriah_filtered_absent).
+legal_category(case_small_beriah_filtered_absent, small_beriah).
+legal_category(case_small_beriah_filtered_absent, filtered).
+legal_category(case_small_beriah_filtered_absent, not_found_after_filtering).
+
 item(case_found_beriah_in_soup_pot).
 legal_category(case_found_beriah_in_soup_pot, soup_pot).
 legal_category(case_found_beriah_in_soup_pot, beriah_candidate).
 legal_category(case_found_beriah_in_soup_pot, fell_into_pot).
 legal_category(case_found_beriah_in_soup_pot, recognizable).
 
-private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-forbidden_normative(mechaber, case_found_beriah_in_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_normative(source_chain, case_filterable_beriah_soup, filtering_possible_permits_soup, claim_yd_100_3_source_chain_filtering_possible_permits).
+expected_normative(kaf_hachayim, case_poured_checked_portion, poured_checked_portion_permitted, claim_yd_100_3_source_chain_poured_checked_portion).
+expected_normative(kaf_hachayim, case_large_beriah_filtered_absent, large_beriah_absent_after_filtering_permitted, claim_yd_100_3_source_chain_large_beriah_filtering).
+expected_normative(source_chain, case_small_beriah_filtered_absent, small_beriah_absent_after_filtering_forbidden, claim_yd_100_3_source_chain_small_beriah_filtering).
 
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

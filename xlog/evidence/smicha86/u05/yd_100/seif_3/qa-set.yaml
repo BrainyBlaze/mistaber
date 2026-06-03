@@ -1,42 +1,69 @@
 slice_id: smicha86_u05_s100_seif_3
-generated_at: '2026-05-27T03:34:04Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T06:28:39+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/positive.xlog
-    purpose: "A beriah that fell into a pot of soup and was lost makes all contents forbidden."
-    source_claims:
-      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
-      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
-    expected_outputs:
-      - "normative_outcome(mechaber, case_lost_beriah_in_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/negative.xlog
-    purpose: "Cases missing soup-pot, fallen-beriah, or lost/unfindable facts produce no YD 100:3 outcome."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/boundary.xlog
-    purpose: "A beriah that is found/recognized after falling into soup is outside this seif's lost-beriah outcome."
-    source_claims:
-      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
-    expected_outputs: []
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/conflict.xlog
-    purpose: "Even a high-ratio soup pot remains forbidden when the source case is a lost beriah in soup."
-    source_claims:
-      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
-    expected_outputs:
-      - "normative_outcome(mechaber, case_lost_beriah_high_ratio_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
-      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_100_3, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_3/positive.xlog
+  purpose: Lost whole beriah in not-filterable soup and flea/pagum not-filterable
+    cases forbid the mixture.
+  expected_outputs:
+  - normative_outcome(mechaber, case_lost_beriah_in_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah,
+    claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)
+  - normative_outcome(source_chain, case_lost_beriah_in_soup_pot, lost_beriah_forbidden_when_not_filterable,
+    claim_yd_100_3_source_chain_filtering_possible_permits)
+  - normative_outcome(source_chain, case_lost_beriah_in_soup_pot, whole_unrecognized_beriah_condition_applies,
+    claim_yd_100_3_source_chain_whole_unrecognized_condition)
+  - normative_outcome(mechaber, case_flea_lost_in_hot_food, all_soup_pot_contents_forbidden_due_lost_beriah,
+    claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)
+  - normative_outcome(source_chain, case_flea_lost_in_hot_food, lost_beriah_forbidden_when_not_filterable,
+    claim_yd_100_3_source_chain_filtering_possible_permits)
+  - normative_outcome(kaf_hachayim, case_flea_lost_in_hot_food, flea_lost_not_filterable_forbidden,
+    claim_yd_100_3_source_chain_flea_pagum_not_filterable)
+  - normative_outcome(source_chain, case_flea_lost_in_hot_food, pagum_beriah_still_forbidden_when_lost,
+    claim_yd_100_3_source_chain_flea_pagum_not_filterable)
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_3/negative.xlog
+  purpose: Missing lost, beriah, soup, or not-filterable facts produce no YD 100:3
+    outcome.
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_3/boundary.xlog
+  purpose: Filtering, poured portion, large-beriah, small-beriah, and found-beriah
+    boundaries.
+  expected_outputs:
+  - normative_outcome(source_chain, case_filterable_beriah_soup, filtering_possible_permits_soup,
+    claim_yd_100_3_source_chain_filtering_possible_permits)
+  - normative_outcome(kaf_hachayim, case_poured_checked_portion, poured_checked_portion_permitted,
+    claim_yd_100_3_source_chain_poured_checked_portion)
+  - normative_outcome(kaf_hachayim, case_large_beriah_filtered_absent, large_beriah_absent_after_filtering_permitted,
+    claim_yd_100_3_source_chain_large_beriah_filtering)
+  - normative_outcome(source_chain, case_small_beriah_filtered_absent, small_beriah_absent_after_filtering_forbidden,
+    claim_yd_100_3_source_chain_small_beriah_filtering)
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_3/conflict.xlog
+  purpose: Boundary tensions between not-filterable, filterable, large/small beriah,
+    and pagum flea cases.
+  expected_outputs:
+  - normative_outcome(mechaber, case_small_beriah_thick_soup, all_soup_pot_contents_forbidden_due_lost_beriah,
+    claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)
+  - normative_outcome(source_chain, case_small_beriah_thick_soup, lost_beriah_forbidden_when_not_filterable,
+    claim_yd_100_3_source_chain_filtering_possible_permits)
+  - normative_outcome(source_chain, case_small_beriah_thick_soup, whole_unrecognized_beriah_condition_applies,
+    claim_yd_100_3_source_chain_whole_unrecognized_condition)
+  - normative_outcome(source_chain, case_large_beriah_filtering_tension, filtering_possible_permits_soup,
+    claim_yd_100_3_source_chain_filtering_possible_permits)
+  - normative_outcome(kaf_hachayim, case_large_beriah_filtering_tension, large_beriah_absent_after_filtering_permitted,
+    claim_yd_100_3_source_chain_large_beriah_filtering)
+  - normative_outcome(kaf_hachayim, case_pagum_flea_tension, flea_lost_not_filterable_forbidden,
+    claim_yd_100_3_source_chain_flea_pagum_not_filterable)
+  - normative_outcome(source_chain, case_pagum_flea_tension, pagum_beriah_still_forbidden_when_lost,
+    claim_yd_100_3_source_chain_flea_pagum_not_filterable)
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_3/provenance.xlog
+  purpose: All direct, source-chain, and selected-source claims plus rule-support
+    facts are queryable.
+  expected_outputs:
+  - source_claim(<claim>, <ref>, _)
+  - supports_claim(<rule>, <claim>)

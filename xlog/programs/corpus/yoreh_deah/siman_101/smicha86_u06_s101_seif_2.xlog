@@ -1,86 +1,115 @@
-domain source_ref: symbol.
-domain source_claim: symbol.
-domain rule_id: symbol.
-domain authority: symbol.
-domain world: symbol.
-domain item: symbol.
-domain category: symbol.
-domain outcome: symbol.
+#pragma magic_sets = auto
 
-pred source_ref(source_ref, symbol).
-pred source_claim(source_claim, source_ref, symbol).
-pred supports_claim(rule_id, source_claim).
-pred authority(authority).
-pred world(world).
-pred holds_in(world, authority, source_claim).
-pred item(item).
-pred legal_category(item, category).
-pred condition(source_claim, symbol).
-pred exception_to(source_claim, source_claim).
-pred normative_outcome(world, item, outcome, source_claim).
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2_schema.
 
-source_ref(ref_yd_101_2, "Shulchan Arukh, Yoreh De'ah 101:2").
+pred case_condition(symbol, symbol).
+pred intrinsic_presentable_candidate(symbol).
+pred non_intrinsic_boundary(symbol).
+pred honored_intrinsic_presentable(symbol).
+pred normative_outcome(symbol, symbol, symbol, symbol).
 
-source_claim(claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status, ref_yd_101_2, "A piece has presentable-piece status only when its prohibition is intrinsic to the piece itself.").
-source_claim(claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty, ref_yd_101_2, "A piece forbidden only by absorbed forbidden taste lacks presentable-piece status even when there was not sixty-to-one nullification and even under the piece-becomes-forbidden view.").
-source_claim(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, ref_yd_101_2, "Rema holds that an unsalted piece is nullified because the prohibition comes from absorbed blood rather than the piece itself.").
-source_claim(claim_yd_101_2_rema_outer_layer_only_prohibition_nullified, ref_yd_101_2, "Rema holds that an outer-layer-only prohibition is nullified because the forbidden layer is not fit for honorable serving.").
-source_claim(claim_yd_101_2_scope_excludes_non_intrinsic_prohibition, ref_yd_101_2, "The seif narrows presentable-piece non-nullification by excluding non-intrinsic prohibitions.").
-
-supports_claim(rule_yd_101_2_intrinsic_presentable_piece_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-supports_claim(rule_yd_101_2_absorbed_taste_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
-supports_claim(rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
-supports_claim(rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood).
-supports_claim(rule_yd_101_2_rema_outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified).
-supports_claim(rule_yd_101_2_scope_excludes_non_intrinsic_prohibition, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition).
-
-authority(mechaber).
-authority(rema).
-world(mechaber).
-world(rema).
-
-holds_in(mechaber, mechaber, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-holds_in(mechaber, mechaber, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
-holds_in(mechaber, mechaber, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition).
-holds_in(rema, rema, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood).
-holds_in(rema, rema, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified).
-
-condition(claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status, presentable_piece).
-condition(claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status, intrinsic_prohibition).
-condition(claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty, absorbed_forbidden_taste).
-condition(claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty, insufficient_sixty).
-condition(claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty, chaticha_naaseit_neveilah_view).
-condition(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, unsalted_piece).
-condition(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, absorbed_blood).
-condition(claim_yd_101_2_rema_outer_layer_only_prohibition_nullified, outer_layer_only_prohibition).
-condition(claim_yd_101_2_rema_outer_layer_only_prohibition_nullified, klipah_not_presentable).
-condition(claim_yd_101_2_scope_excludes_non_intrinsic_prohibition, non_intrinsic_prohibition).
-
-exception_to(claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-exception_to(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-exception_to(claim_yd_101_2_rema_outer_layer_only_prohibition_nullified, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-exception_to(claim_yd_101_2_scope_excludes_non_intrinsic_prohibition, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
-
+case_condition(Case, Category) :-
+  item(Case),
+  legal_category(Case, Category).
+intrinsic_presentable_candidate(Case) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, intrinsic_prohibition).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, absorbed_forbidden_taste).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, absorbed_basar_bechalav_taste).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, absorbed_blood).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, outer_layer_only_prohibition).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, non_intrinsic_prohibition).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, double_rabbinic_basar_bechalav).
+non_intrinsic_boundary(Case) :-
+  case_condition(Case, jew_made_cheese_from_gentile_milk).
+honored_intrinsic_presentable(Case) :-
+  intrinsic_presentable_candidate(Case),
+  not non_intrinsic_boundary(Case).
 normative_outcome(mechaber, Case, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status) :-
-  legal_category(Case, presentable_piece),
-  legal_category(Case, intrinsic_prohibition).
-
+  honored_intrinsic_presentable(Case).
 normative_outcome(mechaber, Case, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty) :-
-  legal_category(Case, presentable_piece),
-  legal_category(Case, absorbed_forbidden_taste),
-  legal_category(Case, insufficient_sixty).
-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, absorbed_forbidden_taste),
+  case_condition(Case, insufficient_sixty).
 normative_outcome(mechaber, Case, absorbed_taste_piece_nullified_even_under_piece_becomes_forbidden_view, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty) :-
-  legal_category(Case, presentable_piece),
-  legal_category(Case, absorbed_forbidden_taste),
-  legal_category(Case, chaticha_naaseit_neveilah_view).
-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, absorbed_forbidden_taste),
+  case_condition(Case, chaticha_naaseit_neveilah_view).
 normative_outcome(rema, Case, unsalted_piece_nullified_as_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood) :-
-  legal_category(Case, presentable_piece),
-  legal_category(Case, unsalted_piece),
-  legal_category(Case, absorbed_blood).
-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, unsalted_piece),
+  case_condition(Case, absorbed_blood).
 normative_outcome(rema, Case, outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified) :-
-  legal_category(Case, presentable_piece),
-  legal_category(Case, outer_layer_only_prohibition),
-  legal_category(Case, klipah_not_presentable).
+  case_condition(Case, presentable_piece),
+  case_condition(Case, outer_layer_only_prohibition),
+  case_condition(Case, klipah_not_presentable),
+  not case_condition(Case, klipah_itself_presentable).
+normative_outcome(mechaber, Case, non_intrinsic_prohibition_excluded_from_presentable_status, claim_yd_101_2_scope_excludes_non_intrinsic_prohibition) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, non_intrinsic_prohibition).
+normative_outcome(source_chain, Case, neveilah_and_basar_bechalav_are_intrinsic_examples, claim_yd_101_2_source_chain_intrinsic_examples) :-
+  honored_intrinsic_presentable(Case),
+  case_condition(Case, neveilah).
+normative_outcome(source_chain, Case, basar_bechalav_combination_is_one_intrinsic_body, claim_yd_101_2_source_chain_basar_bechalav_one_body) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, basar_bechalav),
+  case_condition(Case, combined_permitted_components).
+normative_outcome(source_chain, Case, rabbinic_basar_bechalav_can_be_intrinsic_presentable_status, claim_yd_101_2_source_chain_rabbinic_basar_bechalav_intrinsic) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, rabbinic_basar_bechalav),
+  case_condition(Case, single_rabbinic_prohibition),
+  not case_condition(Case, double_rabbinic_basar_bechalav).
+normative_outcome(source_chain, Case, double_rabbinic_basar_bechalav_nullified, claim_yd_101_2_source_chain_double_rabbinic_basar_bechalav_nullified) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, double_rabbinic_basar_bechalav).
+normative_outcome(source_chain, Case, absorbed_prohibition_not_fit_for_honorable_serving, claim_yd_101_2_source_chain_absorbed_taste_not_presentable) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, absorbed_forbidden_taste),
+  case_condition(Case, insufficient_sixty).
+normative_outcome(source_chain, Case, absorbed_basar_bechalav_taste_does_not_propagate_presentable_status, claim_yd_101_2_source_chain_absorbed_basar_bechalav_spread_not_presentable) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, absorbed_basar_bechalav_taste),
+  case_condition(Case, secondary_mixture).
+normative_outcome(source_chain, Case, cheese_from_treifah_milk_presentable_not_nullified, claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, cheese_from_treifah_milk),
+  case_condition(Case, born_in_prohibition).
+normative_outcome(source_chain, Case, non_jewish_cheese_decree_presentable_not_nullified, claim_yd_101_2_source_chain_cheese_from_treifah_milk_presentable) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, non_jewish_cheese_decree),
+  case_condition(Case, born_in_prohibition).
+normative_outcome(source_chain, Case, jew_made_cheese_from_gentile_milk_nullified, claim_yd_101_2_source_chain_jew_made_cheese_from_gentile_milk_nullified) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, jew_made_cheese_from_gentile_milk),
+  case_condition(Case, not_born_in_prohibition).
+normative_outcome(source_chain, Case, unsalted_piece_nullified_because_blood_is_absorbed, claim_yd_101_2_source_chain_unsalted_piece_absorbed_blood) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, unsalted_piece),
+  case_condition(Case, absorbed_blood).
+normative_outcome(source_chain, Case, nonpresentable_klipah_nullified, claim_yd_101_2_source_chain_klipah_not_presentable_nullified) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, outer_layer_only_prohibition),
+  case_condition(Case, klipah_not_presentable),
+  not case_condition(Case, klipah_itself_presentable).
+normative_outcome(source_chain, Case, presentable_klipah_basar_bechalav_not_nullified_majority_view, claim_yd_101_2_source_chain_klipah_presentable_majority_not_nullified) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, basar_bechalav),
+  case_condition(Case, klipah_itself_presentable).
+normative_outcome(source_chain, Case, presentable_klipah_lenient_dispute, claim_yd_101_2_source_chain_klipah_presentable_lenient_dispute) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, klipah_itself_presentable),
+  case_condition(Case, peleti_leniency_view).
+normative_outcome(source_chain, Case, kedei_netilah_presentable_strict_view, claim_yd_101_2_source_chain_kedei_netilah_dispute) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, kedei_netilah_only),
+  case_condition(Case, strict_view).
+normative_outcome(source_chain, Case, kedei_netilah_nullified_when_not_presentable_lenient_view, claim_yd_101_2_source_chain_kedei_netilah_dispute) :-
+  case_condition(Case, presentable_piece),
+  case_condition(Case, kedei_netilah_only),
+  case_condition(Case, not_fit_for_honorable_serving).

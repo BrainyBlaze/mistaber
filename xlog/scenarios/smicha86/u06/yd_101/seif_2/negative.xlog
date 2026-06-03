@@ -1,21 +1,34 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2_schema.
 use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.
 
-item(case_presentable_piece_without_source_condition).
-legal_category(case_presentable_piece_without_source_condition, presentable_piece).
+item(case_presentable_without_intrinsic_prohibition).
+legal_category(case_presentable_without_intrinsic_prohibition, presentable_piece).
 
-item(case_absorbed_taste_without_insufficient_sixty).
-legal_category(case_absorbed_taste_without_insufficient_sixty, presentable_piece).
-legal_category(case_absorbed_taste_without_insufficient_sixty, absorbed_forbidden_taste).
+item(case_absorbed_taste_with_sixty_only).
+legal_category(case_absorbed_taste_with_sixty_only, presentable_piece).
+legal_category(case_absorbed_taste_with_sixty_only, absorbed_forbidden_taste).
 
-item(case_unsalted_without_absorbed_blood).
-legal_category(case_unsalted_without_absorbed_blood, presentable_piece).
-legal_category(case_unsalted_without_absorbed_blood, unsalted_piece).
+item(case_nonpresentable_intrinsic_piece).
+legal_category(case_nonpresentable_intrinsic_piece, intrinsic_prohibition).
 
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
+
+actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
 
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).
