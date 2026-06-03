@@ -1,61 +1,222 @@
 slice_id: smicha86_u05_s99_seif_1
-generated_at: '2026-05-26T23:13:19Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T00:39:25+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/positive.xlog
-    purpose: "Mechaber's bone, marrow, and pot-body count rules plus Rema's loss-context leniency produce the source outcomes."
-    source_claims:
-      - claim_yd_99_1_forbidden_bones_join_heter
-      - claim_yd_99_1_permitted_bones_join_heter
-      - claim_yd_99_1_forbidden_marrow_joins_issur
-      - claim_yd_99_1_pot_body_joins_neither
-      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
-    expected_outputs:
-      - "normative_outcome(mechaber, case_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter)"
-      - "normative_outcome(mechaber, case_permitted_bones_in_heter_pot, permitted_bones_join_heter_to_nullify_issur, claim_yd_99_1_permitted_bones_join_heter)"
-      - "normative_outcome(mechaber, case_forbidden_bone_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur)"
-      - "normative_outcome(mechaber, case_pot_body_measure, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither)"
-      - "normative_outcome(rema, case_rema_significant_loss_forbidden_bones, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/negative.xlog
-    purpose: "Cases missing the relevant bone, heter-pot, significant-loss, or pot-body categories do not trigger this seif's outcomes."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/boundary.xlog
-    purpose: "A single case with forbidden bone shell and marrow yields separate heter and issur counting outcomes; pot body remains excluded; loss context activates Rema's leniency."
-    source_claims:
-      - claim_yd_99_1_forbidden_bones_join_heter
-      - claim_yd_99_1_forbidden_marrow_joins_issur
-      - claim_yd_99_1_pot_body_joins_neither
-      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
-    expected_outputs:
-      - "normative_outcome(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter)"
-      - "normative_outcome(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur)"
-      - "normative_outcome(mechaber, case_pot_body_present_but_excluded, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither)"
-      - "normative_outcome(rema, case_rema_loss_boundary, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/conflict.xlog
-    purpose: "Rema's recorded stringent view is limited by his loss-context reliance on the lenient view."
-    source_claims:
-      - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
-      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
-    expected_outputs:
-      - "conflict(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, loss_context_limits_stringent_bone_counting)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_99_1_forbidden_bones_join_heter
-      - claim_yd_99_1_permitted_bones_join_heter
-      - claim_yd_99_1_forbidden_marrow_joins_issur
-      - claim_yd_99_1_pot_body_joins_neither
-      - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
-      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_99_1, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_1/positive.xlog
+  purpose: Direct Mechaber/Rema outcomes plus current-pot source-chain refinement
+    are produced for fully specified cases.
+  source_claims:
+  - claim_yd_99_1_forbidden_bones_join_heter
+  - claim_yd_99_1_forbidden_marrow_joins_issur
+  - claim_yd_99_1_permitted_bones_join_heter
+  - claim_yd_99_1_pot_body_joins_neither
+  - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+  - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
+  - claim_yd_99_1_source_chain_current_pot_body_only
+  expected_outputs:
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(mechaber, case_raw_neveilah_piece_with_forbidden_bones_in_heter_pot,
+    forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter)
+  - expected_normative(mechaber, case_permitted_bones_in_heter_pot, permitted_bones_join_heter_to_nullify_issur,
+    claim_yd_99_1_permitted_bones_join_heter)
+  - expected_normative(mechaber, case_forbidden_bone_marrow, forbidden_marrow_joins_issur_count,
+    claim_yd_99_1_forbidden_marrow_joins_issur)
+  - expected_normative(mechaber, case_current_pot_body_measure, pot_body_joins_neither_issur_nor_heter,
+    claim_yd_99_1_pot_body_joins_neither)
+  - expected_normative(source_chain, case_current_pot_body_measure, current_pot_body_exclusion_only,
+    claim_yd_99_1_source_chain_current_pot_body_only)
+  - expected_normative(rema, case_rema_ordinary_loss_forbidden_bones, forbidden_bones_join_neither_side_stringent,
+    claim_yd_99_1_rema_stringent_forbidden_bones_not_join)
+  - expected_normative(rema, case_rema_significant_loss_forbidden_bones, rely_on_lenient_forbidden_bones_join_heter,
+    claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)
+  - expected_normative(World, Item, Outcome, Claim)
+  - expected_normative(World, Item, Outcome, Claim)
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_1/negative.xlog
+  purpose: Missing bone, heter-pot, loss, current-pot, moisture, fall, or practice
+    markers do not trigger this seif.
+  source_claims: []
+  expected_outputs: []
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_1/boundary.xlog
+  purpose: Source-chain boundaries cover raw versus cooked-alone bones, soft versus
+    dry bones/shells, chanan reasoning, practice splits, marrow doubt, ever-min-hachai,
+    RiV unlike-kind, and Peleti attached-bone scope.
+  source_claims:
+  - claim_yd_99_1_forbidden_bones_join_heter
+  - claim_yd_99_1_forbidden_marrow_joins_issur
+  - claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither
+  - claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable
+  - claim_yd_99_1_source_chain_closed_bone_marrow_measure
+  - claim_yd_99_1_source_chain_cooked_alone_bones_join_issur
+  - claim_yd_99_1_source_chain_dry_bones_shells_join_heter
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate
+  - claim_yd_99_1_source_chain_peleti_attached_bone_scope
+  - claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur
+  - claim_yd_99_1_source_chain_sephardi_mechaber_no_loss
+  - claim_yd_99_1_source_chain_soft_bones_join_issur
+  - claim_yd_99_1_source_chain_unlike_kind_limitation
+  - claim_yd_99_1_source_chain_yerushalmi_shell_basis
+  expected_outputs:
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(symbol, symbol, symbol, symbol)
+  - expected_normative(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_bones_join_heter_to_nullify_issur,
+    claim_yd_99_1_forbidden_bones_join_heter)
+  - expected_normative(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_marrow_joins_issur_count,
+    claim_yd_99_1_forbidden_marrow_joins_issur)
+  - expected_normative(source_chain, case_dry_forbidden_shells_in_heter, yerushalmi_shells_supply_bone_count_basis,
+    claim_yd_99_1_source_chain_yerushalmi_shell_basis)
+  - expected_normative(source_chain, case_dry_forbidden_shells_in_heter, dry_forbidden_bones_or_shells_join_heter,
+    claim_yd_99_1_source_chain_dry_bones_shells_join_heter)
+  - expected_normative(source_chain, case_neveilah_cooked_alone_before_fall, cooked_alone_bones_join_issur_count,
+    claim_yd_99_1_source_chain_cooked_alone_bones_join_issur)
+  - expected_normative(shakh, case_soft_moist_forbidden_bone, soft_forbidden_bones_join_issur_count,
+    claim_yd_99_1_source_chain_soft_bones_join_issur)
+  - expected_normative(source_chain, case_kasherable_bone_shell, bone_shell_not_made_chanan_when_kasherable,
+    claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable)
+  - expected_normative(source_chain, case_preprohibited_pot_with_later_bones, later_bones_do_not_rescue_preprohibited_pot,
+    claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur)
+  - expected_normative(ashkenazi_practice, case_ashkenazi_shells_and_shards, shells_and_shards_join_neither_side,
+    claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither)
+  - expected_normative(source_chain, case_closed_bone_marrow_doubt, closed_bone_requires_marrow_or_cavity_measure,
+    claim_yd_99_1_source_chain_closed_bone_marrow_measure)
+  - expected_normative(mechaber, case_sephardi_mechaber_without_loss, forbidden_bones_join_heter_to_nullify_issur,
+    claim_yd_99_1_forbidden_bones_join_heter)
+  - expected_normative(sephardi_practice, case_sephardi_mechaber_without_loss, follows_mechaber_bones_join_without_loss,
+    claim_yd_99_1_source_chain_sephardi_mechaber_no_loss)
+  - expected_normative(yad_avraham, case_ever_min_hachai_bone_body, ever_min_hachai_bones_do_not_join_heter,
+    claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded)
+  - expected_normative(pitchei_teshuva, case_ever_min_hachai_exudate, ever_min_hachai_bones_join_heter_for_exudate,
+    claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate)
+  - expected_normative(ri_v, case_ri_v_unlike_kind_no_taste_check, unlike_kind_forbidden_bones_do_not_join_heter_without_taste_check,
+    claim_yd_99_1_source_chain_unlike_kind_limitation)
+  - expected_normative(peleti, case_peleti_attached_bone_scope, attached_bone_raises_davuk_scope_concern,
+    claim_yd_99_1_source_chain_peleti_attached_bone_scope)
+  - expected_normative(World, Item, Outcome, Claim)
+  - expected_normative(World, Item, Outcome, Claim)
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_1/conflict.xlog
+  purpose: Named conflicts and limiting opinions are queryable without collapsing
+    them into one verdict.
+  source_claims:
+  - claim_yd_99_1_forbidden_bones_join_heter
+  - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+  - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
+  - claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate
+  - claim_yd_99_1_source_chain_peleti_attached_bone_scope
+  - claim_yd_99_1_source_chain_soft_bones_join_issur
+  - claim_yd_99_1_source_chain_tur_first_view_bones_join_issur
+  - claim_yd_99_1_source_chain_unlike_kind_limitation
+  expected_outputs:
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(symbol, symbol, symbol)
+  - expected_conflict(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join,
+    loss_context_limits_stringent_bone_counting)
+  - expected_conflict(claim_yd_99_1_source_chain_tur_first_view_bones_join_issur,
+    claim_yd_99_1_forbidden_bones_join_heter, rosh_rashba_mechaber_reject_tur_first_view)
+  - expected_conflict(claim_yd_99_1_source_chain_soft_bones_join_issur, claim_yd_99_1_forbidden_bones_join_heter,
+    soft_bone_moisture_limits_broad_bone_counting)
+  - expected_conflict(claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded, claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate,
+    ever_min_hachai_bone_count_dispute)
+  - expected_conflict(claim_yd_99_1_source_chain_unlike_kind_limitation, claim_yd_99_1_forbidden_bones_join_heter,
+    unlike_kind_taste_check_limitation_dispute)
+  - expected_conflict(claim_yd_99_1_source_chain_peleti_attached_bone_scope, claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable,
+    attached_bone_davuk_scope_dispute)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+  - expected_conflict(ClaimA, ClaimB, Reason)
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog
+  purpose: All direct and source-chain claims plus rule-support facts are queryable.
+  source_claims:
+  - claim_yd_99_1_forbidden_bones_join_heter
+  - claim_yd_99_1_forbidden_marrow_joins_issur
+  - claim_yd_99_1_permitted_bones_join_heter
+  - claim_yd_99_1_pot_body_joins_neither
+  - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+  - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
+  - claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither
+  - claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable
+  - claim_yd_99_1_source_chain_closed_bone_marrow_measure
+  - claim_yd_99_1_source_chain_cooked_alone_bones_join_issur
+  - claim_yd_99_1_source_chain_current_pot_body_only
+  - claim_yd_99_1_source_chain_dry_bones_shells_join_heter
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded
+  - claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate
+  - claim_yd_99_1_source_chain_peleti_attached_bone_scope
+  - claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur
+  - claim_yd_99_1_source_chain_rema_stringency_bones_join_neither
+  - claim_yd_99_1_source_chain_sephardi_mechaber_no_loss
+  - claim_yd_99_1_source_chain_soft_bones_join_issur
+  - claim_yd_99_1_source_chain_tur_first_view_bones_join_issur
+  - claim_yd_99_1_source_chain_unlike_kind_limitation
+  - claim_yd_99_1_source_chain_yerushalmi_shell_basis
+  expected_outputs:
+  - expected_claim(symbol)
+  - expected_claim(symbol)
+  - expected_claim(symbol)
+  - expected_claim(claim_yd_99_1_forbidden_bones_join_heter)
+  - expected_claim(claim_yd_99_1_permitted_bones_join_heter)
+  - expected_claim(claim_yd_99_1_forbidden_marrow_joins_issur)
+  - expected_claim(claim_yd_99_1_pot_body_joins_neither)
+  - expected_claim(claim_yd_99_1_rema_stringent_forbidden_bones_not_join)
+  - expected_claim(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)
+  - expected_claim(claim_yd_99_1_source_chain_yerushalmi_shell_basis)
+  - expected_claim(claim_yd_99_1_source_chain_tur_first_view_bones_join_issur)
+  - expected_claim(claim_yd_99_1_source_chain_cooked_alone_bones_join_issur)
+  - expected_claim(claim_yd_99_1_source_chain_soft_bones_join_issur)
+  - expected_claim(claim_yd_99_1_source_chain_dry_bones_shells_join_heter)
+  - expected_claim(claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable)
+  - expected_claim(claim_yd_99_1_source_chain_rema_stringency_bones_join_neither)
+  - expected_claim(claim_yd_99_1_source_chain_current_pot_body_only)
+  - expected_claim(claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur)
+  - expected_claim(claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither)
+  - expected_claim(claim_yd_99_1_source_chain_closed_bone_marrow_measure)
+  - expected_claim(claim_yd_99_1_source_chain_sephardi_mechaber_no_loss)
+  - expected_claim(claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded)
+  - expected_claim(claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate)
+  - expected_claim(claim_yd_99_1_source_chain_unlike_kind_limitation)
+  - expected_claim(claim_yd_99_1_source_chain_peleti_attached_bone_scope)
+  - expected_claim(Claim)
+  - expected_claim(Claim)
+  - expected_claim(Claim)
+  - expected_support(symbol, symbol)
+  - expected_support(symbol, symbol)
+  - expected_support(symbol, symbol)
+  - expected_support(rule_yd_99_1_forbidden_bones_join_heter, claim_yd_99_1_forbidden_bones_join_heter)
+  - expected_support(rule_yd_99_1_permitted_bones_join_heter, claim_yd_99_1_permitted_bones_join_heter)
+  - expected_support(rule_yd_99_1_forbidden_marrow_joins_issur, claim_yd_99_1_forbidden_marrow_joins_issur)
+  - expected_support(rule_yd_99_1_pot_body_joins_neither, claim_yd_99_1_pot_body_joins_neither)
+  - expected_support(rule_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_stringent_forbidden_bones_not_join)
+  - expected_support(rule_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)
+  - expected_support(rule_yd_99_1_source_chain_yerushalmi_shell_basis, claim_yd_99_1_source_chain_yerushalmi_shell_basis)
+  - expected_support(rule_yd_99_1_source_chain_tur_first_view_bones_join_issur, claim_yd_99_1_source_chain_tur_first_view_bones_join_issur)
+  - expected_support(rule_yd_99_1_source_chain_cooked_alone_bones_join_issur, claim_yd_99_1_source_chain_cooked_alone_bones_join_issur)
+  - expected_support(rule_yd_99_1_source_chain_soft_bones_join_issur, claim_yd_99_1_source_chain_soft_bones_join_issur)
+  - expected_support(rule_yd_99_1_source_chain_dry_bones_shells_join_heter, claim_yd_99_1_source_chain_dry_bones_shells_join_heter)
+  - expected_support(rule_yd_99_1_source_chain_bone_shell_not_chanan_kasherable, claim_yd_99_1_source_chain_bone_shell_not_chanan_kasherable)
+  - expected_support(rule_yd_99_1_source_chain_rema_stringency_bones_join_neither,
+    claim_yd_99_1_source_chain_rema_stringency_bones_join_neither)
+  - expected_support(rule_yd_99_1_source_chain_current_pot_body_only, claim_yd_99_1_source_chain_current_pot_body_only)
+  - expected_support(rule_yd_99_1_source_chain_preprohibited_pot_body_joins_issur,
+    claim_yd_99_1_source_chain_preprohibited_pot_body_joins_issur)
+  - expected_support(rule_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither,
+    claim_yd_99_1_source_chain_ashkenazi_shells_shards_join_neither)
+  - expected_support(rule_yd_99_1_source_chain_closed_bone_marrow_measure, claim_yd_99_1_source_chain_closed_bone_marrow_measure)
+  - expected_support(rule_yd_99_1_source_chain_sephardi_mechaber_no_loss, claim_yd_99_1_source_chain_sephardi_mechaber_no_loss)
+  - expected_support(rule_yd_99_1_source_chain_ever_min_hachai_bones_excluded, claim_yd_99_1_source_chain_ever_min_hachai_bones_excluded)
+  - expected_support(rule_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate,
+    claim_yd_99_1_source_chain_ever_min_hachai_bones_join_exudate)
+  - expected_support(rule_yd_99_1_source_chain_unlike_kind_limitation, claim_yd_99_1_source_chain_unlike_kind_limitation)
+  - expected_support(rule_yd_99_1_source_chain_peleti_attached_bone_scope, claim_yd_99_1_source_chain_peleti_attached_bone_scope)
+  - expected_support(Rule, Claim)
+  - expected_support(Rule, Claim)
+  - expected_support(Rule, Claim)

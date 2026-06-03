@@ -2,17 +2,30 @@ use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_1.
 
 item(case_neveilah_piece_without_bones).
 legal_category(case_neveilah_piece_without_bones, neveilah_piece_with_meat_only).
+legal_category(case_neveilah_piece_without_bones, raw_or_currently_fallen_piece).
 legal_category(case_neveilah_piece_without_bones, falls_into_heter_pot).
 
 item(case_forbidden_bones_without_heter_pot).
 legal_category(case_forbidden_bones_without_heter_pot, forbidden_bones_present).
+legal_category(case_forbidden_bones_without_heter_pot, raw_or_currently_fallen_piece).
 
-item(case_rema_forbidden_bones_without_loss).
-legal_category(case_rema_forbidden_bones_without_loss, forbidden_bones_present).
-legal_category(case_rema_forbidden_bones_without_loss, falls_into_heter_pot).
+item(case_rema_forbidden_bones_without_loss_marker).
+legal_category(case_rema_forbidden_bones_without_loss_marker, forbidden_bones_present).
+legal_category(case_rema_forbidden_bones_without_loss_marker, falls_into_heter_pot).
 
-item(case_pot_body_without_pot_body_marker).
-legal_category(case_pot_body_without_pot_body_marker, falls_into_heter_pot).
+item(case_pot_body_without_current_marker).
+legal_category(case_pot_body_without_current_marker, falls_into_heter_pot).
+
+item(case_cooked_alone_piece_without_fall).
+legal_category(case_cooked_alone_piece_without_fall, neveilah_piece_cooked_alone_before_fall).
+legal_category(case_cooked_alone_piece_without_fall, forbidden_bones_present).
+
+item(case_soft_bone_without_moisture_exit).
+legal_category(case_soft_bone_without_moisture_exit, soft_forbidden_bones_present).
+legal_category(case_soft_bone_without_moisture_exit, falls_into_heter_pot).
+
+item(case_ashkenazi_shells_without_practice_context).
+legal_category(case_ashkenazi_shells_without_practice_context, egg_shells_or_pottery_shards_in_pot).
 
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
