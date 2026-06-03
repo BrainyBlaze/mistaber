@@ -1,0 +1,76 @@
+slice_id: smicha86_u05_s99_seif_3
+generated_at: '2026-06-03T01:14:14+00:00'
+status: source_chain_expanded
+source_chain_expansion:
+  linked_source_selection: xlog/evidence/smicha86/u05/yd_99/seif_3/linked-source-selection.yaml
+  selected_linked_sources: 14
+  selected_upstream_sources: 0
+  background_upstream_sources: 2
+  skipped_linked_sources: 1
+  policy: All direct halakhic/commentary links were selected; non-halakhic Musar was
+    skipped; Tur and Beit Yosef were fetched as background but not selected because
+    the MCP text did not expose a direct YD 99:3 absorbed-piece passage.
+semantic_decomposition:
+  outcome: refined
+  notes: Second-pass review preserves the Mechaber/Rema dispute and adds meat-with-milk
+    exclusion enforcement, piece-itself-forbidden status, known/unknown absorbed-amount
+    measurement, Ashkenazi/Sephardi practice split, Peri Megadim spill doubt, and
+    pre-prohibition absorbed-heter exception.
+first_pass_claims:
+- claim_id: claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+  outcome: preserved_refined
+  notes: Preserved but now requires not_meat_with_milk_context and is paired with
+    the piece-itself-forbidden source-chain boundary.
+- claim_id: claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  outcome: preserved_refined
+  notes: Preserved but now requires post-prohibition absorbed issur and is bounded
+    by Peri Megadim's pre-prohibition absorbed-heter exception.
+first_pass_rules:
+- rule_id: rule_yd_99_3_mechaber_absorbed_piece_joins_heter
+  outcome: preserved_refined
+  notes: Rule remains executable and now enforces the meat-with-milk exclusion as
+    a positive category.
+- rule_id: rule_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+  outcome: preserved_refined
+  notes: Rule remains executable and now distinguishes post-prohibition absorbed issur
+    from absorbed heter before later prohibition.
+added_source_chain_claims:
+- claim_id: claim_yd_99_3_source_chain_piece_itself_remains_forbidden
+  rule_id: rule_yd_99_3_source_chain_piece_itself_remains_forbidden
+  role: absorbed_piece_itself_remains_forbidden_after_nullification
+- claim_id: claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  rule_id: rule_yd_99_3_source_chain_known_absorbed_amount_controls_measure
+  role: known_absorbed_issur_amount_controls_measurement
+- claim_id: claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+  rule_id: rule_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure
+  role: unknown_absorbed_amount_requires_whole_piece_measure
+- claim_id: claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  rule_id: rule_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece
+  role: ashkenazi_practice_requires_sixty_against_whole_piece
+- claim_id: claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  rule_id: rule_yd_99_3_source_chain_sephardi_no_cnan_other_issurim
+  role: sephardi_practice_counts_absorbed_piece_with_heter
+- claim_id: claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+  rule_id: rule_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan
+  role: spilled_doubt_lenient_due_cnan_derabbanan
+- claim_id: claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  rule_id: rule_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins
+  role: pre_prohibition_absorbed_heter_piece_joins_without_chanan
+- claim_id: claim_yd_99_3_source_chain_meat_milk_exception_basis
+  rule_id: rule_yd_99_3_source_chain_meat_milk_exception_basis
+  role: meat_milk_exception_basis
+- claim_id: claim_yd_99_3_source_chain_rashba_reb_ephraim_basis
+  rule_id: rule_yd_99_3_source_chain_rashba_reb_ephraim_basis
+  role: rashba_reb_ephraim_source_basis
+provenance_encoding:
+  source_chain_support_edges_added: true
+  selected_sources_without_claims: 0
+  runtime_reason: Source-chain support is encoded as source_claim and supports_claim
+    facts; semantic effects are emitted only for executable boundary or named-practice
+    claims.
+gate:
+  first_pass_claims_without_outcome: 0
+  first_pass_rules_without_outcome: 0
+  selected_sources_without_claims: 0
+  direct_non_mcp_source_retrieval_count: 0
+  status: pass

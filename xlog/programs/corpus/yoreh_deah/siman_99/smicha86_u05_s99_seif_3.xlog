@@ -21,36 +21,105 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_99_3, "Shulchan Arukh, Yoreh De'ah 99:3").
+source_ref(ref_yd_99_3_shakh_4, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:4:1").
+source_ref(ref_yd_99_3_shakh_5, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:5:1").
+source_ref(ref_yd_99_3_baer_hetev_5, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 99:5").
+source_ref(ref_yd_99_3_beer_hagolah_5, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 99:5").
+source_ref(ref_yd_99_3_kaf_16, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:16:1").
+source_ref(ref_yd_99_3_kaf_17, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:17:1").
+source_ref(ref_yd_99_3_kaf_18, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:18:1").
+source_ref(ref_yd_99_3_kaf_19, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:19:1").
+source_ref(ref_yd_99_3_peri_4, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:4:1").
+source_ref(ref_yd_99_3_peri_5, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:5:1-3").
+source_ref(ref_yd_99_3_kereti_7, "Kereti on Shulchan Arukh, Yoreh De'ah 99:7").
+source_ref(ref_yd_99_3_kereti_8, "Kereti on Shulchan Arukh, Yoreh De'ah 99:8").
+source_ref(ref_yd_99_3_sa_92, "Shulchan Arukh, Yoreh De'ah 92").
+source_ref(ref_yd_99_3_kaf_106, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 106:1:1").
 
-source_claim(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, ref_yd_99_3, "For non-meat-and-milk prohibitions, Mechaber counts a piece that absorbed issur together with the permitted side for nullifying the original prohibition.").
-source_claim(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, ref_yd_99_3, "Rema's accepted custom does not count the absorbed piece with the permitted side, because chaticha naasis neveilah applies in all prohibitions.").
+source_claim(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, ref_yd_99_3, "For other prohibitions outside meat with milk, Mechaber counts a permitted piece that absorbed issur together with the permitted side to nullify the original absorbed prohibition.").
+source_claim(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, ref_yd_99_3, "Rema records that the accepted custom does not count the absorbed piece with the permitted side, because chaticha naasis neveilah applies in all prohibitions.").
+source_claim(claim_yd_99_3_source_chain_piece_itself_remains_forbidden, ref_yd_99_3_shakh_4, "Shakh, Ba'er Hetev, Kaf HaChayim, and Kereti explain that even when the absorbed piece joins the sixty under Mechaber, the piece itself remains forbidden because the absorbed issur is not fully expelled.").
+source_claim(claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure, ref_yd_99_3_kaf_17, "Kaf HaChayim records that if the amount of absorbed issur is known, the remaining permitted body of the piece can join the rest of the heter to nullify that known absorbed amount.").
+source_claim(claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure, ref_yd_99_3_kaf_17, "Kaf HaChayim records that if the absorbed amount is unknown, the calculation treats the whole piece as the measuring problem because the possible absorption cannot be isolated.").
+source_claim(claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, ref_yd_99_3_kaf_18, "Shakh, Ba'er Hetev, Kereti, Kaf HaChayim, and the YD 92 cross-reference state that Ashkenazi practice requires sixty against the whole absorbed piece under chanan in all prohibitions.").
+source_claim(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, ref_yd_99_3_kaf_19, "Kaf HaChayim records that Sephardi practice follows Shulchan Arukh: chanan is not applied to other prohibitions, only to meat with milk.").
+source_claim(claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan, ref_yd_99_3_peri_4, "Peri Megadim treats a spill-created doubt leniently where there was sixty with the absorbed piece against the original issur, because chanan in other prohibitions is rabbinic.").
+source_claim(claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins, ref_yd_99_3_peri_5, "Peri Megadim distinguishes absorption that occurred while still permitted, such as chametz before its prohibition time or onions cut with a dairy knife before meat, where the absorbed heter body can join and chanan is not triggered.").
+source_claim(claim_yd_99_3_source_chain_meat_milk_exception_basis, ref_yd_99_3_sa_92, "The YD 92 cross-reference grounds the meat-with-milk exception: Mechaber limits chanan to meat with milk, while Rema extends chanan practice to all prohibitions.").
+source_claim(claim_yd_99_3_source_chain_rashba_reb_ephraim_basis, ref_yd_99_3_beer_hagolah_5, "Be'er HaGolah identifies the Mechaber-side source basis as Rashba responsum 494 and the position associated with Rabbenu Ephraim.").
 
 supports_claim(rule_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
 supports_claim(rule_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+supports_claim(rule_yd_99_3_source_chain_piece_itself_remains_forbidden, claim_yd_99_3_source_chain_piece_itself_remains_forbidden).
+supports_claim(rule_yd_99_3_source_chain_known_absorbed_amount_controls_measure, claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure).
+supports_claim(rule_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure, claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure).
+supports_claim(rule_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece).
+supports_claim(rule_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim).
+supports_claim(rule_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan, claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan).
+supports_claim(rule_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins, claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins).
+supports_claim(rule_yd_99_3_source_chain_meat_milk_exception_basis, claim_yd_99_3_source_chain_meat_milk_exception_basis).
+supports_claim(rule_yd_99_3_source_chain_rashba_reb_ephraim_basis, claim_yd_99_3_source_chain_rashba_reb_ephraim_basis).
 
 authority(mechaber).
 authority(rema).
+authority(source_chain).
+authority(ashkenazi_practice).
+authority(sephardi_practice).
+authority(peri_megadim).
 world(mechaber).
 world(rema).
+world(source_chain).
+world(ashkenazi_practice).
+world(sephardi_practice).
+world(peri_megadim).
 
 holds_in(mechaber, mechaber, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
 holds_in(rema, rema, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+holds_in(source_chain, source_chain, claim_yd_99_3_source_chain_piece_itself_remains_forbidden).
+holds_in(source_chain, source_chain, claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure).
+holds_in(source_chain, source_chain, claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure).
+holds_in(ashkenazi_practice, ashkenazi_practice, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece).
+holds_in(sephardi_practice, sephardi_practice, claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim).
+holds_in(peri_megadim, peri_megadim, claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan).
+holds_in(peri_megadim, peri_megadim, claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins).
+holds_in(source_chain, source_chain, claim_yd_99_3_source_chain_meat_milk_exception_basis).
+holds_in(source_chain, source_chain, claim_yd_99_3_source_chain_rashba_reb_ephraim_basis).
 
 condition(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, ordinary_prohibition_context).
+condition(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, not_meat_with_milk_context).
 condition(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, absorbed_issur_piece).
 condition(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, nullification_count_case).
-condition(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, excludes_meat_with_milk).
 condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, ordinary_prohibition_context).
 condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_issur_piece).
 condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, nullification_count_case).
+condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, post_prohibition_absorbed_issur).
 condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, accepted_custom).
 condition(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, chaticha_naasis_neveilah_all_issurim).
+condition(claim_yd_99_3_source_chain_piece_itself_remains_forbidden, post_prohibition_absorbed_issur).
+condition(claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure, known_absorbed_issur_amount).
+condition(claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure, unknown_absorbed_issur_amount).
+condition(claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, accepted_custom).
+condition(claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, chaticha_naasis_neveilah_all_issurim).
+condition(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, sephardi_practice).
+condition(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, no_chanan_other_issurim).
+condition(claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan, original_issur_has_sixty_with_piece).
+condition(claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan, doubt_sixty_against_whole_piece_after_spill).
+condition(claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins, pre_prohibition_absorbed_heter).
+condition(claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins, later_prohibition_time).
+condition(claim_yd_99_3_source_chain_meat_milk_exception_basis, meat_with_milk_context).
+condition(claim_yd_99_3_source_chain_rashba_reb_ephraim_basis, source_basis).
 
 exception_to(claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
+exception_to(claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+exception_to(claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece).
+exception_to(claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure, claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure).
+
 conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_piece_nullification_authority_dispute).
+conflict(claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece, sephardi_ashkenazi_absorbed_piece_practice_dispute).
 
 normative_outcome(mechaber, Case, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter) :-
   legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, not_meat_with_milk_context),
   legal_category(Case, absorbed_issur_piece),
   legal_category(Case, nullification_count_case).
 
@@ -58,5 +127,58 @@ normative_outcome(rema, Case, absorbed_piece_does_not_join_heter_due_cnan, claim
   legal_category(Case, ordinary_prohibition_context),
   legal_category(Case, absorbed_issur_piece),
   legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
   legal_category(Case, accepted_custom),
   legal_category(Case, chaticha_naasis_neveilah_all_issurim).
+
+normative_outcome(source_chain, Case, absorbed_piece_itself_remains_forbidden_after_nullification, claim_yd_99_3_source_chain_piece_itself_remains_forbidden) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur).
+
+normative_outcome(source_chain, Case, known_absorbed_issur_amount_controls_measurement, claim_yd_99_3_source_chain_known_absorbed_amount_controls_measure) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
+  legal_category(Case, known_absorbed_issur_amount).
+
+normative_outcome(source_chain, Case, unknown_absorbed_amount_requires_whole_piece_measure, claim_yd_99_3_source_chain_unknown_absorbed_amount_requires_whole_piece_measure) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
+  legal_category(Case, unknown_absorbed_issur_amount).
+
+normative_outcome(ashkenazi_practice, Case, ashkenazi_practice_requires_sixty_against_whole_piece, claim_yd_99_3_source_chain_ashkenazi_cnan_requires_whole_piece) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
+  legal_category(Case, accepted_custom),
+  legal_category(Case, chaticha_naasis_neveilah_all_issurim).
+
+normative_outcome(sephardi_practice, Case, sephardi_practice_counts_absorbed_piece_with_heter, claim_yd_99_3_source_chain_sephardi_no_cnan_other_issurim) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, not_meat_with_milk_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
+  legal_category(Case, sephardi_practice),
+  legal_category(Case, no_chanan_other_issurim).
+
+normative_outcome(peri_megadim, Case, spilled_doubt_lenient_due_cnan_derabbanan, claim_yd_99_3_source_chain_spilled_doubt_lenient_due_derabbanan_cnan) :-
+  legal_category(Case, ordinary_prohibition_context),
+  legal_category(Case, absorbed_issur_piece),
+  legal_category(Case, nullification_count_case),
+  legal_category(Case, post_prohibition_absorbed_issur),
+  legal_category(Case, accepted_custom),
+  legal_category(Case, chaticha_naasis_neveilah_all_issurim),
+  legal_category(Case, original_issur_has_sixty_with_piece),
+  legal_category(Case, doubt_sixty_against_whole_piece_after_spill).
+
+normative_outcome(peri_megadim, Case, pre_prohibition_absorbed_heter_piece_joins_without_chanan, claim_yd_99_3_source_chain_pre_prohibition_absorbed_heter_joins) :-
+  legal_category(Case, pre_prohibition_absorbed_heter),
+  legal_category(Case, later_prohibition_time),
+  legal_category(Case, nullification_count_case).
