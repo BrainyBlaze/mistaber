@@ -8,14 +8,54 @@ legal_category(case_gid_with_fat_taste_tension, gid_fat).
 legal_category(case_gid_with_fat_taste_tension, broth).
 legal_category(case_gid_with_fat_taste_tension, lacks_sixty_against_gid_fat).
 
+item(case_attached_gid_fat_rema).
+legal_category(case_attached_gid_fat_rema, attached_gid_fat).
+legal_category(case_attached_gid_fat_rema, gid_fat).
+legal_category(case_attached_gid_fat_rema, attached_piece_lacks_sixty_against_fat).
+legal_category(case_attached_gid_fat_rema, rema_issur_davuk).
+
+item(case_attached_gid_fat_peleti).
+legal_category(case_attached_gid_fat_peleti, attached_gid_fat).
+legal_category(case_attached_gid_fat_peleti, gid_fat).
+legal_category(case_attached_gid_fat_peleti, rabbinic_gid_fat).
+
+item(case_attached_gid_fat_mechaber).
+legal_category(case_attached_gid_fat_mechaber, attached_gid_fat).
+legal_category(case_attached_gid_fat_mechaber, gid_fat).
+legal_category(case_attached_gid_fat_mechaber, mechaber_no_issur_davuk_distinction).
+
+item(case_dissolved_gid_known_lacks_sixty).
+legal_category(case_dissolved_gid_known_lacks_sixty, gid_hanasheh).
+legal_category(case_dissolved_gid_known_lacks_sixty, dissolved).
+legal_category(case_dissolved_gid_known_lacks_sixty, not_recognizable).
+legal_category(case_dissolved_gid_known_lacks_sixty, known_lacks_sixty_against_gid).
+
+item(case_flea_lost_in_hot_liquid).
+legal_category(case_flea_lost_in_hot_liquid, flea_beriah).
+legal_category(case_flea_lost_in_hot_liquid, lost_in_hot_liquid).
+legal_category(case_flea_lost_in_hot_liquid, cannot_filter).
+legal_category(case_flea_lost_in_hot_liquid, detestable_insect_dispute).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_gid_with_fat_taste_tension, gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception).
+expected_normative(source_chain, case_gid_with_fat_taste_tension, gid_self_does_not_emit_forbidding_taste, claim_yd_100_2_source_chain_gid_no_taste).
 expected_normative(mechaber, case_gid_with_fat_taste_tension, requires_sixty_against_gid_fat_for_broth, claim_yd_100_2_gid_fat_requires_sixty).
 expected_normative(mechaber, case_gid_with_fat_taste_tension, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_gid_fat_requires_sixty).
+expected_normative(source_chain, case_gid_with_fat_taste_tension, gid_fat_or_tendrils_forbid_by_taste, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste).
+expected_normative(source_chain, case_gid_with_fat_taste_tension, gid_fat_not_counted_in_sixty, claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste).
+expected_normative(rema, case_attached_gid_fat_rema, attached_gid_fat_requires_sixty_in_attached_piece, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra).
+expected_normative(rema, case_attached_gid_fat_rema, attached_gid_fat_requires_sixty_against_entire_piece, claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra).
+expected_normative(peleti, case_attached_gid_fat_peleti, attached_gid_fat_no_davuk_leniency, claim_yd_100_2_source_chain_attached_gid_fat_leniency).
+expected_normative(mechaber, case_attached_gid_fat_mechaber, attached_gid_fat_measured_against_fat_only, claim_yd_100_2_source_chain_attached_gid_fat_leniency).
+expected_normative(mechaber, case_dissolved_gid_known_lacks_sixty, requires_sixty_against_dissolved_gid, claim_yd_100_2_dissolved_gid_requires_sixty).
+expected_normative(source_chain, case_dissolved_gid_known_lacks_sixty, dissolved_gid_requires_sixty_despite_no_taste, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty).
+expected_normative(source_chain, case_dissolved_gid_known_lacks_sixty, dissolved_gid_known_lacks_sixty_forbidden, claim_yd_100_2_source_chain_dissolved_gid_requires_sixty).
+expected_normative(pitchei_teshuva, case_flea_lost_in_hot_liquid, flea_lost_in_hot_liquid_broth_forbidden, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid).
+expected_normative(source_chain, case_flea_lost_in_hot_liquid, detestable_insect_broth_dispute_recorded, claim_yd_100_2_source_chain_flea_lost_in_hot_liquid).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
