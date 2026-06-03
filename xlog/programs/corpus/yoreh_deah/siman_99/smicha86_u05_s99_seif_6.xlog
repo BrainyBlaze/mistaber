@@ -16,17 +16,63 @@ pred holds_in(world, authority, source_claim).
 pred item(item).
 pred legal_category(item, category).
 pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
 pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_99_6, "Shulchan Arukh, Yoreh De'ah 99:6").
+source_ref(ref_yd_99_6_tur_99_1, "Tur, Yoreh De'ah 99:1").
+source_ref(ref_yd_99_6_beit_yosef_99_1, "Beit Yosef, Yoreh De'ah 99:1").
+source_ref(ref_yd_99_6_rambam_15_26, "Mishneh Torah, Forbidden Foods 15:26").
+source_ref(ref_yd_99_6_beitzah_4b, "Beitzah 4b:4").
+source_ref(ref_yd_99_6_taz_12, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 99:12").
+source_ref(ref_yd_99_6_taz_13, "Turei Zahav on Shulchan Arukh, Yoreh De'ah 99:13").
+source_ref(ref_yd_99_6_shakh_17, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:17:1").
+source_ref(ref_yd_99_6_shakh_18, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:18:1").
+source_ref(ref_yd_99_6_shakh_20, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:20:1").
+source_ref(ref_yd_99_6_shakh_21, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:21:1").
+source_ref(ref_yd_99_6_shakh_22, "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:22:1").
+source_ref(ref_yd_99_6_gra_14, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:14").
+source_ref(ref_yd_99_6_gra_16, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:16").
+source_ref(ref_yd_99_6_kaf_62, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:62:1").
+source_ref(ref_yd_99_6_kaf_64, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:64:1").
+source_ref(ref_yd_99_6_kaf_65, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:65:1").
+source_ref(ref_yd_99_6_kaf_66, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:66:1").
+source_ref(ref_yd_99_6_kaf_68, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:68:1").
+source_ref(ref_yd_99_6_kaf_69, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:69:1").
+source_ref(ref_yd_99_6_kaf_70, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:70:1").
+source_ref(ref_yd_99_6_kaf_71, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:71:1").
+source_ref(ref_yd_99_6_kereti_15, "Kereti on Shulchan Arukh, Yoreh De'ah 99:15").
+source_ref(ref_yd_99_6_kereti_17, "Kereti on Shulchan Arukh, Yoreh De'ah 99:17").
+source_ref(ref_yd_99_6_kereti_18, "Kereti on Shulchan Arukh, Yoreh De'ah 99:18").
+source_ref(ref_yd_99_6_peri_mz_12, "Peri Megadim on Yoreh De'ah, Mishbezot Zahav 99:12:1-8").
+source_ref(ref_yd_99_6_peri_sd_18, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:18:1").
+source_ref(ref_yd_99_6_peri_sd_21, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:21:1").
+source_ref(ref_yd_99_6_peri_sd_22, "Peri Megadim on Yoreh De'ah, Siftei Da'at 99:22:1").
+source_ref(ref_yd_99_6_rae_6, "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah 99:6").
 
 source_claim(claim_yd_99_6_no_intentional_rabbinic_nullification, ref_yd_99_6, "It is forbidden to intentionally mix a rabbinic prohibition into permitted food in order to nullify it.").
-source_claim(claim_yd_99_6_deliberate_rabbinic_nullification_forbidden, ref_yd_99_6, "If a person deliberately nullified a rabbinic prohibition, the resulting mixture is forbidden.").
+source_claim(claim_yd_99_6_deliberate_rabbinic_nullification_forbidden, ref_yd_99_6, "If a person deliberately nullified a rabbinic prohibition, the resulting mixture is forbidden to the penalized party.").
 source_claim(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, ref_yd_99_6, "Mechaber permits adding permitted matter to nullify a rabbinic prohibition that fell by itself when the original permitted matter was insufficient.").
 source_claim(claim_yd_99_6_rema_custom_no_rabbinic_nullification, ref_yd_99_6, "Rema records the accepted custom not to nullify a rabbinic prohibition or add permitted matter to nullify it, treating this like biblical prohibition.").
 source_claim(claim_yd_99_6_original_issur_reawakens, ref_yd_99_6, "When prohibition was nullified by sixty and more of the original prohibition is later added, the prohibition reawakens and forbids the mixture regardless of same-kind/different-kind, dry/wet, or knowledge in between.").
 source_claim(claim_yd_99_6_milk_nullified_in_water_permitted, ref_yd_99_6, "Milk nullified in sixty parts water remains nullified when some of that water later falls into a meat pot, so the meat pot is permitted even without sixty against the milk.").
+source_claim(claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad, ref_yd_99_6_rambam_15_26, "Rambam states broadly that rabbinic prohibition may be nullified initially.").
+source_claim(claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted, ref_yd_99_6_tur_99_1, "Rashba permits adding heter after a rabbinic prohibition fell by itself and the existing heter is insufficient.").
+source_claim(claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning, ref_yd_99_6_tur_99_1, "Rosh forbids adding heter even after a rabbinic prohibition fell, except for the Beitzah burning case where the issur is consumed.").
+source_claim(claim_yd_99_6_source_chain_burning_exception_permitted, ref_yd_99_6_beitzah_4b, "The Beitzah wood case is a rabbinic nullification exception because the prohibited matter burns up as it is used.").
+source_claim(claim_yd_99_6_source_chain_rabbinic_root_included, ref_yd_99_6_kaf_62, "Mechaber's fallen-rabbinic leniency applies to rabbinic prohibitions whether or not they have a Torah root.").
+source_claim(claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict, ref_yd_99_6_kaf_64, "A Torah prohibition whose sixty requirement is rabbinic is treated like a Torah prohibition for this rule.").
+source_claim(claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor, ref_yd_99_6_kaf_65, "Deliberate rabbinic nullification is forbidden to the nullifier or intended beneficiary but remains permitted to unrelated others.").
+source_claim(claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition, ref_yd_99_6_kaf_66, "The permission to increase heter applies only when the issur fell by itself; if it was placed by hand, even accidentally, one may not add heter to nullify it.").
+source_claim(claim_yd_99_6_source_chain_community_custom_split, ref_yd_99_6_kaf_68, "Ashkenazic custom follows Rema's stringency, Sephardic practice follows Mechaber unless a local Sephardic custom accepted the Rema stringency.").
+source_claim(claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict, ref_yd_99_6_gra_14, "A rabbinic prohibition treated as davar sheyesh lo matirin or a mitzvah-use remnant is not included in the ordinary fallen-rabbinic addition leniency.").
+source_claim(claim_yd_99_6_source_chain_same_issur_only_reawakens, ref_yd_99_6_shakh_20, "Reawakening applies to more of the same original issur; a different-tasting issur does not revive the first and can instead help cancel it.").
+source_claim(claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, ref_yd_99_6_shakh_21, "Shakh allows possible leniency in heavy loss when dry same-kind issur was known between additions.").
+source_claim(claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency, ref_yd_99_6_kaf_70, "Kaf HaChayim records later authorities rejecting Shakh's dry same-kind known-between leniency and maintaining Rema's no-distinction rule.").
+source_claim(claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah, ref_yd_99_6_shakh_22, "Once milk was already nullified in water, one may even initially place that water into a meat pot.").
+source_claim(claim_yd_99_6_source_chain_milk_water_no_cnan_proportional, ref_yd_99_6_kereti_18, "Milk nullified in water does not make the water a prohibited mass; only the proportional milk component is considered when the water later enters meat.").
+source_claim(claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden, ref_yd_99_6_kaf_71, "The milk-water permission does not allow intentionally adding milk to water in order to put the water into meat.").
 
 supports_claim(rule_yd_99_6_no_intentional_rabbinic_nullification, claim_yd_99_6_no_intentional_rabbinic_nullification).
 supports_claim(rule_yd_99_6_deliberate_rabbinic_nullification_forbidden, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden).
@@ -34,11 +80,48 @@ supports_claim(rule_yd_99_6_mechaber_fell_self_add_heter_permitted, claim_yd_99_
 supports_claim(rule_yd_99_6_rema_custom_no_rabbinic_nullification, claim_yd_99_6_rema_custom_no_rabbinic_nullification).
 supports_claim(rule_yd_99_6_original_issur_reawakens, claim_yd_99_6_original_issur_reawakens).
 supports_claim(rule_yd_99_6_milk_nullified_in_water_permitted, claim_yd_99_6_milk_nullified_in_water_permitted).
+supports_claim(rule_yd_99_6_source_chain_rambam_rabbinic_nullification_broad, claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad).
+supports_claim(rule_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted, claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted).
+supports_claim(rule_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden, claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning).
+supports_claim(rule_yd_99_6_source_chain_burning_exception_permitted, claim_yd_99_6_source_chain_burning_exception_permitted).
+supports_claim(rule_yd_99_6_source_chain_rabbinic_root_included, claim_yd_99_6_source_chain_rabbinic_root_included).
+supports_claim(rule_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict, claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict).
+supports_claim(rule_yd_99_6_source_chain_deliberate_penalty_permitted_to_others, claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor).
+supports_claim(rule_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition, claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition).
+supports_claim(rule_yd_99_6_source_chain_ashkenazic_custom_forbids, claim_yd_99_6_source_chain_community_custom_split).
+supports_claim(rule_yd_99_6_source_chain_sephardic_practice_permits, claim_yd_99_6_source_chain_community_custom_split).
+supports_claim(rule_yd_99_6_source_chain_local_custom_forbids, claim_yd_99_6_source_chain_community_custom_split).
+supports_claim(rule_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict, claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict).
+supports_claim(rule_yd_99_6_source_chain_different_issur_does_not_reawaken, claim_yd_99_6_source_chain_same_issur_only_reawakens).
+supports_claim(rule_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency).
+supports_claim(rule_yd_99_6_source_chain_kaf_rejects_known_dry_leniency, claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency).
+supports_claim(rule_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah, claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah).
+supports_claim(rule_yd_99_6_source_chain_milk_water_no_cnan_proportional, claim_yd_99_6_source_chain_milk_water_no_cnan_proportional).
+supports_claim(rule_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden, claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden).
 
 authority(mechaber).
 authority(rema).
+authority(rambam).
+authority(rashba).
+authority(rosh).
+authority(beur_hagra).
+authority(taz).
+authority(shakh).
+authority(kaf_hachayim).
+authority(peri_megadim).
+authority(kereti).
+
 world(mechaber).
 world(rema).
+world(rambam).
+world(rashba).
+world(rosh).
+world(beur_hagra).
+world(taz).
+world(shakh).
+world(kaf_hachayim).
+world(peri_megadim).
+world(kereti).
 
 holds_in(mechaber, mechaber, claim_yd_99_6_no_intentional_rabbinic_nullification).
 holds_in(mechaber, mechaber, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden).
@@ -46,11 +129,28 @@ holds_in(mechaber, mechaber, claim_yd_99_6_mechaber_fell_self_add_heter_permitte
 holds_in(rema, rema, claim_yd_99_6_rema_custom_no_rabbinic_nullification).
 holds_in(rema, rema, claim_yd_99_6_original_issur_reawakens).
 holds_in(rema, rema, claim_yd_99_6_milk_nullified_in_water_permitted).
+holds_in(rambam, rambam, claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad).
+holds_in(rashba, rashba, claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted).
+holds_in(rosh, rosh, claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning).
+holds_in(rashba, rashba, claim_yd_99_6_source_chain_burning_exception_permitted).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_rabbinic_root_included).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_community_custom_split).
+holds_in(beur_hagra, beur_hagra, claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict).
+holds_in(shakh, shakh, claim_yd_99_6_source_chain_same_issur_only_reawakens).
+holds_in(shakh, shakh, claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency).
+holds_in(shakh, shakh, claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah).
+holds_in(kereti, kereti, claim_yd_99_6_source_chain_milk_water_no_cnan_proportional).
+holds_in(kaf_hachayim, kaf_hachayim, claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden).
 
 condition(claim_yd_99_6_no_intentional_rabbinic_nullification, rabbinic_issur_context).
 condition(claim_yd_99_6_no_intentional_rabbinic_nullification, mixing_by_hand_to_nullify).
 condition(claim_yd_99_6_deliberate_rabbinic_nullification_forbidden, rabbinic_issur_context).
 condition(claim_yd_99_6_deliberate_rabbinic_nullification_forbidden, deliberate_nullification_completed).
+condition(claim_yd_99_6_deliberate_rabbinic_nullification_forbidden, nullifier_actor).
 condition(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, rabbinic_issur_context).
 condition(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, rabbinic_issur_fell_by_itself).
 condition(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, insufficient_heter_to_nullify).
@@ -66,8 +166,41 @@ condition(claim_yd_99_6_milk_nullified_in_water_permitted, milk_fell_into_water)
 condition(claim_yd_99_6_milk_nullified_in_water_permitted, milk_nullified_in_sixty_water).
 condition(claim_yd_99_6_milk_nullified_in_water_permitted, water_later_fell_into_meat_pot).
 condition(claim_yd_99_6_milk_nullified_in_water_permitted, meat_lacks_sixty_against_milk).
+condition(claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad, rambam_context).
+condition(claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted, rashba_context).
+condition(claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning, rosh_context).
+condition(claim_yd_99_6_source_chain_burning_exception_permitted, burns_up_issur).
+condition(claim_yd_99_6_source_chain_rabbinic_root_included, rabbinic_issur_has_torah_root).
+condition(claim_yd_99_6_source_chain_rabbinic_root_included, rabbinic_issur_has_no_torah_root).
+condition(claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict, torah_issur_context).
+condition(claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict, rabbinic_measure_only).
+condition(claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor, other_person).
+condition(claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition, placed_by_hand).
+condition(claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition, shogeg_action).
+condition(claim_yd_99_6_source_chain_community_custom_split, ashkenazic_custom_context).
+condition(claim_yd_99_6_source_chain_community_custom_split, sephardic_practice_context).
+condition(claim_yd_99_6_source_chain_community_custom_split, local_custom_follows_rema).
+condition(claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict, davar_sheyesh_lo_matirin).
+condition(claim_yd_99_6_source_chain_same_issur_only_reawakens, later_added_different_issur).
+condition(claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, known_between_additions).
+condition(claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, dry_same_kind_mixture).
+condition(claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, substantial_loss).
+condition(claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency, known_between_additions).
+condition(claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency, dry_same_kind_mixture).
+condition(claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah, already_nullified_water).
+condition(claim_yd_99_6_source_chain_milk_water_no_cnan_proportional, no_cnan_for_water_mixture).
+condition(claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden, milk_added_to_water_for_future_meat).
+
+exception_to(claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden).
+exception_to(claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition, claim_yd_99_6_mechaber_fell_self_add_heter_permitted).
+exception_to(claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict, claim_yd_99_6_mechaber_fell_self_add_heter_permitted).
+exception_to(claim_yd_99_6_source_chain_same_issur_only_reawakens, claim_yd_99_6_original_issur_reawakens).
+exception_to(claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden, claim_yd_99_6_milk_nullified_in_water_permitted).
 
 conflict(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, claim_yd_99_6_rema_custom_no_rabbinic_nullification, rabbinic_nullification_custom_dispute).
+conflict(claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted, claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning, rabbinic_issur_addition_rishonim_dispute).
+conflict(claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad, claim_yd_99_6_no_intentional_rabbinic_nullification, broad_rabbinic_nullification_scope_dispute).
+conflict(claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency, claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency, known_dry_reawakening_leniency_dispute).
 
 normative_outcome(mechaber, Case, rabbinic_nullification_by_hand_forbidden, claim_yd_99_6_no_intentional_rabbinic_nullification) :-
   legal_category(Case, rabbinic_issur_context),
@@ -75,7 +208,18 @@ normative_outcome(mechaber, Case, rabbinic_nullification_by_hand_forbidden, clai
 
 normative_outcome(mechaber, Case, rabbinic_mixture_forbidden_after_deliberate_nullification, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden) :-
   legal_category(Case, rabbinic_issur_context),
-  legal_category(Case, deliberate_nullification_completed).
+  legal_category(Case, deliberate_nullification_completed),
+  legal_category(Case, nullifier_actor).
+
+normative_outcome(mechaber, Case, rabbinic_mixture_forbidden_to_intended_beneficiary, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, deliberate_nullification_completed),
+  legal_category(Case, intended_beneficiary).
+
+normative_outcome(mechaber, Case, rabbinic_mixture_permitted_to_others_after_deliberate_nullification, claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, deliberate_nullification_completed),
+  legal_category(Case, other_person).
 
 normative_outcome(mechaber, Case, may_increase_heter_to_nullify_fallen_rabbinic_issur, claim_yd_99_6_mechaber_fell_self_add_heter_permitted) :-
   legal_category(Case, rabbinic_issur_context),
@@ -83,16 +227,121 @@ normative_outcome(mechaber, Case, may_increase_heter_to_nullify_fallen_rabbinic_
   legal_category(Case, insufficient_heter_to_nullify),
   legal_category(Case, adding_heter_to_nullify).
 
+normative_outcome(rambam, Case, rabbinic_issur_may_be_nullified_lechatchilah, claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, mixing_by_hand_to_nullify),
+  legal_category(Case, rambam_context).
+
+normative_outcome(rashba, Case, rashba_fallen_rabbinic_addition_permitted, claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, insufficient_heter_to_nullify),
+  legal_category(Case, adding_heter_to_nullify),
+  legal_category(Case, rashba_context).
+
+normative_outcome(rosh, Case, rosh_fallen_rabbinic_addition_forbidden, claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, adding_heter_to_nullify),
+  legal_category(Case, rosh_context).
+
+normative_outcome(rashba, Case, burning_rabbinic_exception_permitted, claim_yd_99_6_source_chain_burning_exception_permitted) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, burns_up_issur),
+  legal_category(Case, adding_heter_to_nullify).
+
+normative_outcome(kaf_hachayim, Case, fallen_rabbinic_addition_permitted_even_with_torah_root, claim_yd_99_6_source_chain_rabbinic_root_included) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, insufficient_heter_to_nullify),
+  legal_category(Case, adding_heter_to_nullify),
+  legal_category(Case, rabbinic_issur_has_torah_root).
+
+normative_outcome(kaf_hachayim, Case, fallen_rabbinic_addition_permitted_without_torah_root, claim_yd_99_6_source_chain_rabbinic_root_included) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, insufficient_heter_to_nullify),
+  legal_category(Case, adding_heter_to_nullify),
+  legal_category(Case, rabbinic_issur_has_no_torah_root).
+
+normative_outcome(kaf_hachayim, Case, adding_heter_to_torah_issur_rabbinic_measure_forbidden, claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict) :-
+  legal_category(Case, torah_issur_context),
+  legal_category(Case, rabbinic_measure_only),
+  legal_category(Case, adding_heter_to_nullify).
+
+normative_outcome(kaf_hachayim, Case, later_addition_forbidden_after_hand_placed_rabbinic_issur, claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, placed_by_hand),
+  legal_category(Case, adding_heter_to_nullify).
+
 normative_outcome(rema, Case, rabbinic_nullification_or_addition_forbidden_by_custom, claim_yd_99_6_rema_custom_no_rabbinic_nullification) :-
   legal_category(Case, rabbinic_issur_context),
   legal_category(Case, nullification_or_addition_for_nullification).
 
+normative_outcome(kaf_hachayim, Case, ashkenazic_custom_forbids_rabbinic_addition, claim_yd_99_6_source_chain_community_custom_split) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, nullification_or_addition_for_nullification),
+  legal_category(Case, ashkenazic_custom_context).
+
+normative_outcome(kaf_hachayim, Case, sephardic_practice_permits_fallen_rabbinic_addition, claim_yd_99_6_source_chain_community_custom_split) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, rabbinic_issur_fell_by_itself),
+  legal_category(Case, insufficient_heter_to_nullify),
+  legal_category(Case, adding_heter_to_nullify),
+  legal_category(Case, sephardic_practice_context).
+
+normative_outcome(kaf_hachayim, Case, local_custom_forbids_rabbinic_addition, claim_yd_99_6_source_chain_community_custom_split) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, nullification_or_addition_for_nullification),
+  legal_category(Case, local_custom_follows_rema).
+
+normative_outcome(beur_hagra, Case, davar_sheyesh_lo_matirin_rabbinic_addition_forbidden, claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict) :-
+  legal_category(Case, rabbinic_issur_context),
+  legal_category(Case, davar_sheyesh_lo_matirin),
+  legal_category(Case, adding_heter_to_nullify).
+
 normative_outcome(rema, Case, original_issur_reawakens_and_forbids, claim_yd_99_6_original_issur_reawakens) :-
   legal_category(Case, original_issur_nullified_by_sixty),
   legal_category(Case, later_added_same_original_issur).
+
+normative_outcome(shakh, Case, different_issur_does_not_reawaken_prior_issur, claim_yd_99_6_source_chain_same_issur_only_reawakens) :-
+  legal_category(Case, original_issur_nullified_by_sixty),
+  legal_category(Case, later_added_different_issur).
+
+normative_outcome(shakh, Case, known_dry_same_kind_reawakening_lenient_in_heavy_loss, claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency) :-
+  legal_category(Case, original_issur_nullified_by_sixty),
+  legal_category(Case, later_added_same_original_issur),
+  legal_category(Case, dry_same_kind_mixture),
+  legal_category(Case, known_between_additions),
+  legal_category(Case, substantial_loss),
+  legal_category(Case, shakh_context).
+
+normative_outcome(kaf_hachayim, Case, no_leniency_against_rema_known_dry_reawakening, claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency) :-
+  legal_category(Case, original_issur_nullified_by_sixty),
+  legal_category(Case, later_added_same_original_issur),
+  legal_category(Case, dry_same_kind_mixture),
+  legal_category(Case, known_between_additions),
+  legal_category(Case, kaf_hachayim_context).
 
 normative_outcome(rema, Case, meat_pot_permitted_after_milk_nullified_in_water, claim_yd_99_6_milk_nullified_in_water_permitted) :-
   legal_category(Case, milk_fell_into_water),
   legal_category(Case, milk_nullified_in_sixty_water),
   legal_category(Case, water_later_fell_into_meat_pot),
   legal_category(Case, meat_lacks_sixty_against_milk).
+
+normative_outcome(shakh, Case, already_nullified_water_may_be_added_to_meat_pot_lechatchilah, claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah) :-
+  legal_category(Case, milk_nullified_in_sixty_water),
+  legal_category(Case, already_nullified_water),
+  legal_category(Case, water_later_fell_into_meat_pot),
+  legal_category(Case, lechatchilah_use).
+
+normative_outcome(kereti, Case, nullified_milk_water_not_cnan_and_only_proportional_milk_counts, claim_yd_99_6_source_chain_milk_water_no_cnan_proportional) :-
+  legal_category(Case, milk_nullified_in_sixty_water),
+  legal_category(Case, water_later_fell_into_meat_pot),
+  legal_category(Case, no_cnan_for_water_mixture).
+
+normative_outcome(kaf_hachayim, Case, preplanned_milk_water_for_meat_forbidden, claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden) :-
+  legal_category(Case, milk_added_to_water_for_future_meat),
+  legal_category(Case, future_meat_use),
+  legal_category(Case, intentional_action).
