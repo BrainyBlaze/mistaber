@@ -12,7 +12,10 @@ source:
     - xlog/evidence/smicha86/u05/yd_99/seif_6/sources/seif-text.json
     - xlog/evidence/smicha86/u05/yd_99/seif_6/sources/seif-translations.json
     - xlog/evidence/smicha86/u05/yd_99/seif_6/sources/seif-links.json
-  source_basis_note: "YD 99:6 source text was fetched through Sefaria MCP tools over the Sefaria MCP SSE endpoint; no English translation payload was returned."
+    - xlog/evidence/smicha86/u05/yd_99/seif_6/linked-source-selection.yaml
+    - xlog/evidence/smicha86/u05/yd_99/seif_6/sources/linked/*.json
+    - xlog/evidence/smicha86/u05/yd_99/seif_6/sources/upstream/*.json
+  source_basis_note: "YD 99:6 source text, 61 linked classical/commentary/source-chain refs, and Tur/Beit Yosef upstream were fetched through Sefaria MCP; no direct non-MCP source retrieval was used."
 
 ontology:
   grounding_ledger: xlog/evidence/smicha86/u05/yd_99/seif_6/grounding-ledger.yaml
@@ -34,6 +37,7 @@ xlog:
   expected_outputs:
     review_only: true
     qa_set: xlog/evidence/smicha86/u05/yd_99/seif_6/qa-set.yaml
+    second_pass_outcomes: xlog/evidence/smicha86/u05/yd_99/seif_6/second-pass-outcomes.yaml
   machine_oracle: scenario-local XLOG constraints
 
 validation:
@@ -53,6 +57,8 @@ validation:
     - xlog/evidence/smicha86/u05/yd_99/seif_6/explain/boundary.json
     - xlog/evidence/smicha86/u05/yd_99/seif_6/explain/conflict.json
     - xlog/evidence/smicha86/u05/yd_99/seif_6/explain/provenance.json
+  source_chain_selection: xlog/evidence/smicha86/u05/yd_99/seif_6/linked-source-selection.yaml
+  second_pass_outcomes: xlog/evidence/smicha86/u05/yd_99/seif_6/second-pass-outcomes.yaml
   regression_output_root: xlog/evidence/smicha86/u05/yd_99/seif_6/regression/
   regression_summary: xlog/evidence/smicha86/u05/yd_99/seif_6/regression-summary.yaml
   regression_qa_count: 81

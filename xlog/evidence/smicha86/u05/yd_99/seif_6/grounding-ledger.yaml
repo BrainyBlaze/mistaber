@@ -1,5 +1,5 @@
 slice_id: smicha86_u05_s99_seif_6
-generated_at: '2026-05-27T01:30:53Z'
+generated_at: '2026-06-03T04:03:40Z'
 catalog_version: 1
 drift_policy_version: 1
 search_surfaces:
@@ -33,7 +33,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u05/yd_99/seif_6/provenance.xlog
     review_required: false
   - intent_id: intent_authority_world
-    intent: "Represent Mechaber and Rema positions for rabbinic nullification, accepted custom, and later-added issur boundaries."
+    intent: "Represent Mechaber, Rema, and named source-chain positions for rabbinic nullification, accepted custom, later-added issur, and milk-water boundaries."
     proposed_name: authority_context
     proposed_arity: mixed
     selected_canonical: authority, world, holds_in
@@ -46,7 +46,7 @@ predicate_decisions:
       - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_6.xlog
     review_required: false
   - intent_id: intent_case_classification
-    intent: "Classify rabbinic issur, deliberate nullification, fell-by-itself, later-added original issur, mixture kind, dry/wet, knowledge timing, and milk-in-water cases."
+    intent: "Classify rabbinic issur, deliberate nullification, fell-by-itself, hand-placement, community custom, Torah-measure strictness, later-added original/different issur, mixture kind, dry/wet, knowledge timing, and milk-in-water cases."
     proposed_name: case_category
     proposed_arity: 2
     selected_canonical: legal_category
@@ -60,7 +60,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u05/yd_99/seif_6/*.xlog
     review_required: false
   - intent_id: intent_conditions
-    intent: "Record source-side conditions for rabbinic nullification, adding heter, original issur reawakening, and milk already nullified in water."
+    intent: "Record source-side conditions for rabbinic nullification, adding heter, source-chain exceptions, original issur reawakening, and milk already nullified in water."
     proposed_name: rule_condition
     proposed_arity: 2
     selected_canonical: condition
@@ -68,6 +68,19 @@ predicate_decisions:
     decision: auto_reuse
     score: 0.92
     runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_6.xlog
+    review_required: false
+  - intent_id: intent_exception_to
+    intent: "Record commentary-derived scope limits that narrow or distinguish a direct claim without replacing it."
+    proposed_name: source_claim_exception
+    proposed_arity: 2
+    selected_canonical: exception_to
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.9
+    runner_up_delta: 0.12
     high_confidence_auto_reuse: true
     used_in_files:
       - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_6.xlog
@@ -87,7 +100,7 @@ predicate_decisions:
       - xlog/scenarios/smicha86/u05/yd_99/seif_6/*.xlog
     review_required: false
   - intent_id: intent_conflict
-    intent: "Represent the Mechaber permission to add heter after a rabbinic issur fell by itself versus Rema's accepted custom not to add."
+    intent: "Represent Mechaber/Rema custom, Rashba/Rosh rabbinic-addition, Rambam/Mechaber scope, and Shakh/Kaf known-dry disputes."
     proposed_name: dispute_marker
     proposed_arity: 3
     selected_canonical: conflict
@@ -133,5 +146,6 @@ private_helpers:
     arity: 2
     scope: scenario_local
 notes:
-  - "No public predicate was introduced; circumstances remain legal_category symbols and conclusions remain normative_outcome symbols."
-  - "The conflict predicate is reused for the Mechaber/Rema custom dispute over adding heter to a rabbinic issur that fell by itself."
+  - "No new public predicate was introduced; circumstances remain legal_category symbols and conclusions remain normative_outcome symbols."
+  - "The exception_to predicate is reused for source-chain limits on direct claims."
+  - "The conflict predicate is reused for Mechaber/Rema, Rashba/Rosh, Rambam/Mechaber, and Shakh/Kaf disputes surfaced by the selected commentary chain."

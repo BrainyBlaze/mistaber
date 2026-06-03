@@ -4,22 +4,22 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 15,
+    "statements": 22,
     "cache_hits": 0,
-    "cache_misses": 15
+    "cache_misses": 22
   },
   "ast": {
-    "rules": 11,
+    "rules": 14,
     "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
     "status": "ok",
-    "strata": 1
+    "strata": 2
   },
   "rir": {
     "status": "ok",
-    "sccs": 6
+    "sccs": 10
   },
   "optimizer": {
     "status": "ok",
@@ -42,102 +42,129 @@ exit_code: 0
   ],
   "rule_provenance": [
     {
-      "rule_id": "rule:source:0:7233ed7d8a9d78e3",
-      "head": "item(case_cooked_vegetables_without_three_worms)",
+      "rule_id": "rule:source:0:a21aa4a156176f55",
+      "head": "item(case_cooked_vegetables_one_worm)",
       "source_kind": "source",
       "source_span": "rule_index:0",
-      "generation_trace_hash": "7233ed7d8a9d78e3",
+      "generation_trace_hash": "a21aa4a156176f55",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:1:d9e13cfa57308246",
-      "head": "legal_category(case_cooked_vegetables_without_three_worms, cooked_vegetables)",
+      "rule_id": "rule:source:1:bcefdc3bead5991a",
+      "head": "legal_category(case_cooked_vegetables_one_worm, cooked_vegetables)",
       "source_kind": "source",
       "source_span": "rule_index:1",
-      "generation_trace_hash": "d9e13cfa57308246",
+      "generation_trace_hash": "bcefdc3bead5991a",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:2:60a970f5d97da1d2",
-      "head": "legal_category(case_cooked_vegetables_without_three_worms, two_worms_found)",
+      "rule_id": "rule:source:2:cd0ff3a82590987d",
+      "head": "legal_category(case_cooked_vegetables_one_worm, one_worm_found)",
       "source_kind": "source",
       "source_span": "rule_index:2",
-      "generation_trace_hash": "60a970f5d97da1d2",
+      "generation_trace_hash": "cd0ff3a82590987d",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:3:9a0855612b152427",
-      "head": "item(case_unfiltered_liquid_three_worms)",
+      "rule_id": "rule:source:3:ba8ee7b78cb54653",
+      "head": "item(case_liquid_filtered_without_three_worms)",
       "source_kind": "source",
       "source_span": "rule_index:3",
-      "generation_trace_hash": "9a0855612b152427",
+      "generation_trace_hash": "ba8ee7b78cb54653",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:4:7b1e8d26018d3f36",
-      "head": "legal_category(case_unfiltered_liquid_three_worms, cooked_vegetable_liquid)",
+      "rule_id": "rule:source:4:b9ab3af9feea8ca2",
+      "head": "legal_category(case_liquid_filtered_without_three_worms, cooked_vegetable_liquid)",
       "source_kind": "source",
       "source_span": "rule_index:4",
-      "generation_trace_hash": "7b1e8d26018d3f36",
+      "generation_trace_hash": "b9ab3af9feea8ca2",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:5:c433564d197f134c",
-      "head": "legal_category(case_unfiltered_liquid_three_worms, three_worms_found)",
+      "rule_id": "rule:source:5:3e479bc378e30053",
+      "head": "legal_category(case_liquid_filtered_without_three_worms, filtered)",
       "source_kind": "source",
       "source_span": "rule_index:5",
-      "generation_trace_hash": "c433564d197f134c",
+      "generation_trace_hash": "3e479bc378e30053",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:6:3557dd2bacc4c2e8",
-      "head": "item(case_unchecked_meat_three_worms)",
+      "rule_id": "rule:source:6:22a6a5b96bf51c1b",
+      "head": "legal_category(case_liquid_filtered_without_three_worms, filter_removes_worms)",
       "source_kind": "source",
       "source_span": "rule_index:6",
+      "generation_trace_hash": "22a6a5b96bf51c1b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:3557dd2bacc4c2e8",
+      "head": "item(case_unchecked_meat_three_worms)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
       "generation_trace_hash": "3557dd2bacc4c2e8",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:7:3f9c4db2e40f50a6",
+      "rule_id": "rule:source:8:3f9c4db2e40f50a6",
       "head": "legal_category(case_unchecked_meat_three_worms, meat)",
       "source_kind": "source",
-      "source_span": "rule_index:7",
+      "source_span": "rule_index:8",
       "generation_trace_hash": "3f9c4db2e40f50a6",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:8:891ae3a8ce154beb",
+      "rule_id": "rule:source:9:891ae3a8ce154beb",
       "head": "legal_category(case_unchecked_meat_three_worms, three_worms_found)",
       "source_kind": "source",
-      "source_span": "rule_index:8",
+      "source_span": "rule_index:9",
       "generation_trace_hash": "891ae3a8ce154beb",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:9:15fc3920f520eb5d",
+      "rule_id": "rule:source:10:15fc3920f520eb5d",
       "head": "legal_category(case_unchecked_meat_three_worms, washed)",
       "source_kind": "source",
-      "source_span": "rule_index:9",
+      "source_span": "rule_index:10",
       "generation_trace_hash": "15fc3920f520eb5d",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:10:704dd3dfe62b6945",
+      "rule_id": "rule:source:11:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:10",
-      "generation_trace_hash": "704dd3dfe62b6945",
-      "support_relation_ids": ["normative_outcome"],
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     }
   ]

@@ -4,19 +4,39 @@ item(case_three_worms_unfiltered_unchecked).
 legal_category(case_three_worms_unfiltered_unchecked, cooked_vegetables).
 legal_category(case_three_worms_unfiltered_unchecked, three_worms_found).
 legal_category(case_three_worms_unfiltered_unchecked, cooked_vegetable_liquid).
+legal_category(case_three_worms_unfiltered_unchecked, not_filtered).
 legal_category(case_three_worms_unfiltered_unchecked, meat).
 legal_category(case_three_worms_unfiltered_unchecked, washed).
+
+item(case_tiny_worms_pass_filter).
+legal_category(case_tiny_worms_pass_filter, cooked_vegetable_liquid).
+legal_category(case_tiny_worms_pass_filter, three_worms_found).
+legal_category(case_tiny_worms_pass_filter, filtered).
+legal_category(case_tiny_worms_pass_filter, tiny_worms).
+legal_category(case_tiny_worms_pass_filter, worms_pass_filter).
+
+item(case_checked_mushrooms_after_cooking).
+legal_category(case_checked_mushrooms_after_cooking, nonvegetable_produce).
+legal_category(case_checked_mushrooms_after_cooking, checkable_after_cooking).
+legal_category(case_checked_mushrooms_after_cooking, checked).
 
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_actual(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_three_worms_unfiltered_unchecked, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+expected_normative(source_chain, case_three_worms_unfiltered_unchecked, hidden_worm_chazakah_established, claim_yd_100_4_source_chain_three_worms_hidden_chazakah).
+expected_normative(source_chain, case_three_worms_unfiltered_unchecked, liquid_requires_filtering_before_permit, claim_yd_100_4_source_chain_liquid_filtering_required).
+expected_normative(kaf_hachayim, case_tiny_worms_pass_filter, liquid_forbidden_when_tiny_worms_pass_filter, claim_yd_100_4_source_chain_tiny_worms_escape_filter).
+expected_normative(source_chain, case_checked_mushrooms_after_cooking, checkable_nonvegetable_produce_permitted_after_checking, claim_yd_100_4_source_chain_checkable_nonvegetables_permitted).
 
 forbidden_normative(mechaber, case_three_worms_unfiltered_unchecked, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted).
 forbidden_normative(mechaber, case_three_worms_unfiltered_unchecked, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted).
+forbidden_normative(mechaber, case_tiny_worms_pass_filter, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted).
+forbidden_normative(mechaber, case_checked_mushrooms_after_cooking, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
@@ -29,9 +49,12 @@ unexpected_normative(World, Item, Outcome, Claim) :-
   actual_normative(World, Item, Outcome, Claim),
   not expected_normative(World, Item, Outcome, Claim).
 
+forbidden_actual(World, Item, Outcome, Claim) :-
+  forbidden_normative(World, Item, Outcome, Claim),
+  actual_normative(World, Item, Outcome, Claim).
+
 :- missing_expected(World, Item, Outcome, Claim).
 :- unexpected_normative(World, Item, Outcome, Claim).
-:- normative_outcome(World, Item, Outcome, Claim),
-   forbidden_normative(World, Item, Outcome, Claim).
+:- forbidden_actual(World, Item, Outcome, Claim).
 
 ?- normative_outcome(World, Item, Outcome, Claim).

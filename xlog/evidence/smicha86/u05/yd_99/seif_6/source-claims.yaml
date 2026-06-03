@@ -1,6 +1,6 @@
 slice_id: smicha86_u05_s99_seif_6
-generated_at: '2026-05-27T01:30:53Z'
-translation_basis: "No English translation was returned by Sefaria MCP; normalized claims are agent translations from the fetched Hebrew seif text artifact."
+generated_at: '2026-06-03T04:03:40Z'
+translation_basis: "No English translation was returned by Sefaria MCP for the direct seif; normalized claims are agent translations from fetched Hebrew source-chain texts."
 claims:
   - id: claim_yd_99_6_no_intentional_rabbinic_nullification
     source_ref: ref_yd_99_6
@@ -9,17 +9,15 @@ claims:
     normalized_claim: "It is forbidden to intentionally mix a rabbinic prohibition into permitted food in order to nullify it."
     claim_role: no_intentional_rabbinic_nullification
     certainty: direct
-    rules:
-      - rule_yd_99_6_no_intentional_rabbinic_nullification
+    rules: [rule_yd_99_6_no_intentional_rabbinic_nullification]
   - id: claim_yd_99_6_deliberate_rabbinic_nullification_forbidden
     source_ref: ref_yd_99_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:6"
     source_span: "If one did so deliberately, it is forbidden."
-    normalized_claim: "If a person deliberately nullified a rabbinic prohibition, the resulting mixture is forbidden."
+    normalized_claim: "If a person deliberately nullified a rabbinic prohibition, the resulting mixture is forbidden to the penalized party."
     claim_role: deliberate_rabbinic_nullification_forbidden
-    certainty: direct
-    rules:
-      - rule_yd_99_6_deliberate_rabbinic_nullification_forbidden
+    certainty: direct_refined_by_source_chain
+    rules: [rule_yd_99_6_deliberate_rabbinic_nullification_forbidden]
   - id: claim_yd_99_6_mechaber_fell_self_add_heter_permitted
     source_ref: ref_yd_99_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:6"
@@ -27,8 +25,7 @@ claims:
     normalized_claim: "Mechaber permits adding permitted matter to nullify a rabbinic prohibition that fell by itself when the original permitted matter was insufficient."
     claim_role: mechaber_fell_self_add_heter_permitted
     certainty: direct
-    rules:
-      - rule_yd_99_6_mechaber_fell_self_add_heter_permitted
+    rules: [rule_yd_99_6_mechaber_fell_self_add_heter_permitted]
   - id: claim_yd_99_6_rema_custom_no_rabbinic_nullification
     source_ref: ref_yd_99_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:6"
@@ -36,8 +33,7 @@ claims:
     normalized_claim: "Rema records the accepted custom not to nullify a rabbinic prohibition or add permitted matter to nullify it, treating this like biblical prohibition."
     claim_role: rema_custom_no_rabbinic_nullification
     certainty: direct
-    rules:
-      - rule_yd_99_6_rema_custom_no_rabbinic_nullification
+    rules: [rule_yd_99_6_rema_custom_no_rabbinic_nullification]
   - id: claim_yd_99_6_original_issur_reawakens
     source_ref: ref_yd_99_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:6"
@@ -45,15 +41,125 @@ claims:
     normalized_claim: "When prohibition was nullified by sixty and more of the original prohibition is later added, the prohibition reawakens and forbids the mixture regardless of same-kind/different-kind, dry/wet, or knowledge in between."
     claim_role: original_issur_reawakens
     certainty: direct
-    rules:
-      - rule_yd_99_6_original_issur_reawakens
+    rules: [rule_yd_99_6_original_issur_reawakens]
   - id: claim_yd_99_6_milk_nullified_in_water_permitted
     source_ref: ref_yd_99_6
     sefaria_ref: "Shulchan Arukh, Yoreh De'ah 99:6"
-    source_span: "Rema: An olive-bulk of milk that fell into water and was nullified in sixty, and then water fell into a meat pot, is permitted even without sixty in the meat against the milk, because it was nullified in the water."
+    source_span: "Rema: Milk that fell into water and was nullified in sixty remains permitted when the water later falls into a meat pot."
     normalized_claim: "Milk nullified in sixty parts water remains nullified when some of that water later falls into a meat pot, so the meat pot is permitted even without sixty against the milk."
     claim_role: milk_nullified_in_water_permitted
     certainty: direct
-    rules:
-      - rule_yd_99_6_milk_nullified_in_water_permitted
+    rules: [rule_yd_99_6_milk_nullified_in_water_permitted]
+  - id: claim_yd_99_6_source_chain_rambam_rabbinic_nullification_broad
+    source_ref: ref_yd_99_6_rambam_15_26
+    sefaria_ref: "Mishneh Torah, Forbidden Foods 15:26"
+    normalized_claim: "Rambam states broadly that rabbinic prohibition may be nullified initially."
+    claim_role: source_chain_rambam_rabbinic_nullification_broad
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_rambam_rabbinic_nullification_broad]
+  - id: claim_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted
+    source_ref: ref_yd_99_6_tur_99_1
+    sefaria_ref: "Tur, Yoreh De'ah 99:1"
+    normalized_claim: "Rashba permits adding heter after a rabbinic prohibition fell by itself and the existing heter is insufficient."
+    claim_role: source_chain_rashba_fell_rabbinic_addition_permitted
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_rashba_fell_rabbinic_addition_permitted]
+  - id: claim_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning
+    source_ref: ref_yd_99_6_tur_99_1
+    sefaria_ref: "Tur, Yoreh De'ah 99:1"
+    normalized_claim: "Rosh forbids adding heter even after a rabbinic prohibition fell, except for the Beitzah burning case where the issur is consumed."
+    claim_role: source_chain_rosh_fell_rabbinic_addition_forbidden_except_burning
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_rosh_fell_rabbinic_addition_forbidden]
+  - id: claim_yd_99_6_source_chain_burning_exception_permitted
+    source_ref: ref_yd_99_6_beitzah_4b
+    sefaria_ref: "Beitzah 4b:4"
+    normalized_claim: "The Beitzah wood case is a rabbinic nullification exception because the prohibited matter burns up as it is used."
+    claim_role: source_chain_burning_exception_permitted
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_burning_exception_permitted]
+  - id: claim_yd_99_6_source_chain_rabbinic_root_included
+    source_ref: ref_yd_99_6_kaf_62
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:62:1"
+    normalized_claim: "Mechaber's fallen-rabbinic leniency applies to rabbinic prohibitions whether or not they have a Torah root."
+    claim_role: source_chain_rabbinic_root_included
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_rabbinic_root_included]
+  - id: claim_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict
+    source_ref: ref_yd_99_6_kaf_64
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:64:1"
+    normalized_claim: "A Torah prohibition whose sixty requirement is rabbinic is treated like a Torah prohibition for this rule."
+    claim_role: source_chain_torah_issur_rabbinic_measure_strict
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_torah_issur_rabbinic_measure_strict]
+  - id: claim_yd_99_6_source_chain_deliberate_penalty_limited_to_actor
+    source_ref: ref_yd_99_6_kaf_65
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:65:1"
+    normalized_claim: "Deliberate rabbinic nullification is forbidden to the nullifier or intended beneficiary but remains permitted to unrelated others."
+    claim_role: source_chain_deliberate_penalty_limited_to_actor
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_deliberate_penalty_permitted_to_others]
+  - id: claim_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition
+    source_ref: ref_yd_99_6_kaf_66
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:66:1"
+    normalized_claim: "The permission to increase heter applies only when the issur fell by itself; if it was placed by hand, even accidentally, one may not add heter to nullify it."
+    claim_role: source_chain_hand_placed_even_shogeg_no_addition
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_hand_placed_even_shogeg_no_addition]
+  - id: claim_yd_99_6_source_chain_community_custom_split
+    source_ref: ref_yd_99_6_kaf_68
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:68:1"
+    normalized_claim: "Ashkenazic custom follows Rema's stringency, Sephardic practice follows Mechaber unless a local Sephardic custom accepted the Rema stringency."
+    claim_role: source_chain_community_custom_split
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_ashkenazic_custom_forbids, rule_yd_99_6_source_chain_sephardic_practice_permits, rule_yd_99_6_source_chain_local_custom_forbids]
+  - id: claim_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict
+    source_ref: ref_yd_99_6_gra_14
+    sefaria_ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:14"
+    normalized_claim: "A rabbinic prohibition treated as davar sheyesh lo matirin or a mitzvah-use remnant is not included in the ordinary fallen-rabbinic addition leniency."
+    claim_role: source_chain_davar_sheyesh_lo_matirin_strict
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_davar_sheyesh_lo_matirin_strict]
+  - id: claim_yd_99_6_source_chain_same_issur_only_reawakens
+    source_ref: ref_yd_99_6_shakh_20
+    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:20:1"
+    normalized_claim: "Reawakening applies to more of the same original issur; a different-tasting issur does not revive the first and can instead help cancel it."
+    claim_role: source_chain_same_issur_only_reawakens
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_different_issur_does_not_reawaken]
+  - id: claim_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency
+    source_ref: ref_yd_99_6_shakh_21
+    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:21:1"
+    normalized_claim: "Shakh allows possible leniency in heavy loss when dry same-kind issur was known between additions."
+    claim_role: source_chain_shakh_known_dry_hefsed_leniency
+    certainty: source_chain_disputed
+    rules: [rule_yd_99_6_source_chain_shakh_known_dry_hefsed_leniency]
+  - id: claim_yd_99_6_source_chain_kaf_rejects_known_dry_leniency
+    source_ref: ref_yd_99_6_kaf_70
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:70:1"
+    normalized_claim: "Kaf HaChayim records later authorities rejecting Shakh's dry same-kind known-between leniency and maintaining Rema's no-distinction rule."
+    claim_role: source_chain_kaf_rejects_known_dry_leniency
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_kaf_rejects_known_dry_leniency]
+  - id: claim_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah
+    source_ref: ref_yd_99_6_shakh_22
+    sefaria_ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 99:22:1"
+    normalized_claim: "Once milk was already nullified in water, one may even initially place that water into a meat pot."
+    claim_role: source_chain_milk_water_already_nullified_lechatchilah
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_milk_water_already_nullified_lechatchilah]
+  - id: claim_yd_99_6_source_chain_milk_water_no_cnan_proportional
+    source_ref: ref_yd_99_6_kereti_18
+    sefaria_ref: "Kereti on Shulchan Arukh, Yoreh De'ah 99:18"
+    normalized_claim: "Milk nullified in water does not make the water a prohibited mass; only the proportional milk component is considered when the water later enters meat."
+    claim_role: source_chain_milk_water_no_cnan_proportional
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_milk_water_no_cnan_proportional]
+  - id: claim_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden
+    source_ref: ref_yd_99_6_kaf_71
+    sefaria_ref: "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:71:1"
+    normalized_claim: "The milk-water permission does not allow intentionally adding milk to water in order to put the water into meat."
+    claim_role: source_chain_preplanned_milk_water_meat_forbidden
+    certainty: source_chain
+    rules: [rule_yd_99_6_source_chain_preplanned_milk_water_meat_forbidden]
 open_questions: []

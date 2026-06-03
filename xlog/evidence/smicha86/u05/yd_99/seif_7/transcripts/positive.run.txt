@@ -1,16 +1,25 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_7/positive.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_7/positive.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
-| computed_0 | c0                                 | computed_2                                              | computed_3                                                 |
-+------------+------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
-| mechaber   | case_abundant_use_vessel           | lchatchila_use_permitted_for_abundant_heter_vessel      | claim_yd_99_7_abundant_use_vessel_permitted                |
-| mechaber   | case_trace_absorption_ben_yomo_pot | lchatchila_use_permitted_even_ben_yomo_trace_absorption | claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted |
-| mechaber   | case_small_quantity_use_vessel     | use_forbidden_due_small_quantity_taste_risk             | claim_yd_99_7_small_quantity_use_vessel_forbidden          |
-+------------+------------------------------------+---------------------------------------------------------+------------------------------------------------------------+
++--------------+------------------------------------+-------------------------------------------------------------+------------------------------------------------------------------+
+| computed_0   | c0                                 | computed_2                                                  | computed_3                                                       |
++--------------+------------------------------------+-------------------------------------------------------------+------------------------------------------------------------------+
+| mechaber     | case_abundant_use_vessel           | lchatchila_use_permitted_for_abundant_heter_vessel          | claim_yd_99_7_abundant_use_vessel_permitted                      |
+| mechaber     | case_trace_absorption_ben_yomo_pot | lchatchila_use_permitted_even_ben_yomo_trace_absorption     | claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted       |
+| mechaber     | case_small_quantity_use_vessel     | use_forbidden_due_small_quantity_taste_risk                 | claim_yd_99_7_small_quantity_use_vessel_forbidden                |
+| mechaber     | case_kaf_ben_yomo_abundant         | lchatchila_use_permitted_for_abundant_heter_vessel          | claim_yd_99_7_abundant_use_vessel_permitted                      |
+| rashba       | case_rashba_abundant_cold_trace    | rashba_trace_absorption_abundant_use_permitted              | claim_yd_99_7_source_chain_rashba_abundant_trace_basis           |
+| taz          | case_taz_non_pogem_torah_abundant  | non_pogem_torah_trace_absorption_forbidden_without_hechsher | claim_yd_99_7_source_chain_taz_non_pogem_torah_strict            |
+| taz          | case_taz_pogem_abundant            | pogem_trace_absorption_abundant_use_permitted               | claim_yd_99_7_source_chain_taz_pogem_trace_permitted             |
+| yad_avraham  | case_yad_non_ben_yomo_pogem        | non_ben_yomo_pogem_trace_absorption_permitted               | claim_yd_99_7_source_chain_yad_avraham_non_ben_yomo_pogem        |
+| kaf_hachayim | case_kaf_ben_yomo_abundant         | maran_rema_baseline_permits_abundant_trace_absorption       | claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo   |
+| kaf_hachayim | case_kaf_ben_yomo_abundant         | avoid_ben_yomo_lchatchilah_due_to_stringent_views           | claim_yd_99_7_source_chain_kaf_practice_permits_avoid_ben_yomo   |
+| kaf_hachayim | case_kaf_meat_or_milk_vessel       | kosher_meat_or_milk_vessel_included                         | claim_yd_99_7_source_chain_kaf_kosher_meat_or_milk_vessel        |
+| beit_yosef   | case_beit_yosef_uncommon_small_use | uncommon_small_use_not_decreed_and_abundant_use_permitted   | claim_yd_99_7_source_chain_beit_yosef_defends_uncommon_small_use |
++--------------+------------------------------------+-------------------------------------------------------------+------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":1004,"strata":[{"stratum":0,"rules":50,"recursive":false,"iterations":1,"duration_ms":947,"ops":[{"op":"project","calls":3,"duration_ms":0},{"op":"union","calls":50,"duration_ms":932},{"op":"filter","calls":13,"duration_ms":3},{"op":"scan","calls":60,"duration_ms":6},{"op":"join","calls":10,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":57,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":55},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
-Symbols: 27 interned (2065 bytes)
+{"total_ms":13775,"strata":[{"stratum":0,"rules":312,"recursive":false,"iterations":1,"duration_ms":13698,"ops":[{"op":"join","calls":78,"duration_ms":15},{"op":"project","calls":28,"duration_ms":3},{"op":"filter","calls":106,"duration_ms":32},{"op":"scan","calls":390,"duration_ms":73},{"op":"union","calls":312,"duration_ms":13563}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":77,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":74},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":12}
+Symbols: 251 interned (19269 bytes)

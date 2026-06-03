@@ -12,6 +12,19 @@ legal_category(case_same_kind_pot_wall_absorption, same_kind_mixture).
 legal_category(case_same_kind_pot_wall_absorption, pot_wall_absorbed_matter_remaining).
 legal_category(case_same_kind_pot_wall_absorption, careful_estimate_available).
 
+item(case_current_sixty_unknown_fall_amount).
+legal_category(case_current_sixty_unknown_fall_amount, nullification_measurement_context).
+legal_category(case_current_sixty_unknown_fall_amount, ordinary_nonmelting_issur).
+legal_category(case_current_sixty_unknown_fall_amount, fall_amount_unknown).
+legal_category(case_current_sixty_unknown_fall_amount, current_sixty_against_issur).
+legal_category(case_current_sixty_unknown_fall_amount, present_before_us).
+
+item(case_vapor_loss_measurement).
+legal_category(case_vapor_loss_measurement, nullification_measurement_context).
+legal_category(case_vapor_loss_measurement, sauce_present).
+legal_category(case_vapor_loss_measurement, vapor_loss_from_food).
+legal_category(case_vapor_loss_measurement, sixty_measurement_case).
+
 private pred expected_normative(symbol, symbol, symbol, symbol).
 private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred missing_expected(symbol, symbol, symbol, symbol).
@@ -19,6 +32,8 @@ private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
 expected_normative(mechaber, case_present_components, sauce_sediment_pieces_count_in_measurement, claim_yd_99_4_measure_sauce_sediment_pieces).
 expected_normative(mechaber, case_same_kind_pot_wall_absorption, pot_wall_absorption_counts_by_estimate, claim_yd_99_4_same_kind_pot_wall_absorption_counts).
+expected_normative(source_chain, case_current_sixty_unknown_fall_amount, current_sixty_suffices_when_fall_amount_unknown, claim_yd_99_4_source_chain_current_sixty_unknown_fall_no_chazakah).
+expected_normative(source_chain, case_vapor_loss_measurement, vapor_loss_subtracted_from_sixty_measurement, claim_yd_99_4_source_chain_vapor_loss_subtracted).
 
 actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
