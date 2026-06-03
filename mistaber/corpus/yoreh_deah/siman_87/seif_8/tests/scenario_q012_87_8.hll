@@ -1,0 +1,10 @@
+% Q012 — Бедиэвед: курица + нсиювей уже приготовлена
+% Ожидается: d_rabanan для achiila/bishul; heter(hanaah)
+% Запрет д'рабанан сохраняется; ханаа разрешена
+
+food(chicken). food_type(chicken, of). min_of(chicken).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m12). contains(m12, chicken). contains(m12, nas). cooked_together(m12).
+
+@show(is_nasiyovei_of_mixture/1)
+@show(asserts/2)

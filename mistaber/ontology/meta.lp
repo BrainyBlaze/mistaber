@@ -163,6 +163,7 @@ enum_value(food_category, chalav_meitah).
 enum_value(food_category, mei_chalav_thin).
 enum_value(food_category, dam).
 enum_value(food_category, non_basar_behema_part).
+enum_value(food_category, nasiyovei_d_chalva).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -626,6 +627,11 @@ predicate_def(is_hard_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmu
 predicate_def(is_soft_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmurah egg with soft/incompletely-calcified shell and dairy — Shach minhag lechatchila applies").
 predicate_def(egg_has_hard_shell, 1, true, "Egg has a fully calcified hard shell (absence = soft/incompletely-calcified shell, CWA). Shach 87:10 minhag distinguishes hard vs. soft shell.").
 predicate_def(bedieved_ein_lachush, 1, false, "Bedieved ein lachush — Rema: 'ובדיעבד אין לחוש'; no concern after the fact if one of the four yesh omrim chumrot was not observed").
+predicate_def(mixture_has_nasiyovei, 1, true, "Mixture contains nasiyovei d'chalva (whey pressed from cheese curd — SA YD 87:8). D'oraita with beheima; d'rabanan with of/chaya.").
+predicate_def(is_nasiyovei_chalav_mixture, 1, true, "Beheima meat with nasiyovei d'chalva — d'oraita (Rosh / Beit Yosef 87:7 / SA 87:8 / PMG SD 87:23). Boundary: beheima only; of/chaya+nasiyovei = d'rabanan.").
+predicate_def(is_nasiyovei_of_mixture, 1, true, "Poultry meat with nasiyovei d'chalva — d'rabanan. SA 87:8 is silent on of; follows 87:3 boundary: of+chalav=d'rabanan → of+nasiyovei=d'rabanan.").
+predicate_def(is_nasiyovei_chaya_mixture, 1, true, "Chaya meat with nasiyovei d'chalva — d'rabanan. Follows 87:3 boundary for chaya+chalav.").
+predicate_def(rema_of_exempt_nasiyovei, 1, true, "Of+nasiyovei exempt from marit ayin issur per Rema principle (consistent with seif_4 r_of_rema_marit_exempt)").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1259,6 +1265,11 @@ predicate_arg(is_hard_shell_gmurah_egg_mixture, 1, mixture).
 predicate_arg(is_soft_shell_gmurah_egg_mixture, 1, mixture).
 predicate_arg(egg_has_hard_shell, 1, food).
 predicate_arg(bedieved_ein_lachush, 1, yesh_omrim_chumra_type).
+predicate_arg(mixture_has_nasiyovei, 1, mixture).
+predicate_arg(is_nasiyovei_chalav_mixture, 1, mixture).
+predicate_arg(is_nasiyovei_of_mixture, 1, mixture).
+predicate_arg(is_nasiyovei_chaya_mixture, 1, mixture).
+predicate_arg(rema_of_exempt_nasiyovei, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1619,6 +1630,11 @@ predicate_hebrew(is_hard_shell_gmurah_egg_mixture, "תערובת_ביצה_גמו
 predicate_hebrew(is_soft_shell_gmurah_egg_mixture, "תערובת_ביצה_גמורה_רכה_וחלב").
 predicate_hebrew(egg_has_hard_shell, "קליפה_קשה").
 predicate_hebrew(bedieved_ein_lachush, "בדיעבד_אין_לחוש").
+predicate_hebrew(mixture_has_nasiyovei, "תערובת_נסיובי").
+predicate_hebrew(is_nasiyovei_chalav_mixture, "תערובת_בהמה_נסיובי").
+predicate_hebrew(is_nasiyovei_of_mixture, "תערובת_עוף_נסיובי").
+predicate_hebrew(is_nasiyovei_chaya_mixture, "תערובת_חיה_נסיובי").
+predicate_hebrew(rema_of_exempt_nasiyovei, "פטור_עוף_נסיובי_מ_מראית_עין").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1774,6 +1790,11 @@ predicate_derived(is_non_gmurah_egg_mixture).
 predicate_derived(is_hard_shell_gmurah_egg_mixture).
 predicate_derived(is_soft_shell_gmurah_egg_mixture).
 predicate_derived(bedieved_ein_lachush).
+predicate_derived(mixture_has_nasiyovei).
+predicate_derived(is_nasiyovei_chalav_mixture).
+predicate_derived(is_nasiyovei_of_mixture).
+predicate_derived(is_nasiyovei_chaya_mixture).
+predicate_derived(rema_of_exempt_nasiyovei).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)

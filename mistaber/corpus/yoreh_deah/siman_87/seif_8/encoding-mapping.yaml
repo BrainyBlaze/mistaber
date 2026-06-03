@@ -1,0 +1,83 @@
+reference: "YD:87:8"
+session_id: "c2bac3a7-1736-492f-9ece-3a0e14842635"
+encoded_at: "2026-06-02"
+
+mappings:
+  - statement_id: s1
+    type: DEFINITION_BOUNDARY
+    text_he: "דנסיובי דחלבא אינם בכלל מי חלב"
+    rule_ids:
+      - nasiyovei_d_chalva  # food_category declaration
+      - mixture_has_nasiyovei  # detection predicate
+      - is_nasiyovei_chalav_mixture  # top-level classifier
+    predicate: "food_category + derived_detection"
+    notes: >
+      Encoded as distinct food_category guarded out of mixture_has_chalav.
+      Boundary from seif_6: mei_chalav_thin ≠ nasiyovei_d_chalva.
+    decision_refs: ["ED-87-8-001", "ED-87-8-002"]
+
+  - statement_id: s2
+    type: ISSUR_D_ORAITA
+    text_he: "ואסור מן התורה"
+    rule_ids:
+      - r_nasiyovei_issur_achiila
+      - r_nasiyovei_issur_bishul
+      - r_nasiyovei_issur_hanaah
+      - r_nasiyovei_issur_achiila_rema
+      - r_nasiyovei_issur_bishul_rema
+      - r_nasiyovei_issur_hanaah_rema
+    predicate: "issur(achiila/bishul/hanaah, M, d_oraita)"
+    world: "mechaber, rema"
+    machloket: true
+    machloket_annotation: "machloket_tosafot_behag_pri_chadash_derabanan_bilvad"
+    notes: >
+      D'oraita for all three prohibitions. PMG SD 87:23: hanaah forbidden even
+      hefsed meruba. Machloket with Tosafot/Behag/Pri Chadash (d'rabanan) encoded
+      via annotation() on r_nasiyovei_issur_achiila.
+    decision_refs: ["ED-87-8-003"]
+
+  - statement_id: s3
+    type: DEFINITION_MEI_CHALAV
+    text_he: "אלא מי חלב היינו אחר שעושים הגבינה מבשלים הנסיובי..."
+    rule_ids: []
+    predicate: "mei_chalav_thin (already in seif_6.hll)"
+    notes: >
+      True mei chalav (post-cooking residual water) is already encoded as
+      mei_chalav_thin (d'rabanan) in seif_6.hll. seif_8 establishes the
+      NEGATIVE definition (nasiyovei ≠ mei chalav) which is captured by
+      the food_category separation and guard in base.hll.
+    decision_refs: ["ED-87-8-002"]
+
+  # Boundary cases (implicit from SA silence + SA 87:3-4 structure)
+  - statement_id: s4_implicit
+    type: BOUNDARY_CASE
+    text_en: "of/chaya + nasiyovei = d'rabanan (implicit from SA 87:3-4 structure)"
+    rule_ids:
+      - r_nasiyovei_of_issur_achiila
+      - r_nasiyovei_of_issur_bishul
+      - r_nasiyovei_of_heter_hanaah
+      - r_nasiyovei_chaya_issur_achiila
+      - r_nasiyovei_chaya_issur_bishul
+      - r_nasiyovei_chaya_heter_hanaah
+      - r_nasiyovei_of_issur_achiila_rema
+      - r_nasiyovei_of_issur_bishul_rema
+      - r_nasiyovei_of_heter_hanaah_rema
+      - r_nasiyovei_chaya_issur_achiila_rema
+      - r_nasiyovei_chaya_issur_bishul_rema
+      - r_nasiyovei_chaya_heter_hanaah_rema
+    predicate: "issur(achiila/bishul, M, d_rabanan) + heter(hanaah, M)"
+    world: "mechaber, rema"
+    notes: >
+      SA 87:8 does not address of/chaya. Peleti sk16 uses of+nasiyovei as
+      d'rabanan+d'rabanan example. Follows SA 87:3-4 hierarchy.
+    decision_refs: ["ED-87-8-004"]
+
+build_results:
+  status: success
+  compiled_files:
+    - dsl/corpus/yd_87/seif_8.hll -> ontology/corpus/yd_87/seif_8.lp
+    - dsl/schema/sorts.hll -> ontology/schema/sorts.lp
+    - dsl/corpus/yd_87/base.hll -> ontology/corpus/yd_87/base.lp
+  warnings: []
+  meta_lp_updated: true
+  nasiyovei_d_chalva_in_enum: true

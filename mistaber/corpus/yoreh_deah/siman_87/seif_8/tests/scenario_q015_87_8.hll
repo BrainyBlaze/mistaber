@@ -1,0 +1,20 @@
+% Q015 — Марит айн: нсиювей + эоф
+%
+% Дискуссия Рема vs Шах по вопросу марит айн для эоф+нсиювей.
+% Шах-мир не вводится (аналогично seif_4); позиция Шаха — annotation на правило Ремы.
+%
+% Ожидается:
+%   asserts(rema, rema_of_exempt_nasiyovei(m15)) — Рема: эоф освобождён
+%   dispute(shach, rema, of_nasiyovei_marit_ayin) — дискуссия закодирована
+%   annotation(shach, r_nasiyovei_of_rema_marit_exempt, disputes_rema_of_exempt_nasiyovei)
+%
+% requires_maras_ayin_marker НЕ используется — глобальный маркер без мира
+% противоречил бы позиции Ремы (освобождение).
+
+food(chicken). food_type(chicken, of). min_of(chicken).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m15). contains(m15, chicken). contains(m15, nas). cooked_together(m15).
+
+@show(rema_of_exempt_nasiyovei/1)
+@show(dispute/3)
+@show(annotation/3)

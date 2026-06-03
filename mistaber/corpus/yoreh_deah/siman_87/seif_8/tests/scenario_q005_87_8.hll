@@ -1,0 +1,10 @@
+% Q005 — Граница: птица (эоф) + нсиювей = де-Рабанан
+% Ожидается: d_rabanan; heter(hanaah); d_oraita = пусто
+
+food(chicken). food_type(chicken, of). min_of(chicken).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m5). contains(m5, chicken). contains(m5, nas). cooked_together(m5).
+
+@show(is_nasiyovei_of_mixture/1)
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)

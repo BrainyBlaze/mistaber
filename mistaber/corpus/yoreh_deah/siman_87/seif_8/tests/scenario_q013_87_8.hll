@@ -1,0 +1,10 @@
+% Q013 — Классификатор: после варки нсиювей → становится мей-халав
+% Ожидается: food_type(F, mei_chalav_thin) → is_mei_chalav_mixture; NOT nasiyovei
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(processed). food_type(processed, mei_chalav_thin).
+mixture(m13). contains(m13, beef). contains(m13, processed). cooked_together(m13).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(asserts/2)

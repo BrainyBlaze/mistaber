@@ -1,0 +1,9 @@
+% Q010 — Область запрета: все три действия де-Орайта
+% Ожидается: issur(achiila), issur(bishul), issur(hanaah) — все d_oraita
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m10). contains(m10, beef). contains(m10, nas). cooked_together(m10).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)

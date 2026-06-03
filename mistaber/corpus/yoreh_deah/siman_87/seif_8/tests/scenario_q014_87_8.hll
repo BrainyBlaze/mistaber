@@ -1,0 +1,32 @@
+% Q014 — Сафек: неизвестно — нсиювей или мей-халав?
+%
+% Жидкость с unknown(food_type) добавлена в смесь m14 с мясом бехемы.
+%
+% Ожидаемое поведение движка:
+%   (1) safek(forbidden, mechaber, achiila, mystery_liquid, ctx_normal) — сафек на жидкости
+%   (2) derives(mechaber, forbidden(achiila, mystery_liquid, ctx_normal)) — стрикт по д'Орайта
+%   (3) is_nasiyovei_chalav_mixture(m14) = FALSE — тип жидкости неизвестен, детектор не срабатывает
+%   (4) is_mei_chalav_mixture(m14) = FALSE — аналогично
+%
+% Именно (3)+(4) показывают сафек на уровне СМЕСИ: нет ни д'Орайта, ни
+% д'Рабанан классификации для m14 — смесь индетерминирована.
+% Сафек на компоненте (mystery_liquid) → по общему принципу: поступаем строго.
+
+food(beef). food_type(beef, beheima). min_of(beef).
+
+% Жидкость неизвестного типа (нсиювей или мей-халав — неопределено)
+food(mystery_liquid).
+unknown(food_type, mystery_liquid).
+% Если нсиювей → д'Орайта; поэтому потенциально запрещено д'Орайта
+potentially_forbidden(mechaber, achiila, mystery_liquid, ctx_normal).
+madrega_of_safek(mechaber, achiila, mystery_liquid, ctx_normal, d_oraita).
+
+mixture(m14). contains(m14, beef). contains(m14, mystery_liquid). cooked_together(m14).
+
+% Сафек на жидкости
+@show(safek/5)
+@show(derives/2)
+
+% Индетерминированность смеси — оба детектора должны быть пусты
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_mei_chalav_mixture/1)

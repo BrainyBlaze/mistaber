@@ -1,0 +1,9 @@
+% Q008 — Позиция Ремы: нет глоссы → тот же д'Орайта
+% Ожидается: asserts(rema, issur(achiila/bishul/hanaah, m8, d_oraita))
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m8). contains(m8, beef). contains(m8, nas). cooked_together(m8).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)

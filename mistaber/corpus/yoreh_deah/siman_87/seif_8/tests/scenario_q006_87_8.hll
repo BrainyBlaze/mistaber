@@ -1,0 +1,11 @@
+% Q006 — Атрибуция: makor chain ведёт к Рошу (Chullin 8:51:2)
+% Ожидается: makor(r_nasiyovei_issur_achiila, rosh("chullin:8:51:2")) в онтологии
+% Сценарий проверяет что правило загружено с правильным makor
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+mixture(m6). contains(m6, beef). contains(m6, nas). cooked_together(m6).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(asserts/2)
+@show(makor/2)

@@ -1,0 +1,13 @@
+% Q009 — Определение: нсиювей ≠ мей-халав (два отдельных предиката)
+% Ожидается: каждый активирует свой детектор, не пересекаются
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nas). food_type(nas, nasiyovei_d_chalva).
+food(mei). food_type(mei, mei_chalav_thin).
+mixture(m9a). contains(m9a, beef). contains(m9a, nas). cooked_together(m9a).
+mixture(m9b). contains(m9b, beef). contains(m9b, mei). cooked_together(m9b).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(mixture_has_nasiyovei/1)
+@show(mixture_has_mei_chalav_thin/1)

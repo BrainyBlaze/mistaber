@@ -1,0 +1,20 @@
+% Q001 — Позитивный: бехема + нсиювей = д'Орайта (mechaber + rema)
+%
+% Ожидается:
+%   asserts(mechaber, issur(achiila, m1, d_oraita))
+%   asserts(mechaber, issur(bishul, m1, d_oraita))
+%   asserts(mechaber, issur(hanaah, m1, d_oraita))
+%   (аналогично для rema)
+%
+% Примечание про шум: @show(asserts/2) выводит также глобальные факты из
+% seif_6 вида asserts(rema, yesh_omrim_chumra_only(stoke_goy_pot)).
+% Они НЕ содержат mixture-id (m1) и автоматически отфильтровываются
+% в pytest через: any("m1" in a and "issur" in a for a in atoms).
+
+food(beef). food_type(beef, beheima). min_of(beef).
+food(nasiyovei). food_type(nasiyovei, nasiyovei_d_chalva).
+mixture(m1). contains(m1, beef). contains(m1, nasiyovei). cooked_together(m1).
+
+@show(is_nasiyovei_chalav_mixture/1)
+@show(is_derech_bishul/1)
+@show(asserts/2)

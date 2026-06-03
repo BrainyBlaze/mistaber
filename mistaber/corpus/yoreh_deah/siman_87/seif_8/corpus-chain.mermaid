@@ -1,0 +1,43 @@
+graph TD
+    TORAH["Torah: Shemot 23:19<br/>לא תבשל גדי בחלב אמו<br/>(×3 — bishul, achiila, hanaah)"]
+    TOSEFTA["Tosefta Chullin 8:3<br/>המבשל במי חלב — פטור<br/>(patur for mei chalav)"]
+    GEM["Chullin 114a<br/>Reish Lakish: mei chalav ≠ chalav<br/>for basar bechalav d'oraita"]
+    GEM2["Pesachim 43a / 111b<br/>mei chalav — derabanan"]
+    TOSAFOT["Tosafot (Chullin 114a)<br/>nasiyovei = mei chalav status<br/>→ d'rabanan only"]
+    BEHAG["Behag (Ba'al Halachot Gedolot)<br/>agrees with Tosafot:<br/>nasiyovei = d'rabanan"]
+    ROSH["Rosh on Chullin 8:51:2<br/>PRIMARY SOURCE<br/>ואני אומר דנסיובי דחלבא<br/>אסור מדאורייתא<br/>(Rosh in first person)"]
+    TUR["Tur, Yoreh Deah 87<br/>transmits Rosh ruling;<br/>defines mei chalav vs nasiyovei"]
+    BY["Beit Yosef YD 87:7<br/>Explains Tur passage;<br/>adds ואני אומר confirming<br/>Rosh ruling as accepted halacha"]
+    PMG["Peri Megadim SD 87:23<br/>Practical ruling: follow Mechaber<br/>hanaah forbidden even hefsed meruba<br/>(also cites Pri Chadash = lenient)"]
+    SA88["SA YD 87:8 (Mechaber)<br/>יש מי שאומר = Rosh/BY position<br/>nasiyovei → d'oraita<br/>mei chalav defined (post-cooking)"]
+    SA86["SA YD 87:6 (Mechaber)<br/>mei chalav → d'rabanan<br/>(mei_chalav_thin boundary)"]
+    SHACH["Shach sk 23<br/>cross-ref to YD 81:5<br/>(brief)"]
+    PELETI["Peleti sk 16<br/>Tosafot/Behag: nasiyovei = d'rabanan<br/>of+nasiyovei = draban+draban"]
+    KAF["Kaf HaChayim sk 71<br/>SA accepts Rosh as ruling<br/>d'oraita even for hefsed meruba"]
+    YD81["SA YD 81:5<br/>mei chalav: mutar for nursing<br/>(cross-reference)"]
+
+    TORAH --> TOSEFTA
+    TOSEFTA --> GEM
+    TOSEFTA --> GEM2
+    GEM --> TOSAFOT
+    GEM --> ROSH
+    TOSAFOT --> BEHAG
+    ROSH --> TUR
+    TUR --> BY
+    BY --> SA88
+    SA88 --> PMG
+    GEM2 --> SA86
+    SA86 -.->|"mei_chalav_thin boundary<br/>(seif_6 exclusion of nasiyovei)"| SA88
+    SA88 --> SHACH
+    SA88 --> PELETI
+    SA88 --> KAF
+    SHACH -.-> YD81
+    BEHAG -.->|"machloket (d'rabanan)"| PELETI
+
+    style SA88 fill:#d4edda,stroke:#28a745
+    style SA86 fill:#d4edda,stroke:#28a745
+    style BY fill:#d1ecf1,stroke:#0c5460
+    style PMG fill:#e2d9f3,stroke:#6f42c1
+    style ROSH fill:#fff3cd,stroke:#ffc107
+    style TOSAFOT fill:#f8d7da,stroke:#dc3545
+    style KAF fill:#cce5ff,stroke:#004085
