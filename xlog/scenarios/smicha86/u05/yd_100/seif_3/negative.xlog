@@ -1,22 +1,36 @@
 use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_3.
 
-item(case_plain_soup_without_beriah).
-legal_category(case_plain_soup_without_beriah, soup_pot).
+item(case_beriah_not_lost).
+legal_category(case_beriah_not_lost, soup_pot).
+legal_category(case_beriah_not_lost, beriah_candidate).
+legal_category(case_beriah_not_lost, fell_into_pot).
+legal_category(case_beriah_not_lost, recognizable).
 
-item(case_beriah_not_in_soup_pot).
-legal_category(case_beriah_not_in_soup_pot, beriah_candidate).
-legal_category(case_beriah_not_in_soup_pot, fell_into_pot).
-legal_category(case_beriah_not_in_soup_pot, lost_in_mixture).
+item(case_lost_non_beriah).
+legal_category(case_lost_non_beriah, soup_pot).
+legal_category(case_lost_non_beriah, fell_into_pot).
+legal_category(case_lost_non_beriah, lost_in_mixture).
+legal_category(case_lost_non_beriah, not_filterable).
 
-item(case_beriah_in_soup_not_lost).
-legal_category(case_beriah_in_soup_not_lost, soup_pot).
-legal_category(case_beriah_in_soup_not_lost, beriah_candidate).
-legal_category(case_beriah_in_soup_not_lost, fell_into_pot).
+item(case_lost_beriah_not_soup).
+legal_category(case_lost_beriah_not_soup, beriah_candidate).
+legal_category(case_lost_beriah_not_soup, fell_into_pot).
+legal_category(case_lost_beriah_not_soup, lost_in_mixture).
+legal_category(case_lost_beriah_not_soup, not_filterable).
 
+item(case_filterable_without_lost_status).
+legal_category(case_filterable_without_lost_status, soup_pot).
+legal_category(case_filterable_without_lost_status, beriah_candidate).
+legal_category(case_filterable_without_lost_status, filterable).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
 private pred unexpected_normative(symbol, symbol, symbol, symbol).
 
-unexpected_normative(World, Item, Outcome, Claim) :-
+actual_normative(World, Item, Outcome, Claim) :-
   normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
 
 :- unexpected_normative(World, Item, Outcome, Claim).
 
