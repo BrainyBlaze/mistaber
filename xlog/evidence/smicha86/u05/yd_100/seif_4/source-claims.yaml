@@ -1,40 +1,237 @@
 slice_id: smicha86_u05_s100_seif_4
-generated_at: '2026-05-27T04:03:12Z'
+generated_at: '2026-06-03T06:43:27+00:00'
 claims:
-  - id: claim_yd_100_4_three_worms_forbid_cooked_vegetables
-    source_ref: ref_yd_100_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
-    source_span: "Cooked vegetables in which three worms were found: the vegetables are forbidden."
-    normalized_claim: "When three worms are found in cooked vegetables, the vegetables are forbidden."
-    claim_role: cooked_vegetable_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_4_three_worms_forbid_vegetables
-  - id: claim_yd_100_4_filtered_cooking_liquid_permitted
-    source_ref: ref_yd_100_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
-    source_span: "The cooking liquid is filtered and permitted."
-    normalized_claim: "The liquid from the cooked vegetables is permitted once it is filtered."
-    claim_role: filtered_liquid_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_4_filtered_liquid_permitted
-  - id: claim_yd_100_4_washed_checked_meat_permitted
-    source_ref: ref_yd_100_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
-    source_span: "Likewise the meat is washed, checked, and permitted."
-    normalized_claim: "Meat from the same cooked context is permitted when it is washed and checked."
-    claim_role: washed_checked_meat_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_4_washed_checked_meat_permitted
-  - id: claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
-    source_ref: ref_yd_100_4
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
-    source_span: "The seif's case is cooked vegetables in which three worms were found."
-    normalized_claim: "The seif's outcomes are scoped to the case of cooked vegetables where three worms were found."
-    claim_role: application_conditions
-    certainty: direct
-    rules:
-      - rule_yd_100_4_scope_cooked_vegetables_three_worms
+- id: claim_yd_100_4_three_worms_forbid_cooked_vegetables
+  source_ref: ref_yd_100_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: When three worms are found in cooked vegetables, the vegetables
+    are forbidden because the cooked vegetables are treated as infested.
+  claim_role: cooked_vegetable_outcome
+  certainty: direct_with_source_chain_reason
+  rules:
+  - rule_yd_100_4_three_worms_forbid_vegetables
+- id: claim_yd_100_4_filtered_cooking_liquid_permitted
+  source_ref: ref_yd_100_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: The liquid from the cooked vegetables is permitted once filtering
+    removes the worms.
+  claim_role: filtered_liquid_outcome
+  certainty: direct_with_source_chain_filter_boundary
+  rules:
+  - rule_yd_100_4_filtered_liquid_permitted
+- id: claim_yd_100_4_washed_checked_meat_permitted
+  source_ref: ref_yd_100_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: Meat from the same cooked context is permitted when it is washed
+    and checked for worms.
+  claim_role: washed_checked_meat_outcome
+  certainty: direct_with_source_chain_support
+  rules:
+  - rule_yd_100_4_washed_checked_meat_permitted
+- id: claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+  source_ref: ref_yd_100_4
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: The seif is scoped to cooked vegetables in which three worms were
+    found, with separate treatment for liquid and meat.
+  claim_role: application_conditions
+  certainty: direct_with_source_chain_scope
+  rules:
+  - rule_yd_100_4_scope_cooked_vegetables_three_worms
+- id: claim_yd_100_4_source_chain_three_worms_hidden_chazakah
+  source_ref: ref_yd_100_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:11:1
+  normalized_claim: Shakh, Baer Hetev, and Kaf HaChayim explain that once three worms
+    are found, a chazakah establishes that additional hidden worms remain and are
+    not recognizable.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_hidden_chazakah
+- id: claim_yd_100_4_source_chain_three_not_two_threshold_main
+  source_ref: ref_yd_100_4_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: Taz, Peri Megadim, Kereti, and Peleti maintain that outside danger
+    cases the ordinary threshold is three findings, not two.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+- id: claim_yd_100_4_source_chain_bach_two_worm_stringency
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:34:1
+  normalized_claim: Bach is recorded as stricter even with two worms because some
+    authorities treat two occurrences as a chazakah.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_bach_two_worm_stringency
+- id: claim_yd_100_4_source_chain_checkable_nonvegetables_permitted
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:35:1
+  normalized_claim: Kaf HaChayim and Peri Megadim limit the seif to vegetables; other
+    fruits and mushrooms that remain checkable after cooking are permitted after checking.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_checkable_nonvegetable_permitted_after_checking
+- id: claim_yd_100_4_source_chain_liquid_filtering_required
+  source_ref: ref_yd_100_4_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:20
+  normalized_claim: 'Gra roots the liquid rule in filtering: liquids containing insects
+    remain prohibited until filtering resolves the concern.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_source_chain_liquid_filtering_required
+- id: claim_yd_100_4_source_chain_tiny_worms_escape_filter
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 84:85:1
+  normalized_claim: Kaf HaChayim records that when tiny worms pass through the strainer,
+    the liquid is forbidden even after attempted filtering, while meat remains permitted
+    by washing and checking.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_tiny_worms_filter_failure_forbids_liquid
+- id: claim_yd_100_4_source_chain_rashba_source_attribution
+  source_ref: ref_yd_100_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:10
+  normalized_claim: Be'er HaGolah attributes this seif to another responsum of Rashba.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules:
+  - rule_yd_100_4_source_chain_rashba_attribution
+- id: claim_yd_100_4_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6
+  source_ref: ref_yd_100_4_turei_zahav_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 100:6 supports this
+    source-chain claim: Taz corrects the two-worm reading and holds that ordinary
+    chazakah requires three findings outside danger cases.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+- id: claim_yd_100_4_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1
+  source_ref: ref_yd_100_4_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_11_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:11:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 100:11:1 supports
+    this source-chain claim: Shakh explains that three found worms establish a presumption
+    that more hidden worms remain and are not recognizable.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_hidden_chazakah
+- id: claim_yd_100_4_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6
+  source_ref: ref_yd_100_4_baer_hetev_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 100:6 supports this
+    source-chain claim: Baer Hetev preserves Shakh''s hidden-worm chazakah and records
+    the Bach/Taz disagreement over a two-finding chazakah.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_hidden_chazakah
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+  - rule_yd_100_4_bach_two_worm_stringency
+- id: claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_33_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:33:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:33:1 supports
+    this source-chain claim: Kaf HaChayim repeats Shakh''s reason that three found
+    worms establish remaining hidden worms.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_hidden_chazakah
+- id: claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_34_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:34:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:34:1 supports
+    this source-chain claim: Kaf HaChayim records Bach''s two-worm stringency and
+    the Taz/Peri Megadim ruling that the main threshold is three.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+  - rule_yd_100_4_bach_two_worm_stringency
+- id: claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_35_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:35:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:35:1 supports
+    this source-chain claim: Kaf HaChayim limits the seif to vegetables and permits
+    other fruits or mushrooms that remain checkable after cooking.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_checkable_nonvegetable_permitted_after_checking
+- id: claim_yd_100_4_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20
+  source_ref: ref_yd_100_4_beur_hagra_on_shulchan_arukh_yoreh_deah_100_20
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:20
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:20 supports this
+    source-chain claim: Gra roots the liquid rule in the Tosefta: liquids with insects
+    are forbidden until filtering resolves them.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_liquid_filtering_required
+- id: claim_yd_100_4_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10
+  source_ref: ref_yd_100_4_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_10
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:10
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:10 supports
+    this source-chain claim: Beer HaGolah attributes the seif to another Rashba responsum.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_rashba_attribution
+- id: claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1
+  source_ref: ref_yd_100_4_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_6_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:6:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Mishbezot Zahav 100:6:1 supports
+    this source-chain claim: Peri Megadim explains the Taz threshold: outside danger,
+    other prohibitions require three findings.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+- id: claim_yd_100_4_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4
+  source_ref: ref_yd_100_4_peri_megadim_on_yoreh_deah_siftei_daat_100_11_1_4
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 100:11:1-4
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 100:11:1-4 supports
+    this source-chain claim: Peri Megadim records that the vegetable restriction does
+    not include fruits and mushrooms that can be checked after cooking.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_checkable_nonvegetable_permitted_after_checking
+- id: claim_yd_100_4_chain_kereti_on_shulchan_arukh_yoreh_deah_100_12
+  source_ref: ref_yd_100_4_kereti_on_shulchan_arukh_yoreh_deah_100_12
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 100:12
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 100:12 supports this source-chain
+    claim: Kereti explains that because beriah non-nullification is rabbinic here,
+    the chazakah requires three worms.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+- id: claim_yd_100_4_chain_peleti_on_shulchan_arukh_yoreh_deah_100_7
+  source_ref: ref_yd_100_4_peleti_on_shulchan_arukh_yoreh_deah_100_7
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 100:7
+  normalized_claim: 'Peleti on Shulchan Arukh, Yoreh De''ah 100:7 supports this source-chain
+    claim: Peleti explains that the remaining prohibition is rabbinic after bitul,
+    so three occurrences are required for chazakah.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_source_chain_three_worm_threshold_main
+- id: claim_yd_100_4_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1
+  source_ref: ref_yd_100_4_kaf_hachayim_on_shulchan_arukh_yoreh_deah_84_85_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 84:85:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 84:85:1 supports
+    this source-chain claim: Kaf HaChayim distinguishes normal filtering from tiny
+    worms that pass the strainer, and preserves the meat wash-and-check route.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules:
+  - rule_yd_100_4_tiny_worms_filter_failure_forbids_liquid
+  - rule_yd_100_4_washed_checked_meat_permitted
 open_questions: []
