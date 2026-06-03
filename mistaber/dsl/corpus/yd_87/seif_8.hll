@@ -241,31 +241,25 @@ asserts(rema, heter(hanaah, M)) :- is_nasiyovei_chaya_mixture(M).
 % Махлокет: dispute(shach, rema, of_nasiyovei_marit_ayin)
 % ============================================================================
 
-@encoding_note("ED-87-8-004: Марит айн для is_nasiyovei_of_mixture. requires_maras_ayin_marker сигнализирует визуальную неоднозначность. Рема: эоф освобождён (принцип seif_4). Шах: эоф тоже требует марит айн (yd:87:8 + yd:100:6). Параллельно dispute(shach,rema,of_beheima_marit_ayin_scope) из seif_4/shach.hll.")
+@encoding_note("ED-87-8-004: Марит айн для is_nasiyovei_of_mixture. requires_maras_ayin_marker НЕ используется — глобальный маркер без мира противоречит позиции Ремы (освобождение). Шах как мир для марит айн не вводится (аналогично seif_4). Рема: rema_of_exempt_nasiyovei в rema-мире. Позиция Шаха — annotation на правило Ремы + dispute() структурный факт. Дискуссия полностью выражена без глобального предиката.")
 
 @declare(rema_of_exempt_nasiyovei, [mixture],
     hebrew="פטור_עוף_נסיובי_מ_מראית_עין",
     english="Of+nasiyovei exempt from marit ayin issur per Rema principle (consistent with seif_4 r_of_rema_marit_exempt)",
     cwa=true, derived=true)
 
-% Визуальный маркер: нсиювей похож на молочный продукт → при подаче с эоф нужна маркировка
-requires_maras_ayin_marker(M, nasiyovei_d_chalva) :- is_nasiyovei_of_mixture(M).
-
-% Рема: эоф освобождён от запрета марит айн для нсиювей (принцип seif_4)
+% Рема: эоф освобождён от запрета марит айн для нсиювей (принцип seif_4 r_of_rema_marit_exempt)
+% Без @madrega — предикат-освобождение, не запрет (аналогично heter_hanaah блокам)
 @rule(r_nasiyovei_of_rema_marit_exempt)
 @makor([rema("yd:87:4"), sa("yd:87:8")])
-@madrega(d_rabanan)
 asserts(rema, rema_of_exempt_nasiyovei(M)) :- is_nasiyovei_of_mixture(M).
 annotation(rema, r_nasiyovei_of_rema_marit_exempt, of_exempt_from_nasiyovei_marit_ayin_rema_principle).
+% Шах оспаривает: для эоф марит айн применяется (yd:87:8, SA yd:100:6, Рашба).
+% Закодировано как annotation — не как прямой ָדין от 87:8 (модельное расширение).
+annotation(shach, r_nasiyovei_of_rema_marit_exempt, disputes_rema_of_exempt_nasiyovei).
+annotation(shach, r_nasiyovei_of_rema_marit_exempt, cites_sa_yd_100_6_rashba).
 
-% Шах: эоф+нсиювей — запрет марит айн (расширяет постановление Шаха из yd:87:8)
-@rule(r_nasiyovei_of_shach_marit_ayin)
-@makor([shach("yd:87:8"), sa("yd:100:6")])
-@madrega(d_rabanan)
-asserts(shach, issur(bishul, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
-annotation(shach, r_nasiyovei_of_shach_marit_ayin, marit_ayin_of_nasiyovei_shach_extends_87_8).
-
-% Махлокет: Шах против Ремы по вопросу марит айн для эоф+нсиювей
+% Структурный факт: дискуссия Шах/Рема по марит айн для эоф+нсиювей
 dispute(shach, rema, of_nasiyovei_marit_ayin).
 
 % ============================================================================
@@ -276,6 +270,5 @@ dispute(shach, rema, of_nasiyovei_marit_ayin).
 @show(is_nasiyovei_chalav_mixture/1)
 @show(is_nasiyovei_of_mixture/1)
 @show(is_nasiyovei_chaya_mixture/1)
-@show(requires_maras_ayin_marker/2)
 @show(rema_of_exempt_nasiyovei/1)
 @show(asserts/2)

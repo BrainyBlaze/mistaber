@@ -3,7 +3,7 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: base
-% Rule IDs: r_nasiyovei_issur_achiila, r_nasiyovei_issur_bishul, r_nasiyovei_issur_hanaah, r_nasiyovei_issur_achiila_rema, r_nasiyovei_issur_bishul_rema, r_nasiyovei_issur_hanaah_rema, r_nasiyovei_of_issur_achiila, r_nasiyovei_of_issur_bishul, r_nasiyovei_of_heter_hanaah, r_nasiyovei_chaya_issur_achiila, r_nasiyovei_chaya_issur_bishul, r_nasiyovei_chaya_heter_hanaah, r_nasiyovei_of_issur_achiila_rema, r_nasiyovei_of_issur_bishul_rema, r_nasiyovei_of_heter_hanaah_rema, r_nasiyovei_chaya_issur_achiila_rema, r_nasiyovei_chaya_issur_bishul_rema, r_nasiyovei_chaya_heter_hanaah_rema, r_nasiyovei_of_rema_marit_exempt, r_nasiyovei_of_shach_marit_ayin
+% Rule IDs: r_nasiyovei_issur_achiila, r_nasiyovei_issur_bishul, r_nasiyovei_issur_hanaah, r_nasiyovei_issur_achiila_rema, r_nasiyovei_issur_bishul_rema, r_nasiyovei_issur_hanaah_rema, r_nasiyovei_of_issur_achiila, r_nasiyovei_of_issur_bishul, r_nasiyovei_of_heter_hanaah, r_nasiyovei_chaya_issur_achiila, r_nasiyovei_chaya_issur_bishul, r_nasiyovei_chaya_heter_hanaah, r_nasiyovei_of_issur_achiila_rema, r_nasiyovei_of_issur_bishul_rema, r_nasiyovei_of_heter_hanaah_rema, r_nasiyovei_chaya_issur_achiila_rema, r_nasiyovei_chaya_issur_bishul_rema, r_nasiyovei_chaya_heter_hanaah_rema, r_nasiyovei_of_rema_marit_exempt
 
 % Encoding note: ED-87-8-001: Event = mixture of nasiyovei d'chalva with beheima meat. Normative consequence of combining these substances (bishul or achiila or hanaah). Mirrors the is_X_chalav_mixture detection pattern from seifim 87:1-7. Alternative rejected: cheese-making act as event -- SA does not prohibit producing nasiyovei, only its use with meat.
 
@@ -17,7 +17,7 @@
 
 % Encoding note: ED-87-8-004: of+nasiyovei = d'rabanan. SA 87:8 addresses nasiyovei's status vs mei chalav but does not alter the beheima/of/chaya hierarchy. Peleti sk16 uses of+nasiyovei as d'rabanan+d'rabanan example, confirming no elevation to d'oraita.
 
-% Encoding note: ED-87-8-004:    is_nasiyovei_of_mixture. requires_maras_ayin_marker   . :   ( seif_4). :      (yd:87:8 + yd:100:6).  dispute(shach,rema,of_beheima_marit_ayin_scope)  seif_4/shach.hll.
+% Encoding note: ED-87-8-004:    is_nasiyovei_of_mixture. requires_maras_ayin_marker   --        ().         ( seif_4). : rema_of_exempt_nasiyovei  rema-.   -- annotation    + dispute()  .      .
 
 rule(r_nasiyovei_issur_achiila).
 scope(r_nasiyovei_issur_achiila, base).
@@ -146,13 +146,6 @@ rule(r_nasiyovei_of_rema_marit_exempt).
 scope(r_nasiyovei_of_rema_marit_exempt, base).
 makor(r_nasiyovei_of_rema_marit_exempt, rema("yd:87:4")).
 makor(r_nasiyovei_of_rema_marit_exempt, sa("yd:87:8")).
-madrega(r_nasiyovei_of_rema_marit_exempt, d_rabanan).
-
-rule(r_nasiyovei_of_shach_marit_ayin).
-scope(r_nasiyovei_of_shach_marit_ayin, base).
-makor(r_nasiyovei_of_shach_marit_ayin, shach("yd:87:8")).
-makor(r_nasiyovei_of_shach_marit_ayin, sa("yd:100:6")).
-madrega(r_nasiyovei_of_shach_marit_ayin, d_rabanan).
 
 food_category(nasiyovei_d_chalva).
 subcategory(nasiyovei_d_chalva, chalav).
@@ -163,7 +156,8 @@ annotation(mechaber, r_nasiyovei_issur_hanaah, pmg_sd_87_23_hanaah_assur_afilu_h
 annotation(rema, r_nasiyovei_issur_achiila_rema, no_rema_gloss_87_8_agrees_mechaber).
 annotation(rema, r_nasiyovei_issur_hanaah_rema, no_rema_gloss_hanaah_assur_afilu_hefsed_meruba_pmg).
 annotation(rema, r_nasiyovei_of_rema_marit_exempt, of_exempt_from_nasiyovei_marit_ayin_rema_principle).
-annotation(shach, r_nasiyovei_of_shach_marit_ayin, marit_ayin_of_nasiyovei_shach_extends_87_8).
+annotation(shach, r_nasiyovei_of_rema_marit_exempt, disputes_rema_of_exempt_nasiyovei).
+annotation(shach, r_nasiyovei_of_rema_marit_exempt, cites_sa_yd_100_6_rashba).
 dispute(shach, rema, of_nasiyovei_marit_ayin).
 mixture_has_nasiyovei(M) :- mixture(M), contains(M, F), food(F), food_type(F, nasiyovei_d_chalva).
 is_nasiyovei_chalav_mixture(M) :- mixture_has_any_basar(M), mixture_has_basar(M, beheima), mixture_has_nasiyovei(M).
@@ -224,18 +218,12 @@ asserts_rule(rema, issur(bishul, M, d_rabanan), r_nasiyovei_chaya_issur_bishul_r
 %!trace_rule {"r_nasiyovei_chaya_heter_hanaah_rema: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- is_nasiyovei_chaya_mixture(M).
 asserts_rule(rema, heter(hanaah, M), r_nasiyovei_chaya_heter_hanaah_rema) :- is_nasiyovei_chaya_mixture(M).
-%!trace_rule {"r_nasiyovei_chaya_heter_hanaah_rema: requires_maras_ayin_marker derived"}
-requires_maras_ayin_marker(M, nasiyovei_d_chalva) :- is_nasiyovei_of_mixture(M).
 %!trace_rule {"r_nasiyovei_of_rema_marit_exempt: asserts derived"}
 asserts(rema, rema_of_exempt_nasiyovei(M)) :- is_nasiyovei_of_mixture(M).
 asserts_rule(rema, rema_of_exempt_nasiyovei(M), r_nasiyovei_of_rema_marit_exempt) :- is_nasiyovei_of_mixture(M).
-%!trace_rule {"r_nasiyovei_of_shach_marit_ayin: asserts derived"}
-asserts(shach, issur(bishul, M, d_rabanan)) :- is_nasiyovei_of_mixture(M).
-asserts_rule(shach, issur(bishul, M, d_rabanan), r_nasiyovei_of_shach_marit_ayin) :- is_nasiyovei_of_mixture(M).
 #show mixture_has_nasiyovei/1.
 #show is_nasiyovei_chalav_mixture/1.
 #show is_nasiyovei_of_mixture/1.
 #show is_nasiyovei_chaya_mixture/1.
-#show requires_maras_ayin_marker/2.
 #show rema_of_exempt_nasiyovei/1.
 #show asserts/2.
