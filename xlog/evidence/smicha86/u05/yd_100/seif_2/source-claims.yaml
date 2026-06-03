@@ -1,64 +1,649 @@
 slice_id: smicha86_u05_s100_seif_2
-generated_at: '2026-05-27T02:59:28Z'
+generated_at: '2026-06-03T06:11:07+00:00'
 claims:
-  - id: claim_yd_100_2_unrecognized_beriah_forbids_pieces
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "A beriah cooked with permitted food: if it is not recognizable, everything is forbidden and the broth follows taste."
-    normalized_claim: "When a beriah was cooked with permitted food and cannot be recognized, all pieces are forbidden, while broth/liquid is judged by whether taste was imparted."
-    claim_role: unrecognized_beriah_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_2_unrecognized_beriah_pieces_forbidden
-      - rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden
-  - id: claim_yd_100_2_recognized_beriah_removed_requires_sixty
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "If the beriah is recognizable, it is thrown out and the other pieces and broth require sixty against it."
-    normalized_claim: "When the cooked beriah is recognizable, it must be removed, and the remaining pieces and broth require sixty against the beriah."
-    claim_role: recognized_beriah_outcome
-    certainty: direct
-    rules:
-      - rule_yd_100_2_recognized_beriah_removed
-      - rule_yd_100_2_recognized_beriah_sixty_required
-  - id: claim_yd_100_2_gid_hanasheh_taste_exception
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "Gid hanasheh is excluded because its taste does not prohibit, since sinews do not impart taste."
-    normalized_claim: "Gid hanasheh is excepted from taste-based prohibition because sinews do not impart prohibiting taste."
-    claim_role: gid_taste_exception
-    certainty: direct
-    rules:
-      - rule_yd_100_2_gid_hanasheh_taste_does_not_forbid
-  - id: claim_yd_100_2_gid_fat_requires_sixty
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "Its fat prohibits and sixty against it is required to permit the broth."
-    normalized_claim: "The fat of gid hanasheh does prohibit by taste, and broth is permitted only with sixty against that fat."
-    claim_role: gid_fat_sixty_requirement
-    certainty: direct
-    rules:
-      - rule_yd_100_2_gid_fat_requires_sixty_for_broth
-  - id: claim_yd_100_2_thigh_with_gid_recognition_outcomes
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "Therefore, a thigh cooked with its gid: if the gid is recognized, remove it and the rest is permitted with sixty against its fat; if not recognized, all pieces are forbidden, and broth depends on sixty against the fat."
-    normalized_claim: "For a thigh cooked with its gid, recognized gid is removed and the rest is permitted with sixty against gid fat; unrecognized gid forbids all pieces, while broth is permitted only with sixty against the fat."
-    claim_role: thigh_with_gid_case_outcomes
-    certainty: direct
-    rules:
-      - rule_yd_100_2_thigh_gid_recognized_removed
-      - rule_yd_100_2_thigh_gid_recognized_rest_permitted
-      - rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden
-      - rule_yd_100_2_thigh_gid_broth_permitted_with_sixty
-      - rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty
-  - id: claim_yd_100_2_dissolved_gid_requires_sixty
-    source_ref: ref_yd_100_2
-    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
-    source_span: "If the gid dissolved and is not recognizable, sixty against it is also required."
-    normalized_claim: "When gid hanasheh has dissolved and is not recognizable, the mixture also requires sixty against the gid itself."
-    claim_role: dissolved_gid_sixty_requirement
-    certainty: direct
-    rules:
-      - rule_yd_100_2_dissolved_gid_requires_sixty
+- id: claim_yd_100_2_unrecognized_beriah_forbids_pieces
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: When a beriah was cooked with permitted food and cannot be recognized,
+    all solid pieces are forbidden, while the broth is judged by taste.
+  claim_role: unrecognized_beriah_outcome
+  certainty: direct
+  rules:
+  - rule_yd_100_2_unrecognized_beriah_pieces_forbidden
+  - rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden
+- id: claim_yd_100_2_recognized_beriah_removed_requires_sixty
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: When the cooked beriah is recognizable, it must be removed, and
+    the remaining pieces and broth require sixty against the beriah.
+  claim_role: recognized_beriah_outcome
+  certainty: direct
+  rules:
+  - rule_yd_100_2_recognized_beriah_removed
+  - rule_yd_100_2_recognized_beriah_sixty_required
+- id: claim_yd_100_2_gid_hanasheh_taste_exception
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: Gid hanasheh is excepted from taste-based prohibition because
+    sinews do not impart prohibiting taste.
+  claim_role: gid_taste_exception
+  certainty: direct
+  rules:
+  - rule_yd_100_2_gid_hanasheh_taste_does_not_forbid
+- id: claim_yd_100_2_gid_fat_requires_sixty
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: The fat of gid hanasheh prohibits by taste, and broth is permitted
+    only with sixty against that fat.
+  claim_role: gid_fat_sixty_requirement
+  certainty: direct
+  rules:
+  - rule_yd_100_2_gid_fat_requires_sixty_for_broth
+  - rule_yd_100_2_gid_fat_broth_forbidden_without_sixty
+- id: claim_yd_100_2_thigh_with_gid_recognition_outcomes
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: For a thigh cooked with its gid, recognized gid is removed and
+    the rest is permitted with sixty against gid fat; unrecognized gid forbids all
+    pieces, while broth is permitted only with sixty against the fat.
+  claim_role: thigh_with_gid_case_outcomes
+  certainty: direct
+  rules:
+  - rule_yd_100_2_thigh_gid_recognized_removed
+  - rule_yd_100_2_thigh_gid_recognized_rest_permitted
+  - rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden
+  - rule_yd_100_2_thigh_gid_broth_permitted_with_sixty
+  - rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty
+- id: claim_yd_100_2_dissolved_gid_requires_sixty
+  source_ref: ref_yd_100_2
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 100:2
+  normalized_claim: When gid hanasheh has dissolved and is not recognizable, the mixture
+    requires sixty against the gid itself.
+  claim_role: dissolved_gid_sixty_requirement
+  certainty: direct
+  rules:
+  - rule_yd_100_2_dissolved_gid_requires_sixty
+- id: claim_yd_100_2_source_chain_tur_beriah_mixture
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: 'Tur and the Bavli/Rambam chain preserve the seif''s distinction:
+    unrecognized beriah forbids all solids even in a thousand, but broth and recognized-beriah
+    cases are governed by taste and sixty.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id012
+  - rule_yd_100_2_source_chain_tur_unrecognized_beriah_even_thousand
+  - rule_yd_100_2_source_chain_beriah_broth_sixty_required
+- id: claim_yd_100_2_source_chain_broth_filtering_and_sixty
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Shakh, Kaf HaChayim, and Peri Megadim explain that broth taste
+    for a beriah is assessed through filtering; large missing beriah is presumed dissolved,
+    but a small missing beriah may have passed through the strainer.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id008
+  - rule_yd_100_2_source_chain_broth_by_filtering
+  - rule_yd_100_2_source_chain_large_missing_beriah_presumed_dissolved
+  - rule_yd_100_2_source_chain_small_missing_beriah_still_forbidden
+- id: claim_yd_100_2_source_chain_detestable_beriah_broth_exception
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Shakh and Kaf HaChayim limit the sixty-for-beriah-taste rule to
+    taste-forbidding beriyot such as an impure bird, excluding ants and similarly
+    repulsive insects whose taste is pagum.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id009
+  - rule_yd_100_2_source_chain_detestable_beriah_broth_no_sixty
+- id: claim_yd_100_2_source_chain_gid_no_taste
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham
+    anchor that the body of gid hanasheh is like wood for taste and does not prohibit
+    by emitted taste.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id004
+  - rule_yd_100_2_source_chain_gid_self_no_taste
+- id: claim_yd_100_2_source_chain_gid_fat_and_tendrils_taste
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: The source chain distinguishes gid itself from its fat and tendrils,
+    which do impart taste and require sixty; the gid fat is not counted in the sixty.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id005
+  - rule_yd_100_2_source_chain_gid_fat_and_tendrils_forbid
+  - rule_yd_100_2_source_chain_gid_fat_not_counted_in_sixty
+- id: claim_yd_100_2_source_chain_thigh_gid_recognition
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: 'Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case:
+    recognized gid is lifted and unrecognized gid forbids the pieces as a beriah despite
+    the no-taste rule.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id007
+  - rule_yd_100_2_source_chain_recognized_gid_lifted_without_taste
+  - rule_yd_100_2_source_chain_unrecognized_gid_beriah_forbids_pieces
+- id: claim_yd_100_2_source_chain_dissolved_gid_requires_sixty
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later
+    commentaries hold that dissolved unrecognizable gid loses beriah importance but
+    still requires sixty against its substance because the Torah prohibited the gid
+    itself.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id006
+  - rule_yd_100_2_source_chain_dissolved_gid_sixty_despite_no_taste
+  - rule_yd_100_2_source_chain_dissolved_gid_known_lacks_sixty_forbidden
+- id: claim_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim
+    allow leniency when dissolved gid spilled and sixty status is unknown but a majority
+    of heter is certain; the leniency does not cover a known absence of sixty.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id002
+  - rule_yd_100_2_source_chain_dissolved_gid_spilled_safek_lenient
+  - rule_yd_100_2_source_chain_dissolved_gid_no_leniency_when_known_lacks_sixty
+- id: claim_yd_100_2_source_chain_attached_gid_fat_rema_chumra
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: 'Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim
+    apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached
+    to one piece: the attached piece needs sixty against the fat or the pot needs
+    sixty against the whole attached piece.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id001
+  - rule_yd_100_2_source_chain_rema_attached_gid_fat_piece_sixty
+  - rule_yd_100_2_source_chain_rema_attached_gid_fat_whole_piece_sixty
+- id: claim_yd_100_2_source_chain_attached_gid_fat_leniency
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Peleti, Kereti, Kaf HaChayim, and Pri Megadim record a lenient
+    side because gid fat is rabbinic and some authorities do not extend attached-issur
+    severity to it; Kaf HaChayim also notes that Mechaber does not distinguish attached
+    from unattached here.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id010
+  - rule_yd_100_2_source_chain_peleti_attached_gid_fat_lenient
+  - rule_yd_100_2_source_chain_mechaber_no_attached_fat_distinction
+- id: claim_yd_100_2_source_chain_flea_lost_in_hot_liquid
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: 'Pitchei Teshuva records the Chavot Yair/Fanim Meirot discussion:
+    a flea or small insect lost in hot liquid that cannot be filtered is treated strictly,
+    with dispute over whether its pagum status should have allowed leniency.'
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id011
+  - rule_yd_100_2_source_chain_flea_lost_hot_liquid_forbidden
+  - rule_yd_100_2_source_chain_detestable_insect_broth_dispute_recorded
+- id: claim_yd_100_2_source_chain_gid_source_attribution
+  source_ref: source_chain
+  sefaria_ref: linked YD 100:2 source chain
+  normalized_claim: Be'er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur identify the
+    Bavli and halakhic source chain for gid hanasheh, its no-taste body, its fat/tendrils,
+    and the seif's mixture cases.
+  claim_role: source_chain_expansion
+  certainty: source_chain
+  rules: &id003
+  - rule_yd_100_2_source_chain_source_attribution
+- id: claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3
+  source_ref: ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_3
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:3
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 100:3 supports this
+    source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim
+    apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached
+    to one piece: the attached piece needs sixty against the fat or the pot needs
+    sixty against the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4
+  source_ref: ref_yd_100_2_baer_hetev_on_shulchan_arukh_yoreh_deah_100_4
+  sefaria_ref: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: 'Ba''er Hetev on Shulchan Arukh, Yoreh De''ah 100:4 supports this
+    source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim
+    allow leniency when dissolved gid spilled and sixty status is unknown but a majority
+    of heter is certain; the leniency does not cover a known absence of sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id002
+- id: claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5
+  source_ref: ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_5
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:5
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:5 supports
+    this source-chain claim: Be''er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur
+    identify the Bavli and halakhic source chain for gid hanasheh, its no-taste body,
+    its fat/tendrils, and the seif''s mixture cases.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id003
+- id: claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6
+  source_ref: ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:6 supports
+    this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh,
+    and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and
+    does not prohibit by emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7
+  source_ref: ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_7
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:7
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:7 supports
+    this source-chain claim: The source chain distinguishes gid itself from its fat
+    and tendrils, which do impart taste and require sixty; the gid fat is not counted
+    in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8
+  source_ref: ref_yd_100_2_beer_hagolah_on_shulchan_arukh_yoreh_deah_100_8
+  sefaria_ref: Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 100:8
+  normalized_claim: 'Be''er HaGolah on Shulchan Arukh, Yoreh De''ah 100:8 supports
+    this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and
+    later commentaries hold that dissolved unrecognizable gid loses beriah importance
+    but still requires sixty against its substance because the Torah prohibited the
+    gid itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14
+  source_ref: ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_14
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:14
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:14 supports this
+    source-chain claim: The source chain distinguishes gid itself from its fat and
+    tendrils, which do impart taste and require sixty; the gid fat is not counted
+    in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15
+  source_ref: ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_15
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:15
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:15 supports this
+    source-chain claim: The source chain distinguishes gid itself from its fat and
+    tendrils, which do impart taste and require sixty; the gid fat is not counted
+    in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16
+  source_ref: ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_16
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:16
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:16 supports this
+    source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid
+    case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah
+    despite the no-taste rule.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id007
+- id: claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17
+  source_ref: ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_17
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:17
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:17 supports this
+    source-chain claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid
+    case: recognized gid is lifted and unrecognized gid forbids the pieces as a beriah
+    despite the no-taste rule.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id007
+- id: claim_yd_100_2_chain_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18
+  source_ref: ref_yd_100_2_beur_hagra_on_shulchan_arukh_yoreh_deah_100_18
+  sefaria_ref: Beur HaGra on Shulchan Arukh, Yoreh De'ah 100:18
+  normalized_claim: 'Beur HaGra on Shulchan Arukh, Yoreh De''ah 100:18 supports this
+    source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later
+    commentaries hold that dissolved unrecognizable gid loses beriah importance but
+    still requires sixty against its substance because the Torah prohibited the gid
+    itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_22_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:22:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:22:1 supports
+    this source-chain claim: Shakh, Kaf HaChayim, and Peri Megadim explain that broth
+    taste for a beriah is assessed through filtering; large missing beriah is presumed
+    dissolved, but a small missing beriah may have passed through the strainer.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id008
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_23_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:23:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:23:1 supports
+    this source-chain claim: Shakh and Kaf HaChayim limit the sixty-for-beriah-taste
+    rule to taste-forbidding beriyot such as an impure bird, excluding ants and similarly
+    repulsive insects whose taste is pagum.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id009
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_24_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:24:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:24:1 supports
+    this source-chain claim: The source chain distinguishes gid itself from its fat
+    and tendrils, which do impart taste and require sixty; the gid fat is not counted
+    in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_25_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:25:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:25:1 supports
+    this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri
+    Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat
+    attached to one piece: the attached piece needs sixty against the fat or the pot
+    needs sixty against the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_26_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:26:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:26:1 supports
+    this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri
+    Megadim allow leniency when dissolved gid spilled and sixty status is unknown
+    but a majority of heter is certain; the leniency does not cover a known absence
+    of sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id002
+- id: claim_yd_100_2_chain_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1
+  source_ref: ref_yd_100_2_kaf_hachayim_on_shulchan_arukh_yoreh_deah_100_27_1
+  sefaria_ref: Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 100:27:1
+  normalized_claim: 'Kaf HaChayim on Shulchan Arukh, Yoreh De''ah 100:27:1 supports
+    this source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh,
+    and Yad Avraham anchor that the body of gid hanasheh is like wood for taste and
+    does not prohibit by emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_10
+  source_ref: ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_10
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 100:10
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 100:10 supports this source-chain
+    claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim apply the
+    Rema/Ashkenazic attached-issur and chanan framework to gid fat attached to one
+    piece: the attached piece needs sixty against the fat or the pot needs sixty against
+    the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_kereti_on_shulchan_arukh_yoreh_deah_100_11
+  source_ref: ref_yd_100_2_kereti_on_shulchan_arukh_yoreh_deah_100_11
+  sefaria_ref: Kereti on Shulchan Arukh, Yoreh De'ah 100:11
+  normalized_claim: 'Kereti on Shulchan Arukh, Yoreh De''ah 100:11 supports this source-chain
+    claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim allow leniency
+    when dissolved gid spilled and sixty status is unknown but a majority of heter
+    is certain; the leniency does not cover a known absence of sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id002
+- id: claim_yd_100_2_chain_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6
+  source_ref: ref_yd_100_2_mateh_yehonatan_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: 'Mateh Yehonatan on Shulchan Arukh, Yoreh De''ah 100:6 supports
+    this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and
+    later commentaries hold that dissolved unrecognizable gid loses beriah importance
+    but still requires sixty against its substance because the Torah prohibited the
+    gid itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_5
+  source_ref: ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_5
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 100:5
+  normalized_claim: 'Peleti on Shulchan Arukh, Yoreh De''ah 100:5 supports this source-chain
+    claim: Peleti, Kereti, Kaf HaChayim, and Pri Megadim record a lenient side because
+    gid fat is rabbinic and some authorities do not extend attached-issur severity
+    to it; Kaf HaChayim also notes that Mechaber does not distinguish attached from
+    unattached here.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id010
+- id: claim_yd_100_2_chain_peleti_on_shulchan_arukh_yoreh_deah_100_6
+  source_ref: ref_yd_100_2_peleti_on_shulchan_arukh_yoreh_deah_100_6
+  sefaria_ref: Peleti on Shulchan Arukh, Yoreh De'ah 100:6
+  normalized_claim: 'Peleti on Shulchan Arukh, Yoreh De''ah 100:6 supports this source-chain
+    claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and later commentaries
+    hold that dissolved unrecognizable gid loses beriah importance but still requires
+    sixty against its substance because the Torah prohibited the gid itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1
+  source_ref: ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_4_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:4:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Mishbezot Zahav 100:4:1 supports
+    this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri
+    Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat
+    attached to one piece: the attached piece needs sixty against the fat or the pot
+    needs sixty against the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1
+  source_ref: ref_yd_100_2_peri_megadim_on_yoreh_deah_mishbezot_zahav_100_5_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Mishbezot Zahav 100:5:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Mishbezot Zahav 100:5:1 supports
+    this source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri
+    Megadim allow leniency when dissolved gid spilled and sixty status is unknown
+    but a majority of heter is certain; the leniency does not cover a known absence
+    of sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id002
+- id: claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1
+  source_ref: ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_7_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 100:7:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 100:7:1 supports
+    this source-chain claim: Shakh, Kaf HaChayim, and Peri Megadim explain that broth
+    taste for a beriah is assessed through filtering; large missing beriah is presumed
+    dissolved, but a small missing beriah may have passed through the strainer.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id008
+- id: claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1
+  source_ref: ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_8_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 100:8:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 100:8:1 supports
+    this source-chain claim: Peleti, Kereti, Kaf HaChayim, and Pri Megadim record
+    a lenient side because gid fat is rabbinic and some authorities do not extend
+    attached-issur severity to it; Kaf HaChayim also notes that Mechaber does not
+    distinguish attached from unattached here.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id010
+- id: claim_yd_100_2_chain_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1
+  source_ref: ref_yd_100_2_peri_megadim_on_yoreh_deah_siftei_daat_100_9_1
+  sefaria_ref: Peri Megadim on Yoreh De'ah, Siftei Da'at 100:9:1
+  normalized_claim: 'Peri Megadim on Yoreh De''ah, Siftei Da''at 100:9:1 supports
+    this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and
+    later commentaries hold that dissolved unrecognizable gid loses beriah importance
+    but still requires sixty against its substance because the Torah prohibited the
+    gid itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3
+  source_ref: ref_yd_100_2_pitchei_teshuva_on_shulchan_arukh_yoreh_deah_100_3
+  sefaria_ref: Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah 100:3
+  normalized_claim: 'Pitchei Teshuva on Shulchan Arukh, Yoreh De''ah 100:3 supports
+    this source-chain claim: Pitchei Teshuva records the Chavot Yair/Fanim Meirot
+    discussion: a flea or small insect lost in hot liquid that cannot be filtered
+    is treated strictly, with dispute over whether its pagum status should have allowed
+    leniency.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id011
+- id: claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1
+  source_ref: ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_7_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:7:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 100:7:1 supports
+    this source-chain claim: Shakh and Kaf HaChayim limit the sixty-for-beriah-taste
+    rule to taste-forbidding beriyot such as an impure bird, excluding ants and similarly
+    repulsive insects whose taste is pagum.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id009
+- id: claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1
+  source_ref: ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_8_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:8:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 100:8:1 supports
+    this source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri
+    Megadim apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat
+    attached to one piece: the attached piece needs sixty against the fat or the pot
+    needs sixty against the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1
+  source_ref: ref_yd_100_2_siftei_kohen_on_shulchan_arukh_yoreh_deah_100_9_1
+  sefaria_ref: Siftei Kohen on Shulchan Arukh, Yoreh De'ah 100:9:1
+  normalized_claim: 'Siftei Kohen on Shulchan Arukh, Yoreh De''ah 100:9:1 supports
+    this source-chain claim: Tur, Shakh, Taz, Gra, Yad Avraham, Mateh Yehonatan, and
+    later commentaries hold that dissolved unrecognizable gid loses beriah importance
+    but still requires sixty against its substance because the Torah prohibited the
+    gid itself.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id006
+- id: claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4
+  source_ref: ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_4
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:4
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 100:4 supports this
+    source-chain claim: Taz, Shakh, Baer Hetev, Kaf HaChayim, Kereti, and Pri Megadim
+    apply the Rema/Ashkenazic attached-issur and chanan framework to gid fat attached
+    to one piece: the attached piece needs sixty against the fat or the pot needs
+    sixty against the whole attached piece.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id001
+- id: claim_yd_100_2_chain_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5
+  source_ref: ref_yd_100_2_turei_zahav_on_shulchan_arukh_yoreh_deah_100_5
+  sefaria_ref: Turei Zahav on Shulchan Arukh, Yoreh De'ah 100:5
+  normalized_claim: 'Turei Zahav on Shulchan Arukh, Yoreh De''ah 100:5 supports this
+    source-chain claim: Taz, Baer Hetev, Kaf HaChayim, Kereti, Peleti, and Pri Megadim
+    allow leniency when dissolved gid spilled and sixty status is unknown but a majority
+    of heter is certain; the leniency does not cover a known absence of sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id002
+- id: claim_yd_100_2_chain_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1
+  source_ref: ref_yd_100_2_yad_avraham_on_shulchan_arukh_yoreh_deah_103_1
+  sefaria_ref: Yad Avraham on Shulchan Arukh, Yoreh Deah 103:1
+  normalized_claim: 'Yad Avraham on Shulchan Arukh, Yoreh Deah 103:1 supports this
+    source-chain claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad
+    Avraham anchor that the body of gid hanasheh is like wood for taste and does not
+    prohibit by emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_chullin_100a_1
+  source_ref: ref_yd_100_2_chullin_100a_1
+  sefaria_ref: Chullin 100a:1
+  normalized_claim: 'Chullin 100a:1 supports this source-chain claim: Tur and the
+    Bavli/Rambam chain preserve the seif''s distinction: unrecognized beriah forbids
+    all solids even in a thousand, but broth and recognized-beriah cases are governed
+    by taste and sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id012
+- id: claim_yd_100_2_chain_chullin_92b_11
+  source_ref: ref_yd_100_2_chullin_92b_11
+  sefaria_ref: Chullin 92b:11
+  normalized_claim: 'Chullin 92b:11 supports this source-chain claim: Chullin, Rambam,
+    Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid
+    hanasheh is like wood for taste and does not prohibit by emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_chullin_96b_7
+  source_ref: ref_yd_100_2_chullin_96b_7
+  sefaria_ref: Chullin 96b:7
+  normalized_claim: 'Chullin 96b:7 supports this source-chain claim: Chullin 96b,
+    Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized gid is lifted
+    and unrecognized gid forbids the pieces as a beriah despite the no-taste rule.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id007
+- id: claim_yd_100_2_chain_chullin_97b_10
+  source_ref: ref_yd_100_2_chullin_97b_10
+  sefaria_ref: Chullin 97b:10
+  normalized_claim: 'Chullin 97b:10 supports this source-chain claim: The source chain
+    distinguishes gid itself from its fat and tendrils, which do impart taste and
+    require sixty; the gid fat is not counted in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_chullin_99b_11
+  source_ref: ref_yd_100_2_chullin_99b_11
+  sefaria_ref: Chullin 99b:11
+  normalized_claim: 'Chullin 99b:11 supports this source-chain claim: Chullin, Rambam,
+    Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor that the body of gid
+    hanasheh is like wood for taste and does not prohibit by emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_mishneh_torah_forbidden_foods_15_17
+  source_ref: ref_yd_100_2_mishneh_torah_forbidden_foods_15_17
+  sefaria_ref: Mishneh Torah, Forbidden Foods 15:17
+  normalized_claim: 'Mishneh Torah, Forbidden Foods 15:17 supports this source-chain
+    claim: The source chain distinguishes gid itself from its fat and tendrils, which
+    do impart taste and require sixty; the gid fat is not counted in the sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id005
+- id: claim_yd_100_2_chain_mishneh_torah_forbidden_foods_16_6
+  source_ref: ref_yd_100_2_mishneh_torah_forbidden_foods_16_6
+  sefaria_ref: Mishneh Torah, Forbidden Foods 16:6
+  normalized_claim: 'Mishneh Torah, Forbidden Foods 16:6 supports this source-chain
+    claim: Chullin 96b, Rambam, Tur, and Gra anchor the thigh-with-gid case: recognized
+    gid is lifted and unrecognized gid forbids the pieces as a beriah despite the
+    no-taste rule.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id007
+- id: claim_yd_100_2_chain_sefer_mitzvot_gadol_negative_commandments_139
+  source_ref: ref_yd_100_2_sefer_mitzvot_gadol_negative_commandments_139
+  sefaria_ref: Sefer Mitzvot Gadol, Negative Commandments 139
+  normalized_claim: 'Sefer Mitzvot Gadol, Negative Commandments 139 supports this
+    source-chain claim: Be''er HaGolah, Gra, Chullin, Rambam, SeMaG, and Tur identify
+    the Bavli and halakhic source chain for gid hanasheh, its no-taste body, its fat/tendrils,
+    and the seif''s mixture cases.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id003
+- id: claim_yd_100_2_chain_shulchan_arukh_yoreh_deah_65_9
+  source_ref: ref_yd_100_2_shulchan_arukh_yoreh_deah_65_9
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 65:9
+  normalized_claim: 'Shulchan Arukh, Yoreh De''ah 65:9 supports this source-chain
+    claim: Chullin, Rambam, Shulchan Arukh YD 65:9, Tur, Shakh, and Yad Avraham anchor
+    that the body of gid hanasheh is like wood for taste and does not prohibit by
+    emitted taste.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id004
+- id: claim_yd_100_2_chain_tur_yoreh_deah_100
+  source_ref: ref_yd_100_2_tur_yoreh_deah_100
+  sefaria_ref: Tur, Yoreh De'ah 100
+  normalized_claim: 'Tur, Yoreh De''ah 100 supports this source-chain claim: Tur and
+    the Bavli/Rambam chain preserve the seif''s distinction: unrecognized beriah forbids
+    all solids even in a thousand, but broth and recognized-beriah cases are governed
+    by taste and sixty.'
+  claim_role: selected_source_support
+  certainty: selected_source_text
+  rules: *id012
 open_questions: []

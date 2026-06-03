@@ -1,18 +1,33 @@
-$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_1/boundary.xlog --module-path xlog/programs --memory-mb 16 --stats --stats-format json
 exit_code: 0
 
 [stdout]
 __xlog_query_0
-+------------+----------------------------------+-----------------------------------------------+----------------------------------------------------------+
-| computed_0 | c0                               | computed_2                                    | computed_3                                               |
-+------------+----------------------------------+-----------------------------------------------+----------------------------------------------------------+
-| mechaber   | case_whole_ant_boundary          | beriah_not_nullified_even_in_thousand         | claim_yd_100_1_beriah_not_nullified_even_thousand        |
-| mechaber   | case_forbidden_wheat_grain       | not_beriah_due_lacks_life_status              | claim_yd_100_1_beriah_requires_life_status               |
-| mechaber   | case_kosher_bird_became_neveilah | not_beriah_due_not_originally_forbidden       | claim_yd_100_1_beriah_requires_original_prohibition      |
-| mechaber   | case_stoned_ox                   | not_beriah_due_not_originally_forbidden       | claim_yd_100_1_beriah_requires_original_prohibition      |
-| mechaber   | case_forbidden_fat_piece         | not_beriah_due_not_name_preserving_whole_item | claim_yd_100_1_beriah_requires_name_preserving_wholeness |
-+------------+----------------------------------+-----------------------------------------------+----------------------------------------------------------+
++-----------------+------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------+
+| computed_0      | c0                                       | computed_2                                                       | computed_3                                                           |
++-----------------+------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------+
+| mechaber        | case_forbidden_wheat_grain               | not_beriah_due_lacks_life_status                                 | claim_yd_100_1_beriah_requires_life_status                           |
+| mechaber        | case_kosher_bird_became_neveilah         | not_beriah_due_not_originally_forbidden                          | claim_yd_100_1_beriah_requires_original_prohibition                  |
+| mechaber        | case_stoned_ox                           | not_beriah_due_not_originally_forbidden                          | claim_yd_100_1_beriah_requires_original_prohibition                  |
+| mechaber        | case_forbidden_fat_piece                 | not_beriah_due_not_name_preserving_whole_item                    | claim_yd_100_1_beriah_requires_name_preserving_wholeness             |
+| mechaber        | case_missing_nonvital_limb               | not_beriah_due_not_actually_whole                                | claim_yd_100_1_beriah_requires_actual_wholeness                      |
+| shakh           | case_forbidden_wheat_grain               | wheat_excluded_even_originally_forbidden_due_no_life             | claim_yd_100_1_source_chain_forbidden_wheat_excluded                 |
+| shakh           | case_kosher_bird_became_neveilah         | later_neveilah_or_tereifah_excluded_due_not_originally_forbidden | claim_yd_100_1_source_chain_later_issur_excluded                     |
+| shakh           | case_forbidden_fat_piece                 | chelev_not_beriah_because_name_remains                           | claim_yd_100_1_source_chain_chelev_excluded                          |
+| shakh           | case_missing_nonvital_limb               | missing_limb_even_nonvital_not_beriah                            | claim_yd_100_1_source_chain_missing_limb_excluded                    |
+| shakh           | case_egg_with_blood                      | egg_with_blood_is_not_beriah                                     | claim_yd_100_1_source_chain_egg_with_blood_not_beriah                |
+| kaf_hachayim    | case_stoned_ox                           | stoned_ox_not_beriah_due_later_issur                             | claim_yd_100_1_source_chain_stoned_ox_excluded                       |
+| kaf_hachayim    | case_body_spine_head_loss                | body_spine_or_head_loss_not_beriah                               | claim_yd_100_1_source_chain_body_spine_head_loss_excluded            |
+| kaf_hachayim    | case_spoiled_egg                         | spoiled_egg_permitted_without_beriah_bittul                      | claim_yd_100_1_source_chain_spoiled_egg_permitted                    |
+| kaf_hachayim    | case_safek_beriah                        | safek_beriah_lenient_due_rabbinic_status                         | claim_yd_100_1_source_chain_safek_beriah_lenient                     |
+| talmud          | case_gid_outside_kaf                     | gid_outside_kaf_not_the_forbidden_kaf_gid                        | claim_yd_100_1_source_chain_gid_kaf_only                             |
+| taz             | case_large_ox_only_two_fingers           | large_ox_two_fingerbreadths_insufficient_for_kaf_measure         | claim_yd_100_1_source_chain_gid_width_by_animal_size                 |
+| pitchei_teshuva | case_eiver_less_than_kezayit             | eiver_less_than_kezayit_beriah_status_disputed                   | claim_yd_100_1_source_chain_eiver_less_than_kezayit_dispute          |
+| pitchei_teshuva | case_fruit_born_insect                   | fruit_born_insect_original_prohibition_disputed                  | claim_yd_100_1_source_chain_fruit_ant_original_prohibition_dispute   |
+| yad_avraham     | case_kosher_bird_original_status_dispute | kosher_bird_original_prohibition_status_disputed                 | claim_yd_100_1_source_chain_kosher_bird_original_prohibition_dispute |
+| tur             | case_gid_fat_sixty                       | gid_fat_requires_sixty_though_gid_itself_no_taste                | claim_yd_100_1_source_chain_gid_taste_and_fat                        |
++-----------------+------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------+
 
 [stderr]
-{"total_ms":2871,"strata":[{"stratum":0,"rules":81,"recursive":false,"iterations":1,"duration_ms":2730,"ops":[{"op":"join","calls":11,"duration_ms":2},{"op":"union","calls":81,"duration_ms":2693},{"op":"filter","calls":16,"duration_ms":6},{"op":"scan","calls":92,"duration_ms":19},{"op":"project","calls":5,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":141,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":139},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
-Symbols: 41 interned (2838 bytes)
+{"total_ms":88873,"strata":[{"stratum":0,"rules":784,"recursive":false,"iterations":1,"duration_ms":88592,"ops":[{"op":"union","calls":784,"duration_ms":87974},{"op":"scan","calls":838,"duration_ms":414},{"op":"filter","calls":88,"duration_ms":105},{"op":"project","calls":34,"duration_ms":31},{"op":"join","calls":54,"duration_ms":37}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":280,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":274},{"op":"project","calls":4,"duration_ms":2},{"op":"scan","calls":8,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":16,"output_rows":20}
+Symbols: 616 interned (66181 bytes)

@@ -1,55 +1,28 @@
 slice_id: smicha86_u05_s100_seif_1
-generated_at: '2026-05-27T02:26:33Z'
-validation_model: "real_xlog_scenarios_only"
-machine_validation_implemented_in: "scenario-local XLOG constraints"
+generated_at: '2026-06-03T05:16:03+00:00'
+validation_model: real_xlog_scenarios_only
+machine_validation_implemented_in: scenario-local XLOG constraints
 expected_outputs_are_review_evidence_only: true
-
 scenarios:
-  - id: positive
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_1/positive.xlog
-    purpose: "Whole beriah cases that satisfy the seif's criteria are not nullified even in one thousand, and the Rema whole-kaf gid hanasheh gloss is classified as beriah."
-    source_claims:
-      - claim_yd_100_1_beriah_not_nullified_even_thousand
-      - claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts
-    expected_outputs:
-      - "normative_outcome(mechaber, case_whole_ant_in_thousand, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand)"
-      - "normative_outcome(mechaber, case_whole_unclean_bird_in_thousand, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand)"
-      - "normative_outcome(rema, case_whole_gid_hanasheh_on_kaf, gid_hanasheh_whole_kaf_counts_as_beriah, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts)"
-  - id: negative
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_1/negative.xlog
-    purpose: "Cases missing a required beriah, mixture, whole-gid, or identifiability condition produce no YD 100:1 outcome."
-    source_claims: []
-    expected_outputs: []
-  - id: boundary
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_1/boundary.xlog
-    purpose: "The seif's exclusion requirements distinguish true beriah cases from wheat, later-neveilah bird, stoned ox, and forbidden fat."
-    source_claims:
-      - claim_yd_100_1_beriah_not_nullified_even_thousand
-      - claim_yd_100_1_beriah_requires_life_status
-      - claim_yd_100_1_beriah_requires_original_prohibition
-      - claim_yd_100_1_beriah_requires_name_preserving_wholeness
-    expected_outputs:
-      - "normative_outcome(mechaber, case_whole_ant_boundary, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand)"
-      - "normative_outcome(mechaber, case_forbidden_wheat_grain, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status)"
-      - "normative_outcome(mechaber, case_kosher_bird_became_neveilah, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition)"
-      - "normative_outcome(mechaber, case_stoned_ox, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition)"
-      - "normative_outcome(mechaber, case_forbidden_fat_piece, not_beriah_due_not_name_preserving_whole_item, claim_yd_100_1_beriah_requires_name_preserving_wholeness)"
-  - id: conflict
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_1/conflict.xlog
-    purpose: "A wheat grain can be originally forbidden and present in a thousand-to-one mixture, but lack of life status blocks beriah non-nullification."
-    source_claims:
-      - claim_yd_100_1_beriah_requires_life_status
-    expected_outputs:
-      - "normative_outcome(mechaber, case_wheat_grain_with_thousand_mix, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status)"
-  - id: provenance
-    file: xlog/scenarios/smicha86/u05/yd_100/seif_1/provenance.xlog
-    purpose: "Source claims and rule-support facts are queryable."
-    source_claims:
-      - claim_yd_100_1_beriah_not_nullified_even_thousand
-      - claim_yd_100_1_beriah_requires_life_status
-      - claim_yd_100_1_beriah_requires_original_prohibition
-      - claim_yd_100_1_beriah_requires_name_preserving_wholeness
-      - claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts
-    expected_outputs:
-      - "source_claim(<claim>, ref_yd_100_1, _)"
-      - "supports_claim(<rule>, <claim>)"
+- id: positive
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_1/positive.xlog
+  purpose: Direct beriah/Rema positives plus rabbinic status, source examples, egg
+    chick, cooking-loss, gid-width, and Tur sauce outcomes.
+  expected_output_rows: 16
+- id: negative
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_1/negative.xlog
+  purpose: Incomplete legal conditions produce no YD 100:1 normative outcomes.
+  expected_output_rows: 0
+- id: boundary
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_1/boundary.xlog
+  purpose: Wheat, later-neveilah, stoned ox, chelev, missing-limb, egg-blood, safek,
+    gid-location, and dispute boundaries.
+  expected_output_rows: 20
+- id: conflict
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_1/conflict.xlog
+  purpose: Explicit source-chain disputes are queryable as conflict facts.
+  expected_output_rows: 5
+- id: provenance
+  file: xlog/scenarios/smicha86/u05/yd_100/seif_1/provenance.xlog
+  purpose: All source claims and support edges are queryable.
+  expected_output_rows: 246

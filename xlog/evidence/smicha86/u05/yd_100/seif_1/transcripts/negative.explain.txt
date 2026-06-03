@@ -4,22 +4,22 @@ exit_code: 0
 [stdout]
 {
   "parse": {
-    "statements": 27,
+    "statements": 32,
     "cache_hits": 0,
-    "cache_misses": 27
+    "cache_misses": 32
   },
   "ast": {
-    "rules": 22,
+    "rules": 24,
     "queries": 1,
     "prob_queries": 0
   },
   "stratification": {
     "status": "ok",
-    "strata": 1
+    "strata": 2
   },
   "rir": {
     "status": "ok",
-    "sccs": 7
+    "sccs": 10
   },
   "optimizer": {
     "status": "ok",
@@ -186,57 +186,75 @@ exit_code: 0
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:16:7f58c794d8b3b6f3",
-      "head": "item(case_gid_on_kaf_not_whole)",
+      "rule_id": "rule:source:16:be911a29cb1fe767",
+      "head": "item(case_gid_not_whole_without_kaf_marker)",
       "source_kind": "source",
       "source_span": "rule_index:16",
-      "generation_trace_hash": "7f58c794d8b3b6f3",
+      "generation_trace_hash": "be911a29cb1fe767",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:17:bd6fbff8fd59b58b",
-      "head": "legal_category(case_gid_on_kaf_not_whole, gid_hanasheh)",
+      "rule_id": "rule:source:17:6b95f2e7c427162b",
+      "head": "legal_category(case_gid_not_whole_without_kaf_marker, gid_hanasheh)",
       "source_kind": "source",
       "source_span": "rule_index:17",
-      "generation_trace_hash": "bd6fbff8fd59b58b",
+      "generation_trace_hash": "6b95f2e7c427162b",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:18:f922a395f195c1d8",
-      "head": "legal_category(case_gid_on_kaf_not_whole, kaf_femur_location)",
+      "rule_id": "rule:source:18:90398e8ab42ce3ce",
+      "head": "legal_category(case_gid_not_whole_without_kaf_marker, four_fingerbreadths_width)",
       "source_kind": "source",
       "source_span": "rule_index:18",
-      "generation_trace_hash": "f922a395f195c1d8",
+      "generation_trace_hash": "90398e8ab42ce3ce",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:19:66576cae7b5a23ee",
-      "head": "legal_category(case_gid_on_kaf_not_whole, four_fingerbreadths_width)",
+      "rule_id": "rule:source:19:4f145d745d04d39b",
+      "head": "item(case_safek_without_rabbinic_uncertainty)",
       "source_kind": "source",
       "source_span": "rule_index:19",
-      "generation_trace_hash": "66576cae7b5a23ee",
+      "generation_trace_hash": "4f145d745d04d39b",
       "support_relation_ids": [],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:20:c0397aac5ecb52aa",
-      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "rule_id": "rule:source:20:ceb22908acff17d2",
+      "head": "legal_category(case_safek_without_rabbinic_uncertainty, safek_beriah)",
       "source_kind": "source",
       "source_span": "rule_index:20",
+      "generation_trace_hash": "ceb22908acff17d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
       "generation_trace_hash": "c0397aac5ecb52aa",
       "support_relation_ids": ["normative_outcome"],
       "counterexample_relation_ids": []
     },
     {
-      "rule_id": "rule:source:21:f9d12aba7ede03d5",
+      "rule_id": "rule:source:22:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:a5fa9ffa626742dc",
       "head": "unexpected_normative(World, Item, Outcome, Claim)",
       "source_kind": "source",
-      "source_span": "rule_index:21",
-      "generation_trace_hash": "f9d12aba7ede03d5",
-      "support_relation_ids": ["actual_normative"],
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
       "counterexample_relation_ids": []
     }
   ]

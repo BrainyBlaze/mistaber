@@ -21,18 +21,71 @@ pred normative_outcome(world, item, outcome, source_claim).
 pred conflict(source_claim, source_claim, symbol).
 
 source_ref(ref_yd_99_2, "Shulchan Arukh, Yoreh De'ah 99:2").
+source_ref(ref_yd_99_2_tur, "Tur, Yoreh De'ah 99:1").
+source_ref(ref_yd_99_2_baer_hetev_4, "Ba'er Hetev on Shulchan Arukh, Yoreh De'ah 99:4").
+source_ref(ref_yd_99_2_kaf_12, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:12:1").
+source_ref(ref_yd_99_2_kaf_13, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:13:1").
+source_ref(ref_yd_99_2_kaf_14, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:14:1").
+source_ref(ref_yd_99_2_kaf_15, "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 99:15:1").
+source_ref(ref_yd_99_2_yad_2, "Yad Avraham on Shulchan Arukh, Yoreh Deah 99:2").
+source_ref(ref_yd_99_2_yad_3, "Yad Avraham on Shulchan Arukh, Yoreh Deah 99:3").
+source_ref(ref_yd_99_2_yad_69_10, "Yad Avraham on Shulchan Arukh, Yoreh Deah 69:10").
+source_ref(ref_yd_99_2_gra_4, "Beur HaGra on Shulchan Arukh, Yoreh De'ah 99:4").
+source_ref(ref_yd_99_2_beer_hagolah_4, "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 99:4").
+source_ref(ref_yd_99_2_mateh_1, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 99:1").
+source_ref(ref_yd_99_2_mateh_2, "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah 99:2").
 
-source_claim(claim_yd_99_2_raw_neveilah_bones_join_heter, ref_yd_99_2, "The YD 99:1 rule that forbidden bones join the permitted food applies only when the neveilah piece was raw before falling into the heter pot.").
+source_claim(claim_yd_99_2_raw_neveilah_bones_join_heter, ref_yd_99_2, "The YD 99:1 rule that forbidden bones join the permitted food applies when the neveilah piece falls into the heter pot while raw.").
 source_claim(claim_yd_99_2_cooked_neveilah_bones_join_issur, ref_yd_99_2, "When the neveilah piece was cooked alone before falling into the heter pot, its bones join the prohibited side because they absorbed prohibited meat.").
+source_claim(claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat, ref_yd_99_2_tur, "Tur, Ba'er Hetev, and Kaf HaChayim explain that sixty against the remaining meat alone is insufficient because some meat may have diminished and entered the bones during the first cooking.").
+source_claim(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure, ref_yd_99_2_mateh_1, "Mateh Yehonatan records that if the original raw meat amount was known, sixty against that known meat amount suffices without separately measuring the bones under the non-chanan bone-shell analysis.").
+source_claim(claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, ref_yd_99_2_kaf_13, "Kaf HaChayim records the Ashkenazi chanan practice that still requires sixty against the absorbed bones because the gravy became chanan and entered the bones.").
+source_claim(claim_yd_99_2_source_chain_cooked_with_other_issur_pieces, ref_yd_99_2_kaf_14, "If the neveilah piece was first cooked with other prohibited pieces, its bones join the issur count even if its own raw meat amount was seen, because other issur may have entered those bones.").
+source_claim(claim_yd_99_2_source_chain_salted_alone_bones_join_issur, ref_yd_99_2_kaf_15, "A neveilah salted alone before falling is treated like one cooked alone: salt caused its bones to absorb issur and they join the prohibited side.").
+source_claim(claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter, ref_yd_99_2_kaf_15, "If the neveilah was not salted alone first but is salted now together with heter, the forbidden bones join the permitted side like the raw cooking case.").
+source_claim(claim_yd_99_2_source_chain_absorbed_bones_also_join_heter, ref_yd_99_2_yad_2, "Yad Avraham cites a side view that absorbed bones can also join the permitted side under the no-chanan analysis for bone absorption.").
+source_claim(claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption, ref_yd_99_2_yad_3, "Yad Avraham limits full salt absorption to soft bones with marrow that can absorb through and through.").
+source_claim(claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, ref_yd_99_2_yad_3, "For dry bones without marrow, Yad Avraham treats salting like a bone utensil that absorbs only a peel-depth measure rather than the whole bone.").
+source_claim(claim_yd_99_2_source_chain_pot_absorption_basis, ref_yd_99_2_gra_4, "Gra grounds the cooked-alone rule in the pot-absorption sugyot: a prior cooking can give taste into the vessel-like bone body.").
 
 supports_claim(rule_yd_99_2_raw_neveilah_bones_join_heter, claim_yd_99_2_raw_neveilah_bones_join_heter).
 supports_claim(rule_yd_99_2_cooked_neveilah_bones_join_issur, claim_yd_99_2_cooked_neveilah_bones_join_issur).
+supports_claim(rule_yd_99_2_source_chain_measure_bones_possible_diminished_meat, claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat).
+supports_claim(rule_yd_99_2_source_chain_known_meat_amount_no_bone_measure, claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure).
+supports_claim(rule_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure).
+supports_claim(rule_yd_99_2_source_chain_cooked_with_other_issur_pieces, claim_yd_99_2_source_chain_cooked_with_other_issur_pieces).
+supports_claim(rule_yd_99_2_source_chain_salted_alone_bones_join_issur, claim_yd_99_2_source_chain_salted_alone_bones_join_issur).
+supports_claim(rule_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter, claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter).
+supports_claim(rule_yd_99_2_source_chain_absorbed_bones_also_join_heter, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter).
+supports_claim(rule_yd_99_2_source_chain_salted_marrow_bones_full_absorption, claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption).
+supports_claim(rule_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only).
+supports_claim(rule_yd_99_2_source_chain_pot_absorption_basis, claim_yd_99_2_source_chain_pot_absorption_basis).
 
 authority(mechaber).
+authority(source_chain).
+authority(ashkenazi_practice).
+authority(yad_avraham).
+authority(mateh_yehonatan).
+authority(gra).
 world(mechaber).
+world(source_chain).
+world(ashkenazi_practice).
+world(yad_avraham).
+world(mateh_yehonatan).
+world(gra).
 
 holds_in(mechaber, mechaber, claim_yd_99_2_raw_neveilah_bones_join_heter).
 holds_in(mechaber, mechaber, claim_yd_99_2_cooked_neveilah_bones_join_issur).
+holds_in(source_chain, source_chain, claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat).
+holds_in(mateh_yehonatan, mateh_yehonatan, claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure).
+holds_in(ashkenazi_practice, ashkenazi_practice, claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure).
+holds_in(source_chain, source_chain, claim_yd_99_2_source_chain_cooked_with_other_issur_pieces).
+holds_in(source_chain, source_chain, claim_yd_99_2_source_chain_salted_alone_bones_join_issur).
+holds_in(source_chain, source_chain, claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter).
+holds_in(yad_avraham, yad_avraham, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter).
+holds_in(yad_avraham, yad_avraham, claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption).
+holds_in(yad_avraham, yad_avraham, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only).
+holds_in(gra, gra, claim_yd_99_2_source_chain_pot_absorption_basis).
 
 condition(claim_yd_99_2_raw_neveilah_bones_join_heter, raw_neveilah_piece).
 condition(claim_yd_99_2_raw_neveilah_bones_join_heter, falls_into_heter_pot).
@@ -41,6 +94,24 @@ condition(claim_yd_99_2_cooked_neveilah_bones_join_issur, neveilah_piece_cooked_
 condition(claim_yd_99_2_cooked_neveilah_bones_join_issur, falls_into_heter_pot).
 condition(claim_yd_99_2_cooked_neveilah_bones_join_issur, forbidden_bones_present).
 condition(claim_yd_99_2_cooked_neveilah_bones_join_issur, bones_absorbed_neveilah_meat).
+condition(claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat, meat_may_have_diminished_into_bones).
+condition(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure, known_original_neveilah_meat_amount).
+condition(claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, ashkenazi_chanan_practice).
+condition(claim_yd_99_2_source_chain_cooked_with_other_issur_pieces, cooked_first_with_other_issur_pieces).
+condition(claim_yd_99_2_source_chain_salted_alone_bones_join_issur, salted_neveilah_alone_first).
+condition(claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter, salted_now_with_heter_not_salted_alone_first).
+condition(claim_yd_99_2_source_chain_absorbed_bones_also_join_heter, no_chanan_for_bone_absorption).
+condition(claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption, marrow_or_soft_bones_present).
+condition(claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, dry_bone_without_marrow).
+condition(claim_yd_99_2_source_chain_pot_absorption_basis, pot_absorption_basis_context).
+
+exception_to(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure, claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat).
+exception_to(claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure).
+exception_to(claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, claim_yd_99_2_source_chain_salted_alone_bones_join_issur).
+
+conflict(claim_yd_99_2_cooked_neveilah_bones_join_issur, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter, absorbed_bone_counting_side_opinion).
+conflict(claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure, claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure, known_measure_chanan_practice_dispute).
+conflict(claim_yd_99_2_source_chain_salted_alone_bones_join_issur, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only, salted_bone_absorption_scope_dispute).
 
 normative_outcome(mechaber, Case, raw_forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_2_raw_neveilah_bones_join_heter) :-
   legal_category(Case, raw_neveilah_piece),
@@ -52,3 +123,63 @@ normative_outcome(mechaber, Case, cooked_forbidden_bones_join_issur_due_absorpti
   legal_category(Case, falls_into_heter_pot),
   legal_category(Case, forbidden_bones_present),
   legal_category(Case, bones_absorbed_neveilah_meat).
+
+normative_outcome(source_chain, Case, measure_bones_because_meat_may_have_diminished, claim_yd_99_2_source_chain_measure_bones_possible_diminished_meat) :-
+  legal_category(Case, neveilah_piece_cooked_alone_first),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot),
+  legal_category(Case, meat_may_have_diminished_into_bones).
+
+normative_outcome(mateh_yehonatan, Case, known_original_meat_measure_suffices_without_bone_measure, claim_yd_99_2_source_chain_known_meat_amount_no_bone_measure) :-
+  legal_category(Case, neveilah_piece_cooked_alone_first),
+  legal_category(Case, known_original_neveilah_meat_amount),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(ashkenazi_practice, Case, chanan_requires_sixty_against_absorbed_bones, claim_yd_99_2_source_chain_ashkenazi_chanan_requires_bone_measure) :-
+  legal_category(Case, neveilah_piece_cooked_alone_first),
+  legal_category(Case, known_original_neveilah_meat_amount),
+  legal_category(Case, ashkenazi_chanan_practice),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(source_chain, Case, other_issur_cooking_makes_bones_join_issur, claim_yd_99_2_source_chain_cooked_with_other_issur_pieces) :-
+  legal_category(Case, cooked_first_with_other_issur_pieces),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(source_chain, Case, salted_alone_bones_join_issur_like_cooked, claim_yd_99_2_source_chain_salted_alone_bones_join_issur) :-
+  legal_category(Case, salted_neveilah_alone_first),
+  legal_category(Case, marrow_or_soft_bones_present),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(source_chain, Case, salted_now_with_heter_bones_join_heter, claim_yd_99_2_source_chain_salted_now_with_heter_bones_join_heter) :-
+  legal_category(Case, salted_now_with_heter_not_salted_alone_first),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(yad_avraham, Case, salted_marrow_bones_absorb_through_and_join_issur, claim_yd_99_2_source_chain_salted_marrow_bones_full_absorption) :-
+  legal_category(Case, salted_neveilah_alone_first),
+  legal_category(Case, marrow_or_soft_bones_present),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(yad_avraham, Case, absorbed_bones_also_join_heter_without_chanan, claim_yd_99_2_source_chain_absorbed_bones_also_join_heter) :-
+  legal_category(Case, neveilah_piece_cooked_alone_first),
+  legal_category(Case, bones_absorbed_neveilah_meat),
+  legal_category(Case, no_chanan_for_bone_absorption),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(yad_avraham, Case, salted_nonmarrow_bone_needs_only_peel_measure, claim_yd_99_2_source_chain_salted_nonmarrow_bone_peel_only) :-
+  legal_category(Case, salted_neveilah_alone_first),
+  legal_category(Case, dry_bone_without_marrow),
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(gra, Case, prior_cooking_absorption_basis, claim_yd_99_2_source_chain_pot_absorption_basis) :-
+  legal_category(Case, pot_absorption_basis_context),
+  legal_category(Case, neveilah_piece_cooked_alone_first),
+  legal_category(Case, bones_absorbed_neveilah_meat),
+  legal_category(Case, falls_into_heter_pot).
