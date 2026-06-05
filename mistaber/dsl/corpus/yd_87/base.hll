@@ -66,6 +66,7 @@ mixture_has_basar(M, BType) :-
 @encoding_note("ED-87-4-002: chalav_isha excluded from mixture_has_chalav via not food_type(F, chalav_isha). subcategory(chalav_isha, chalav) is retained for taxonomy integrity, but Chullin 113b exempts chalav isha from d'oraita basar bechalav. The guard prevents transitive food_type propagation from triggering is_beheima_chalav_mixture.")
 @encoding_note("ED-87-6-002 (guard extension): chalav_zachar_behema, chalav_zachar_adam, chalav_meitah, mei_chalav_thin are subcategories of chalav (taxonomy), but seif 6 assigns them independent normative rules. Guards here prevent transitive food_type(F, chalav) propagation from triggering d'oraita is_beheima_chalav_mixture for these non-qualifying types.")
 @encoding_note("ED-87-8-002 (guard extension): nasiyovei_d_chalva is guarded out of mixture_has_chalav to enable dedicated seif_8 detection via is_nasiyovei_chalav_mixture. nasiyovei IS d'oraita with beheima, but its rules carry a distinct makor chain (Rosh/BY 87:7/SA 87:8/PMG SD 87:23) and machloket annotation (Tosafot/Behag/Pri Chadash = d'rabanan) that require explicit rule blocks in seif_8.hll.")
+@encoding_note("ED-87-9-003 (guard extension): chalav_keivah, chalav_keivah_karush, chalav_keivah_tzalul are guarded out of mixture_has_chalav to enable dedicated seif_9 detection via is_chalav_keivah_mixture / is_chalav_keivah_tzalul_mixture. Mechaber (Rif/Rambam): keivah milk is pirsha — NOT halachic chalav at all. Rema (Rabbenu Tam): tzalul IS chalav mamash but handled by explicit issur rules in seif_9.hll, not by the general BB machinery. This ensures Mechaber-world heter fires cleanly without a conflicting is_beheima_chalav_mixture trigger.")
 % CWA default: chalav is assumed tahor unless explicitly asserted tamei.
 % Scenario facts that omit kashrut_status get this derived fact so mixture_has_chalav
 % still fires for ordinary test fixtures. Explicit kashrut_status(F,tamei) overrides.
@@ -88,7 +89,10 @@ mixture_has_chalav(M) :-
     not food_type(F, chalav_zachar_adam),
     not food_type(F, chalav_meitah),
     not food_type(F, mei_chalav_thin),
-    not food_type(F, nasiyovei_d_chalva).
+    not food_type(F, nasiyovei_d_chalva),
+    not food_type(F, chalav_keivah),
+    not food_type(F, chalav_keivah_karush),
+    not food_type(F, chalav_keivah_tzalul).
 
 % General detection: mixture has some kind of basar
 mixture_has_any_basar(M) :- mixture_has_basar(M, _).

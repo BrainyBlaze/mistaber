@@ -1,0 +1,87 @@
+reference: "YD:87:9"
+encoded_at: "2026-06-04"
+
+mappings:
+  - statement_id: s1
+    type: CLASSIFICATION
+    rule_ids: []
+    predicate: "food_category_declaration"
+    world: base
+    notes: "chalav_keivah = pirsha (not halachic chalav) — encoded as new food_category isolated from mixture_has_chalav. No rule ID needed; this is a structural/ontological declaration."
+
+  - statement_id: s2
+    type: HETER
+    rule_ids:
+      - r_keivah_mechaber_heter_bishul
+      - r_keivah_mechaber_heter_achiila
+      - r_keivah_mechaber_heter_hanaah
+    predicate: "heter"
+    world: mechaber
+    authority: "mechaber (Rif/Rambam)"
+    notes: "Mechaber: mutar for bishul, achiila, hanaah — applies to both karush and tzalul. SA text: 'mutar levashel bo basar afilu b'tzalul shebah'."
+
+  - statement_id: s3
+    type: ISSUR
+    rule_ids:
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+    predicate: "issur"
+    world: rema
+    authority: "rema (Rabbenu Tam/Rosh)"
+    madrega: d_oraita
+    machloket: true
+    notes: "Rema: tzalul = chalav mamash → issur d'oraita with beheima. SA gloss: 'vechen nohagim'. Taz sk7 confirms Rema follows Rabbenu Tam."
+
+  - statement_id: s3b
+    type: HETER
+    rule_ids:
+      - r_rema_keivah_karush_heter
+    predicate: "heter"
+    world: rema
+    authority: "rema (Rabbenu Tam)"
+    notes: "Rema: karush = pirsha (not chalav) → heter. Rema agrees with Mechaber for the congealed state."
+
+  - statement_id: s4
+    type: MINHAG
+    rule_ids:
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+    predicate: "annotation"
+    world: rema
+    notes: "Rema gloss 'vechen nohagim' encoded as the issur rules themselves (Ashkenazi minhag = follow Rabbenu Tam = treat tzalul as assur). Not a separate rule — the minhag IS the issur rule."
+
+decision_hll_refs:
+  ED-87-9-001:
+    hll_refs:
+      - file: "dsl/corpus/yd_87/seif_9.hll"
+        note: "@encoding_note at rule r_keivah_mechaber_heter_bishul"
+  ED-87-9-002:
+    hll_refs:
+      - file: "dsl/corpus/yd_87/seif_9.hll"
+        note: "@encoding_note at file header, karush/tzalul predicate declarations"
+  ED-87-9-003:
+    hll_refs:
+      - file: "dsl/corpus/yd_87/seif_9.hll"
+        note: "@encoding_note at file header category section"
+      - file: "dsl/corpus/yd_87/base.hll"
+        note: "@encoding_note for ED-87-9-003 guard extension"
+  ED-87-9-004:
+    hll_refs:
+      - file: "dsl/corpus/yd_87/seif_9.hll"
+        note: "@encoding_note at r_rema_keivah_karush_heter and r_rema_keivah_tzalul_issur_bishul"
+
+compile_results:
+  status: passed
+  warnings: 0
+  rules_compiled: 6
+  worlds_referenced: [mechaber, rema]
+  new_predicates: 7
+  new_enum_values: 3
+  build_command: "python -m mistaber.dsl.build"
+
+test_results:
+  total: 22
+  passed: 22
+  failed: 0
+  duration_s: 89.71
+  test_file: ".mistaber-artifacts/tests/test_yd_87_9.py"

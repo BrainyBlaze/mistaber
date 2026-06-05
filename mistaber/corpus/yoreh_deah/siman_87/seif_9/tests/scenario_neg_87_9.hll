@@ -1,0 +1,14 @@
+% scenario_neg_87_9.hll
+% Negative test: Beheima + karush keivah milk → both Mechaber and Rema: heter
+
+food(beef_chunk).
+food_type(beef_chunk, beheima).
+food(karush_keivah_milk).
+food_type(karush_keivah_milk, chalav_keivah_karush).
+mixture(m2).
+contains(m2, beef_chunk).
+contains(m2, karush_keivah_milk).
+
+@show(is_chalav_keivah_karush_mixture/1)
+@show(is_chalav_keivah_mixture/1)
+@show(asserts/2)

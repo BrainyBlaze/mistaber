@@ -164,6 +164,9 @@ enum_value(food_category, mei_chalav_thin).
 enum_value(food_category, dam).
 enum_value(food_category, non_basar_behema_part).
 enum_value(food_category, nasiyovei_d_chalva).
+enum_value(food_category, chalav_keivah).
+enum_value(food_category, chalav_keivah_karush).
+enum_value(food_category, chalav_keivah_tzalul).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -632,6 +635,10 @@ predicate_def(is_nasiyovei_chalav_mixture, 1, true, "Beheima meat with nasiyovei
 predicate_def(is_nasiyovei_of_mixture, 1, true, "Poultry meat with nasiyovei d'chalva — d'rabanan. SA 87:8 is silent on of; follows 87:3 boundary: of+chalav=d'rabanan → of+nasiyovei=d'rabanan.").
 predicate_def(is_nasiyovei_chaya_mixture, 1, true, "Chaya meat with nasiyovei d'chalva — d'rabanan. Follows 87:3 boundary for chaya+chalav.").
 predicate_def(rema_of_exempt_nasiyovei, 1, true, "Of+nasiyovei exempt from marit ayin issur per Rema principle (consistent with seif_4 r_of_rema_marit_exempt)").
+predicate_def(mixture_has_chalav_keivah, 1, true, "Mixture contains chalav keivah (milk found in abomasum — SA YD 87:9). Not halachic chalav per Mechaber/Rif/Rambam (pirsha). Tzalul = chalav mamash per Rema/Rabbenu Tam.").
+predicate_def(is_chalav_keivah_mixture, 1, true, "Beheima meat with any chalav keivah (karush or tzalul or unspecified). Mechaber: heter (pirsha, not chalav). Rema: depends on state.").
+predicate_def(is_chalav_keivah_karush_mixture, 1, true, "Beheima meat with congealed (karush) keivah milk. Mutar per all positions: Mechaber (pirsha) and Rema/Rabbenu Tam (karush = not chalav).").
+predicate_def(is_chalav_keivah_tzalul_mixture, 1, true, "Beheima meat with liquid (tzalul) keivah milk. Mechaber: heter (pirsha). Rema/Rabbenu Tam: issur d'oraita (tzalul = chalav mamash). Kaf HaChayim sk75: even Sefardim should be stringent bedieved.").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1270,6 +1277,10 @@ predicate_arg(is_nasiyovei_chalav_mixture, 1, mixture).
 predicate_arg(is_nasiyovei_of_mixture, 1, mixture).
 predicate_arg(is_nasiyovei_chaya_mixture, 1, mixture).
 predicate_arg(rema_of_exempt_nasiyovei, 1, mixture).
+predicate_arg(mixture_has_chalav_keivah, 1, mixture).
+predicate_arg(is_chalav_keivah_mixture, 1, mixture).
+predicate_arg(is_chalav_keivah_karush_mixture, 1, mixture).
+predicate_arg(is_chalav_keivah_tzalul_mixture, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1635,6 +1646,10 @@ predicate_hebrew(is_nasiyovei_chalav_mixture, "תערובת_בהמה_נסיוב�
 predicate_hebrew(is_nasiyovei_of_mixture, "תערובת_עוף_נסיובי").
 predicate_hebrew(is_nasiyovei_chaya_mixture, "תערובת_חיה_נסיובי").
 predicate_hebrew(rema_of_exempt_nasiyovei, "פטור_עוף_נסיובי_מ_מראית_עין").
+predicate_hebrew(mixture_has_chalav_keivah, "תערובת_חלב_קיבה").
+predicate_hebrew(is_chalav_keivah_mixture, "תערובת_בשר_חלב_קיבה").
+predicate_hebrew(is_chalav_keivah_karush_mixture, "תערובת_בשר_חלב_קיבה_קרוש").
+predicate_hebrew(is_chalav_keivah_tzalul_mixture, "תערובת_בשר_חלב_קיבה_צלול").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1795,6 +1810,10 @@ predicate_derived(is_nasiyovei_chalav_mixture).
 predicate_derived(is_nasiyovei_of_mixture).
 predicate_derived(is_nasiyovei_chaya_mixture).
 predicate_derived(rema_of_exempt_nasiyovei).
+predicate_derived(mixture_has_chalav_keivah).
+predicate_derived(is_chalav_keivah_mixture).
+predicate_derived(is_chalav_keivah_karush_mixture).
+predicate_derived(is_chalav_keivah_tzalul_mixture).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
