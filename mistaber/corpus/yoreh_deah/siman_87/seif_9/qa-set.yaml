@@ -1,0 +1,160 @@
+reference: "YD 87:9"
+session_id: "25cead40-9e54-4376-9290-2158099a5ccd"
+approved_by: "RNekhoda"
+approved_at: "2026-06-04"
+attested_by: "RNekhoda"
+attested_at: "2026-06-04"
+
+coverage_intent:
+  topics_covered:
+    - "Mechaber (Rif/Rambam): chalav_keivah = pirsha — mutar bishul/achiila/hanaah"
+    - "Rema (Rabbenu Tam): tzalul = chalav mamash — issur d'oraita"
+    - "Both agree: karush = pirsha — mutar"
+    - "Tzalul-she-nikrash: congealed tzalul retains tzalul status"
+    - "Mechaber achiila/hanaah: derived from not-chalav classification"
+    - "Sefardi practical (bedieved): Kaf HaChayim machmir for tzalul"
+    - "Guard regression: regular chalav+beheima still triggers BB"
+    - "Chalav mamash vs chalav shechuta: AH 87:35 / Rema logic"
+    - "Unknown state (system): Rema world emits no normative assertion"
+    - "Shach l'chatchila: karush assur due to mara'it ayin"
+    - "Shach bedieved: karush mutar (Rabbenu Tam baseline)"
+  decisions_covered:
+    - "ED-87-9-001"
+    - "ED-87-9-002"
+    - "ED-87-9-003"
+    - "ED-87-9-004"
+  user_completeness_attestation: >
+    Все ключевые случаи сеифа 87:9 охвачены: позиция Мехабера (пирша — мутар),
+    позиция Рема (цалуль — де-орайта, карош — мутар), цалуль-ше-никраш (Q004),
+    вывод ахилы/ханаи из классификации (Q005), практика сефардим по Каф а-Хаим (Q006),
+    системный тест неизвестного состояния (Q009), позиция Шаха лехатхила/бедиэвад
+    (Q010-Q011), концепция халав мамаш vs халав шхута (Q008), гард-регрессия (Q007).
+
+questions:
+  - id: "q001"
+    question: "Можно ли по Мехаберу варить мясо beheima в цалуль (жидком) молоке из сычуга?"
+    expected_answer: >
+      Да, разрешено. Мехабер (вслед за Рифом и Рамбамом) считает молоко кейвы пиршой,
+      а не халавом, поэтому запрет басар бе-халав не возникает. Арух а-Шульхан 87:35
+      подчёркивает, что по этому мнению разрешение действует даже на уровне де-рабанан.
+    sources: ["SA YD 87:9", "Chullin 116b", "AH 87:35"]
+    decisions: ["ED-87-9-001"]
+    world: mechaber
+    scenario_file: "scenario_q001_87_9.hll"
+
+  - id: "q002"
+    question: "По Рема: запрещено ли варить мясо beheima в цалуль молоке из сычуга? Каков уровень запрета?"
+    expected_answer: >
+      Да, запрещено. Рема следует Рабейну Таму: цалуль считается полноценным халавом
+      (халав мамаш), а не пиршой. Поэтому мясо бехемы, сваренное с цалулем, подпадает
+      под обычный иссур басар бе-халав де-орайта.
+    sources: ["SA YD 87:9 Rema gloss", "Taz sk7", "AH 87:35"]
+    decisions: ["ED-87-9-004"]
+    world: rema
+    scenario_file: "scenario_q002_87_9.hll"
+
+  - id: "q003"
+    question: "Согласны ли и Мехабер, и Рема, что карош (свернувшееся) молоко сычуга разрешено?"
+    expected_answer: >
+      Да. Мехабер считает карош пиршой (как и цалуль). Рема, следуя Рабейну Таму,
+      также считает карош пиршой (в отличие от цалуля). Поэтому варка, употребление
+      и получение выгоды разрешены по обеим позициям.
+    sources: ["SA YD 87:9", "Taz sk7", "Shach sk25", "AH 87:35"]
+    decisions: ["ED-87-9-002", "ED-87-9-004"]
+    world: both
+    scenario_file: "scenario_q003_87_9.hll"
+
+  - id: "q004"
+    question: "Молоко в сычуге было жидким (цалуль), но затем свернулось. Можно ли по Рема варить в нём мясо beheima?"
+    expected_answer: >
+      Нет, запрещено. По Рема жидкое молоко из сычуга, которое позже свернулось,
+      сохраняет статус цалуля. Правило Рашба (через Шах sk25): цалуль ше-никраш —
+      дин цалуль. Физическое свёртывание не меняет халахического статуса — остаётся
+      иссур де-орайта.
+    sources: ["Shach sk25", "Rashba via BY"]
+    decisions: ["ED-87-9-004"]
+    world: rema
+    scenario_file: "scenario_q004_87_9.hll"
+
+  - id: "q005"
+    question: "По Мехаберу: разрешено ли есть (ахила) и получать выгоду (ханаа) от смеси мяса beheima с молоком кейвы?"
+    expected_answer: >
+      Да, разрешено. Мехабер считает молоко кейвы не халавом, а пиршой. Поэтому запрет
+      басар бе-халав не возникает, и разрешены не только бишуль, но также ахила и ханаа.
+      Текст сеифа явно упоминает только бишуль — ахила и ханаа выводятся из онтологической
+      позиции айно халав.
+    sources: ["SA YD 87:9", "AH 87:35"]
+    decisions: ["ED-87-9-001", "ED-87-9-003"]
+    world: mechaber
+    scenario_file: "scenario_q005_87_9.hll"
+
+  - id: "q006"
+    question: "Практически: если сефард бедиэвад сварил мясо beheima в цалуль молоке кейвы — можно ли её есть?"
+    expected_answer: >
+      По Мехаберу — да, можно. Однако Каф а-Хаим (sk75) пишет: поскольку большинство
+      поским запрещают даже карош (כיון שרבו האוסרים אפילו בקרוש), следует быть махмир
+      для цалуля даже бедиэвад — даже для сефардов.
+    sources: ["SA YD 87:9", "Kaf HaChayim 87:75"]
+    decisions: ["ED-87-9-001"]
+    world: mechaber
+    scenario_file: "scenario_q006_87_9.hll"
+
+  - id: "q007"
+    question: "Гард-тест: после добавления chalav_keivah в онтологию — остаётся ли в силе де-орайта запрет для обычного халава с мясом beheima?"
+    expected_answer: >
+      Да, обычный халав (не chalav_keivah) в смеси с мясом бехемы по-прежнему образует
+      смесь басар бе-халав де-орайта. Изоляция chalav_keivah через гард в base.hll не
+      затрагивает предикат mixture_has_chalav для обычного халава.
+    sources: ["SA YD 87:1", "base.hll ED-87-9-003 guard"]
+    decisions: ["ED-87-9-003"]
+    world: mechaber
+    scenario_file: "scenario_q007_87_9.hll"
+
+  - id: "q008"
+    question: "Почему Рема считает цалуль халав мамаш, а не халав шхута (с его смягчением)?"
+    expected_answer: >
+      Рабейну Там считает цалуль полноценным халавом, а не пиршой — цалуль не претерпел
+      пищеварительного преобразования. Аргумент а контрарио (АШ 87:35): если бы Рабейну
+      Там считал цалуль халав шхутой, он бы согласился с Рифом (халав шхута мутар мин
+      а-Тора, Хуллин 113б). Сам факт запрета доказывает: он рассматривает цалуль как
+      полноценный халав де-орайта.
+    sources: ["AH 87:35", "Chullin 113b", "Taz sk7"]
+    decisions: ["ED-87-9-004"]
+    world: rema
+    scenario_file: "scenario_q008_87_9.hll"
+
+  - id: "q009"
+    question: "Системный тест: в сценарии указан food_type chalav_keivah (состояние неизвестно). Что выдаёт движок в мире Рема?"
+    expected_answer: >
+      Мехабер: heter для bishul, achiila, hanaah — правило Mechaber охватывает
+      is_chalav_keivah_mixture без различия по состоянию.
+      Рема: ни issur, ни heter не выдаётся — правила Рема разделены по состоянию
+      (карош/цалуль), и неуказанный базовый тип не запускает ни одно правило.
+      Система сигнализирует: состояние необходимо уточнить.
+    sources: ["seif_9.hll architecture", "ED-87-9-002"]
+    decisions: ["ED-87-9-002"]
+    world: both
+    scenario_file: "scenario_q009_87_9.hll"
+
+  - id: "q010"
+    question: "Шах (sk25): разрешено ли лехатхила варить мясо beheima в карош молоке кейвы?"
+    expected_answer: >
+      Нет, запрещено лехатхила. Шах пишет, что даже карош запрещён лехатхила из-за
+      маарит айн (внешне выглядит как варка мяса в молоке). Однако бедиэвад карош
+      остаётся разрешённым, поскольку Шах принимает основное различие Рабейну Тама
+      между карошем и цалулем.
+    sources: ["Shach sk25"]
+    decisions: ["ED-87-9-004"]
+    world: rema
+    scenario_file: "scenario_q010_87_9.hll"
+
+  - id: "q011"
+    question: "Шах (sk25): если бедиэвад уже сварили мясо beheima в кароше молоке кейвы — можно ли есть?"
+    expected_answer: >
+      Да, мутар бедиэвад. Шах запрещает карош только лехатхила из-за маарит айн, но
+      не считает его настоящим халавом. Поэтому после факта приготовления запрет басар
+      бе-халав не возникает.
+    sources: ["Shach sk25"]
+    decisions: ["ED-87-9-004"]
+    world: rema
+    scenario_file: "scenario_q011_87_9.hll"

@@ -3205,6 +3205,44 @@ predicates:
     with seif_4 r_of_rema_marit_exempt)
   cwa: true
   derived: true
+- name: mixture_has_chalav_keivah
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב_קיבה
+  english: Mixture contains chalav keivah (milk found in abomasum — SA YD 87:9). Not
+    halachic chalav per Mechaber/Rif/Rambam (pirsha). Tzalul = chalav mamash per Rema/Rabbenu
+    Tam.
+  cwa: true
+  derived: true
+- name: is_chalav_keivah_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_קיבה
+  english: 'Beheima meat with any chalav keivah (karush or tzalul or unspecified).
+    Mechaber: heter (pirsha, not chalav). Rema: depends on state.'
+  cwa: true
+  derived: true
+- name: is_chalav_keivah_karush_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_קיבה_קרוש
+  english: 'Beheima meat with congealed (karush) keivah milk. Mutar per all positions:
+    Mechaber (pirsha) and Rema/Rabbenu Tam (karush = not chalav).'
+  cwa: true
+  derived: true
+- name: is_chalav_keivah_tzalul_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_קיבה_צלול
+  english: 'Beheima meat with liquid (tzalul) keivah milk. Mechaber: heter (pirsha).
+    Rema/Rabbenu Tam: issur d''oraita (tzalul = chalav mamash). Kaf HaChayim sk75:
+    even Sefardim should be stringent bedieved.'
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -3231,6 +3269,9 @@ enumerations:
   - dam
   - non_basar_behema_part
   - nasiyovei_d_chalva
+  - chalav_keivah
+  - chalav_keivah_karush
+  - chalav_keivah_tzalul
   action_type:
   - achiila
   - bishul
