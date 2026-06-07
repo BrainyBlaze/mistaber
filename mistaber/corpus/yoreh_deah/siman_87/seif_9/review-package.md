@@ -147,6 +147,56 @@ Kaf HaChayim 87:74-75: pirsha rationale (sk74); even Sefardim machmir for tzalul
 - Q009: Unknown state → Rema emits no assertion (state must be specified) ✅
 - Q010/Q011: Shach l'chatchila/bedieved: heter via active rule; Shach in annotation ✅
 
+### Derivation Traces
+
+**Claim 1: Mechaber world → heter(bishul, M) for chalav_keivah mixture**
+
+```
+engine.explain("asserts(mechaber,heter(bishul,m1))", world="mechaber",
+    additional_facts="food(beef). food_type(beef,beheima). food(tz). food_type(tz,chalav_keivah_tzalul). mixture(m1). contains(m1,beef). contains(m1,tz).")
+
+Derivation:
+  asserts(mechaber, heter(bishul, m1))
+    ← r_keivah_mechaber_heter_bishul
+    ← is_chalav_keivah_mixture(m1)
+      ← mixture_has_chalav_keivah(m1)
+        ← mixture(m1), contains(m1, tz), food(tz), food_type(tz, chalav_keivah_tzalul)
+          [chalav_keivah_tzalul subcategory chalav_keivah → triggers mixture_has_chalav_keivah]
+      ← mixture_has_basar(m1, beheima)
+        ← mixture(m1), contains(m1, beef), food(beef), food_type(beef, beheima)
+Source: makor(r_keivah_mechaber_heter_bishul, sa("yd:87:9"))
+        makor(r_keivah_mechaber_heter_bishul, rambam("maachalot_asurot:9:15"))
+```
+
+**Claim 2: Rema world → issur(bishul, M, d_oraita) for chalav_keivah_tzalul mixture**
+
+```
+engine.explain("asserts(rema,issur(bishul,m1,d_oraita))", world="rema",
+    additional_facts="food(beef). food_type(beef,beheima). food(tz). food_type(tz,chalav_keivah_tzalul). mixture(m1). contains(m1,beef). contains(m1,tz).")
+
+Derivation:
+  asserts(rema, issur(bishul, m1, d_oraita))
+    ← r_rema_keivah_tzalul_issur_bishul
+    ← is_chalav_keivah_tzalul_mixture(m1)
+      ← mixture_has_chalav_keivah(m1) [with food_type tzalul]
+        ← food_type(tz, chalav_keivah_tzalul) ∧ NOT guarded by mixture_has_chalav
+      ← mixture_has_basar(m1, beheima)
+        ← food_type(beef, beheima)
+Source: makor(r_rema_keivah_tzalul_issur_bishul, sa("yd:87:9"))
+        makor(r_rema_keivah_tzalul_issur_bishul, chullin("116a"))
+        madrega: d_oraita (Rabbenu Tam: tzalul = chalav mamash, Torah-level prohibition)
+```
+
+**Claim 3 (HAL-2): Rema world → issur(hanaah, M, d_oraita) for tzalul**
+
+```
+Derivation: same chain as Claim 2 via r_rema_keivah_tzalul_issur_hanaah.
+All three prohibitions (bishul/achiila/hanaah) follow from Rabbenu Tam's
+classification of tzalul as chalav mamash — the three Torah prohibitions are
+inseparable once the substance is classified as halachic chalav with beheima.
+Source: AH 87:35 (a contrario: if it were chalav shechuta, Rabbenu Tam would agree with Rif)
+```
+
 ---
 
 ## 5. Open Issues and Notes

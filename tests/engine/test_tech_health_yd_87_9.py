@@ -23,7 +23,7 @@ def test_compiled_lp_output_exists() -> None:
 
 def test_seif_rules_have_source_and_level_directives() -> None:
     text = SOURCE_HLL.read_text(encoding="utf-8")
-    rule_blocks = [chunk for chunk in text.split("@rule(") if ")" in chunk]
+    rule_blocks = text.split("@rule(")[1:]  # skip the part before first @rule(
     assert rule_blocks, "Expected at least one @rule block in the production seif"
     assert "@makor(" in text or "makor=[" in text, "Expected source attribution in seif rules"
     assert "@madrega(" in text or "madrega=" in text, "Expected normative level metadata"

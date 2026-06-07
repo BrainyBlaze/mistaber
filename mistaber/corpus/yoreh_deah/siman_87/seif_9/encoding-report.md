@@ -18,8 +18,9 @@
 | `r_rema_keivah_karush_heter` | rema | heter | — | Rema: karush keivah milk = mutar (not chalav) |
 | `r_rema_keivah_tzalul_issur_bishul` | rema | issur | d_oraita | Rema: tzalul keivah milk + beheima = issur bishul d'oraita |
 | `r_rema_keivah_tzalul_issur_achiila` | rema | issur | d_oraita | Rema: tzalul keivah milk + beheima = issur achiila d'oraita |
+| `r_rema_keivah_tzalul_issur_hanaah` | rema | issur | d_oraita | Rema: tzalul keivah milk + beheima = issur hanaah d'oraita (HAL-2, added at review) |
 
-**Total: 6 rules** (3 Mechaber heter + 1 Rema karush heter + 2 Rema tzalul issur)
+**Total: 7 rules** (3 Mechaber heter + 1 Rema karush heter + 3 Rema tzalul issur)
 
 ---
 
@@ -66,7 +67,7 @@ The encoding follows the **nasiyovei pattern** established in seif_8:
 
 | Decision ID | Type | Choice | HLL Rules / Predicates Affected |
 |-------------|------|--------|---------------------------------|
-| ED-87-9-001 | event_identification | is_chalav_keivah_mixture | `mixture_has_chalav_keivah/1`, `is_chalav_keivah_mixture/1`, all 6 rule blocks |
+| ED-87-9-001 | event_identification | is_chalav_keivah_mixture | `mixture_has_chalav_keivah/1`, `is_chalav_keivah_mixture/1`, all 7 rule blocks |
 | ED-87-9-002 | feature_selection | karush + tzalul subtypes | `chalav_keivah_karush`, `chalav_keivah_tzalul`, `is_chalav_keivah_karush_mixture/1`, `is_chalav_keivah_tzalul_mixture/1` |
 | ED-87-9-003 | category_assignment | isolated from mixture_has_chalav | `base.hll` guard (3 new `not food_type` clauses), `subcategory/2` facts |
 | ED-87-9-004 | boundary_case | Mechaber + Rema only; Rashi/Maharshal annotation | `annotation(rema, r_rema_keivah_karush_heter, maharshal_...)`, `dispute(rabbenu_tam, rashi, ...)` |

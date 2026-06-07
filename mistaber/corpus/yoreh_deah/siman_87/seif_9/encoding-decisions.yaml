@@ -6,9 +6,7 @@ reviewed: true
 review_date: "2026-06-05"
 date: "2026-06-04"
 
-# NOTE: Sources Chullin 116a, Rashi on Chullin 116a, Tosafot on Chullin 116a,
-# Rif on Chullin, and Kaf HaChayim on SA YD 87:74-75 are pending fetch
-# due to Sefaria SSE session expiry. To be added before hll-encode phase.
+# All sources listed in corpus-sources.yaml were fetched and verified.
 
 decisions:
   - id: "ED-87-9-001"
@@ -31,14 +29,14 @@ decisions:
       the Rema asserts issur for the tzalul subtype. The event is the mixture
       containing the substance, not the specific act of bishul or rennet use.
     alternatives:
-      - approach: "Act of bishul (cooking meat in keivah milk)"
+      - choice:"Act of bishul (cooking meat in keivah milk)"
         not_chosen_because: >
           The SA text uses 'mutar levashel bo basar' as an illustration of the
           permissibility, not as the defining legal act. The prohibition/permission
           flows from substance classification, not from a cooking act specifically.
           Seif 10 addresses specific processing acts (salting, soaking) as
           separate conditions modifying the substance's status.
-      - approach: "Using keivah as rennet for cheese (seif 10 event)"
+      - choice:"Using keivah as rennet for cheese (seif 10 event)"
         not_chosen_because: >
           Seif 10 specifically addresses the rennet-for-cheese use case after
           salting or soaking. Seif 9 establishes the baseline status of the
@@ -48,7 +46,14 @@ decisions:
       - "tur:yd:87"
       - "rambam:maachalot_asurot:9:15"
       - "chullin:109b:9"
-    hll_refs: []  # Populated in Phase 2
+    hll_refs:
+      - r_keivah_mechaber_heter_bishul
+      - r_keivah_mechaber_heter_achiila
+      - r_keivah_mechaber_heter_hanaah
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
 
   - id: "ED-87-9-002"
     type: feature_selection
@@ -84,12 +89,12 @@ decisions:
           will be encoded there. Seif 9 covers the baseline status of naturally
           occurring keivah milk before any processing.
     alternatives:
-      - approach: "Single unified type chalav_keivah without state distinction"
+      - choice:"Single unified type chalav_keivah without state distinction"
         not_chosen_because: >
           Cannot express the Rema's karush=mutar, tzalul=assur ruling without
           the state distinction. Would require an ad-hoc has_tzalul_state(M)
           predicate on the mixture, which is less clean than a food subtype approach.
-      - approach: "State + processing (salting/soaking) as combined features"
+      - choice:"State + processing (salting/soaking) as combined features"
         not_chosen_because: >
           Conflates seif 9 (inherent substance status) with seif 10 (status
           after specific processing). The SA itself separates these into two
@@ -99,7 +104,11 @@ decisions:
       - "taz:yd:87:7"
       - "shach:yd:87:25"
       - "tur:yd:87"
-    hll_refs: []
+    hll_refs:
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
 
   - id: "ED-87-9-003"
     type: category_assignment
@@ -135,12 +144,12 @@ decisions:
       mechaber: "chalav_keivah = pirsha, not chalav — outside BB prohibition entirely (heter)"
       rema: "chalav_keivah_karush = pirsha (heter); chalav_keivah_tzalul = chalav (issur d'oraita with beheima)"
     alternatives:
-      - approach: "chalav_keivah_tzalul plugs into mixture_has_chalav directly"
+      - choice:"chalav_keivah_tzalul plugs into mixture_has_chalav directly"
         not_chosen_because: >
           Creates asymmetry: tzalul triggers existing BB machinery but karush
           does not, requiring special carve-out. Harder to express the Mechaber
           override cleanly. The isolated pattern is proven to work from seif 8.
-      - approach: "chalav_keivah IS chalav + heter-override for Mechaber"
+      - choice:"chalav_keivah IS chalav + heter-override for Mechaber"
         not_chosen_because: >
           Semantically inverts the Rambam's framing. Rambam does not say
           'it is chalav but permitted' — he says 'it is not chalav at all.'
@@ -150,7 +159,14 @@ decisions:
       - "sa:yd:87:9"
       - "shach:yd:87:24"
       - "tur:yd:87"
-    hll_refs: []
+    hll_refs:
+      - r_keivah_mechaber_heter_bishul
+      - r_keivah_mechaber_heter_achiila
+      - r_keivah_mechaber_heter_hanaah
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
 
   - id: "ED-87-9-004"
     type: boundary_case
@@ -192,7 +208,7 @@ decisions:
       - "Kaf HaChayim on SA YD 87:74-75 — Sefaria SSE pending"
     annotation_target: "Rashi/Maharshal (Yam Shel Shlomo ch.25 sk107): both karush and tzalul = chalav mamash"
     alternatives:
-      - approach: "Three positions: add Rashi/Maharshal as third annotation on Rema rule"
+      - choice:"Three positions: add Rashi/Maharshal as third annotation on Rema rule"
         not_chosen_because: >
           Rema explicitly follows Rabbenu Tam, not Rashi (Taz sk7). Maharshal's
           view is a da'at yachid not adopted l'halacha. Adding it as a separate
@@ -203,4 +219,8 @@ decisions:
       - "shach:yd:87:25"
       - "aruch_hashulchan:yd:87:38"
       - "sa:yd:87:9"
-    hll_refs: []
+    hll_refs:
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah

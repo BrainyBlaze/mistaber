@@ -246,3 +246,24 @@ class TestMachloket:
         assert any("is_chalav_keivah_karush_mixture(mk_neg)" in a for a in atoms), (
             f"Negative scenario must trigger is_chalav_keivah_karush_mixture."
         )
+
+
+class TestHAL2Regression:
+    """HAL-2 review finding: issur(hanaah, d_oraita) for Rema/tzalul must not regress."""
+
+    def test_rema_issur_hanaah_for_tzalul(self, engine):
+        """Rema world must assert issur(hanaah, m1, d_oraita) for tzalul keivah mixture."""
+        result = engine.analyze(_facts_tzalul(), world="rema")
+        atoms = [str(a) for a in result["atoms"]]
+        assert any("issur(hanaah,m1,d_oraita)" in a and "rema" in a for a in atoms), (
+            f"HAL-2 regression: Rema must assert issur(hanaah,d_oraita) for tzalul. Atoms: {atoms}"
+        )
+
+    def test_mechaber_no_issur_hanaah_for_tzalul(self, engine):
+        """Mechaber world must NOT assert issur(hanaah) — pirsha classification gives heter."""
+        result = engine.analyze(_facts_tzalul(), world="mechaber")
+        atoms = [str(a) for a in result["atoms"]]
+        mech_hanaah_issur = [a for a in atoms if "issur(hanaah" in a and "mechaber" in a]
+        assert not mech_hanaah_issur, (
+            f"Mechaber must NOT assert issur(hanaah) for tzalul. Found: {mech_hanaah_issur}"
+        )

@@ -73,7 +73,7 @@ findings_summary: >-
 - Disjointness: no violations
 - Madrega consistency: issur rules (d_oraita) have Torah-level makor chain via Chullin 116b/109b
 - World inheritance: mechaber heter fires, rema issur fires, guard blocks mixture_has_chalav
-- Makor integrity: all 6 rule blocks have @makor
+- Makor integrity: all 7 rule blocks have @makor (r_rema_keivah_tzalul_issur_hanaah added at review — HAL-2)
 - Decision completeness: 4/4 types, all ED-87-9-NNN cross-referenced
 
 ## Phase C: Per-Question QA
