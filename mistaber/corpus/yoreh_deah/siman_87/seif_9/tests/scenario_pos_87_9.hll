@@ -1,0 +1,17 @@
+% scenario_pos_87_9.hll
+% Positive test: Beheima + tzalul keivah milk → Rema world: issur d'oraita
+%                                              → Mechaber world: heter (pirsha)
+
+food(beef_steak).
+food_type(beef_steak, beheima).
+food(tzalul_keivah_milk).
+food_type(tzalul_keivah_milk, chalav_keivah_tzalul).
+mixture(m1).
+contains(m1, beef_steak).
+contains(m1, tzalul_keivah_milk).
+
+@show(holds/2)
+@show(holds_via/3)
+@show(is_chalav_keivah_tzalul_mixture/1)
+@show(is_chalav_keivah_mixture/1)
+@show(asserts/2)

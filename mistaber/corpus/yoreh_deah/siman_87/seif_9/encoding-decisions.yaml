@@ -1,0 +1,226 @@
+reference: "YD 87:9"
+session_id: "25cead40-9e54-4376-9290-2158099a5ccd"
+encoder: "agent"
+reviewer: "RNekhoda"
+reviewed: true
+review_date: "2026-06-05"
+date: "2026-06-04"
+
+# All sources listed in corpus-sources.yaml were fetched and verified.
+
+decisions:
+  - id: "ED-87-9-001"
+    type: event_identification
+    confidence: definitive
+    reviewed: true
+    reviewer_status: approved
+    practical_impact: >
+      Determines whether mixing chalav_keivah with beheima meat triggers the
+      basar bechalav prohibition at all. Mechaber: no prohibition (not chalav);
+      Rema custom: prohibition applies for tzalul portion only.
+    question: "What is the legally salient event in YD 87:9?"
+    choice: "Presence of chalav_keivah in a mixture with meat (is_chalav_keivah_mixture detection)"
+    rationale: >
+      The seif's normative question is whether the substance chalav_keivah
+      constitutes halachic chalav, and therefore whether a mixture containing
+      it with beheima meat triggers the basar bechalav prohibition.
+      This mirrors the is_X_chalav_mixture pattern used for nasiyovei (seif 8),
+      mei_chalav (seif 6), chalav_isha (seif 4). The Mechaber asserts heter;
+      the Rema asserts issur for the tzalul subtype. The event is the mixture
+      containing the substance, not the specific act of bishul or rennet use.
+    alternatives:
+      - choice:"Act of bishul (cooking meat in keivah milk)"
+        not_chosen_because: >
+          The SA text uses 'mutar levashel bo basar' as an illustration of the
+          permissibility, not as the defining legal act. The prohibition/permission
+          flows from substance classification, not from a cooking act specifically.
+          Seif 10 addresses specific processing acts (salting, soaking) as
+          separate conditions modifying the substance's status.
+      - choice:"Using keivah as rennet for cheese (seif 10 event)"
+        not_chosen_because: >
+          Seif 10 specifically addresses the rennet-for-cheese use case after
+          salting or soaking. Seif 9 establishes the baseline status of the
+          substance before any processing.
+    sources:
+      - "sa:yd:87:9"
+      - "tur:yd:87"
+      - "rambam:maachalot_asurot:9:15"
+      - "chullin:109b:9"
+    hll_refs:
+      - r_keivah_mechaber_heter_bishul
+      - r_keivah_mechaber_heter_achiila
+      - r_keivah_mechaber_heter_hanaah
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
+
+  - id: "ED-87-9-002"
+    type: feature_selection
+    confidence: definitive
+    reviewed: true
+    reviewer_status: approved
+    practical_impact: >
+      Rema's 'vechen nohagim' follows Rabbenu Tam: karush (congealed) is mutar,
+      tzalul (liquid) is assur. Without modelling the karush/tzalul distinction
+      as separate food subtypes, the Rema world cannot express this ruling.
+      Practically: Ashkenazi Jews may use congealed keivah milk but not liquid.
+    question: "Which physical features are relevant to the formal model?"
+    choice: "Two food subtypes: chalav_keivah_karush (congealed) and chalav_keivah_tzalul (liquid)"
+    rationale: >
+      The Taz (sk 7) and Shach (sk 25) both identify the karush/tzalul distinction
+      as the precise criterion separating the Mechaber's full leniency from the
+      Rema's partial stringency. Rabbenu Tam (Tur YD 87): karush = not chalav
+      (pirsha); tzalul = chalav. This mirrors the nasiyovei_d_chalva /
+      mei_chalav_thin split from seif 8, where two related but normatively
+      distinct substances receive separate food_category identities.
+      Additionally, the Shach (sk 25) notes: tzalul that later congeals retains
+      the status of tzalul — a boundary rule that requires both types to exist.
+    included_features:
+      - physical_state: "karush (congealed) vs. tzalul (liquid)"
+      - source: "keivah (abomasum of slaughtered beheima)"
+    excluded_features:
+      - species_of_animal: >
+          Keivah by definition comes from beheima (ruminant with abomasum).
+          The species distinction (beheima vs. chaya) is already handled by
+          the existing basar_type predicate. No new species predicate needed.
+      - processing_conditions: >
+          Salting and 24-hour soaking conditions are addressed in seif 10 and
+          will be encoded there. Seif 9 covers the baseline status of naturally
+          occurring keivah milk before any processing.
+    alternatives:
+      - choice:"Single unified type chalav_keivah without state distinction"
+        not_chosen_because: >
+          Cannot express the Rema's karush=mutar, tzalul=assur ruling without
+          the state distinction. Would require an ad-hoc has_tzalul_state(M)
+          predicate on the mixture, which is less clean than a food subtype approach.
+      - choice:"State + processing (salting/soaking) as combined features"
+        not_chosen_because: >
+          Conflates seif 9 (inherent substance status) with seif 10 (status
+          after specific processing). The SA itself separates these into two
+          distinct seifim, indicating they are logically independent rulings.
+    sources:
+      - "sa:yd:87:9"
+      - "taz:yd:87:7"
+      - "shach:yd:87:25"
+      - "tur:yd:87"
+    hll_refs:
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
+
+  - id: "ED-87-9-003"
+    type: category_assignment
+    confidence: definitive
+    reviewed: true
+    reviewer_status: approved
+    practical_impact: >
+      Architectural decision: by isolating chalav_keivah from mixture_has_chalav,
+      the Mechaber world naturally produces no basar bechalav issur (the detection
+      predicate simply doesn't fire for ordinary chalav). Dedicated
+      is_chalav_keivah_mixture and is_chalav_keivah_tzalul_mixture predicates
+      carry the normative rules for each world explicitly. This cleanly expresses
+      the Rambam's framing: chalav_keivah is pirsha (waste), not chalav — it
+      exits the domain of the prohibition entirely for Mechaber.
+    question: "How should chalav_keivah be classified architecturally in the ontology?"
+    choice: >
+      New food_category isolated from mixture_has_chalav. Declare
+      chalav_keivah as food_category with subcategory(chalav_keivah, chalav)
+      for taxonomy only. Guard in base.hll. Create is_chalav_keivah_mixture
+      and is_chalav_keivah_tzalul_mixture detection predicates.
+    rationale: >
+      Rambam (MT Forbidden Foods 9:15): "it is no longer considered as milk —
+      it is considered as a waste product (pirsha), because it undergoes a
+      change in the digestive system." This means the Mechaber's world holds
+      that the substance exits the category of chalav entirely; it should not
+      trigger mixture_has_chalav. The nasiyovei pattern from seif 8 provides
+      the exact architectural template: guard out of mixture_has_chalav,
+      create dedicated detection predicate, assign normative rules per world.
+      For Mechaber: asserts(mechaber, heter(bishul/achiila/hanaah, M)) for
+      is_chalav_keivah_mixture. For Rema: asserts(rema, issur(...)) for
+      is_chalav_keivah_tzalul_mixture only.
+    classification_per_authority:
+      mechaber: "chalav_keivah = pirsha, not chalav — outside BB prohibition entirely (heter)"
+      rema: "chalav_keivah_karush = pirsha (heter); chalav_keivah_tzalul = chalav (issur d'oraita with beheima)"
+    alternatives:
+      - choice:"chalav_keivah_tzalul plugs into mixture_has_chalav directly"
+        not_chosen_because: >
+          Creates asymmetry: tzalul triggers existing BB machinery but karush
+          does not, requiring special carve-out. Harder to express the Mechaber
+          override cleanly. The isolated pattern is proven to work from seif 8.
+      - choice:"chalav_keivah IS chalav + heter-override for Mechaber"
+        not_chosen_because: >
+          Semantically inverts the Rambam's framing. Rambam does not say
+          'it is chalav but permitted' — he says 'it is not chalav at all.'
+          Encoding as chalav+heter contradicts the ontological claim being made.
+    sources:
+      - "rambam:maachalot_asurot:9:15"
+      - "sa:yd:87:9"
+      - "shach:yd:87:24"
+      - "tur:yd:87"
+    hll_refs:
+      - r_keivah_mechaber_heter_bishul
+      - r_keivah_mechaber_heter_achiila
+      - r_keivah_mechaber_heter_hanaah
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
+
+  - id: "ED-87-9-004"
+    type: boundary_case
+    confidence: definitive
+    reviewed: true
+    reviewer_status: approved
+    reviewer_note: "HAL-2: issur(hanaah, d_oraita) added for Rema/tzalul at review phase — now 7 rules total"
+    practical_impact: >
+      Determines scope of the Rema's stringency: does it extend to karush
+      (as Rashi/Maharshal hold) or only to tzalul (as Rabbenu Tam/Rema hold)?
+      Practical halakha follows Rabbenu Tam per Rema's gloss. Encoding only
+      two positions keeps the model aligned with accepted psak. Rashi/Maharshal's
+      stricter view is noted as historical context but not expressed as a
+      world-level ruling since no world in the ontology currently represents it.
+    question: "Should Rashi/Maharshal's stricter view (both karush and tzalul assur) be encoded as a separate ruling?"
+    choice: >
+      Two positions only: Mechaber world (both mutar) and Rema world
+      (tzalul assur, karush mutar per Rabbenu Tam). Rashi/Maharshal noted
+      as annotation() without a separate rule block.
+    rationale: >
+      The Taz (sk 7) explicitly states: "the Rema ruled like Rabbenu Tam"
+      (karush mutar, tzalul assur), not like Rashi. The Shach (sk 25) confirms
+      this, noting Maharshal rules like Rashi but this is not the accepted
+      Ashkenazi psak. The SA itself does not even cite Rashi's position
+      explicitly (Aruch HaShulchan 87:38 notes this). Encoding Rashi/Maharshal
+      as a third world would require creating a new world not currently in the
+      ontology and represents a minority view not followed l'halacha.
+    boundary_inclusions:
+      - "chalav_keivah_tzalul that later congeals: retains tzalul status (Rema per Rashba, per Shach sk 25 citing BY)"
+      - "chalav_keivah after salting or 24-hour soaking: forbidden for rennet use (seif 10 — not encoded here)"
+    boundary_exclusions:
+      - "Chaya/of with chalav_keivah: not addressed in seif 9; follow beheima ruling by default"
+      - "Tamei animal keivah: outside scope of BB entirely (keivah = abomasum of kosher ruminant)"
+    pending_sources:
+      - "Chullin 116a (full Gemara context) — Sefaria SSE pending"
+      - "Rashi on Chullin 116a — Sefaria SSE pending"
+      - "Tosafot on Chullin 116a — Sefaria SSE pending"
+      - "Rif on Chullin (keivah section) — Sefaria SSE pending"
+      - "Kaf HaChayim on SA YD 87:74-75 — Sefaria SSE pending"
+    annotation_target: "Rashi/Maharshal (Yam Shel Shlomo ch.25 sk107): both karush and tzalul = chalav mamash"
+    alternatives:
+      - choice:"Three positions: add Rashi/Maharshal as third annotation on Rema rule"
+        not_chosen_because: >
+          Rema explicitly follows Rabbenu Tam, not Rashi (Taz sk7). Maharshal's
+          view is a da'at yachid not adopted l'halacha. Adding it as a separate
+          rule block would inflate the model for a position with no practical
+          halachic standing in any major community's psak.
+    sources:
+      - "taz:yd:87:7"
+      - "shach:yd:87:25"
+      - "aruch_hashulchan:yd:87:38"
+      - "sa:yd:87:9"
+    hll_refs:
+      - r_rema_keivah_karush_heter
+      - r_rema_keivah_tzalul_issur_bishul
+      - r_rema_keivah_tzalul_issur_achiila
+      - r_rema_keivah_tzalul_issur_hanaah
