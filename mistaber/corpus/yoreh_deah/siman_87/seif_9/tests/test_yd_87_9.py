@@ -8,8 +8,11 @@ Three-way machloket:
 """
 
 from __future__ import annotations
+
 from pathlib import Path
+
 import pytest
+
 from mistaber.engine import MistaberEngine
 
 PROJECT_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
@@ -231,7 +234,7 @@ class TestMachloket:
         result = engine.analyze(facts, world="rema")
         atoms = [str(a) for a in result["atoms"]]
         assert any("is_chalav_keivah_tzalul_mixture(ms_pos)" in a for a in atoms), (
-            f"Positive scenario must trigger is_chalav_keivah_tzalul_mixture."
+            "Positive scenario must trigger is_chalav_keivah_tzalul_mixture."
         )
 
     def test_scenario_neg_inline(self, engine):
@@ -244,7 +247,7 @@ class TestMachloket:
         result = engine.analyze(facts, world="rema")
         atoms = [str(a) for a in result["atoms"]]
         assert any("is_chalav_keivah_karush_mixture(mk_neg)" in a for a in atoms), (
-            f"Negative scenario must trigger is_chalav_keivah_karush_mixture."
+            "Negative scenario must trigger is_chalav_keivah_karush_mixture."
         )
 
 
