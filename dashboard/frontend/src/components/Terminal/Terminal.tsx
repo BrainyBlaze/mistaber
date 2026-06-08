@@ -1,5 +1,6 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import { Terminal as XTerm } from "@xterm/xterm";
+import { ClipboardAddon } from "@xterm/addon-clipboard";
 import { FitAddon } from "@xterm/addon-fit";
 import { WebLinksAddon } from "@xterm/addon-web-links";
 import "@xterm/xterm/css/xterm.css";
@@ -82,7 +83,6 @@ function ActiveTerminal({
 
     const term = new XTerm({
       cursorBlink: true,
-      copyOnSelect: true,
       scrollback: 5000,
       scrollOnUserInput: true,
       scrollSensitivity: 1,
@@ -117,6 +117,7 @@ function ActiveTerminal({
     const fitAddon = new FitAddon();
     term.loadAddon(fitAddon);
     term.loadAddon(new WebLinksAddon());
+    term.loadAddon(new ClipboardAddon());
 
     term.open(containerRef.current);
     termRef.current = term;
