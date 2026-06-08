@@ -92,6 +92,7 @@ export function OutputPanel() {
 
     const term = new XTerm({
       cursorBlink: false,
+      copyOnSelect: true,
       disableStdin: true,
       fontSize: terminalFontSize,
       fontFamily: "JetBrains Mono, Menlo, Monaco, monospace",
