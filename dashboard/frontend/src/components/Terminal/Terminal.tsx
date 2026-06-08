@@ -82,6 +82,7 @@ function ActiveTerminal({
 
     const term = new XTerm({
       cursorBlink: true,
+      copyOnSelect: true,
       scrollback: 5000,
       scrollOnUserInput: true,
       scrollSensitivity: 1,
