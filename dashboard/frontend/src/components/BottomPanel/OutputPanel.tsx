@@ -9,6 +9,7 @@
 
 import { useRef, useEffect, useCallback } from "react";
 import { Terminal as XTerm } from "@xterm/xterm";
+import { ClipboardAddon } from "@xterm/addon-clipboard";
 import { FitAddon } from "@xterm/addon-fit";
 import { WebLinksAddon } from "@xterm/addon-web-links";
 import "@xterm/xterm/css/xterm.css";
@@ -92,7 +93,6 @@ export function OutputPanel() {
 
     const term = new XTerm({
       cursorBlink: false,
-      copyOnSelect: true,
       disableStdin: true,
       fontSize: terminalFontSize,
       fontFamily: "JetBrains Mono, Menlo, Monaco, monospace",
@@ -124,6 +124,7 @@ export function OutputPanel() {
 
     const fitAddon = new FitAddon();
     term.loadAddon(fitAddon);
+    term.loadAddon(new ClipboardAddon());
     term.loadAddon(new WebLinksAddon());
     term.open(containerRef.current);
 
